@@ -108,19 +108,34 @@ void fn_1_1F20(void);
 u16 fn_1_2490(int playerNo);
 void fn_1_24C4(int playerNo);
 
-/* Parts 2-6 (signatures provisional until each part reports) */
-void fn_1_2718(int playerNo);
-void fn_1_5900(int playerNo);
-void fn_1_8F60(int playerNo);
-void fn_1_BD88(int playerNo);
-void fn_1_C59C(int playerNo);
+/* Parts 2-6 (from each part's committed C; part 2 pending) */
+void fn_1_2718(int playerNo, s16 masuId);
+void fn_1_5900(int playerNo, s16 masuId);
+void fn_1_8154(int dir);
+void fn_1_8758(void);
+void fn_1_8F60(int playerNo, s16 masuId);
+void fn_1_B148(int playerNo, int coinNum, HuVecF pos);
+void fn_1_B770(int playerNo, int starNum, HuVecF pos);
+void fn_1_BD88(int playerNo, s16 masuId);
+void fn_1_C59C(int playerNo, s16 masuId);
 HSF_OBJECT *fn_1_D150(HU3D_MODEL *modelP, char *name);
+HSF_OBJECT *fn_1_D198(HU3D_MODEL *modelP, char *name, HSF_OBJECT *obj);
+void fn_1_D9E0(int objA, int objB, float rotY, float rotOfs, HuVecF from, HuVecF to, int mode);
 void fn_1_DE88(int no);
-void fn_1_1097C(int playerNo);
+void fn_1_E00C(int coinNum);
+void fn_1_E7A8(HU3D_MODEL *modelP, MBPARTICLE *particleP, Mtx mtx);
+void fn_1_ECC8(HU3D_MODEL *modelP, MBPARTICLE *particleP, Mtx mtx);
+void fn_1_F1E8(HU3D_MODEL *modelP, MBPARTICLE *particleP, Mtx mtx);
+void fn_1_F704(HU3D_MODEL *modelP, MBPARTICLE *particleP, Mtx mtx);
+void fn_1_FCB4(HU3D_MODEL *modelP, MBPARTICLE *particleP, Mtx mtx);
+void fn_1_100CC(HU3D_MODEL *modelP, MBPARTICLE *particleP, Mtx mtx);
+void fn_1_104FC(HU3D_MODEL *modelP, MBPARTICLE *particleP, Mtx mtx);
+void fn_1_1097C(void); /* part 6: registered with mbPlayerTurnInitHookSet */
 void fn_1_109C8(void);
 s16 fn_1_12220(int playerNo);
 int fn_1_12268(int playerNo, int linkNum, s16 *linkTbl, BOOL partyF);
 void fn_1_124FC(void);
 void fn_1_126C0(void);
+void fn_1_12A14(int seNo);
 
 #endif
