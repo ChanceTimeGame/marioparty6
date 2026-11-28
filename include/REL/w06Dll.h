@@ -70,20 +70,19 @@ typedef struct W06Bss2E4_s {
     /* 0x14 */ u8 unk14;
 } W06_BSS2E4; /* size 0x18 */
 
-/* lbl_1_bss_7C (fn_1_C92C, fn_1_CAF0, fn_1_CBE8, fn_1_D184, fn_1_D2E4): fields provisional */
-typedef struct W06Bss7CItem_s {
+/* lbl_1_bss_7C[20] (part 4: fn_1_C92C, fn_1_CAF0, fn_1_CBE8, fn_1_D184, fn_1_D2E4): a hanging
+   chain of 20 links; [0] follows the "z_sao_ito" hook of lbl_1_bss_404.unk50's model */
+typedef struct W06Chain_s {
     /* 0x00 */ HuVecF pos;
-    /* 0x0C */ float unkC;
-    /* 0x10 */ float unk10;
-    /* 0x14 */ u8 unk14[8];
-} W06_BSS7CITEM; /* size 0x1C */
+    /* 0x0C */ HuVecF vel;
+    /* 0x18 */ float angle;
+} W06_CHAIN; /* size 0x1C */
 
-typedef struct W06Bss7C_s {
-    /* 0x000 */ W06_BSS7CITEM item[18];
-    /* 0x1F8 */ float unk1F8;
-    /* 0x1FC */ float unk1FC;
-    /* 0x200 */ u8 unk200[0x30];
-} W06_BSS7C; /* size 0x230 */
+/* lbl_1_bss_74 (part 4: fn_1_B584, fn_1_B820): the opening's skip state */
+typedef struct W06Opening_s {
+    /* 0x00 */ s32 skipEnableF;
+    /* 0x04 */ s32 endF;
+} W06_OPENING; /* size 0x8 */
 
 /* .bss (definitions in w06.c HEAD) */
 extern OMOBJ *lbl_1_bss_0;
@@ -101,8 +100,8 @@ extern s32 lbl_1_bss_48[6];
 extern s16 lbl_1_bss_60;
 extern s32 lbl_1_bss_64;
 extern HuVecF lbl_1_bss_68;
-extern s16 lbl_1_bss_74[4];
-extern W06_BSS7C lbl_1_bss_7C;
+extern W06_OPENING lbl_1_bss_74;
+extern W06_CHAIN lbl_1_bss_7C[20];
 extern s32 lbl_1_bss_2AC[14];
 extern W06_BSS2E4 lbl_1_bss_2E4[4][3];
 extern W06_WORK lbl_1_bss_404;
@@ -160,14 +159,14 @@ void fn_1_B464(void);
 void fn_1_B584(void);
 void fn_1_B820(void);
 void fn_1_C1CC(void);
-void fn_1_C5D0(int arg0);
+void fn_1_C5D0(int mode);
 void fn_1_C92C(void);
 void fn_1_CAF0(void);
 void fn_1_CBE8(void);
 void fn_1_D184(void);
 void fn_1_D2E4(HU3D_MODEL *modelP, Mtx *mtx);
-void fn_1_D4C8(int arg0, int arg1);
-void fn_1_DACC(int arg0, int arg1);
+void fn_1_D4C8(HU3D_MODEL *modelP, MBPARTICLE *particleP, Mtx mtx);
+void fn_1_DACC(HU3D_MODEL *modelP, MBPARTICLE *particleP, Mtx mtx);
 void fn_1_E004(BOOL startF);
 void fn_1_E104(void);
 void fn_1_E224(void);
