@@ -812,6 +812,12 @@ config.libs = [
         },
     ),
     Rel(
+        "w02Dll",
+        objects={
+            Object(NonMatching, "REL/w02Dll/w02.c"),
+        },
+    ),
+    Rel(
         "mdpartydll",
         objects={
             Object(NonMatching, "REL/mdpartydll/mdparty.c"),
