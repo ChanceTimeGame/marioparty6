@@ -7,7 +7,7 @@ by hand.
 *bytes*: size of the original function. Functions at 0% either have no C yet or have C whose
 shape differs from the original (functions merged or split, wrong inlining).
 
-**Summary:** 3,365 functions short of 100%: 47 at 95% or better, 35 at 80-95%, 20 below 80%, 3,263 at 0%; in 206 units.
+**Summary:** 3,590 functions short of 100%: 50 at 95% or better, 36 at 80-95%, 23 below 80%, 3,481 at 0%; in 210 units.
 
 ## Started, not matching yet
 
@@ -21,15 +21,18 @@ order or one wrong type.
 | 99.57% | `fn_1_E234` | `w01Dll/REL/w01Dll/w01` | 2,764 |
 | 99.52% | `MgCallBattleExec` | `main/board/mgcall` | 3,312 |
 | 99.35% | `_BodyMeshCol` | `main/game/colman` | 5,520 |
+| 99.31% | `fn_1_2718` | `w03Dll/REL/w03Dll/w03` | 12,776 |
 | 99.29% | `fn_1_10CB8` | `w01Dll/REL/w01Dll/w01` | 3,932 |
 | 99.29% | `fn_1_8C9C` | `w02Dll/REL/w02Dll/w02` | 6,168 |
 | 99.25% | `mbev_CapKillerMove` | `main/board/capmove` | 6,368 |
 | 99.17% | `DiceNumObjBendOMExec` | `main/board/dice` | 968 |
 | 98.84% | `PlayerTurn` | `main/board/player` | 1,380 |
 | 98.73% | `mbAudGuidePlay` | `main/board/audio` | 632 |
+| 98.73% | `fn_1_3380` | `w06Dll/REL/w06Dll/w06` | 5,676 |
 | 98.61% | `_BodyMeshCylCol` | `main/game/colman` | 4,608 |
 | 98.59% | `MgRouletteExec` | `main/board/mgcall` | 3,412 |
 | 98.54% | `MdPartyHostWalkIn` | `mdpartydll/REL/mdpartydll/mdparty` | 824 |
+| 98.48% | `fn_1_F4` | `w03Dll/REL/w03Dll/w03` | 5,788 |
 | 98.33% | `MdPartyMainSeq` | `mdpartydll/REL/mdpartydll/mdparty` | 2,396 |
 | 98.21% | `MasuDraw` | `main/board/masu` | 2,900 |
 | 98.01% | `MdPartyComSelMain` | `mdpartydll/REL/mdpartydll/mdparty` | 3,816 |
@@ -97,6 +100,7 @@ order or one wrong type.
 | 84.97% | `fn_1_147DC` | `w01Dll/REL/w01Dll/w01` | 692 |
 | 84.92% | `fn_1_144C0` | `w01Dll/REL/w01Dll/w01` | 796 |
 | 84.14% | `MdPartyPlayerJumpUpdate` | `mdpartydll/REL/mdpartydll/mdparty` | 1,412 |
+| 82.95% | `fn_1_5900` | `w03Dll/REL/w03Dll/w03` | 10,324 |
 | 81.88% | `mbMathDistScale` | `main/board/math` | 596 |
 | 79.46% | `GetBiriQEffectRadius` | `main/board/player` | 1,032 |
 | 79.12% | `ObjectCullHook` | `main/board/math` | 728 |
@@ -104,16 +108,19 @@ order or one wrong type.
 | 75.40% | `fn_1_523C` | `resultDll/REL/resultDll/team` | 3,772 |
 | 74.51% | `mbCapListRead` | `main/board/capsule` | 408 |
 | 74.26% | `mbPlayerInit` | `main/board/player` | 2,284 |
+| 74.19% | `fn_1_4CC0` | `w06Dll/REL/w06Dll/w06` | 5,704 |
 | 72.64% | `fn_1_15C8` | `instDll/REL/instDll/inst` | 5,204 |
 | 71.48% | `ev_Shop` | `main/board/shopevent` | 5,876 |
 | 71.14% | `ev_OpeningSingle` | `main/board/opening` | 4,244 |
 | 70.63% | `fn_1_13708` | `w02Dll/REL/w02Dll/w02` | 6,292 |
 | 67.97% | `CapSelectMasuCom` | `main/board/capsule` | 1,536 |
 | 67.67% | `fn_1_E074` | `w02Dll/REL/w02Dll/w02` | 7,744 |
+| 65.81% | `fn_1_8F60` | `w03Dll/REL/w03Dll/w03` | 8,680 |
 | 65.35% | `fn_1_1074` | `resultDll/REL/resultDll/result` | 3,608 |
 | 62.86% | `mbBezierCalcV` | `main/board/math` | 140 |
 | 62.86% | `mbBezierCalcVList` | `main/board/math` | 140 |
 | 62.75% | `mbNormPosto3D` | `main/board/math` | 404 |
+| 58.78% | `fn_1_7100` | `w06Dll/REL/w06Dll/w06` | 8,648 |
 | 55.10% | `MdPartyResume` | `mdpartydll/REL/mdpartydll/mdparty` | 6,432 |
 | 54.72% | `mbHermiteCalcV` | `main/board/math` | 212 |
 | 41.22% | `fn_1_B404` | `resultDll/REL/resultDll/effect` | 468 |
@@ -127,10 +134,12 @@ Every unit with a function short of 100%, largest remaining code first.
 |---|---|--:|--:|--:|
 | `mdpartydll/REL/mdpartydll/mdparty` | (no source yet) | 17 | 315 | 58,188 |
 | `w02Dll/REL/w02Dll/w02` | (no source yet) | 7 | 118 | 37,772 |
+| `w03Dll/REL/w03Dll/w03` | (no source yet) | 4 | 45 | 37,568 |
 | `main/dolphin/thp/THPDec` | (no source yet) | 19 | 19 | 30,016 |
 | `main/board/capspecial` | (no source yet) | 5 | 44 | 23,464 |
 | `main/gssdk_lib/asrpho/rec1600/spi1600` | (no source yet) | 57 | 57 | 22,404 |
 | `main/gssdk_lib/asrpho/common/blocks/nbestdp` | (no source yet) | 25 | 25 | 20,688 |
+| `w06Dll/REL/w06Dll/w06` | (no source yet) | 3 | 57 | 20,028 |
 | `main/board/single` | (no source yet) | 4 | 58 | 13,352 |
 | `main/gssdk_lib/asrpho/common/blocks/flfxblks/dist16` | (no source yet) | 21 | 21 | 11,660 |
 | `main/gssdk_lib/asrpho/rec1600/crsptrch` | (no source yet) | 11 | 11 | 10,332 |
@@ -212,6 +221,8 @@ Every unit with a function short of 100%, largest remaining code first.
 | `resultDll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `w01Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `w02Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `w03Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `w06Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `main/dolphin/os/OSRtc` | (no source yet) | 18 | 18 | 3,068 |
 | `main/gssdk_lib/asrpho/common/blocks/flblocks/window` | (no source yet) | 5 | 5 | 3,068 |
 | `main/dolphin/os/OS` | (no source yet) | 17 | 17 | 2,832 |
