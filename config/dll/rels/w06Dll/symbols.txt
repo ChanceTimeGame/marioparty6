@@ -1,6 +1,6 @@
 _prolog = .text:0x00000000; // type:function size:0x54 scope:global
 _epilog = .text:0x00000054; // type:function size:0x4C scope:global
-fn_1_A0 = .text:0x000000A0; // type:function size:0x54
+ObjectSetup = .text:0x000000A0; // type:function size:0x54
 fn_1_F4 = .text:0x000000F4; // type:function size:0x8A8
 fn_1_99C = .text:0x0000099C; // type:function size:0x134
 fn_1_AD0 = .text:0x00000AD0; // type:function size:0x104
@@ -55,7 +55,7 @@ fn_1_E004 = .text:0x0000E004; // type:function size:0x100
 fn_1_E104 = .text:0x0000E104; // type:function size:0x120
 fn_1_E224 = .text:0x0000E224; // type:function size:0x1C8
 fn_1_E3EC = .text:0x0000E3EC; // type:function size:0x120
-fn_1_E50C = .text:0x0000E50C; // type:function size:0x5C
+__cvt_fp2unsigned = .text:0x0000E50C; // type:function size:0x5C
 __save_fpr = .text:0x0000E568; // type:function size:0x4C scope:global
 _savefpr_14 = .text:0x0000E568; // type:label scope:global
 _savefpr_15 = .text:0x0000E56C; // type:label scope:global

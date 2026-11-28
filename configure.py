@@ -818,6 +818,18 @@ config.libs = [
         },
     ),
     Rel(
+        "w03Dll",
+        objects={
+            Object(NonMatching, "REL/w03Dll/w03.c"),
+        },
+    ),
+    Rel(
+        "w06Dll",
+        objects={
+            Object(NonMatching, "REL/w06Dll/w06.c"),
+        },
+    ),
+    Rel(
         "mdpartydll",
         objects={
             Object(NonMatching, "REL/mdpartydll/mdparty.c"),

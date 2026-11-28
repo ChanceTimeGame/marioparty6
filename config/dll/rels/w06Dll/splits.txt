@@ -5,3 +5,13 @@ Sections:
 	.rodata     type:rodata align:8
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/w06Dll/w06.c:
+	.text       start:0x00000000 end:0x0000E50C
+	.rodata     start:0x00000000 end:0x00000280
+	.data       start:0x00000000 end:0x00000820
+	.bss        start:0x00000000 end:0x000004B6
+
+REL/runtime.c:
+	.text       start:0x0000E50C end:0x0000EF50
+	.rodata     start:0x00000280 end:0x00000298
