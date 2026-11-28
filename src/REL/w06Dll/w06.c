@@ -536,6 +536,53 @@ HSF_OBJECT *fn_1_144C(HU3D_MODEL *modelP, char *name)
     return fn_1_1494(modelP, name, hsf->root);
 }
 
+HSF_OBJECT *fn_1_1494(HU3D_MODEL *modelP, char *name, HSF_OBJECT *obj)
+{
+    int i;
+    HSF_OBJECT *meshObj;
+    HSF_OBJECT *replicaObj;
+    HSF_OBJECT *ret;
+
+    switch (obj->type) {
+        case HSF_OBJ_NULL1:
+        case HSF_OBJ_MESH:
+        case HSF_OBJ_ROOT:
+        case HSF_OBJ_JOINT:
+        case HSF_OBJ_NULL2:
+        case HSF_OBJ_NULL3:
+        case HSF_OBJ_MAP:
+        {
+            meshObj = obj;
+            if (!strcmp(name, meshObj->name)) {
+                return meshObj;
+            }
+            for (i = 0; i < meshObj->mesh.childNum; i++) {
+                ret = fn_1_1494(modelP, name, meshObj->mesh.child[i]);
+                if (ret) {
+                    return ret;
+                }
+            }
+        }
+            break;
+
+        case HSF_OBJ_REPLICA:
+        {
+            replicaObj = obj;
+            if (!strcmp(name, replicaObj->name)) {
+                return replicaObj;
+            }
+            for (i = 0; i < replicaObj->mesh.childNum; i++) {
+                ret = fn_1_1494(modelP, name, replicaObj->mesh.child[i]);
+                if (ret) {
+                    return ret;
+                }
+            }
+        }
+            break;
+    }
+    return NULL;
+}
+
 /* @@PART2@@ */
 /* @@PART3@@ */
 /* @@PART4@@ */
