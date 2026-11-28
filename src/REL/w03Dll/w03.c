@@ -289,7 +289,7 @@ void fn_1_F4(void)
     int boardNo;
     int i;
     int j;
-    MBOBJID objId;
+    int objId;
     HSF_OBJECT *obj;
     int masuId;
     HuVecF pos;

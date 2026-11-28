@@ -28,7 +28,7 @@ static inline BOOL mbTimeDayCheck(void)
 typedef struct W03BoardWork_s {
     /* 0x00 */ u8 unk0;
     /* 0x01 */ u8 unk1;
-    /* 0x02 */ s16 unk2;
+    /* 0x02 */ u16 unk2;
     /* 0x04 */ u8 unk4[3];
     /* 0x07 */ u8 unk7;
 } W03_BOARDWORK;
