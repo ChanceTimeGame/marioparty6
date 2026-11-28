@@ -773,6 +773,27 @@ u16 fn_1_2490(int playerNo)
 
 void fn_1_24C4(int playerNo)
 {
+    float maxTime;
+    float t;
+    int i;
+    HuVecF pos;
+
+    maxTime = 24.0f;
+    mbObjPosGet(lbl_1_bss_4D4.unkA4, &pos);
+    mbObjMotionShiftSet(lbl_1_bss_4D4.unkA4, 23, 0.0f, 8.0f, 0);
+    for (i = 0; i < maxTime; i++) {
+        t = i / maxTime;
+        mbObjPosSet(lbl_1_bss_4D4.unkA4, pos.x, pos.y + 100.0 * mbSinDeg(90.0f * t), pos.z);
+        HuPrcVSleep();
+    }
+    mbDiceObjHit(-1);
+    for (i = 0; i < 1.0f + maxTime; i++) {
+        t = i / maxTime;
+        mbObjPosSet(lbl_1_bss_4D4.unkA4, pos.x, pos.y + 100.0 * mbCosDeg(90.0f * t), pos.z);
+        HuPrcVSleep();
+    }
+    HuPrcSleep(60);
+    mbObjMotionShiftSet(lbl_1_bss_4D4.unkA4, 1, 0.0f, 8.0f, 0x40000001);
 }
 
 /* @@PART2@@ */
