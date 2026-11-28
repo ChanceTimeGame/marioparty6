@@ -131,7 +131,17 @@ struct W02Effect_s {
     /* 0x4C */ W02_EFFHOOK hook;
     /* 0x50 */ HuVec2f *gridSt;
     /* 0x54 */ HuVecF *basePos;
-};
+    /* 0x58 */ HU3D_MODEL *hookMdlP;
+}; /* size 0x5C */
+
+#define W02_EFF_ATTR_COUNTER_RESET (1 << 0)
+#define W02_EFF_ATTR_COUNTER_UPDATE (1 << 1)
+#define W02_EFF_DISPATTR_ZBUF_OFF (1 << 0)
+#define W02_EFF_DISPATTR_NOANIM (1 << 1)
+#define W02_EFF_DISPATTR_CAMERA_ROT (1 << 2)
+#define W02_EFF_DISPATTR_ROT3D (1 << 3)
+#define W02_EFF_DISPATTR_ST_DONE (1 << 4)
+#define W02_EFF_DISPATTR_CULL_OFF (1 << 5)
 
 /* Parts 2/3: a moving row of spaces (work->row[], 5 of them; part 3's layout) */
 typedef struct W02Row_s {
@@ -205,6 +215,35 @@ typedef struct W02Blow_s {
     /* 0x30 */ s32 motId[3];
 } W02_BLOW; /* size 0x3C */
 
+/* Part 3: fn_1_7A4C's jump (an OMOBJ's data) */
+typedef struct W02Jump_s {
+    /* 0x00 */ s32 playerNo;
+    /* 0x04 */ s32 masuId;
+    /* 0x08 */ s32 time;
+    /* 0x0C */ s32 maxTime;
+    /* 0x10 */ float rotY;
+    /* 0x14 */ float height;
+    /* 0x18 */ s32 noSpinF;
+    /* 0x1C */ HuVecF start;
+    /* 0x28 */ HuVecF end;
+} W02_JUMP; /* size 0x34 */
+
+/* Part 3: fn_1_838C's 64 coins (lbl_1_bss_10's data) */
+typedef struct W02Coin_s {
+    /* 0x00 */ s32 activeF;
+    /* 0x04 */ s32 coinId;
+    /* 0x08 */ s32 mode;
+    /* 0x0C */ s32 time;
+    /* 0x10 */ s32 maxTime;
+    /* 0x14 */ s32 playerNo;
+    /* 0x18 */ float rotSpeed;
+    /* 0x1C */ HuVecF pos;
+    /* 0x28 */ HuVecF rot;
+    /* 0x34 */ HuVecF vel;
+    /* 0x40 */ HuVecF start;
+    /* 0x4C */ HuVecF end;
+} W02_COIN; /* size 0x58 */
+
 /* lbl_1_bss_8: the board's work block (HuMemDirectMallocNum 0x1384, cleared). Fields are named
    by offset until their part names them; 0x3D8..0x1184 are five 0x2BC blocks. */
 typedef struct W02Work_s {
@@ -216,7 +255,8 @@ typedef struct W02Work_s {
     /* 0x0358 */ W02_HOOKMASU hookMasu[32];
     /* 0x03D8 */ W02_ROW row[5];
     /* 0x1184 */ s32 unk1184;
-    /* 0x1188 */ s32 unk1188[5];
+    /* 0x1188 */ s32 unk1188;
+    /* 0x118C */ s32 effModelId[4]; /* part 3 (fn_1_762C) */
     /* 0x119C */ s32 coinNum; /* coins row 3 pays out (part 2) */
     /* 0x11A0 */ W02_ITEM11A0 unk11A0[3];
     /* 0x11C4 */ s32 unk11C4; /* unk11A0 count */
@@ -295,10 +335,10 @@ extern W02_WORK *lbl_1_bss_8;
 extern OMOBJ *lbl_1_bss_C;
 extern OMOBJ *lbl_1_bss_10;
 extern s16 lbl_1_bss_14;
-extern void *lbl_1_bss_18[5];
+extern HUPROCESS *lbl_1_bss_18[5];
 extern s32 lbl_1_bss_2C[4];
 extern s32 lbl_1_bss_3C[4];
-extern s32 lbl_1_bss_4C[4];
+extern OMOBJ *lbl_1_bss_4C[4];
 extern MBOBJID lbl_1_bss_5C;
 
 /* Part 1 */

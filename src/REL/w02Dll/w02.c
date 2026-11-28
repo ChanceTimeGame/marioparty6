@@ -51,10 +51,10 @@ extern const VoidFunc _dtors[];
 
 /* .bss is laid out in reverse definition order */
 MBOBJID lbl_1_bss_5C;
-s32 lbl_1_bss_4C[4];
+OMOBJ *lbl_1_bss_4C[4];
 s32 lbl_1_bss_3C[4];
 s32 lbl_1_bss_2C[4];
-void *lbl_1_bss_18[5];
+HUPROCESS *lbl_1_bss_18[5];
 s16 lbl_1_bss_14;
 OMOBJ *lbl_1_bss_10;
 OMOBJ *lbl_1_bss_C;
