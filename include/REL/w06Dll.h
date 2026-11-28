@@ -125,7 +125,7 @@ int fn_1_1280(int playerNo, s16 masuId);
 int fn_1_135C(void);
 int fn_1_1364(int playerNo, s16 masuId);
 int fn_1_1398(int playerNo, s16 masuId);
-int fn_1_1444(s16 masuId, u32 mAttr, s16 *linkTbl, int hookF);
+int fn_1_1444(void);
 HSF_OBJECT *fn_1_144C(HU3D_MODEL *modelP, char *name);
 HSF_OBJECT *fn_1_1494(HU3D_MODEL *modelP, char *name, HSF_OBJECT *obj);
 void fn_1_1CDC(void);
