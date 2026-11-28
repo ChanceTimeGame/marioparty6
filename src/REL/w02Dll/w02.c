@@ -1,8 +1,15 @@
 /* @@HEAD@@ */
+/* Retail calls these with other types than the board headers declare: hide the header
+   prototypes while including, then redeclare (part 2: colours by value; parts 3/6: results
+   used without extsh) */
+#define mbPlayerMetalColorSet mbPlayerMetalColorSet_ptr
+#define mbMasuFind_TypeStepGet mbMasuFind_TypeStepGet_s16
+#define mbPlayerMotionGet mbPlayerMotionGet_s16
 #include "REL/w02Dll.h"
 #include "game/audio.h"
 #include "game/charman.h"
 #include "game/data.h"
+#include "game/frand.h"
 #include "game/gamework.h"
 #include "game/main.h"
 #include "game/memory.h"
@@ -13,6 +20,8 @@
 #include "game/board/camera.h"
 #include "game/board/capevent.h"
 #include "game/board/capsule.h"
+#include "game/board/coin.h"
+#include "game/board/comchoice.h"
 #include "game/board/exit.h"
 #include "game/board/guide.h"
 #include "game/board/math.h"
@@ -23,6 +32,12 @@
 #include "game/board/telop.h"
 #include "game/board/window.h"
 #include "game/board/wipe.h"
+#undef mbPlayerMetalColorSet
+#undef mbMasuFind_TypeStepGet
+#undef mbPlayerMotionGet
+void mbPlayerMetalColorSet(GXColor shadow, GXColor hilite);
+int mbMasuFind_TypeStepGet(s16 id, s16 type);
+int mbPlayerMotionGet(int playerNo);
 #include "string.h"
 #include "math.h"
 
@@ -125,6 +140,57 @@ static inline MBOBJID W02MapObjGet(void)
 {
     return lbl_1_bss_5C;
 }
+
+static inline void W02Free(void *ptr)
+{
+    HuMemDirectFree(ptr);
+}
+
+static inline float W02SinDeg(float deg)
+{
+    return mbSinDeg(deg);
+}
+
+static inline float W02CosDeg(float deg)
+{
+    return mbCosDeg(deg);
+}
+
+/* Copies through float registers (a plain struct assignment copies words) */
+static inline void W02VecCopy(HuVecF *dst, HuVecF *src)
+{
+    float x = src->x;
+    float y = src->y;
+    float z = src->z;
+    dst->x = x;
+    dst->y = y;
+    dst->z = z;
+}
+
+/* MSL's sqrtf with plain constants (0.5 and 3.0 sit in this unit's .rodata pool) */
+static inline float W02Sqrtf(float x)
+{
+    const double _half = .5;
+    const double _three = 3.0;
+    volatile float y;
+    if(x > 0.0f) {
+        double guess = __frsqrte((double)x);
+        guess = _half*guess*(_three-guess*guess*x);
+        guess = _half*guess*(_three-guess*guess*x);
+        guess = _half*guess*(_three-guess*guess*x);
+        y = (float)(x*guess);
+        return y;
+    }
+    return x;
+}
+
+static inline void W02ThrowEffCreate(HuVecF pos, HuVecF rot)
+{
+    fn_1_17894(&pos, &rot, 16);
+}
+
+/* Retail calls sprintf unprototyped (no crclr before the call) */
+int sprintf();
 
 /* Later .data (string literals, local initialisers, tables) is defined with the function that
    uses it first: CodeWarrior emits it in function order. */

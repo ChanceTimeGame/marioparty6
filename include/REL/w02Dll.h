@@ -66,7 +66,8 @@ typedef struct W02Fx1218_s {
 /* Part 7: star throw (W02_WORK.unk12B4 points into an array of these) */
 typedef struct W02StarThrow_s {
     /* 0x00 */ int doneF;
-    /* 0x04 */ u8 unk04[8];
+    /* 0x04 */ int playerNo;
+    /* 0x08 */ int masuId;
     /* 0x0C */ int maxTime;
     /* 0x10 */ HuVecF start;
     /* 0x1C */ HuVecF pos;
@@ -75,19 +76,148 @@ typedef struct W02StarThrow_s {
     /* 0x40 */ HuVecF chaseEnd;
 } W02_STARTHROW; /* size 0x4C */
 
+/* Part 2: the hook objects of the rotating map (work->hook[], "ghook00".."ghook13") */
+typedef struct W02HookObj_s {
+    /* 0x00 */ Mtx mtx;
+    /* 0x30 */ HuVecF pos;
+} W02_HOOKOBJ; /* size 0x3C */
+
+/* Part 2: a space that rides a hook (work->hookMasu[]) */
+typedef struct W02HookMasu_s {
+    /* 0x00 */ s16 masuId;
+    /* 0x02 */ s16 hookNo;
+} W02_HOOKMASU;
+
+/* Part 7: the board's particle model (Hu3DData[].hookData of fn_1_15E30's model) */
+typedef struct W02EffData_s {
+    /* 0x00 */ s16 time;
+    /* 0x02 */ s16 maxTime;
+    /* 0x04 */ u8 unk04[4];
+    /* 0x08 */ HuVecF vel;
+    /* 0x14 */ u8 unk14[8];
+    /* 0x1C */ float rotSpeed;
+    /* 0x20 */ u8 unk20[0xC];
+    /* 0x2C */ float animTime;
+    /* 0x30 */ float animSpeed;
+    /* 0x34 */ float scale;
+    /* 0x38 */ HuVecF pos;
+    /* 0x44 */ HuVecF rot;
+    /* 0x50 */ GXColor color;
+    /* 0x54 */ int no;
+} W02_EFFDATA; /* size 0x58 */
+
+typedef struct W02Effect_s W02_EFFECT;
+typedef void (*W02_EFFHOOK)(HU3D_MODEL *modelP, W02_EFFECT *effP, Mtx *mtx);
+
+struct W02Effect_s {
+    /* 0x00 */ s16 mode;
+    /* 0x02 */ s16 time;
+    /* 0x04 */ u8 unk04[0x1C];
+    /* 0x20 */ u8 blendMode;
+    /* 0x21 */ u8 attr;
+    /* 0x22 */ u8 dispAttr;
+    /* 0x23 */ u8 unk23;
+    /* 0x24 */ s16 unk24;
+    /* 0x26 */ s16 num;
+    /* 0x28 */ u32 count;
+    /* 0x2C */ u32 prevCounter;
+    /* 0x30 */ u32 prevCount;
+    /* 0x34 */ u32 dlSize;
+    /* 0x38 */ ANIMDATA *anim;
+    /* 0x3C */ W02_EFFDATA *data;
+    /* 0x40 */ HuVecF *vertex;
+    /* 0x44 */ HuVec2f *st;
+    /* 0x48 */ void *dl;
+    /* 0x4C */ W02_EFFHOOK hook;
+    /* 0x50 */ HuVec2f *gridSt;
+    /* 0x54 */ HuVecF *basePos;
+};
+
+/* Parts 2/3: a moving row of spaces (work->row[], 5 of them; part 3's layout) */
+typedef struct W02Row_s {
+    /* 0x000 */ s32 objId;
+    /* 0x004 */ s32 modelId;
+    /* 0x008 */ s32 masuNum;
+    /* 0x00C */ s32 effNum;
+    /* 0x010 */ float len;
+    /* 0x014 */ float ofs; /* distance moved, 0 to len */
+    /* 0x018 */ HuVecF start;
+    /* 0x024 */ HuVecF end;
+    /* 0x030 */ HuVecF endPos; /* where a rider gets off */
+    /* 0x03C */ HuVecF pos[32];
+    /* 0x1BC */ s32 masuId[32];
+    /* 0x23C */ s32 type[32];
+} W02_ROW; /* size 0x2BC */
+
+/* Parts 5, 6: work->fly (32) and work->coin, fn_1_10D20 sets one up */
+typedef struct W02Fly_s {
+    /* 0x00 */ s32 objId;
+    /* 0x04 */ s32 no;
+    /* 0x08 */ s32 time;
+    /* 0x0C */ s32 maxTime;
+    /* 0x10 */ s32 delay;
+    /* 0x14 */ s32 trailF;
+    /* 0x18 */ s32 activeF;
+    /* 0x1C */ HuVecF pos;
+    /* 0x28 */ HuVecF prevPos;
+    /* 0x34 */ HuVecF rot;
+    /* 0x40 */ HuVecF hist[4];
+    /* 0x70 */ HuVecF start;
+    /* 0x7C */ HuVecF ctrl;
+    /* 0x88 */ HuVecF end;
+    /* 0x94 */ float angle;
+    /* 0x98 */ float angleAccel;
+    /* 0x9C */ float swayScale;
+    /* 0xA0 */ float radius;
+    /* 0xA4 */ float angleSpeed;
+} W02_FLY; /* size 0xA8 */
+
+/* Part 6: one particle of the REL particle model (fn_1_15E30), 0x58 each */
+typedef struct W02ParticleData_s {
+    /* 0x00 */ s16 alphaMax;
+    /* 0x02 */ s16 alphaSpeed;
+    /* 0x04 */ u8 unk04[0x30];
+    /* 0x34 */ float scale;
+    /* 0x38 */ HuVecF pos;
+    /* 0x44 */ HuVecF rot;
+    /* 0x50 */ GXColor color;
+    /* 0x54 */ s32 animNo;
+} W02_PARTICLEDATA; /* size 0x58 */
+
+/* Part 6: Hu3DData[fn_1_15E30 model].hookData (part 7 owns the full layout) */
+typedef struct W02Particle_s {
+    /* 0x00 */ u8 unk00[0x22];
+    /* 0x22 */ u8 attr;
+    /* 0x23 */ u8 unk23[0x19];
+    /* 0x3C */ W02_PARTICLEDATA *data;
+} W02_PARTICLE;
+
+/* Part 6: obj->data of fn_1_12AC8 / fn_1_12CB8 (a player blown back and returned) */
+typedef struct W02Blow_s {
+    /* 0x00 */ s32 playerNo;
+    /* 0x04 */ s32 masuId;
+    /* 0x08 */ s32 mode;
+    /* 0x0C */ s32 time;
+    /* 0x10 */ s32 maxTime;
+    /* 0x14 */ float dist;
+    /* 0x18 */ HuVecF start;
+    /* 0x24 */ HuVecF end;
+    /* 0x30 */ s32 motId[3];
+} W02_BLOW; /* size 0x3C */
+
 /* lbl_1_bss_8: the board's work block (HuMemDirectMallocNum 0x1384, cleared). Fields are named
    by offset until their part names them; 0x3D8..0x1184 are five 0x2BC blocks. */
 typedef struct W02Work_s {
-    /* 0x0000 */ s32 unk0;
-    /* 0x0004 */ s32 unk4;
-    /* 0x0008 */ s32 unk8;
-    /* 0x000C */ s32 unkC;
-    /* 0x0010 */ u8 unk10[0x348];
-    /* 0x0358 */ u8 unk358[0x80];
-    /* 0x03D8 */ u8 unk3D8[5][0x2BC];
+    /* 0x0000 */ s32 mapObjId; /* MBOBJID, the rotating map (part 2) */
+    /* 0x0004 */ s32 mapObjId2; /* MBOBJID (part 2) */
+    /* 0x0008 */ s32 hookMasuNum;
+    /* 0x000C */ s32 rotateF; /* fn_1_4020 running */
+    /* 0x0010 */ W02_HOOKOBJ hook[14];
+    /* 0x0358 */ W02_HOOKMASU hookMasu[32];
+    /* 0x03D8 */ W02_ROW row[5];
     /* 0x1184 */ s32 unk1184;
     /* 0x1188 */ s32 unk1188[5];
-    /* 0x119C */ s32 unk119C;
+    /* 0x119C */ s32 coinNum; /* coins row 3 pays out (part 2) */
     /* 0x11A0 */ W02_ITEM11A0 unk11A0[3];
     /* 0x11C4 */ s32 unk11C4; /* unk11A0 count */
     /* 0x11C8 */ s32 unk11C8;
@@ -119,28 +249,24 @@ typedef struct W02Work_s {
     /* 0x1248 */ s32 unk1248;
     /* 0x124C */ s32 unk124C;
     /* 0x1250 */ s32 unk1250;
-    /* 0x1254 */ s32 unk1254;
-    /* 0x1258 */ float unk1258;
-    /* 0x125C */ s32 unk125C;
-    /* 0x1260 */ s32 unk1260;
-    /* 0x1264 */ float unk1264;
-    /* 0x1268 */ s32 unk1268;
-    /* 0x126C */ s32 unk126C;
-    /* 0x1270 */ s32 unk1270;
-    /* 0x1274 */ s32 unk1274;
-    /* 0x1278 */ s32 unk1278;
-    /* 0x127C */ s32 unk127C;
-    /* 0x1280 */ s32 unk1280;
+    /* 0x1254 */ HuVecF unk1254; /* fly start (part 6: fn_1_112B4) */
+    /* 0x1260 */ HuVecF unk1260; /* fly end */
+    /* 0x126C */ OMOBJ *flyObj; /* part 6: 32 flying objects */
+    /* 0x1270 */ W02_FLY *fly;
+    /* 0x1274 */ BOOL flyInitF;
+    /* 0x1278 */ OMOBJ *coinObj; /* part 6: 32 flying coins */
+    /* 0x127C */ W02_FLY *coin;
+    /* 0x1280 */ BOOL coinInitF;
     /* 0x1284 */ s32 unk1284;
     /* 0x1288 */ s32 unk1288;
     /* 0x128C */ s32 unk128C;
-    /* 0x1290 */ s32 unk1290;
-    /* 0x1294 */ s32 unk1294;
+    /* 0x1290 */ OMOBJ *unk1290; /* part 6: 256 particle trails */
+    /* 0x1294 */ W02_FLY *unk1294;
     /* 0x1298 */ ANIMDATA *unk1298;
-    /* 0x129C */ s32 unk129C;
+    /* 0x129C */ s32 unk129C; /* HU3D_MODELID */
     /* 0x12A0 */ float unk12A0;
-    /* 0x12A4 */ s32 unk12A4;
-    /* 0x12A8 */ s32 unk12A8;
+    /* 0x12A4 */ s32 unk12A4; /* MBOBJID (part 6: fn_1_135B0) */
+    /* 0x12A8 */ s32 unk12A8; /* MBOBJID, hooked to unk12A4's "cpmac" */
     /* 0x12AC */ s32 unk12AC;
     /* 0x12B0 */ s32 unk12B0;
     /* 0x12B4 */ W02_STARTHROW *unk12B4; /* &W02_STARTHROW[unk12B0] (part 7) */
@@ -256,9 +382,11 @@ void fn_1_FF6C(HuVecF *pos);
 void fn_1_10034(OMOBJ *obj);
 void fn_1_100A8(int playerNo, int time, int otherNo);
 void fn_1_10954(void);
+void fn_1_10D20(W02_FLY *fly, HuVecF *pos, float time, float scale);
 int fn_1_10AC0(HuVecF *pos, int type);
 void fn_1_1119C(OMOBJ *obj);
 int fn_1_117E8(void);
+void fn_1_112B4(W02_FLY *fly);
 void fn_1_11868(void);
 void fn_1_11904(void);
 void fn_1_11A54(OMOBJ *obj);
