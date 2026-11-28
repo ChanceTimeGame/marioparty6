@@ -310,7 +310,7 @@ void fn_1_F4(void)
     if (mbSaveNewF) {
         lbl_1_bss_4D0->unk0 = 0;
         lbl_1_bss_4D0->unk2 = 0;
-        lbl_1_bss_4D0->starPrice = 20;
+        lbl_1_bss_4D0->unk7 = 20;
         for (i = 0; i < 3; i++) {
             lbl_1_bss_4D0->unk4[i] = 0;
         }
@@ -746,8 +746,8 @@ void fn_1_1F20(void)
             HuPrcVSleep();
         }
         i = mbDiceResultGet(-1) - 1;
-        lbl_1_bss_4D0->starPrice = lbl_1_data_620[i];
-        sprintf(buf, "%d", lbl_1_bss_4D0->starPrice);
+        lbl_1_bss_4D0->unk7 = lbl_1_data_620[i];
+        sprintf(buf, "%d", lbl_1_bss_4D0->unk7);
         mbAudGuidePlay(0x3B6);
         mbGuideMotionShiftSet(guide, 12, TRUE);
         winId = mbWinCreate(2, 0x310042, 7);
