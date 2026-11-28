@@ -24,13 +24,25 @@ static inline BOOL mbTimeDayCheck(void)
 #define W03_DIR (mbTimeDayCheck() ? DATA_w03 : DATA_w03n)
 #define W03_DATANUM(file) (W03_DIR | (file))
 
+/* GWTeamGet must be an inline function (a macro adds a clrlwi) */
+static inline BOOL GWTeamGet(void)
+{
+    return GwSystem.tagF;
+}
+
+/* lbl_1_bss_468: part 3's lifts */
+typedef struct W03Lift_s {
+    /* 0x00 */ HuVecF pos;
+    /* 0x0C */ float angle;
+} W03_LIFT;
+
 /* lbl_1_bss_4D0: &GwSystem.boardWork */
 typedef struct W03BoardWork_s {
     /* 0x00 */ u8 unk0;
     /* 0x01 */ u8 unk1;
     /* 0x02 */ u16 unk2;
     /* 0x04 */ u8 unk4[3];
-    /* 0x07 */ u8 unk7;
+    /* 0x07 */ u8 starPrice; /* part 6; fn_1_1F20 sets it from the dice */
 } W03_BOARDWORK;
 
 /* lbl_1_bss_4D4: the board's objects (model ids kept as s32) */
@@ -91,7 +103,7 @@ extern s32 lbl_1_bss_8;
 extern s32 lbl_1_bss_C;
 extern W03_BSS10 lbl_1_bss_10[16];
 extern s32 lbl_1_bss_450[6];
-extern u8 lbl_1_bss_468[0x60];
+extern W03_LIFT lbl_1_bss_468[6];
 extern W03_SKIP lbl_1_bss_4C8;
 extern W03_BOARDWORK *lbl_1_bss_4D0;
 extern W03_WORK lbl_1_bss_4D4;

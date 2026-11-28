@@ -5,12 +5,15 @@
 #define mbPlayerMetalColorSet mbPlayerMetalColorSet_ptr
 #define mbMasuFind_TypeStepGet mbMasuFind_TypeStepGet_s16
 #define mbPlayerMotionGet mbPlayerMotionGet_s16
+#define Hu3D3Dto2D Hu3D3Dto2D_proto
 #include "REL/w03Dll.h"
 #include "game/audio.h"
 #include "game/charman.h"
 #include "game/data.h"
 #include "game/esprite.h"
 #include "game/frand.h"
+#include "game/gamemes.h"
+#include "game/hsfex.h"
 #include "game/gamework.h"
 #include "game/main.h"
 #include "game/memory.h"
@@ -30,6 +33,7 @@
 #include "game/board/opening.h"
 #include "game/board/scroll.h"
 #include "game/board/shopevent.h"
+#include "game/board/status.h"
 #include "game/board/star.h"
 #include "game/board/telop.h"
 #include "game/board/window.h"
@@ -37,9 +41,12 @@
 #undef mbPlayerMetalColorSet
 #undef mbMasuFind_TypeStepGet
 #undef mbPlayerMotionGet
+#undef Hu3D3Dto2D
 void mbPlayerMetalColorSet(GXColor shadow, GXColor hilite);
 int mbMasuFind_TypeStepGet(s16 id, s16 type);
 int mbPlayerMotionGet(int playerNo);
+/* part 4: retail calls it unprototyped (dead result copies after the call) */
+int Hu3D3Dto2D();
 #include "string.h"
 #include "math.h"
 
@@ -56,7 +63,7 @@ MBOBJID lbl_1_bss_5C4;
 W03_WORK lbl_1_bss_4D4;
 W03_BOARDWORK *lbl_1_bss_4D0;
 W03_SKIP lbl_1_bss_4C8;
-u8 lbl_1_bss_468[0x60];
+W03_LIFT lbl_1_bss_468[6];
 s32 lbl_1_bss_450[6];
 W03_BSS10 lbl_1_bss_10[16];
 s32 lbl_1_bss_C;
@@ -303,7 +310,7 @@ void fn_1_F4(void)
     if (mbSaveNewF) {
         lbl_1_bss_4D0->unk0 = 0;
         lbl_1_bss_4D0->unk2 = 0;
-        lbl_1_bss_4D0->unk7 = 20;
+        lbl_1_bss_4D0->starPrice = 20;
         for (i = 0; i < 3; i++) {
             lbl_1_bss_4D0->unk4[i] = 0;
         }
@@ -739,8 +746,8 @@ void fn_1_1F20(void)
             HuPrcVSleep();
         }
         i = mbDiceResultGet(-1) - 1;
-        lbl_1_bss_4D0->unk7 = lbl_1_data_620[i];
-        sprintf(buf, "%d", lbl_1_bss_4D0->unk7);
+        lbl_1_bss_4D0->starPrice = lbl_1_data_620[i];
+        sprintf(buf, "%d", lbl_1_bss_4D0->starPrice);
         mbAudGuidePlay(0x3B6);
         mbGuideMotionShiftSet(guide, 12, TRUE);
         winId = mbWinCreate(2, 0x310042, 7);
