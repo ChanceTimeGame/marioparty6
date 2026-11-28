@@ -7,7 +7,7 @@ by hand.
 *bytes*: size of the original function. Functions at 0% either have no C yet or have C whose
 shape differs from the original (functions merged or split, wrong inlining).
 
-**Summary:** 3,249 functions short of 100%: 45 at 95% or better, 32 at 80-95%, 18 below 80%, 3,154 at 0%; in 204 units.
+**Summary:** 3,365 functions short of 100%: 47 at 95% or better, 35 at 80-95%, 20 below 80%, 3,263 at 0%; in 206 units.
 
 ## Started, not matching yet
 
@@ -22,6 +22,7 @@ order or one wrong type.
 | 99.52% | `MgCallBattleExec` | `main/board/mgcall` | 3,312 |
 | 99.35% | `_BodyMeshCol` | `main/game/colman` | 5,520 |
 | 99.29% | `fn_1_10CB8` | `w01Dll/REL/w01Dll/w01` | 3,932 |
+| 99.29% | `fn_1_8C9C` | `w02Dll/REL/w02Dll/w02` | 6,168 |
 | 99.25% | `mbev_CapKillerMove` | `main/board/capmove` | 6,368 |
 | 99.17% | `DiceNumObjBendOMExec` | `main/board/dice` | 968 |
 | 98.84% | `PlayerTurn` | `main/board/player` | 1,380 |
@@ -51,6 +52,7 @@ order or one wrong type.
 | 96.10% | `ev_DiceZoromeCoin` | `main/board/dice` | 820 |
 | 96.04% | `StarChangeExec` | `main/board/snpc` | 404 |
 | 95.88% | `Last5RouletteCreate` | `main/board/last5` | 680 |
+| 95.87% | `fn_1_B570` | `w02Dll/REL/w02Dll/w02` | 7,840 |
 | 95.85% | `ev_DiceZorome` | `main/board/dice` | 868 |
 | 95.62% | `MdPartyPlayerNumSelect` | `mdpartydll/REL/mdpartydll/mdparty` | 3,652 |
 | 95.54% | `ev_SingleMgEnd` | `main/board/single` | 1,792 |
@@ -62,6 +64,7 @@ order or one wrong type.
 | 95.24% | `mbMusBoardFadeOut` | `main/board/audio` | 1,008 |
 | 95.19% | `msmStreamData` | `main/msm/msmstream` | 748 |
 | 94.97% | `MdPartyAllKill` | `mdpartydll/REL/mdpartydll/mdparty` | 1,272 |
+| 94.72% | `fn_1_471C` | `w02Dll/REL/w02Dll/w02` | 2,196 |
 | 94.64% | `Hu3DTevStageTexSet` | `main/game/hsfdraw` | 9,764 |
 | 94.23% | `ev_Branch` | `main/board/branch` | 2,288 |
 | 94.19% | `MdPartyRuleConfirm` | `mdpartydll/REL/mdpartydll/mdparty` | 6,884 |
@@ -83,11 +86,13 @@ order or one wrong type.
 | 89.47% | `ev_CapKettouReturn` | `main/board/capspecial` | 2,692 |
 | 89.02% | `msmSysLoadGroup` | `main/msm/msmsys` | 1,384 |
 | 88.83% | `FileBoxInit` | `fileseldll/REL/fileseldll/saveload` | 2,400 |
+| 87.23% | `fn_1_3CC8` | `w02Dll/REL/w02Dll/w02` | 752 |
 | 86.61% | `ev_CapMiracleCoinTrade` | `main/board/capspecial` | 448 |
 | 86.58% | `MasuFind` | `main/board/masu` | 1,580 |
 | 86.30% | `CapEffTrailOMExec` | `main/board/capsule` | 1,748 |
 | 86.11% | `ConfigPadMain` | `main/board/config` | 2,444 |
 | 85.97% | `ev_SingleKoopaMgEnd` | `main/board/single` | 6,116 |
+| 85.49% | `fn_1_F4` | `w02Dll/REL/w02Dll/w02` | 6,780 |
 | 85.46% | `fn_1_B5D8` | `resultDll/REL/resultDll/effect` | 3,656 |
 | 84.97% | `fn_1_147DC` | `w01Dll/REL/w01Dll/w01` | 692 |
 | 84.92% | `fn_1_144C0` | `w01Dll/REL/w01Dll/w01` | 796 |
@@ -102,7 +107,9 @@ order or one wrong type.
 | 72.64% | `fn_1_15C8` | `instDll/REL/instDll/inst` | 5,204 |
 | 71.48% | `ev_Shop` | `main/board/shopevent` | 5,876 |
 | 71.14% | `ev_OpeningSingle` | `main/board/opening` | 4,244 |
+| 70.63% | `fn_1_13708` | `w02Dll/REL/w02Dll/w02` | 6,292 |
 | 67.97% | `CapSelectMasuCom` | `main/board/capsule` | 1,536 |
+| 67.67% | `fn_1_E074` | `w02Dll/REL/w02Dll/w02` | 7,744 |
 | 65.35% | `fn_1_1074` | `resultDll/REL/resultDll/result` | 3,608 |
 | 62.86% | `mbBezierCalcV` | `main/board/math` | 140 |
 | 62.86% | `mbBezierCalcVList` | `main/board/math` | 140 |
@@ -119,6 +126,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | unit | source | open | functions | open bytes |
 |---|---|--:|--:|--:|
 | `mdpartydll/REL/mdpartydll/mdparty` | (no source yet) | 17 | 315 | 58,188 |
+| `w02Dll/REL/w02Dll/w02` | (no source yet) | 7 | 118 | 37,772 |
 | `main/dolphin/thp/THPDec` | (no source yet) | 19 | 19 | 30,016 |
 | `main/board/capspecial` | (no source yet) | 5 | 44 | 23,464 |
 | `main/gssdk_lib/asrpho/rec1600/spi1600` | (no source yet) | 57 | 57 | 22,404 |
@@ -203,6 +211,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `mdseldll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `resultDll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `w01Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `w02Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `main/dolphin/os/OSRtc` | (no source yet) | 18 | 18 | 3,068 |
 | `main/gssdk_lib/asrpho/common/blocks/flblocks/window` | (no source yet) | 5 | 5 | 3,068 |
 | `main/dolphin/os/OS` | (no source yet) | 17 | 17 | 2,832 |
