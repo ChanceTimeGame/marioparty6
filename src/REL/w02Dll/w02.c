@@ -325,7 +325,7 @@ void fn_1_F4(void)
     if (GwSystem.curTime == 0) {
         mbObjMotionTimeSet(objId, 0.0f);
     } else {
-        mbObjMotionTimeSet(objId, mbObjMotionMaxTimeGet(objId) * 0.5f);
+        mbObjMotionTimeSet(objId, mbObjMotionMaxTimeGet(objId) / 2);
     }
     mbObjMotionSpeedSet(objId, 0.0f);
     objId = mbObjCreate(W02_DATANUM(50), NULL, FALSE);
@@ -373,6 +373,12 @@ void fn_1_F4(void)
 
 void fn_1_1B70(void)
 {
+    if (lbl_1_bss_5C >= 0) {
+        mbObjKill(lbl_1_bss_5C);
+        lbl_1_bss_5C = -1;
+    }
+    mbCapThrowColCreate(-1);
+    lbl_1_bss_0 = NULL;
 }
 
 void fn_1_1BD8(OMOBJ *obj)
@@ -381,14 +387,139 @@ void fn_1_1BD8(OMOBJ *obj)
 
 void fn_1_30F4(void)
 {
+    mbWinCreate(2, 0x30001A, mbGuideSpeakerNoGet());
+    mbWinTopWait();
 }
 
-void fn_1_312C()
+void fn_1_312C(int mapObjId)
 {
+    int objId;
+
+    objId = mbObjCreate(W02_DATANUM(0x11), NULL, TRUE);
+    mbObjAttrSet(objId, 0x40000001);
+    mbObjHookSet(mapObjId, "plhook", objId);
 }
+
+HuVecF lbl_1_data_5BC = { 0.0f, 1652.0f, -2010.0f };
+HuVecF lbl_1_data_5C8 = { 315.0f, 0.0f, 0.0f };
+float lbl_1_data_5D4 = 5000.0f;
+HuVecF lbl_1_data_5D8 = { 0.0f, 1200.0f, -2029.0f };
+HuVecF lbl_1_data_5E4 = { 320.0f, 0.0f, 0.0f };
+float lbl_1_data_5F0 = 1500.0f;
+HuVecF lbl_1_data_5F4 = { 2863.0f, 1289.0f, -2029.0f };
+HuVecF lbl_1_data_600 = { 341.0f, -14.0f, 0.0f };
+float lbl_1_data_60C = 875.0f;
+HuVecF lbl_1_data_610 = { 3663.0f, 789.0f, -2029.0f };
+HuVecF lbl_1_data_61C = { 341.0f, 30.0f, 0.0f };
+float lbl_1_data_628 = 575.0f;
+HuVecF lbl_1_data_62C = { -80.0f, 1285.0f, -1707.0f };
+HuVecF lbl_1_data_638 = { 315.0f, 0.0f, 0.0f };
+float lbl_1_data_644 = 5975.0f;
 
 void fn_1_31D8(void)
 {
+    W02_WORK *work = lbl_1_bss_8;
+    int i;
+    int winId;
+    HuVec2f winPos;
+
+    for (i = 0; i < 4; i++) {
+        mbPlayerDispSet(i, FALSE);
+    }
+    mbCameraCenterSetV(&lbl_1_data_62C);
+    mbCameraRotSetV(&lbl_1_data_638);
+    mbCameraZoomSet(lbl_1_data_644);
+    mbWipeFadeIn();
+    mbTelopTimeChangeCreate();
+    while (mbTelopTimeChangeCheck()) {
+        HuPrcVSleep();
+    }
+    mbWipeFadeOut();
+    HuPrcVSleep();
+    mbCameraCenterSetV(&lbl_1_data_5BC);
+    mbCameraRotSetV(&lbl_1_data_5C8);
+    mbCameraZoomSet(lbl_1_data_5D4);
+    if (!work->unk137C) {
+        mbCameraMovePos(&lbl_1_data_5D8, &lbl_1_data_5E4, NULL, lbl_1_data_5F0, -1.0f, 250);
+    }
+    for (i = 0; i < 4; i++) {
+        mbPlayerDispSet(i, TRUE);
+    }
+    mbWipeFadeIn();
+    winId = mbWinCreateHelp(0x26000C);
+    mbWinPosGet(winId, &winPos);
+    winPos.y = 408.0f;
+    mbWinPosSet(winId, winPos.x, winPos.y);
+    work->unk1380 = 1;
+    fn_1_3FB8();
+    while (fn_1_4470() && !work->unk137C) {
+        fn_1_3754();
+    }
+    for (i = 0; i < 60.0f; i++) {
+        fn_1_3754();
+    }
+    if (!work->unk137C) {
+        mbWipeFadeOut();
+    }
+    mbWipeWait();
+    for (i = 0; i < 4; i++) {
+        mbPlayerRotSet(i, 0.0f, 0.0f, 0.0f);
+    }
+    mbCameraCenterSetV(&lbl_1_data_5F4);
+    mbCameraRotSetV(&lbl_1_data_600);
+    mbCameraZoomSet(lbl_1_data_60C);
+    if (GwSystem.curTime == 0) {
+        mbObjMotionTimeSet(work->unk1210, mbObjMotionMaxTimeGet(work->unk1210) / 2);
+    } else {
+        mbObjMotionTimeSet(work->unk1210, 0.0f);
+    }
+    if (!work->unk137C) {
+        mbCameraMovePos(&lbl_1_data_610, &lbl_1_data_61C, NULL, lbl_1_data_628, -1.0f, 250);
+    }
+    if (!work->unk137C) {
+        mbWipeFadeIn();
+    }
+    if (!work->unk137C) {
+        mbAudFXPlay(0x5A3);
+    }
+    mbObjMotionSpeedSet(work->unk1210, 1.0f);
+    if (GwSystem.curTime == 0) {
+        while (mbObjMotionTimeGet(work->unk1210) < mbObjMotionMaxTimeGet(work->unk1210) && !work->unk137C) {
+            fn_1_3754();
+        }
+    } else {
+        while (mbObjMotionTimeGet(work->unk1210) < mbObjMotionMaxTimeGet(work->unk1210) / 2 && !work->unk137C) {
+            fn_1_3754();
+        }
+    }
+    mbObjMotionSpeedSet(work->unk1210, 0.0f);
+    for (i = 0; i < 60.0f; i++) {
+        fn_1_3754();
+    }
+    if (!work->unk137C) {
+        mbWipeFadeOut();
+    }
+    fn_1_3754();
+    mbWipeWait();
+    for (i = 0; i < 4; i++) {
+        mbPlayerDispSet(i, FALSE);
+    }
+    if (GwSystem.curTime == 0) {
+        mbObjMotionTimeSet(work->unk1210, 0.0f);
+    } else {
+        mbObjMotionTimeSet(work->unk1210, mbObjMotionMaxTimeGet(work->unk1210) / 2);
+    }
+    while (fn_1_4470()) {
+        HuPrcVSleep();
+    }
+    for (i = 0; i < 4; i++) {
+        mbPlayerRotSet(i, 0.0f, 0.0f, 0.0f);
+    }
+    work->unk1380 = 0;
+    mbWinKill(winId);
+    for (i = 0; i < 4; i++) {
+        mbPlayerDispSet(i, TRUE);
+    }
 }
 
 /* @@PART2@@ */

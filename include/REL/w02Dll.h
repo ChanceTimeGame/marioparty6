@@ -181,7 +181,7 @@ void fn_1_F4(void);
 void fn_1_1B70(void);
 void fn_1_1BD8(OMOBJ *obj);
 void fn_1_30F4(void);
-void fn_1_312C();
+void fn_1_312C(int mapObjId);
 void fn_1_31D8(void);
 
 /* Parts 2-7 (from their committed definitions; fn_1_10D20 and fn_1_112B4 take part 5/6 types
