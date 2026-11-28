@@ -824,6 +824,12 @@ config.libs = [
         },
     ),
     Rel(
+        "w04Dll",
+        objects={
+            Object(NonMatching, "REL/w04Dll/w04.c"),
+        },
+    ),
+    Rel(
         "w06Dll",
         objects={
             Object(NonMatching, "REL/w06Dll/w06.c"),
