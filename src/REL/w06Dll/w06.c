@@ -6,6 +6,7 @@
 #define mbMasuFind_TypeStepGet mbMasuFind_TypeStepGet_s16
 #define mbPlayerMotionGet mbPlayerMotionGet_s16
 #define mbSNpcMasuGet mbSNpcMasuGet_u8
+#define mbMasuFind_IdStepGet2 mbMasuFind_IdStepGet2_s16
 #include "REL/w06Dll.h"
 #include "game/audio.h"
 #include "game/charman.h"
@@ -43,10 +44,12 @@
 #undef mbMasuFind_TypeStepGet
 #undef mbPlayerMotionGet
 #undef mbSNpcMasuGet
+#undef mbMasuFind_IdStepGet2
 void mbPlayerMetalColorSet(GXColor shadow, GXColor hilite);
 int mbMasuFind_TypeStepGet(s16 id, s16 type);
 int mbPlayerMotionGet(int playerNo);
 int mbSNpcMasuGet(void); /* fn_1_1FCC: the result gets an extsh */
+int mbMasuFind_IdStepGet2(s16 id, s16 targetId, BOOL hookF, BOOL dispF); /* fn_1_1FCC: no extsh */
 #include "string.h"
 #include "game/printfunc.h"
 
@@ -664,13 +667,13 @@ void fn_1_1FCC(int playerNo, s16 masuId)
     u32 linkAttr;
     s16 destMasuId;
     s16 exitMasuId;
-    int type;
-    int cost;
-    int choice;
     s16 npcMasuId;
-    s16 npcStep;
-    s16 step;
+    int npcStep;
+    int step;
     int moveNum;
+    int type;
+    int choice;
+    int cost;
     float t;
     float zoom;
     float zoomOut;
