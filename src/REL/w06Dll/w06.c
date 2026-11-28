@@ -845,6 +845,133 @@ void fn_1_1FCC(int playerNo, s16 masuId)
     mbMoveNumDispSet(playerNo, TRUE);
 }
 
+HuVecF lbl_1_data_244[2] = {
+    { -2760.0f, 2100.0f, 367.0f },
+    { -3180.0f, -1014.0f, 2197.0f }
+};
+HuVecF lbl_1_data_25C = { -30.0f, 0.0f, 0.0f };
+float lbl_1_data_268[2] = { 2400.0f, 6000.0f };
+HuVecF lbl_1_data_270[2] = {
+    { 2760.0f, 2100.0f, 367.0f },
+    { 3180.0f, -1014.0f, 2197.0f }
+};
+s32 lbl_1_data_288[6] = { 0, 140, 300, 0, 140, 300 };
+HuVecF lbl_1_data_2A0 = { 0.0f, 2069.3f, -3990.8f }; /* unreferenced */
+
+void fn_1_2AB8(int playerNo, s16 masuId)
+{
+    int flags[6];
+    int partId[3];
+    HuVecF playerPos;
+    HuVecF objPos;
+    ANIMDATA *anim[3];
+    int unk14;
+    int unk10;
+    int unkC;
+    int unk8;
+    int i;
+    int side;
+    int j;
+    int time;
+    int count;
+    int seNo;
+    MBOBJID objId;
+
+    unk14 = 0;
+    unk10 = 0;
+    unkC = 0;
+    unk8 = 0;
+    HuDataDirRead(DATA_effect);
+    for (i = 0; i < 3; i++) {
+        anim[i] = HuSprAnimRead(HuDataReadNum(DATANUM(DATA_effect, 1), HU_MEMNUM_OVL));
+    }
+    mbPlayerRotateStart(playerNo, 0, 15);
+    while (!mbPlayerRotateCheck(playerNo)) {
+        HuPrcVSleep();
+    }
+    mbPlayerMotionShiftSet(playerNo, 1, 0.0f, 8.0f, 0x40000001);
+    mbWinCreate(2, 0x340001, -1);
+    mbWinTopWait();
+    mbWipeSpecialFadeInCreate(1, 60);
+    mbPlayerPosGet(playerNo, &playerPos);
+    if (playerPos.z >= 0.0f) {
+        fn_1_C5D0(1);
+        side = 1;
+    } else {
+        fn_1_C5D0(0);
+        side = 0;
+    }
+    for (i = 0; i < 6; i++) {
+        mbObjDispSet(lbl_1_bss_404.unk0[i].unk0, FALSE);
+        mbObjDispSet(lbl_1_bss_404.unk94[i], TRUE);
+        mbObjMotionTimeSet(lbl_1_bss_404.unk94[i], 0.0f);
+        mbObjMotionSpeedSet(lbl_1_bss_404.unk94[i], 1.0f);
+        objId = lbl_1_bss_404.unk94[i];
+        mbObjAttrSet(objId, 0x40000001);
+        flags[i] = 0;
+    }
+    mbCameraFocusPlayerSet(-1);
+    mbCameraMovePos(&lbl_1_data_244[side], &lbl_1_data_25C, NULL, lbl_1_data_268[side], -1.0f, 0);
+    mbWipeSpecialFadeOutCreate(1, 60);
+    HuPrcVSleep();
+    seNo = mbAudFXPlay(0x5F5);
+    mbCameraMovePos(&lbl_1_data_244[side], &lbl_1_data_25C, NULL, lbl_1_data_268[side], -1.0f, 60);
+    mbCameraMoveWait();
+    mbCameraMovePos(&lbl_1_data_270[side], NULL, NULL, -1.0f, -1.0f, 300);
+    time = 0;
+    count = 0;
+    while (1) {
+        for (i = 0; i < 6; i++) {
+            if (time >= lbl_1_data_288[i] && flags[i] == 0) {
+                if (playerPos.z >= 0.0f) {
+                    if (i < 3) {
+                        partId[i] = mbParticleCreate(anim[i], 256);
+                        mbParticleHookSet(partId[i], fn_1_DACC);
+                        Hu3DModelLayerSet(partId[i], 5);
+                        mbObjPosGet(lbl_1_bss_404.unk94[i], &objPos);
+                        objPos.y += 200.0f;
+                        Hu3DModelPosSetV(partId[i], &objPos);
+                    }
+                } else if (i >= 3) {
+                    partId[i - 3] = mbParticleCreate(anim[i - 3], 256);
+                    mbParticleHookSet(partId[i - 3], fn_1_DACC);
+                    Hu3DModelLayerSet(partId[i - 3], 5);
+                    mbObjPosGet(lbl_1_bss_404.unk94[i], &objPos);
+                    objPos.y += 200.0f;
+                    Hu3DModelPosSetV(partId[i - 3], &objPos);
+                }
+                mbAudFXPlay(0x5F6);
+                mbObjMotionSpeedSet(lbl_1_bss_404.unk94[i], 0.0f);
+                mbObjDispSet(lbl_1_bss_404.unk0[i].unk0, TRUE);
+                mbObjDispSet(lbl_1_bss_404.unk94[i], FALSE);
+                flags[i] = 1;
+                count++;
+                for (j = 0; j < 4; j++) {
+                    omVibrate(j, 20, 4, 4);
+                }
+            }
+        }
+        if (count >= 6) {
+            break;
+        }
+        time++;
+        HuPrcVSleep();
+    }
+    mbAudFXStop(seNo);
+    mbCameraMoveWait();
+    HuPrcSleep(60);
+    mbWipeSpecialFadeInCreate(1, 60);
+    mbCameraPlayerViewSetFast(playerNo, 1);
+    mbWipeSpecialFadeOutCreate(1, 60);
+    HuPrcVSleep();
+    for (i = 0; i < 3; i++) {
+        if (partId[i] != -1) {
+            mbParticleKill(partId[i]);
+        }
+    }
+    HuDataDirClose(DATA_effect);
+}
+
 /* @@PART2@@ */
 /* @@PART3@@ */
 /* @@PART4@@ */
