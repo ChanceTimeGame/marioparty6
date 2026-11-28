@@ -972,6 +972,38 @@ void fn_1_2AB8(int playerNo, s16 masuId)
     HuDataDirClose(DATA_effect);
 }
 
+void fn_1_30E4(void)
+{
+    int i;
+
+    for (i = 0; i < 6; i++) {
+        if (lbl_1_bss_30[i] != -1) {
+            mbObjKill(lbl_1_bss_30[i]);
+        }
+        if (lbl_1_bss_404.unk94[i] != -1) {
+            mbObjKill(lbl_1_bss_404.unk94[i]);
+        }
+    }
+}
+
+void fn_1_318C(void)
+{
+    int objId;
+
+    lbl_1_bss_404.unk44 = objId = mbObjCreate(W06_DATANUM(27), NULL, FALSE);
+    lbl_1_bss_404.unk48 = objId = mbObjCreate(W06_DATANUM(28), NULL, FALSE);
+    mbObjMotionSpeedSet(objId, 0.0f);
+    mbObjMotionTimeSet(objId, 0.0f);
+    mbObjAttrSet(objId, 0x40000001);
+    lbl_1_bss_404.unk4C = objId = mbObjCreate(W06_DATANUM(28), NULL, FALSE);
+    mbObjMotionSpeedSet(objId, 0.0f);
+    mbObjMotionTimeSet(objId, 0.0f);
+    mbObjAttrSet(objId, 0x40000001);
+    mbObjDispSet(objId, FALSE);
+    lbl_1_bss_404.unk80 = objId = mbObjCreate(W06_DATANUM(36), NULL, FALSE);
+    mbObjDispSet(objId, FALSE);
+}
+
 /* @@PART2@@ */
 /* @@PART3@@ */
 /* @@PART4@@ */
