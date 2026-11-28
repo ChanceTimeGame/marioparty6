@@ -583,6 +583,61 @@ HSF_OBJECT *fn_1_1494(HU3D_MODEL *modelP, char *name, HSF_OBJECT *obj)
     return NULL;
 }
 
+s32 lbl_1_data_1F8[6] = { 2, 0, 1, 0, 2, 1 };
+s32 lbl_1_data_210[2][3] = { { 1, 4, 4 }, { 1, 2, 4 } };
+s32 lbl_1_data_228[2][3] = {
+    { DATANUM(DATA_w06n, 23), DATANUM(DATA_w06n, 25), DATANUM(DATA_w06n, 25) },
+    { DATANUM(DATA_w06, 23), DATANUM(DATA_w06, 24), DATANUM(DATA_w06, 25) }
+};
+
+void fn_1_1CDC(void)
+{
+    int i;
+    int k;
+    int j;
+    int objId;
+    int timeNo;
+    int base;
+
+    timeNo = 0;
+    if (GwSystem.curTime == 0) {
+        timeNo++;
+    }
+    if (mbSaveNewF) {
+        for (i = 0; i < 6; i++) {
+            lbl_1_bss_4B0->unk2[i] = lbl_1_data_1F8[i];
+        }
+    }
+    k = 0;
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 3; j++) {
+            lbl_1_bss_30[k] = mbObjCreate(lbl_1_data_228[timeNo][j], NULL, TRUE);
+            lbl_1_bss_48[k] = lbl_1_data_210[timeNo][j];
+            k++;
+        }
+    }
+    k = 0;
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 3; j++) {
+            base = i * 3;
+            lbl_1_bss_404.unk0[k].unk0 = lbl_1_bss_30[lbl_1_bss_4B0->unk2[k] + base];
+            lbl_1_bss_404.unk0[k].unk4 = lbl_1_bss_48[lbl_1_bss_4B0->unk2[k] + base];
+            k++;
+        }
+    }
+    for (i = 0; i < 6; i++) {
+        mbObjPosSetV(lbl_1_bss_404.unk0[i].unk0, &lbl_1_data_C[i]);
+    }
+    for (i = 0; i < 6; i++) {
+        objId = mbObjCreate(W06_DATANUM(26), NULL, TRUE);
+        lbl_1_bss_404.unk94[i] = objId;
+        mbObjPosSetV(objId, &lbl_1_data_C[i]);
+        mbObjDispSet(objId, FALSE);
+        mbObjMotionTimeSet(objId, 0.0f);
+        mbObjMotionSpeedSet(objId, 0.0f);
+    }
+}
+
 /* @@PART2@@ */
 /* @@PART3@@ */
 /* @@PART4@@ */
