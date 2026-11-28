@@ -22,6 +22,7 @@
 #include "game/board/capevent.h"
 #include "game/board/capsule.h"
 #include "game/board/coin.h"
+#include "game/board/dice.h"
 #include "game/board/comchoice.h"
 #include "game/board/exit.h"
 #include "game/board/guide.h"
@@ -654,8 +655,112 @@ void fn_1_1D64(void)
     }
 }
 
+s32 lbl_1_data_620[6] = { 3, 5, 10, 20, 30, 40 };
+s8 lbl_1_data_638[5] = { 1, 2, 4, 5, -1 };
+s8 lbl_1_data_63D[4] = { 12, 23, 7, -1 };
+
 void fn_1_1F20(void)
 {
+    W03_SKIP *skip;
+    s16 masuId;
+    int i;
+    OMOBJ *guide;
+    s16 winId;
+    int diceRes;
+    HuVecF pos;
+    HuVecF rot;
+    char buf[16];
+    HuVecF objPos;
+
+    skip = &lbl_1_bss_4C8;
+    masuId = mbMasuFind_MAttrIdGet(-1, 0x800);
+    mbMasuPosGet(masuId, &pos);
+    pos.y += 100.0;
+    rot.x = 331.8f;
+    rot.y = 0.0f;
+    rot.z = 0.0f;
+    mbCameraMovePos(&pos, &rot, NULL, 12000.0f, 30.0f, 0);
+    mbWipeFadeIn();
+    mbTelopTimeChangeCreate();
+    while (mbTelopTimeChangeCheck()) {
+        HuPrcVSleep();
+    }
+    HuPrcSleep(20);
+    mbWipeFadeOut();
+    mbCameraMovePos(&pos, NULL, NULL, 1600.0f, 30.0f, 0);
+    mbCameraMoveWait();
+    mbWipeFadeIn();
+    pos.y -= 100.0;
+    guide = mbGuideCreateFlag(&pos, lbl_1_data_63D, FALSE, TRUE, FALSE);
+    mbGuideMotionNextSet(guide, 1);
+    lbl_1_bss_4D4.unkA4 = mbGuideModelGet(guide);
+    if (GwSystem.curTime == 0) {
+        mbAudGuidePlay(0x3B5);
+        mbGuideMotionShiftSet(guide, 12, TRUE);
+        winId = mbWinCreate(2, 0x310044, 6);
+        mbWinPlayerDisable(winId, -1);
+        mbWinTopWait();
+        mbAudGuidePlay(0x3B5);
+        mbGuideMotionSet(guide, 7, TRUE);
+        winId = mbWinCreate(2, 0x31003D, 6);
+        mbWinPlayerDisable(winId, -1);
+        mbWinTopWait();
+        mbGuideEnd(guide, TRUE);
+        mbWipeFadeOut();
+        for (i = 0; i < 4; i++) {
+            mbPlayerDispSet(i, TRUE);
+        }
+    } else {
+        if (lbl_1_bss_4D0->unk0 == 0) {
+            mbAudGuidePlay(0x3B5);
+            mbGuideMotionShiftSet(guide, 12, TRUE);
+            winId = mbWinCreate(2, 0x31003F, 7);
+            mbWinPlayerDisable(winId, -1);
+            mbWinTopWait();
+        } else {
+            mbAudGuidePlay(0x3B5);
+            mbGuideMotionShiftSet(guide, 12, TRUE);
+            winId = mbWinCreate(2, 0x310040, 7);
+            mbWinPlayerDisable(winId, -1);
+            mbWinTopWait();
+        }
+        lbl_1_bss_4D0->unk0++;
+        mbAudGuidePlay(0x3B6);
+        mbGuideMotionShiftSet(guide, 12, TRUE);
+        winId = mbWinCreate(2, 0x310041, 7);
+        mbWinPlayerDisable(winId, -1);
+        mbWinTopWait();
+        mbObjPosGet(lbl_1_bss_4D4.unkA4, &objPos);
+        diceRes = mbDiceProcExec(-1, 13, lbl_1_data_638, NULL, FALSE, FALSE, &objPos, 0);
+        lbl_1_bss_4 = 50.0f * (0.3f + 0.7f * ((1.0f / 65536.0f) * (u16)frand()));
+        mbDicePadBtnHookSet(-1, fn_1_2490);
+        mbDiceMotHookSet(-1, fn_1_24C4);
+        while (!mbDiceKillCheck(-1)) {
+            HuPrcVSleep();
+        }
+        i = mbDiceResultGet(-1) - 1;
+        lbl_1_bss_4D0->unk7 = lbl_1_data_620[i];
+        sprintf(buf, "%d", lbl_1_bss_4D0->unk7);
+        mbAudGuidePlay(0x3B6);
+        mbGuideMotionShiftSet(guide, 12, TRUE);
+        winId = mbWinCreate(2, 0x310042, 7);
+        mbWinTopInsertMesSet((u32)buf, 0);
+        mbWinPlayerDisable(winId, -1);
+        mbWinTopWait();
+        mbAudGuidePlay(0x3B5);
+        mbGuideMotionSet(guide, 7, TRUE);
+        winId = mbWinCreate(2, 0x31003E, 7);
+        mbWinPlayerDisable(winId, -1);
+        mbWinTopWait();
+        mbWipeFadeOut();
+        mbGuideKill(guide);
+        for (i = 0; i < 4; i++) {
+            mbPlayerDispSet(i, TRUE);
+        }
+        mbDiceNumKill(-1);
+    }
+    skip->skipF = TRUE;
+    HuPrcEnd();
 }
 
 u16 fn_1_2490(int playerNo)
