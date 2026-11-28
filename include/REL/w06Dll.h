@@ -28,8 +28,7 @@ typedef struct W06BoardWork_s {
     /* 0x00 */ u8 unk0;
     /* 0x01 */ u8 unk1;
     /* 0x02 */ u8 unk2[6];
-    /* 0x08 */ u8 unk8;
-    /* 0x09 */ u8 unk9;
+    /* 0x08 */ u8 unk8[2]; /* indexed by W06TimeDayCheck() */
 } W06_BOARDWORK;
 
 typedef struct W06WorkItem0_s {
@@ -61,11 +60,14 @@ typedef struct W06Work_s {
     /* 0x94 */ s32 unk94[6];         /* fn_1_1CDC */
 } W06_WORK; /* size 0xAC */
 
-/* lbl_1_bss_2E4[4][3] (fn_1_9474, fn_1_9C38, fn_1_A204, fn_1_A968): fields after 0x08 unknown */
+/* lbl_1_bss_2E4[4][3] (fn_1_9474, fn_1_9C38, fn_1_A204, fn_1_A968) */
 typedef struct W06Bss2E4_s {
     /* 0x00 */ s32 unk0;
-    /* 0x04 */ s32 unk4;
-    /* 0x08 */ u8 unk8[0x10];
+    /* 0x04 */ s32 unk4; /* -1, unused */
+    /* 0x08 */ float unk8;
+    /* 0x0C */ s32 unkC;
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ u8 unk14;
 } W06_BSS2E4; /* size 0x18 */
 
 /* lbl_1_bss_7C (fn_1_C92C, fn_1_CAF0, fn_1_CBE8, fn_1_D184, fn_1_D2E4): fields provisional */
@@ -142,13 +144,13 @@ void fn_1_4CC0(int playerNo, s16 masuId);
 void fn_1_6308(void);
 void fn_1_63C4(void);
 void fn_1_64D0(int playerNo, s16 masuId);
+
+/* Part 3 */
 void fn_1_6F38(void);
 void fn_1_6FA4(void);
 void fn_1_7100(int playerNo, s16 masuId);
-
-/* Parts 3, 4 */
 void fn_1_92C8(void);
-void fn_1_9360(int arg0, int arg1);
+void fn_1_9360(HU3D_DRAW_OBJ *drawObj, HSF_MATERIAL *material);
 void fn_1_9474(void);
 void fn_1_9C38(void);
 void fn_1_A204(int playerNo, s16 masuId);

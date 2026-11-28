@@ -5,11 +5,15 @@
 #define mbPlayerMetalColorSet mbPlayerMetalColorSet_ptr
 #define mbMasuFind_TypeStepGet mbMasuFind_TypeStepGet_s16
 #define mbPlayerMotionGet mbPlayerMotionGet_s16
+#define mbSNpcMasuGet mbSNpcMasuGet_u8
 #include "REL/w06Dll.h"
 #include "game/audio.h"
 #include "game/charman.h"
 #include "game/data.h"
+#include "game/esprite.h"
 #include "game/frand.h"
+#include "game/gamemes.h"
+#include "game/hsfex.h"
 #include "game/gamework.h"
 #include "game/main.h"
 #include "game/memory.h"
@@ -30,6 +34,7 @@
 #include "game/board/scroll.h"
 #include "game/board/shopevent.h"
 #include "game/board/star.h"
+#include "game/board/status.h"
 #include "game/board/snpc.h"
 #include "game/board/telop.h"
 #include "game/board/window.h"
@@ -37,9 +42,11 @@
 #undef mbPlayerMetalColorSet
 #undef mbMasuFind_TypeStepGet
 #undef mbPlayerMotionGet
+#undef mbSNpcMasuGet
 void mbPlayerMetalColorSet(GXColor shadow, GXColor hilite);
 int mbMasuFind_TypeStepGet(s16 id, s16 type);
 int mbPlayerMotionGet(int playerNo);
+int mbSNpcMasuGet(void); /* fn_1_1FCC: the result gets an extsh */
 #include "string.h"
 #include "game/printfunc.h"
 
@@ -77,7 +84,7 @@ s32 lbl_1_bss_8;
 static u32 lbl_1_bss_4; /* 4 bytes above lbl_1_bss_0 */
 OMOBJ *lbl_1_bss_0;
 
-s32 lbl_1_data_0[3] = { 0, 0, -1 };
+OMOBJ *lbl_1_data_0[3] = { NULL, NULL, (OMOBJ *)-1 };
 HuVecF lbl_1_data_C[6] = {
     { -3169.0f, 57.0f, 3710.0f },
     { 0.0f, 57.0f, 4535.0f },
@@ -636,6 +643,203 @@ void fn_1_1CDC(void)
         mbObjMotionTimeSet(objId, 0.0f);
         mbObjMotionSpeedSet(objId, 0.0f);
     }
+}
+
+void fn_1_1FCC(int playerNo, s16 masuId)
+{
+    char mes[16];
+    s16 linkTbl[5];
+    HuVecF pos;
+    HuVecF masuPos;
+    HuVecF vel;
+    HuVecF ofs;
+    HuVecF endPos;
+    HuVec2f winPos;
+    u32 attr;
+    u32 mask;
+    MASU *masuP;
+    int i;
+    u32 no;
+    s16 linkMasuId;
+    u32 linkAttr;
+    s16 destMasuId;
+    s16 exitMasuId;
+    int type;
+    int cost;
+    int choice;
+    s16 npcMasuId;
+    s16 npcStep;
+    s16 step;
+    int moveNum;
+    float t;
+    float zoom;
+    float zoomOut;
+
+    masuP = mbMasuGet(masuId);
+    attr = mbMasuMAttrGet(masuId);
+    linkMasuId = mbMasuTypeFindLink(masuId, 0);
+    linkAttr = mbMasuMAttrGet(linkMasuId);
+    for (i = 0; i < 6; i++) {
+        if (linkAttr & lbl_1_data_84[i]) {
+            no = i;
+        }
+    }
+    type = lbl_1_bss_404.unk0[no].unk4;
+    if (type == 4) {
+        return;
+    }
+    if (GwSystem.curTime == 0) {
+        cost = 5;
+    } else {
+        cost = 10;
+    }
+    if (no == 0) {
+        mbPlayerRotateStart(playerNo, -90, 15);
+    } else if (no == 2) {
+        mbPlayerRotateStart(playerNo, 90, 15);
+    } else {
+        mbPlayerRotateStart(playerNo, 180, 15);
+    }
+    while (!mbPlayerRotateCheck(playerNo)) {
+        HuPrcVSleep();
+    }
+    mbPlayerMotionShiftSet(playerNo, 1, 0.0f, 8.0f, 0x40000001);
+    sprintf(mes, "%d", cost);
+    do {
+        mbWinCreateChoice(2, 0x340000, -1, 0);
+        mbWinTopInsertMesSet((u32)mes, 0);
+        mbWinTopPosGet(&winPos);
+        winPos.y -= 21.0f;
+        mbWinTopPosSet(winPos.x, winPos.y);
+        if (GwPlayer[playerNo].comF) {
+            npcMasuId = mbSNpcMasuGet();
+            npcStep = mbMasuFind_IdStepGet2(masuId, npcMasuId, TRUE, TRUE);
+            step = mbMasuFind_IdStepGet2(npcMasuId, masuId, TRUE, TRUE);
+            moveNum = GwPlayer[playerNo].moveNum;
+            if (GwSystem.curTime == 0) {
+                if (npcStep <= moveNum + 5 || step <= 5) {
+                    mbComChoiceDownSet();
+                } else {
+                    mbComChoiceUpSet();
+                }
+            } else {
+                if (npcStep <= moveNum || step <= 5) {
+                    mbComChoiceUpSet();
+                } else {
+                    mbComChoiceDownSet();
+                }
+            }
+        }
+        mbWinTopWait();
+        choice = mbWinTopChoiceGet();
+        switch (choice) {
+            case -1:
+                mbMoveNumDispSet(playerNo, TRUE);
+                return;
+            case 1:
+                mbMoveNumDispSet(playerNo, TRUE);
+                return;
+            case 2:
+                mbMoveNumDispSet(playerNo, FALSE);
+                mbev_Scroll(playerNo, TRUE);
+                mbStatusDispSetAll(TRUE);
+                mbMoveNumDispSet(playerNo, TRUE);
+                break;
+        }
+    } while (choice == 2);
+    mbMoveNumDispSet(playerNo, FALSE);
+    for (i = 0; i < 6; i++) {
+        if (i != no && type == lbl_1_bss_404.unk0[i].unk4) {
+            mask = lbl_1_data_84[i];
+            break;
+        }
+    }
+    exitMasuId = mbMasuFind_MAttrIdGet(-1, mask);
+    mbMasuLinkParentGet(exitMasuId, linkTbl);
+    destMasuId = linkTbl[0];
+    mbMasuPosGet(linkMasuId, &masuPos);
+    mbPlayerEffectSet(playerNo, FALSE);
+    mbPlayerWinLoseVoicePlay(playerNo, 12, 0x243);
+    mbPlayerMotionShiftSet(playerNo, 4, 0.0f, 8.0f, 0);
+    mbPlayerPosGet(playerNo, &pos);
+    masuPos.z -= 50.0f;
+    vel.x = (masuPos.x - pos.x) / 25.0f;
+    vel.z = (masuPos.z - pos.z) / 25.0f;
+    for (i = 0; i < 25.0f; i++) {
+        t = i / 25.0f;
+        if (i == 10) {
+            mbAudFXPlay(0x414);
+            omVibrate(playerNo, 20, 7, 3);
+        }
+        pos.x += vel.x;
+        pos.z += vel.z;
+        mbPlayerPosSet(playerNo, pos.x, pos.y + 100.0 * (3.0 * sin(M_PI * (180.0f * t) / 180.0)), pos.z);
+        HuPrcVSleep();
+    }
+    mbPlayerPosGet(playerNo, &pos);
+    vel.y = 40.0f;
+    for (i = 0; i < 5.0f; i++) {
+        pos.y -= vel.y;
+        mbPlayerPosSetV(playerNo, &pos);
+        HuPrcVSleep();
+    }
+    ofs.y = fabs(masuPos.y - pos.y);
+    mbPlayerMotionShiftSet(playerNo, 1, 0.0f, 8.0f, 0x40000001);
+    mbMasuPosGet(exitMasuId, &endPos);
+    endPos.y -= ofs.y;
+    endPos.z -= 50.0f;
+    HuPrcSleep(20);
+    zoom = mbCameraZoomGet();
+    zoomOut = 1000.0f + zoom;
+    mbCameraMovePos(NULL, NULL, NULL, zoomOut, -1.0f, 30);
+    mbCameraMoveWait();
+    mbCameraFocusPlayerSet(-1);
+    mbPlayerPosSetV(playerNo, &endPos);
+    mbCameraMovePos(&endPos, NULL, NULL, -1.0f, -1.0f, 90);
+    mbCameraMoveWait();
+    mbCameraFocusPlayerSet(playerNo);
+    mbCameraMovePos(NULL, NULL, NULL, zoom, -1.0f, 30);
+    mbCameraMoveWait();
+    linkAttr = mbMasuMAttrGet(exitMasuId);
+    for (i = 0; i < 6; i++) {
+        if (linkAttr & lbl_1_data_84[i]) {
+            no = i;
+        }
+    }
+    if (no == 0) {
+        mbPlayerRotateStart(playerNo, 90, 1);
+    } else if (no == 2) {
+        mbPlayerRotateStart(playerNo, -90, 1);
+    } else {
+        mbPlayerRotateStart(playerNo, 0, 1);
+    }
+    mbPlayerMotionSet(playerNo, 1, 0x40000001);
+    HuPrcSleep(20);
+    mbMasuPosGet(destMasuId, &masuPos);
+    mbPlayerPosGet(playerNo, &pos);
+    vel.y = (masuPos.y - pos.y) / 5.0f;
+    mbPlayerMotionShiftSet(playerNo, 4, 0.0f, 1.0f, 0);
+    for (i = 0; i < 5.0f; i++) {
+        pos.y += vel.y;
+        mbPlayerPosSetV(playerNo, &pos);
+        HuPrcVSleep();
+    }
+    mbAudFXPlay(0x414);
+    omVibrate(playerNo, 20, 7, 3);
+    mbPlayerPosGet(playerNo, &pos);
+    vel.x = (masuPos.x - pos.x) / 25.0f;
+    vel.z = (masuPos.z - pos.z) / 25.0f;
+    for (i = 0; i < 25.0f; i++) {
+        t = i / 25.0f;
+        pos.x += vel.x;
+        pos.z += vel.z;
+        mbPlayerPosSet(playerNo, pos.x, pos.y + 100.0 * (3.0 * sin(M_PI * (180.0f * t) / 180.0)), pos.z);
+        HuPrcVSleep();
+    }
+    mbPlayerMotionShiftSet(playerNo, 5, 0.0f, 0.0f, 0);
+    GwPlayer[playerNo].masuId = destMasuId;
+    mbPlayerEffectSet(playerNo, TRUE);
+    mbMoveNumDispSet(playerNo, TRUE);
 }
 
 /* @@PART2@@ */
