@@ -42,7 +42,7 @@ typedef struct W03BoardWork_s {
     /* 0x01 */ u8 unk1;
     /* 0x02 */ u16 unk2;
     /* 0x04 */ u8 unk4[3];
-    /* 0x07 */ u8 starPrice; /* part 6; fn_1_1F20 sets it from the dice */
+    /* 0x07 */ u8 unk7; /* the star price (fn_1_1F20 sets it from the dice) */
 } W03_BOARDWORK;
 
 /* lbl_1_bss_4D4: the board's objects (model ids kept as s32) */
@@ -95,6 +95,19 @@ typedef struct W03Skip_s {
     /* 0x00 */ s32 activeF;
     /* 0x04 */ s32 skipF;
 } W03_SKIP;
+
+/* Part 6, fn_1_109C8: one bought star's animation */
+typedef struct W03StarBuy_s {
+    /* 0x00 */ int objId;
+    /* 0x04 */ HuVecF pos;
+    /* 0x10 */ HuVecF rot;
+    /* 0x1C */ HuVecF scale;
+    /* 0x28 */ int activeF;
+    /* 0x2C */ int time;
+    /* 0x30 */ int delay;
+    /* 0x34 */ int mode;
+    /* 0x38 */ int seNo;
+} W03_STARBUY; /* size 0x3C */
 
 /* .bss (definitions in w03.c HEAD; types of 8, C, 450, 468, 4C8 still provisional) */
 extern OMOBJ *lbl_1_bss_0;
@@ -154,6 +167,6 @@ s16 fn_1_12220(int playerNo);
 int fn_1_12268(int playerNo, int linkNum, s16 *linkTbl, BOOL partyF);
 void fn_1_124FC(void);
 void fn_1_126C0(void);
-void fn_1_12A14(int seNo);
+int fn_1_12A14(int seNo);
 
 #endif
