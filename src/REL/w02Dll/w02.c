@@ -381,8 +381,138 @@ void fn_1_1B70(void)
     lbl_1_bss_0 = NULL;
 }
 
+HuVecF lbl_1_data_554[4] = {
+    { -50.0f, 0.0f, 100.0f },
+    { -40.0f, 100.0f, 10.0f },
+    { 0.0f, 100.0f, 0.0f },
+    { 0.0f, 0.0f, 100.0f }
+};
+int lbl_1_data_584[4] = { 5, 3, 2, 2 };
+HuVecF lbl_1_data_594 = { 0.0f, -70.0f, -2950.0f };
+
 void fn_1_1BD8(OMOBJ *obj)
 {
+    W02_WORK *work = lbl_1_bss_8;
+    int masuId;
+    int i;
+    int no;
+    float t;
+    Mtx hookMtx;
+    Mtx mtx;
+    HuVecF pos;
+    HuVecF vel;
+    GXColor color;
+
+    if (mbExitCheck() || lbl_1_bss_0 == NULL) {
+        omDelObjEx(mbObjMan, obj);
+        lbl_1_bss_0 = NULL;
+        return;
+    }
+    for (masuId = 1; masuId < mbMasuNumGet(); masuId++) {
+        if (mbMasuMAttrGet(masuId) & 0xC000) {
+            no = (mbMasuMAttrGet(masuId) & 0xC000) >> 14;
+            Hu3DModelObjMtxGet(mbObjModelIDGet(work->unk12BC[no - 1]), "pistonhook", hookMtx);
+            hookMtx[1][3] += 10.0f;
+            PSMTXIdentity(mtx);
+            mtx[0][3] = hookMtx[0][3];
+            mtx[1][3] = hookMtx[1][3];
+            mtx[2][3] = hookMtx[2][3];
+            mbMasuMtxSet(masuId, mtx);
+            if (mbObjMotionSpeedGet(work->unk12BC[no - 1]) > 0.01f && mbObjMotionTimeGet(work->unk12BC[no - 1]) < 20.0f) {
+                if (mbObjMotionTimeGet(work->unk12BC[no - 1]) == 1.0f) {
+                    mbAudFXPlay(0x59B);
+                }
+                Hu3DModelObjMtxGet(mbObjModelIDGet(work->unk12BC[no - 1]), "steamhook", hookMtx);
+                for (i = 0; i < 2; i++) {
+                    pos.x = hookMtx[0][3];
+                    pos.y = hookMtx[1][3];
+                    pos.z = hookMtx[2][3];
+                    vel.x = 100.0f * (0.01f + 0.05f * (-0.5f + W02_RANDF()));
+                    vel.y = 100.0f * (0.2f + 0.2f * W02_RANDF());
+                    vel.z = 100.0f * (0.01f + 0.05f * (-0.5f + W02_RANDF()));
+                    t = W02_RANDF();
+                    color.r = 192.0f + 32.0f * t;
+                    color.g = 192.0f + 32.0f * t;
+                    color.b = 192.0f + 32.0f * t;
+                    color.a = 127.0f + 63.0f * W02_RANDF();
+                    fn_1_176E4(pos, vel, 100.0f * (1.0f + 0.5f * W02_RANDF()), -0.5f + W02_RANDF(), 0.33f + 0.66f * W02_RANDF(), color);
+                }
+            }
+        }
+        mbMasuMAttrGet(masuId) & 0x10000;
+    }
+    for (masuId = 0; masuId < 4; masuId++) {
+        if (work->unk1378 == 0 && --work->unk1358[masuId] <= 0) {
+            for (i = 0; i < lbl_1_data_584[masuId]; i++) {
+                pos = work->unk1328[masuId];
+                switch (masuId) {
+                    case 0:
+                        vel.x = lbl_1_data_554[masuId].x * (0.2f * W02_RANDF());
+                        vel.y = lbl_1_data_554[masuId].y * (0.2f * W02_RANDF());
+                        vel.z = lbl_1_data_554[masuId].z * (0.2f * W02_RANDF());
+                        break;
+                    case 1:
+                        vel.x = lbl_1_data_554[masuId].x * (0.2f * W02_RANDF());
+                        vel.y = lbl_1_data_554[masuId].y * (0.2f * W02_RANDF());
+                        vel.z = lbl_1_data_554[masuId].z * (0.2f * W02_RANDF());
+                        break;
+                    case 2:
+                        vel.x = lbl_1_data_554[masuId].x * (0.2f * W02_RANDF());
+                        vel.y = lbl_1_data_554[masuId].y * (0.2f * W02_RANDF());
+                        vel.z = lbl_1_data_554[masuId].z * (0.2f * W02_RANDF());
+                    case 3:
+                        vel.x = lbl_1_data_554[masuId].x * (0.2f * W02_RANDF());
+                        vel.y = lbl_1_data_554[masuId].y * (0.2f * W02_RANDF());
+                        vel.z = lbl_1_data_554[masuId].z * (0.2f * W02_RANDF());
+                }
+                if (GwSystem.curTime) {
+                    vel.x *= 0.5f + 0.1f * W02_RANDF();
+                    vel.y *= 0.5f + 0.1f * W02_RANDF();
+                    vel.z *= 0.5f + 0.1f * W02_RANDF();
+                }
+                t = W02_RANDF();
+                color.r = 192.0f + 32.0f * t;
+                color.g = 192.0f + 32.0f * t;
+                color.b = 192.0f + 32.0f * t;
+                color.a = 127.0f + 63.0f * W02_RANDF();
+                fn_1_176E4(pos, vel, 100.0f * (1.0f + 0.5f * W02_RANDF()), 0.5f * (-0.5f + W02_RANDF()), 0.33f + 0.66f * W02_RANDF(), color);
+            }
+            if (--work->unk1368[masuId] <= 0) {
+                if (GwSystem.curTime == 0) {
+                    work->unk1358[masuId] = 60.0f * (1.0f + 0.5f * W02_RANDF());
+                } else {
+                    work->unk1358[masuId] = 60.0f * (2.0f + W02_RANDF());
+                }
+                if (GwSystem.curTime == 0) {
+                    work->unk1368[masuId] = 60.0f * (0.5f + 0.2f * W02_RANDF());
+                } else {
+                    work->unk1368[masuId] = 60.0f * (0.2f + 0.1f * W02_RANDF());
+                }
+            }
+        }
+    }
+    for (masuId = 0; masuId < 5; masuId++) {
+        work->unk12E8[masuId] += work->unk1324;
+        if (work->unk12E8[masuId] < 0.0f) {
+            work->unk12E8[masuId] += 360.0f;
+        }
+        if (work->unk12E8[masuId] > 360.0f) {
+            work->unk12E8[masuId] -= 360.0f;
+        }
+        work->unk1310[masuId] += 3.0f * W02_RANDF();
+        pos.x = lbl_1_data_594.x + work->unk12FC[masuId] * sin(M_PI * work->unk12E8[masuId] / 180.0);
+        pos.z = lbl_1_data_594.z + work->unk12FC[masuId] * cos(M_PI * work->unk12E8[masuId] / 180.0);
+        pos.y = lbl_1_data_594.y + 0.2f * (100.0 * (sin(M_PI * work->unk1310[masuId] / 180.0) - 0.5));
+        mbObjPosSetV(work->unk12D4[masuId], &pos);
+        mbObjRotSet(work->unk12D4[masuId], 0.0f, work->unk12E8[masuId] - 90.0f, 0.0f);
+    }
+    if (work->unk1380 && !work->unk137C) {
+        for (masuId = 0; masuId < 4; masuId++) {
+            if (HuPadBtnDown[masuId] & PAD_BUTTON_START) {
+                work->unk137C = 1;
+            }
+        }
+    }
 }
 
 void fn_1_30F4(void)
