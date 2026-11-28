@@ -54,7 +54,7 @@ extern const VoidFunc _dtors[];
 MBOBJID lbl_1_bss_5C4;
 W03_WORK lbl_1_bss_4D4;
 W03_BOARDWORK *lbl_1_bss_4D0;
-s32 lbl_1_bss_4C8[2];
+W03_SKIP lbl_1_bss_4C8;
 u8 lbl_1_bss_468[0x60];
 s32 lbl_1_bss_450[6];
 W03_BSS10 lbl_1_bss_10[16];
@@ -557,6 +557,12 @@ void fn_1_1BB4(OMOBJ *obj)
 
 void fn_1_1BB8(void)
 {
+    if (GwSystem.curTime == 0) {
+        Hu3DBGColorSet(255, 255, 255);
+    } else {
+        Hu3DBGColorSet(0, 0, 0);
+    }
+    Hu3DModelLightInfoSet(mbObjModelIDGet(lbl_1_bss_5C4), 1);
 }
 
 void fn_1_1C2C(void)
@@ -565,7 +571,17 @@ void fn_1_1C2C(void)
 
 int fn_1_1C30(int playerNo, s16 masuId)
 {
-    return 0;
+    u32 mAttr = mbMasuMAttrGet(masuId);
+    if (mAttr & 0x28) {
+        fn_1_C59C(playerNo, masuId);
+    }
+    if (mAttr & 0x10) {
+        fn_1_BD88(playerNo, masuId);
+    }
+    if (mAttr & 0x2) {
+        fn_1_8F60(playerNo, masuId);
+    }
+    return 1;
 }
 
 int fn_1_1CC4(void)
@@ -580,6 +596,14 @@ int fn_1_1CCC(int playerNo, s16 masuId)
 
 int fn_1_1CD4(int playerNo, s16 masuId)
 {
+    MASU *masu = mbMasuGet(masuId);
+    u32 mAttr = mbMasuMAttrGet(masuId);
+    if (mAttr & 0x1) {
+        fn_1_2718(playerNo, masuId);
+    }
+    if (mAttr & 0x4) {
+        fn_1_5900(playerNo, masuId);
+    }
     return 0;
 }
 
@@ -590,6 +614,44 @@ int fn_1_1D5C(s16 masuId, u32 mAttr, s16 *linkTbl, int hookF)
 
 void fn_1_1D64(void)
 {
+    int i;
+    W03_SKIP *skip;
+    s16 winId;
+    HUPROCESS *proc;
+
+    skip = &lbl_1_bss_4C8;
+    for (i = 0; i < 4; i++) {
+        mbPlayerDispSet(i, FALSE);
+    }
+    memset(skip, 0, sizeof(W03_SKIP));
+    proc = HuPrcChildCreate(fn_1_1F20, 0x2007, 0x8000, 0, mbMainProc);
+    winId = -1;
+    do {
+        if (skip->activeF) {
+            if (winId < 0) {
+                winId = mbWinCreateHelp(0x26000C);
+                mbWinPosSet(winId, 228, 408);
+            }
+            for (i = 0; i < 4; i++) {
+                if (!GwPlayer[i].comF && (HuPadBtnDown[GwPlayer[i].padNo] & PAD_BUTTON_START)) {
+                    HuPrcKill(proc);
+                    skip->skipF = TRUE;
+                    break;
+                }
+            }
+        }
+        HuPrcVSleep();
+    } while (!skip->skipF);
+    mbWipeWait();
+    if (!WipeCheckIn()) {
+        mbWipeFadeOut();
+    }
+    if (winId != -1) {
+        mbWinKill(winId);
+    }
+    for (i = 0; i < 4; i++) {
+        mbPlayerDispSet(i, TRUE);
+    }
 }
 
 void fn_1_1F20(void)

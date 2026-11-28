@@ -78,6 +78,12 @@ typedef struct W03Bss10_s {
     /* 0x40 */ s32 unk40;
 } W03_BSS10; /* size 0x44 */
 
+/* lbl_1_bss_4C8: the help-window skip state (fn_1_1D64, fn_1_1F20) */
+typedef struct W03Skip_s {
+    /* 0x00 */ s32 activeF;
+    /* 0x04 */ s32 skipF;
+} W03_SKIP;
+
 /* .bss (definitions in w03.c HEAD; types of 8, C, 450, 468, 4C8 still provisional) */
 extern OMOBJ *lbl_1_bss_0;
 extern s32 lbl_1_bss_4;
@@ -86,7 +92,7 @@ extern s32 lbl_1_bss_C;
 extern W03_BSS10 lbl_1_bss_10[16];
 extern s32 lbl_1_bss_450[6];
 extern u8 lbl_1_bss_468[0x60];
-extern s32 lbl_1_bss_4C8[2];
+extern W03_SKIP lbl_1_bss_4C8;
 extern W03_BOARDWORK *lbl_1_bss_4D0;
 extern W03_WORK lbl_1_bss_4D4;
 extern MBOBJID lbl_1_bss_5C4;
