@@ -264,6 +264,19 @@ static inline float W03Sqrtf(float x)
 /* Retail calls sprintf unprototyped (no crclr before the call) */
 int sprintf();
 
+/* Part 2: defined in PART2 */
+extern s32 lbl_1_data_6EC[2];
+
+/* Part 2: fn_1_2718 builds its cost string in an inline (its locals sit below the by-value copies) */
+static inline void W03CostStrSet(void)
+{
+    char coinStr[10];
+    int nightF;
+
+    nightF = GwSystem.curTime == 0;
+    sprintf(coinStr, "%d", lbl_1_data_6EC[nightF]);
+}
+
 /* Later .data (string literals, local initialisers, tables) is defined with the function that
    uses it first: CodeWarrior emits it in function order. */
 
@@ -470,7 +483,7 @@ void fn_1_F4(void)
     lbl_1_bss_0 = omAddObjEx(mbObjMan, 0x8000, 0, 0, -1, fn_1_1BB4);
     mbOpeningViewSet(&lbl_1_data_5DC, &lbl_1_data_5E8, lbl_1_data_5F4);
     mbMapCameraSet(&lbl_1_data_5F8, &lbl_1_data_604, lbl_1_data_610);
-    mbPlayerTurnInitHookSet((MBTURNHOOK)fn_1_1097C);
+    mbPlayerTurnInitHookSet(fn_1_1097C);
     mbBranchMAttrSet(0x800);
     mbBranchMAttrSet(0x1000);
     mbStarMasuFuncSet(fn_1_109C8);

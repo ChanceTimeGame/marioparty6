@@ -161,7 +161,7 @@ void fn_1_F704(HU3D_MODEL *modelP, MBPARTICLE *particleP, Mtx mtx);
 void fn_1_FCB4(HU3D_MODEL *modelP, MBPARTICLE *particleP, Mtx mtx);
 void fn_1_100CC(HU3D_MODEL *modelP, MBPARTICLE *particleP, Mtx mtx);
 void fn_1_104FC(HU3D_MODEL *modelP, MBPARTICLE *particleP, Mtx mtx);
-void fn_1_1097C(void); /* part 6: registered with mbPlayerTurnInitHookSet */
+void fn_1_1097C(int playerNo);
 void fn_1_109C8(void);
 s16 fn_1_12220(int playerNo);
 int fn_1_12268(int playerNo, int linkNum, s16 *linkTbl, BOOL partyF);
