@@ -7,7 +7,7 @@ by hand.
 *bytes*: size of the original function. Functions at 0% either have no C yet or have C whose
 shape differs from the original (functions merged or split, wrong inlining).
 
-**Summary:** 3,817 functions short of 100%: 56 at 95% or better, 38 at 80-95%, 24 below 80%, 3,699 at 0%; in 214 units.
+**Summary:** 3,934 functions short of 100%: 58 at 95% or better, 39 at 80-95%, 29 below 80%, 3,808 at 0%; in 217 units.
 
 ## Started, not matching yet
 
@@ -19,6 +19,7 @@ order or one wrong type.
 | 99.85% | `fn_1_C398` | `w05Dll/REL/w05Dll/w05` | 2,672 |
 | 99.78% | `mbev_CapDebugWarp` | `main/board/capevent` | 1,844 |
 | 99.77% | `fn_1_1330C` | `w01Dll/REL/w01Dll/w01` | 1,756 |
+| 99.74% | `MdPResultGlitterUpdate` | `mdpresultdll/REL/mdpresultdll/mdpresult` | 1,540 |
 | 99.68% | `fn_1_8FC0` | `w05Dll/REL/w05Dll/w05` | 1,268 |
 | 99.67% | `fn_1_5900` | `w05Dll/REL/w05Dll/w05` | 7,292 |
 | 99.57% | `fn_1_E234` | `w01Dll/REL/w01Dll/w01` | 2,764 |
@@ -51,6 +52,7 @@ order or one wrong type.
 | 97.44% | `MdPartyCursorMove` | `mdpartydll/REL/mdpartydll/mdparty` | 1,408 |
 | 97.06% | `ev_CapKoopaStart` | `main/board/capspecial` | 3,532 |
 | 96.82% | `MdPartyCharSelect` | `mdpartydll/REL/mdpartydll/mdparty` | 3,148 |
+| 96.78% | `fn_1_11208` | `mdpresultdll/REL/mdpresultdll/mdpresult` | 5,972 |
 | 96.72% | `mbPos2Dto3D` | `main/board/math` | 244 |
 | 96.69% | `mbev_MgCallSingleKoopa` | `main/board/mgcall` | 1,448 |
 | 96.57% | `ev_CapKettouStart` | `main/board/capspecial` | 6,532 |
@@ -88,6 +90,7 @@ order or one wrong type.
 | 91.78% | `MetalEffectCreate` | `main/board/player` | 1,216 |
 | 91.76% | `mbev_CapTeresa` | `main/board/capspecial` | 10,260 |
 | 91.67% | `mbPlayerMoveMain` | `main/board/player` | 1,384 |
+| 90.26% | `fn_1_169A4` | `mdpresultdll/REL/mdpresultdll/mdpresult` | 1,848 |
 | 90.00% | `msmStreamPauseOff` | `main/msm/msmstream` | 720 |
 | 89.80% | `mbCapEffThrowCheck` | `main/board/capsule` | 196 |
 | 89.77% | `MgCallBattleCoinGet` | `main/board/mgcall` | 352 |
@@ -113,15 +116,19 @@ order or one wrong type.
 | 79.46% | `GetBiriQEffectRadius` | `main/board/player` | 1,032 |
 | 79.12% | `ObjectCullHook` | `main/board/math` | 728 |
 | 78.85% | `fn_1_17A84` | `w05Dll/REL/w05Dll/w05` | 6,620 |
+| 77.65% | `fn_1_20208` | `mdpresultdll/REL/mdpresultdll/effect` | 340 |
+| 77.65% | `fn_1_2035C` | `mdpresultdll/REL/mdpresultdll/effect` | 340 |
 | 75.45% | `ParticleDraw` | `main/board/effect` | 2,668 |
 | 75.40% | `fn_1_523C` | `resultDll/REL/resultDll/team` | 3,772 |
 | 74.51% | `mbCapListRead` | `main/board/capsule` | 408 |
+| 74.33% | `fn_1_1B194` | `mdpresultdll/REL/mdpresultdll/mdpresult` | 2,400 |
 | 74.26% | `mbPlayerInit` | `main/board/player` | 2,284 |
 | 74.19% | `fn_1_4CC0` | `w06Dll/REL/w06Dll/w06` | 5,704 |
 | 72.64% | `fn_1_15C8` | `instDll/REL/instDll/inst` | 5,204 |
 | 71.48% | `ev_Shop` | `main/board/shopevent` | 5,876 |
 | 71.14% | `ev_OpeningSingle` | `main/board/opening` | 4,244 |
 | 70.63% | `fn_1_13708` | `w02Dll/REL/w02Dll/w02` | 6,292 |
+| 70.33% | `fn_1_1C9B8` | `mdpresultdll/REL/mdpresultdll/mdpresult` | 2,400 |
 | 67.97% | `CapSelectMasuCom` | `main/board/capsule` | 1,536 |
 | 67.67% | `fn_1_E074` | `w02Dll/REL/w02Dll/w02` | 7,744 |
 | 65.81% | `fn_1_8F60` | `w03Dll/REL/w03Dll/w03` | 8,680 |
@@ -133,6 +140,7 @@ order or one wrong type.
 | 55.10% | `MdPartyResume` | `mdpartydll/REL/mdpartydll/mdparty` | 6,432 |
 | 54.72% | `mbHermiteCalcV` | `main/board/math` | 212 |
 | 41.22% | `fn_1_B404` | `resultDll/REL/resultDll/effect` | 468 |
+| 29.47% | `fn_1_12D7C` | `mdpresultdll/REL/mdpresultdll/mdpresult` | 9,724 |
 | 15.25% | `ParticleColorCopy` | `main/board/effect` | 468 |
 
 ## By unit
@@ -146,6 +154,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `w03Dll/REL/w03Dll/w03` | (no source yet) | 4 | 45 | 37,568 |
 | `main/dolphin/thp/THPDec` | (no source yet) | 19 | 19 | 30,016 |
 | `w05Dll/REL/w05Dll/w05` | (no source yet) | 6 | 100 | 26,108 |
+| `mdpresultdll/REL/mdpresultdll/mdpresult` | (no source yet) | 6 | 184 | 23,884 |
 | `main/board/capspecial` | (no source yet) | 5 | 44 | 23,464 |
 | `main/gssdk_lib/asrpho/rec1600/spi1600` | (no source yet) | 57 | 57 | 22,404 |
 | `main/gssdk_lib/asrpho/common/blocks/nbestdp` | (no source yet) | 25 | 25 | 20,688 |
@@ -228,6 +237,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m650dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m670dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mdpartydll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `mdpresultdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mdseldll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `resultDll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `w01Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
@@ -314,6 +324,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `main/dolphin/pad/Padclamp` | (no source yet) | 2 | 2 | 692 |
 | `main/gssdk_lib/asrpho/common/blocks/flfxblks/lkahead` | (no source yet) | 4 | 4 | 684 |
 | `main/board/last5` | (no source yet) | 1 | 10 | 680 |
+| `mdpresultdll/REL/mdpresultdll/effect` | (no source yet) | 2 | 73 | 680 |
 | `main/dolphin/os/OSAudioSystem` | (no source yet) | 2 | 2 | 660 |
 | `main/dolphin/card/CARDRdwr` | (no source yet) | 4 | 4 | 656 |
 | `main/dolphin/card/CARDDir` | (no source yet) | 4 | 4 | 612 |
