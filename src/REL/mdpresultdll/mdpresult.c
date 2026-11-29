@@ -294,7 +294,7 @@ void MdPResultScoreInit(void)
     for (i = 0, conf = lbl_1_bss_1248; i < 4; i++, conf++) {
         conf->playerNo = order[i];
         conf->grpNo = GwPlayerConf[conf->playerNo].grpNo;
-        conf->type = GwPlayerConf[conf->playerNo].type;
+        conf->comF = GwPlayerConf[conf->playerNo].type;
         conf->comDif = GwPlayerConf[conf->playerNo].comDif;
         conf->charNo = GwPlayerConf[conf->playerNo].charNo;
         conf->padNo = GwPlayerConf[conf->playerNo].padNo;

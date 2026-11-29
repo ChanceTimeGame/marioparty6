@@ -28,7 +28,7 @@ typedef struct MdPResultSprData_s {
 typedef struct MdPResultConf_s {
     s16 playerNo; //0x00
     s16 grpNo; //0x02
-    s16 type; //0x04
+    s16 comF; //0x04 GwPlayerConf.type
     s16 comDif; //0x06
     s16 charNo; //0x08
     s16 padNo; //0x0A
