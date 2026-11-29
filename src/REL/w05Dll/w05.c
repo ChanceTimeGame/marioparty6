@@ -7,6 +7,7 @@
 #define mbPlayerMotionGet mbPlayerMotionGet_s16
 #define Hu3D3Dto2D Hu3D3Dto2D_proto
 #define mbStarGetExec mbStarGetExec_proto
+#define mbMasuAttrFindLink mbMasuAttrFindLink_s16
 #include "REL/w05Dll.h"
 #include "game/audio.h"
 #include "game/charman.h"
@@ -27,6 +28,8 @@
 #include "game/board/camera.h"
 #include "game/board/capevent.h"
 #include "game/board/capsule.h"
+#include "game/board/capselect.h"
+#include "game/board/capspecial.h"
 #include "game/board/coin.h"
 #include "game/board/dice.h"
 #include "game/board/comchoice.h"
@@ -49,6 +52,7 @@
 #undef mbPlayerMotionGet
 #undef Hu3D3Dto2D
 #undef mbStarGetExec
+#undef mbMasuAttrFindLink
 void mbPlayerMetalColorSet(GXColor shadow, GXColor hilite);
 int mbMasuFind_TypeStepGet(s16 id, s16 type);
 int mbMasuFind_MAttrStepGet(s16 id, u32 mAttr);
@@ -57,6 +61,8 @@ int mbPlayerMotionGet(int playerNo);
 int Hu3D3Dto2D();
 /* retail calls it with only the player (as capspecial.c does) */
 void mbStarGetExec();
+/* part 6 (fn_1_12D20): retail sign-extends the result into an s16 */
+int mbMasuAttrFindLink(s16 id, u16 attr);
 #include "string.h"
 #include "math.h"
 
@@ -181,6 +187,34 @@ static inline float W05EffRandF(void)
 static inline void W05ObjAttrSet(MBOBJID objId, u32 attr)
 {
     mbObjAttrSet(objId, attr);
+}
+
+/* part 8 */
+static inline float W05EffRandSF(void)
+{
+    return W05EffRandF() - 0.5f;
+}
+
+/* by-value: the copy's address is the inline's parameter */
+static inline void W05SplashCreate(HuVecF pos)
+{
+    fn_1_1F9B0(&pos, 12);
+}
+
+#define W05_SIND(x) sin(M_PI * (x) / 180.0)
+#define W05_COSD(x) cos(M_PI * (x) / 180.0)
+
+static inline void *W05ModelMalloc(u32 size, u32 num)
+{
+    return HuMemDirectMallocNum(HEAP_MODEL, size, num);
+}
+
+/* part 4 */
+static inline void W05ThrowEffCreate(HuVecF pos, HuVecF rot)
+{
+    HuVecF *posP = &pos;
+    HuVecF *rotP = &rot;
+    fn_1_1F57C(posP, rotP, 16);
 }
 
 /* Retail calls sprintf unprototyped (no crclr before the call) */
@@ -336,9 +370,9 @@ void fn_1_F4(void)
             if (num >= 2) {
                 break;
             }
-            linkA = mbMasuAttrFindLink(masuId, 0x2000);
+            linkA = (s16)mbMasuAttrFindLink(masuId, 0x2000);
             mbMasuPosGet(linkA, &posA);
-            linkB = mbMasuAttrFindLink(linkA, 0x2000);
+            linkB = (s16)mbMasuAttrFindLink(linkA, 0x2000);
             mbMasuPosGet(linkB, &posB);
             PSVECSubtract(&posA, &posB, &diff);
             objId = mbObjCreate(W05_DATANUM(0x14), NULL, TRUE);

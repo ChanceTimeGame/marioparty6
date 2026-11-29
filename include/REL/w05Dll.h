@@ -70,6 +70,54 @@ typedef struct W05_RAFTPLAYER_s {
     /* 0x70 */ s32 unk70, unk74, unk78, unk7C, unk80;
 } W05_RAFTPLAYER; /* size 0x84 */
 
+/* part 6: the thrower walking between W05_WORK.shipPos (W05_WORK.unkF0, fn_1_10A18, fn_1_10B90) */
+typedef struct W05Mover_s {
+    /* 0x00 */ s32 objId;
+    /* 0x04 */ s32 mode;
+    /* 0x08 */ s32 time;
+    /* 0x0C */ s32 maxTime;
+    /* 0x10 */ s32 posNo;
+    /* 0x14 */ s32 nextPosNo;
+    /* 0x18 */ float rotStart;
+    /* 0x1C */ float rotEnd;
+    /* 0x20 */ s32 throwTime;
+    /* 0x24 */ HuVecF pos;
+    /* 0x30 */ HuVecF vel;
+    /* 0x3C */ HuVecF rot;
+    /* 0x48 */ HuVecF target;
+} W05_MOVER; /* size 0x54 */
+
+/* part 6: a thrown item, 32 of them (W05_WORK.unkF4, fn_1_11538, fn_1_115CC, fn_1_122DC, fn_1_12720) */
+typedef struct W05Item_s {
+    /* 0x00 */ s32 objId; /* -1: free */
+    /* 0x04 */ s32 mode;
+    /* 0x08 */ s32 type; /* lbl_1_data_50 index */
+    /* 0x0C */ s32 time;
+    /* 0x10 */ s32 maxTime;
+    /* 0x14 */ s32 waitTime;
+    /* 0x18 */ s32 blinkTime;
+    /* 0x1C */ float gravity;
+    /* 0x20 */ HuVecF pos;
+    /* 0x2C */ HuVecF vel;
+    /* 0x38 */ HuVecF rot;
+    /* 0x44 */ HuVecF target;
+} W05_ITEM; /* size 0x50 */
+
+/* lbl_1_bss_C's work (fn_1_19460: 0x14): two particle models, normal and additive */
+typedef struct W05SplashWork_s {
+    /* 0x00 */ int modelId[2]; /* int: the s16 result is stored with stw */
+    /* 0x08 */ int num[2];
+    /* 0x10 */ ANIMDATA *anim;
+} W05_SPLASHWORK;
+
+/* fn_1_1698C: one per water vertex */
+typedef struct W05Wave_s {
+    /* 0x00 */ HuVecF angle;
+    /* 0x0C */ HuVecF amp;
+    /* 0x18 */ HuVecF speed;
+    /* 0x24 */ HuVecF base;
+} W05_WAVE; /* size 0x30 */
+
 /* lbl_1_bss_8: the board's work (0x2CC bytes, fn_1_F4 mallocs and clears it). Fields named
    unkXX are typed from the asm's access widths only (s32 unless only float accesses were seen):
    each part renames/retypes the ones it owns and tells part 1. */
@@ -114,8 +162,8 @@ typedef struct W05Work_s {
     /* 0x0E4 */ float unkE4;
     /* 0x0E8 */ float unkE8;
     /* 0x0EC */ struct W05_RAFTPLAYER_s *unkEC; /* part 5 */
-    /* 0x0F0 */ s32 unkF0;
-    /* 0x0F4 */ s32 unkF4;
+    /* 0x0F0 */ W05_MOVER *unkF0; /* part 6 */
+    /* 0x0F4 */ W05_ITEM *unkF4; /* part 6: [32] */
     /* 0x0F8 */ s32 unkF8;
     /* 0x0FC */ s32 nightObj[3];
     /* 0x108 */ HuVecF lightPos; /* fn_1_1DBC: the light's position */
@@ -132,12 +180,8 @@ typedef struct W05Work_s {
     /* 0x154 */ s32 unk154;
     /* 0x158 */ s32 unk158;
     /* 0x15C */ s32 unk15C;
-    /* 0x160 */ s32 unk160;
-    /* 0x164 */ float unk164;
-    /* 0x168 */ s32 unk168;
-    /* 0x16C */ s32 unk16C;
-    /* 0x170 */ float unk170;
-    /* 0x174 */ s32 unk174;
+    /* 0x160 */ HuVecF unk160; /* fn_1_15558: unk48's position */
+    /* 0x16C */ HuVecF unk16C; /* fn_1_15558: unk4C's position */
     /* 0x178 */ s32 unk178;
     /* 0x17C */ s32 unk17C;
     /* 0x180 */ s32 unk180;
@@ -175,34 +219,22 @@ typedef struct W05Work_s {
     /* 0x204 */ s32 unk204;
     /* 0x208 */ s32 unk208;
     /* 0x20C */ s32 unk20C;
-    /* 0x210 */ s32 unk210;
-    /* 0x214 */ s32 unk214;
-    /* 0x218 */ s32 unk218;
-    /* 0x21C */ s32 unk21C;
-    /* 0x220 */ s32 unk220;
-    /* 0x224 */ s32 unk224;
-    /* 0x228 */ s32 unk228;
-    /* 0x22C */ s32 unk22C;
-    /* 0x230 */ s32 unk230;
-    /* 0x234 */ s32 unk234;
-    /* 0x238 */ s32 unk238;
-    /* 0x23C */ s32 unk23C;
-    /* 0x240 */ s32 unk240;
-    /* 0x244 */ s32 unk244;
-    /* 0x248 */ s32 unk248;
+    /* 0x210 */ s32 unk210[5]; /* fn_1_15C98: an object per 0x2000 masu */
+    /* 0x224 */ s32 unk224[5]; /* fn_1_15C98: hooked on unk210[i] ("punchhook") */
+    /* 0x238 */ s32 unk238[5]; /* fn_1_15C98: that masu's id */
     /* 0x24C */ s32 unk24C;
     /* 0x250 */ s32 unk250;
     /* 0x254 */ s32 unk254;
-    /* 0x258 */ s32 unk258;
-    /* 0x25C */ s32 unk25C;
-    /* 0x260 */ s32 unk260;
-    /* 0x264 */ s32 unk264;
-    /* 0x268 */ s32 unk268;
-    /* 0x26C */ s32 unk26C;
-    /* 0x270 */ s32 unk270;
-    /* 0x274 */ s32 unk274;
-    /* 0x278 */ s32 unk278;
-    /* 0x27C */ s32 unk27C;
+    /* 0x258 */ void *waterDl; /* fn_1_1698C: the water mesh's display list */
+    /* 0x25C */ u32 waterDlSize;
+    /* 0x260 */ HuVec2f *waterSt; /* per vertex, tex 0 */
+    /* 0x264 */ ANIMDATA *waterAnim;
+    /* 0x268 */ HuVec2f *waterStBase; /* per vertex, tex 1 before the scroll */
+    /* 0x26C */ HuVec2f *waterStScroll; /* per vertex, tex 1 */
+    /* 0x270 */ ANIMDATA *waterIndAnim;
+    /* 0x274 */ GXColor *waterColor; /* per vertex */
+    /* 0x278 */ HuVecF *waterVtx; /* per vertex */
+    /* 0x27C */ s32 waterVtxNum;
     /* 0x280 */ float unk280;
     /* 0x284 */ float unk284;
     /* 0x288 */ s32 unk288;
@@ -217,7 +249,7 @@ typedef struct W05Work_s {
     /* 0x2AC */ float unk2AC;
     /* 0x2B0 */ float unk2B0;
     /* 0x2B4 */ float unk2B4;
-    /* 0x2B8 */ s32 unk2B8;
+    /* 0x2B8 */ W05_WAVE *wave; /* per vertex */
     /* 0x2BC */ s32 unk2BC;
     /* 0x2C0 */ s32 unk2C0;
     /* 0x2C4 */ s32 unk2C4;
@@ -298,6 +330,34 @@ void fn_1_19864(HuVecF *pos, HuVecF *vel, float scale, float rotSpeed, float spe
 void fn_1_19A90(HuVecF *pos, float scale);
 void fn_1_1D82C(void);
 void fn_1_1EAF4(void);
+
+
+/* part 3 */
+void fn_1_757C(int no);
+void fn_1_7610(int no);
+void fn_1_814C(OMOBJ *obj);
+void fn_1_8670(OMOBJ *obj);
+void fn_1_8A2C(HuVecF *target, int maxTime);
+void fn_1_8B58(OMOBJ *obj);
+/* part 4 */
+void fn_1_94B4(void);
+void fn_1_94E0(BOOL inF);
+void fn_1_B078(HuVecF *pos, HuVecF *rot, Mtx mtx);
+void fn_1_B304(OMOBJ *obj);
+void fn_1_BB68(int num, float scale, BOOL flag);
+void fn_1_C398(int playerNo);
+void fn_1_D390(int playerNo, int masuId, int motNo, int seNo, HuVecF *ofs);
+/* part 6 */
+void fn_1_122DC(int type, HuVecF *pos, float dirX, float t);
+int fn_1_12720(int itemNo);
+void fn_1_15558(OMOBJ *obj);
+/* part 8 */
+void fn_1_1761C(HU3D_MODEL *modelP, Mtx *mtx);
+void fn_1_17A84(HU3D_MODEL *modelP, Mtx *mtx);
+void fn_1_1964C(OMOBJ *obj);
+int fn_1_1980C(void);
+void fn_1_1A13C(void);
+void fn_1_1C0AC(void);
 
 /* part 10 (fn_1_1D82C..fn_1_1F9B0): its particle works and prototypes */
 /* lbl_1_bss_10: the spark particles (fn_1_1D82C..fn_1_1EA60) */
