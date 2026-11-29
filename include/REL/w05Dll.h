@@ -389,7 +389,7 @@ void fn_1_1EE24(void);
 int fn_1_1EE38(void);
 int fn_1_1EE80(HuVecF pos, HuVecF vel, float scale, float rotSpeed, float fadeSpeed, GXColor color);
 void fn_1_1F090(HuVecF *pos, float radius, float height, int num);
-void fn_1_1F57C(HuVecF *pos, HuVecF *rot, int num);
+void fn_1_1F57C(HuVecF pos, HuVecF rot, int num);
 void fn_1_1F9B0(HuVecF *pos, int num);
 
 #endif
