@@ -159,6 +159,20 @@ static inline int W05HandicapGet(int playerNo)
     return GwPlayer[playerNo].handicap;
 }
 
+/* part 9: the capsule effects' random table */
+static inline s16 W05EffRand(void)
+{
+    if (++mbCapEffNum >= 1024) {
+        mbCapEffNum = 0;
+    }
+    return mbCapEffData[mbCapEffNum];
+}
+
+static inline float W05EffRandF(void)
+{
+    return (1.0f / 32767.0f) * W05EffRand();
+}
+
 /* Retail calls sprintf unprototyped (no crclr before the call) */
 int sprintf();
 
@@ -187,6 +201,193 @@ void ObjectSetup(void)
 {
     GwSystem.partyF = TRUE;
     mbObjectSetup(4, fn_1_F4, fn_1_1D50);
+}
+
+void fn_1_1D50(void)
+{
+    if (lbl_1_bss_18 >= 0) {
+        mbObjKill(lbl_1_bss_18);
+        lbl_1_bss_18 = -1;
+    }
+    mbCapThrowColCreate(-1);
+    fn_1_197F8();
+    lbl_1_bss_0 = NULL;
+}
+
+void fn_1_1FB8(void)
+{
+    mbWinCreate(2, 0x330030, mbGuideSpeakerNoGet());
+    mbWinTopWait();
+    mbWipeDissolveFadeOutTime(1);
+    fn_1_35F0(0, 0, 1);
+    mbWipeDissolveFadeInTime(60);
+}
+
+void fn_1_2010(void)
+{
+    W05_WORK *work = lbl_1_bss_8;
+
+    if (GwSystem.curTime == 0) {
+        Hu3DBGColorSet(127, 127, 192);
+    } else {
+        Hu3DBGColorSet(64, 64, 127);
+    }
+    Hu3DModelLightInfoSet(mbObjModelIDGet(lbl_1_bss_18), 1);
+}
+
+void fn_1_2094(void)
+{
+    Hu3DBGColorSet(255, 255, 255);
+}
+
+void fn_1_20C0(float x, float y, float z, int time)
+{
+    W05_WORK *work = lbl_1_bss_8;
+
+    work->unk144 = 1;
+    work->unk130.x = x;
+    work->unk130.y = y;
+    work->unk130.z = z;
+    work->unk140 = time;
+}
+
+int fn_1_20F8(int playerNo, s16 masuId)
+{
+    if (!(mbMasuMAttrGet(masuId) & 0x1)) {
+        if (mbMasuMAttrGet(masuId) & 0x20) {
+            fn_1_E4A0(playerNo, masuId);
+        } else if (mbMasuMAttrGet(masuId) & 0x8) {
+            if (GwSystem.curTime == 0) {
+                fn_1_12D20(playerNo, masuId);
+            } else {
+                fn_1_13C3C(playerNo, masuId);
+            }
+        } else if (mbMasuMAttrGet(masuId) & 0x2000) {
+            fn_1_160E4(playerNo, masuId);
+        }
+    }
+    return TRUE;
+}
+
+void fn_1_21D8(int playerNo)
+{
+    W05_WORK *work = lbl_1_bss_8;
+
+    if (work->unk2C0) {
+        fn_1_3308(1);
+        fn_1_3540();
+        work->unk2C0 = 0;
+    }
+}
+
+int fn_1_2228(void)
+{
+    return 0;
+}
+
+int fn_1_2230(int playerNo, s16 masuId)
+{
+    return 0;
+}
+
+int fn_1_2238(int playerNo, s16 masuId)
+{
+    W05_WORK *work = lbl_1_bss_8;
+
+    if (mbMasuMAttrGet(masuId) & 0x10) {
+        fn_1_42B4(playerNo);
+    } else if (!(mbMasuMAttrGet(masuId) & 0x1)) {
+        if (mbMasuMAttrGet(masuId) & 0x400) {
+            mbMoveNumDispSet(playerNo, FALSE);
+            fn_1_8FC0(playerNo, masuId);
+            mbMoveNumDispSet(playerNo, TRUE);
+        } else if (mbMasuMAttrGet(masuId) & 0x2) {
+            mbMoveNumDispSet(playerNo, FALSE);
+            fn_1_9528(playerNo, masuId);
+        }
+    }
+    return 0;
+}
+
+int fn_1_231C(s16 masuId, u32 mAttr, s16 *linkTbl, int hookF)
+{
+    return -1;
+}
+
+void fn_1_2324(BOOL startF)
+{
+    W05_WORK *work = lbl_1_bss_8;
+    int i;
+
+    if (startF) {
+        work->unk2BC = 1;
+        switch (lbl_1_bss_4->state) {
+            case 0:
+                for (i = 1; i < mbMasuNumGet(); i++) {
+                    if (mbMasuMAttrGet(i) & 0x800) {
+                        mbMapSprAdd(14, i);
+                    }
+                    if (mbMasuMAttrGet(i) & 0x1000) {
+                        mbMapSprAdd(15, i);
+                    }
+                }
+                break;
+            case 1:
+            default:
+                for (i = 1; i < mbMasuNumGet(); i++) {
+                    if (mbMasuMAttrGet(i) & 0x1000) {
+                        mbMapSprAdd(14, i);
+                    }
+                    if (mbMasuMAttrGet(i) & 0x800) {
+                        mbMapSprAdd(15, i);
+                    }
+                }
+                break;
+        }
+        work->unk1E4 = 0;
+    } else {
+        work->unk2BC = 0;
+        work->unk1E4 = 1;
+    }
+}
+
+void fn_1_246C(BOOL startF)
+{
+    W05_WORK *work = lbl_1_bss_8;
+
+    if (GwSystem.curTime) {
+        if (startF) {
+            work->unk14C = 0;
+        } else {
+            work->unk14C = 1;
+        }
+    }
+}
+
+void fn_1_24C4(void)
+{
+}
+
+void fn_1_285C(void)
+{
+    W05_WORK *work = lbl_1_bss_8;
+
+    if (work->unk2C4 && work->unk2C8) {
+        if (!mbWipeSpecialCheck() && !mbWipeSpecialStatGet()) {
+            mbWipeFadeOut();
+        }
+    } else {
+        HuPrcVSleep();
+    }
+}
+
+int fn_1_28C8(int playerNo, int linkNum, s16 *linkTbl, BOOL partyF)
+{
+    return 0;
+}
+
+void fn_1_2B50(void)
+{
 }
 
 /* @@PART2@@ */

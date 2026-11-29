@@ -256,6 +256,8 @@ void fn_1_3308(int arg0);
 void fn_1_3540(void);
 void fn_1_35F0(int arg0, int arg1, int arg2);
 void fn_1_42B4(int playerNo);
+void fn_1_76A4(int no, HuVecF *a, HuVecF *b, Mtx mtx);
+void fn_1_7AF8(int no, HuVecF *a, HuVecF *b, Mtx mtx);
 void fn_1_80AC(int arg0, int arg1);
 void fn_1_80D4(int arg0, int arg1);
 void fn_1_80FC(int arg0, int arg1);
@@ -270,6 +272,9 @@ void fn_1_160E4(int playerNo, s16 masuId);
 void fn_1_1698C(void);
 void fn_1_19460(void);
 void fn_1_197F8(void);
+/* floats before the by-value colour, or CW evaluates the args in the wrong order */
+void fn_1_19864(HuVecF *pos, HuVecF *vel, float scale, float rotSpeed, float speed, GXColor color, int time, int type);
+void fn_1_19A90(HuVecF *pos, float scale);
 void fn_1_1D82C(void);
 void fn_1_1EAF4(void);
 
