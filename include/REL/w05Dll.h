@@ -146,8 +146,7 @@ typedef struct W05Work_s {
     /* 0x18C */ s32 unk18C;
     /* 0x190 */ s32 unk190;
     /* 0x194 */ s32 unk194;
-    /* 0x198 */ s32 unk198;
-    /* 0x19C */ s32 unk19C;
+    /* 0x198 */ s32 unk198[2]; /* the two ship objects (parts 2, 3) */
     /* 0x1A0 */ s32 unk1A0;
     /* 0x1A4 */ s32 unk1A4;
     /* 0x1A8 */ s32 unk1A8;
@@ -235,7 +234,7 @@ extern OMOBJ *lbl_1_bss_14; /* fn_1_1EAF4.. */
 extern MBOBJID lbl_1_bss_18; /* the map object */
 
 /* .data defined in HEAD that later parts use */
-extern char *lbl_1_data_40[4]; /* "shiphook1".."shiphook4" (fn_1_3308) */
+extern char *lbl_1_data_40[2][2]; /* "shiphook1".."shiphook4" (fn_1_3308) */
 extern int lbl_1_data_50[3]; /* data numbers (fn_1_F4, fn_1_12360) */
 
 /* Part 1 */
@@ -262,10 +261,12 @@ void fn_1_2B50(void);
 
 /* Parts 2-10 (from part 1's calls; each part corrects its own) */
 void fn_1_2B54(void);
-void fn_1_3308(int arg0);
+void fn_1_3308(int no);
 void fn_1_3540(void);
-void fn_1_35F0(int arg0, int arg1, int arg2);
+void fn_1_35F0(BOOL fadeF, BOOL specialF, BOOL messF);
 void fn_1_42B4(int playerNo);
+void fn_1_433C(int playerNo);
+void fn_1_5900(int playerNo);
 void fn_1_76A4(int no, HuVecF *a, HuVecF *b, Mtx mtx);
 void fn_1_7AF8(int no, HuVecF *a, HuVecF *b, Mtx mtx);
 void fn_1_80AC(int arg0, int arg1);

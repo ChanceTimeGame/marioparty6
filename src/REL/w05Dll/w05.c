@@ -6,6 +6,7 @@
 #define mbMasuFind_MAttrStepGet mbMasuFind_MAttrStepGet_s16
 #define mbPlayerMotionGet mbPlayerMotionGet_s16
 #define Hu3D3Dto2D Hu3D3Dto2D_proto
+#define mbStarGetExec mbStarGetExec_proto
 #include "REL/w05Dll.h"
 #include "game/audio.h"
 #include "game/charman.h"
@@ -47,12 +48,15 @@
 #undef mbMasuFind_MAttrStepGet
 #undef mbPlayerMotionGet
 #undef Hu3D3Dto2D
+#undef mbStarGetExec
 void mbPlayerMetalColorSet(GXColor shadow, GXColor hilite);
 int mbMasuFind_TypeStepGet(s16 id, s16 type);
 int mbMasuFind_MAttrStepGet(s16 id, u32 mAttr);
 int mbPlayerMotionGet(int playerNo);
 /* retail calls it unprototyped (dead result copies after the call) */
 int Hu3D3Dto2D();
+/* retail calls it with only the player (as capspecial.c does) */
+void mbStarGetExec();
 #include "string.h"
 #include "math.h"
 
@@ -72,7 +76,7 @@ OMOBJ *lbl_1_bss_0;
 
 HuVecF lbl_1_data_0 = { 2885.0f, 295.0f, 2670.0f };
 HuVecF lbl_1_data_C = { 2885.0f, 295.0f, 2870.0f };
-char *lbl_1_data_40[4] = { "shiphook1", "shiphook2", "shiphook3", "shiphook4" };
+char *lbl_1_data_40[2][2] = { { "shiphook1", "shiphook2" }, { "shiphook3", "shiphook4" } };
 int lbl_1_data_50[3] = { 0x50004, DATANUM(DATA_w05, 0x27), DATANUM(DATA_w05, 0x26) };
 /* unreferenced */
 float lbl_1_data_5C[84] = {
