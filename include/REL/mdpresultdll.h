@@ -48,24 +48,32 @@ typedef struct MdPResultRule_s {
 typedef struct MdPResultScore_s {
     s16 playerNo; //0x00 first player of the team in tag mode
     s16 teamNo; //0x02 0, or the team number in tag mode
-    s16 no; //0x04
+    union {
+        s16 no; //0x04
+        s16 rank; //0x04 (part 5)
+    };
     s16 star; //0x06
     s16 coin; //0x08
-    s16 coinTotalMg; //0x0A
-    s16 capsuleUseNum; //0x0C
-    s16 hatenaMasuNum; //0x0E
-    s16 star2; //0x10
-    s16 coin2; //0x12
-    s16 coinTotalMg2; //0x14
-    s16 capsuleUseNum2; //0x16
-    s16 plusMasuNum; //0x18
-    s16 minusMasuNum; //0x1A
-    s16 capsuleMasuNum; //0x1C
-    s16 hatenaMasuNum2; //0x1E
-    s16 kettouMasuNum; //0x20
-    s16 miracleMasuNum; //0x22
-    s16 koopaMasuNum; //0x24
-    s16 donkeyMasuNum; //0x26
+    union {
+        struct {
+        s16 coinTotalMg; //0x0A
+        s16 capsuleUseNum; //0x0C
+        s16 hatenaMasuNum; //0x0E
+        s16 star2; //0x10
+        s16 coin2; //0x12
+        s16 coinTotalMg2; //0x14
+        s16 capsuleUseNum2; //0x16
+        s16 plusMasuNum; //0x18
+        s16 minusMasuNum; //0x1A
+        s16 capsuleMasuNum; //0x1C
+        s16 hatenaMasuNum2; //0x1E
+        s16 kettouMasuNum; //0x20
+        s16 miracleMasuNum; //0x22
+        s16 koopaMasuNum; //0x24
+        s16 donkeyMasuNum; //0x26
+        };
+        s16 bonus[15]; //0x0A (part 5)
+    };
     s16 handicap; //0x28
 } MDPRESULT_SCORE; //size 0x2A
 
@@ -112,6 +120,12 @@ typedef struct MdPResultPath_s {
     u32 unk3C; //0x3C
 } MDPRESULT_PATH; //size 0x40
 typedef MDPRESULT_PATH MDPRESULT_ORBIT;
+
+/* lbl_1_bss_714 (part 7) */
+typedef struct MdPResultSprGrp_s {
+    HUSPR_GROUPID grpId; //0x00
+    HUSPRID sprId[3]; //0x02
+} MDPRESULT_SPRGRP; //size 0x8
 
 /* lbl_1_bss_ADC[11] (part 2) */
 typedef struct MdPResultBgObj_s {
@@ -196,7 +210,7 @@ extern MDPRESULT_PATH lbl_1_bss_8EC[7];
 extern MDPRESULT_GLITTER lbl_1_bss_8AC[4];
 extern MDPRESULT_81C lbl_1_bss_81C[9];
 extern MDPRESULT_71C lbl_1_bss_71C[4];
-extern s16 lbl_1_bss_714[4];
+extern MDPRESULT_SPRGRP lbl_1_bss_714;
 extern s16 lbl_1_bss_70C[4];
 extern s16 lbl_1_bss_66C[80];
 extern s16 lbl_1_bss_3D2[333];
@@ -340,14 +354,36 @@ void MdPResultPlayerMotionIdle(void);
 void MdPResultGlitterUpdate(OMOBJ *obj);
 
 /* parts 2-9: prototypes, in reference order */
+void fn_1_4B44(void);
 void fn_1_4BB8(OMOBJ *obj);
+void fn_1_4C60(void);
 void fn_1_BB60(OMOBJ *obj);
 void fn_1_C23C(u8 mask);
 void fn_1_C358(void);
 s16 fn_1_C9A0(void);
+void fn_1_DC38(s16 no);
+void fn_1_E658(s16 no);
+void fn_1_10270(OMOBJ *obj, MDPRESULT_CAMERA *camera);
+void fn_1_105CC(void);
+void fn_1_10B34(void);
+void fn_1_11208(s16 no);
 s32 fn_1_1295C(void);
 s16 fn_1_12C80(u8 *mask);
 s32 fn_1_12D7C(u8 mask);
+s32 fn_1_15378(void);
+void fn_1_1648C(void);
+void fn_1_169A4(void);
+s32 fn_1_170DC(void);
+s32 fn_1_171EC(void);
+void fn_1_17248(void);
+void fn_1_17B10(void);
+void fn_1_17CF4(void);
+void fn_1_17D94(void);
+void fn_1_17DCC(OMOBJ *obj);
+void fn_1_1AAF8(void);
+void fn_1_1AB5C(void);
+void fn_1_1E204(void);
+void fn_1_1E258(void);
 
 /* effect.c part 2 (pb02) functions called from mdpresult.c: drop this once the @@EFFECT@@ block has it */
 void fn_1_25DB0(s16 no, HuVecF *pos, float alpha);
@@ -355,7 +391,9 @@ void fn_1_25E6C(s16 no, s32 mode, HuVecF *pos, float size, GXColor *color);
 void fn_1_25FF4(s16 no);
 void fn_1_26070(s16 no, s32 mode, HuVecF *pos, float size, GXColor *color);
 void fn_1_2668C(s16 no, s32 mode, HuVecF *pos, float size, GXColor *color);
+void fn_1_26BE4(s16 no);
 void fn_1_26CF8(s32 no, HuVecF *pos, float alpha);
+void fn_1_26F74(void);
 
 /* @@MDPRESULT_END@@ */
 

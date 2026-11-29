@@ -62,7 +62,7 @@ MDPRESULT_PATH lbl_1_bss_8EC[7];
 MDPRESULT_GLITTER lbl_1_bss_8AC[4];
 MDPRESULT_81C lbl_1_bss_81C[9];
 MDPRESULT_71C lbl_1_bss_71C[4];
-s16 lbl_1_bss_714[4];
+MDPRESULT_SPRGRP lbl_1_bss_714;
 s16 lbl_1_bss_70C[4];
 s16 lbl_1_bss_66C[80];
 s16 lbl_1_bss_3D2[333];
