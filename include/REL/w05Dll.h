@@ -50,6 +50,26 @@ typedef struct W05BoardWork_s {
     /* 0x00 */ u8 state; /* fn_1_2324 switches on it; cleared on a new save */
 } W05_BOARDWORK;
 
+/* part 5: a player on the raft (W05_WORK.unkEC, 0x84 bytes) */
+typedef struct W05_RAFTPLAYER_s {
+    /* 0x00 */ s32 playerNo;
+    /* 0x04 */ s32 mode;
+    /* 0x08 */ s32 unk08;
+    /* 0x0C */ s32 unk0C;
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ s32 stkX;
+    /* 0x18 */ s32 stkY;
+    /* 0x1C */ s32 btn;
+    /* 0x20 */ s32 btnDown;
+    /* 0x24 */ float dir;
+    /* 0x28 */ float speed[8];
+    /* 0x48 */ s32 speedNo;
+    /* 0x4C */ HuVecF pos;
+    /* 0x58 */ HuVecF vel;
+    /* 0x64 */ HuVecF rot;
+    /* 0x70 */ s32 unk70, unk74, unk78, unk7C, unk80;
+} W05_RAFTPLAYER; /* size 0x84 */
+
 /* lbl_1_bss_8: the board's work (0x2CC bytes, fn_1_F4 mallocs and clears it). Fields named
    unkXX are typed from the asm's access widths only (s32 unless only float accesses were seen):
    each part renames/retypes the ones it owns and tells part 1. */
@@ -87,19 +107,13 @@ typedef struct W05Work_s {
     /* 0x084 */ s32 unk84;
     /* 0x088 */ s32 unk88;
     /* 0x08C */ HuVecF shipPos[4]; /* fn_1_F4: from the "ukyasihook" matrices */
-    /* 0x0BC */ s32 unkBC;
-    /* 0x0C0 */ s32 unkC0;
-    /* 0x0C4 */ s32 unkC4;
-    /* 0x0C8 */ s32 unkC8;
-    /* 0x0CC */ s32 unkCC;
-    /* 0x0D0 */ s32 unkD0;
-    /* 0x0D4 */ s32 unkD4;
-    /* 0x0D8 */ s32 unkD8;
-    /* 0x0DC */ s32 unkDC;
+    /* 0x0BC */ HuVecF unkBC; /* part 5: the raft centre */
+    /* 0x0C8 */ HuVecF unkC8; /* part 5: the raft's ends */
+    /* 0x0D4 */ HuVecF unkD4;
     /* 0x0E0 */ float unkE0;
     /* 0x0E4 */ float unkE4;
     /* 0x0E8 */ float unkE8;
-    /* 0x0EC */ s32 unkEC;
+    /* 0x0EC */ struct W05_RAFTPLAYER_s *unkEC; /* part 5 */
     /* 0x0F0 */ s32 unkF0;
     /* 0x0F4 */ s32 unkF4;
     /* 0x0F8 */ s32 unkF8;
@@ -261,6 +275,16 @@ void fn_1_8124(int arg0, int arg1);
 void fn_1_8FC0(int playerNo, int masuId);
 void fn_1_9528(int playerNo, int masuId);
 void fn_1_E4A0(int playerNo, int masuId);
+void fn_1_F5C4(int playerNo);
+int fn_1_F87C(int time);
+void fn_1_101F8(void);
+void fn_1_1024C(void);
+void fn_1_10A18(int objId); /* retail passes the id with no extsh */
+int fn_1_10B90(int time);
+void fn_1_114E4(void);
+void fn_1_11538(void);
+int fn_1_115CC(int time);
+void fn_1_12288(void);
 void fn_1_12D20(int playerNo, int masuId);
 void fn_1_13C3C(int playerNo, int masuId);
 void fn_1_15C98(void);
