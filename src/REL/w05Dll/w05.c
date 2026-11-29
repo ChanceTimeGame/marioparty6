@@ -218,9 +218,9 @@ void fn_1_1DBC(OMOBJ *obj)
 {
     W05_WORK *work = lbl_1_bss_8;
     float t;
-    HuVecF dir;
-    HuVecF pos;
     HuVecF rot;
+    HuVecF pos;
+    HuVecF dir;
     Mtx mtx;
     int i;
 
@@ -400,8 +400,108 @@ void fn_1_246C(BOOL startF)
     }
 }
 
+/* fn_1_24C4: the time-change cameras */
+HuVecF lbl_1_data_3A8 = { -3250.0f, 338.0f, 4762.0f };
+HuVecF lbl_1_data_3B4 = { 328.0f, -5.0f, 0.0f };
+float lbl_1_data_3C0 = 2500.0f;
+/* unreferenced */
+float lbl_1_data_3C4[21] = {
+    -3250.0f, 838.0f, 3462.0f, 328.0f, 30.0f, 0.0f, 500.0f, 3853.0f, 195.0f, 1294.0f, 305.0f, -6.0f,
+    0.0f, 3211.0f, 3853.0f, 695.0f, 1294.0f, 325.0f, -36.0f, 0.0f, 511.0f
+};
+HuVecF lbl_1_data_418 = { 902.0f, 1511.0f, -1149.0f };
+HuVecF lbl_1_data_424 = { 315.0f, 9.0f, 0.0f };
+float lbl_1_data_430 = 2092.0f;
+HuVecF lbl_1_data_434 = { 902.0f, 1011.0f, -1149.0f };
+HuVecF lbl_1_data_440 = { 360.0f, -20.0f, 0.0f };
+float lbl_1_data_44C = 1592.0f;
+HuVecF lbl_1_data_450 = { 3295.0f, 1309.0f, 4016.0f };
+HuVecF lbl_1_data_45C = { 315.0f, 30.0f, 0.0f };
+float lbl_1_data_468 = 2000.0f;
+HuVecF lbl_1_data_46C = { 1890.0f, 209.0f, 3035.0f };
+HuVecF lbl_1_data_478 = { 349.0f, -60.0f, 0.0f };
+float lbl_1_data_484 = 1200.0f;
+HuVecF lbl_1_data_488 = { -3304.0f, 1138.0f, 4758.0f };
+HuVecF lbl_1_data_494 = { 352.0f, 351.0f, 0.0f };
+float lbl_1_data_4A0 = 1500.0f;
+
 void fn_1_24C4(void)
 {
+    int i;
+    W05_WORK *work = lbl_1_bss_8;
+    int winId;
+    HuVec2f pos;
+
+    for (i = 0; i < 4; i++) {
+        mbPlayerDispSet(i, FALSE);
+    }
+    mbCameraCenterSetV(&lbl_1_data_488);
+    mbCameraRotSetV(&lbl_1_data_494);
+    mbCameraZoomSet(lbl_1_data_4A0);
+    mbWipeFadeIn();
+    mbTelopTimeChangeCreate();
+    while (mbTelopTimeChangeCheck()) {
+        HuPrcVSleep();
+    }
+    mbWipeFadeOut();
+    HuPrcVSleep();
+    mbCameraCenterSetV(&lbl_1_data_3A8);
+    mbCameraRotSetV(&lbl_1_data_3B4);
+    mbCameraZoomSet(lbl_1_data_3C0);
+    mbCameraCenterSetV(&lbl_1_data_418);
+    mbCameraRotSetV(&lbl_1_data_424);
+    mbCameraZoomSet(lbl_1_data_430);
+    if (!work->unk2C4) {
+        mbCameraMovePos(&lbl_1_data_434, &lbl_1_data_440, NULL, lbl_1_data_44C, -1.0f, 160);
+    }
+    winId = mbWinCreateHelp(0x26000C);
+    mbWinPosGet(winId, &pos);
+    pos.y = 408.0f;
+    mbWinPosSet(winId, pos.x, pos.y);
+    work->unk2C8 = 1;
+    if (!work->unk2C4) {
+        mbWipeFadeIn();
+    }
+    for (i = 0; i < 60.0f; i++) {
+        fn_1_285C();
+    }
+    for (i = 0; i < 60.0f; i++) {
+        fn_1_285C();
+    }
+    if (!work->unk2C4) {
+        mbWipeFadeOut();
+    }
+    mbWipeWait();
+    while (!work->unk2C4 && !mbCameraMoveCheck()) {
+        fn_1_285C();
+    }
+    mbCameraEyeSetV(&lbl_1_data_450);
+    mbCameraCenterSetV(&lbl_1_data_450);
+    mbCameraRotSetV(&lbl_1_data_45C);
+    mbCameraZoomSet(lbl_1_data_468);
+    mbCameraMoveOnSet(FALSE);
+    fn_1_285C();
+    mbCameraMoveOnSet(TRUE);
+    if (!work->unk2C4) {
+        mbCameraMovePos(&lbl_1_data_46C, &lbl_1_data_478, NULL, lbl_1_data_484, -1.0f, 300);
+    }
+    if (!work->unk2C4) {
+        mbWipeFadeIn();
+    }
+    for (i = 0; i < 120.0f; i++) {
+        fn_1_285C();
+    }
+    if (!work->unk2C4) {
+        mbWipeFadeOut();
+    }
+    mbWipeWait();
+    fn_1_285C();
+    mbWipeWait();
+    for (i = 0; i < 4; i++) {
+        mbPlayerDispSet(i, TRUE);
+    }
+    work->unk2C8 = 0;
+    mbWinKill(winId);
 }
 
 void fn_1_285C(void)
@@ -419,7 +519,79 @@ void fn_1_285C(void)
 
 int fn_1_28C8(int playerNo, int linkNum, s16 *linkTbl, BOOL partyF)
 {
-    return 0;
+    static const s8 comChanceTbl[4] = { 30, 20, 10, 0 };
+    W05_WORK *work = lbl_1_bss_8;
+    int i;
+    int choice;
+    int step;
+    int minStep;
+    int type;
+    int maxStep;
+
+    choice = -1;
+    minStep = 9999;
+    maxStep = 0;
+    switch (lbl_1_bss_4->state) {
+        case 0:
+            type = 7;
+            break;
+        default:
+            type = 10;
+            break;
+    }
+    if (partyF) {
+        for (i = 0; i < linkNum; i++) {
+            step = mbMasuFind_TypeStepGet2(linkTbl[i], type, TRUE, TRUE);
+            if (step < minStep) {
+                choice = i;
+                minStep = step;
+            }
+        }
+        return choice;
+    }
+    if (type == 7) {
+        for (i = 0; i < linkNum; i++) {
+            step = mbMasuFind_TypeStepGet2(linkTbl[i], type, TRUE, TRUE);
+            if (step < minStep) {
+                choice = i;
+                minStep = step;
+            }
+        }
+        if (choice < 0 || (minStep > 20 && mbRandMod(100) < comChanceTbl[GwPlayer[playerNo].comDif])) {
+            i = 0;
+            while (TRUE) {
+                if (mbMasuGet(linkTbl[i])->linkNum != 0 && mbRandMod(1000) < 500) {
+                    break;
+                }
+                if (++i >= linkNum) {
+                    i = 0;
+                }
+            }
+            choice = i;
+        }
+        return choice;
+    } else {
+        for (i = 0; i < linkNum; i++) {
+            step = mbMasuFind_TypeStepGet2(linkTbl[i], type, TRUE, TRUE);
+            if (step > maxStep) {
+                choice = i;
+                maxStep = step;
+            }
+        }
+        if (choice < 0 || (maxStep > 20 && mbRandMod(100) < comChanceTbl[GwPlayer[playerNo].comDif])) {
+            i = 0;
+            while (TRUE) {
+                if (mbMasuGet(linkTbl[i])->linkNum != 0 && mbRandMod(1000) < 500) {
+                    break;
+                }
+                if (++i >= linkNum) {
+                    i = 0;
+                }
+            }
+            choice = i;
+        }
+        return choice;
+    }
 }
 
 void fn_1_2B50(void)
