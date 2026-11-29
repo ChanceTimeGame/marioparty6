@@ -36,6 +36,7 @@
 #include "game/board/opening.h"
 #include "game/board/scroll.h"
 #include "game/board/shopevent.h"
+#include "game/board/snpc.h"
 #include "game/board/status.h"
 #include "game/board/star.h"
 #include "game/board/telop.h"
@@ -59,10 +60,6 @@ int Hu3D3Dto2D();
 void HuSprTexLoad(ANIMDATA *anim, s16 bmpNo, s16 texMapId, GXTexWrapMode wrapS, GXTexWrapMode wrapT, GXTexFilter filter);
 s16 HmfInverseMtxF3X3(Mtx src, Mtx dst);
 
-/* snpc.h is left out: retail calls the mbObjFade* functions unprototyped (extsh on the id) */
-void mbObjFadeCreate();
-void mbObjFadeKill();
-void mbObjFadeTexColorSet();
 
 typedef void (*VoidFunc)(void);
 extern const VoidFunc _ctors[];
@@ -80,18 +77,18 @@ ANIMDATA *lbl_1_bss_7264;
 s32 lbl_1_bss_7260;
 s32 lbl_1_bss_725C;
 HU3D_MODELID lbl_1_bss_724C[8];
-s32 lbl_1_bss_7248;
+W04_FLAG *lbl_1_bss_7248;
 s32 lbl_1_bss_7244;
-u8 lbl_1_bss_1244[0x6000];
-s16 lbl_1_bss_1240;
-s32 lbl_1_bss_123C;
+W04_SNOW lbl_1_bss_1244[512];
+HU3D_MODELID lbl_1_bss_1240;
+void *lbl_1_bss_123C;
 s32 lbl_1_bss_1238;
-s32 lbl_1_bss_1234;
-s32 lbl_1_bss_1230;
+ANIMDATA *lbl_1_bss_1234;
+float lbl_1_bss_1230;
 s32 lbl_1_bss_122C;
-u8 lbl_1_bss_1218[0x14];
+W04_BALL lbl_1_bss_1218;
 s16 lbl_1_bss_1214;
-u8 lbl_1_bss_D94[0x480];
+W04_GRID lbl_1_bss_D94[12][12];
 s32 lbl_1_bss_D90;
 u8 lbl_1_bss_D80[0x10];
 u8 lbl_1_bss_C50[0x130];
@@ -233,6 +230,12 @@ static inline float W04Sqrtf(float x)
         return y;
     }
     return x;
+}
+
+/* fn_1_EC4: each use is a fresh register */
+static inline int W04HandicapGet(int playerNo)
+{
+    return GwPlayer[playerNo].handicap;
 }
 
 /* Retail calls sprintf unprototyped (no crclr before the call) */
@@ -609,19 +612,16 @@ void fn_1_EC4(void)
     HU3D_LIGHT *light = Hu3DGlobalLight;
     int i;
     int playerNo;
-    int handicap;
 
     if (mbSaveNewF) {
         if (!GWTeamGet()) {
             for (i = 0; i < 4; i++) {
-                handicap = GwPlayer[i].handicap;
-                mbPlayerStarSet(i, handicap + 5);
+                mbPlayerStarSet(i, W04HandicapGet(i) + 5);
             }
         } else {
             for (i = 0; i < 2; i++) {
                 playerNo = mbPlayerTeamFindPlayer(i, 0);
-                handicap = GwPlayer[playerNo].handicap;
-                mbPlayerStarSet(playerNo, handicap + 10);
+                mbPlayerStarSet(playerNo, W04HandicapGet(playerNo) + 10);
             }
         }
     }
@@ -661,13 +661,13 @@ int fn_1_1140(int playerNo, int linkNum, s16 *linkTbl, BOOL partyF)
 {
     int i;
     s16 starNo;
-    u32 mAttr;
     int minStep;
-    s16 masuId;
-    s16 targetId;
-    int step;
-    s16 otherId;
+    u32 mAttr;
     int dist;
+    s16 masuId;
+    int step;
+    s16 targetId;
+    s16 otherId;
 
     minStep = 9999;
     if (partyF) {
@@ -761,7 +761,7 @@ void fn_1_143C(void)
     work->particleId = mbParticleCreate(work->anim, 30);
     Hu3DModelLayerSet(work->particleId, 5);
     mbParticleAttrSet(work->particleId, 8);
-    mbParticleBlendModeSet(work->particleId, 1);
+    mbParticleBlendModeSet((s16)work->particleId, 1);
     mbParticleHookSet(work->particleId, fn_1_19EC);
     Hu3DModelAttrSet(work->particleId, HU3D_ATTR_DISPOFF);
     winId = -1;
@@ -769,8 +769,8 @@ void fn_1_143C(void)
         for (i = 0; i < 3; i++) {
             objId = fn_1_4B28(i);
             mbObjPosGet(objId, &pos);
-            mbObjFadeCreate(objId, &pos);
-            mbObjFadeTexColorSet(objId, 0x80, 0x80, 0x80, 1.0f);
+            mbObjFadeCreate((s16)objId, &pos);
+            mbObjFadeTexColorSet((s16)objId, 0x80, 0x80, 0x80, 1.0f);
             mbObjDispSet(objId, TRUE);
         }
     }
@@ -797,7 +797,7 @@ void fn_1_143C(void)
     if (GwSystem.curTime == 0) {
         for (i = 0; i < 3; i++) {
             objId = fn_1_4B28(i);
-            mbObjFadeKill(objId);
+            mbObjFadeKill((s16)objId);
             mbObjDispSet(objId, FALSE);
         }
     }
@@ -822,10 +822,10 @@ s32 lbl_1_data_510[4] = { 5, 5, 5, 5 };
 void fn_1_1738(void)
 {
     W04_TIMECHANGE *work = &lbl_1_bss_7270;
-    MBPARTICLE *particleP;
     int i;
-    MBOBJID objId;
     int j;
+    MBOBJID objId;
+    MBPARTICLE *particleP;
     float t;
     HuVecF pos;
     HuVecF objPos;
@@ -942,13 +942,15 @@ void fn_1_1D74(void)
 {
     W04_DICENPC *npc;
     int i;
+    s32 size;
     u32 mAttr;
     HuVecF masuPos;
     HuVecF linkPos;
     HuVecF dir;
 
     lbl_1_bss_7268 = mbMasuMAttrListGet(0x380, NULL);
-    npc = lbl_1_bss_726C = mbMalloc(lbl_1_bss_7268 * sizeof(W04_DICENPC));
+    size = lbl_1_bss_7268 * sizeof(W04_DICENPC);
+    lbl_1_bss_726C = npc = mbMalloc(size);
     for (i = 0; i < lbl_1_bss_7268; i++, npc++) {
         if (GwSystem.curTime == 0) {
             npc->objId = mbObjCreate(W04_DATANUM(0x20), lbl_1_data_520, FALSE);
@@ -990,11 +992,11 @@ void fn_1_1D74(void)
 
 void fn_1_215C(void)
 {
-    if (lbl_1_bss_726C != NULL) {
+    if (lbl_1_bss_726C) {
         W04Free(lbl_1_bss_726C);
         lbl_1_bss_726C = NULL;
     }
-    if (lbl_1_bss_7264 != NULL) {
+    if (lbl_1_bss_7264) {
         HuSprAnimKill(lbl_1_bss_7264);
         lbl_1_bss_7264 = NULL;
     }
@@ -1006,9 +1008,12 @@ s32 lbl_1_data_550[3] = { 7, 14, 21 };
 
 int fn_1_21EC(int playerNo, s16 masuId, int no)
 {
-    W04_DICENPC *npc;
-    MBPLAYERWORK *playerWork;
+    W04_DICENPC *npc = &lbl_1_bss_726C[no];
+    MBPLAYERWORK *playerWork = mbPlayerWorkGet(playerNo);
+    char str[16];
+    HuVecF pos;
     HuVecF ofs = { 0.0f, 300.0f, 0.0f };
+    HuVec2f center;
     s16 winId;
     int choice;
     int i;
@@ -1017,12 +1022,7 @@ int fn_1_21EC(int playerNo, s16 masuId, int no)
     int diceType;
     int cost;
     int comNum;
-    HuVec2f center;
-    HuVecF pos;
-    char str[16];
 
-    npc = &lbl_1_bss_726C[no];
-    playerWork = mbPlayerWorkGet(playerNo);
     mbPlayerRotateStart(playerNo, 180.0f + npc->rotY, 15);
     while (!mbPlayerRotateCheck(playerNo)) {
         HuPrcVSleep();
@@ -1157,9 +1157,9 @@ s16 fn_1_2810(s16 masuId)
 {
     int i;
     s16 nextId;
-    u32 mAttr;
     int num;
-    u16 attr;
+    u32 attr;
+    u32 mAttr;
     s16 linkTbl[MASU_LINK_MAX];
 
     nextId = -1;
@@ -1197,8 +1197,8 @@ void fn_1_29F4(W04_DICENPC *npc, int num)
     int playerNo;
     HUPROCESS *proc;
     s16 masuId;
-    s16 nextId;
     s16 motId;
+    s16 nextId;
     s16 winId;
     u32 i;
     HUPROCESS *liftProc;
@@ -1206,15 +1206,15 @@ void fn_1_29F4(W04_DICENPC *npc, int num)
     float t;
     float rotY;
     float ofsY;
+    HuVecF pos;
+    HuVecF playerPos;
+    HuVecF hookPos;
+    HuVecF objPos;
     HuVecF masuPos;
     HuVecF linkPos;
-    HuVecF hookPos;
-    HuVecF playerPos;
     HuVecF numOfs;
     HuVecF ofs;
-    HuVecF objPos;
     HuVecF masuRot;
-    HuVecF pos;
     char str[16];
 
     playerNo = npc->playerNo;
@@ -1224,7 +1224,7 @@ void fn_1_29F4(W04_DICENPC *npc, int num)
     while (!mbPlayerColCheck()) {
         HuPrcVSleep();
     }
-    motId = mbPlayerMotionCreate(playerNo, DATANUM(0x93, 0x42));
+    motId = mbPlayerMotionCreate(playerNo, 0x930042);
     mbMasuPosGet(npc->masuId, &masuPos);
     mbMasuPosGet(npc->linkMasuId, &linkPos);
     mbObjPosSet(npc->objId, linkPos.x, 30.000002f + linkPos.y, linkPos.z);
@@ -1327,9 +1327,9 @@ void fn_1_29F4(W04_DICENPC *npc, int num)
     mbMasuRotGet(masuId, &masuRot);
     mbPlayerMotionShiftSet(playerNo, 4, 0.0f, 8.0f, 0);
     lbl_1_bss_7260 = 1;
-    mbObjFadeCreate(npc->objId, &objPos);
-    mbObjFadeTexRotSet(npc->objId, &objPos, &masuRot);
-    mbObjFadeTexColorSet(npc->objId, 0, 0, 0, 1.0f);
+    mbObjFadeCreate((s16)npc->objId, &objPos);
+    mbObjFadeTexRotSet((s16)npc->objId, &objPos, &masuRot);
+    mbObjFadeTexColorSet((s16)npc->objId, 0, 0, 0, 1.0f);
     npc->unk20 = mbAudFXPlay(1085);
     for (i = 0; i < 30u; i++) {
         t = (int)i / 30.0f;
@@ -1352,7 +1352,7 @@ void fn_1_29F4(W04_DICENPC *npc, int num)
     GwPlayer[playerNo].masuId = masuId;
     mbPlayerMotionShiftSet(playerNo, 1, 0.0f, 8.0f, 0x40000001);
     mbObjDispSet(npc->objId, FALSE);
-    mbObjFadeKill(npc->objId);
+    mbObjFadeKill((s16)npc->objId);
     mbObjRotYSet(npc->objId, npc->rotY);
     mbPlayerMotionKill(playerNo, motId);
 }

@@ -60,7 +60,9 @@ typedef struct W04TimeChange_s {
 
 /* lbl_1_bss_726C: one per 0x380 masu (dice NPC: pay coins, roll, move; fn_1_1D74, fn_1_21EC, fn_1_29F4) */
 typedef struct W04DiceNpc_s {
-    /* 0x00 */ s16 unk0;
+    /* 0x00 */ u8 moveF : 1; /* 0x80: fn_1_3618 jumps/rides (fn_1_438C skips its landing dust) */
+    /* 0x00 */ u8 landF : 1; /* 0x40: fn_1_438C plays the landing dust and clears it */
+    /* 0x00 */ u8 hitF : 1; /* 0x20: fn_1_3618 lands on players */
     /* 0x02 */ MBOBJID objId;
     /* 0x04 */ MBOBJID baseObjId;
     /* 0x06 */ MBOBJID effObjId;
@@ -74,6 +76,60 @@ typedef struct W04DiceNpc_s {
     /* 0x20 */ s32 unk20;
     /* 0x24 */ OMOBJ *diceNumObj;
 } W04_DICENPC; /* size 0x28 */
+
+/* fn_1_3618: a player holding capsule 30 (the Chain Chomp capsule counters the NPC) */
+typedef struct W04CapsulePlayer_s {
+    s32 playerNo;
+    s32 capsuleIdx;
+} W04_CAPSULEPLAYER;
+
+/* lbl_1_bss_7248: one object per MAttr 0x10 masu, placed on its MAttr 0x20 link (fn_1_495C) */
+typedef struct W04Flag_s {
+    /* 0x00 */ MBOBJID objId;
+    /* 0x02 */ s16 masuId;
+} W04_FLAG;
+
+/* lbl_1_bss_1218: the rolling snowball (fn_1_5B14, fn_1_5C64, fn_1_6064) */
+typedef struct W04Ball_s {
+    /* 0x00 */ MBOBJID objId;
+    /* 0x02 */ MBOBJID objId2; /* shown where the ball stops */
+    /* 0x04 */ HuVecF pos;
+    /* 0x10 */ s32 state; /* 0 drop, 1 rolling, 2 stopped */
+} W04_BALL; /* size 0x14 */
+
+/* fn_1_6064: one player caught by the snowball */
+typedef struct W04BallPlayer_s {
+    /* 0x00 */ s32 mode;
+    /* 0x04 */ s32 activeF;
+    /* 0x08 */ HuVecF ofs;
+    /* 0x14 */ Mtx mtx;
+    /* 0x44 */ s16 time;
+    /* 0x46 */ s16 maxTime;
+} W04_BALLPLAYER; /* size 0x48 */
+
+/* lbl_1_bss_1244: a snowflake (fn_1_4C48, fn_1_4F6C, fn_1_53E4) */
+typedef struct W04Snow_s {
+    /* 0x00 */ HuVecF pos;
+    /* 0x0C */ HuVecF vel;
+    /* 0x18 */ float angle;
+    /* 0x1C */ float sinAngle;
+    /* 0x20 */ float cosAngle;
+    /* 0x24 */ float swing;
+    /* 0x28 */ float swingVel;
+    /* 0x2C */ float scale;
+} W04_SNOW; /* size 0x30 */
+
+/* fn_1_6980..fn_1_6DC0: a cell of lbl_1_bss_D94 */
+typedef struct W04Point_s {
+    s32 x;
+    s32 y;
+} W04_POINT;
+
+/* lbl_1_bss_D94: a 12x12 grid (dist from a flood fill, val < 0 is blocked) */
+typedef struct W04Grid_s {
+    s32 dist;
+    float val;
+} W04_GRID;
 
 /* .bss (definitions in w04.c HEAD; types marked "provisional" are by size only: the owning
    part tells part 1 the real type) */
@@ -92,21 +148,21 @@ extern u8 lbl_1_bss_950[0x300]; /* provisional, part 3 */
 extern u8 lbl_1_bss_C50[0x130]; /* provisional, part 3 */
 extern u8 lbl_1_bss_D80[0x10]; /* provisional, part 3 */
 extern s32 lbl_1_bss_D90; /* provisional, part 3 */
-extern u8 lbl_1_bss_D94[0x480]; /* provisional, part 2 */
-extern s16 lbl_1_bss_1214; /* provisional, part 2 */
-extern u8 lbl_1_bss_1218[0x14]; /* provisional, part 2 */
-extern s32 lbl_1_bss_122C; /* provisional, part 2 */
-extern s32 lbl_1_bss_1230; /* provisional, part 2 */
-extern s32 lbl_1_bss_1234; /* provisional, part 2 */
-extern s32 lbl_1_bss_1238; /* provisional, part 2 */
-extern s32 lbl_1_bss_123C; /* provisional, part 2 */
-extern s16 lbl_1_bss_1240; /* provisional, part 2 */
-extern u8 lbl_1_bss_1244[0x6000]; /* provisional, part 2 */
-extern s32 lbl_1_bss_7244; /* provisional, part 2 */
-extern s32 lbl_1_bss_7248; /* provisional, part 2 */
+extern W04_GRID lbl_1_bss_D94[12][12];
+extern s16 lbl_1_bss_1214; /* the snowball's start masu */
+extern W04_BALL lbl_1_bss_1218;
+extern s32 lbl_1_bss_122C; /* snow drawn */
+extern float lbl_1_bss_1230; /* snow alpha */
+extern ANIMDATA *lbl_1_bss_1234; /* snow texture */
+extern s32 lbl_1_bss_1238; /* snow display list size */
+extern void *lbl_1_bss_123C; /* snow display list */
+extern HU3D_MODELID lbl_1_bss_1240; /* snow hook model */
+extern W04_SNOW lbl_1_bss_1244[512];
+extern s32 lbl_1_bss_7244; /* number of W04_FLAG */
+extern W04_FLAG *lbl_1_bss_7248;
 extern HU3D_MODELID lbl_1_bss_724C[8]; /* fn_1_1D74's particles (hook fn_1_44B8) */
-extern s32 lbl_1_bss_725C; /* provisional, parts 1/2 */
-extern s32 lbl_1_bss_7260; /* provisional, parts 1/2 */
+extern s32 lbl_1_bss_725C; /* players fn_1_3618 landed on (bit per player) */
+extern s32 lbl_1_bss_7260; /* fn_1_47BC: players get up */
 extern ANIMDATA *lbl_1_bss_7264; /* fn_1_1D74's particle animation */
 extern s32 lbl_1_bss_7268; /* number of W04_DICENPC */
 extern W04_DICENPC *lbl_1_bss_726C;
@@ -115,6 +171,9 @@ extern W04_WORK lbl_1_bss_7280;
 extern W04_BOARDWORK *lbl_1_bss_7308;
 extern OSTick lbl_1_bss_730C; /* fn_1_102BC, fn_1_102E8 */
 extern float *lbl_1_bss_7310; /* fn_1_F45C, fn_1_F9D0 (w01's lbl_1_bss_1620: the knot table) */
+
+/* .data defined in HEAD that later parts use */
+extern HuVecF lbl_1_data_F0[32];
 
 /* Part 1 */
 void ObjectSetup(void);
@@ -156,12 +215,22 @@ void fn_1_4B54(int playerNo, s16 masuId);
 void fn_1_4C48(void);
 void fn_1_4EA8(void);
 void fn_1_4F6C(void);
-void fn_1_5AF4(float scale);
+void fn_1_53E4(HU3D_MODEL *modelP, Mtx *mtx);
+s32 fn_1_57D8(void **dlP);
+int fn_1_5A20(HuVecF *pos);
+void fn_1_5AF4(float alpha);
 void fn_1_5B04(BOOL flag);
 void fn_1_5B14(void);
 void fn_1_5C64(int playerNo, s16 masuId);
+void fn_1_6064(void);
+void fn_1_67D8(void);
+void fn_1_6980(W04_POINT *start);
+int fn_1_6BB0(W04_POINT *out);
+void fn_1_6DC0(W04_POINT *start, W04_POINT *goal, W04_POINT *out);
 void fn_1_707C(void);
 void fn_1_709C(int playerNo, s16 masuId);
+void fn_1_9878(void); /* part 3: fn_1_707C calls it */
+void fn_1_D7C8(void); /* part 3: fn_1_5C64 calls it */
 void fn_1_AC0C(void);
 void fn_1_AC10(int playerNo, s16 masuId);
 void fn_1_D3EC(void);
