@@ -90,20 +90,20 @@ W04_BALL lbl_1_bss_1218;
 s16 lbl_1_bss_1214;
 W04_GRID lbl_1_bss_D94[12][12];
 s32 lbl_1_bss_D90;
-s32 lbl_1_bss_D80[4];
+int lbl_1_bss_D80[4];
 W04_SNOWPLAYER lbl_1_bss_C50[4];
 W04_SNOWBALL lbl_1_bss_950[16];
 W04_COIN lbl_1_bss_590[16];
 int lbl_1_bss_580[4];
 int lbl_1_bss_570[4];
-u8 lbl_1_bss_420[0x150];
-u8 lbl_1_bss_60[0x3C0];
-u8 lbl_1_bss_58[8];
-u8 lbl_1_bss_50[8];
-HuVecF lbl_1_bss_44;
-HuVecF lbl_1_bss_38;
-u8 lbl_1_bss_8[0x30];
-u8 lbl_1_bss_0[8];
+W04_COINPLAYER lbl_1_bss_420[4];
+W04_COIN lbl_1_bss_60[16];
+MBOBJID lbl_1_bss_58[4];
+W04_BSS50 lbl_1_bss_50;
+W04_BSS44 lbl_1_bss_44;
+MBOBJID lbl_1_bss_38[6];
+W04_BSS8 lbl_1_bss_8[4];
+W04_BSS0 lbl_1_bss_0[1];
 
 /* fn_1_1738's camera paths (only through lbl_1_data_500) */
 HuVecF lbl_1_data_0[5] = {

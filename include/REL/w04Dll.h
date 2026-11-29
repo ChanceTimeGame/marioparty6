@@ -183,22 +183,68 @@ typedef struct W04SnowPlayer_s {
     /* 0x48 */ s32 targetTime;
 } W04_SNOWPLAYER; /* size 0x4C */
 
+/* Part 4, lbl_1_bss_420: a player of the second coin game (fn_1_AC10) */
+typedef struct W04CoinPlayer_s {
+    /* 0x00 */ s32 hitF;
+    /* 0x04 */ HuVecF pos;
+    /* 0x10 */ HuVecF vel;
+    /* 0x1C */ s16 mode;
+    /* 0x20 */ float rotY;
+    /* 0x24 */ s16 time;
+    /* 0x26 */ s16 maxTime;
+    /* 0x28 */ s16 blinkTime;
+    /* 0x2A */ s16 motId[3];
+    /* 0x30 */ s16 unk30;
+    /* 0x32 */ MBOBJID objId[2]; /* hooked to the player's hands */
+    /* 0x38 */ W04_POINT cell;
+    /* 0x40 */ s32 unk40;
+    /* 0x44 */ u8 unk44[0x10];
+} W04_COINPLAYER; /* size 0x54 */
+
+/* Part 4, lbl_1_bss_50 (fn_1_D4F8..fn_1_D618) */
+typedef struct W04Bss50_s {
+    /* 0x00 */ s32 activeF;
+    /* 0x04 */ MBOBJID objId;
+    /* 0x06 */ s16 masuId;
+} W04_BSS50;
+
+/* Part 4, lbl_1_bss_44 (fn_1_D674, fn_1_D7C8) */
+typedef struct W04Bss44_s {
+    /* 0x00 */ MBOBJID objId;
+    /* 0x02 */ MBOBJID ballObjId;
+    /* 0x04 */ s32 unk4;
+    /* 0x08 */ float rotY;
+} W04_BSS44;
+
+/* Part 4, lbl_1_bss_8 (fn_1_DB84..fn_1_DD1C) */
+typedef struct W04Bss8_s {
+    /* 0x00 */ s32 activeF;
+    /* 0x04 */ MBOBJID objId;
+    /* 0x08 */ s32 no;
+} W04_BSS8;
+
+/* Part 4, lbl_1_bss_0 (fn_1_DDB8..fn_1_DEDC) */
+typedef struct W04Bss0_s {
+    /* 0x00 */ s32 activeF;
+    /* 0x04 */ MBOBJID objId;
+} W04_BSS0;
+
 /* .bss (definitions in w04.c HEAD; types marked "provisional" are by size only: the owning
    part tells part 1 the real type) */
-extern u8 lbl_1_bss_0[8]; /* provisional, part 4 */
-extern u8 lbl_1_bss_8[0x30]; /* provisional, part 4 */
-extern HuVecF lbl_1_bss_38; /* provisional, part 4 */
-extern HuVecF lbl_1_bss_44; /* provisional, part 4 */
-extern u8 lbl_1_bss_50[8]; /* provisional, part 4 */
-extern u8 lbl_1_bss_58[8]; /* provisional, part 4 */
-extern u8 lbl_1_bss_60[0x3C0]; /* provisional, part 4 */
-extern u8 lbl_1_bss_420[0x150]; /* provisional, part 4 */
+extern W04_BSS0 lbl_1_bss_0[1];
+extern W04_BSS8 lbl_1_bss_8[4];
+extern MBOBJID lbl_1_bss_38[6];
+extern W04_BSS44 lbl_1_bss_44;
+extern W04_BSS50 lbl_1_bss_50;
+extern MBOBJID lbl_1_bss_58[4];
+extern W04_COIN lbl_1_bss_60[16];
+extern W04_COINPLAYER lbl_1_bss_420[4];
 extern int lbl_1_bss_570[4];
 extern int lbl_1_bss_580[4];
 extern W04_COIN lbl_1_bss_590[16];
 extern W04_SNOWBALL lbl_1_bss_950[16];
 extern W04_SNOWPLAYER lbl_1_bss_C50[4];
-extern s32 lbl_1_bss_D80[4]; /* coins (or team coins) at the start of fn_1_709C */
+extern int lbl_1_bss_D80[4]; /* coins (or team coins) at the start of fn_1_709C */
 extern s32 lbl_1_bss_D90; /* fn_1_709C: time is up */
 extern W04_GRID lbl_1_bss_D94[12][12];
 extern s16 lbl_1_bss_1214; /* the snowball's start masu */
@@ -293,10 +339,21 @@ s32 fn_1_9CA0(int playerNo);
 void fn_1_9DFC(void);
 void fn_1_A170(void);
 s32 fn_1_A80C(int playerNo, int num);
+void fn_1_A9E0(int no);
 void fn_1_AA44(void);
 void fn_1_D7C8(void); /* part 3: fn_1_5C64 calls it */
 void fn_1_AC0C(void);
 void fn_1_AC10(int playerNo, s16 masuId);
+void fn_1_B7CC(int playerNo);
+void fn_1_BF98(int playerNo, HuVecF *dir);
+void fn_1_C080(void);
+int fn_1_C0C4(void);
+void fn_1_C52C(void);
+void fn_1_C810(void);
+void fn_1_C99C(int no);
+void fn_1_CA00(void);
+u16 fn_1_CB6C(int playerNo, HuVecF *stk);
+void fn_1_D020(int playerNo);
 void fn_1_D3EC(void);
 void fn_1_D4F8(void);
 void fn_1_D5B0(void);
