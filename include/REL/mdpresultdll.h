@@ -121,6 +121,39 @@ typedef struct MdPResultPath_s {
 } MDPRESULT_PATH; //size 0x40
 typedef MDPRESULT_PATH MDPRESULT_ORBIT;
 
+/* lbl_1_bss_3D2 (parts 8, 9): records screen */
+typedef struct MdPResultRecord_s {
+    HUSPR_GROUPID grpA; //0x000
+    HUSPRID sprA[30]; //0x002
+    HUSPR_GROUPID grpB; //0x03E
+    HUSPRID sprB[259]; //0x040
+    HUSPR_GROUPID grpC; //0x246
+    HUSPRID sprC[37]; //0x248
+    s16 cursor; //0x292
+    s16 scroll; //0x294
+    s16 graphNo; //0x296
+    s16 page; //0x298
+} MDPRESULT_RECORD; //size 0x29A
+
+/* lbl_1_data_3B4[board][record] (parts 8, 9) */
+typedef struct MdPResultRecordMes_s {
+    s16 bank; //0x00
+    u32 mess; //0x04
+} MDPRESULT_RECORDMES; //size 0x8
+
+/* local sprite tables of fn_1_18F08 (part 8) and fn_1_1C0C8/fn_1_1D8EC (part 9) */
+typedef struct MdPResultRecordSpr_s {
+    s16 animNo; //0x00 index into lbl_1_bss_11AC
+    s16 prio; //0x02
+    s16 bank; //0x04
+    float posX; //0x08
+    float posY; //0x0C
+    float scaleX; //0x10
+    float scaleY; //0x14
+    float zRot; //0x18
+} MDPRESULT_RECORDSPR; //size 0x1C
+typedef MDPRESULT_RECORDSPR MDPRESULT_PANELSPR;
+
 /* lbl_1_bss_714 (part 7) */
 typedef struct MdPResultSprGrp_s {
     HUSPR_GROUPID grpId; //0x00
@@ -177,7 +210,9 @@ typedef struct MdPResult71C_s {
     s16 mode; //0x00
     float time; //0x04
     float maxTime; //0x08
-    u8 unkC[0x24]; //0x0C
+    HuVecF start; //0x0C (part 4)
+    HuVecF end; //0x18 (part 4)
+    u8 unk24[0xC]; //0x24
     float unk30; //0x30
     float unk34; //0x34
     float time2; //0x38
@@ -213,11 +248,11 @@ extern MDPRESULT_71C lbl_1_bss_71C[4];
 extern MDPRESULT_SPRGRP lbl_1_bss_714;
 extern s16 lbl_1_bss_70C[4];
 extern s16 lbl_1_bss_66C[80];
-extern s16 lbl_1_bss_3D2[333];
-extern s16 lbl_1_bss_21A[220];
-extern s16 lbl_1_bss_62[220];
+extern MDPRESULT_RECORD lbl_1_bss_3D2;
+extern s16 lbl_1_bss_21A[4][55];
+extern s16 lbl_1_bss_62[4][55];
 extern s16 lbl_1_bss_60;
-extern s32 lbl_1_bss_5C;
+extern ANIMDATA *lbl_1_bss_5C;
 extern s16 lbl_1_bss_5A;
 extern s16 lbl_1_bss_58;
 extern s16 lbl_1_bss_56;
@@ -227,6 +262,13 @@ extern float lbl_1_bss_4C;
 extern s16 lbl_1_bss_4A;
 extern s16 lbl_1_bss_48;
 extern float lbl_1_bss_44;
+
+/* part 4: retail inlines a setter for lbl_1_bss_44 (fn_1_DED4 materialises its argument in f29) */
+static inline void MdPResultBgSpeedSet(float speed)
+{
+    lbl_1_bss_44 = speed;
+}
+
 extern u32 lbl_1_bss_40; /* unreferenced; retail .bss has 4 bytes here */
 extern OMOBJ *lbl_1_bss_3C;
 extern OMOBJ *lbl_1_bss_38;
@@ -251,7 +293,7 @@ extern s32 lbl_1_data_C0[39];
 extern s16 lbl_1_data_15C[6];
 extern MDPRESULT_SPRDATA lbl_1_data_168[18];
 extern s16 lbl_1_data_3A8[6];
-extern s16 lbl_1_data_3B4[6][12][4];
+extern MDPRESULT_RECORDMES lbl_1_data_3B4[6][12];
 extern s32 lbl_1_data_5F4[11];
 extern s32 lbl_1_data_620;
 /* defined in PART1 after MdPResultWinCallback (after its string) */
@@ -385,16 +427,6 @@ void fn_1_1AB5C(void);
 void fn_1_1E204(void);
 void fn_1_1E258(void);
 
-/* effect.c part 2 (pb02) functions called from mdpresult.c: drop this once the @@EFFECT@@ block has it */
-void fn_1_25DB0(s16 no, HuVecF *pos, float alpha);
-void fn_1_25E6C(s16 no, s32 mode, HuVecF *pos, float size, GXColor *color);
-void fn_1_25FF4(s16 no);
-void fn_1_26070(s16 no, s32 mode, HuVecF *pos, float size, GXColor *color);
-void fn_1_2668C(s16 no, s32 mode, HuVecF *pos, float size, GXColor *color);
-void fn_1_26BE4(s16 no);
-void fn_1_26CF8(s32 no, HuVecF *pos, float alpha);
-void fn_1_26F74(void);
-
 /* @@MDPRESULT_END@@ */
 
 /* @@EFFECT@@ effect.c section (pb01) */
@@ -422,8 +454,8 @@ extern HU3D_MODELID lbl_1_bss_1490[4][4];
 extern HU3D_MODELID lbl_1_bss_1480[8];
 extern MDPRESULT_TRAIL lbl_1_bss_1320[8];
 extern ANIMDATA *lbl_1_bss_131C;
-extern s16 lbl_1_bss_131A;
-extern s16 lbl_1_bss_1318;
+extern HU3D_MODELID lbl_1_bss_131A;
+extern HU3D_MODELID lbl_1_bss_1318;
 extern s32 lbl_1_data_788[7];
 
 void fn_1_1F868(HuVecF *out, float x, float y, float z);
@@ -439,8 +471,8 @@ float fn_1_1FF48(float start, float end, float time, float maxTime);
 void fn_1_2001C(HU3D_MODELID mdlId, HuVecF *a, HuVecF *b);
 void fn_1_20108(HUSPR_GROUPID grpId, u32 attr);
 void fn_1_20188(HUSPR_GROUPID grpId, u32 attr);
-void fn_1_20208(HUSPR_GROUPID grpId, s32 memberNo, s16 value);
-void fn_1_2035C(HUSPR_GROUPID grpId, s32 memberNo, s16 value);
+void fn_1_20208(HUSPR_GROUPID grpId, s16 memberNo, s16 value);
+void fn_1_2035C(HUSPR_GROUPID grpId, s16 memberNo, s16 value);
 void fn_1_204B0(float speed);
 void fn_1_20554(HU3D_MODEL *modelP, HU3D_PARTICLE *particle, Mtx mtx);
 void fn_1_20BC8(void);
@@ -467,7 +499,39 @@ void fn_1_22C38(void);
 void fn_1_22CBC(MDPRESULT_TRAIL *work);
 void fn_1_22E48(MDPRESULT_TRAIL *work);
 void fn_1_22F80(HU3D_MODEL *modelP, Mtx *mtx);
-/* part 2 (pb02) adds its prototypes here */
+/* part 2 (pb02) */
+void fn_1_23AA8(void);
+void fn_1_23C88(void);
+void fn_1_23D38(s16 no, HuVecF *pos, float ofsY);
+void fn_1_23DA0(s16 no, GXColor *color, HuVecF *pos);
+void fn_1_23EF0(HuVecF *pos);
+void fn_1_2429C(s16 no);
+void fn_1_24308(s16 no, float time);
+void fn_1_2436C(s16 no, HuVecF *pos);
+void fn_1_243DC(s16 no, HuVecF *pos, GXColor *color, float maxTime, float outTime, float scale, s16 type);
+void fn_1_24554(HU3D_MODEL *modelP, HU3D_PARTICLE *particle, Mtx mtx);
+void fn_1_24AD0(void);
+void fn_1_24BB4(void);
+void fn_1_24BE0(HuVecF *pos);
+void fn_1_24C28(void);
+void fn_1_24C58(HU3D_MODEL *modelP, HU3D_PARTICLE *particle, Mtx mtx);
+void fn_1_251D4(void);
+void fn_1_252CC(void);
+void fn_1_252F8(void);
+void fn_1_25B90(void);
+void fn_1_25D0C(float value);
+void fn_1_25DB0(s16 no, HuVecF *pos, float alpha);
+void fn_1_25E6C(s16 no, s16 num, HuVecF *pos, float range, GXColor *color);
+void fn_1_25FF4(s16 no);
+void fn_1_26070(s16 no, s16 num, HuVecF *pos, float range, GXColor *color);
+void fn_1_26164(s16 no, HuVecF *pos);
+void fn_1_26478(s16 no, HuVecF *pos, GXColor *color);
+void fn_1_2668C(s16 no, s16 num, HuVecF *pos, float range, GXColor *color);
+void fn_1_26BE4(s16 no);
+void fn_1_26CF8(s16 no, HuVecF *pos, float ofsY);
+void fn_1_26EAC(float speed);
+void fn_1_26EB0(HuVecF *pos);
+void fn_1_26F74(void);
 
 /* @@EFFECT_END@@ */
 
