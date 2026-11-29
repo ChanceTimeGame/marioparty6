@@ -213,7 +213,8 @@ extern float lbl_1_bss_4C;
 extern s16 lbl_1_bss_4A;
 extern s16 lbl_1_bss_48;
 extern float lbl_1_bss_44;
-extern OMOBJ *lbl_1_bss_3C[2];
+extern u32 lbl_1_bss_40; /* unreferenced; retail .bss has 4 bytes here */
+extern OMOBJ *lbl_1_bss_3C;
 extern OMOBJ *lbl_1_bss_38;
 extern OMOBJ *lbl_1_bss_34;
 extern OMOBJ *lbl_1_bss_30;

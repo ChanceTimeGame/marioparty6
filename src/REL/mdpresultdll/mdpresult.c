@@ -79,7 +79,8 @@ float lbl_1_bss_4C;
 s16 lbl_1_bss_4A;
 s16 lbl_1_bss_48;
 float lbl_1_bss_44;
-OMOBJ *lbl_1_bss_3C[2];
+u32 lbl_1_bss_40; /* unreferenced; retail .bss has 4 bytes here */
+OMOBJ *lbl_1_bss_3C;
 OMOBJ *lbl_1_bss_38;
 OMOBJ *lbl_1_bss_34;
 OMOBJ *lbl_1_bss_30;
