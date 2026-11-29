@@ -214,6 +214,42 @@ void fn_1_1D50(void)
     lbl_1_bss_0 = NULL;
 }
 
+void fn_1_1DBC(OMOBJ *obj)
+{
+    W05_WORK *work = lbl_1_bss_8;
+    float t;
+    HuVecF dir;
+    HuVecF pos;
+    HuVecF rot;
+    Mtx mtx;
+    int i;
+
+    if (mbExitCheck() || lbl_1_bss_0 == NULL) {
+        omDelObjEx(mbObjMan, obj);
+        lbl_1_bss_0 = NULL;
+        return;
+    }
+    if (work->lightId != -1 && work->lightMoveF) {
+        t = (float)(++work->lightTime) / work->lightMaxTime;
+        mbev_CapVecChase(t * t, &work->lightRot, &work->lightRotEnd, &rot);
+        mtxRot(mtx, rot.x, rot.y, rot.z);
+        pos = work->lightPos;
+        PSMTXMultVec(mtx, &work->lightDir, &dir);
+        Hu3DGLightPosSetV(work->lightId, &pos, &dir);
+        if (t >= 1.0f) {
+            work->lightMoveF = FALSE;
+            work->lightRot = work->lightRotEnd;
+        }
+    }
+    if (work->unk2C8 && !work->unk2C4) {
+        for (i = 0; i < 4; i++) {
+            if (HuPadBtnDown[i] & PAD_BUTTON_START) {
+                work->unk2C4 = 1;
+            }
+        }
+    }
+}
+
 void fn_1_1FB8(void)
 {
     mbWinCreate(2, 0x330030, mbGuideSpeakerNoGet());
@@ -244,11 +280,11 @@ void fn_1_20C0(float x, float y, float z, int time)
 {
     W05_WORK *work = lbl_1_bss_8;
 
-    work->unk144 = 1;
-    work->unk130.x = x;
-    work->unk130.y = y;
-    work->unk130.z = z;
-    work->unk140 = time;
+    work->lightMoveF = TRUE;
+    work->lightRotEnd.x = x;
+    work->lightRotEnd.y = y;
+    work->lightRotEnd.z = z;
+    work->lightMaxTime = time;
 }
 
 int fn_1_20F8(int playerNo, s16 masuId)

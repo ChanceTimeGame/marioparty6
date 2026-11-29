@@ -104,18 +104,14 @@ typedef struct W05Work_s {
     /* 0x0F4 */ s32 unkF4;
     /* 0x0F8 */ s32 unkF8;
     /* 0x0FC */ s32 nightObj[3];
-    /* 0x108 */ s32 unk108;
-    /* 0x10C */ s32 unk10C;
-    /* 0x110 */ s32 unk110;
-    /* 0x114 */ s32 unk114;
-    /* 0x118 */ s32 unk118;
-    /* 0x11C */ s32 unk11C;
-    /* 0x120 */ s32 unk120;
-    /* 0x124 */ HuVecF unk124;
-    /* 0x130 */ HuVecF unk130; /* fn_1_20C0 */
-    /* 0x13C */ s32 unk13C;
-    /* 0x140 */ s32 unk140;
-    /* 0x144 */ s32 unk144;
+    /* 0x108 */ HuVecF lightPos; /* fn_1_1DBC: the light's position */
+    /* 0x114 */ HuVecF lightDir; /* fn_1_1DBC: rotated into the light's direction */
+    /* 0x120 */ s32 lightId; /* -1: none */
+    /* 0x124 */ HuVecF lightRot; /* fn_1_1DBC: chases lightRotEnd */
+    /* 0x130 */ HuVecF lightRotEnd; /* fn_1_20C0 */
+    /* 0x13C */ s32 lightTime;
+    /* 0x140 */ s32 lightMaxTime;
+    /* 0x144 */ s32 lightMoveF;
     /* 0x148 */ float unk148;
     /* 0x14C */ s32 unk14C;
     /* 0x150 */ s32 unk150;
@@ -262,13 +258,13 @@ void fn_1_80AC(int arg0, int arg1);
 void fn_1_80D4(int arg0, int arg1);
 void fn_1_80FC(int arg0, int arg1);
 void fn_1_8124(int arg0, int arg1);
-void fn_1_8FC0(int playerNo, s16 masuId);
-void fn_1_9528(int playerNo, s16 masuId);
-void fn_1_E4A0(int playerNo, s16 masuId);
-void fn_1_12D20(int playerNo, s16 masuId);
-void fn_1_13C3C(int playerNo, s16 masuId);
+void fn_1_8FC0(int playerNo, int masuId);
+void fn_1_9528(int playerNo, int masuId);
+void fn_1_E4A0(int playerNo, int masuId);
+void fn_1_12D20(int playerNo, int masuId);
+void fn_1_13C3C(int playerNo, int masuId);
 void fn_1_15C98(void);
-void fn_1_160E4(int playerNo, s16 masuId);
+void fn_1_160E4(int playerNo, int masuId);
 void fn_1_1698C(void);
 void fn_1_19460(void);
 void fn_1_197F8(void);
@@ -277,5 +273,38 @@ void fn_1_19864(HuVecF *pos, HuVecF *vel, float scale, float rotSpeed, float spe
 void fn_1_19A90(HuVecF *pos, float scale);
 void fn_1_1D82C(void);
 void fn_1_1EAF4(void);
+
+/* part 10 (fn_1_1D82C..fn_1_1F9B0): its particle works and prototypes */
+/* lbl_1_bss_10: the spark particles (fn_1_1D82C..fn_1_1EA60) */
+typedef struct W05SparkWork_s {
+    /* 0x00 */ int modelId;
+    /* 0x04 */ int num;
+    /* 0x08 */ ANIMDATA *anim;
+} W05_SPARKWORK; /* size 0xC */
+
+/* lbl_1_bss_14: the explosion particles (fn_1_1EAF4..fn_1_1F9B0) */
+typedef struct W05ExplodeWork_s {
+    /* 0x00 */ int modelId;
+    /* 0x04 */ int num;
+    /* 0x08 */ u32 unk08;
+    /* 0x0C */ ANIMDATA *anim;
+} W05_EXPLODEWORK; /* size 0x10 */
+
+void fn_1_1D95C(OMOBJ *obj);
+void fn_1_1DC08(void);
+int fn_1_1DC1C(void);
+void fn_1_1DC6C(int blendMode);
+int fn_1_1DCE4(HuVecF pos, HuVecF vel, float scale, float speed, float rotSpeed, float gravity, GXColor color);
+void fn_1_1DF14(HuVecF *pos, HuVecF *rot);
+void fn_1_1E3C0(int num);
+void fn_1_1E6D0(HuVecF *pos);
+void fn_1_1EA60(int no);
+void fn_1_1EC00(OMOBJ *obj);
+void fn_1_1EE24(void);
+int fn_1_1EE38(void);
+int fn_1_1EE80(HuVecF pos, HuVecF vel, float scale, float rotSpeed, float fadeSpeed, GXColor color);
+void fn_1_1F090(HuVecF *pos, float radius, float height, int num);
+void fn_1_1F57C(HuVecF *pos, HuVecF *rot, int num);
+void fn_1_1F9B0(HuVecF *pos, int num);
 
 #endif
