@@ -21,6 +21,8 @@ int HuAudFXPlayVolPan();
 #include "game/hsfex.h"
 #include "game/memory.h"
 #include "game/pad.h"
+#include "game/process.h"
+#include "game/sprite.h"
 #include "game/wipe.h"
 #include "humath.h"
 #include "string.h"
@@ -53,11 +55,11 @@ s16 lbl_1_bss_10CC[4];
 HuVecF lbl_1_bss_109C[4];
 MDPRESULT_ORBIT lbl_1_bss_F9C[4];
 MDPRESULT_PATH lbl_1_bss_D9C[8];
-u32 lbl_1_bss_ADC[176];
-u32 lbl_1_bss_ABC[8];
-u32 lbl_1_bss_AAC[4];
-u32 lbl_1_bss_8EC[112];
-s16 lbl_1_bss_8AC[4][8];
+MDPRESULT_BGOBJ lbl_1_bss_ADC[11];
+MDPRESULT_COLOR lbl_1_bss_ABC[4];
+MDPRESULT_FADE lbl_1_bss_AAC[4];
+MDPRESULT_PATH lbl_1_bss_8EC[7];
+MDPRESULT_GLITTER lbl_1_bss_8AC[4];
 u32 lbl_1_bss_81C[36];
 s16 lbl_1_bss_71C[128];
 s16 lbl_1_bss_714[4];
@@ -82,7 +84,7 @@ OMOBJ *lbl_1_bss_38;
 OMOBJ *lbl_1_bss_34;
 OMOBJ *lbl_1_bss_30;
 OMOBJ *lbl_1_bss_2C;
-s32 lbl_1_bss_28;
+OMOBJ *lbl_1_bss_28;
 OMOBJ *lbl_1_bss_24;
 OMOBJ *lbl_1_bss_20;
 OMOBJ *lbl_1_bss_1C;
@@ -380,7 +382,8 @@ void MdPResultCameraSmooth(MDPRESULT_CAMERA *camera, float speed)
 
 void MdPResultCameraFuncSet(MDPRESULT_CAMERA_FUNC func)
 {
-    lbl_1_bss_12BC.func = func;
+    MDPRESULT_CAMERA *camera = &lbl_1_bss_12BC;
+    camera->func = func;
 }
 
 void MdPResultCameraFuncCall(OMOBJ *obj, MDPRESULT_CAMERA *camera)
@@ -392,7 +395,8 @@ void MdPResultCameraFuncCall(OMOBJ *obj, MDPRESULT_CAMERA *camera)
 
 void MdPResultCameraUnk42Set(s16 value)
 {
-    lbl_1_bss_12BC.unk42 = value;
+    MDPRESULT_CAMERA *camera = &lbl_1_bss_12BC;
+    camera->unk42 = value;
 }
 
 void MdPResultCameraUpdate(OMOBJ *obj)
@@ -441,7 +445,7 @@ void MdPResultLightInit(void)
 {
     HuVecF pos[2] = { { 0.0f, 1.0f, 1.0f }, { -1.0f, 1.0f, -1.0f } };
     HuVecF dir[2] = { { 0.0f, -1.0f, -1.0f }, { 1.0f, -1.0f, -1.0f } };
-    GXColor color = { 255, 255, 255, 255 };
+    GXColor color = { 255, 255, 255, 128 };
     lbl_1_bss_130E[0] = Hu3DGLightCreateV(&pos[0], &dir[0], &color);
     Hu3DGLightInfinitytSet(lbl_1_bss_130E[0]);
     Hu3DGLightStaticSet(lbl_1_bss_130E[0], TRUE);
@@ -761,11 +765,11 @@ void MdPResultPlayerMotionSet(s16 playerNo, s16 motNo, float shift, u32 attr)
     }
 }
 
-/* inlined into its callers; the body is stripped from the REL */
-static void MdPResultPlayerIdleSet(s16 playerNo)
+/* retail inlines it at every call; the out-of-line body is stripped from the REL */
+static void MdPResultPlayerMotionShift(s16 playerNo, s32 motNo, u32 attr)
 {
     OMOBJ *obj = lbl_1_bss_C;
-    Hu3DMotionShiftSet(obj->mdlId[playerNo], obj->mtnId[playerNo], 0.0f, 15.0f, HU3D_MOTATTR_LOOP);
+    Hu3DMotionShiftSet(obj->mdlId[playerNo], obj->mtnId[motNo], 0.0f, 15.0f, attr);
 }
 
 void MdPResultPlayerMotionEndWait(OMOBJ *obj)
@@ -773,7 +777,7 @@ void MdPResultPlayerMotionEndWait(OMOBJ *obj)
     s16 i;
     for (i = 0; i < 4; i++) {
         if (obj->work[i] == 0 && Hu3DMotionEndCheck(obj->mdlId[i])) {
-            MdPResultPlayerIdleSet(i);
+            MdPResultPlayerMotionSet(i, 0, 15.0f, HU3D_MOTATTR_LOOP);
             obj->work[i] = 1;
         }
     }
@@ -789,8 +793,8 @@ void MdPResultPlayerMotionEndWait(OMOBJ *obj)
 
 void MdPResultPlayerMotionEndStart(void)
 {
-    OMOBJ *obj = lbl_1_bss_C;
     s16 i;
+    OMOBJ *obj = lbl_1_bss_C;
     for (i = 0; i < 4; i++) {
         obj->work[i] = 0;
     }
@@ -802,7 +806,7 @@ void MdPResultPlayerMotionIdle(void)
     OMOBJ *obj = lbl_1_bss_C;
     s16 i;
     for (i = 0; i < 4; i++) {
-        MdPResultPlayerIdleSet(i);
+        MdPResultPlayerMotionSet(i, 0, 15.0f, HU3D_MOTATTR_LOOP);
     }
     obj->objFunc = NULL;
 }
@@ -810,23 +814,21 @@ void MdPResultPlayerMotionIdle(void)
 void MdPResultGlitterUpdate(OMOBJ *obj)
 {
     MDPRESULT_PATH *path;
-    MDPRESULT_ORBIT *orbit;
+    MDPRESULT_PATH *orbit;
     HuVecF pos;
     s16 i;
     if (obj->work[0] == 0) {
         for (i = 0; i < 4; i++) {
             path = &lbl_1_bss_D9C[i];
-            fn_1_1F948(&pos, fn_1_1F878(0.0f, 1.0f, path->time, path->maxTime), &path->pos[0], &path->pos[1], &path->pos[2]);
+            fn_1_1F948(&pos, &path->pos[0], &path->pos[1], &path->pos[2], fn_1_1F878(0.0f, 1.0f, path->time, path->maxTime));
             fn_1_26CF8(i, &pos, 0.0f);
-            path->time += 1.0f;
-            if (path->time > path->maxTime) {
+            if ((path->time += 1.0f) > path->maxTime) {
                 obj->work[0] = 1;
             }
             path = &lbl_1_bss_D9C[i + 4];
-            fn_1_1F948(&pos, fn_1_1F878(0.0f, 1.0f, path->time, path->maxTime), &path->pos[0], &path->pos[1], &path->pos[2]);
-            fn_1_26CF8(i + 4, &pos, 0.0f);
-            path->time += 1.0f;
-            if (path->time > path->maxTime) {
+            fn_1_1F948(&pos, &path->pos[0], &path->pos[1], &path->pos[2], fn_1_1F878(0.0f, 1.0f, path->time, path->maxTime));
+            fn_1_26CF8((s16)(i + 4), &pos, 0.0f);
+            if ((path->time += 1.0f) > path->maxTime) {
                 obj->work[0] = 1;
             }
         }
@@ -834,50 +836,50 @@ void MdPResultGlitterUpdate(OMOBJ *obj)
         for (i = 0; i < 4; i++) {
             orbit = &lbl_1_bss_F9C[i];
             path = &lbl_1_bss_D9C[i];
-            orbit->pos[0].x = path->pos[2].x;
-            orbit->pos[0].y = path->pos[2].y;
-            orbit->pos[0].z = path->pos[2].z;
+            orbit->orbitPos[0].x = path->pos[2].x;
+            orbit->orbitPos[0].y = path->pos[2].y;
+            orbit->orbitPos[0].z = path->pos[2].z;
             orbit = &lbl_1_bss_F9C[i];
             path = &lbl_1_bss_D9C[i + 4];
-            orbit->pos[1].x = path->pos[2].x;
-            orbit->pos[1].y = path->pos[2].y;
-            orbit->pos[1].z = path->pos[2].z;
+            orbit->orbitPos[1].x = path->pos[2].x;
+            orbit->orbitPos[1].y = path->pos[2].y;
+            orbit->orbitPos[1].z = path->pos[2].z;
         }
         obj->work[0] = 2;
     } else {
         for (i = 0; i < 4; i++) {
-            orbit = &lbl_1_bss_F9C[i];
+            path = &lbl_1_bss_F9C[i];
             Hu3DModelPosGet(obj->mdlId[i], &pos);
-            pos.x += 80.0 * HuSin(orbit->angle[0]);
-            pos.y += 80.0f + fn_1_1FF48(0.0f, 80.0f, orbit->wave, 100.0f);
-            pos.z += 80.0 * HuCos(orbit->angle[0]);
-            orbit->pos[0].x = fn_1_1F8BC(orbit->pos[0].x, pos.x, orbit->speed);
-            orbit->pos[0].y = fn_1_1F8BC(orbit->pos[0].y, pos.y, orbit->speed);
-            orbit->pos[0].z = fn_1_1F8BC(orbit->pos[0].z, pos.z, orbit->speed);
-            fn_1_26CF8(i, &orbit->pos[0], orbit->scale);
-            orbit->angle[0] += 10.0f;
-            if (orbit->angle[0] > 360.0f) {
-                orbit->angle[0] -= 360.0f;
+            pos.x += 80.0 * HuSin(path->angle[0]);
+            pos.y += 80.0f + fn_1_1FF48(0.0f, 80.0f, path->wave, 100.0f);
+            pos.z += 80.0 * HuCos(path->angle[0]);
+            path->orbitPos[0].x = fn_1_1F8BC(path->orbitPos[0].x, pos.x, path->speed);
+            path->orbitPos[0].y = fn_1_1F8BC(path->orbitPos[0].y, pos.y, path->speed);
+            path->orbitPos[0].z = fn_1_1F8BC(path->orbitPos[0].z, pos.z, path->speed);
+            fn_1_26CF8(i, &path->orbitPos[0], path->scale);
+            path->angle[0] += 10.0f;
+            if (path->angle[0] > 360.0f) {
+                path->angle[0] -= 360.0f;
             }
             Hu3DModelPosGet(obj->mdlId[i], &pos);
-            pos.x += 100.0 * HuSin(orbit->angle[1]);
-            pos.y += 80.0f + fn_1_1FF48(0.0f, 80.0f, orbit->wave, 100.0f);
-            pos.z += 100.0 * HuCos(orbit->angle[1]);
-            orbit->pos[1].x = fn_1_1F8BC(orbit->pos[1].x, pos.x, orbit->speed);
-            orbit->pos[1].y = fn_1_1F8BC(orbit->pos[1].y, pos.y, orbit->speed);
-            orbit->pos[1].z = fn_1_1F8BC(orbit->pos[1].z, pos.z, orbit->speed);
-            fn_1_26CF8(i + 4, &orbit->pos[1], orbit->scale);
-            orbit->angle[1] += 10.0f;
-            if (orbit->angle[1] > 360.0f) {
-                orbit->angle[1] -= 360.0f;
+            pos.x += 100.0 * HuSin(path->angle[1]);
+            pos.y += 80.0f + fn_1_1FF48(0.0f, 80.0f, path->wave, 100.0f);
+            pos.z += 100.0 * HuCos(path->angle[1]);
+            path->orbitPos[1].x = fn_1_1F8BC(path->orbitPos[1].x, pos.x, path->speed);
+            path->orbitPos[1].y = fn_1_1F8BC(path->orbitPos[1].y, pos.y, path->speed);
+            path->orbitPos[1].z = fn_1_1F8BC(path->orbitPos[1].z, pos.z, path->speed);
+            fn_1_26CF8((s16)(i + 4), &path->orbitPos[1], path->scale);
+            path->angle[1] += 10.0f;
+            if (path->angle[1] > 360.0f) {
+                path->angle[1] -= 360.0f;
             }
-            orbit->wave += 1.0f;
-            if (orbit->wave > 100.0f) {
-                orbit->wave -= 100.0f;
+            path->wave += 1.0f;
+            if (path->wave > 100.0f) {
+                path->wave -= 100.0f;
             }
-            orbit->speed -= 1.0f;
-            if (orbit->speed < 2.0f) {
-                orbit->speed = 2.0f;
+            path->speed -= 1.0f;
+            if (path->speed < 2.0f) {
+                path->speed = 2.0f;
             }
         }
     }

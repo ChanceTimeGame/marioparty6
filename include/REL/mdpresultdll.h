@@ -87,26 +87,62 @@ struct MdPResultCamera_s {
     u32 unk44; //0x44
 }; //size 0x48
 
-/* lbl_1_bss_D9C[8]: glitter paths, quadratic Bezier (fn_1_3894, fn_1_3F20) */
+/* lbl_1_bss_D9C[8] (glitter paths, quadratic Bezier), lbl_1_bss_8EC[7] (part 3) and
+   lbl_1_bss_F9C[4] (glitter orbits) share one type: fn_1_3894 walks D9C and F9C through the
+   same pointer variable. The orbit view of the fields is an anonymous union. */
 typedef struct MdPResultPath_s {
     s16 mode; //0x00
     float time; //0x04
     float maxTime; //0x08
-    HuVecF pos[3]; //0x0C start, mid, end
-    u8 unk30[0x10]; //0x30
-} MDPRESULT_PATH; //size 0x40
-
-/* lbl_1_bss_F9C[4]: glitter orbit around a model (fn_1_3894, fn_1_3E98) */
-typedef struct MdPResultOrbit_s {
-    u8 unk0[0xC]; //0x00
-    HuVecF pos[2]; //0x0C
-    float speed; //0x24
-    float scale; //0x28
-    float unk2C; //0x2C
-    float angle[2]; //0x30
+    union {
+        struct {
+            HuVecF pos[3]; //0x0C start, mid, end
+            float rotY; //0x30
+            float targetX; //0x34
+        };
+        struct {
+            HuVecF orbitPos[2]; //0x0C
+            float speed; //0x24
+            float scale; //0x28
+            float unk2C; //0x2C
+            float angle[2]; //0x30
+        };
+    };
     float wave; //0x38
     u32 unk3C; //0x3C
-} MDPRESULT_ORBIT; //size 0x40
+} MDPRESULT_PATH; //size 0x40
+typedef MDPRESULT_PATH MDPRESULT_ORBIT;
+
+/* lbl_1_bss_ADC[11] (part 2) */
+typedef struct MdPResultBgObj_s {
+    s16 dir; //0x00
+    float time; //0x04
+    float maxTime; //0x08
+    HuVecF rotSpeed; //0x0C
+    HuVecF vel; //0x18
+    float limitX; //0x24
+    u8 unk28[0x18]; //0x28
+} MDPRESULT_BGOBJ; //size 0x40
+
+/* lbl_1_bss_ABC[4] (part 3) */
+typedef struct MdPResultColor_s {
+    u8 cur[4]; //0x00
+    u8 target[4]; //0x04
+} MDPRESULT_COLOR; //size 0x8
+
+/* lbl_1_bss_AAC[4] (part 3) */
+typedef struct MdPResultFade_s {
+    s16 timer; //0x00
+    s16 colorNo; //0x02
+} MDPRESULT_FADE; //size 0x4
+
+/* lbl_1_bss_8AC[4] (part 6) */
+typedef struct MdPResultGlitter_s {
+    s16 active; //0x00
+    float time; //0x04
+    float maxTime; //0x08
+    s16 unkC[2]; //0x0C
+} MDPRESULT_GLITTER; //size 0x10
 
 /* .bss (defined in reverse order in mdpresult.c HEAD). Arrays typed s16/u32/float
    only by their size and access width: their users report the real layout. */
@@ -127,11 +163,11 @@ extern s16 lbl_1_bss_10CC[4];
 extern HuVecF lbl_1_bss_109C[4];
 extern MDPRESULT_ORBIT lbl_1_bss_F9C[4];
 extern MDPRESULT_PATH lbl_1_bss_D9C[8];
-extern u32 lbl_1_bss_ADC[176];
-extern u32 lbl_1_bss_ABC[8];
-extern u32 lbl_1_bss_AAC[4];
-extern u32 lbl_1_bss_8EC[112];
-extern s16 lbl_1_bss_8AC[4][8];
+extern MDPRESULT_BGOBJ lbl_1_bss_ADC[11];
+extern MDPRESULT_COLOR lbl_1_bss_ABC[4];
+extern MDPRESULT_FADE lbl_1_bss_AAC[4];
+extern MDPRESULT_PATH lbl_1_bss_8EC[7];
+extern MDPRESULT_GLITTER lbl_1_bss_8AC[4];
 extern u32 lbl_1_bss_81C[36];
 extern s16 lbl_1_bss_71C[128];
 extern s16 lbl_1_bss_714[4];
@@ -156,7 +192,7 @@ extern OMOBJ *lbl_1_bss_38;
 extern OMOBJ *lbl_1_bss_34;
 extern OMOBJ *lbl_1_bss_30;
 extern OMOBJ *lbl_1_bss_2C;
-extern s32 lbl_1_bss_28;
+extern OMOBJ *lbl_1_bss_28;
 extern OMOBJ *lbl_1_bss_24;
 extern OMOBJ *lbl_1_bss_20;
 extern OMOBJ *lbl_1_bss_1C;
@@ -276,22 +312,98 @@ void MdPResultPlayerMotionEndStart(void);
 void MdPResultPlayerMotionIdle(void);
 void MdPResultGlitterUpdate(OMOBJ *obj);
 
-/* parts 2-9 add their prototypes below, in reference order */
+/* parts 2-9: prototypes, in reference order */
+void fn_1_4BB8(OMOBJ *obj);
+void fn_1_BB60(OMOBJ *obj);
+void fn_1_C23C(u8 mask);
+void fn_1_C358(void);
+s16 fn_1_C9A0(void);
+s32 fn_1_1295C(void);
+s16 fn_1_12C80(u8 *mask);
+s32 fn_1_12D7C(u8 mask);
 
-/* effect.c (pb02's range), called from mdpresult.c part 1 */
-void fn_1_26CF8(s16 no, HuVecF *pos, float alpha);
+/* effect.c part 2 (pb02) functions called from mdpresult.c: drop this once the @@EFFECT@@ block has it */
+void fn_1_25DB0(s16 no, HuVecF *pos, float alpha);
+void fn_1_25E6C(s16 no, s32 mode, HuVecF *pos, float size, GXColor *color);
+void fn_1_25FF4(s16 no);
+void fn_1_26070(s16 no, s32 mode, HuVecF *pos, float size, GXColor *color);
+void fn_1_2668C(s16 no, s32 mode, HuVecF *pos, float size, GXColor *color);
+void fn_1_26CF8(s32 no, HuVecF *pos, float alpha);
 
 /* @@MDPRESULT_END@@ */
 
-/* @@EFFECT@@ effect.c section (pb01 owns; this copy only lets mdpresult.c compile) */
+/* @@EFFECT@@ effect.c section (pb01) */
+
+/* lbl_1_bss_1320: ribbon trail drawn by fn_1_22F80 (hookData of a Hu3DHookFuncCreate model) */
+typedef struct MdPResultTrail_s {
+    HuVecF *pos; //0x00 num points
+    HuVecF ofs; //0x04 added to each point as it shifts down the trail
+    HuVecF vel; //0x10 head velocity (type 1)
+    s16 mdlNo; //0x1C index into lbl_1_bss_1480
+    s16 mode; //0x1E 1: fade in, otherwise fade out
+    s16 num; //0x20
+    s16 width; //0x22
+    GXColor color; //0x24
+    s16 type; //0x28
+    s16 unk2A; //0x2A
+} MDPRESULT_TRAIL; //size 0x2C
+
+extern ANIMDATA *lbl_1_bss_14C8[7];
+extern HU3D_MODELID lbl_1_bss_14C6;
+extern HU3D_MODELID lbl_1_bss_14C4;
+extern HU3D_MODELID lbl_1_bss_14C2;
+extern HU3D_MODELID lbl_1_bss_14B0[9];
+extern HU3D_MODELID lbl_1_bss_1490[4][4];
+extern HU3D_MODELID lbl_1_bss_1480[8];
+extern MDPRESULT_TRAIL lbl_1_bss_1320[8];
+extern ANIMDATA *lbl_1_bss_131C;
+extern s16 lbl_1_bss_131A;
+extern s16 lbl_1_bss_1318;
+extern s32 lbl_1_data_788[7];
+
 void fn_1_1F868(HuVecF *out, float x, float y, float z);
 float fn_1_1F878(float start, float end, float time, float maxTime);
 float fn_1_1F8BC(float cur, float target, float speed);
-void fn_1_1F948(HuVecF *out, float t, HuVecF *a, HuVecF *b, HuVecF *c);
+float fn_1_1F8EC(float a, float b, float c, float t);
+void fn_1_1F948(HuVecF *out, HuVecF *a, HuVecF *b, HuVecF *c, float t);
 void fn_1_1FB50(HuVecF *cur, HuVecF *target, float speed);
+float fn_1_1FC94(float start, float end, float time, float maxTime);
+float fn_1_1FD7C(float start, float end, float time, float maxTime);
+float fn_1_1FE74(float start, float end, float time, float maxTime);
 float fn_1_1FF48(float start, float end, float time, float maxTime);
 void fn_1_2001C(HU3D_MODELID mdlId, HuVecF *a, HuVecF *b);
 void fn_1_20108(HUSPR_GROUPID grpId, u32 attr);
+void fn_1_20188(HUSPR_GROUPID grpId, u32 attr);
+void fn_1_20208(HUSPR_GROUPID grpId, s32 memberNo, s16 value);
+void fn_1_2035C(HUSPR_GROUPID grpId, s32 memberNo, s16 value);
+void fn_1_204B0(float speed);
+void fn_1_20554(HU3D_MODEL *modelP, HU3D_PARTICLE *particle, Mtx mtx);
+void fn_1_20BC8(void);
+void fn_1_20CE0(void);
+void fn_1_20D0C(s16 no, HuVecF *pos, float alpha);
+void fn_1_20DAC(HU3D_MODEL *modelP, HU3D_PARTICLE *particle, Mtx mtx);
+void fn_1_20E9C(void);
+void fn_1_20F80(void);
+void fn_1_20FAC(void);
+void fn_1_2104C(HU3D_MODEL *modelP, HU3D_PARTICLE *particle, Mtx mtx);
+void fn_1_21604(void);
+void fn_1_216E8(void);
+void fn_1_21714(s16 no, s16 num, HuVecF *pos, float range, GXColor *color);
+void fn_1_217EC(s16 no, s16 num, HuVecF *pos, float range, GXColor *color, float gravity);
+void fn_1_21904(s16 no, s16 num, HuVecF *pos, float range, GXColor *color);
+void fn_1_21A70(s16 no);
+void fn_1_21AD0(HU3D_MODEL *modelP, HU3D_PARTICLE *particle, Mtx mtx);
+void fn_1_22080(void);
+void fn_1_221EC(void);
+void fn_1_22244(s16 no, HuVecF *pos);
+void fn_1_22348(HU3D_MODEL *modelP, HU3D_PARTICLE *particle, Mtx mtx);
+void fn_1_22A4C(void);
+void fn_1_22C38(void);
+void fn_1_22CBC(MDPRESULT_TRAIL *work);
+void fn_1_22E48(MDPRESULT_TRAIL *work);
+void fn_1_22F80(HU3D_MODEL *modelP, Mtx *mtx);
+/* part 2 (pb02) adds its prototypes here */
+
 /* @@EFFECT_END@@ */
 
 #endif
