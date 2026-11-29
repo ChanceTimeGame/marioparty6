@@ -1577,7 +1577,7 @@ void fn_1_44B8(HU3D_MODEL *modelP, MBPARTICLE *particleP, Mtx mtx)
     MBPARTICLEDATA *data;
     int i;
     int num;
-    GXColor color = { 255, 255, 255, 255 };
+    GXColor color = { 255, 255, 192, 192 };
 
     if (particleP->unk00 == 0) {
         data = particleP->data;
