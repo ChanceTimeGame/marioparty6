@@ -173,6 +173,12 @@ static inline float W05EffRandF(void)
     return (1.0f / 32767.0f) * W05EffRand();
 }
 
+/* fn_1_F4: the map object's attribute goes through an inline (its id is spilled as an s16) */
+static inline void W05ObjAttrSet(MBOBJID objId, u32 attr)
+{
+    mbObjAttrSet(objId, attr);
+}
+
 /* Retail calls sprintf unprototyped (no crclr before the call) */
 int sprintf();
 
@@ -201,6 +207,231 @@ void ObjectSetup(void)
 {
     GwSystem.partyF = TRUE;
     mbObjectSetup(4, fn_1_F4, fn_1_1D50);
+}
+
+void fn_1_F4(void)
+{
+    int masuId;
+    int boardNo;
+    W05_WORK *work;
+    int objId;
+    int i;
+    int num;
+    int linkA;
+    int linkB;
+    HuVecF posA;
+    HuVecF posB;
+    HuVecF diff;
+    char name[32];
+    Mtx mtxB;
+    Mtx mtxA;
+    Mtx mtxC;
+
+    boardNo = mbBoardNoGet();
+    HuAudSndGrpSetSet(26);
+    mbMasuInit(W05_DATANUM(0));
+    lbl_1_bss_4 = (W05_BOARDWORK *)GwSystem.boardWork;
+    if (mbSaveNewF) {
+        lbl_1_bss_4->state = 0;
+    }
+    work = lbl_1_bss_8 = W05Malloc(sizeof(W05_WORK));
+    memset(work, 0, sizeof(W05_WORK));
+    work->lightId = -1;
+    work->lightMoveF = FALSE;
+    work->lightTime = 0;
+    work->lightMaxTime = 60;
+    work->lightRot.x = work->lightRot.y = work->lightRot.z = 0.0f;
+    work->lightRotEnd.x = work->lightRotEnd.y = work->lightRotEnd.z = 0.0f;
+    work->unk1A4 = -1;
+    work->unk1A8 = -1;
+    work->unk5C = -1;
+    work->unk2C0 = 0;
+    work->unk2C4 = 0;
+    work->unk2C8 = 0;
+    work->unk1AC = 0;
+    work->unk1B0 = 0;
+    work->unk1B4 = 1.0f;
+    work->unk1B8 = 1.0f;
+    work->unk1BC = 360.0f * W05_RANDF();
+    work->unk1C0 = 360.0f * W05_RANDF();
+    work->unk1C4 = 360.0f * W05_RANDF();
+    work->unk1C8 = 360.0f * W05_RANDF();
+    work->unk1CC = 360.0f * W05_RANDF();
+    work->unk1D0 = 360.0f * W05_RANDF();
+    work->unk1D4 = 0.0f;
+    work->unk1D8 = 0.0f;
+    work->unk1DC = 0.0f;
+    work->unk1E0 = 0.0f;
+    work->unk1E4 = 1;
+    work->unk1E8 = 0;
+    work->unk1EC = 0;
+    work->unk254 = 0;
+    fn_1_80AC(-1, 0);
+    fn_1_80D4(-1, 0);
+    fn_1_80FC(-1, 0);
+    fn_1_8124(-1, 0);
+    lbl_1_bss_18 = mbObjCreate(W05_DATANUM(3), NULL, FALSE);
+    mbObjPosSet(lbl_1_bss_18, 0.0f, 0.0f, 0.0f);
+    W05ObjAttrSet(lbl_1_bss_18, 0x40000001);
+    mbObjCullRadiusSet(lbl_1_bss_18, -1.0f);
+    mbScrollInit(W05_DATANUM(1));
+    mbCapThrowColCreate(W05_DATANUM(2));
+    mbev_ShopInit(W05_DATANUM(0xE));
+    mbev_ShopBackCreate(W05_DATANUM(0xD), -1, 0, TRUE);
+    mbev_NextTimeSet(fn_1_24C4);
+    work->unk2C4 = 0;
+    work->unk2C8 = 0;
+    mbLightFuncSet(fn_1_2010, fn_1_2094);
+    objId = mbObjCreate(W05_DATANUM(5), NULL, FALSE);
+    mbObjAttrSet(objId, 0x40000001);
+    Hu3DMotionCalc(mbObjModelIDGet(lbl_1_bss_18));
+    objId = mbObjCreate(W05_DATANUM(0xC), NULL, TRUE);
+    work->obj0 = objId;
+    Hu3DMotionCalc(mbObjModelIDGet(objId));
+    for (i = 0; i < 4; i++) {
+        mbObjHookSet(lbl_1_bss_18, lbl_1_data_1DC[i], objId);
+        Hu3DModelObjMtxGet(mbObjModelIDGet(lbl_1_bss_18), lbl_1_data_1DC[i], mtxA);
+        Hu3DModelObjMtxGet(mbObjModelIDGet(objId), "saruhook", mtxB);
+        PSMTXConcat(mtxA, mtxB, mtxC);
+        work->shipPos[i].x = mtxC[0][3];
+        work->shipPos[i].y = mtxC[1][3];
+        work->shipPos[i].z = mtxC[2][3];
+    }
+    objId = mbObjCreate(W05_DATANUM(0x10), NULL, FALSE);
+    work->unk48 = objId;
+    mbObjPosSetV(objId, &lbl_1_data_0);
+    mbObjLayerSet(objId, 3);
+    mbObjMotionSpeedSet(objId, 0.0f);
+    objId = mbObjCreate(W05_DATANUM(0x11), NULL, FALSE);
+    work->unk4C = objId;
+    mbObjPosSetV(objId, &lbl_1_data_C);
+    mbObjLayerSet(objId, 3);
+    mbObjAttrSet(objId, 0x40000001);
+    mbObjDispSet(objId, FALSE);
+    objId = mbObjCreate(W05_DATANUM(0x13), NULL, FALSE);
+    work->unk68 = objId;
+    mbObjLayerSet(objId, 3);
+    mbObjMotionSpeedSet(objId, 0.0f);
+    mbObjMotionTimeSet(objId, mbObjMotionMaxTimeGet(objId));
+    objId = mbObjCreate(W05_DATANUM(0x12), NULL, FALSE);
+    work->unk64 = objId;
+    mbObjLayerSet(objId, 3);
+    mbObjMotionSpeedSet(objId, 0.0f);
+    mbObjHookSet(work->unk68, "ikadahook", objId);
+    objId = mbObjCreate(0xC003B, NULL, FALSE);
+    work->unk88 = objId;
+    mbObjLayerSet(objId, 3);
+    mbObjDispSet(objId, FALSE);
+    fn_1_15C98();
+    objId = mbObjCreate(W05_DATANUM(0x17), NULL, FALSE);
+    work->unk40 = objId;
+    mbObjMotionSpeedSet(objId, 0.0f);
+    for (masuId = 1, num = 0; masuId < mbMasuNumGet(); masuId++) {
+        i = num;
+        if (mbMasuMAttrGet(masuId) & 0x1) {
+            if (num >= 2) {
+                break;
+            }
+            linkA = mbMasuAttrFindLink(masuId, 0x2000);
+            mbMasuPosGet(linkA, &posA);
+            linkB = mbMasuAttrFindLink(linkA, 0x2000);
+            mbMasuPosGet(linkB, &posB);
+            PSVECSubtract(&posA, &posB, &diff);
+            objId = mbObjCreate(W05_DATANUM(0x14), NULL, TRUE);
+            work->masuObj[i] = objId;
+            mbObjMotionSpeedSet(objId, 0.0f);
+            mbObjPosSetV(objId, &posB);
+            mbObjRotSet(objId, 0.0f, 180.0 * (atan2(diff.x, diff.z) / M_PI), 0.0f);
+            objId = mbObjCreate(W05_DATANUM(0x15), NULL, TRUE);
+            work->masuObj2[i] = objId;
+            mbObjLayerSet(objId, 3);
+            mbObjAttrSet(objId, 0x40000001);
+            Hu3DMotionCalc(mbObjModelIDGet(work->masuObj[i]));
+            Hu3DModelObjMtxGet(mbObjModelIDGet(work->masuObj[i]), "lhhook", mtxB);
+            mbObjPosSet(objId, mtxB[0][3], mtxB[1][3], mtxB[2][3]);
+            if (GwSystem.curTime == 0) {
+                mbObjDispSet(objId, FALSE);
+            }
+            work->masuId[i] = masuId;
+            num++;
+        }
+    }
+    work->unk148 = 1.0f;
+    work->unk14C = 1;
+    objId = mbObjCreate(W05_DATANUM(7), NULL, FALSE);
+    mbObjAttrSet(objId, 0x40000001);
+    for (i = 0; i < 4; i++) {
+        mbObjHookSet(lbl_1_bss_18, lbl_1_data_214[i], objId);
+    }
+    objId = mbObjCreate(W05_DATANUM(6), NULL, FALSE);
+    for (i = 0; i < 5; i++) {
+        mbObjHookSet(lbl_1_bss_18, lbl_1_data_254[i], objId);
+    }
+    objId = mbObjCreate(W05_DATANUM(8), NULL, FALSE);
+    mbObjAttrSet(objId, 0x40000001);
+    for (i = 0; i < 3; i++) {
+        mbObjHookSet(lbl_1_bss_18, lbl_1_data_280[i], objId);
+    }
+    objId = mbObjCreate(W05_DATANUM(9), NULL, FALSE);
+    mbObjAttrSet(objId, 0x40000001);
+    for (i = 0; i < 2; i++) {
+        mbObjHookSet(lbl_1_bss_18, lbl_1_data_2A0[i], objId);
+    }
+    objId = mbObjCreate(W05_DATANUM(0xA), NULL, FALSE);
+    mbObjAttrSet(objId, 0x40000001);
+    for (i = 0; i < 3; i++) {
+        mbObjHookSet(lbl_1_bss_18, lbl_1_data_2CC[i], objId);
+    }
+    objId = mbObjCreate(W05_DATANUM(0xB), NULL, FALSE);
+    mbObjAttrSet(objId, 0x40000001);
+    for (i = 0; i < 3; i++) {
+        mbObjHookSet(lbl_1_bss_18, lbl_1_data_300[i], objId);
+    }
+    if (GwSystem.curTime == 0) {
+        objId = mbObjCreate(W05_DATANUM(0x2A), NULL, FALSE);
+        mbObjAttrSet(objId, 0x40000001);
+        mbObjMotionSpeedSet(objId, 2.0f);
+        mbObjRotSet(objId, 0.0f, 90.0f, 0.0f);
+        mbObjScaleSet(objId, 1.0f, 1.0f, 1.0f);
+        for (i = 0; i < 12; i++) {
+            sprintf(name, "gullhook%d", i + 1);
+            mbObjHookSet(lbl_1_bss_18, name, objId);
+        }
+    } else {
+        objId = mbObjCreate(W05_DATANUM(0x28), NULL, FALSE);
+        mbObjMotionCreate(objId, W05_DATANUM(0x29));
+        mbObjMotionSet(objId, 1, 0x40000001);
+        mbObjHookSet(lbl_1_bss_18, "alienhook", objId);
+    }
+    objId = mbObjCreate(DATANUM(DATA_w05, 0xF), NULL, FALSE);
+    mbObjLayerSet(objId, 1);
+    for (i = 0; i < 3; i++) {
+        objId = mbObjCreate(W05DataNumGet(lbl_1_data_50[i]), NULL, TRUE);
+        work->nightObj[i] = objId;
+        mbObjLayerSet(objId, 3);
+        mbObjDispSet(objId, FALSE);
+    }
+    fn_1_2B54();
+    fn_1_1698C();
+    fn_1_19460();
+    fn_1_1D82C();
+    fn_1_1EAF4();
+    mbBranchMAttrSet(0x1840);
+    HuDataDirClose(DATA_w05);
+    HuDataDirClose(DATA_w05n);
+    mbPlayerTurnCloseHookSet(fn_1_21D8);
+    mbev_MasuMoveStartSet(fn_1_2230);
+    mbev_MasuMoveEndSet(fn_1_2238);
+    mbev_MasuHatenaSet(fn_1_20F8);
+    mbev_MasuLinkTblHookSet(fn_1_231C);
+    mbMapHookSet(fn_1_2324);
+    mbCapThrowHookSet(fn_1_246C);
+    mbOpeningInstHookSet(fn_1_1FB8);
+    mbOpeningStarInstHookSet(fn_1_2B50);
+    mbBranchComStarHookSet(fn_1_28C8);
+    lbl_1_bss_0 = omAddObjEx(mbObjMan, 32768, 0, 0, -1, fn_1_1DBC);
+    mbOpeningViewSet(&lbl_1_data_340, &lbl_1_data_34C, lbl_1_data_358);
+    mbMapCameraSet(NULL, &lbl_1_data_368, lbl_1_data_374);
 }
 
 void fn_1_1D50(void)
