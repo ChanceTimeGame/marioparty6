@@ -141,8 +141,34 @@ typedef struct MdPResultGlitter_s {
     s16 active; //0x00
     float time; //0x04
     float maxTime; //0x08
-    s16 unkC[2]; //0x0C
+    s16 no; //0x0C (part 4)
+    s16 unkE; //0x0E
 } MDPRESULT_GLITTER; //size 0x10
+
+/* lbl_1_bss_81C[9] (part 4) */
+typedef struct MdPResultVtx_s {
+    HuVecF pos; //0x00
+    float weight; //0x0C
+} MDPRESULT_VTX;
+
+typedef struct MdPResult81C_s {
+    s16 mode; //0x00
+    float time; //0x04
+    float maxTime; //0x08
+    MDPRESULT_VTX *vtx; //0x0C
+} MDPRESULT_81C; //size 0x10
+
+/* lbl_1_bss_71C[4] (part 4) */
+typedef struct MdPResult71C_s {
+    s16 mode; //0x00
+    float time; //0x04
+    float maxTime; //0x08
+    u8 unkC[0x24]; //0x0C
+    float unk30; //0x30
+    float unk34; //0x34
+    float time2; //0x38
+    float maxTime2; //0x3C
+} MDPRESULT_71C; //size 0x40
 
 /* .bss (defined in reverse order in mdpresult.c HEAD). Arrays typed s16/u32/float
    only by their size and access width: their users report the real layout. */
@@ -168,8 +194,8 @@ extern MDPRESULT_COLOR lbl_1_bss_ABC[4];
 extern MDPRESULT_FADE lbl_1_bss_AAC[4];
 extern MDPRESULT_PATH lbl_1_bss_8EC[7];
 extern MDPRESULT_GLITTER lbl_1_bss_8AC[4];
-extern u32 lbl_1_bss_81C[36];
-extern s16 lbl_1_bss_71C[128];
+extern MDPRESULT_81C lbl_1_bss_81C[9];
+extern MDPRESULT_71C lbl_1_bss_71C[4];
 extern s16 lbl_1_bss_714[4];
 extern s16 lbl_1_bss_70C[4];
 extern s16 lbl_1_bss_66C[80];
