@@ -3459,10 +3459,10 @@ s32 fn_1_12D7C(u8 mask)
         for (i = 0; i < 4; i++) {
             if (lbl_1_bss_10D4[i].no == 0) {
                 if (i == winner) {
-                    fn_1_PlayerMotSet(i, i + 20, 0);
+                    MdPResultPlayerMotionShift(i, i + 20, 0);
                     lbl_1_bss_10D4[i].no = 0;
                 } else {
-                    fn_1_PlayerMotSet(i, i + 24, 0);
+                    MdPResultPlayerMotionShift(i, i + 24, 0);
                     lbl_1_bss_10D4[i].no = 1;
                 }
             }
@@ -3483,20 +3483,20 @@ s32 fn_1_12D7C(u8 mask)
         if (winner == 0) {
             lbl_1_bss_10D4[0].no = 0;
             lbl_1_bss_10D4[1].no = 1;
-            fn_1_PlayerMotSet(0, 20, 0);
-            fn_1_PlayerMotSet(1, 21, 0);
-            fn_1_PlayerMotSet(2, 26, 0);
-            fn_1_PlayerMotSet(3, 27, 0);
+            MdPResultPlayerMotionShift(0, 20, 0);
+            MdPResultPlayerMotionShift(1, 21, 0);
+            MdPResultPlayerMotionShift(2, 26, 0);
+            MdPResultPlayerMotionShift(3, 27, 0);
             fn_1_27A4(2, lbl_1_bss_1278.charMes[0], 0);
             fn_1_27A4(2, lbl_1_bss_1278.charMes[1], 1);
             fn_1_27A4(2, lbl_1_bss_1278.pairMes[0], 2);
         } else {
             lbl_1_bss_10D4[0].no = 1;
             lbl_1_bss_10D4[1].no = 0;
-            fn_1_PlayerMotSet(0, 24, 0);
-            fn_1_PlayerMotSet(1, 25, 0);
-            fn_1_PlayerMotSet(2, 22, 0);
-            fn_1_PlayerMotSet(3, 23, 0);
+            MdPResultPlayerMotionShift(0, 24, 0);
+            MdPResultPlayerMotionShift(1, 25, 0);
+            MdPResultPlayerMotionShift(2, 22, 0);
+            MdPResultPlayerMotionShift(3, 23, 0);
             fn_1_27A4(2, lbl_1_bss_1278.charMes[2], 0);
             fn_1_27A4(2, lbl_1_bss_1278.charMes[3], 1);
             fn_1_27A4(2, lbl_1_bss_1278.pairMes[1], 2);
