@@ -830,6 +830,12 @@ config.libs = [
         },
     ),
     Rel(
+        "w05Dll",
+        objects={
+            Object(NonMatching, "REL/w05Dll/w05.c"),
+        },
+    ),
+    Rel(
         "w06Dll",
         objects={
             Object(NonMatching, "REL/w06Dll/w06.c"),
