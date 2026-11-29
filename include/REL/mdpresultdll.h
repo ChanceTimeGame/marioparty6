@@ -1,0 +1,297 @@
+#ifndef _REL_MDPRESULTDLL_H
+#define _REL_MDPRESULTDLL_H
+
+#include "game/hu3d.h"
+#include "game/window.h"
+#include "game/sprite.h"
+#include "game/object.h"
+#include "game/process.h"
+#include "game/animdata.h"
+
+/* @@MDPRESULT@@ mdpresult.c section (pa01) */
+
+/* lbl_1_data_168: sprite creation table (layout as MDSEL_SPRDATA) */
+typedef struct MdPResultSprData_s {
+    s16 grpNo; //0x00
+    s16 memberNo; //0x02
+    s16 animNo; //0x04
+    s16 prio; //0x06
+    s16 bank; //0x08
+    float posX; //0x0C
+    float posY; //0x10
+    float scaleX; //0x14
+    float scaleY; //0x18
+    float zRot; //0x1C
+} MDPRESULT_SPRDATA; //size 0x20
+
+/* lbl_1_bss_1248: player configuration copied from GwPlayerConf, in display order */
+typedef struct MdPResultConf_s {
+    s16 playerNo; //0x00
+    s16 grpNo; //0x02
+    s16 type; //0x04
+    s16 comDif; //0x06
+    s16 charNo; //0x08
+    s16 padNo; //0x0A
+} MDPRESULT_CONF; //size 0xC
+
+/* lbl_1_bss_1278: game settings */
+typedef struct MdPResultRule_s {
+    s16 boardNo; //0x00
+    s16 turnMax; //0x02
+    s16 bonusStarF; //0x04
+    s16 tagF; //0x06
+    s32 charMes[4]; //0x08 lbl_1_data_5F4[conf[i].charNo]
+    u32 pairMes[2]; //0x18 tag pair names (players 0+1, 2+3)
+} MDPRESULT_RULE; //size 0x20
+
+/* lbl_1_bss_10D4: per player (per team in tag mode) results */
+typedef struct MdPResultScore_s {
+    s16 playerNo; //0x00 first player of the team in tag mode
+    s16 teamNo; //0x02 0, or the team number in tag mode
+    s16 no; //0x04
+    s16 star; //0x06
+    s16 coin; //0x08
+    s16 coinTotalMg; //0x0A
+    s16 capsuleUseNum; //0x0C
+    s16 hatenaMasuNum; //0x0E
+    s16 star2; //0x10
+    s16 coin2; //0x12
+    s16 coinTotalMg2; //0x14
+    s16 capsuleUseNum2; //0x16
+    s16 plusMasuNum; //0x18
+    s16 minusMasuNum; //0x1A
+    s16 capsuleMasuNum; //0x1C
+    s16 hatenaMasuNum2; //0x1E
+    s16 kettouMasuNum; //0x20
+    s16 miracleMasuNum; //0x22
+    s16 koopaMasuNum; //0x24
+    s16 donkeyMasuNum; //0x26
+    s16 handicap; //0x28
+} MDPRESULT_SCORE; //size 0x2A
+
+typedef struct MdPResultCamera_s MDPRESULT_CAMERA;
+typedef void (*MDPRESULT_CAMERA_FUNC)(OMOBJ *obj, MDPRESULT_CAMERA *camera);
+
+/* lbl_1_bss_12BC */
+struct MdPResultCamera_s {
+    OMOBJ *obj; //0x00
+    HuVecF center; //0x04
+    HuVecF centerEnd; //0x10
+    HuVecF rot; //0x1C
+    HuVecF rotEnd; //0x28
+    float zoom; //0x34
+    float zoomEnd; //0x38
+    MDPRESULT_CAMERA_FUNC func; //0x3C
+    s16 unk40; //0x40
+    s16 unk42; //0x42 MdPResultCameraUnk42Set
+    u32 unk44; //0x44
+}; //size 0x48
+
+/* lbl_1_bss_D9C[8]: glitter paths, quadratic Bezier (fn_1_3894, fn_1_3F20) */
+typedef struct MdPResultPath_s {
+    s16 mode; //0x00
+    float time; //0x04
+    float maxTime; //0x08
+    HuVecF pos[3]; //0x0C start, mid, end
+    u8 unk30[0x10]; //0x30
+} MDPRESULT_PATH; //size 0x40
+
+/* lbl_1_bss_F9C[4]: glitter orbit around a model (fn_1_3894, fn_1_3E98) */
+typedef struct MdPResultOrbit_s {
+    u8 unk0[0xC]; //0x00
+    HuVecF pos[2]; //0x0C
+    float speed; //0x24
+    float scale; //0x28
+    float unk2C; //0x2C
+    float angle[2]; //0x30
+    float wave; //0x38
+    u32 unk3C; //0x3C
+} MDPRESULT_ORBIT; //size 0x40
+
+/* .bss (defined in reverse order in mdpresult.c HEAD). Arrays typed s16/u32/float
+   only by their size and access width: their users report the real layout. */
+extern HU3D_LIGHTID lbl_1_bss_130E[2];
+extern HUWINID lbl_1_bss_1304[5];
+extern MDPRESULT_CAMERA lbl_1_bss_12BC;
+extern s32 lbl_1_bss_12B0[3];
+extern u32 lbl_1_bss_12A0[4];
+extern s32 lbl_1_bss_129C;
+extern s32 lbl_1_bss_1298;
+extern MDPRESULT_RULE lbl_1_bss_1278;
+extern MDPRESULT_CONF lbl_1_bss_1248[4];
+extern ANIMDATA *lbl_1_bss_11AC[39];
+extern HUSPR_GROUPID lbl_1_bss_11A0[6];
+extern HUSPRID lbl_1_bss_117C[18];
+extern MDPRESULT_SCORE lbl_1_bss_10D4[4];
+extern s16 lbl_1_bss_10CC[4];
+extern HuVecF lbl_1_bss_109C[4];
+extern MDPRESULT_ORBIT lbl_1_bss_F9C[4];
+extern MDPRESULT_PATH lbl_1_bss_D9C[8];
+extern u32 lbl_1_bss_ADC[176];
+extern u32 lbl_1_bss_ABC[8];
+extern u32 lbl_1_bss_AAC[4];
+extern u32 lbl_1_bss_8EC[112];
+extern s16 lbl_1_bss_8AC[4][8];
+extern u32 lbl_1_bss_81C[36];
+extern s16 lbl_1_bss_71C[128];
+extern s16 lbl_1_bss_714[4];
+extern s16 lbl_1_bss_70C[4];
+extern s16 lbl_1_bss_66C[80];
+extern s16 lbl_1_bss_3D2[333];
+extern s16 lbl_1_bss_21A[220];
+extern s16 lbl_1_bss_62[220];
+extern s16 lbl_1_bss_60;
+extern s32 lbl_1_bss_5C;
+extern s16 lbl_1_bss_5A;
+extern s16 lbl_1_bss_58;
+extern s16 lbl_1_bss_56;
+extern s16 lbl_1_bss_54;
+extern float lbl_1_bss_50;
+extern float lbl_1_bss_4C;
+extern s16 lbl_1_bss_4A;
+extern s16 lbl_1_bss_48;
+extern float lbl_1_bss_44;
+extern OMOBJ *lbl_1_bss_3C[2];
+extern OMOBJ *lbl_1_bss_38;
+extern OMOBJ *lbl_1_bss_34;
+extern OMOBJ *lbl_1_bss_30;
+extern OMOBJ *lbl_1_bss_2C;
+extern s32 lbl_1_bss_28;
+extern OMOBJ *lbl_1_bss_24;
+extern OMOBJ *lbl_1_bss_20;
+extern OMOBJ *lbl_1_bss_1C;
+extern OMOBJ *lbl_1_bss_18;
+extern OMOBJ *lbl_1_bss_14;
+extern OMOBJ *lbl_1_bss_10;
+extern OMOBJ *lbl_1_bss_C;
+extern OMOBJ *lbl_1_bss_8;
+extern OMOBJ *lbl_1_bss_4;
+extern OMOBJMAN *lbl_1_bss_0;
+
+/* .data */
+extern HuVecF lbl_1_data_0[16];
+extern s32 lbl_1_data_C0[39];
+extern s16 lbl_1_data_15C[6];
+extern MDPRESULT_SPRDATA lbl_1_data_168[18];
+extern s16 lbl_1_data_3A8[6];
+extern s16 lbl_1_data_3B4[6][12][4];
+extern s32 lbl_1_data_5F4[11];
+extern s32 lbl_1_data_620;
+/* defined in PART1 after MdPResultWinCallback (after its string) */
+extern s16 lbl_1_data_646[2];
+extern s32 lbl_1_data_64C[2];
+
+/* mdpresult.c part 1 */
+#define fn_1_0 MdPResultCharSePlay
+#define fn_1_120 MdPResultWinCallback
+#define fn_1_2CC MdPResultPairMesGet
+#define fn_1_3CC MdPResultScoreInit
+#define fn_1_16C4 MdPResultCameraJump
+#define fn_1_1714 MdPResultCameraStop
+#define fn_1_1764 MdPResultCameraSmooth
+#define fn_1_17D4 MdPResultCameraFuncSet
+#define fn_1_17F4 MdPResultCameraFuncCall
+#define fn_1_1840 MdPResultCameraUnk42Set
+#define fn_1_1860 MdPResultCameraUpdate
+#define fn_1_1930 MdPResultCameraInit
+#define fn_1_1AA4 MdPResultCameraKill
+#define fn_1_1B00 MdPResultLightInit
+#define fn_1_1C34 MdPResultLightKill
+#define fn_1_1C70 MdPResultWinOpen
+#define fn_1_1CE0 MdPResultWinClose
+#define fn_1_1D50 MdPResultWinWait
+#define fn_1_1D8C MdPResultWinChoiceGet
+#define fn_1_1E28 MdPResultWinMesSet
+#define fn_1_1EE4 MdPResultWinInsertMesSet
+#define fn_1_1F54 MdPResultWinInit
+#define fn_1_2208 MdPResultWinKill
+#define fn_1_2264 MdPResultMainWinOpen
+#define fn_1_23C0 MdPResultMainWinClose
+#define fn_1_246C MdPResultMainWinWait
+#define fn_1_24CC MdPResultMainWinChoiceGet
+#define fn_1_258C MdPResultMainWinMesSet
+#define fn_1_27A4 MdPResultMainWinInsertMesSet
+#define fn_1_295C MdPResultHelpWinMesSet
+#define fn_1_2B44 MdPResultHelpWinClose
+#define fn_1_2BF0 MdPResultShadowInit
+#define fn_1_2CA4 MdPResultShadowKill
+#define fn_1_2CA8 MdPResultSprInit
+#define fn_1_2ED0 MdPResultSprKill
+#define fn_1_2ED4 MdPResultCursorPosSet
+#define fn_1_2F80 MdPResultCursorDispOn
+#define fn_1_30C4 MdPResultCursorDispOff
+#define fn_1_3104 MdPResultCursorUpdate
+#define fn_1_31F8 MdPResultCursorInit
+#define fn_1_3304 MdPResultCursorKill
+#define fn_1_3364 MdPResultPlayerMotionSet
+#define fn_1_3668 MdPResultPlayerMotionEndWait
+#define fn_1_378C MdPResultPlayerMotionEndStart
+#define fn_1_37EC MdPResultPlayerMotionIdle
+#define fn_1_3894 MdPResultGlitterUpdate
+
+void MdPResultCharSePlay(s16 charNo, s16 type);
+void MdPResultWinCallback(HUWINID winId, u32 mess, s16 no);
+u32 MdPResultPairMesGet(s16 a, s16 b);
+void MdPResultScoreInit(void);
+void MdPResultCameraJump(MDPRESULT_CAMERA *camera);
+void MdPResultCameraStop(MDPRESULT_CAMERA *camera);
+void MdPResultCameraSmooth(MDPRESULT_CAMERA *camera, float speed);
+void MdPResultCameraFuncSet(MDPRESULT_CAMERA_FUNC func);
+void MdPResultCameraFuncCall(OMOBJ *obj, MDPRESULT_CAMERA *camera);
+void MdPResultCameraUnk42Set(s16 value);
+void MdPResultCameraUpdate(OMOBJ *obj);
+void MdPResultCameraInit(MDPRESULT_CAMERA_FUNC func);
+void MdPResultCameraKill(void);
+void MdPResultLightInit(void);
+void MdPResultLightKill(void);
+void MdPResultWinOpen(s16 winNo);
+void MdPResultWinClose(s16 winNo);
+void MdPResultWinWait(s16 winNo);
+s16 MdPResultWinChoiceGet(s16 winNo, s16 noCancel);
+void MdPResultWinMesSet(s16 winNo, s32 mess, s16 speed);
+void MdPResultWinInsertMesSet(s16 winNo, s32 mess, s16 insertNo);
+void MdPResultWinInit(void);
+void MdPResultWinKill(void);
+void MdPResultMainWinOpen(s16 winNo);
+void MdPResultMainWinClose(void);
+void MdPResultMainWinWait(void);
+s16 MdPResultMainWinChoiceGet(s16 noCancel);
+void MdPResultMainWinMesSet(s16 winNo, s32 mess, s16 speed);
+void MdPResultMainWinInsertMesSet(s16 winNo, s32 mess, s16 insertNo);
+void MdPResultHelpWinMesSet(s32 mess, s16 lowF);
+void MdPResultHelpWinClose(void);
+void MdPResultShadowInit(void);
+void MdPResultShadowKill(void);
+void MdPResultSprInit(void);
+void MdPResultSprKill(void);
+void MdPResultCursorPosSet(s16 no);
+void MdPResultCursorDispOn(s16 no);
+void MdPResultCursorDispOff(void);
+void MdPResultCursorUpdate(OMOBJ *obj);
+void MdPResultCursorInit(OMOBJ *obj);
+void MdPResultCursorKill(OMOBJ *obj);
+void MdPResultPlayerMotionSet(s16 playerNo, s16 motNo, float shift, u32 attr);
+void MdPResultPlayerMotionEndWait(OMOBJ *obj);
+void MdPResultPlayerMotionEndStart(void);
+void MdPResultPlayerMotionIdle(void);
+void MdPResultGlitterUpdate(OMOBJ *obj);
+
+/* parts 2-9 add their prototypes below, in reference order */
+
+/* effect.c (pb02's range), called from mdpresult.c part 1 */
+void fn_1_26CF8(s16 no, HuVecF *pos, float alpha);
+
+/* @@MDPRESULT_END@@ */
+
+/* @@EFFECT@@ effect.c section (pb01 owns; this copy only lets mdpresult.c compile) */
+void fn_1_1F868(HuVecF *out, float x, float y, float z);
+float fn_1_1F878(float start, float end, float time, float maxTime);
+float fn_1_1F8BC(float cur, float target, float speed);
+void fn_1_1F948(HuVecF *out, float t, HuVecF *a, HuVecF *b, HuVecF *c);
+void fn_1_1FB50(HuVecF *cur, HuVecF *target, float speed);
+float fn_1_1FF48(float start, float end, float time, float maxTime);
+void fn_1_2001C(HU3D_MODELID mdlId, HuVecF *a, HuVecF *b);
+void fn_1_20108(HUSPR_GROUPID grpId, u32 attr);
+/* @@EFFECT_END@@ */
+
+#endif
