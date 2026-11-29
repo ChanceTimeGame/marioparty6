@@ -146,8 +146,8 @@ typedef struct MdPResultRecordSpr_s {
     s16 animNo; //0x00 index into lbl_1_bss_11AC
     s16 prio; //0x02
     s16 bank; //0x04
-    float posX; //0x08
-    float posY; //0x0C
+    float x; //0x08
+    float y; //0x0C
     float scaleX; //0x10
     float scaleY; //0x14
     float zRot; //0x18
@@ -396,18 +396,90 @@ void MdPResultPlayerMotionIdle(void);
 void MdPResultGlitterUpdate(OMOBJ *obj);
 
 /* parts 2-9: prototypes, in reference order */
+void fn_1_3E98(void);
+void fn_1_3F20(OMOBJ *obj);
+void fn_1_4124(void);
+void fn_1_4694(OMOBJ *obj);
+void fn_1_49C8(OMOBJ *obj);
+void fn_1_4A9C(OMOBJ *obj);
 void fn_1_4B44(void);
 void fn_1_4BB8(OMOBJ *obj);
 void fn_1_4C60(void);
+void fn_1_4CD4(OMOBJ *obj);
+void fn_1_4E68(OMOBJ *obj);
+void fn_1_4EF0(OMOBJ *obj);
+void fn_1_50C0(OMOBJ *obj);
+void fn_1_5160(OMOBJ *obj);
+void fn_1_52C4(OMOBJ *obj);
+void fn_1_5360(OMOBJ *obj);
+void fn_1_5484(OMOBJ *obj);
+void fn_1_5690(OMOBJ *obj);
+void fn_1_5860(OMOBJ *obj);
+void fn_1_5A60(float speed);
+void fn_1_5A70(OMOBJ *obj, s16 no);
+void fn_1_5E18(OMOBJ *obj);
+void fn_1_6290(OMOBJ *obj);
+void fn_1_6C7C(OMOBJ *obj);
+void fn_1_6CB8(OMOBJ *obj);
+void fn_1_7518(OMOBJ *obj);
+void fn_1_7560(s16 arg0, u8 arg1);
+void fn_1_7590(OMOBJ *obj);
+void fn_1_8184(OMOBJ *obj);
+void fn_1_83E0(OMOBJ *obj);
+void fn_1_8470(OMOBJ *obj);
+void fn_1_8B70(s16 mode);
+void fn_1_8F28(OMOBJ *obj);
+void fn_1_95A4(void);
+void fn_1_95E8(OMOBJ *obj);
+void fn_1_9850(OMOBJ *obj);
+void fn_1_98E0(void);
+void fn_1_9924(OMOBJ *obj);
+void fn_1_9EBC(s16 count, u8 mask);
+void fn_1_A2B4(OMOBJ *obj);
+void fn_1_A624(s16 no);
+void fn_1_A85C(OMOBJ *obj);
+void fn_1_A984(void);
+void fn_1_AA7C(OMOBJ *obj);
+void fn_1_AD04(OMOBJ *obj);
+void fn_1_AD94(s16 no, s16 num);
+void fn_1_AFF4(void);
+void fn_1_B05C(OMOBJ *obj);
+void fn_1_B178(OMOBJ *obj);
+void fn_1_B220(void);
+void fn_1_B454(OMOBJ *obj, s16 no, HuVecF *pos);
+void fn_1_B510(OMOBJ *obj);
+void fn_1_B8E8(OMOBJ *obj);
+void fn_1_BACC(void);
 void fn_1_BB60(OMOBJ *obj);
 void fn_1_C23C(u8 mask);
 void fn_1_C358(void);
+void fn_1_C414(void);
 s16 fn_1_C9A0(void);
+void fn_1_CAEC(OMOBJ *obj);
+void fn_1_CD04(OMOBJ *obj);
+void fn_1_CE0C(OMOBJ *obj);
+void fn_1_CE18(OMOBJ *obj);
+void fn_1_CE60(void);
+void fn_1_CE9C(void);
+void fn_1_D30C(float time);
+void fn_1_D40C(void);
+void fn_1_D48C(OMOBJ *obj);
 void fn_1_DC38(s16 no);
+void fn_1_DED4(OMOBJ *obj);
 void fn_1_E658(s16 no);
+void fn_1_E9E8(void);
+void fn_1_F0A4(OMOBJ *obj);
+void fn_1_F0E0(OMOBJ *obj);
+void fn_1_F138(void);
+void fn_1_F1C4(void);
+void fn_1_F548(void);
+void fn_1_10098(void);
+void fn_1_1018C(OMOBJ *obj, MDPRESULT_CAMERA *camera);
 void fn_1_10270(OMOBJ *obj, MDPRESULT_CAMERA *camera);
-void fn_1_105CC(void);
-void fn_1_10B34(void);
+s32 fn_1_102E4(void);
+s32 fn_1_105CC(void);
+s32 fn_1_10B34(void);
+s16 fn_1_1109C(s16 bonusNo, u8 *winMask);
 void fn_1_11208(s16 no);
 s32 fn_1_1295C(void);
 s16 fn_1_12C80(u8 *mask);
@@ -422,10 +494,46 @@ void fn_1_17B10(void);
 void fn_1_17CF4(void);
 void fn_1_17D94(void);
 void fn_1_17DCC(OMOBJ *obj);
+void fn_1_17F60(void);
+void fn_1_17F78(OMOBJ *obj);
+void fn_1_181C0(void);
+void fn_1_18E14(void);
+void fn_1_18F08(OMOBJ *obj);
+void fn_1_1922C(OMOBJ *obj);
+void fn_1_192BC(OMOBJ *obj);
+void fn_1_19504(void);
+void fn_1_1A468(void);
+void fn_1_1A570(OMOBJ *obj);
+void fn_1_1AA10(OMOBJ *obj);
+void fn_1_1AAA8(OMOBJ *obj);
 void fn_1_1AAF8(void);
 void fn_1_1AB5C(void);
+void fn_1_1AD68(OMOBJ *obj);
+void fn_1_1B064(OMOBJ *obj);
+void fn_1_1B194(OMOBJ *obj);
+void fn_1_1BAF4(void);
+void fn_1_1C050(void);
+void fn_1_1C0C8(OMOBJ *obj);
+void fn_1_1C9A0(void);
+void fn_1_1C9B8(OMOBJ *obj);
+void fn_1_1D318(void);
+void fn_1_1D874(void);
+void fn_1_1D8EC(OMOBJ *obj);
+void fn_1_1E19C(void);
+void fn_1_1E1B4(OMOBJ *obj);
 void fn_1_1E204(void);
 void fn_1_1E258(void);
+void fn_1_1E358(OMOBJ *obj);
+void fn_1_1E47C(void);
+s32 fn_1_1E4B8(HuVec2f *posA, HuVec2f *dirA, HuVec2f *posB, HuVec2f *dirB, HuVec2f *out);
+void fn_1_1E5E8(HUSPRITE *sp);
+void fn_1_1F308(void);
+void fn_1_1F3D4(void);
+void fn_1_1F7FC(void);
+void fn_1_1F834(void);
+
+/* DOL function called with this signature (part 9) */
+void HuSprTexLoad(ANIMDATA *anim, s16 bmpNo, s16 texMapId, GXTexWrapMode wrapS, GXTexWrapMode wrapT, GXTexFilter filter);
 
 /* @@MDPRESULT_END@@ */
 
