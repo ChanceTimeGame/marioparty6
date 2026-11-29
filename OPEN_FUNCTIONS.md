@@ -7,7 +7,7 @@ by hand.
 *bytes*: size of the original function. Functions at 0% either have no C yet or have C whose
 shape differs from the original (functions merged or split, wrong inlining).
 
-**Summary:** 3,590 functions short of 100%: 50 at 95% or better, 36 at 80-95%, 23 below 80%, 3,481 at 0%; in 210 units.
+**Summary:** 3,702 functions short of 100%: 51 at 95% or better, 38 at 80-95%, 23 below 80%, 3,590 at 0%; in 212 units.
 
 ## Started, not matching yet
 
@@ -32,6 +32,7 @@ order or one wrong type.
 | 98.61% | `_BodyMeshCylCol` | `main/game/colman` | 4,608 |
 | 98.59% | `MgRouletteExec` | `main/board/mgcall` | 3,412 |
 | 98.54% | `MdPartyHostWalkIn` | `mdpartydll/REL/mdpartydll/mdparty` | 824 |
+| 98.49% | `fn_1_3618` | `w04Dll/REL/w04Dll/w04` | 3,444 |
 | 98.48% | `fn_1_F4` | `w03Dll/REL/w03Dll/w03` | 5,788 |
 | 98.33% | `MdPartyMainSeq` | `mdpartydll/REL/mdpartydll/mdparty` | 2,396 |
 | 98.21% | `MasuDraw` | `main/board/masu` | 2,900 |
@@ -98,7 +99,9 @@ order or one wrong type.
 | 85.49% | `fn_1_F4` | `w02Dll/REL/w02Dll/w02` | 6,780 |
 | 85.46% | `fn_1_B5D8` | `resultDll/REL/resultDll/effect` | 3,656 |
 | 84.97% | `fn_1_147DC` | `w01Dll/REL/w01Dll/w01` | 692 |
+| 84.97% | `fn_1_E64C` | `w04Dll/REL/w04Dll/w04` | 692 |
 | 84.92% | `fn_1_144C0` | `w01Dll/REL/w01Dll/w01` | 796 |
+| 84.92% | `fn_1_E330` | `w04Dll/REL/w04Dll/w04` | 796 |
 | 84.14% | `MdPartyPlayerJumpUpdate` | `mdpartydll/REL/mdpartydll/mdparty` | 1,412 |
 | 82.95% | `fn_1_5900` | `w03Dll/REL/w03Dll/w03` | 10,324 |
 | 81.88% | `mbMathDistScale` | `main/board/math` | 596 |
@@ -178,6 +181,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `instDll/REL/instDll/inst` | (no source yet) | 1 | 30 | 5,204 |
 | `main/gssdk_lib/asrpho/common/blocks/flfxblks/pitchco` | (no source yet) | 13 | 13 | 5,112 |
 | `main/dolphin/gx/GXInit` | (no source yet) | 6 | 6 | 5,004 |
+| `w04Dll/REL/w04Dll/w04` | (no source yet) | 3 | 115 | 4,932 |
 | `main/gssdk_lib/asrpho/common/blocks/dpgenuw` | (no source yet) | 12 | 12 | 4,912 |
 | `main/board/capselect` | (no source yet) | 1 | 32 | 4,720 |
 | `main/dolphin/card/CARDUnlock` | (no source yet) | 6 | 6 | 4,704 |
@@ -222,6 +226,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `w01Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `w02Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `w03Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `w04Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `w06Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `main/dolphin/os/OSRtc` | (no source yet) | 18 | 18 | 3,068 |
 | `main/gssdk_lib/asrpho/common/blocks/flblocks/window` | (no source yet) | 5 | 5 | 3,068 |
