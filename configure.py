@@ -842,6 +842,13 @@ config.libs = [
         },
     ),
     Rel(
+        "mdbankdll",
+        objects={
+            Object(NonMatching, "REL/mdbankdll/mdbank.c"),
+            Object(NonMatching, "REL/mdbankdll/effect.c"),
+        },
+    ),
+    Rel(
         "mdpresultdll",
         objects={
             Object(NonMatching, "REL/mdpresultdll/mdpresult.c"),
