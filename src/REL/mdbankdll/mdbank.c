@@ -56,7 +56,7 @@ MDBANK_PATH lbl_1_bss_300[80];
 HuVecF lbl_1_bss_210[20];
 HuVecF lbl_1_bss_204;
 s16 lbl_1_bss_200;
-s16 lbl_1_bss_1C0[32];
+MDBANK_PATH lbl_1_bss_1C0;
 HuVecF lbl_1_bss_40[32];
 s16 lbl_1_bss_34[6]; /* only [0] is referenced; retail .bss has 0xC bytes here */
 u32 lbl_1_bss_30;

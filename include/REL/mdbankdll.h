@@ -100,7 +100,7 @@ extern MDBANK_PATH lbl_1_bss_300[80];
 extern HuVecF lbl_1_bss_210[20];
 extern HuVecF lbl_1_bss_204;
 extern s16 lbl_1_bss_200;
-extern s16 lbl_1_bss_1C0[32]; /* placeholder (part 2) */
+extern MDBANK_PATH lbl_1_bss_1C0;
 extern HuVecF lbl_1_bss_40[32]; /* placeholder (part 3) */
 extern s16 lbl_1_bss_34[6];
 extern u32 lbl_1_bss_30;
