@@ -209,13 +209,58 @@ void fn_1_3788(OMOBJ *obj);
 void fn_1_3DBC(s16 itemNo, s16 num);
 void fn_1_3E30(OMOBJ *obj);
 void fn_1_4184(OMOBJ *obj);
-/* parts 2-5 (as reported so far; add yours) */
+/* part 2 */
+void fn_1_420C(HUSPR_GROUPID grpId, s32 memberNo, s16 value);
+void fn_1_4360(MDBANK_179C *bankObj, MDBANK_ITEM *num);
+void fn_1_4730(void);
+void fn_1_47AC(s16 no);
+void fn_1_48CC(s16 no);
+void fn_1_4C64(s16 no);
+void fn_1_4C9C(void);
+void fn_1_4DFC(s16 no);
+void fn_1_520C(s16 no);
+void fn_1_53AC(s16 no);
+void fn_1_5550(void);
+void fn_1_5834(void);
+void fn_1_58B8(OMOBJ *obj);
 void fn_1_5988(OMOBJ *obj);
+void fn_1_5C1C(s16 fast);
+void fn_1_5D64(OMOBJ *obj);
+void fn_1_61A8(OMOBJ *obj);
+void fn_1_6290(HUSPR_GROUPID grpId, s32 memberNo, s16 value);
+void fn_1_6600(void);
+void fn_1_6668(void);
+void fn_1_6684(void);
+void fn_1_6810(OMOBJ *obj);
+void fn_1_6B0C(void);
+void fn_1_6B34(void);
+void fn_1_6B64(void);
+void fn_1_6BDC(void);
 void fn_1_6C6C(void);
-void fn_1_981C(void);
-void fn_1_9DE8(void);
+void fn_1_6F00(void);
+void fn_1_70E4(OMOBJ *obj);
+/* part 3 */
+void fn_1_7594(OMOBJ *obj);
+void fn_1_7990(OMOBJ *obj);
+void fn_1_7A20(s16 flag);
+void fn_1_7A84(OMOBJ *obj);
+void fn_1_7F2C(OMOBJ *obj);
+void fn_1_8280(void);
+void fn_1_8284(void);
+void fn_1_8340(void);
+void fn_1_83CC(void);
+void fn_1_86C0(void);
+void fn_1_92A4(void);
+void fn_1_9380(OMOBJ *obj, MDBANK_CAMERA *camera);
+s32 fn_1_9464(void);
+s32 fn_1_981C(void);
+s32 fn_1_9DE8(void);
+s16 fn_1_A438(void);
+void fn_1_A750(s16 no);
+/* part 4 */
 s16 fn_1_AA08(void);
-s32 fn_1_EA98(void);
+/* part 5 */
+s16 fn_1_EA98(); /* retail calls it unprototyped; defined (void) */
 s32 fn_1_EEB8(s16 no);
 s32 fn_1_F7C0(s16 no);
 void fn_1_1050C(s16 no);
