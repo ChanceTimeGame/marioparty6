@@ -80,7 +80,7 @@ float fn_1_11384(float start, float end, float time, float maxTime)
     if (time <= 0.0f || time >= maxTime) {
         return start;
     }
-    return start + (end - start) * HuSin((180.0f / maxTime) * time);
+    return start + (end - start) * HuSin((360.0f / maxTime) * time);
 }
 
 float fn_1_11458(float start, float end, float time, float maxTime)
@@ -102,7 +102,7 @@ float fn_1_11540(float start, float end, float time, float maxTime)
     if (time >= maxTime) {
         return start;
     }
-    return start + (end - start) * HuSin((360.0f / maxTime) * time);
+    return start + (end - start) * HuSin((180.0f / maxTime) * time);
 }
 
 float fn_1_1161C(float a, float b, float c, float t)
@@ -180,9 +180,8 @@ void fn_1_119C4(HU3D_MODEL *modelP, HU3D_PARTICLE *particle, Mtx mtx)
             if (rand8() % 10 == 0) {
                 data->zRot = 0.017453292f * frandmod(360);
             }
-            data->color.a = fn_1_11384(0.0f, 255.0f, data->speedDecay, data->colorIdx);
-            data->accel.x += 1.0f;
-            if (data->accel.x > data->accel.y) {
+            data->color.a = fn_1_11540(0.0f, 255.0f, data->speedDecay, data->colorIdx);
+            if ((data->accel.x += 1.0f) > data->accel.y) {
                 data->vel.x = frandmod(4) + 1;
                 data->vel.y = frandmod(4) + 1;
                 data->vel.z = frandmod(4) + 1;
@@ -190,8 +189,7 @@ void fn_1_119C4(HU3D_MODEL *modelP, HU3D_PARTICLE *particle, Mtx mtx)
                 data->accel.x = 0.0f;
                 data->accel.y = frandmod(720) + 360;
             }
-            data->speedDecay += 1.0f;
-            if (data->speedDecay > data->colorIdx) {
+            if ((data->speedDecay += 1.0f) > data->colorIdx) {
                 data->speedDecay = 0.0f;
                 data->colorIdx = frandmod(180) + 60;
             }
@@ -243,7 +241,7 @@ void fn_1_12230(HuVecF *pos, GXColor *color, float maxTime, float scale)
     }
 }
 
-void fn_1_12354(HuVecF *pos, GXColor *color, float maxTime, float speed)
+void fn_1_12354(float maxTime, float speed, HuVecF *pos, GXColor *color)
 {
     HU3D_MODEL *modelP = &Hu3DData[lbl_1_bss_19EA];
     HU3D_PARTICLE *particle = modelP->hookData;
@@ -289,9 +287,8 @@ void fn_1_124F4(HU3D_MODEL *modelP, HU3D_PARTICLE *particle, Mtx mtx)
     for (i = 0, data = particle->data; i < particle->maxCnt; i++, data++) {
         if (data->time == 1) {
             data->scale = fn_1_11458(0.0f, data->accel.x, data->vel.x, data->vel.y);
-            data->color.a = fn_1_11384(0.0f, data->accel.y, data->vel.x, data->vel.y);
-            data->vel.x += 1.0f;
-            if (data->vel.x > data->vel.y) {
+            data->color.a = fn_1_11540(0.0f, data->accel.y, data->vel.x, data->vel.y);
+            if ((data->vel.x += 1.0f) > data->vel.y) {
                 data->scale = 0.0f;
                 data->time = 0;
             }
@@ -301,8 +298,7 @@ void fn_1_124F4(HU3D_MODEL *modelP, HU3D_PARTICLE *particle, Mtx mtx)
             data->pos.x = data->accel.x + data->speedDecay * t;
             data->pos.y = data->accel.y + data->colorIdx * t;
             data->pos.z = data->accel.z + data->scaleBase * t;
-            data->vel.x += 1.0f;
-            if (data->vel.x > data->vel.y) {
+            if ((data->vel.x += 1.0f) > data->vel.y) {
                 data->scale = 0.0f;
                 data->time = 0;
             }
@@ -334,8 +330,8 @@ void fn_1_12A94(float x, float y, float z)
 void fn_1_12AE8(s16 time)
 {
     HU3D_MODEL *modelP = &Hu3DData[lbl_1_bss_19E8];
-    HU3D_PARTICLE_DATA *data;
     HU3D_PARTICLE *particle = modelP->hookData;
+    HU3D_PARTICLE_DATA *data;
     s16 i;
     for (i = 0, data = particle->data; i < particle->maxCnt; i++, data++) {
         data->time = time;
@@ -420,7 +416,7 @@ void fn_1_131C8(HuVecF *pos)
     pos->z += 20.0f;
     fn_1_12230(pos, &color1, frandmod(6) + 6, frandmod(300) + 300);
     for (i = 0; i < 30; i++) {
-        fn_1_12354(pos, &color2, 10.0f, frandmod(70) + 80);
+        fn_1_12354(10.0f, frandmod(70) + 80, pos, &color2);
     }
 }
 
@@ -437,8 +433,8 @@ void fn_1_13598(HuVecF *pos)
 void fn_1_13764(s16 time)
 {
     HU3D_MODEL *modelP = &Hu3DData[lbl_1_bss_19E8];
-    HU3D_PARTICLE *particle = modelP->hookData;
     HU3D_PARTICLE_DATA *data;
+    HU3D_PARTICLE *particle = modelP->hookData;
     s16 i;
     for (i = 0, data = particle->data; i < particle->maxCnt; i++, data++) {
         data->time = time;

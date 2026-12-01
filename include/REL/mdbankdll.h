@@ -32,7 +32,7 @@ void fn_1_119C4(HU3D_MODEL *modelP, HU3D_PARTICLE *particle, Mtx mtx);
 void fn_1_12120(void);
 void fn_1_12204(void);
 void fn_1_12230(HuVecF *pos, GXColor *color, float maxTime, float scale);
-void fn_1_12354(HuVecF *pos, GXColor *color, float maxTime, float speed);
+void fn_1_12354(float maxTime, float speed, HuVecF *pos, GXColor *color);
 void fn_1_124F4(HU3D_MODEL *modelP, HU3D_PARTICLE *particle, Mtx mtx);
 void fn_1_12984(void);
 void fn_1_12A68(void);
