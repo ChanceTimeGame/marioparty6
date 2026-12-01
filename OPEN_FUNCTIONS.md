@@ -7,7 +7,7 @@ by hand.
 *bytes*: size of the original function. Functions at 0% either have no C yet or have C whose
 shape differs from the original (functions merged or split, wrong inlining).
 
-**Summary:** 3,934 functions short of 100%: 58 at 95% or better, 39 at 80-95%, 29 below 80%, 3,808 at 0%; in 217 units.
+**Summary:** 4,045 functions short of 100%: 59 at 95% or better, 40 at 80-95%, 29 below 80%, 3,917 at 0%; in 219 units.
 
 ## Started, not matching yet
 
@@ -50,6 +50,7 @@ order or one wrong type.
 | 97.61% | `WipeImageDraw` | `main/board/wipe` | 1,676 |
 | 97.48% | `MdPartyTeamConfirm` | `mdpartydll/REL/mdpartydll/mdparty` | 3,016 |
 | 97.44% | `MdPartyCursorMove` | `mdpartydll/REL/mdpartydll/mdparty` | 1,408 |
+| 97.22% | `fn_1_47AC` | `mdbankdll/REL/mdbankdll/mdbank` | 288 |
 | 97.06% | `ev_CapKoopaStart` | `main/board/capspecial` | 3,532 |
 | 96.82% | `MdPartyCharSelect` | `mdpartydll/REL/mdpartydll/mdparty` | 3,148 |
 | 96.78% | `fn_1_11208` | `mdpresultdll/REL/mdpresultdll/mdpresult` | 5,972 |
@@ -76,6 +77,7 @@ order or one wrong type.
 | 95.19% | `msmStreamData` | `main/msm/msmstream` | 748 |
 | 94.97% | `MdPartyAllKill` | `mdpartydll/REL/mdpartydll/mdparty` | 1,272 |
 | 94.72% | `fn_1_471C` | `w02Dll/REL/w02Dll/w02` | 2,196 |
+| 94.64% | `fn_1_6290` | `mdbankdll/REL/mdbankdll/mdbank` | 880 |
 | 94.64% | `Hu3DTevStageTexSet` | `main/game/hsfdraw` | 9,764 |
 | 94.23% | `ev_Branch` | `main/board/branch` | 2,288 |
 | 94.19% | `MdPartyRuleConfirm` | `mdpartydll/REL/mdpartydll/mdparty` | 6,884 |
@@ -236,6 +238,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m635dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m650dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m670dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `mdbankdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mdpartydll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mdpresultdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mdseldll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
@@ -300,6 +303,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `main/gssdk_lib/asrpho/common/blocks/flblocks/vq1500` | (no source yet) | 9 | 9 | 1,264 |
 | `main/gssdk_lib/asrpho/common/blocks/exev_dp` | (no source yet) | 6 | 6 | 1,240 |
 | `main/dolphin/card/CARDStat` | (no source yet) | 4 | 4 | 1,224 |
+| `mdbankdll/REL/mdbankdll/mdbank` | (no source yet) | 2 | 121 | 1,168 |
 | `main/dolphin/os/OSReset` | (no source yet) | 7 | 7 | 1,156 |
 | `main/gssdk_lib/asrpho/common/blocks/flblocks/dctlift` | (no source yet) | 4 | 4 | 1,156 |
 | `main/dolphin/os/OSTime` | (no source yet) | 6 | 6 | 1,148 |
