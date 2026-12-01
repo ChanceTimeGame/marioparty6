@@ -955,10 +955,12 @@ void fn_1_3788(OMOBJ *obj)
                 y = frandmod(50) + 675;
                 fn_1_1115C(&path->pos[1], frandmod(300) - 150, y, 300.0f);
                 fn_1_1115C(&path->pos[2], 0.0f, 244.0f, 600.0f);
-                if (--lbl_1_bss_1930.star < 0) {
+                lbl_1_bss_1930.star--;
+                if (lbl_1_bss_1930.star < 0) {
                     lbl_1_bss_1930.star = 0;
                 }
-                if (--lbl_1_data_970 < 0) {
+                lbl_1_data_970--;
+                if (lbl_1_data_970 < 0) {
                     lbl_1_data_970 = 0;
                 }
                 path->rotY = frandmod(5000) - 2500;
@@ -974,7 +976,7 @@ void fn_1_3788(OMOBJ *obj)
     for (i = 20; i < 80; i++) {
         path = &lbl_1_bss_300[i];
         if (path->mode != 0) {
-            if (path->time > path->maxTime * 0.5f) {
+            if (path->time > path->maxTime / 2) {
                 Hu3DModelLayerSet(obj->mdlId[i], 2);
             }
             fn_1_11678(&pos, fn_1_1116C(0.0f, 1.0f, path->time, path->maxTime), &path->pos[0], &path->pos[1], &path->pos[2]);
