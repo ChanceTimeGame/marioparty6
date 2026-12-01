@@ -326,7 +326,7 @@ struct Hu3DModel_s {
     HU3D_MOTWORK motWork; //0x68
     HU3D_MOTWORK motOvlWork; //0x78
     HU3D_MOTWORK motShiftWork; //0x88
-    HU3D_MOTWORK motShapeWork; //0x98
+    HU3D_MOTWORK motShapeWork; //0x94 (part 2 of mdbankdll measured it; the comments from ambG on read 4 high)
     float clusterTime[HU3D_CLUSTER_MAX]; //0xA8
     float clusterSpeed[HU3D_CLUSTER_MAX]; //0xB8
     union {

@@ -2020,6 +2020,8 @@ void ObjectSetup(void)
     fn_1_86C0();
 }
 
+/* ObjectSetup stays a call in retail; the cumulative auto-inline budget here would inline it */
+#pragma dont_inline on
 int _prolog(void) {
     const VoidFunc* ctors = _ctors;
     while (*ctors != 0) {
@@ -2029,6 +2031,7 @@ int _prolog(void) {
     ObjectSetup();
     return 0;
 }
+#pragma dont_inline reset
 
 void _epilog(void) {
     const VoidFunc* dtors = _dtors;
