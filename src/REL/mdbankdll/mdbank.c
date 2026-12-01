@@ -58,7 +58,7 @@ HuVecF lbl_1_bss_204;
 s16 lbl_1_bss_200;
 s16 lbl_1_bss_1C0[32];
 HuVecF lbl_1_bss_40[32];
-s16 lbl_1_bss_34;
+s16 lbl_1_bss_34[6]; /* only [0] is referenced; retail .bss has 0xC bytes here */
 u32 lbl_1_bss_30;
 s32 lbl_1_bss_2C;
 OMOBJ *lbl_1_bss_24[2];
@@ -934,12 +934,12 @@ void fn_1_3788(OMOBJ *obj)
         end = 80;
         for (i = start; i < end; i++) {
             path = &lbl_1_bss_300[i];
-            if (--lbl_1_bss_34 >= 0) {
+            if (--lbl_1_bss_34[0] >= 0) {
                 break;
             }
             if (path->mode == 0) {
                 HuAudFXPlay(0x588);
-                lbl_1_bss_34 = lbl_1_data_974;
+                lbl_1_bss_34[0] = lbl_1_data_974;
                 path->mode = 1;
                 path->time = 0.0f;
                 path->maxTime = 90.0f;
