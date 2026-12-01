@@ -1800,7 +1800,7 @@ static void ev_CapMiracleCoinTrade(CAPWORK *work, int playerA, int playerB, int 
     } else if(coinA + coinB < 60) {
         speed = 3;
     } else if(coinA + coinB < 80) {
-        speed = 2;
+        speed = (speed = 2);
     } else {
         speed = 1;
     }

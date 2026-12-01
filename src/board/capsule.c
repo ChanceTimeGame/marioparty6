@@ -2582,8 +2582,7 @@ void mbCapListRead(void)
             break;
         }
     }
-    data = HuDataSelHeapReadNum(file->file, HU_MEMNUM_OVL, HEAP_MODEL);
-    buf = data;
+    buf = data = HuDataSelHeapReadNum(file->file, HU_MEMNUM_OVL, HEAP_MODEL);
     for(i = 0, num = 0; i < 33; i++, data++) {
         if(data->capsuleNo == -1) {
             break;

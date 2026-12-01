@@ -1013,11 +1013,16 @@ void mbAudFXDelaySet(int delay)
     audFXDelay = delay;
 }
 
+static inline BOOL GWStoryCheck(void)
+{
+    return !GWPartyGet();
+}
+
 int mbAudGuidePlay(s16 seId)
 {
     int guideNo;
     int i;
-    if(!GwSystem.curTime || !GWPartyGet()) {
+    if(!GwSystem.curTime || GWStoryCheck()) {
         guideNo = 0;
     } else {
         guideNo = 1;

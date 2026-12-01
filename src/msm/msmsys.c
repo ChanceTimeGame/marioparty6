@@ -454,7 +454,8 @@ s32 msmSysDelGroupBase(s32 grpNum)
     if (grpNum >= sys.grpStackAOfs + sys.grpStackBOfs) {
         grpNum = 0;
     }
-    if (grpNum != 0) {
+    i = grpNum;
+    if (i != 0) {
         msmSysDelGroupAll();
         for (i = 0; i < grpNum; i++) {
             if (sys.grpLoadNum == 0) {
@@ -685,11 +686,11 @@ static void msmSysPopGroup(s32 no)
 s32 msmSysLoadGroup(s32 grpId, void *buf, BOOL flag)
 {
     s32 loadResult;
-    MSM_GRP_STACK *grpStack;
     MSM_GRP_INFO *grpInfo;
     s32 pushResult;
     s32 i;
     s32 result;
+    MSM_GRP_STACK *grpStack;
     DVDFileInfo file;
     s32 unused;
     s32 unused2;

@@ -781,6 +781,7 @@ void FileselBoxInit(void)
     HSF_OBJECT *obj;
     FILESEL_BOX *box;
 
+    do {
     HuSprExecLayerCameraSet(64, 2, 1);
     HuSprExecLayerCameraSet(120, 1, 8);
     anim = HuSprAnimDataRead(0x230008);
@@ -791,6 +792,7 @@ void FileselBoxInit(void)
     HuSprGrpPosSet(grpId, 288.0f, 240.0f);
     HuSprGrpScaleSet(grpId, 20.0f, 20.0f);
     numAnim = HuSprAnimDataRead(0x230007);
+    } while (0);
     slashAnim = HuSprAnimDataRead(0x230006);
     lbl_1_bss_CC[0] = HuSprAnimDataRead(0x230009);
     lbl_1_bss_CC[1] = HuSprAnimDataRead(0x23000B);
@@ -803,6 +805,7 @@ void FileselBoxInit(void)
         winId = HuWinCreate(288.0 * (i & 1), 168.0 * (i / 2), 192, 112, 0);
         box->winId = winId;
         box->swayOfs.x = box->swayOfs.y = box->swayOfs.z = 0.0f;
+        i = i;
         HuWinScaleSet(winId, 1.5f, 1.5f);
         HuWinBGTPLvlSet(winId, 0.0f);
         HuWinAttrSet(winId, 0x801);

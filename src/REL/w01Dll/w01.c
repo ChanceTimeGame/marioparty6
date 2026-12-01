@@ -4262,6 +4262,8 @@ void fn_1_10CB8(int playerNo, s16 masuId)
             if(timer >= 0) {
                 GameMesDispSet(mesId, 1, (timer + 59) / 60);
             } else {
+                if(!linkCnt) {
+                }
                 GameMesDispSet(mesId, 2, -1);
             }
         }

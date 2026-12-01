@@ -2273,7 +2273,7 @@ void mbev_MgCallSingleKoopa(int type, int koopaF)
     MgRouletteCreate(workP);
     _SetFlag(0x10010);
     mgCallSingleKoopaF = koopaF;
-    for(i=0; i<GW_PLAYER_MAX; i++) {
+    for(i=typeP->rouletteType*0; i<GW_PLAYER_MAX; i++) {
         GwPlayerConf[i].comDif = GWStoryComDifGet();
     }
     if(type == 2) {
@@ -2331,6 +2331,8 @@ void mbev_MgCallSingleKoopa(int type, int koopaF)
                 GwPlayerConf[i].grpNo = i;
             }
             break;
+            if(mgData->flag) {
+            }
 
         case 6:
             for(i=0; i<GW_PLAYER_MAX; i++) {

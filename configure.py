@@ -642,7 +642,7 @@ config.libs = [
         "cflags": cflags_msm,
         "host": False,
         "objects": [
-            Object(NonMatching, "msm/msmsys.c"),
+            Object(Matching, "msm/msmsys.c"),
             Object(Matching, "msm/msmmem.c"),
             Object(Matching, "msm/msmfio.c"),
             Object(Matching, "msm/msmmus.c"),
@@ -870,7 +870,7 @@ config.libs = [
     Rel(
         "fileseldll",
         objects={
-            Object(NonMatching, "REL/fileseldll/filesel.c"),
+            Object(Matching, "REL/fileseldll/filesel.c"),
             Object(Matching, "REL/fileseldll/filename.c"),
             Object(NonMatching, "REL/fileseldll/saveload.c"),
         },
