@@ -72,12 +72,22 @@ typedef struct MdBankPath_s {
     u8 unk34[0xC]; //0x34
 } MDBANK_PATH; //size 0x40
 
+/* lbl_1_bss_40[6] (part 3: fading glow models) */
+typedef struct MdBankGlow_s {
+    s32 unk0; //0x00
+    float time; //0x04
+    float maxTime; //0x08
+    u8 unkC[0x34]; //0x0C
+} MDBANK_GLOW; //size 0x40
+
 /* lbl_1_bss_179C[10] (parts 2, 3; layout from part 5) */
 typedef struct MdBank179C_s {
     s16 modelId; //0x00
     s16 unk2; //0x02
     s16 animModelId[6]; //0x04
-    s16 unk10[5]; //0x10
+    s16 grpId; //0x10 price digits
+    s16 sprId[3]; //0x12
+    s16 numHideF; //0x18 price hidden (box shrunk away)
 } MDBANK_179C; //size 0x1A
 
 /* .bss (definition order is the reverse of memory order). Types of the items only parts
@@ -101,7 +111,7 @@ extern HuVecF lbl_1_bss_210[20];
 extern HuVecF lbl_1_bss_204;
 extern s16 lbl_1_bss_200;
 extern MDBANK_PATH lbl_1_bss_1C0;
-extern HuVecF lbl_1_bss_40[32]; /* placeholder (part 3) */
+extern MDBANK_GLOW lbl_1_bss_40[6];
 extern s16 lbl_1_bss_34[6];
 extern u32 lbl_1_bss_30;
 extern s32 lbl_1_bss_2C;

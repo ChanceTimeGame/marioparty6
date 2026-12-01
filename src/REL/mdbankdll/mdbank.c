@@ -1,4 +1,7 @@
 /* @@HEAD@@ */
+/* Retail calls these unprototyped (int results taken with mr; extsh on s16 arguments) */
+#define Hu3D3Dto2D Hu3D3Dto2D_proto
+#define HuAudFXStop HuAudFXStop_proto
 #include "REL/mdbankdll.h"
 #include "game/armem.h"
 /* Retail calls these unprototyped (extsh on s16 arguments) */
@@ -26,10 +29,17 @@ int HuAudFXPlayVolPan();
 #include "game/wipe.h"
 #include "humath.h"
 #include "string.h"
+#define sprintf sprintf_proto
 #include "stdio.h"
+#undef sprintf
+int sprintf();
 #include "dolphin.h"
 
 #include "datadir_enum.h"
+#undef Hu3D3Dto2D
+#undef HuAudFXStop
+int Hu3D3Dto2D();
+int HuAudFXStop();
 
 /* frandmod and rand8 are called unprototyped: game/frand.h stays out of this unit */
 
@@ -57,7 +67,7 @@ HuVecF lbl_1_bss_210[20];
 HuVecF lbl_1_bss_204;
 s16 lbl_1_bss_200;
 MDBANK_PATH lbl_1_bss_1C0;
-HuVecF lbl_1_bss_40[32];
+MDBANK_GLOW lbl_1_bss_40[6];
 s16 lbl_1_bss_34[6]; /* only [0] is referenced; retail .bss has 0xC bytes here */
 u32 lbl_1_bss_30;
 s32 lbl_1_bss_2C;
