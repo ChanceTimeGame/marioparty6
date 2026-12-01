@@ -927,6 +927,7 @@ static void msmStreamData(s32 streamNo) {
     MSM_STREAM_SLOT* pair;
     s32 off1;
     s32 pairNo;
+    MSM_STREAM_SLOT* pairSlot;
 
     slot = &StreamInfo.slot[streamNo];
     readSize = dataSize = slot->streamBufSize / 2;
@@ -965,7 +966,8 @@ static void msmStreamData(s32 streamNo) {
                     pairNo = -1;
                 }
                 if (pairNo >= 0) {
-                    pair = &StreamInfo.slot[pairNo];
+                    pairSlot = &StreamInfo.slot[pairNo];
+                    pair = pairSlot;
                     if (pair->updateAramF != TRUE) {
                         pair->updateAramF = TRUE;
                         msmStreamPauseOn(pairNo, 0);
@@ -1212,7 +1214,7 @@ static s32 msmStreamSlotInit(MSM_STREAM_SLOT *slot, MSM_STREAM_PACK* pack, STREA
     slot->slotR = -1;
     slot->streamPos = param->sampleOfs;
     ret = slot->streamBufSize / 2;
-    if ((temp_r3 = slot->loopLen - slot->streamPos) < slot->streamBufSize / 2) {
+    if ((temp_r3 = (0, slot->loopLen - slot->streamPos)) < slot->streamBufSize / 2) {
         if (slot->loopLen > slot->streamPos) {
             ret = temp_r3;
             slot->streamReadSize = slot->streamBufSize / 2 - ret;

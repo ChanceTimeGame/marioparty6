@@ -2151,7 +2151,10 @@ s16 MdPartyCursorMove(s16 padNo, s16 *cur, s16 (*link)[9], s16 num)
         } else {
             dir = 3;
         }
-    } else if (MDPARTY_ABS(stick.x) > MDPARTY_ABS(stick.y)) {
+    } else {
+        if (!padNo) {
+        }
+        if (MDPARTY_ABS(stick.x) > MDPARTY_ABS(stick.y)) {
         if (stick.x > 0.0f) {
             if (stick.y > 0.0f) {
                 dir = 4;
@@ -2178,6 +2181,7 @@ s16 MdPartyCursorMove(s16 padNo, s16 *cur, s16 (*link)[9], s16 num)
             } else {
                 dir = 11;
             }
+        }
         }
     }
     next = MdPartyCursorDirFind(*cur, link, dir, num);

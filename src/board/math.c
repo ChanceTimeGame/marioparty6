@@ -708,9 +708,17 @@ float mbBezierCalc(float a, float b, float c, float t)
 
 void mbBezierCalcV(HuVecF *a, HuVecF *b, HuVecF *c, HuVecF *dst, float t)
 {
-    dst->x = mbBezierCalc(a->x, b->x, c->x, t);
-    dst->y = mbBezierCalc(a->y, b->y, c->y, t);
-    dst->z = mbBezierCalc(a->z, b->z, c->z, t);
+    float t2;
+    float cy;
+    float cx;
+    float bz;
+    cx = c->x;
+    t2 = t;
+    dst->x = mbBezierCalc(a->x, b->x, cx, t);
+    cy = c->y;
+    dst->y = mbBezierCalc(a->y, b->y, cy, t2);
+    bz = b->z;
+    dst->z = mbBezierCalc(a->z, bz, c->z, t2);
 }
 
 void mbBezierCalcVList(HuVecF *src, HuVecF *dst, float t)

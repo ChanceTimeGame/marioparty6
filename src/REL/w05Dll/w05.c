@@ -2123,7 +2123,7 @@ void fn_1_8FC0(int playerNo, int masuId)
     } else {
         linkMasu = mbMasuAttrFindLink(masuId, 0x2000);
         mbMasuPosGet(linkMasu, &masuPos);
-        linkMasu2 = mbMasuAttrFindLink(linkMasu, 0x2000);
+        linkMasu2 = mbMasuAttrFindLink((s32)linkMasu, 0x2000);
         mbMasuPosGet(linkMasu2, &linkPos);
         mbPlayerPosGet(playerNo, &playerPos);
         if (work->masuId[0] == masuId) {
