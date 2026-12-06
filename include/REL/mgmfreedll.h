@@ -95,7 +95,7 @@ extern OMOBJ *lbl_1_bss_20;
 extern OMOBJ *lbl_1_bss_1C;
 extern OMOBJ *lbl_1_bss_C[4];
 extern OMOBJMAN *lbl_1_bss_8;
-extern s32 lbl_1_bss_4;
+extern u32 lbl_1_bss_4;
 extern s32 lbl_1_bss_0;
 
 /* .data, HEAD (before PART1) */
@@ -111,7 +111,7 @@ extern s32 lbl_1_data_388;
 extern s16 lbl_1_data_3AE;
 extern s16 lbl_1_data_3CC;
 extern s16 lbl_1_data_3CE;
-/* .data after the ObjectSetup banner: lbl_1_data_4DC, _4DE (s16 -1 each), defined by the part of fn_1_8B78 */
+/* lbl_1_data_4DC, _4DE: function-local statics of fn_1_8B78 (part 3) */
 
 /* mgmfree.c functions */
 void fn_1_0(HUWINID winId, u32 mess, s16 no);
@@ -180,13 +180,40 @@ void fn_1_6A84(OMOBJ *obj);
 void fn_1_6CB0(OMOBJ *obj);
 void fn_1_6F48(void);
 
-/* util.c */
-float fn_1_E264(float start, float end, float time, float maxTime);
-float fn_1_E35C(float start, float end, float time, float maxTime);
-float fn_1_E3A0(float cur, float target, float speed);
-float fn_1_E3E8(float start, float end, float time, float maxTime);
-float fn_1_E4D0(float start, float end, float time, float maxTime);
-void fn_1_E5AC(HUSPR_GROUPID grpId, u32 attr);
-void fn_1_E62C(HUSPR_GROUPID grpId, u32 attr);
+/* util.c (wt-fa04): retail names in comments */
+#define fn_1_E264 MgmFreeCosLerp90
+#define fn_1_E35C MgmFreeLerp
+#define fn_1_E3A0 MgmFreeSmooth
+#define fn_1_E3E8 MgmFreeSinLerp90
+#define fn_1_E4D0 MgmFreeSinLerp360
+#define fn_1_E5AC MgmFreeSprGrpAttrSet
+#define fn_1_E62C MgmFreeSprGrpAttrReset
+float MgmFreeCosLerp90(float start, float end, float time, float maxTime);
+float MgmFreeLerp(float start, float end, float time, float maxTime);
+float MgmFreeSmooth(float cur, float target, float speed);
+float MgmFreeSinLerp90(float start, float end, float time, float maxTime);
+float MgmFreeSinLerp360(float start, float end, float time, float maxTime);
+void MgmFreeSprGrpAttrSet(HUSPR_GROUPID grpId, u32 attr);
+void MgmFreeSprGrpAttrReset(HUSPR_GROUPID grpId, u32 attr);
+
+/* mgmfree.c part 3 (wt-fa03) */
+void fn_1_717C(void);
+void fn_1_7AE8(void);
+void ObjectSetup(void);
+void fn_1_8658(void);
+void fn_1_8ADC(void);
+s16 fn_1_8B78(void);
+s32 fn_1_A3FC(void);
+
+/* mgmfree.c part 4 (wt-fa04) */
+s32 fn_1_AB00(void);
+s16 fn_1_B160(void);
+s16 fn_1_B278(void);
+s16 fn_1_B4E8(void);
+s16 fn_1_B75C(void);
+void fn_1_C870(s16 flag);
+void fn_1_CAD4(s16 *order, s16 flag);
+s16 fn_1_D324(void);
+s16 fn_1_E0C0(s16 evtNo);
 
 #endif
