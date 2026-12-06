@@ -1,0 +1,132 @@
+#ifndef _REL_MGMFREEDLL_H
+#define _REL_MGMFREEDLL_H
+
+#include "game/hu3d.h"
+#include "game/window.h"
+#include "game/sprite.h"
+#include "game/object.h"
+#include "game/process.h"
+#include "game/animdata.h"
+
+/* Minigame Mode's Free Play. Types follow include/REL/mdminidll.h. */
+
+/* lbl_1_data_50: sprite creation table */
+typedef struct MgmFreeSprData_s {
+    s16 grpNo; //0x00
+    s16 memberNo; //0x02
+    s16 animNo; //0x04
+    s16 prio; //0x06
+    s16 bank; //0x08
+    float posX; //0x0C
+    float posY; //0x10
+    float scaleX; //0x14
+    float scaleY; //0x18
+    float zRot; //0x1C
+} MGMFREE_SPRDATA; //size 0x20
+
+/* lbl_1_bss_580: minigame list, [group][slot] */
+typedef struct MgmFreeMgSlot_s {
+    s16 mgNo; //0x00 MgDataTbl index, -1 empty
+    s16 unlock; //0x02
+} MGMFREE_MGSLOT; //size 0x4
+
+/* lbl_1_bss_9A0: per-player setup */
+typedef struct MgmFreePlayer_s {
+    s16 no; //0x00
+    s16 unk2; //0x02
+    s16 type; //0x04 GwPlayerConf.type
+    s16 comDif; //0x06
+    s16 charNo; //0x08
+    s16 padNo; //0x0A
+} MGMFREE_PLAYER; //size 0xC
+
+/* .bss (definition order is the reverse of memory order) */
+extern HU3D_LIGHTID lbl_1_bss_9E0[2];
+extern HUWINID lbl_1_bss_9DC[2];
+extern s32 lbl_1_bss_9D8;
+extern s16 lbl_1_bss_9D0[4]; /* group, page, cursor x, cursor y */
+extern MGMFREE_PLAYER lbl_1_bss_9A0[4];
+extern s16 lbl_1_bss_990[8]; /* minigames per group */
+extern s16 lbl_1_bss_980[8]; /* unlocked minigames per group */
+extern MGMFREE_MGSLOT lbl_1_bss_580[8][32];
+extern ANIMDATA *lbl_1_bss_554[11];
+extern HUSPR_GROUPID lbl_1_bss_53E[11];
+extern HUSPRID lbl_1_bss_518[19];
+extern float lbl_1_bss_508[4];
+extern float lbl_1_bss_4F8[4];
+extern ANIMDATA *lbl_1_bss_4DC[7];
+extern u32 lbl_1_bss_4C0[7];
+extern HU3D_ANIMID lbl_1_bss_4B0[8];
+extern HUSPR_GROUPID lbl_1_bss_4AE;
+extern HUSPRID lbl_1_bss_4AA[2];
+extern s16 lbl_1_bss_4A8;
+extern u8 lbl_1_bss_A8[0x400];
+extern float lbl_1_bss_98[4];
+extern float lbl_1_bss_94;
+extern HUWINID lbl_1_bss_84[8];
+extern HUWINID lbl_1_bss_80[2];
+extern HUWINID lbl_1_bss_7A[3];
+extern HUWINID lbl_1_bss_78;
+extern s16 lbl_1_bss_6E[5];
+extern s16 lbl_1_bss_64[5];
+extern s16 lbl_1_bss_4C[12];
+extern float lbl_1_bss_48;
+extern OMOBJ *lbl_1_bss_44;
+extern ANIMDATA *lbl_1_bss_40;
+extern s16 lbl_1_bss_3A[3];
+extern s16 lbl_1_bss_38;
+extern OMOBJ *lbl_1_bss_34;
+extern OMOBJ *lbl_1_bss_30;
+extern OMOBJ *lbl_1_bss_28[2];
+extern OMOBJ *lbl_1_bss_24;
+extern OMOBJ *lbl_1_bss_20;
+extern OMOBJ *lbl_1_bss_1C;
+extern OMOBJ *lbl_1_bss_C[4];
+extern OMOBJMAN *lbl_1_bss_8;
+extern OMOBJMAN *lbl_1_bss_4;
+extern s32 lbl_1_bss_0;
+
+/* .data, HEAD (before PART1) */
+extern s16 lbl_1_data_0[8];
+extern s32 lbl_1_data_10[11];
+extern s16 lbl_1_data_3C[10];
+extern MGMFREE_SPRDATA lbl_1_data_50[19];
+extern s16 lbl_1_data_2B0[4];
+extern s16 lbl_1_data_2B8[25][4];
+extern s16 lbl_1_data_380[4];
+extern s32 lbl_1_data_388;
+/* .data, PART1 */
+extern s16 lbl_1_data_3AE;
+extern s16 lbl_1_data_3CC;
+extern s16 lbl_1_data_3CE;
+/* .data after the ObjectSetup banner: lbl_1_data_4DC, _4DE (s16 -1 each), defined by the part of fn_1_8B78 */
+
+/* mgmfree.c functions */
+void fn_1_0(HUWINID winId, u32 mess, s16 no);
+void fn_1_1A4(void);
+void fn_1_624(void);
+void fn_1_758(void);
+void fn_1_780(void);
+void fn_1_8D0(void);
+void fn_1_928(s16 winNo);
+void fn_1_998(s16 winNo);
+void fn_1_A08(s16 winNo, u32 mess, s16 speed);
+void fn_1_AC4(s16 winNo);
+s16 fn_1_B00(s16 winNo, s16 mode);
+void fn_1_BD4(void);
+void fn_1_D48(void);
+void fn_1_DA4(void);
+void fn_1_FB8(void);
+void fn_1_FBC(void);
+void fn_1_11C0(void);
+void fn_1_1218(OMOBJ *obj);
+void fn_1_1400(s16 mode);
+void fn_1_16B4(s16 layerNo);
+void fn_1_171C(void);
+void fn_1_1790(void);
+void fn_1_1A98(s16 mode);
+
+/* util.c */
+void fn_1_E5AC(HUSPR_GROUPID grpId, u32 attr);
+
+#endif
