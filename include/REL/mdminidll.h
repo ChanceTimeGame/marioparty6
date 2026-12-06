@@ -446,6 +446,13 @@ void fn_1_11E14(OMOBJ *obj);
 void fn_1_1325C(OMOBJ *obj);
 void fn_1_1406C(OMOBJ *obj);
 void fn_1_14484(OMOBJ *obj);
+void fn_1_148B4(OMOBJ *obj);
+s32 fn_1_17E78(void);
+s32 fn_1_17EF4(void);
+s32 fn_1_18650(void);
+s16 fn_1_1BF60(s16 flag);
+s16 fn_1_1D640(void);
+void fn_1_1E1AC(void);
 s16 fn_1_1E86C(); /* part 5: old-style, called with 0 */
 
 /* @@EFFECT@@ effect.c section (mb01) */
