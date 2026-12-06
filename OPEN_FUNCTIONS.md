@@ -7,7 +7,7 @@ by hand.
 *bytes*: size of the original function. Functions at 0% either have no C yet or have C whose
 shape differs from the original (functions merged or split, wrong inlining).
 
-**Summary:** 4,032 functions short of 100%: 53 at 95% or better, 35 at 80-95%, 27 below 80%, 3,917 at 0%; in 217 units.
+**Summary:** 4,146 functions short of 100%: 57 at 95% or better, 36 at 80-95%, 27 below 80%, 4,026 at 0%; in 219 units.
 
 ## Started, not matching yet
 
@@ -16,6 +16,8 @@ order or one wrong type.
 
 | match | function | unit | bytes |
 |--:|---|---|--:|
+| 99.86% | `fn_1_1D640` | `mdminidll/REL/mdminidll/mdmini` | 2,924 |
+| 99.86% | `fn_1_1E86C` | `mdminidll/REL/mdminidll/mdmini` | 2,880 |
 | 99.85% | `fn_1_C398` | `w05Dll/REL/w05Dll/w05` | 2,672 |
 | 99.78% | `mbev_CapDebugWarp` | `main/board/capevent` | 1,844 |
 | 99.77% | `fn_1_1330C` | `w01Dll/REL/w01Dll/w01` | 1,756 |
@@ -48,6 +50,8 @@ order or one wrong type.
 | 97.48% | `MdPartyTeamConfirm` | `mdpartydll/REL/mdpartydll/mdparty` | 3,016 |
 | 97.22% | `fn_1_47AC` | `mdbankdll/REL/mdbankdll/mdbank` | 288 |
 | 97.06% | `ev_CapKoopaStart` | `main/board/capspecial` | 3,532 |
+| 96.99% | `fn_1_1E1AC` | `mdminidll/REL/mdminidll/mdmini` | 1,728 |
+| 96.84% | `fn_1_184D4` | `mdminidll/REL/mdminidll/mdmini` | 380 |
 | 96.82% | `MdPartyCharSelect` | `mdpartydll/REL/mdpartydll/mdparty` | 3,148 |
 | 96.78% | `fn_1_11208` | `mdpresultdll/REL/mdpresultdll/mdpresult` | 5,972 |
 | 96.72% | `mbPos2Dto3D` | `main/board/math` | 244 |
@@ -101,6 +105,7 @@ order or one wrong type.
 | 84.97% | `fn_1_E64C` | `w04Dll/REL/w04Dll/w04` | 692 |
 | 84.92% | `fn_1_144C0` | `w01Dll/REL/w01Dll/w01` | 796 |
 | 84.92% | `fn_1_E330` | `w04Dll/REL/w04Dll/w04` | 796 |
+| 84.66% | `MdMiniPlayerJumpUpdate` | `mdminidll/REL/mdminidll/mdmini` | 1,460 |
 | 84.14% | `MdPartyPlayerJumpUpdate` | `mdpartydll/REL/mdpartydll/mdparty` | 1,412 |
 | 82.95% | `fn_1_5900` | `w03Dll/REL/w03Dll/w03` | 10,324 |
 | 81.88% | `mbMathDistScale` | `main/board/math` | 596 |
@@ -158,6 +163,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `main/gssdk_lib/asrpho/rec1600/creaspch` | (no source yet) | 12 | 12 | 9,932 |
 | `main/game/hsfdraw` | (no source yet) | 1 | 54 | 9,764 |
 | `main/gssdk_lib/gsapi/gsapi` | (no source yet) | 30 | 30 | 9,516 |
+| `mdminidll/REL/mdminidll/mdmini` | (no source yet) | 5 | 183 | 9,372 |
 | `main/gssdk_lib/asrpho/asrspi` | (no source yet) | 22 | 22 | 9,196 |
 | `main/gssdk_lib/asrpho/common/blocks/isoword` | (no source yet) | 15 | 15 | 9,068 |
 | `main/dolphin/vi/vi` | (no source yet) | 23 | 23 | 8,660 |
@@ -226,6 +232,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m650dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m670dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mdbankdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `mdminidll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mdpartydll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mdpresultdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mdseldll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
