@@ -3163,6 +3163,30 @@ void fn_1_14484(OMOBJ *obj)
 }
 
 /* @@PART4@@ */
+/* part 4 needs (not in part 1's HEAD): fn_1_MoveScale, a static inline every caller inlines */
+/* never emitted on its own: every call is inlined */
+static inline void fn_1_MoveScale(s16 no, s16 time, HuVecF *end, float scale)
+{
+    HuVecF pos;
+    MDMINI_MODEL *model;
+    float value;
+
+    model = &lbl_1_bss_230[no];
+    if (time == 0) {
+        Hu3DModelPosGet(model->mdlId, &model->pos);
+        Hu3DModelRotGet(model->mdlId, &model->rot);
+        Hu3DModelScaleGet(model->mdlId, &model->scale);
+    }
+    pos.x = fn_1_156C(model->pos.x, end->x, time, 10.0f);
+    pos.y = fn_1_156C(model->pos.y, end->y, time, 10.0f);
+    pos.z = fn_1_156C(model->pos.z, end->z, time, 10.0f);
+    Hu3DModelPosSet(model->mdlId, pos.x, pos.y, pos.z);
+    value = fn_1_156C(model->scale.x, scale, time, 10.0f);
+    Hu3DModelScaleSet(model->mdlId, value, value, 1.0f);
+}
+
+void fn_1_15E0C(void);
+
 void fn_1_148B4(OMOBJ *obj)
 {
     s16 i;
@@ -3450,7 +3474,7 @@ void fn_1_184D4(void)
 {
     HuVecF pos;
     Hu3DModelPosGet(lbl_1_bss_10->mdlId[0], &pos);
-    if (200.0f > pos.x) {
+    if (pos.x < 200.0f) {
         fn_1_5B48();
         fn_1_3B10();
         HuPrcSleep(60);
