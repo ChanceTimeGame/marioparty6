@@ -140,6 +140,15 @@ void fn_1_1A98(s16 mode);
 void fn_1_1C74(OMOBJ *obj);
 void fn_1_2590(OMOBJ *obj);
 void fn_1_2BF8(void);
+void fn_1_2BFC(OMOBJ *obj);
+void fn_1_3004(void);
+void fn_1_3124(OMOBJ *obj);
+void fn_1_32D0(OMOBJ *obj);
+void fn_1_3330(OMOBJ *obj);
+void fn_1_361C(OMOBJ *obj);
+void fn_1_3904(OMOBJ *obj);
+void fn_1_39A0(void);
+void fn_1_39BC(OMOBJ *obj);
 /* part 2 */
 void fn_1_3AE8(void);
 void fn_1_3BE4(void);
