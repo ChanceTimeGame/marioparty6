@@ -27,7 +27,11 @@ int HuAudFXPlayVolPan();
 #include "game/wipe.h"
 #include "humath.h"
 #include "string.h"
+/* sprintf is called unprototyped (no crclr cr1eq) */
+#define sprintf sprintf_proto
 #include "stdio.h"
+#undef sprintf
+int sprintf();
 #include "dolphin.h"
 
 #include "datadir_enum.h"
@@ -58,7 +62,7 @@ HU3D_ANIMID lbl_1_bss_4B0[8];
 HUSPR_GROUPID lbl_1_bss_4AE;
 HUSPRID lbl_1_bss_4AA[2];
 s16 lbl_1_bss_4A8;
-u8 lbl_1_bss_A8[0x400];
+MGMFREE_ANIM lbl_1_bss_A8[16];
 float lbl_1_bss_98[4];
 float lbl_1_bss_94;
 HUWINID lbl_1_bss_84[8];
@@ -159,7 +163,8 @@ void fn_1_1A4(void)
     s16 i;
     s16 j;
     MGMFREE_PLAYER *player;
-    lbl_1_bss_9D0[0] = 0;
+    s16 *cursor = lbl_1_bss_9D0;
+    cursor[0] = 0;
     if (lbl_1_bss_0 >= 1) {
         lbl_1_bss_9D0[0] = lbl_1_bss_0 - 1;
         lbl_1_bss_9D0[1] = 0;
@@ -217,7 +222,7 @@ void fn_1_624(void)
     Hu3DCameraCreate(HU3D_CAM_ALL);
     Hu3DCameraPerspectiveSet(HU3D_CAM_ALL, 20.0f, 10.0f, 10000.0f, 1.2f);
     Hu3DCameraViewportSet(HU3D_CAM_ALL, 0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
-    Hu3DCameraPosSet(HU3D_CAM_ALL, 0.0f, 250.0f, 2150.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 260.0f);
+    Hu3DCameraPosSet(HU3D_CAM_ALL, 0.0f, 250.0f, 2150.0f, 0.0f, 1.0f, 0.0f, 0.0f, 260.0f, 0.0f);
 }
 
 void fn_1_758(void)
@@ -438,13 +443,13 @@ void fn_1_1400(s16 mode)
     s16 grpNo;
     s16 slotNo;
     if (lbl_1_data_3AE != 999) {
-        if (lbl_1_bss_40 != NULL) {
+        if (lbl_1_bss_40) {
             HuSprKill(lbl_1_bss_4AA[0]);
             HuSprAnimKill(lbl_1_bss_40);
             lbl_1_bss_40 = NULL;
         }
         grpNo = lbl_1_bss_9D0[0];
-        slotNo = lbl_1_bss_9D0[2] + (lbl_1_bss_9D0[1] * 2 + lbl_1_bss_9D0[3] * 2);
+        slotNo = lbl_1_bss_9D0[2] + lbl_1_bss_9D0[1] * 2 + lbl_1_bss_9D0[3] * 2;
         lbl_1_bss_40 = HuSprAnimDataRead(MgDataTbl[lbl_1_bss_580[grpNo][slotNo].mgNo].instPic[0][0]);
         HuSprAnimLock(lbl_1_bss_40);
         lbl_1_bss_4AA[0] = HuSprCreate(lbl_1_bss_40, 100, 0);
@@ -520,6 +525,111 @@ void fn_1_1A98(s16 mode)
         Hu3DAnimAnimSet(lbl_1_bss_4B0[2], lbl_1_bss_4DC[0]);
         Hu3DAnimAnimSet(lbl_1_bss_4B0[3], lbl_1_bss_4DC[0]);
     }
+}
+
+void fn_1_1C74(OMOBJ *obj)
+{
+    s16 tbl[4][6] = {
+        { 4, 1080, 2, -750, 1500, 240 },
+        { 7, 1080, 3, 0, 2167, 5400 },
+        { 8, 1080, 3, 0, 2167, 5400 },
+        { 9, 1080, 5, 0, 2167, 5400 },
+    };
+    HuVecF pos;
+    float t;
+    MGMFREE_ANIM *anim;
+    s16 i;
+    s16 j;
+    Hu3DMotionSpeedSet(obj->mdlId[0], 0.5f);
+    anim = &lbl_1_bss_A8[2];
+    t = fn_1_E35C(0.0f, 2167.0f, anim->time, anim->maxTime);
+    if ((anim->time += 1.0f) > anim->maxTime) {
+        anim->time = 0.0f;
+        anim->maxTime = 10800.0f;
+    }
+    Hu3DModelPosSet(obj->mdlId[2], t, 0.0f, 0.0f);
+    anim = &lbl_1_bss_A8[3];
+    t = fn_1_E35C(0.0f, 2167.0f, anim->time, anim->maxTime);
+    if ((anim->time += 1.0f) > anim->maxTime) {
+        anim->time = 0.0f;
+        anim->maxTime = 5400.0f;
+    }
+    Hu3DModelPosSet(obj->mdlId[3], t, 0.0f, 0.0f);
+    for (i = 0; i < 4; i++) {
+        anim = &lbl_1_bss_A8[tbl[i][0]];
+        if (anim->mode == 0) {
+            if ((anim->start -= 1.0f) < 0.0f) {
+                anim->start = tbl[i][1];
+                if (rand8() % tbl[i][2] == 0) {
+                    anim->mode = 1;
+                    anim->time = 0.0f;
+                    anim->maxTime = tbl[i][5];
+                    if (i == 0) {
+                        HuAudFXPlay(1220);
+                    }
+                    if (i == 0) {
+                        for (j = 0; j < 3; j++) {
+                            Hu3DModelAttrSet(lbl_1_bss_30->mdlId[j], HU3D_ATTR_DISPOFF);
+                        }
+                        Hu3DModelAttrReset(lbl_1_bss_30->mdlId[rand8() % 3], HU3D_ATTR_DISPOFF);
+                        fn_1_6848(0);
+                    }
+                }
+            }
+        } else {
+            t = fn_1_E35C(tbl[i][3], tbl[i][4], anim->time, anim->maxTime);
+            if ((anim->time += 1.0f) > anim->maxTime) {
+                anim->mode = 0;
+            }
+            Hu3DModelPosSet(obj->mdlId[tbl[i][0]], t, 0.0f, 0.0f);
+        }
+    }
+    anim = &lbl_1_bss_A8[5];
+    if ((anim->start -= 1.0f) < 0.0f) {
+        fn_1_6848(1);
+        Hu3DMotionSet(obj->mdlId[5], obj->mtnId[5]);
+        anim->start = 1080.0f + Hu3DMotionTimeGet(obj->mdlId[5]);
+    }
+    anim = &lbl_1_bss_A8[6];
+    if ((anim->start -= 1.0f) < 0.0f) {
+        if (rand8() % 2 == 0) {
+            Hu3DMotionSet(obj->mdlId[6], obj->mtnId[6]);
+        }
+        anim->start = 1080.0f + Hu3DMotionTimeGet(obj->mdlId[6]);
+    }
+    Hu3DModelPosGet(obj->mdlId[10], &pos);
+    Hu3DModelPosSetV(obj->mdlId[11], &pos);
+    Hu3DModelPosSetV(obj->mdlId[12], &pos);
+    Hu3DModelPosSetV(obj->mdlId[13], &pos);
+    Hu3DModelPosSetV(obj->mdlId[14], &pos);
+    anim = &lbl_1_bss_A8[12];
+    if ((anim->time += 1.0f) > anim->maxTime) {
+        anim->time = 0.0f;
+        anim->maxTime = frandmod(600) + 600;
+        Hu3DMotionSet(obj->mdlId[12], obj->mtnId[12]);
+    }
+    anim = &lbl_1_bss_A8[11];
+    if (anim->end != lbl_1_bss_9D0[0] && 0.0f == anim->active) {
+        if (7.0f == anim->end && lbl_1_bss_9D0[0] == 0) {
+            anim->start = 7.0f;
+            anim->end = 8.0f;
+        } else if (0.0f == anim->end && lbl_1_bss_9D0[0] == 7) {
+            anim->start = 8.0f;
+            anim->end = 7.0f;
+        } else {
+            anim->start = anim->end;
+            anim->end = lbl_1_bss_9D0[0];
+        }
+        anim->time = 0.0f;
+        anim->maxTime = 5.0f;
+        anim->active = 1.0f;
+    }
+    t = fn_1_E3E8(9.8f * anim->start, 9.8f * anim->end, anim->time, anim->maxTime);
+    if ((anim->time += 1.0f) > anim->maxTime) {
+        anim->active = 0.0f;
+        anim->end = lbl_1_bss_9D0[0];
+    }
+    Hu3DMotionTimeSet(obj->mdlId[11], t);
 }
 
 /* @@PART2@@ */

@@ -40,6 +40,18 @@ typedef struct MgmFreePlayer_s {
     s16 padNo; //0x0A
 } MGMFREE_PLAYER; //size 0xC
 
+/* lbl_1_bss_A8: timed animation slots */
+typedef struct MgmFreeAnim_s {
+    s16 mode; //0x00
+    HuVecF pos[3]; //0x04
+    float time; //0x28
+    float maxTime; //0x2C
+    float start; //0x30
+    float end; //0x34
+    float active; //0x38
+    float unk3C; //0x3C
+} MGMFREE_ANIM; //size 0x40
+
 /* .bss (definition order is the reverse of memory order) */
 extern HU3D_LIGHTID lbl_1_bss_9E0[2];
 extern HUWINID lbl_1_bss_9DC[2];
@@ -60,7 +72,7 @@ extern HU3D_ANIMID lbl_1_bss_4B0[8];
 extern HUSPR_GROUPID lbl_1_bss_4AE;
 extern HUSPRID lbl_1_bss_4AA[2];
 extern s16 lbl_1_bss_4A8;
-extern u8 lbl_1_bss_A8[0x400];
+extern MGMFREE_ANIM lbl_1_bss_A8[16];
 extern float lbl_1_bss_98[4];
 extern float lbl_1_bss_94;
 extern HUWINID lbl_1_bss_84[8];
@@ -125,8 +137,47 @@ void fn_1_16B4(s16 layerNo);
 void fn_1_171C(void);
 void fn_1_1790(void);
 void fn_1_1A98(s16 mode);
+void fn_1_1C74(OMOBJ *obj);
+void fn_1_2590(OMOBJ *obj);
+void fn_1_2BF8(void);
+/* part 2 */
+void fn_1_3AE8(void);
+void fn_1_3BE4(void);
+void fn_1_3C14(s16 no);
+void fn_1_3C3C(void);
+void fn_1_3D08(s16 no);
+void fn_1_3EA0(s16 no);
+void fn_1_3F20(s16 mode);
+void fn_1_41D8(void);
+void fn_1_4238(OMOBJ *obj);
+void fn_1_4414(OMOBJ *obj);
+void fn_1_44D4(OMOBJ *obj);
+void fn_1_451C(void);
+void fn_1_4860(OMOBJ *obj);
+void fn_1_4B58(void);
+void fn_1_4ECC(OMOBJ *obj);
+void fn_1_514C(void);
+void fn_1_51BC(s16 dispOn);
+void fn_1_56E4(void);
+void fn_1_5750(void);
+void fn_1_57BC(void);
+void fn_1_5828(void);
+void fn_1_5894(OMOBJ *obj);
+void fn_1_5E4C(OMOBJ *obj);
+void fn_1_5F48(OMOBJ *obj);
+void fn_1_65E0(s16 mode);
+void fn_1_6848(s16 mode);
+void fn_1_6A84(OMOBJ *obj);
+void fn_1_6CB0(OMOBJ *obj);
+void fn_1_6F48(void);
 
 /* util.c */
+float fn_1_E264(float start, float end, float time, float maxTime);
+float fn_1_E35C(float start, float end, float time, float maxTime);
+float fn_1_E3A0(float cur, float target, float speed);
+float fn_1_E3E8(float start, float end, float time, float maxTime);
+float fn_1_E4D0(float start, float end, float time, float maxTime);
 void fn_1_E5AC(HUSPR_GROUPID grpId, u32 attr);
+void fn_1_E62C(HUSPR_GROUPID grpId, u32 attr);
 
 #endif
