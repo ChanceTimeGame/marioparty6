@@ -169,6 +169,8 @@ HuVecF lbl_1_data_4C8[38] = {
 };
 s32 lbl_1_data_690 = -1;
 
+/* part 4 helpers (from wt-ma04) */
+
 /* @@PART1@@ */
 /* fn_1_0 */
 void MdMiniWinCallback(HUWINID winId, u32 mess, s16 no)
