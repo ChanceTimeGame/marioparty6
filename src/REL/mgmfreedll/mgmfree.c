@@ -85,7 +85,7 @@ OMOBJ *lbl_1_bss_20;
 OMOBJ *lbl_1_bss_1C;
 OMOBJ *lbl_1_bss_C[4];
 OMOBJMAN *lbl_1_bss_8;
-OMOBJMAN *lbl_1_bss_4;
+s32 lbl_1_bss_4;
 s32 lbl_1_bss_0;
 
 s16 lbl_1_data_0[8] = { 0, 1, 2, 3, 6, 7, 4, -1 };

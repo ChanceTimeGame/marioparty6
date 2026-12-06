@@ -95,7 +95,7 @@ extern OMOBJ *lbl_1_bss_20;
 extern OMOBJ *lbl_1_bss_1C;
 extern OMOBJ *lbl_1_bss_C[4];
 extern OMOBJMAN *lbl_1_bss_8;
-extern OMOBJMAN *lbl_1_bss_4;
+extern s32 lbl_1_bss_4;
 extern s32 lbl_1_bss_0;
 
 /* .data, HEAD (before PART1) */
