@@ -1265,6 +1265,7 @@ void MdMiniHostKill(OMOBJ *obj)
 
 void MdMiniPlayerJumpUpdate(OMOBJ *obj)
 {
+    s16 num = 4;
     s16 i;
     MDMINI_PLAYER *player;
     MDMINI_PATH *jump;
@@ -1274,14 +1275,19 @@ void MdMiniPlayerJumpUpdate(OMOBJ *obj)
     HuVecF rot;
     HuVecF mdlPos;
     HuVecF pos;
-    for (i = 0, player = &lbl_1_bss_7CC[i]; i < 4; i++, player++) {
+    if (lbl_1_bss_804.modeNo == 5) {
+        num = 1;
+    } else {
+        num = 4;
+    }
+    for (i = 0, player = &lbl_1_bss_7CC[i]; i < num; i++, player++) {
         jump = &lbl_1_bss_B0[i];
         if (jump->mode != 1) {
             continue;
         }
         mdlId = obj->mdlId[player->charNo];
         t = MdMiniLerp(0.0f, 1.0f, jump->time, jump->maxTime);
-        fn_1_1404(&pos, t, &jump->pos[0], &jump->pos[1], &jump->pos[2]);
+        MdMiniBezierV(&pos, t, &jump->pos[0], &jump->pos[1], &jump->pos[2]);
         Hu3DModelPosGet(mdlId, &mdlPos);
         Hu3DModelRotGet(mdlId, &rot);
         mdlPos.x -= pos.x;
@@ -1292,7 +1298,7 @@ void MdMiniPlayerJumpUpdate(OMOBJ *obj)
         } else if (rot.y - mdlPos.y < -180.0f) {
             rot.y += 360.0f;
         }
-        rot.y = fn_1_160C(rot.y, mdlPos.y, 10.0f);
+        rot.y = MdMiniSmooth(rot.y, mdlPos.y, 10.0f);
         Hu3DModelPosSet(mdlId, pos.x, pos.y, pos.z);
         Hu3DModelRotSet(mdlId, 0.0f, rot.y, 0.0f);
         if ((jump->time += 1.0f) > jump->maxTime) {
@@ -1301,18 +1307,18 @@ void MdMiniPlayerJumpUpdate(OMOBJ *obj)
         }
         Hu3DModelPosGet(obj->mdlId[player->charNo], &sePos);
         if (player->com == 0) {
-            fn_1_464A0(i, &sePos, 1, player->padNo);
+            fn_1_26454(i, &sePos, 1, player->padNo);
         } else {
-            fn_1_464A0(i, &sePos, 1, 4);
+            fn_1_26454(i, &sePos, 1, 4);
         }
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < num; i++) {
         jump = &lbl_1_bss_B0[i];
         if (jump->mode != 2) {
             break;
         }
     }
-    if (i == 4) {
+    if (i == num) {
         obj->objFunc = NULL;
     }
 }
@@ -1321,9 +1327,15 @@ void MdMiniPlayerJumpStart(void)
 {
     MDMINI_PATH *jump;
     MDMINI_PLAYER *player;
+    s16 num = 4;
     OMOBJ *obj = lbl_1_bss_14;
     s16 i;
-    for (i = 0, player = &lbl_1_bss_7CC[i]; i < 4; i++, player++) {
+    if (lbl_1_bss_804.modeNo == 5) {
+        num = 1;
+    } else {
+        num = 4;
+    }
+    for (i = 0, player = &lbl_1_bss_7CC[i]; i < num; i++, player++) {
         jump = &lbl_1_bss_B0[i];
         jump->mode = 1;
         jump->time = 0.0f;
@@ -1347,7 +1359,13 @@ void MdMiniPlayerScaleUpdate(OMOBJ *obj)
     s16 i;
     MDMINI_PLAYER *player;
     float scale;
-    for (i = 0, player = &lbl_1_bss_7CC[i]; i < 4; i++, player++) {
+    s16 num = 4;
+    if (lbl_1_bss_804.modeNo == 5) {
+        num = 1;
+    } else {
+        num = 4;
+    }
+    for (i = 0, player = &lbl_1_bss_7CC[i]; i < num; i++, player++) {
         scale = MdMiniLerp(0.0f, 1.0f, obj->work[0], obj->work[1]);
         Hu3DModelScaleSet(obj->mdlId[player->charNo], scale, scale, scale);
     }
@@ -1358,19 +1376,25 @@ void MdMiniPlayerScaleUpdate(OMOBJ *obj)
 
 void MdMiniPlayerAppear(void)
 {
+    s16 num = 4;
     OMOBJ *obj = lbl_1_bss_14;
     s16 i;
     MDMINI_PLAYER *player;
     HuVecF pos;
-    for (i = 0, player = &lbl_1_bss_7CC[i]; i < 4; i++, player++) {
+    if (lbl_1_bss_804.modeNo == 5) {
+        num = 1;
+    } else {
+        num = 4;
+    }
+    for (i = 0, player = &lbl_1_bss_7CC[i]; i < num; i++, player++) {
         Hu3DModelPosGet(lbl_1_bss_230[player->charNo].mdlId, &pos);
         if (player->com) {
-            fn_1_45F3C(i, &pos, 4, 0);
+            fn_1_25EF0(i, &pos, 4, 0);
         } else {
-            fn_1_45F3C(i, &pos, player->padNo, 0);
+            fn_1_25EF0(i, &pos, player->padNo, 0);
         }
     }
-    for (i = 0, player = &lbl_1_bss_7CC[i]; i < 4; i++, player++) {
+    for (i = 0, player = &lbl_1_bss_7CC[i]; i < num; i++, player++) {
         Hu3DModelPosGet(lbl_1_bss_230[player->charNo].mdlId, &pos);
         pos.y -= 70.0f;
         Hu3DModelPosSetV(obj->mdlId[player->charNo], &pos);
@@ -1382,12 +1406,12 @@ void MdMiniPlayerAppear(void)
     obj->objFunc = MdMiniPlayerScaleUpdate;
     HuPrcSleep(15);
     HuAudFXPlay(0x4A1);
-    for (i = 0, player = &lbl_1_bss_7CC[i]; i < 4; i++, player++) {
+    for (i = 0, player = &lbl_1_bss_7CC[i]; i < num; i++, player++) {
         Hu3DModelPosGet(lbl_1_bss_230[player->charNo].mdlId, &pos);
         if (player->com) {
-            fn_1_45F3C(i, &pos, 4, 1);
+            fn_1_25EF0(i, &pos, 4, 1);
         } else {
-            fn_1_45F3C(i, &pos, player->padNo, 1);
+            fn_1_25EF0(i, &pos, player->padNo, 1);
         }
     }
 }
@@ -1479,6 +1503,7 @@ void MdMiniStageKill(OMOBJ *obj)
         }
         omDelObjEx(lbl_1_bss_4, obj);
     }
+    obj = NULL;
 }
 
 /* fn_1_7280 MdMiniDescFadeIn (65) from mdpartydll:MdMiniDescFadeIn */

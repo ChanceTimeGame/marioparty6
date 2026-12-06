@@ -134,7 +134,8 @@ extern s32 lbl_1_data_690;
 extern s16 lbl_1_data_6B6[6];
 extern s16 lbl_1_data_82C[2];
 extern s32 lbl_1_data_830[3];
-extern MDMINI_CHARSLOT lbl_1_data_89A[11]; /* defined by part 3 */
+extern s16 lbl_1_data_86E[6]; /* defined by part 2 */
+extern MDMINI_CHARSLOT lbl_1_data_89A[11]; /* defined by part 2 */
 /* .data from 0x83C on (strings, lbl_1_data_86E, _89A) belongs to the part whose function uses it first */
 
 /* Part 1 functions are renamed; old names stay usable */
@@ -295,53 +296,113 @@ void MdMiniDescFadeIn(s16 memberNo);
 void MdMiniDescFadeOutStart(void);
 void MdMiniDescInit(void);
 void MdMiniDescUpdate(OMOBJ *obj);
-/* part 2 */
-void fn_1_765C(s16 picNo);
-void fn_1_7700(void);
-void fn_1_7754(OMOBJ *obj);
-void fn_1_7C4C(OMOBJ *obj);
-void fn_1_7E90(OMOBJ *obj);
-void fn_1_809C(s16 playerNo, s16 bank);
-void fn_1_8188(s16 playerNo);
-void fn_1_81B0(s16 playerNo, s16 bank);
-void fn_1_84D8(s16 memberNo, HuVecF *pos, float ofsX, float ofsY);
-void fn_1_8570(s16 no, HuVecF *pos, float ofsX, float ofsY);
-void fn_1_8694(s16 no);
-void fn_1_86F0(s16 no);
-void fn_1_8764(void);
-void fn_1_8888(void);
-void fn_1_8914(s16 no, HuVecF *pos);
-void fn_1_899C(int no, HuVecF *pos, s16 bank);
-void fn_1_8B70(int no);
-void fn_1_8C08(OMOBJ *obj);
-void fn_1_90C8(OMOBJ *obj);
-void fn_1_92C0(OMOBJ *obj);
-s16 fn_1_9348(s16 cur, s16 dir1, s16 dir2, s16 dir3, s16 (*link)[9], s16 num);
-s16 fn_1_9730(s16 cur, s16 (*link)[9], s16 dir, s16 num);
-s16 fn_1_97D8(s16 padNo, s16 *cur, s16 (*link)[9], s16 num);
-void fn_1_9D58(s16 mdlNo, s16 animSlot, s16 animDataNo, s16 bank);
-void fn_1_9E00(s16 mdlNo, s16 animDataNo);
-void fn_1_9F24(s16 mdlNo, s16 time, s16 maxTime, HuVecF *pos, float scale);
-void fn_1_A330(s16 mdlNo, s16 time, s16 maxTime);
-void fn_1_A700(s16 mdlNo, s16 time, s16 maxTime, HuVecF *end, float scaleEnd);
-void fn_1_ACF0(s16 mdlNo, s16 animBase, s16 animNo, s16 time, s16 maxTime, s16 turnNum);
-void fn_1_B078(s16 mdlNo, float rotY, s16 time, s16 maxTime);
-void fn_1_B2E0(s16 stat);
-s16 fn_1_B2F8(void);
-s16 fn_1_B310(void);
-void fn_1_B348(OMOBJ_FUNC func);
-void fn_1_B3E0(void);
-void fn_1_B610(void);
-void fn_1_C6A8(OMOBJ *obj);
-void fn_1_C6D8(OMOBJ *obj);
-void fn_1_D09C(OMOBJ *obj);
-void fn_1_D450(s16 charNo);
-void fn_1_D4EC(s16 charNo);
-void fn_1_DD00(OMOBJ *obj);
-void fn_1_DF64(OMOBJ *obj);
-void fn_1_E0B0(OMOBJ *obj);
-void fn_1_E1C0(OMOBJ *obj);
-void fn_1_F0A8(OMOBJ *obj);
+/* part 2 (from wt-ma02) */
+/* part 2 functions are renamed; old names stay usable (for the unit header) */
+#define fn_1_765C MdMiniPicSet
+#define fn_1_7700 MdMiniPicFadeOut
+#define fn_1_7754 MdMiniPicUpdate
+#define fn_1_7C4C MdMiniPicCreate
+#define fn_1_7E90 MdMiniPicKill
+#define fn_1_809C MdMiniIconAOn
+#define fn_1_8188 MdMiniIconAOff
+#define fn_1_81B0 MdMiniIconABankSet
+#define fn_1_84D8 MdMiniMarkPosSet
+#define fn_1_8570 MdMiniIconOpen
+#define fn_1_8694 MdMiniIconClose
+#define fn_1_86F0 MdMiniIconPush
+#define fn_1_8764 MdMiniIconUpdate
+#define fn_1_8888 MdMiniIconCloseAll
+#define fn_1_8914 MdMiniMarkerPosSet
+#define fn_1_899C MdMiniMarkerShow
+#define fn_1_8B70 MdMiniMarkerHide
+#define fn_1_8C08 MdMiniMarkerUpdate
+#define fn_1_90C8 MdMiniMarkerObjInit
+#define fn_1_92C0 MdMiniMarkerObjKill
+#define fn_1_9348 MdMiniCursorFind
+#define fn_1_9730 MdMiniCursorDirFind
+#define fn_1_97D8 MdMiniCursorMove
+#define fn_1_9D58 MdMiniPanelAnimSet
+#define fn_1_9E00 MdMiniPanelAnimSetAll
+#define fn_1_9F24 MdMiniPanelSpinIn
+#define fn_1_A330 MdMiniPanelSpinOut
+#define fn_1_A700 MdMiniPanelMove
+#define fn_1_ACF0 MdMiniPanelFlip
+#define fn_1_B078 MdMiniPanelRotReset
+#define fn_1_B2E0 MdMiniPanelStatSet
+#define fn_1_B2F8 MdMiniPanelStatGet
+#define fn_1_B310 MdMiniPanelTimeCheck
+#define fn_1_B348 MdMiniPanelFuncStart
+#define fn_1_B3E0 MdMiniPanelInit
+#define fn_1_B610 MdMiniPanelKill
+#define fn_1_B6EC MdMiniPlayerNumSelExec
+#define fn_1_C6A8 MdMiniPlayerNumSelStart
+#define fn_1_C6D8 MdMiniPlayerNumSelEnd
+#define fn_1_C770 MdMiniPlayerNumOpenExec
+#define fn_1_D09C MdMiniComModelOut
+#define fn_1_D450 MdMiniCharModelSpin
+#define fn_1_D4EC MdMiniCharModelRotReset
+#define fn_1_D554 MdMiniCharSelMain
+#define fn_1_DD00 MdMiniCharSelInit
+#define fn_1_DF64 MdMiniCharSelClose
+#define fn_1_E0B0 MdMiniCharSelReset
+#define fn_1_E1C0 MdMiniComSelMain
+#define fn_1_F0A8 MdMiniComSelInit
+
+/* part 2 prototypes (for the unit header) */
+void MdMiniPicSet(s16 picNo);
+void MdMiniPicFadeOut(void);
+void MdMiniPicUpdate(OMOBJ *obj);
+void MdMiniPicCreate(OMOBJ *obj);
+void MdMiniPicKill(OMOBJ *obj);
+void fn_1_7F8C(s16 playerNo, s16 bank);
+void MdMiniIconAOn(s16 playerNo, s16 bank);
+void MdMiniIconAOff(s16 playerNo);
+void MdMiniIconABankSet(s16 playerNo, s16 bank);
+void fn_1_81FC(OMOBJ *obj);
+void fn_1_8430(OMOBJ *obj);
+void fn_1_84D4(void);
+void MdMiniMarkPosSet(s16 memberNo, HuVecF *pos, float ofsX, float ofsY);
+void MdMiniIconOpen(s16 no, HuVecF *pos, float ofsX, float ofsY);
+void MdMiniIconClose(s16 no);
+void MdMiniIconPush(s16 no);
+void MdMiniIconUpdate(void);
+void MdMiniIconCloseAll(void);
+void MdMiniMarkerPosSet(s16 no, HuVecF *pos);
+void MdMiniMarkerShow(int no, HuVecF *pos, s16 bank);
+void MdMiniMarkerHide(int no);
+void MdMiniMarkerUpdate(OMOBJ *obj);
+void MdMiniMarkerObjInit(OMOBJ *obj);
+void MdMiniMarkerObjKill(OMOBJ *obj);
+s16 MdMiniCursorFind(s16 cur, s16 dir1, s16 dir2, s16 dir3, s16 (*link)[9], s16 num);
+s16 MdMiniCursorDirFind(s16 cur, s16 (*link)[9], s16 dir, s16 num);
+s16 MdMiniCursorMove(s16 padNo, s16 *cur, s16 (*link)[9], s16 num);
+void MdMiniPanelAnimSet(s16 mdlNo, s16 animSlot, s16 animDataNo, s16 bank);
+void MdMiniPanelAnimSetAll(s16 mdlNo, s16 animDataNo);
+void fn_1_9E8C(s16 mdlNo, HuVecF *pos, float scale);
+void MdMiniPanelSpinIn(s16 mdlNo, s16 time, s16 maxTime, HuVecF *pos, float scale);
+void MdMiniPanelSpinOut(s16 mdlNo, s16 time, s16 maxTime);
+void MdMiniPanelMove(s16 mdlNo, s16 time, s16 maxTime, HuVecF *end, float scaleEnd);
+void MdMiniPanelFlip(s16 mdlNo, s16 animBase, s16 animNo, s16 time, s16 maxTime, s16 turnNum);
+void MdMiniPanelRotReset(s16 mdlNo, float rotY, s16 time, s16 maxTime);
+void MdMiniPanelStatSet(s16 stat);
+s16 MdMiniPanelStatGet(void);
+s16 MdMiniPanelTimeCheck(void);
+void MdMiniPanelFuncStart(OMOBJ_FUNC func);
+void MdMiniPanelInit(void);
+void MdMiniPanelKill(void);
+void MdMiniPlayerNumSelExec(OMOBJ *obj);
+void MdMiniPlayerNumSelStart(OMOBJ *obj);
+void MdMiniPlayerNumSelEnd(OMOBJ *obj);
+void MdMiniPlayerNumOpenExec(OMOBJ *obj);
+void MdMiniComModelOut(OMOBJ *obj);
+void MdMiniCharModelSpin(s16 charNo);
+void MdMiniCharModelRotReset(s16 charNo);
+void MdMiniCharSelMain(OMOBJ *obj);
+void MdMiniCharSelInit(OMOBJ *obj);
+void MdMiniCharSelClose(OMOBJ *obj);
+void MdMiniCharSelReset(OMOBJ *obj);
+void MdMiniComSelMain(OMOBJ *obj);
+void MdMiniComSelInit(OMOBJ *obj);
 /* part 3 */
 void fn_1_F52C(OMOBJ *obj);
 void fn_1_105DC(OMOBJ *obj);
