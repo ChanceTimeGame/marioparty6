@@ -200,9 +200,9 @@ void MdMiniWinCallback(HUWINID winId, u32 mess, s16 no)
 }
 
 /* fn_1_1A4 */
-s32 MdMiniMgUnlockCheck(s16 mode)
+s16 MdMiniMgUnlockCheck(s16 mode)
 {
-    s32 result = 0;
+    s16 result = 0;
     s16 i;
     switch (mode) {
         case 0:
@@ -776,7 +776,7 @@ void MdMiniCameraInit(MDMINI_CAMERA_FUNC func)
     } else {
         camera->zoom = 2150.0f;
     }
-    camera->obj = omAddObjEx(lbl_1_bss_4, 0x7FDA, 0, 0, -1, MdMiniCameraUpdate);
+    camera->obj = omAddObjEx(lbl_1_bss_4, 0x7FDA, 16, 16, -1, MdMiniCameraUpdate);
 }
 
 /* fn_1_3240 MdMiniCameraKill (23) from mdpresultdll:MdMiniCameraKill */
@@ -876,7 +876,7 @@ void MdMiniWinInit(void)
     lbl_1_bss_858[0] = HuWinExCreateFrame(16.0f, 337.0f, 544, 42, -1, 0);
     HuWinDispOff(lbl_1_bss_858[0]);
     HuWinBGTPLvlSet(lbl_1_bss_858[0], 0.0f);
-    lbl_1_bss_858[1] = HuWinExCreateFrame(16.0f, 372.0f, 544, 68, -1, 5);
+    lbl_1_bss_858[1] = HuWinExCreateFrame(16.0f, 372.0f, 544, 68, -1, 0);
     HuWinDispOff(lbl_1_bss_858[1]);
     HuWinBGTPLvlSet(lbl_1_bss_858[1], 0.9f);
     lbl_1_bss_858[2] = HuWinExCreateFrame(16.0f, 372.0f, 544, 68, -1, 3);
@@ -902,6 +902,9 @@ void MdMiniWinKill(void)
 }
 
 /* fn_1_39A4 MdMiniMainWinOpen (91) from mdpartydll:MdMiniMainWinOpen */
+s16 lbl_1_data_82C[2] = { -1, -1 };
+s32 lbl_1_data_830[3] = { -1, -1, -1 };
+
 void MdMiniMainWinOpen(s16 winNo)
 {
     if (lbl_1_data_82C[0] != -1 && lbl_1_data_82C[0] != winNo) {
@@ -1034,7 +1037,7 @@ void MdMiniSprInit(void)
         lbl_1_bss_752[i] = HuSprGrpCreate(lbl_1_data_100[i]);
     }
     for (i = 0, sprData = lbl_1_data_114; i < 27; i++, sprData++) {
-        lbl_1_bss_71C[i] = HuSprCreate(lbl_1_bss_764[sprData->animNo], sprData->prio, sprData->bank);
+        lbl_1_bss_71C[i] = HuSprCreate(lbl_1_bss_764[sprData->animNo], sprData->prio + 6000, sprData->bank);
         HuSprGrpMemberSet(lbl_1_bss_752[sprData->grpNo], sprData->memberNo, lbl_1_bss_71C[i]);
         HuSprPosSet(lbl_1_bss_752[sprData->grpNo], sprData->memberNo, sprData->posX, sprData->posY);
         HuSprScaleSet(lbl_1_bss_752[sprData->grpNo], sprData->memberNo, sprData->scaleX, sprData->scaleY);
@@ -1125,7 +1128,7 @@ void MdMiniHostBFlyUpdate(OMOBJ *obj)
         }
     }
     Hu3DModelPosGet(obj->mdlId[0], &pos);
-    fn_1_464A0(5, &pos, 1, 6);
+    fn_1_26454(5, &pos, 1, 6);
     if (path->mode == 2) {
         obj->objFunc = NULL;
     }
@@ -1144,11 +1147,11 @@ void MdMiniHostBFlySet(void)
     path->pos[0].y = 0.0f;
     path->pos[0].z = 100.0f;
     Hu3DModelPosGet(obj->mdlId[0], &path->pos[1]);
-    path->pos[1].x = -100.0f;
+    path->pos[1].x = 0.0f;
     path->pos[1].y = 400.0f;
     path->pos[1].z = 200.0f;
     Hu3DModelPosGet(obj->mdlId[0], &path->pos[2]);
-    path->pos[2].x = -100.0f;
+    path->pos[2].x = 0.0f;
     path->pos[2].y = 125.0f;
     path->pos[2].z = -1000.0f;
     Hu3DMotionShiftSet(obj->mdlId[0], obj->mtnId[2], 0.0f, 0.0f, 0);
@@ -1159,7 +1162,7 @@ void MdMiniHostBFlySet(void)
 /* fn_1_55B0 MdMiniHostBWalkUpdate (358) from mdpartydll:MdMiniHostBWalkUpdate */
 void MdMiniHostBWalkUpdate(OMOBJ *obj)
 {
-    HuVecF pos[2] = { { 100.0f, 0.0f, 0.0f }, { 325.0f, 0.0f, 100.0f } };
+    HuVecF pos[2] = { { 0.0f, 0.0f, 0.0f }, { 325.0f, 0.0f, 100.0f } };
     float time = obj->work[0];
     MdMiniModelMoveTurn(obj->mdlId[0], &pos[0], &pos[1], time, 30.0f, -15.0f);
     Hu3DMotionSpeedSet(obj->mdlId[0], 1.5f);
@@ -1203,9 +1206,9 @@ void MdMiniCharMdlCreate(OMOBJ *obj)
     s16 i;
     omSetStatBit(obj, 0x100);
     for (i = 0; i < 11; i++) {
-        obj->mdlId[i] = Hu3DModelCreate(HuDataSelHeapReadNum(DATA_mdmini + i + 0x5E, HU_MEMNUM_OVL, HEAP_MODEL));
-        obj->mtnId[i * 2] = Hu3DJointMotion(obj->mdlId[i], HuDataSelHeapReadNum(DATA_mdmini + i + 0x69, HU_MEMNUM_OVL, HEAP_MODEL));
-        obj->mtnId[(i * 2) + 1] = Hu3DJointMotion(obj->mdlId[i], HuDataSelHeapReadNum(DATA_mdmini + i + 0x74, HU_MEMNUM_OVL, HEAP_MODEL));
+        obj->mdlId[i] = Hu3DModelCreate(HuDataSelHeapReadNum(DATA_mdmini + i + 0x36, HU_MEMNUM_OVL, HEAP_MODEL));
+        obj->mtnId[i * 2] = Hu3DJointMotion(obj->mdlId[i], HuDataSelHeapReadNum(DATA_mdmini + i + 0x41, HU_MEMNUM_OVL, HEAP_MODEL));
+        obj->mtnId[(i * 2) + 1] = Hu3DJointMotion(obj->mdlId[i], HuDataSelHeapReadNum(DATA_mdmini + i + 0x4C, HU_MEMNUM_OVL, HEAP_MODEL));
         Hu3DModelAttrSet(obj->mdlId[i], HU3D_ATTR_DISPOFF);
         Hu3DModelLayerSet(obj->mdlId[i], 1);
         Hu3DMotionShiftSet(obj->mdlId[i], obj->mtnId[i * 2], 0.0f, 0.0f, HU3D_MOTATTR_LOOP);
@@ -1232,7 +1235,7 @@ void MdMiniCharMdlKill(OMOBJ *obj)
 /* fn_1_6DC4 MdMiniTitleFadeOut (101) from mdpartydll:MdMiniTitleFadeOut */
 void MdMiniTitleFadeOut(OMOBJ *obj)
 {
-    float tpLvl = fn_1_1868(1.0f, 0.0f, obj->work[0], 10.0f);
+    float tpLvl = MdMiniLerp(1.0f, 0.0f, obj->work[0], 10.0f);
     HuSprGrpTPLvlSet(lbl_1_bss_752[0], tpLvl);
     if (++obj->work[0] > 10) {
         MdMiniSprGrpAttrSet(lbl_1_bss_752[0], HUSPR_ATTR_DISPOFF);
@@ -1308,14 +1311,14 @@ void MdMiniDescUpdate(OMOBJ *obj)
     float tpLvl;
     switch (obj->work[2]) {
         case 1:
-            tpLvl = fn_1_1868(0.0f, 1.0f, obj->work[3], 10.0f);
+            tpLvl = MdMiniLerp(0.0f, 1.0f, obj->work[3], 10.0f);
             HuSprGrpTPLvlSet(lbl_1_bss_752[1], tpLvl);
             if (++obj->work[3] > 10) {
                 obj->work[2] = 0;
             }
             break;
         case 2:
-            tpLvl = fn_1_1868(1.0f, 0.0f, obj->work[3], 10.0f);
+            tpLvl = MdMiniLerp(1.0f, 0.0f, obj->work[3], 10.0f);
             HuSprGrpTPLvlSet(lbl_1_bss_752[1], tpLvl);
             if (++obj->work[3] > 10) {
                 obj->work[2] = 0;

@@ -214,7 +214,7 @@ extern MDMINI_CHARSLOT lbl_1_data_89A[11]; /* defined by part 3 */
 /* global functions of mdmini.c in reference order (other parts: signatures from the mdpartydll/mdseldll/mdpresultdll/mdbankdll function each duplicates; new functions are declared by their owner) */
 /* part 1 */
 void MdMiniWinCallback(HUWINID winId, u32 mess, s16 no);
-s32 MdMiniMgUnlockCheck(s16 mode);
+s16 MdMiniMgUnlockCheck(s16 mode);
 void MdMiniUnlockInit(void);
 void MdMiniCharDataLoad(void);
 void MdMiniReadProc(void);
