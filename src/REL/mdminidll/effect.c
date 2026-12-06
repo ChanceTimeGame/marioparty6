@@ -1,4 +1,12 @@
 /* @@HEAD@@ */
+/* Retail's effect.c does not carry math.h's sqrtf statics in .rodata:
+ * keep include/math.h out and declare what this file uses. */
+#define _MATH_H
+#define M_PI 3.141592653589793
+double sin(double x);
+double cos(double x);
+float sqrtf(float x);
+double atan2(double y, double x);
 #include "REL/mdminidll.h"
 /* Retail calls these unprototyped (extsh on s16 arguments) */
 #define HuAudFXPanning HuAudFXPanning_proto
@@ -44,8 +52,8 @@ OMOBJMAN *lbl_1_bss_878;
 
 s32 lbl_1_data_998[9] = {
     DATANUM(DATA_mdmini, 90), DATANUM(DATA_mdmini, 91), DATANUM(DATA_mdmini, 89),
-    DATANUM(DATA_mdmini, 92), DATANUM(DATA_mdmini, 97), DATANUM(DATA_mdmini, 97),
-    DATANUM(DATA_mdmini, 97), DATANUM(DATA_mdmini, 97), DATANUM(DATA_mdmini, 97),
+    DATANUM(DATA_mdmini, 92), DATANUM(DATA_mdmini, 98), DATANUM(DATA_mdmini, 98),
+    DATANUM(DATA_mdmini, 98), DATANUM(DATA_mdmini, 98), DATANUM(DATA_mdmini, 98),
 };
 
 /* @@PART1@@ */
@@ -960,8 +968,8 @@ void fn_1_24524(HU3D_MODEL *modelP, HU3D_PARTICLE *particle, Mtx mtx)
             data->accel.z = frandmod(100) - 50;
             PSVECNormalize(&data->accel, &data->accel);
             data->accel.x *= 2;
-            data->accel.y *= 2;
             data->accel.z *= 2;
+            data->colorIdx = frandmod(10) + 5;
             data->pos.x = particle->unk_10.x + frandmod(100) - 50;
             data->pos.y = particle->unk_10.y;
             data->pos.z = particle->unk_10.z + frandmod(100) - 50;
@@ -983,7 +991,8 @@ void fn_1_24524(HU3D_MODEL *modelP, HU3D_PARTICLE *particle, Mtx mtx)
             data->color.b = color;
             data->color.a = 0;
         } else if (data->time == 1) {
-            data->pos.y += data->accel.y;
+            data->pos.y += data->colorIdx;
+            data->colorIdx += data->accel.y;
             if (rand8() % 5 == 0) {
                 data->zRot = 0.017453292f * frandmod(360);
                 data->color.a = frandmod(127) + 128;
