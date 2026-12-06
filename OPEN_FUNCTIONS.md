@@ -7,7 +7,7 @@ by hand.
 *bytes*: size of the original function. Functions at 0% either have no C yet or have C whose
 shape differs from the original (functions merged or split, wrong inlining).
 
-**Summary:** 4,146 functions short of 100%: 57 at 95% or better, 36 at 80-95%, 27 below 80%, 4,026 at 0%; in 219 units.
+**Summary:** 4,259 functions short of 100%: 59 at 95% or better, 37 at 80-95%, 28 below 80%, 4,135 at 0%; in 221 units.
 
 ## Started, not matching yet
 
@@ -25,6 +25,7 @@ order or one wrong type.
 | 99.67% | `fn_1_5900` | `w05Dll/REL/w05Dll/w05` | 7,292 |
 | 99.57% | `fn_1_E234` | `w01Dll/REL/w01Dll/w01` | 2,764 |
 | 99.52% | `MgCallBattleExec` | `main/board/mgcall` | 3,312 |
+| 99.51% | `fn_1_AB00` | `mgmfreedll/REL/mgmfreedll/mgmfree` | 1,632 |
 | 99.45% | `fn_1_E4A0` | `w05Dll/REL/w05Dll/w05` | 4,388 |
 | 99.35% | `_BodyMeshCol` | `main/game/colman` | 5,520 |
 | 99.31% | `fn_1_2718` | `w03Dll/REL/w03Dll/w03` | 12,776 |
@@ -57,6 +58,7 @@ order or one wrong type.
 | 96.72% | `mbPos2Dto3D` | `main/board/math` | 244 |
 | 96.57% | `ev_CapKettouStart` | `main/board/capspecial` | 6,532 |
 | 96.52% | `PlayerMoveOMExec` | `main/board/player` | 916 |
+| 96.43% | `fn_1_B75C` | `mgmfreedll/REL/mgmfreedll/mgmfree` | 4,372 |
 | 96.41% | `MdPartyPlayerNumSelExec` | `mdpartydll/REL/mdpartydll/mdparty` | 4,012 |
 | 96.39% | `mbSingleCall` | `main/board/single` | 2,440 |
 | 96.38% | `SNpcDiceValueGet` | `main/board/snpc` | 2,432 |
@@ -77,6 +79,7 @@ order or one wrong type.
 | 94.72% | `fn_1_471C` | `w02Dll/REL/w02Dll/w02` | 2,196 |
 | 94.64% | `fn_1_6290` | `mdbankdll/REL/mdbankdll/mdbank` | 880 |
 | 94.64% | `Hu3DTevStageTexSet` | `main/game/hsfdraw` | 9,764 |
+| 94.55% | `fn_1_CAD4` | `mgmfreedll/REL/mgmfreedll/mgmfree` | 2,128 |
 | 94.23% | `ev_Branch` | `main/board/branch` | 2,288 |
 | 94.19% | `MdPartyRuleConfirm` | `mdpartydll/REL/mdpartydll/mdparty` | 6,884 |
 | 93.59% | `MdPartyComSelect` | `mdpartydll/REL/mdpartydll/mdparty` | 5,612 |
@@ -116,6 +119,7 @@ order or one wrong type.
 | 77.65% | `fn_1_2035C` | `mdpresultdll/REL/mdpresultdll/effect` | 340 |
 | 75.45% | `ParticleDraw` | `main/board/effect` | 2,668 |
 | 75.40% | `fn_1_523C` | `resultDll/REL/resultDll/team` | 3,772 |
+| 74.96% | `fn_1_717C` | `mgmfreedll/REL/mgmfreedll/mgmfree` | 2,412 |
 | 74.33% | `fn_1_1B194` | `mdpresultdll/REL/mdpresultdll/mdpresult` | 2,400 |
 | 74.26% | `mbPlayerInit` | `main/board/player` | 2,284 |
 | 74.19% | `fn_1_4CC0` | `w06Dll/REL/w06Dll/w06` | 5,704 |
@@ -155,6 +159,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `w06Dll/REL/w06Dll/w06` | (no source yet) | 3 | 57 | 20,028 |
 | `main/board/single` | (no source yet) | 4 | 58 | 13,352 |
 | `main/gssdk_lib/asrpho/common/blocks/flfxblks/dist16` | (no source yet) | 21 | 21 | 11,660 |
+| `mgmfreedll/REL/mgmfreedll/mgmfree` | (no source yet) | 4 | 83 | 10,544 |
 | `main/gssdk_lib/asrpho/rec1600/crsptrch` | (no source yet) | 11 | 11 | 10,332 |
 | `main/game/colman` | (no source yet) | 2 | 43 | 10,128 |
 | `main/dolphin/dvd/dvd` | (no source yet) | 47 | 47 | 10,120 |
@@ -236,6 +241,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `mdpartydll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mdpresultdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mdseldll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `mgmfreedll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `resultDll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `w01Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `w02Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
