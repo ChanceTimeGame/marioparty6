@@ -210,6 +210,16 @@ extern MDMINI_CHARSLOT lbl_1_data_89A[11]; /* defined by part 3 */
 #define fn_1_7384 MdMiniDescFadeOutStart
 #define fn_1_73B4 MdMiniDescInit
 #define fn_1_7414 MdMiniDescUpdate
+#define fn_1_71E8 MdMiniStageKill
+#define fn_1_68F0 MdMiniPlayerAppear
+#define fn_1_66F4 MdMiniPlayerScaleUpdate
+#define fn_1_6520 MdMiniPlayerJumpStart
+#define fn_1_5F6C MdMiniPlayerJumpUpdate
+#define fn_1_5EC0 MdMiniHostKill
+#define fn_1_5BF4 MdMiniHostBCreate
+#define fn_1_4CE4 MdMiniHostItemThrowSet
+#define fn_1_4BE0 MdMiniHostItemHoldUpdate
+#define fn_1_4790 MdMiniHostItemThrowUpdate
 
 /* global functions of mdmini.c in reference order (other parts: signatures from the mdpartydll/mdseldll/mdpresultdll/mdbankdll function each duplicates; new functions are declared by their owner) */
 /* part 1 */
@@ -358,10 +368,16 @@ s16 fn_1_1A6C0();
 s16 fn_1_1BCAC(s16 hideF);
 
 /* new functions (declared for callers in other parts) */
-void fn_1_4790(OMOBJ *obj);
-void fn_1_4BE0(OMOBJ *obj);
-void fn_1_4CE4(void);
-void fn_1_68F0(void);
+void MdMiniHostItemThrowUpdate(OMOBJ *obj);
+void MdMiniHostItemHoldUpdate(OMOBJ *obj);
+void MdMiniHostItemThrowSet(void);
+void MdMiniHostBCreate(OMOBJ *obj);
+void MdMiniHostKill(OMOBJ *obj);
+void MdMiniPlayerJumpUpdate(OMOBJ *obj);
+void MdMiniPlayerJumpStart(void);
+void MdMiniPlayerScaleUpdate(OMOBJ *obj);
+void MdMiniPlayerAppear(void);
+void MdMiniStageKill(OMOBJ *obj);
 void fn_1_F6F8(OMOBJ *obj);
 void fn_1_FCC0(OMOBJ *obj);
 void fn_1_109D4(OMOBJ *obj);
