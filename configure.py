@@ -852,7 +852,7 @@ config.libs = [
         "mgmfreedll",
         objects={
             Object(NonMatching, "REL/mgmfreedll/mgmfree.c"),
-            Object(NonMatching, "REL/mgmfreedll/util.c"),
+            Object(Matching, "REL/mgmfreedll/util.c"),
         },
     ),
     Rel(
