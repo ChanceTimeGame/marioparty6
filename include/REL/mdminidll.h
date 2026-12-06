@@ -1,0 +1,351 @@
+#ifndef _REL_MDMINIDLL_H
+#define _REL_MDMINIDLL_H
+
+#include "game/hu3d.h"
+#include "game/window.h"
+#include "game/sprite.h"
+#include "game/object.h"
+#include "game/process.h"
+#include "game/animdata.h"
+
+/* Types follow include/REL/mdpartydll.h: this REL shares the mode framework with mdpartydll. */
+
+/* lbl_1_data_114: sprite creation table */
+typedef struct MdMiniSprData_s {
+    s16 grpNo; //0x00
+    s16 memberNo; //0x02
+    s16 animNo; //0x04
+    s16 prio; //0x06
+    s16 bank; //0x08
+    float posX; //0x0C
+    float posY; //0x10
+    float scaleX; //0x14
+    float scaleY; //0x18
+    float zRot; //0x1C
+} MDMINI_SPRDATA; //size 0x20
+
+/* lbl_1_bss_7CC: per-player setup */
+typedef struct MdMiniPlayer_s {
+    s16 state; //0x00
+    s16 unk2; //0x02
+    s16 com; //0x04
+    s16 comDif; //0x06
+    s16 charNo; //0x08
+    s16 padNo; //0x0A
+    s16 handicap; //0x0C
+} MDMINI_PLAYER; //size 0xE
+
+/* lbl_1_bss_804 */
+typedef struct MdMiniRule_s {
+    s16 unk0; //0x00
+    s16 modeNo; //0x02 0 free play, 1 battle, 2 bingo, 3 tournament, 4 decathlon, 5 rensho
+} MDMINI_RULE; //size 0x4
+
+typedef struct MdMiniCamera_s MDMINI_CAMERA;
+typedef void (*MDMINI_CAMERA_FUNC)(OMOBJ *obj, MDMINI_CAMERA *camera);
+
+/* lbl_1_bss_808 */
+struct MdMiniCamera_s {
+    OMOBJ *obj; //0x00
+    HuVecF center; //0x04
+    HuVecF centerEnd; //0x10
+    HuVecF rot; //0x1C
+    HuVecF rotEnd; //0x28
+    float zoom; //0x34
+    float zoomEnd; //0x38
+    MDMINI_CAMERA_FUNC func; //0x3C
+    float time; //0x40
+    u8 unk44[0xC]; //0x44
+}; //size 0x50
+
+/* lbl_1_bss_B0, _170, _1D0: quadratic Bezier paths */
+typedef struct MdMiniPath_s {
+    s16 mode; //0x00
+    HuVecF pos[3]; //0x04 start, mid, end
+    float time; //0x28
+    float maxTime; //0x2C
+} MDMINI_PATH; //size 0x30
+
+/* lbl_1_bss_230: models */
+typedef struct MdMiniModel_s {
+    HU3D_MODELID mdlId; //0x00
+    HU3D_ANIMID animId[4]; //0x02
+    s16 unkA; //0x0A
+    HuVecF pos; //0x0C
+    HuVecF rot; //0x18
+    HuVecF scale; //0x24
+    s16 time; //0x30
+    s16 unk32[3]; //0x32
+} MDMINI_MODEL; //size 0x38
+
+/* .bss (definition order is the reverse of memory order) */
+extern s32 lbl_1_bss_864[5];
+extern HU3D_LIGHTID lbl_1_bss_860[2];
+extern HUWINID lbl_1_bss_858[4];
+extern MDMINI_CAMERA lbl_1_bss_808;
+extern MDMINI_RULE lbl_1_bss_804;
+extern MDMINI_PLAYER lbl_1_bss_7CC[4];
+extern ANIMDATA *lbl_1_bss_764[26];
+extern HUSPR_GROUPID lbl_1_bss_752[9];
+extern HUSPRID lbl_1_bss_71C[27];
+extern ANIMDATA *lbl_1_bss_6C8[21];
+extern MDMINI_MODEL lbl_1_bss_230[21];
+extern MDMINI_PATH lbl_1_bss_1D0[2];
+extern MDMINI_PATH lbl_1_bss_170[2];
+extern MDMINI_PATH lbl_1_bss_B0[4];
+extern HuVecF lbl_1_bss_80[4];
+extern HuVecF lbl_1_bss_50[4];
+extern float lbl_1_bss_38[6];
+extern s16 lbl_1_bss_34;
+extern OMOBJ *lbl_1_bss_30;
+extern s16 lbl_1_bss_2C;
+extern s16 lbl_1_bss_2A;
+extern s16 lbl_1_bss_28;
+extern OMOBJ *lbl_1_bss_24;
+extern OMOBJ *lbl_1_bss_1C[2];
+extern OMOBJ *lbl_1_bss_18;
+extern OMOBJ *lbl_1_bss_14;
+extern OMOBJ *lbl_1_bss_10;
+extern OMOBJ *lbl_1_bss_C;
+extern OMOBJ *lbl_1_bss_8;
+extern OMOBJMAN *lbl_1_bss_4;
+extern s16 lbl_1_bss_0;
+
+/* .data, HEAD (before PART1) */
+extern s16 lbl_1_data_0[23];
+extern s16 lbl_1_data_2E[11];
+extern s16 lbl_1_data_44[12];
+extern s16 lbl_1_data_5C[16];
+extern s16 lbl_1_data_7C[11];
+extern s32 lbl_1_data_94;
+extern s32 lbl_1_data_98[26];
+extern s16 lbl_1_data_100[10];
+extern MDMINI_SPRDATA lbl_1_data_114[27];
+extern s32 lbl_1_data_474[21];
+extern HuVecF lbl_1_data_4C8[38];
+extern s32 lbl_1_data_690;
+/* .data, PART1 (after the strings before them) */
+extern s16 lbl_1_data_6B6[6];
+extern s16 lbl_1_data_82C[2];
+extern s32 lbl_1_data_830[3];
+/* .data from 0x83C on (strings, lbl_1_data_86E, _89A) belongs to the part whose function uses it first */
+
+/* Part 1 functions are renamed; old names stay usable */
+#define fn_1_0 MdMiniWinCallback
+#define fn_1_1A4 MdMiniMgUnlockCheck
+#define fn_1_558 MdMiniUnlockInit
+#define fn_1_6CC MdMiniCharDataLoad
+#define fn_1_81C MdMiniReadProc
+#define fn_1_A4C MdMiniReadInit
+#define fn_1_B18 MdMiniARamFree
+#define fn_1_BD0 MdMiniARamFreeReturn
+#define fn_1_C90 MdMiniGameWorkSet
+#define fn_1_F10 MdMiniOvlGoto
+#define fn_1_10AC MdMiniBezier
+#define fn_1_1108 MdMiniBezierV
+#define fn_1_1310 MdMiniSmooth
+#define fn_1_1340 MdMiniSmoothV
+#define fn_1_1484 MdMiniSinLerp90
+#define fn_1_156C MdMiniLerp
+#define fn_1_15B0 MdMiniModelMoveLook
+#define fn_1_1918 MdMiniModelRotTurn
+#define fn_1_1A58 MdMiniModelMoveTurn
+#define fn_1_1ED8 MdMiniSinLerp180
+#define fn_1_1FAC MdMiniModelBezierMove
+#define fn_1_2400 MdMiniPlayerInit
+#define fn_1_2460 MdMiniPlayerComSet
+#define fn_1_2514 MdMiniCameraJump
+#define fn_1_2564 MdMiniCameraStop
+#define fn_1_25B4 MdMiniCameraSmooth
+#define fn_1_2868 MdMiniCameraFuncSet
+#define fn_1_2878 MdMiniCameraDebug
+#define fn_1_2F88 MdMiniCameraFuncCall
+#define fn_1_2FD4 MdMiniCameraUpdate
+#define fn_1_30A4 MdMiniCameraInit
+#define fn_1_3240 MdMiniCameraKill
+#define fn_1_329C MdMiniLightInit
+#define fn_1_33C8 MdMiniLightKill
+#define fn_1_3404 MdMiniWinOpen
+#define fn_1_3474 MdMiniWinClose
+#define fn_1_34E4 MdMiniWinWait
+#define fn_1_3520 MdMiniWinChoiceGet
+#define fn_1_35F4 MdMiniWinMesSet
+#define fn_1_36B0 MdMiniWinInsertMesSet
+#define fn_1_3720 MdMiniWinInit
+#define fn_1_3948 MdMiniWinKill
+#define fn_1_39A4 MdMiniMainWinOpen
+#define fn_1_3B10 MdMiniMainWinClose
+#define fn_1_3BCC MdMiniMainWinWait
+#define fn_1_3C2C MdMiniMainWinChoiceGet
+#define fn_1_3D24 MdMiniMainWinMesSet
+#define fn_1_3F5C MdMiniMainWinInsertMesSet
+#define fn_1_4150 MdMiniHelpWinMesSet
+#define fn_1_42D4 MdMiniHelpWinClose
+#define fn_1_4380 MdMiniShadowInit
+#define fn_1_4434 MdMiniShadowKill
+#define fn_1_4438 MdMiniSprGrpAttrSet
+#define fn_1_44B8 MdMiniSprGrpAttrReset
+#define fn_1_4538 MdMiniSprInit
+#define fn_1_478C MdMiniSprKill
+#define fn_1_4EB4 MdMiniHostBFlyUpdate
+#define fn_1_5434 MdMiniHostBFlySet
+#define fn_1_55B0 MdMiniHostAWalkUpdate
+#define fn_1_5B48 MdMiniHostBWalkSet
+#define fn_1_6B74 MdMiniCharMdlCreate
+#define fn_1_6D14 MdMiniCharMdlKill
+#define fn_1_6DC4 MdMiniTitleFadeOut
+#define fn_1_6F58 MdMiniTitleShow
+#define fn_1_7014 MdMiniTitleFadeOutStart
+#define fn_1_7048 MdMiniStageCreate
+#define fn_1_7280 MdMiniDescFadeIn
+#define fn_1_7384 MdMiniDescFadeOutStart
+#define fn_1_73B4 MdMiniDescInit
+#define fn_1_7414 MdMiniDescUpdate
+
+/* global functions of mdmini.c in reference order (other parts: signatures from the mdpartydll/mdseldll/mdpresultdll/mdbankdll function each duplicates; new functions are declared by their owner) */
+/* part 1 */
+void MdMiniWinCallback(HUWINID winId, u32 mess, s16 no);
+s32 MdMiniMgUnlockCheck(s16 mode);
+void MdMiniUnlockInit(void);
+void MdMiniCharDataLoad(void);
+void MdMiniReadProc(void);
+void MdMiniReadInit(void);
+void MdMiniARamFree(void);
+void MdMiniARamFreeReturn(void);
+void MdMiniGameWorkSet(void);
+void MdMiniOvlGoto(void);
+float MdMiniBezier(float a, float b, float c, float t);
+void MdMiniBezierV(HuVecF *out, float t, HuVecF *a, HuVecF *b, HuVecF *c);
+float MdMiniSmooth(float cur, float target, float speed);
+void MdMiniSmoothV(HuVecF *cur, HuVecF *target, float speed);
+float MdMiniSinLerp90(float start, float end, float time, float maxTime);
+float MdMiniLerp(float start, float end, float time, float maxTime);
+void MdMiniModelMoveLook(HU3D_MODELID mdlId, HuVecF *start, HuVecF *end, float time, float maxTime);
+void MdMiniModelRotTurn(HU3D_MODELID mdlId, float rotY);
+void MdMiniModelMoveTurn(HU3D_MODELID mdlId, HuVecF *start, HuVecF *end, float time, float maxTime, float rotY);
+float MdMiniSinLerp180(float start, float end, float time, float maxTime);
+void MdMiniModelBezierMove(HU3D_MODELID mdlId, HuVecF *a, HuVecF *b, HuVecF *c, float time, float maxTime);
+void MdMiniPlayerInit(void);
+void MdMiniPlayerComSet(void);
+void MdMiniCameraJump(MDMINI_CAMERA *camera);
+void MdMiniCameraStop(MDMINI_CAMERA *camera);
+void MdMiniCameraSmooth(MDMINI_CAMERA *camera, float speed);
+void MdMiniCameraFuncSet(MDMINI_CAMERA_FUNC func);
+void MdMiniCameraDebug(OMOBJ *obj, MDMINI_CAMERA *camera);
+void MdMiniCameraFuncCall(OMOBJ *obj, MDMINI_CAMERA *camera);
+void MdMiniCameraUpdate(OMOBJ *obj);
+void MdMiniCameraInit(MDMINI_CAMERA_FUNC func);
+void MdMiniCameraKill(void);
+void MdMiniLightInit(void);
+void MdMiniLightKill(void);
+void MdMiniWinOpen(s16 winNo);
+void MdMiniWinClose(s16 winNo);
+void MdMiniWinWait(s16 winNo);
+s16 MdMiniWinChoiceGet(s16 winNo, s16 mode);
+void MdMiniWinMesSet(s16 winNo, s32 mess, s16 speed);
+void MdMiniWinInsertMesSet(s16 winNo, s32 mess, s16 insertNo);
+void MdMiniWinInit(void);
+void MdMiniWinKill(void);
+void MdMiniMainWinOpen(s16 winNo);
+void MdMiniMainWinClose(void);
+void MdMiniMainWinWait(void);
+s16 MdMiniMainWinChoiceGet(s16 mode);
+void MdMiniMainWinMesSet(s16 winNo, s32 mess, s16 speed);
+void MdMiniMainWinInsertMesSet(s16 winNo, s32 mess, s16 insertNo);
+void MdMiniHelpWinMesSet(s32 mess);
+void MdMiniHelpWinClose(void);
+void MdMiniShadowInit(void);
+void MdMiniShadowKill(void);
+void MdMiniSprGrpAttrSet(HUSPR_GROUPID grpId, u32 attr);
+void MdMiniSprGrpAttrReset(HUSPR_GROUPID grpId, u32 attr);
+void MdMiniSprInit(void);
+void MdMiniSprKill(void);
+void fn_1_4D98(OMOBJ *obj);
+void fn_1_4E40(void);
+void MdMiniHostBFlyUpdate(OMOBJ *obj);
+void MdMiniHostBFlySet(void);
+void MdMiniHostAWalkUpdate(OMOBJ *obj);
+s32 MdMiniHostBWalkSet(void);
+void MdMiniCharMdlCreate(OMOBJ *obj);
+void MdMiniCharMdlKill(OMOBJ *obj);
+void MdMiniTitleFadeOut(OMOBJ *obj);
+void MdMiniTitleShow(void);
+void MdMiniTitleFadeOutStart(void);
+void MdMiniStageCreate(OMOBJ *obj);
+void MdMiniDescFadeIn(s16 memberNo);
+void MdMiniDescFadeOutStart(void);
+void MdMiniDescInit(void);
+void MdMiniDescUpdate(OMOBJ *obj);
+/* part 2 */
+void fn_1_765C(s16 picNo);
+void fn_1_7700(void);
+void fn_1_7754(OMOBJ *obj);
+void fn_1_7C4C(OMOBJ *obj);
+void fn_1_7E90(OMOBJ *obj);
+void fn_1_809C(s16 playerNo, s16 bank);
+void fn_1_8188(s16 playerNo);
+void fn_1_81B0(s16 playerNo, s16 bank);
+void fn_1_84D8(s16 memberNo, HuVecF *pos, float ofsX, float ofsY);
+void fn_1_8570(s16 no, HuVecF *pos, float ofsX, float ofsY);
+void fn_1_8694(s16 no);
+void fn_1_86F0(s16 no);
+void fn_1_8764(void);
+void fn_1_8888(void);
+void fn_1_8914(s16 no, HuVecF *pos);
+void fn_1_899C(int no, HuVecF *pos, s16 bank);
+void fn_1_8B70(int no);
+void fn_1_8C08(OMOBJ *obj);
+void fn_1_90C8(OMOBJ *obj);
+void fn_1_92C0(OMOBJ *obj);
+s16 fn_1_9348(s16 cur, s16 dir1, s16 dir2, s16 dir3, s16 (*link)[9], s16 num);
+s16 fn_1_9730(s16 cur, s16 (*link)[9], s16 dir, s16 num);
+s16 fn_1_97D8(s16 padNo, s16 *cur, s16 (*link)[9], s16 num);
+void fn_1_9D58(s16 mdlNo, s16 animSlot, s16 animDataNo, s16 bank);
+void fn_1_9E00(s16 mdlNo, s16 animDataNo);
+void fn_1_9F24(s16 mdlNo, s16 time, s16 maxTime, HuVecF *pos, float scale);
+void fn_1_A330(s16 mdlNo, s16 time, s16 maxTime);
+void fn_1_A700(s16 mdlNo, s16 time, s16 maxTime, HuVecF *end, float scaleEnd);
+void fn_1_ACF0(s16 mdlNo, s16 animBase, s16 animNo, s16 time, s16 maxTime, s16 turnNum);
+void fn_1_B078(s16 mdlNo, float rotY, s16 time, s16 maxTime);
+void fn_1_B2E0(s16 stat);
+s16 fn_1_B2F8(void);
+s16 fn_1_B310(void);
+void fn_1_B348(OMOBJ_FUNC func);
+void fn_1_B3E0(void);
+void fn_1_B610(void);
+void fn_1_C6A8(OMOBJ *obj);
+void fn_1_C6D8(OMOBJ *obj);
+void fn_1_D09C(OMOBJ *obj);
+void fn_1_D450(s16 charNo);
+void fn_1_D4EC(s16 charNo);
+void fn_1_DD00(OMOBJ *obj);
+void fn_1_DF64(OMOBJ *obj);
+void fn_1_E0B0(OMOBJ *obj);
+void fn_1_E1C0(OMOBJ *obj);
+void fn_1_F0A8(OMOBJ *obj);
+/* part 3 */
+void fn_1_F52C(OMOBJ *obj);
+void fn_1_105DC(OMOBJ *obj);
+void fn_1_10DCC(s16 no);
+void fn_1_110EC(s16 no);
+void fn_1_111C0(OMOBJ *obj);
+void fn_1_118A0(OMOBJ *obj);
+void fn_1_11B0C(OMOBJ *obj);
+void fn_1_1240C(OMOBJ *obj);
+void fn_1_124A0(OMOBJ *obj);
+void fn_1_12E88(OMOBJ *obj);
+/* part 4 */
+void fn_1_15CD8(OMOBJ *obj);
+void fn_1_17294(OMOBJ *obj, MDMINI_CAMERA *camera);
+void fn_1_175F8(OMOBJ *obj, MDMINI_CAMERA *camera);
+void fn_1_17820(OMOBJ *obj, MDMINI_CAMERA *camera);
+s16 fn_1_181CC(void);
+s16 fn_1_18A5C();
+/* part 5 */
+s16 fn_1_198A0(void);
+s16 fn_1_19940(s16 resetF);
+s16 fn_1_1A58C(s16 *comNo, s16 *firstComNo, s16 *lastNo);
+s16 fn_1_1A6C0();
+s16 fn_1_1BCAC(s16 hideF);
+
+#endif
