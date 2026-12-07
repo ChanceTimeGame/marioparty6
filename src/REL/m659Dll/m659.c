@@ -6,21 +6,22 @@ typedef void (*VoidFunc)(void);
 extern const VoidFunc _ctors[];
 extern const VoidFunc _dtors[];
 
-HU3D_LIGHTID lbl_1_bss_0;
-M659WORK lbl_1_bss_4;
-HU3D_MODELID lbl_1_bss_28;
-OMOBJ *lbl_1_bss_2C[4];
-HU3D_MODELID lbl_1_bss_3C[8];
-OMOBJ *lbl_1_bss_4C;
-s32 lbl_1_bss_50;
-OMOBJ *lbl_1_bss_54;
-void *lbl_1_bss_58[2];
+/* CodeWarrior emits .bss in reverse definition order. 0x3C - 0x64 are part 2's (types to be confirmed by it). */
 void *lbl_1_bss_60;
+void *lbl_1_bss_58[2];
+OMOBJ *lbl_1_bss_54;
+s32 lbl_1_bss_50;
+OMOBJ *lbl_1_bss_4C;
+HU3D_MODELID lbl_1_bss_3C[8];
+OMOBJ *lbl_1_bss_2C[4];
+HU3D_MODELID lbl_1_bss_28;
+M659WORK lbl_1_bss_4;
+HU3D_LIGHTID lbl_1_bss_0;
 
 /* file A: text 0x0 - 0x1454, .rodata 0x0 - 0xC8, .data 0x0 - 0x70 */
 M659WORK *lbl_1_data_0 = &lbl_1_bss_4;
 s32 lbl_1_data_4[2] = { 1, 2 };
-float lbl_1_data_C[2][4] = { { 0.0f, 0.0f, 319.0f, 480.0f }, { 0.0f, 323.0f, 319.0f, 480.0f } };
+float lbl_1_data_C[2][4] = { { 0.0f, 0.0f, 318.0f, 480.0f }, { 0.0f, 322.0f, 318.0f, 480.0f } };
 MGSEQ_PARAM lbl_1_data_2C = { 30, 0, fn_1_B2C, fn_1_BF0, fn_1_C40, fn_1_C44, fn_1_D4C, fn_1_EF8, fn_1_1408, fn_1_144C, fn_1_1450 };
 
 /* @@PART1@@ */
@@ -130,15 +131,17 @@ void fn_1_65C(void) { }
 
 void fn_1_660(void)
 {
-    GXColor color = { 255, 255, 255, 255 };
-    HuVecF pos = { 0.0f, 1000.0f, -500.0f };
-    HuVecF dir = { 0.0f, -0.8f, 0.0f };
-
     Hu3DLightAllKill();
-    lbl_1_bss_0 = Hu3DGLightCreateV(&pos, &dir, &color);
-    Hu3DGLightPointSet(lbl_1_bss_0, 1000.0f, 1.0f, GX_DA_MEDIUM);
-    Hu3DGLightStaticSet(lbl_1_bss_0, TRUE);
-    Hu3DGLightColorSet(lbl_1_bss_0, color.r, color.g, color.b, color.a);
+    {
+        GXColor color = { 255, 255, 255, 255 };
+        HuVecF pos = { 0.0f, 1000.0f, -500.0f };
+        HuVecF dir = { 0.0f, -0.8f, 0.0f };
+
+        lbl_1_bss_0 = Hu3DGLightCreateV(&pos, &dir, &color);
+        Hu3DGLightPointSet(lbl_1_bss_0, 1000.0f, 1.0f, GX_DA_MEDIUM);
+        Hu3DGLightStaticSet(lbl_1_bss_0, TRUE);
+        Hu3DGLightColorSet(lbl_1_bss_0, color.r, color.g, color.b, color.a);
+    }
 }
 
 int _prolog(void)
@@ -208,7 +211,7 @@ void fn_1_C44(s16 mode, s16 frameNo)
     lbl_1_data_0->winSide[0] = -1;
     lbl_1_data_0->winSide[1] = -1;
     lbl_1_data_0->result = 0;
-    if (MgSeqTimerValueGet() == 0) {
+    if ((u32)MgSeqTimerValueGet() == 0) {
         MgSeqModeNext();
         return;
     }
@@ -400,7 +403,7 @@ void fn_1_16E4(void)
     OMOBJ *obj = NULL;
     M659PLAYERWORK *work = NULL;
     s32 i = 0;
-    s16 motNo;
+    s32 motNo;
     HU3D_MODELID modelId;
 
     for (i = 0; i < 2; i++) {
@@ -451,8 +454,7 @@ void fn_1_1888(OMOBJ *obj)
     s16 i;
 
     work->cameraBit = lbl_1_data_90[work->grpNo];
-    charNo = GwPlayerConf[work->playerNo].charNo;
-    work->charNo = charNo;
+    work->charNo = charNo = GwPlayerConf[work->playerNo].charNo;
     work->unkC = 1;
     modelId = obj->mdlId[0] = CharModelCreate(charNo, 4);
     Hu3DModelCameraSet(modelId, work->cameraBit);
@@ -509,6 +511,7 @@ void fn_1_1AF4(OMOBJ *obj)
     HU3D_MOTIONID motId2;
     s16 i;
     s16 j;
+    s16 k;
     M659COLL *coll;
 
     modelId = obj->mdlId[1] = Hu3DModelCreateData(DATANUM(DATA_m659, 0x06));
@@ -523,8 +526,8 @@ void fn_1_1AF4(OMOBJ *obj)
     Hu3DModelCameraSet(modelId, work->cameraBit);
     {
         char *hookName[2] = { "ship-burnerhookL", "ship-burnerhookR" };
-        for (i = 2; i < 4; i++) {
-            modelId2 = obj->mdlId[i] = Hu3DModelCreateData(DATANUM(DATA_m659, 0x0A));
+        for (k = 2; k < 4; k++) {
+            modelId2 = obj->mdlId[k] = Hu3DModelCreateData(DATANUM(DATA_m659, 0x0A));
             for (j = 7; j < 9; j++) {
                 motId2 = obj->mtnId[j] = Hu3DJointMotionData(modelId2, lbl_1_data_A4[j - 7]);
             }
@@ -532,7 +535,7 @@ void fn_1_1AF4(OMOBJ *obj)
             Hu3DModelAttrSet(modelId2, 0x40000001);
             Hu3DMotionSpeedSet(modelId2, 1.0f);
             Hu3DModelLayerSet(modelId2, 7);
-            Hu3DModelHookSet(obj->mdlId[1], hookName[i - 2], modelId2);
+            Hu3DModelHookSet(obj->mdlId[1], hookName[k - 2], modelId2);
             Hu3DModelCameraSet(modelId2, work->cameraBit);
         }
     }
@@ -626,11 +629,13 @@ void fn_1_1E80(OMOBJ *obj)
                     if (ship->lane < 0) {
                         ship->lane = 0;
                     } else {
-                        s32 seNo[2] = { 0x839, 0x83A };
                         fn_1_220C(obj, 4);
                         ship->moveF = 1;
                         ship->state = 0;
-                        HuAudFXPlayPan(seNo[work->grpNo], work->grpNo * 32 + 48);
+                        {
+                            s32 seNo[2] = { 0x839, 0x83A };
+                            HuAudFXPlayPan(seNo[work->grpNo], work->grpNo * 32 + 48);
+                        }
                     }
                     break;
                 case 1:
@@ -638,11 +643,13 @@ void fn_1_1E80(OMOBJ *obj)
                     if (ship->lane > 6) {
                         ship->lane = 6;
                     } else {
-                        s32 seNo[2] = { 0x839, 0x83A };
                         fn_1_220C(obj, 5);
                         ship->moveF = 1;
                         ship->state = 0;
-                        HuAudFXPlayPan(seNo[work->grpNo], work->grpNo * 32 + 48);
+                        {
+                            s32 seNo[2] = { 0x839, 0x83A };
+                            HuAudFXPlayPan(seNo[work->grpNo], work->grpNo * 32 + 48);
+                        }
                     }
                     break;
             }
@@ -757,17 +764,33 @@ void fn_1_2648(OMOBJ *obj)
 
 static inline void fn_1_ShipLand(OMOBJ *obj)
 {
+    HU3D_MODELID shipModel;
     M659PLAYERWORK *work = obj->data;
     M659SHIP *ship = &work->ship;
-    HU3D_MODELID shipModel = obj->mdlId[1];
-    HU3D_MODELID modelId = obj->mdlId[4];
+    HU3D_MODELID modelId;
 
+    shipModel = obj->mdlId[1];
+    modelId = obj->mdlId[4];
     Hu3DModelObjPosGet(shipModel, "ship-Ship", &ship->pos);
     Hu3DModelPosSetV(shipModel, &work->ship.pos);
     fn_1_220C(obj, 6);
     ship->input = -1;
     ship->state = 0;
     ship->moveF = 1;
+}
+
+static inline void fn_1_ShipSink(OMOBJ *obj, M659PLAYERWORK *work)
+{
+    HU3D_MODELID shipModel = obj->mdlId[1];
+    HU3D_MODELID modelId = obj->mdlId[4];
+
+    fn_1_2518(obj);
+    work->ship.pos.y += 8.0f;
+    work->ship.pos.z -= 8.0f;
+    work->ship.rot.x -= 20.0f;
+    Hu3DModelPosSetV(shipModel, &work->ship.pos);
+    Hu3DModelRotSetV(shipModel, &work->ship.rot);
+    Hu3DModelPosSetV(modelId, &work->ship.target);
 }
 
 void fn_1_29B0(OMOBJ *obj)
@@ -813,15 +836,7 @@ void fn_1_29B0(OMOBJ *obj)
     }
     Hu3DModelPosSetV(shipModel, &work2->ship.pos);
     if (ship->endF) {
-        HU3D_MODELID shipModel2 = obj->mdlId[1];
-        HU3D_MODELID modelId = obj->mdlId[4];
-        fn_1_2518(obj);
-        work2->ship.pos.y += 8.0f;
-        work2->ship.pos.z -= 8.0f;
-        work2->ship.rot.x -= 20.0f;
-        Hu3DModelPosSetV(shipModel2, &work2->ship.pos);
-        Hu3DModelRotSetV(shipModel2, &work2->ship.rot);
-        Hu3DModelPosSetV(modelId, &work2->ship.target);
+        fn_1_ShipSink(obj, work2);
     }
 }
 
@@ -874,6 +889,7 @@ void fn_1_2FE0(OMOBJ *obj)
 {
     M659PLAYERWORK *work = obj->data;
     M659SHIP *ship = &work->ship;
+    s32 range;
     HU3D_MODELID shipModel = obj->mdlId[1];
     HuVecF target;
 
@@ -887,8 +903,9 @@ void fn_1_2FE0(OMOBJ *obj)
                 target.x = 3000.0f;
             }
             target.z = ship->pos.z = 4000.0f;
-            ship->pos.y = -3000.0f + frand() % 6000;
-            target.y = -3000.0f + frand() % 6000;
+            range = 6000;
+            ship->pos.y = -3000.0f + frand() % range;
+            target.y = -3000.0f + frand() % range;
             PSVECSubtract(&target, &work->ship.pos, &ship->dir);
             PSVECNormalize(&ship->dir, &ship->dir);
             fn_1_220C(obj, 6);
@@ -919,4 +936,13 @@ void fn_1_329C(OMOBJMAN *objman)
 void fn_1_3324(void) { }
 
 /* @@PART2@@ */
+/* stubs until part 2 is spliced */
+void fn_1_3328(void) { }
+void fn_1_39A8(OMOBJ *obj) { }
+void fn_1_41F4(OMOBJMAN *objman) { }
+s32 fn_1_4CA4(M659COLL *coll) { return 0; }
+void fn_1_4E68(OMOBJMAN *objman) { }
+void fn_1_57BC(void) { }
+void fn_1_5944(OMOBJMAN *objman) { }
+void fn_1_5CB0(OMOBJ *obj) { }
 /* @@END@@ */
