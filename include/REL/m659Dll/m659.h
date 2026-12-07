@@ -1,0 +1,184 @@
+#ifndef _REL_M659DLL_M659_H
+#define _REL_M659DLL_M659_H
+
+#include "game/audio.h"
+#include "game/charman.h"
+#include "game/data.h"
+#include "game/flag.h"
+#include "game/frand.h"
+#include "game/gamework.h"
+#include "game/hsfex.h"
+#include "game/hu3d.h"
+#include "game/memory.h"
+#include "game/object.h"
+#include "game/pad.h"
+#include "game/process.h"
+#include "game/seqman.h"
+#include "game/wipe.h"
+#include "string.h"
+#include "dolphin.h"
+
+#include "datadir_enum.h"
+
+/* The minigame's state (lbl_1_bss_4, reached through lbl_1_data_0). */
+typedef struct M659Work_s {
+    OMOBJMAN *objman; /* 0x00 */
+    OMOBJ *camObj[2]; /* 0x04 one camera object per team */
+    HU3D_LIGHTID lightId; /* 0x0C */
+    s32 timer; /* 0x10 */
+    s32 state; /* 0x14 fn_1_EF8 (finish hook) step */
+    s32 streamNo; /* 0x18 */
+    s16 winSide[2]; /* 0x1C teams still racing when the time ran out */
+    s16 result; /* 0x20 number of winSide entries */
+    s16 winner; /* 0x22 */
+} M659WORK; /* size 0x24 */
+
+/* Camera object work (camObj[grp]->data). */
+typedef struct M659CamWork_s {
+    s32 unk0; /* 0x00 */
+    s32 unk4; /* 0x04 */
+    s32 cameraBit; /* 0x08 */
+    OMOBJ *target; /* 0x0C player object followed */
+    HuVecF pos; /* 0x10 */
+    HuVecF center; /* 0x1C */
+} M659CAMWORK; /* size 0x28 */
+
+/* Ship movement (M659PLAYERWORK.ship, at 0x38). */
+typedef struct M659Ship_s {
+    s32 moveF; /* 0x00 changing lane */
+    s16 lane; /* 0x04 0..6 */
+    s16 input; /* 0x06 -1 none, 0 left, 1 right */
+    s16 inputOld; /* 0x08 */
+    HuVecF pos; /* 0x0C */
+    HuVecF rot; /* 0x18 */
+    HuVecF dir; /* 0x24 flight direction after losing (fn_1_2FE0) */
+    s16 state; /* 0x30 */
+    s32 endF; /* 0x34 set by the collision hook (fn_1_2578) */
+    HuVecF target; /* 0x38 */
+    HuVecF unk44; /* 0x44 */
+    float angle; /* 0x50 bobbing */
+} M659SHIP; /* size 0x54 */
+
+/* Collision entry registered with fn_1_4CA4 (M659PLAYERWORK.coll). */
+typedef struct M659Coll_s M659COLL;
+typedef s32 (*M659COLL_HOOK)(M659COLL *coll);
+struct M659Coll_s {
+    s32 active; /* 0x00 */
+    s32 group; /* 0x04 */
+    s32 unk8; /* 0x08 */
+    s32 unkC; /* 0x0C */
+    s32 unk10; /* 0x10 */
+    OMOBJ *obj; /* 0x14 */
+    s32 unk18; /* 0x18 */
+    M659COLL_HOOK hook; /* 0x1C */
+    HuVecF *pos; /* 0x20 */
+    HuVecF *unk24; /* 0x24 */
+    HuVecF unk28; /* 0x28 */
+    float radius; /* 0x34 */
+    float unk38; /* 0x38 */
+    u8 unk3C[0x4]; /* 0x3C */
+}; /* size 0x40 */
+
+/* Player object work (lbl_1_bss_2C[grp]->data). */
+typedef struct M659PlayerWork_s {
+    s16 cameraBit; /* 0x00 */
+    s16 playerNo; /* 0x02 */
+    s16 grpNo; /* 0x04 team */
+    s16 charNo; /* 0x06 */
+    s16 motNo; /* 0x08 */
+    s16 unkA; /* 0x0A */
+    s32 unkC; /* 0x0C */
+    s32 mode; /* 0x10 objFunc step */
+    s32 unk14; /* 0x14 */
+    s32 unk18; /* 0x18 fn_1_16A8 */
+    HuVecF unk1C; /* 0x1C */
+    HuVecF unk28; /* 0x28 */
+    s32 seNo; /* 0x34 looping SE (-1 none) */
+    M659SHIP ship; /* 0x38 */
+    s16 padNo; /* 0x8C */
+    s16 unk8E; /* 0x8E */
+    float unk90; /* 0x90 */
+    float unk94; /* 0x94 */
+    u8 unk98[0x8]; /* 0x98 */
+    s32 type; /* 0xA0 GwPlayerConf type (0 = player) */
+    s16 comDif; /* 0xA4 */
+    s16 unkA6; /* 0xA6 */
+    s32 comInputF; /* 0xA8 */
+    s32 unkAC; /* 0xAC */
+    s32 unkB0; /* 0xB0 */
+    s16 comInput; /* 0xB4 */
+    u8 unkB6[0x2C2]; /* 0xB6 */
+    M659COLL coll; /* 0x378 */
+} M659PLAYERWORK; /* size 0x3B8 */
+
+/* lbl_1_bss_4C->data (fn_1_329C). */
+typedef struct M659EffWork_s {
+    u8 unk0[0x4B00];
+} M659EFFWORK; /* size 0x4B00 */
+
+extern M659WORK *lbl_1_data_0;
+extern float lbl_1_data_70[8];
+extern HU3D_MODELID lbl_1_bss_28;
+extern OMOBJ *lbl_1_bss_2C[4];
+extern OMOBJ *lbl_1_bss_4C;
+
+/* part 1 */
+void fn_1_0(void);
+void fn_1_58(void);
+void fn_1_5C(void);
+void fn_1_A8(void);
+void fn_1_254(OMOBJMAN *objman);
+void fn_1_3CC(void);
+void fn_1_3D0(s16 grpNo, OMOBJ *target);
+void fn_1_408(OMOBJ *obj);
+void fn_1_48C(OMOBJ *obj);
+void fn_1_558(OMOBJ *obj);
+void fn_1_55C(void);
+void fn_1_65C(void);
+void fn_1_660(void);
+void ObjectSetup(void);
+void fn_1_B2C(s16 mode, s16 frameNo);
+void fn_1_BF0(s16 mode, s16 frameNo);
+void fn_1_C40(s16 mode, s16 frameNo);
+void fn_1_C44(s16 mode, s16 frameNo);
+void fn_1_D4C(s16 mode, s16 frameNo);
+void fn_1_EF8(s16 mode, s16 frameNo);
+void fn_1_1408(s16 mode, s16 frameNo);
+void fn_1_144C(s16 mode, s16 frameNo);
+void fn_1_1450(s16 mode, s16 frameNo);
+void fn_1_1454(OMOBJMAN *objman);
+void fn_1_15EC(void);
+void fn_1_1610(s16 grpNo, u16 cameraBit);
+void fn_1_16A8(s16 grpNo, s32 value);
+void fn_1_16E4(void);
+void fn_1_1790(s16 grpNo);
+void fn_1_17E8(s16 grpNo);
+s32 fn_1_1840(s16 grpNo);
+void fn_1_1888(OMOBJ *obj);
+void fn_1_19DC(OMOBJ *obj, s16 motNo);
+void fn_1_1AF4(OMOBJ *obj);
+void fn_1_1E80(OMOBJ *obj);
+void fn_1_220C(OMOBJ *obj, s16 motNo);
+s32 fn_1_2384(s16 grpNo);
+void fn_1_23F0(OMOBJ *obj);
+void fn_1_24C0(OMOBJ *obj);
+s32 fn_1_2518(OMOBJ *obj);
+s32 fn_1_2578(M659COLL *coll);
+void fn_1_2648(OMOBJ *obj);
+void fn_1_29B0(OMOBJ *obj);
+void fn_1_2D0C(OMOBJ *obj);
+void fn_1_2FE0(OMOBJ *obj);
+void fn_1_329C(OMOBJMAN *objman);
+void fn_1_3324(void);
+
+/* part 2 (called from part 1) */
+void fn_1_3328(void);
+void fn_1_39A8(OMOBJ *obj);
+void fn_1_41F4(OMOBJMAN *objman);
+s32 fn_1_4CA4(M659COLL *coll);
+void fn_1_4E68(OMOBJMAN *objman);
+void fn_1_57BC(void);
+void fn_1_5944(OMOBJMAN *objman);
+void fn_1_5CB0(OMOBJ *obj);
+
+#endif
