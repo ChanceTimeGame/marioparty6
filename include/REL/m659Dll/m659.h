@@ -125,18 +125,75 @@ typedef struct M659PlayerWork_s {
     u8 unk3B4[0x4]; /* 0x3B4 */
 } M659PLAYERWORK; /* size 0x3B8 */
 
-/* lbl_1_bss_4C->data (fn_1_329C). */
-typedef struct M659EffWork_s {
-    u8 unk0[0x4B00];
-} M659EFFWORK; /* size 0x4B00 */
+/* One floating part of the course. */
+typedef struct M659Part_s {
+    /* 0x00 */ HU3D_MODELID mdlId;
+    /* 0x04 */ HuVecF pos;
+    /* 0x10 */ HuVecF vel;
+    /* 0x1C */ HuVecF rot;
+    /* 0x28 */ HuVecF rotSpeed;
+    /* 0x34 */ M659COLL coll;
+    /* 0x70 */ s32 dispF;
+    /* 0x74 */ float tpLvl;
+} M659_PART; /* size 0x78 */
+
+typedef struct M659Row_s {
+    /* 0x00 */ M659_PART *part[7];
+    /* 0x1C */ s16 num;
+    /* 0x1E */ u16 mask;
+} M659_ROW; /* size 0x20 */
+
+/* Course object work (lbl_1_bss_4C->data). */
+typedef struct M659StageWork_s {
+    /* 0x0000 */ M659_ROW row[22];
+    /* 0x02C0 */ M659_PART part[154];
+    /* 0x4AF0 */ s32 partNum;
+    /* 0x4AF4 */ s16 mode;
+    /* 0x4AF8 */ float speed;
+    /* 0x4AFC */ s16 rowNo;
+    /* 0x4AFE */ s16 rowNo2;
+} M659_STAGEWORK; /* size 0x4B00 */
+
+/* Collision registry work (lbl_1_bss_54->data). */
+typedef struct M659ColWork_s {
+    /* 0x000 */ M659COLL *ent[200];
+    /* 0x320 */ M659COLL *box[130];
+} M659_COLWORK; /* size 0x528 */
+
+/* Ship object work (lbl_1_bss_58->data). */
+typedef struct M659ShipWork_s {
+    /* 0x00 */ u8 unk0[0x28];
+    /* 0x28 */ HuVecF pos;
+    /* 0x34 */ float scale;
+    /* 0x38 */ float z;
+    /* 0x3C */ float zSpeed;
+} M659_SHIPWORK; /* size 0x40 */
+
+typedef struct M659Com_s {
+    /* 0x00 */ OMOBJ *obj;
+    /* 0x04 */ s32 comF;
+    /* 0x08 */ s32 wait;
+} M659_COM;
+
+typedef struct M659ComWork_s {
+    /* 0x00 */ M659_COM *com[2];
+    /* 0x08 */ s16 mode;
+    /* 0x0C */ s32 unkC;
+    /* 0x10 */ s32 unk10;
+} M659_COMWORK; /* size 0x14 */
 
 extern M659WORK *lbl_1_data_0;
 extern float lbl_1_data_70[8];
 extern HU3D_MODELID lbl_1_bss_28;
 extern OMOBJ *lbl_1_bss_2C[4];
 extern OMOBJ *lbl_1_bss_4C;
+extern HU3D_MODELID lbl_1_bss_3C[8];
+extern s32 lbl_1_bss_50;
+extern OMOBJ *lbl_1_bss_54;
+extern OMOBJ *lbl_1_bss_58;
+extern OMOBJ *lbl_1_bss_60;
 
-/* part 1 */
+/* m659.c, player.c */
 void fn_1_0(void);
 void fn_1_58(void);
 void fn_1_5C(void);
@@ -182,10 +239,10 @@ void fn_1_2648(OMOBJ *obj);
 void fn_1_29B0(OMOBJ *obj);
 void fn_1_2D0C(OMOBJ *obj);
 void fn_1_2FE0(OMOBJ *obj);
+
+/* stage.c, coll.c, ship.c, com.c */
 void fn_1_329C(OMOBJMAN *objman);
 void fn_1_3324(void);
-
-/* part 2 (called from part 1 or another part 2 file) */
 void fn_1_3328(void);
 s16 fn_1_33B0(void);
 void fn_1_39A8(OMOBJ *obj);
@@ -196,5 +253,24 @@ void fn_1_4E68(OMOBJMAN *objman);
 void fn_1_57BC(void);
 void fn_1_5944(OMOBJMAN *objman);
 void fn_1_5CB0(OMOBJ *obj);
+
+void fn_1_3510(OMOBJ *obj);
+void fn_1_3898(M659_PART *part);
+void fn_1_38E8(M659_PART *part);
+void fn_1_4094(OMOBJ *obj);
+void fn_1_4280(OMOBJ *obj);
+void fn_1_4290(OMOBJ *obj);
+s32 fn_1_450C(M659COLL *a, M659COLL *b);
+void fn_1_530C(OMOBJ *obj);
+void fn_1_564C(OMOBJ *obj);
+void fn_1_59E0(OMOBJ *obj);
+void fn_1_5A14(OMOBJ *obj);
+void fn_1_5B58(OMOBJ *obj);
+void fn_1_5CAC(OMOBJ *obj);
+BOOL fn_1_5DB4(M659_COM *com);
+void fn_1_5E08(M659_COM *com);
+void fn_1_5E9C(M659_COM *com);
+void fn_1_64B0(M659_COM *com);
+void fn_1_6714(M659_COM *com, s16 dir);
 
 #endif
