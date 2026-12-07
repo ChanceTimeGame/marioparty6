@@ -20,6 +20,8 @@
 
 #include "datadir_enum.h"
 
+#pragma dont_inline on
+
 typedef void (*VoidFunc)(void);
 extern const VoidFunc _ctors[];
 extern const VoidFunc _dtors[];
@@ -99,9 +101,9 @@ typedef struct M658Goal_s {
 /* The stage work (fn_1_3940); size 0x8C. */
 typedef struct M658Stage_s {
     s16 unk0;
-    s8 num[2];
-    u32 unk4;
-    M658_PLAYER *player[2][4];
+    s8 num[4];
+    s16 unk6;
+    M658_PLAYER *player[4][4];
     M658_GOAL goal[2];
     int mdlCnt;
     HU3D_MODELID colMdlId[4];
@@ -440,6 +442,7 @@ void fn_1_400(s16 mode, s16 frameNo)
 {
 }
 
+#pragma dont_inline reset
 void fn_1_404(MGPLAYER *player)
 {
     float scale;
@@ -475,6 +478,8 @@ void fn_1_404(MGPLAYER *player)
             break;
     }
 }
+
+#pragma dont_inline on
 
 void fn_1_61C(M658_MAIN *work)
 {
@@ -551,7 +556,7 @@ void fn_1_7A4(void)
         Hu3DMotionSpeedSet(lbl_1_bss_38->obj[13]->mdlId[1], 1.0f);
         Hu3DModelAttrReset(lbl_1_bss_38->winner->player->actor->mdlId, HU3D_ATTR_DISPOFF);
         fn_1_1D14(lbl_1_bss_38->winner, 12);
-        if (lbl_1_bss_38->loser != NULL) {
+        if (lbl_1_bss_38->loser) {
             MgPlayerColDisable(lbl_1_bss_38->loser->player->actor);
             lbl_1_bss_38->loser->pos2 = lbl_1_data_AC[0];
             lbl_1_bss_38->loser->pos3 = lbl_1_data_AC[1];
@@ -752,7 +757,7 @@ void fn_1_1574(int no, int dispOn)
 {
     s32 i;
     M658_GOAL *goal;
-    HU3D_MODELID mdlId;
+    s32 mdlId;
 
     if (lbl_1_bss_24 != NULL) {
         goal = &lbl_1_bss_24->goal[no];
@@ -771,6 +776,7 @@ void fn_1_162C(int no)
 {
     M658_GOAL *goal;
     HuVecF pos;
+    s32 lampNo;
 
     if (lbl_1_bss_24 == NULL) {
         return;
@@ -821,11 +827,9 @@ void fn_1_162C(int no)
                 } else {
                     fn_1_736C(&pos, 0x830);
                 }
-                switch (goal->no) {
-                    case 0:
-                    case 4:
-                        goal->dir *= -1;
-                        break;
+                lampNo = goal->no;
+                if (lampNo == 0 || lampNo == 4) {
+                    goal->dir *= -1;
                 }
             }
             break;
@@ -869,6 +873,8 @@ void fn_1_162C(int no)
                 }
                 Hu3DMotionSet(goal->mdlId[goal->no], 1);
             }
+            break;
+        case 0:
             break;
     }
 }
@@ -1012,7 +1018,7 @@ M658_EFFECT *fn_1_1F04(int type)
     }
     effType = &lbl_1_bss_18->type[type];
     list = effType->list;
-    for (eff = fn_1_6764(list); eff != NULL; eff = fn_1_67A0(list, eff)) {
+    for (eff = fn_1_6764(list); eff; eff = fn_1_67A0(list, eff)) {
         if (!(eff->flag & 1)) {
             eff->flag |= 1;
             eff->time = 0;
@@ -1103,7 +1109,7 @@ void fn_1_2310(M658_EFFECT *eff, int mode)
             Hu3DMotionSpeedSet(eff->mdlId, 2.0f);
             break;
         case 3:
-            if (eff->objName != NULL) {
+            if (eff->objName) {
                 Hu3DModelObjPosGet(eff->hookMdlId, eff->objName, &pos);
                 Hu3DModelPosSetV(eff->mdlId, &pos);
             }
@@ -1127,7 +1133,7 @@ void fn_1_24F0(M658_EFFECT *eff, int mode)
             eff->objName = lbl_1_data_1A4[12];
             Hu3DModelLayerSet(eff->mdlId, lbl_1_data_30);
         case 3:
-            if (eff->objName != NULL) {
+            if (eff->objName) {
                 Hu3DModelObjPosGet(eff->hookMdlId, eff->objName, &pos);
                 Hu3DModelPosSetV(eff->mdlId, &pos);
             }
@@ -1153,7 +1159,7 @@ void fn_1_260C(M658_EFFECT *eff, int mode)
             eff->objName = lbl_1_data_1A4[13];
             Hu3DModelLayerSet(eff->mdlId, lbl_1_data_30);
         case 3:
-            if (eff->objName != NULL) {
+            if (eff->objName) {
                 Hu3DModelObjPosGet(eff->hookMdlId, eff->objName, &pos);
                 Hu3DModelPosSetV(eff->mdlId, &pos);
             }
@@ -1179,7 +1185,7 @@ void fn_1_2728(M658_EFFECT *eff, int mode)
             Hu3DModelHookSet(eff->hookMdlId, eff->objName, eff->mdlId);
             break;
         case 3:
-            break;
+            return;
         case 1:
             Hu3DMotionTimeSet(eff->mdlId, 0.0f);
             Hu3DMotionSpeedSet(eff->mdlId, 0.0f);
@@ -1275,15 +1281,13 @@ void fn_1_2AF4(OMOBJ *obj)
 void fn_1_2BB4(OMOBJ *obj)
 {
     M658_MAIN *work = obj->data;
-    M658_PLAYER *player1;
-    M658_PLAYER *player0;
-    BOOL done1;
-    BOOL done0;
+    M658_PLAYER *player[2];
+    BOOL done[2];
 
-    player0 = lbl_1_bss_24->player[0][0];
-    player1 = lbl_1_bss_24->player[1][0];
-    done0 = player0->mode == 9;
-    done1 = player1->mode == 9;
+    player[0] = lbl_1_bss_24->player[0][0];
+    player[1] = lbl_1_bss_24->player[1][0];
+    done[0] = player[0]->mode == 9;
+    done[1] = player[1]->mode == 9;
     if (MgSeqModeGet() == MGSEQ_MODE_FINISH) {
         lbl_1_bss_24->player[0][0]->flag &= ~1;
         lbl_1_bss_24->player[1][0]->flag &= ~1;
@@ -1296,7 +1300,7 @@ void fn_1_2BB4(OMOBJ *obj)
         if (lbl_1_bss_38->listNum != 0) {
             fn_1_D8C();
         }
-        if (lbl_1_bss_38->winner != NULL) {
+        if (lbl_1_bss_38->winner) {
             fn_1_1500(lbl_1_bss_38->loser->team, 5);
             lbl_1_bss_38->loser->flag |= 0x40;
             lbl_1_bss_38->winner->flag &= ~1;
@@ -1310,12 +1314,11 @@ void fn_1_2BB4(OMOBJ *obj)
 void fn_1_2DAC(OMOBJ *obj)
 {
     M658_MAIN *work = obj->data;
-    M658_PLAYER *player1;
-    M658_PLAYER *player0;
     s32 unused = 0;
+    M658_PLAYER *player[2];
 
-    player0 = lbl_1_bss_24->player[0][0];
-    player1 = lbl_1_bss_24->player[1][0];
+    player[0] = lbl_1_bss_24->player[0][0];
+    player[1] = lbl_1_bss_24->player[1][0];
     switch (work->subMode) {
         case 0:
             if (lbl_1_bss_38->winner->mode == 8) {
@@ -1348,13 +1351,14 @@ void fn_1_2DAC(OMOBJ *obj)
             }
             break;
         case 2:
-            if (Hu3DMotionTimeGet(lbl_1_bss_38->obj[2]->mdlId[0]) >= 400.0f) {
-                WipeCreate(WIPE_MODE_OUT, 0, 120);
-                work->time = 120;
-                MgSeqWinnerSet(lbl_1_bss_38->winner->charNo, -1, -1, -1);
-                fn_1_571C(lbl_1_bss_38->winner->playerNo, 10);
-                work->subMode++;
+            if (Hu3DMotionTimeGet(lbl_1_bss_38->obj[2]->mdlId[0]) < 400.0f) {
+                break;
             }
+            WipeCreate(WIPE_MODE_OUT, 0, 120);
+            work->time = 120;
+            MgSeqWinnerSet(lbl_1_bss_38->winner->charNo, -1, -1, -1);
+            fn_1_571C(lbl_1_bss_38->winner->playerNo, 10);
+            work->subMode++;
             break;
         case 3:
             work->time--;
@@ -1375,12 +1379,11 @@ void fn_1_2DAC(OMOBJ *obj)
 void fn_1_31E8(OMOBJ *obj)
 {
     M658_MAIN *work = obj->data;
-    M658_PLAYER *player1;
-    M658_PLAYER *player0;
     s32 unused = 0;
+    M658_PLAYER *player[2];
 
-    player0 = lbl_1_bss_24->player[0][0];
-    player1 = lbl_1_bss_24->player[1][0];
+    player[0] = lbl_1_bss_24->player[0][0];
+    player[1] = lbl_1_bss_24->player[1][0];
     switch (work->subMode) {
         case 0:
             work->time = 210;
@@ -1427,17 +1430,16 @@ void fn_1_3294(OMOBJ *obj)
 void fn_1_33CC(OMOBJ *obj)
 {
     M658_MAIN *work = obj->data;
-    M658_PLAYER *player1;
-    M658_PLAYER *player0;
+    M658_PLAYER *player[2];
 
-    player0 = lbl_1_bss_24->player[0][0];
-    player1 = lbl_1_bss_24->player[1][0];
+    player[0] = lbl_1_bss_24->player[0][0];
+    player[1] = lbl_1_bss_24->player[1][0];
     if (lbl_1_bss_38->winner != NULL) {
         fn_1_7244(lbl_1_bss_38->obj[13]->mdlId[1], lbl_1_data_1A4[15], lbl_1_bss_38->winner->player->actor->mdlId);
     }
     if (MgSeqModeGet() == MGSEQ_MODE_WINNER && lbl_1_bss_38->winner == NULL && work->subMode == 0) {
-        fn_1_1D14(player0, 11);
-        fn_1_1D14(player1, 11);
+        fn_1_1D14(player[0], 11);
+        fn_1_1D14(player[1], 11);
         work->subMode++;
     }
 }
@@ -1551,10 +1553,12 @@ void fn_1_3860(OMOBJ *obj)
 void fn_1_3940(OMOBJ *obj)
 {
     M658_STAGE *work = obj->data;
-    COL_ATTRPARAM attrParam;
-    s32 unkTbl[8] = { 0, 0, 0, 0, 0, 0, 0, 0 };
-    HuVecF pos;
     s32 unused = 0;
+    COL_ATTRPARAM attrParam;
+    struct {
+        s32 unk[8];
+    } unkTbl = { 0, 0, 0, 0, 0, 0, 0, 0 };
+    HuVecF pos;
     s32 i;
 
     memset(work, 0, sizeof(M658_STAGE));
