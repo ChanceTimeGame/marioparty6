@@ -30,7 +30,7 @@ typedef struct M651Stage_s {
     HU3D_MODELID bgMdlId; /* 0x08 */
     s32 unkC; /* 0x0C */
     float unk10; /* 0x10 */
-    s32 unk14; /* 0x14 */
+    u32 unk14; /* 0x14 */
     float unk18; /* 0x18 */
     float unk1C; /* 0x1C */
     float unk20; /* 0x20 */
@@ -347,6 +347,7 @@ void fn_1_23D4(OMOBJ *obj);
 void fn_1_242C(OMOBJ *obj);
 void fn_1_24BC(OMOBJ *obj);
 void fn_1_29A4(OMOBJ *obj);
+void fn_1_2D8C(OMOBJ *obj);
 
 void fn_1_18EC(OMOBJ *obj);
 
@@ -613,4 +614,49 @@ void fn_1_25B0(void)
     lbl_1_bss_64.unk2C = 1.0f;
     lbl_1_bss_64.unkC = 0;
     lbl_1_bss_64.unk40 = 0;
+}
+
+void fn_1_29A4(OMOBJ *obj)
+{
+    M651_STAGE *stage;
+
+    stage = obj->data;
+    if (lbl_1_bss_64.unk14 == 55) {
+        HuAudFXPlay(0x805);
+        HuAudFXPlay(0x806);
+        lbl_1_data_AC = HuAudFXPlay(0x807);
+        HuAudFXPitchSet(lbl_1_data_AC, lbl_1_data_B0);
+    }
+    lbl_1_bss_64.unk14++;
+    if (lbl_1_bss_64.unk14 >= 80 && lbl_1_bss_64.unk14 < 200) {
+        lbl_1_bss_64.unk1C += 0.00833;
+        if (lbl_1_bss_64.unk1C > 1.0f) {
+            lbl_1_bss_64.unk1C = 1.0f;
+        }
+    }
+    lbl_1_bss_64.unk18 += 1.0f;
+    Hu3DModelScaleSet(lbl_1_bss_64.skyMdlId, lbl_1_bss_64.unk1C, lbl_1_bss_64.unk1C, lbl_1_bss_64.unk1C);
+    Hu3DModelRotSet(lbl_1_bss_64.skyMdlId, 0.0f, 0.0f, lbl_1_bss_64.unk18);
+    if (lbl_1_bss_64.unk14 < 120) {
+        lbl_1_bss_64.unk24 += 0.00833;
+        lbl_1_bss_64.unk28 += 0.00833;
+        if (lbl_1_bss_64.unk24 > 1.0f) {
+            lbl_1_bss_64.unk24 = 1.0f;
+        }
+        if (lbl_1_bss_64.unk28 > 1.0f) {
+            lbl_1_bss_64.unk28 = 1.0f;
+        }
+    }
+    lbl_1_bss_64.unk20 += 2.0f;
+    Hu3DModelScaleSet(lbl_1_bss_64.cloudMdlId, lbl_1_bss_64.unk24, lbl_1_bss_64.unk24, lbl_1_bss_64.unk24);
+    Hu3DModelRotSet(lbl_1_bss_64.cloudMdlId, 0.0f, 0.0f, lbl_1_bss_64.unk20);
+    Hu3DModelScaleSet(lbl_1_bss_64.farMdlId, lbl_1_bss_64.unk24, lbl_1_bss_64.unk24, lbl_1_bss_64.unk24);
+    Hu3DModelRotSet(lbl_1_bss_64.farMdlId, 0.0f, 0.0f, lbl_1_bss_64.unk20);
+    if (Hu3DMotionEndCheck(lbl_1_bss_64.bgMdlId) == TRUE) {
+        lbl_1_bss_64.unk2C -= 2.0f;
+        Hu3DModelRotSet(lbl_1_bss_64.bgMdlId, 0.0f, 0.0f, lbl_1_bss_64.unk2C);
+    }
+    if (MgSeqModeGet() == 5) {
+        obj->objFunc = fn_1_2D8C;
+    }
 }
