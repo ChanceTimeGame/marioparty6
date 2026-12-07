@@ -4,13 +4,18 @@
 #include "game/audio.h"
 #include "game/charman.h"
 #include "game/data.h"
+#include "game/esprite.h"
+#include "game/frand.h"
 #include "game/flag.h"
 #include "game/gamework.h"
 #include "game/hu3d.h"
 #include "game/memory.h"
+#include "game/mgscore.h"
 #include "game/object.h"
+#include "game/pad.h"
 #include "game/process.h"
 #include "game/seqman.h"
+#include "game/sprite.h"
 #include "game/wipe.h"
 #include "string.h"
 #include "dolphin.h"
@@ -58,20 +63,31 @@ typedef struct M657PlayerWork_s {
     s16 unkA; /* 0x0A */
     HuVecF pos; /* 0x0C */
     HuVecF rot; /* 0x18 */
-    u8 unk24[0xC]; /* 0x24 */
-    s32 unk30; /* 0x30 */
-    u8 unk34[0xC]; /* 0x34 */
+    HuVecF dir; /* 0x24 flight direction (fn_1_3B50) */
+    s32 unk30; /* 0x30 falling flag (fn_1_3468) */
+    u8 unk34[0x4]; /* 0x34 */
+    s32 mode; /* 0x38 objFunc step */
+    u8 unk3C[0x4]; /* 0x3C */
     s32 unk40; /* 0x40 */
-    u8 unk44[0x8]; /* 0x44 */
-    s32 unk4C; /* 0x4C */
+    float rate; /* 0x44 climb ratio, (2573 - pos.y) / 2573 */
+    s32 unk48; /* 0x48 set once the intro drop ends */
+    s32 unk4C; /* 0x4C looping SE (-1 none) */
     s16 padNo; /* 0x50 */
     s16 unk52; /* 0x52 */
     float unk54; /* 0x54 */
     float unk58; /* 0x58 */
-    u8 unk5C[0x20]; /* 0x5C */
+    u32 btn; /* 0x5C A held (PAD_BUTTON_A) */
+    u32 btnOld; /* 0x60 */
+    u8 unk64[0x14]; /* 0x64 */
+    s32 endF; /* 0x78 */
     s32 type; /* 0x7C GwPlayerConf type (0 = player) */
     s16 comDif; /* 0x80 */
-    u8 unk82[0x16]; /* 0x82 */
+    s16 unk82; /* 0x82 */
+    s32 comActF; /* 0x84 */
+    s32 comMode; /* 0x88 */
+    s32 comTime; /* 0x8C */
+    s32 comWait; /* 0x90 */
+    s32 comHold; /* 0x94 */
 } M657PLAYERWORK; /* size 0x98 */
 
 /* Shadow setup (lbl_1_data_134). */
@@ -133,24 +149,47 @@ void fn_1_2694(OMOBJ *obj, s32 flag);
 void fn_1_2748(OMOBJ *obj);
 void fn_1_2840(OMOBJ *obj, s16 motNo);
 
-/* part 2 (provisional: part 2 fixes these) */
+/* part 2 */
+void fn_1_294C(OMOBJ *obj);
+void fn_1_2A50(OMOBJ *obj);
+BOOL fn_1_2AF0(OMOBJ *obj);
 s32 fn_1_2B64(s16 no);
+void fn_1_2B98(OMOBJ *obj);
 void fn_1_2BE4(s16 no, s32 flag);
-void fn_1_2C20(s32 no);
+void fn_1_2C20(s32 flag);
+BOOL fn_1_2E78(s16 no);
 s32 fn_1_2EEC(s16 no);
-float *fn_1_2F48(s16 grpNo);
-void fn_1_2F90(s16 no, s32 flag);
+/* fn_1_3154 and fn_1_3EEC (s32 (s16 no)) are called from m657.c without a prototype in retail. */
+float *fn_1_2F48(s16 no);
+void fn_1_2F90(s16 no, u16 cameraBit);
 void fn_1_306C(s16 no, HuVecF pos);
 void fn_1_30FC(s16 no);
-s32 fn_1_3154(s32 no);
+BOOL fn_1_319C(OMOBJ *obj);
 void fn_1_31CC(OMOBJ *obj);
+void fn_1_32F4(OMOBJ *obj);
+void fn_1_3468(OMOBJ *obj);
+void fn_1_3B50(OMOBJ *obj);
 void fn_1_3E1C(OMOBJMAN *objman);
-s32 fn_1_3EEC(s32 no);
+void fn_1_3EA4(void);
+void fn_1_3EA8(s16 no);
 s32 fn_1_3F2C(void);
 void fn_1_3F54(void);
+void fn_1_4004(OMOBJ *obj);
+void fn_1_42F4(OMOBJ *obj);
 void fn_1_4570(OMOBJMAN *objman);
+void fn_1_4608(OMOBJ *obj);
+void fn_1_463C(OMOBJ *obj);
+void fn_1_47A8(OMOBJ *obj);
+void fn_1_47D0(OMOBJ *obj);
+void M657ComPlayerSet(OMOBJ *obj);
+s32 fn_1_48C0(void);
+s32 fn_1_48E8(void);
 void fn_1_4E58(OMOBJMAN *objman);
-void fn_1_4EE4(s32 no);
+void fn_1_4EE0(void);
+void fn_1_4EE4(s16 no);
 void fn_1_5020(void);
+void fn_1_5094(void);
+void fn_1_5248(OMOBJ *obj);
+void fn_1_5414(OMOBJ *obj);
 
 #endif

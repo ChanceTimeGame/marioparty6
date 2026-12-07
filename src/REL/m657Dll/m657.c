@@ -1,4 +1,3 @@
-/* @@HEAD@@ */
 #include "REL/m657Dll/m657.h"
 #include "math.h"
 
@@ -13,26 +12,6 @@ float lbl_1_data_4[2][4] = { { 0.0f, 0.0f, 320.0f, 480.0f }, { 0.0f, 320.0f, 320
 s32 lbl_1_data_24[2] = { 1, 2 };
 MGSEQ_PARAM lbl_1_data_2C = { 0, 0, fn_1_B10, fn_1_BD4, fn_1_C74, fn_1_CA0, fn_1_D28, fn_1_1090, fn_1_1564, fn_1_15B8, fn_1_15BC };
 
-/* file B: 0x15C0 - 0x2018 */
-typedef struct M657Name_s {
-    s16 no;
-    char name[8];
-} M657NAME;
-
-M657NAME lbl_1_data_80[6] = { { 0, "" }, { 0, "col" }, { 0, "post_R" }, { 0, "post_L" }, { 0, "post_R_C" }, { 0, "post_L_C" } };
-s16 lbl_1_data_BC = 0;
-OMOBJ *lbl_1_bss_28;
-
-/* file C: 0x2018 - */
-s32 lbl_1_data_D8[10] = { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
-s32 lbl_1_data_100[10] = { DATANUM(DATA_mario, 0xA1), DATANUM(DATA_mario, 0x0A), DATANUM(DATA_mario, 0x0B), 0, 0, 0, 0, 0, 0, 0 };
-s32 lbl_1_data_128[3] = { DATANUM(DATA_m657, 0x0C), DATANUM(DATA_m657, 0x0B), DATANUM(DATA_m657, 0x0A) };
-M657SHADOW lbl_1_data_134 = { 30.0f, 1.0f, 13000.0f, { 0.0f, 10000.0f, 0.0f }, { 0.0f, -100.0f, 0.0f }, { 0.0f, 0.0f, 1.0f }, 0.7f, 240, { 25, 25, 25, 0 } };
-s16 lbl_1_data_170 = -1;
-HU3D_MOTIONID lbl_1_data_172[7] = { -1, -1, -1, -1, -1, -1, -1 };
-OMOBJ *lbl_1_bss_30[2];
-
-/* @@PART1@@ */
 void fn_1_0(void)
 {
     memset(&lbl_1_bss_0, 0, sizeof(M657WORK));
@@ -120,7 +99,7 @@ void fn_1_438(OMOBJ *obj)
     work->pos.z = posA.z + *rate * (posB.z - posA.z);
     target = player->pos;
     target.x = 0.0f;
-    target.y = 0.5f * player->pos.y;
+    target.y = player->pos.y / 2.0f;
     target.z = target.z - 800.0f;
     Hu3DCameraPosSet(work->cameraBit, work->pos.x, work->pos.y, work->pos.z, 0.0f, 1.0f, 0.0f, target.x, target.y, target.z);
 }
@@ -279,7 +258,7 @@ void fn_1_D28(s16 mode, s16 frameNo)
             lbl_1_data_0->result = 1;
             lbl_1_data_0->winner = 1;
             GWMgCoinBonusSet(playerNo[0], 10);
-            OSReport("winner : %d\n", playerNo[0]);
+            OSReport("winnner : %d\n", playerNo[0]);
         } else {
             winner = MgSeqWinnerSet(charNo[1], -1, -1, -1);
             fn_1_2BE4(1, 1);
@@ -287,7 +266,7 @@ void fn_1_D28(s16 mode, s16 frameNo)
             lbl_1_data_0->result = 1;
             lbl_1_data_0->winner = 0;
             GWMgCoinBonusSet(playerNo[1], 10);
-            OSReport("winner : %d\n", playerNo[1]);
+            OSReport("winnner : %d\n", playerNo[1]);
         }
     }
 }
@@ -379,320 +358,3 @@ void fn_1_1564(s16 mode, s16 frameNo)
 void fn_1_15B8(s16 mode, s16 frameNo) { }
 
 void fn_1_15BC(s16 mode, s16 frameNo) { }
-
-void fn_1_15C0(OMOBJMAN *objman)
-{
-    OMOBJ *obj;
-    M657STAGEWORK *work;
-
-    obj = omAddObjEx(objman, 30, 6, 3, -1, fn_1_1B84);
-    lbl_1_bss_28 = obj;
-    obj->stat |= 0x100;
-    work = obj->data = HuMemDirectMallocNum(HEAP_HEAP, sizeof(M657STAGEWORK), HU_MEMNUM_OVL);
-    memset(work, 0, sizeof(M657STAGEWORK));
-}
-
-void fn_1_1658(void) { }
-
-void fn_1_165C(OMOBJ *obj)
-{
-    M657STAGEWORK *work = obj->data;
-    HU3D_MODELID modelId = 0;
-    s16 unused = 0;
-
-    modelId = obj->mdlId[0] = Hu3DModelCreateData(DATANUM(DATA_m657, 0x06));
-    Hu3DModelLayerSet(modelId, 1);
-    Hu3DModelPosSet(modelId, 0.0f, 0.0f, 0.0f);
-    Hu3DModelCameraSet(modelId, 3);
-    Hu3DZClearLayerSet(1);
-    Hu3DBGColorSet(0, 0, 50);
-}
-
-void fn_1_1720(void)
-{
-    OMOBJ *obj = lbl_1_bss_28;
-    M657STAGEWORK *data = obj->data;
-    M657STAGEWORK *work = data;
-    HU3D_MODELID modelId;
-    HU3D_MOTIONID motId;
-
-    work->pos.x = 0.0f;
-    work->pos.y = 2573.0f;
-    work->pos.z = 0.0f;
-    work->unkC = 0;
-    modelId = obj->mdlId[1] = Hu3DModelCreateData(DATANUM(DATA_m657, 0x00));
-    Hu3DModelPosSet(modelId, work->pos.x, work->pos.y, work->pos.z);
-    Hu3DModelLayerSet(modelId, 1);
-    Hu3DModelCameraSet(modelId, 3);
-    modelId = obj->mdlId[2] = Hu3DModelCreateData(DATANUM(DATA_m657, 0x02));
-    motId = obj->mtnId[0] = Hu3DJointMotionData(modelId, DATANUM(DATA_m657, 0x03));
-    Hu3DMotionSet(modelId, motId);
-    Hu3DMotionSpeedSet(modelId, 0.0f);
-    Hu3DModelLayerSet(modelId, 1);
-    Hu3DModelCameraSet(modelId, 3);
-    Hu3DModelHookSet(obj->mdlId[1], "spaceship00-door_target", modelId);
-}
-
-void fn_1_1884(OMOBJ *obj)
-{
-    HU3D_MODELID modelId = 0;
-    HU3D_MOTIONID motId = 0;
-
-    modelId = obj->mdlId[4] = Hu3DModelCreateData(DATANUM(DATA_m657, 0x07));
-    motId = obj->mtnId[1] = Hu3DJointMotionData(modelId, DATANUM(DATA_m657, 0x08));
-    Hu3DMotionSet(modelId, motId);
-    Hu3DMotionSpeedSet(modelId, 1.0f);
-    Hu3DModelAttrSet(modelId, HU3D_MOTATTR_LOOP);
-    Hu3DModelPosSet(modelId, 0.0f, 500.0f, 0.0f);
-    Hu3DModelScaleSet(modelId, 1.0f, 1.0f, 1.0f);
-    Hu3DModelLayerSet(modelId, 1);
-    Hu3DModelCameraSet(modelId, 3);
-}
-
-void fn_1_19B4(OMOBJ *obj)
-{
-    HU3D_MODELID modelId = 0;
-    HU3D_MOTIONID motId = 0;
-
-    modelId = obj->mdlId[5] = Hu3DModelCreateData(DATANUM(DATA_m657, 0x14));
-    motId = obj->mtnId[2] = Hu3DJointMotionData(modelId, DATANUM(DATA_m657, 0x15));
-    Hu3DMotionSet(modelId, motId);
-    Hu3DMotionSpeedSet(modelId, 1.0f);
-    Hu3DModelPosSet(modelId, 0.0f, 0.0f, 0.0f);
-    Hu3DModelRotSet(modelId, 0.0f, 0.0f, 0.0f);
-    Hu3DModelLayerSet(modelId, 1);
-    Hu3DModelCameraSet(modelId, 3);
-}
-
-void fn_1_1AD4(void)
-{
-    HU3D_MODELID modelId = lbl_1_bss_28->mdlId[2];
-    Hu3DMotionSpeedSet(modelId, 1.0f);
-}
-
-s32 fn_1_1B20(void)
-{
-    OMOBJ *obj = lbl_1_bss_28;
-    M657STAGEWORK *work = obj->data;
-    HU3D_MODELID modelId = obj->mdlId[2];
-
-    if (Hu3DMotionEndCheck(modelId)) {
-        return TRUE;
-    } else {
-        return FALSE;
-    }
-}
-
-void fn_1_1B84(OMOBJ *obj)
-{
-    fn_1_165C(obj);
-    fn_1_1720();
-    fn_1_1884(obj);
-    fn_1_19B4(obj);
-    obj->objFunc = fn_1_1F6C;
-}
-
-void fn_1_1F6C(OMOBJ *obj)
-{
-    M657STAGEWORK *work = obj->data;
-
-    switch (work->state) {
-        case 0:
-            work->state++;
-            break;
-        case 1:
-            work->state++;
-            break;
-        case 2:
-            if (MgSeqModeGet() == 3) {
-                work->state++;
-                HuAudFXPlayPan(0x827, 0x30);
-                HuAudFXPlayPan(0x828, 0x50);
-            }
-            break;
-        case 3:
-            break;
-    }
-}
-
-void fn_1_2018(OMOBJMAN *objman)
-{
-    OMOBJ *obj = NULL;
-    M657PLAYERWORK *work = NULL;
-    s32 i = 0;
-    s32 grpNo = 0;
-    M657SHADOW *shadow = &lbl_1_data_134;
-
-    Hu3DShadowMultiCreate(shadow->fov, shadow->near, shadow->far, 3);
-    Hu3DShadowMultiPosSet(&shadow->pos, &shadow->up, &shadow->target, 3);
-    Hu3DShadowMultiTPLvlSet(shadow->tpLvl, 3);
-    Hu3DShadowMultiSizeSet(shadow->size, 3);
-    Hu3DShadowMultiColSet(shadow->color.r, shadow->color.g, shadow->color.b, 3);
-    for (i = 0; i < 4; i++) {
-        grpNo = GwPlayerConf[i].grpNo;
-        if (grpNo == 0 || grpNo == 1) {
-            obj = lbl_1_bss_30[grpNo] = omAddObjEx(objman, 110, 6, 10, -1, fn_1_31CC);
-            work = HuMemDirectMallocNum(HEAP_HEAP, sizeof(M657PLAYERWORK), HU_MEMNUM_OVL);
-            obj->data = work;
-            memset(work, 0, sizeof(M657PLAYERWORK));
-            work->playerNo = i;
-            work->grpNo = grpNo;
-            work->unk4C = -1;
-            work->type = GwPlayerConf[i].type;
-            work->comDif = -1;
-            if (work->type != 0) {
-                work->comDif = GwPlayerConf[i].comDif;
-            }
-        }
-    }
-}
-
-void fn_1_21A8(void)
-{
-    CharModelKill(-1);
-}
-
-void fn_1_21CC(OMOBJ *obj)
-{
-    M657PLAYERWORK *data = obj->data;
-    M657PLAYERWORK *work = data;
-    M657SHADOW *shadow = &lbl_1_data_134;
-    u16 cameraBit[2] = { 1, 2 };
-    s32 grpNo;
-    s16 charNo;
-    HU3D_MODELID modelId;
-    s16 i;
-
-    grpNo = GwPlayerConf[work->playerNo].grpNo;
-    work->cameraBit = cameraBit[work->grpNo];
-    OSReport("grp : %d ( %d )\n", work->playerNo, work->cameraBit);
-    work->charNo = charNo = GwPlayerConf[work->playerNo].charNo;
-    work->unk30 = 0;
-    work->unk40 = 0;
-    modelId = obj->mdlId[0] = CharModelCreate(charNo, 2);
-    for (i = 0; i < 10; i++) {
-        obj->mtnId[i] = CharMotionCreate(charNo, lbl_1_data_100[i]);
-    }
-    Hu3DModelCameraSet(modelId, work->cameraBit);
-    Hu3DModelAttrSet(modelId, HU3D_MOTATTR_LOOP);
-    Hu3DModelLayerSet(modelId, 4);
-    Hu3DModelShadowSet(modelId);
-    CharMotionDataClose(charNo);
-    fn_1_2840(obj, 0);
-    data->padNo = GwPlayerConf[work->playerNo].padNo;
-    data->unk54 = data->unk58 = 0.0f;
-    work->pos.x = work->pos.y = work->pos.z = 0.0f;
-    work->rot.x = work->rot.y = work->rot.z = 0.0f;
-    work->pos.x = work->pos.z = 0.0f;
-    work->pos.y = 2573.0f;
-    omSetTra(obj, work->pos.x, work->pos.y, work->pos.z);
-    omSetRot(obj, work->rot.x, work->rot.y, work->rot.z);
-}
-
-void fn_1_23F4(OMOBJ *obj)
-{
-    M657PLAYERWORK *work = obj->data;
-    s16 i;
-    HU3D_MODELID modelId;
-    HU3D_MOTIONID motId;
-    char *hookName;
-    HU3D_MODELID rocketL;
-    HU3D_MODELID rocketR;
-    HU3D_MODELID rocketC;
-
-    hookName = NULL;
-    i = 0;
-    modelId = obj->mdlId[1] = Hu3DModelCreateData(DATANUM(DATA_m657, 0x09));
-    for (i = 0; i < 3; i++) {
-        motId = obj->mtnId[i + 3] = Hu3DJointMotionData(modelId, lbl_1_data_128[i]);
-        lbl_1_data_172[i] = motId;
-    }
-    Hu3DModelShadowSet(modelId);
-    Hu3DMotionSet(modelId, motId);
-    Hu3DMotionSpeedSet(modelId, 1.0f);
-    Hu3DModelAttrSet(modelId, HU3D_MOTATTR_LOOP);
-    Hu3DModelLayerSet(modelId, 7);
-    hookName = CharModelItemHookGet(work->charNo, 2, 4);
-    Hu3DModelHookSet(obj->mdlId[0], hookName, modelId);
-    rocketL = obj->mdlId[2] = Hu3DModelCreateData(DATANUM(DATA_m657, 0x0D));
-    Hu3DMotionSpeedSet(rocketL, 1.0f);
-    Hu3DModelAttrSet(rocketL, HU3D_MOTATTR_LOOP);
-    Hu3DModelAttrSet(rocketL, HU3D_ATTR_DISPOFF);
-    Hu3DModelLayerSet(rocketL, 7);
-    Hu3DModelHookSet(modelId, "rocket00-L_itemhook", rocketL);
-    rocketR = obj->mdlId[3] = Hu3DModelCreateData(DATANUM(DATA_m657, 0x0D));
-    Hu3DMotionSpeedSet(rocketR, 1.0f);
-    Hu3DModelAttrSet(rocketR, HU3D_MOTATTR_LOOP);
-    Hu3DModelAttrSet(rocketR, HU3D_ATTR_DISPOFF);
-    Hu3DModelLayerSet(rocketR, 7);
-    Hu3DModelHookSet(modelId, "rocket00-R_itemhook", rocketR);
-    rocketC = obj->mdlId[4] = Hu3DModelCreateData(DATANUM(DATA_m657, 0x0E));
-    Hu3DMotionSpeedSet(rocketC, 1.0f);
-    Hu3DModelAttrSet(rocketC, HU3D_MOTATTR_LOOP);
-    Hu3DModelAttrSet(rocketC, HU3D_ATTR_DISPOFF);
-    Hu3DModelLayerSet(rocketC, 7);
-    Hu3DModelHookSet(modelId, "rocket-Cs_itemhook", rocketC);
-}
-
-void fn_1_2694(OMOBJ *obj, s32 flag)
-{
-    HU3D_MODELID rocketL = obj->mdlId[2];
-    HU3D_MODELID rocketR = obj->mdlId[3];
-    HU3D_MODELID rocketC = obj->mdlId[4];
-
-    if (flag) {
-        Hu3DModelAttrSet(rocketL, HU3D_ATTR_DISPOFF);
-        Hu3DModelAttrSet(rocketR, HU3D_ATTR_DISPOFF);
-        Hu3DModelAttrReset(rocketC, HU3D_ATTR_DISPOFF);
-    } else {
-        Hu3DModelAttrSet(rocketL, HU3D_ATTR_DISPOFF);
-        Hu3DModelAttrSet(rocketR, HU3D_ATTR_DISPOFF);
-        Hu3DModelAttrSet(rocketC, HU3D_ATTR_DISPOFF);
-    }
-}
-
-void fn_1_2748(OMOBJ *obj)
-{
-    M657PLAYERWORK *data = obj->data;
-    M657PLAYERWORK *work = data;
-    HU3D_MODELID modelId;
-    HU3D_MOTIONID motId;
-
-    modelId = obj->mdlId[5] = Hu3DModelCreateData(DATANUM(DATA_m657, 0x04));
-    motId = obj->mtnId[9] = Hu3DJointMotionData(modelId, DATANUM(DATA_m657, 0x05));
-    Hu3DMotionSet(modelId, motId);
-    Hu3DMotionSpeedSet(modelId, 0.0f);
-    Hu3DModelLayerSet(modelId, 1);
-    Hu3DModelPosSet(modelId, 0.0f, 0.0f, 0.0f);
-    Hu3DModelShadowMapSet(modelId);
-    Hu3DModelCameraSet(modelId, work->cameraBit);
-}
-
-void fn_1_2840(OMOBJ *obj, s16 motNo)
-{
-    M657PLAYERWORK *work = obj->data;
-    s16 charNo = work->charNo;
-    HU3D_MODELID modelId = obj->mdlId[0];
-    u32 attr = 0;
-
-    if (lbl_1_data_D8[motNo]) {
-        attr = HU3D_MOTATTR_LOOP;
-    }
-    if (work->motNo != motNo) {
-        CharMotionShiftSet(charNo, obj->mtnId[motNo], 15.0f, 16.0f, attr);
-    } else {
-        CharMotionSet(charNo, obj->mtnId[motNo]);
-    }
-    switch (motNo) {
-        case 0:
-            Hu3DModelAttrSet(modelId, HU3D_MOTATTR_LOOP);
-            break;
-        default:
-            Hu3DModelAttrReset(modelId, HU3D_MOTATTR_LOOP);
-            break;
-    }
-    work->motNo = motNo;
-}
-
-/* @@PART2@@ */
-/* @@END@@ */
