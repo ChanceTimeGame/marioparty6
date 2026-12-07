@@ -507,9 +507,10 @@ void fn_1_61C(M658_MAIN *work)
 
 int fn_1_730(M658_PLAYER *work)
 {
-    if (lbl_1_bss_38 != NULL) {
-        return lbl_1_bss_38->team[work->playerNo];
+    if (lbl_1_bss_38 == NULL) {
+        return;
     }
+    return lbl_1_bss_38->team[work->playerNo];
 }
 
 void fn_1_768(void)
