@@ -7,8 +7,9 @@ extern const VoidFunc _ctors[];
 extern const VoidFunc _dtors[];
 
 /* CodeWarrior emits .bss in reverse definition order. 0x3C - 0x64 are part 2's (types to be confirmed by it). */
-void *lbl_1_bss_60;
-void *lbl_1_bss_58[2];
+OMOBJ *lbl_1_bss_60;
+s32 lbl_1_bss_5C;
+OMOBJ *lbl_1_bss_58;
 OMOBJ *lbl_1_bss_54;
 s32 lbl_1_bss_50;
 OMOBJ *lbl_1_bss_4C;
