@@ -7,10 +7,37 @@ Sections:
 	.bss        type:bss align:8
 
 REL/m659Dll/m659.c:
-	.text       start:0x00000000 end:0x00006744
-	.rodata     start:0x00000000 end:0x00000298
-	.data       start:0x00000000 end:0x00000258
-	.bss        start:0x00000000 end:0x00000064
+	.text       start:0x00000000 end:0x00001454
+	.rodata     start:0x00000000 end:0x000000C8
+	.data       start:0x00000000 end:0x00000070
+	.bss        start:0x00000000 end:0x00000028
+
+REL/m659Dll/player.c:
+	.text       start:0x00001454 end:0x0000329C
+	.rodata     start:0x000000C8 end:0x00000150
+	.data       start:0x00000070 end:0x00000178
+	.bss        start:0x00000028 end:0x00000050
+
+REL/m659Dll/stage.c:
+	.text       start:0x0000329C end:0x000041F4
+	.rodata     start:0x00000150 end:0x00000200
+	.data       start:0x00000178 end:0x000001D8
+
+REL/m659Dll/coll.c:
+	.text       start:0x000041F4 end:0x00004E68
+	.rodata     start:0x00000200 end:0x00000228
+	.bss        start:0x00000050 end:0x00000058
+
+REL/m659Dll/ship.c:
+	.text       start:0x00004E68 end:0x00005944
+	.rodata     start:0x00000228 end:0x00000258
+	.bss        start:0x00000058 end:0x00000060
+
+REL/m659Dll/com.c:
+	.text       start:0x00005944 end:0x00006744
+	.rodata     start:0x00000258 end:0x00000298
+	.data       start:0x000001D8 end:0x00000258
+	.bss        start:0x00000060 end:0x00000064
 
 REL/runtime.c:
 	.text       start:0x00006744 end:0x00007188
