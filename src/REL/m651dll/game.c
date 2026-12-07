@@ -3,6 +3,8 @@
 #include "game/hsfex.h"
 #include "game/data.h"
 #include "game/memory.h"
+#include "game/pad.h"
+#include "game/charman.h"
 
 #include "datadir_enum.h"
 
@@ -45,7 +47,8 @@ typedef struct M651Player_s {
     s32 unk2C; /* 0x2C */
     HU3D_MODELID markMdlId; /* 0x30 */
     HU3D_MOTIONID markMotId; /* 0x32 */
-    u8 unk34[0x64 - 0x34];
+    u8 unk34[0x58 - 0x34];
+    HuVecF dir; /* 0x58 */
     float unk64; /* 0x64 */
     s32 type; /* 0x68 */
     s16 comDif; /* 0x6C */
@@ -319,13 +322,14 @@ void fn_1_13D8(void)
             lbl_1_bss_A8[grpNo].unk64 = 0.0f;
             lbl_1_bss_A8[grpNo].type = GwPlayerConf[i].type;
             lbl_1_bss_A8[grpNo].comDif = GwPlayerConf[i].comDif;
-            lbl_1_bss_A8[grpNo].unk6E = (rand8() % 2) + (lbl_1_data_88[lbl_1_bss_A8[grpNo].comDif] - 1);
+            lbl_1_bss_A8[grpNo].unk6E = (rand8() % 2) - 1 + lbl_1_data_88[lbl_1_bss_A8[grpNo].comDif];
             lbl_1_bss_A8[grpNo].unk70 = -1;
         }
     }
 }
 
 void fn_1_192C(OMOBJ *obj);
+void fn_1_2034(OMOBJ *obj);
 
 void fn_1_18EC(OMOBJ *obj);
 
@@ -338,5 +342,97 @@ void fn_1_18EC(OMOBJ *obj)
 {
     if (MgSeqModeGet() == 5) {
         obj->objFunc = fn_1_192C;
+    }
+}
+
+void fn_1_192C(OMOBJ *obj)
+{
+    M651_PLAYER *player;
+    s32 jumpF;
+
+    player = obj->data;
+    jumpF = 0;
+    if (player->type != 0) {
+        player->unk6E--;
+        if (player->unk6E == 0) {
+            player->unk6E = (rand8() % 2) - 1 + lbl_1_data_88[player->comDif];
+            jumpF = 1;
+        }
+    }
+    else if (HuPadBtnDown[player->padNo] & PAD_BUTTON_A) {
+        jumpF = 1;
+    }
+    if (jumpF == 1) {
+        player->unk2C = 1;
+        player->pos.z += 20.0f;
+        if (player->pos.z < 1700.0f) {
+            player->pos.z += 20.0f;
+        }
+        player->unk20 += 6;
+        if (player->unk20 > 30) {
+            player->unk20 = 30;
+        }
+    }
+    if (player->unk20 > 0) {
+        player->unk20--;
+        Hu3DMotionSpeedSet(player->mdlId, 1.8f);
+    }
+    else {
+        Hu3DMotionSpeedSet(player->mdlId, 1.0f);
+    }
+    player->pos.z -= lbl_1_data_98;
+    if (player->pos.z > 2300.0f) {
+        player->pos.z = 2300.0f;
+    }
+    if (player->pos.z < 1700.0f) {
+        if (player->unk70 == -1) {
+            player->unk70 = CharFXPlay(player->charNo, 0x245);
+        }
+        if (player->motId[2] != Hu3DMotionIDGet(player->mdlId) && Hu3DMotionShiftIDGet(player->mdlId) == HU3D_MOTIONID_NONE) {
+            Hu3DMotionShiftSet(player->mdlId, player->motId[2], 0.0f, 30.0f, HU3D_MOTATTR_LOOP);
+        }
+        if (Hu3DMotionShiftIDGet(player->mdlId) != HU3D_MOTIONID_NONE) {
+            player->pos.y -= 2.7f;
+            if (player->pos.y < -81.0f) {
+                player->pos.y = -81.0f;
+            }
+        }
+    }
+    if (player->pos.z > 1700.0f) {
+        if (player->motId[1] != Hu3DMotionIDGet(player->mdlId) && Hu3DMotionShiftIDGet(player->mdlId) == HU3D_MOTIONID_NONE) {
+            Hu3DMotionShiftSet(player->mdlId, player->motId[1], 0.0f, 30.0f, HU3D_MOTATTR_LOOP);
+        }
+        if (Hu3DMotionShiftIDGet(player->mdlId) != HU3D_MOTIONID_NONE) {
+            player->pos.y += 2.7f;
+            if (player->pos.y > 0.0f) {
+                player->pos.y = 0.0f;
+            }
+        }
+    }
+    Hu3DModelPosSetV(player->mdlId, &player->pos);
+    if (player->pos.z < 1000.0f && player->unk28 != 1) {
+        player->unk24 = 1;
+    }
+    if (player->unk28 == 1) {
+        if (player->unk24 == 1) {
+            char *hookName[2] = { "P1", "P2" };
+            Hu3DModelPosSet(player->mdlId, 0.0f, player->pos.y, 0.0f);
+            Hu3DModelHookSet(player->markMdlId, hookName[player->grpNo], player->mdlId);
+            Hu3DModelAttrReset(player->markMdlId, HU3D_MOTATTR_PAUSE);
+            fn_1_B0(player->playerNo);
+            CharFXPlay(player->charNo, 0x240);
+            omVibrate(player->playerNo, 20, 20, 0);
+        }
+        else {
+            HuVecF goal = lbl_1_data_9C;
+            HuVecF pos = player->pos;
+            PSVECSubtract(&goal, &pos, &player->dir);
+            lbl_1_bss_10 = PSVECMag(&player->dir) / 120.0f;
+            OSReport("winner speed %f\n", lbl_1_bss_10);
+            PSVECNormalize(&player->dir, &player->dir);
+            Hu3DMotionSpeedSet(player->mdlId, 0.8f);
+            Hu3DMotionShiftSet(player->mdlId, player->motId[1], 0.0f, 60.0f, HU3D_MOTATTR_LOOP);
+        }
+        obj->objFunc = fn_1_2034;
     }
 }
