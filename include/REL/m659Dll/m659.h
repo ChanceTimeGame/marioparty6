@@ -59,25 +59,45 @@ typedef struct M659Ship_s {
     float angle; /* 0x50 bobbing */
 } M659SHIP; /* size 0x54 */
 
-/* Collision entry registered with fn_1_4CA4 (M659PLAYERWORK.coll). */
+/* Collision entry registered with fn_1_4CA4 (M659PLAYERWORK.coll, M659PART.coll). */
 typedef struct M659Coll_s M659COLL;
-typedef s32 (*M659COLL_HOOK)(M659COLL *coll);
+typedef s32 (*M659COLL_HOOK)(M659COLL *coll, M659COLL *other);
 struct M659Coll_s {
-    s32 active; /* 0x00 */
-    s32 group; /* 0x04 */
-    s32 unk8; /* 0x08 */
+    u32 active; /* 0x00 bit 0: collides */
+    u32 group; /* 0x04 mask: two entries collide when their groups share a bit */
+    u32 pushF; /* 0x08 a hit pushes unk24 (velocity) too */
     s32 unkC; /* 0x0C */
-    s32 unk10; /* 0x10 */
+    s32 unk10; /* 0x10 shape, 0 circle (XZ) */
     OMOBJ *obj; /* 0x14 */
-    s32 unk18; /* 0x18 */
-    M659COLL_HOOK hook; /* 0x1C */
+    void (*func)(OMOBJ *obj); /* 0x18 called each frame with obj */
+    M659COLL_HOOK hook; /* 0x1C called on a hit (unless lbl_1_bss_50) */
     HuVecF *pos; /* 0x20 */
-    HuVecF *unk24; /* 0x24 */
-    HuVecF unk28; /* 0x28 */
+    HuVecF *unk24; /* 0x24 velocity */
+    HuVecF unk28; /* 0x28 position restored when pos goes NaN */
     float radius; /* 0x34 */
-    float unk38; /* 0x38 */
-    u8 unk3C[0x4]; /* 0x3C */
-}; /* size 0x40 */
+    float unk38; /* 0x38 push weight */
+}; /* size 0x3C */
+
+/* COM route step, one per course row (fn_1_5E9C). */
+typedef struct M659ComStep_s {
+    HuVecF pos; /* 0x00 */
+    s16 lane; /* 0x0C */
+    double dist; /* 0x10 */
+    s16 wait; /* 0x18 frames before steering */
+} M659COMSTEP; /* size 0x20 */
+
+/* COM state (M659PLAYERWORK.com, at 0xA0). */
+typedef struct M659PlayerCom_s {
+    s32 type; /* 0x00 GwPlayerConf type (0 = player) */
+    s16 comDif; /* 0x04 */
+    s16 unkA6; /* 0x06 */
+    s32 comInputF; /* 0x08 */
+    s32 unkAC; /* 0x0C fn_1_5E08 step */
+    s32 unkB0; /* 0x10 */
+    s16 comInput; /* 0x14 */
+    s16 rowNo; /* 0x16 course row the route was last read for */
+    M659COMSTEP step[22]; /* 0x18 */
+} M659PLAYERCOM; /* size 0x2D8 */
 
 /* Player object work (lbl_1_bss_2C[grp]->data). */
 typedef struct M659PlayerWork_s {
@@ -100,15 +120,9 @@ typedef struct M659PlayerWork_s {
     float unk90; /* 0x90 */
     float unk94; /* 0x94 */
     u8 unk98[0x8]; /* 0x98 */
-    s32 type; /* 0xA0 GwPlayerConf type (0 = player) */
-    s16 comDif; /* 0xA4 */
-    s16 unkA6; /* 0xA6 */
-    s32 comInputF; /* 0xA8 */
-    s32 unkAC; /* 0xAC */
-    s32 unkB0; /* 0xB0 */
-    s16 comInput; /* 0xB4 */
-    u8 unkB6[0x2C2]; /* 0xB6 */
+    M659PLAYERCOM com; /* 0xA0 */
     M659COLL coll; /* 0x378 */
+    u8 unk3B4[0x4]; /* 0x3B4 */
 } M659PLAYERWORK; /* size 0x3B8 */
 
 /* lbl_1_bss_4C->data (fn_1_329C). */
@@ -163,7 +177,7 @@ s32 fn_1_2384(s16 grpNo);
 void fn_1_23F0(OMOBJ *obj);
 void fn_1_24C0(OMOBJ *obj);
 s32 fn_1_2518(OMOBJ *obj);
-s32 fn_1_2578(M659COLL *coll);
+s32 fn_1_2578(M659COLL *coll, M659COLL *other);
 void fn_1_2648(OMOBJ *obj);
 void fn_1_29B0(OMOBJ *obj);
 void fn_1_2D0C(OMOBJ *obj);

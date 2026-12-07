@@ -359,10 +359,10 @@ void fn_1_1454(OMOBJMAN *objman)
             work->playerNo = i;
             work->grpNo = grpNo;
             work->seNo = -1;
-            work->type = GwPlayerConf[i].type;
-            work->comDif = -1;
-            if (work->type != 0) {
-                work->comDif = GwPlayerConf[i].comDif;
+            work->com.type = GwPlayerConf[i].type;
+            work->com.comDif = -1;
+            if (work->com.type != 0) {
+                work->com.comDif = GwPlayerConf[i].comDif;
             }
         }
     }
@@ -542,11 +542,11 @@ void fn_1_1AF4(OMOBJ *obj)
     coll = &work2->coll;
     coll->active = 1;
     coll->group = group[work->grpNo];
-    coll->unk8 = 0;
+    coll->pushF = 0;
     coll->unkC = 0;
     coll->unk10 = 0;
     coll->obj = obj;
-    coll->unk18 = 0;
+    coll->func = NULL;
     coll->hook = fn_1_2578;
     coll->pos = &ship->target;
     coll->unk24 = &ship->unk44;
@@ -595,19 +595,19 @@ void fn_1_1E80(OMOBJ *obj)
                 ship->input = -1;
                 ship->state = 0;
                 ship->moveF = 0;
-                if (work->type) {
-                    work->comInputF = 0;
-                    work->unkAC = 0;
+                if (work->com.type) {
+                    work->com.comInputF = 0;
+                    work->com.unkAC = 0;
                 }
                 break;
         }
     } else {
-        if (work->type) {
-            if (work->comInputF) {
-                ship->input = work->comInput;
-                work->comInput = -1;
+        if (work->com.type) {
+            if (work->com.comInputF) {
+                ship->input = work->com.comInput;
+                work->com.comInput = -1;
             } else {
-                work->comInput = -1;
+                work->com.comInput = -1;
                 ship->input = -1;
             }
         } else {
@@ -734,7 +734,7 @@ s32 fn_1_2518(OMOBJ *obj)
     }
 }
 
-s32 fn_1_2578(M659COLL *coll)
+s32 fn_1_2578(M659COLL *coll, M659COLL *other)
 {
     OMOBJ *obj = coll->obj;
     M659PLAYERWORK *work = obj->data;
