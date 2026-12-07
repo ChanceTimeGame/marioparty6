@@ -865,7 +865,12 @@ config.libs = [
     Rel(
         "m657Dll",
         objects={
-            Object(NonMatching, "REL/m657Dll/m657.c"),
+            Object(Matching, "REL/m657Dll/m657.c"),
+            Object(Matching, "REL/m657Dll/stage.c"),
+            Object(Matching, "REL/m657Dll/player.c"),
+            Object(Matching, "REL/m657Dll/score.c"),
+            Object(Matching, "REL/m657Dll/com.c"),
+            Object(Matching, "REL/m657Dll/esp.c"),
         },
     ),
     Rel(
