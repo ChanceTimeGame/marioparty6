@@ -543,7 +543,7 @@ void fn_1_1AF4(OMOBJ *obj)
     coll = &work2->coll;
     coll->active = 1;
     coll->group = group[work->grpNo];
-    coll->pushF = 0;
+    coll->unk8 = 0;
     coll->unkC = 0;
     coll->unk10 = 0;
     coll->obj = obj;

@@ -65,7 +65,7 @@ typedef s32 (*M659COLL_HOOK)(M659COLL *coll, M659COLL *other);
 struct M659Coll_s {
     u32 active; /* 0x00 bit 0: collides */
     u32 group; /* 0x04 mask: two entries collide when their groups share a bit */
-    u32 pushF; /* 0x08 a hit pushes unk24 (velocity) too */
+    u32 unk8; /* 0x08 a hit pushes unk24 (velocity) too */
     s32 unkC; /* 0x0C */
     s32 unk10; /* 0x10 shape, 0 circle (XZ) */
     OMOBJ *obj; /* 0x14 */
@@ -185,10 +185,12 @@ void fn_1_2FE0(OMOBJ *obj);
 void fn_1_329C(OMOBJMAN *objman);
 void fn_1_3324(void);
 
-/* part 2 (called from part 1) */
+/* part 2 (called from part 1 or another part 2 file) */
 void fn_1_3328(void);
+s16 fn_1_33B0(void);
 void fn_1_39A8(OMOBJ *obj);
 void fn_1_41F4(OMOBJMAN *objman);
+double fn_1_4ABC(HuVecF a, HuVecF b);
 s32 fn_1_4CA4(M659COLL *coll);
 void fn_1_4E68(OMOBJMAN *objman);
 void fn_1_57BC(void);
