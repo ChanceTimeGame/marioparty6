@@ -59,7 +59,8 @@ typedef struct M651Player_s {
     s32 unk2C; /* 0x2C */
     HU3D_MODELID markMdlId; /* 0x30 */
     HU3D_MOTIONID markMotId; /* 0x32 */
-    u8 unk34[0x4C - 0x34];
+    HuVecF startPos; /* 0x34 */
+    HuVecF endPos; /* 0x40 */
     HuVecF unk4C; /* 0x4C */
     HuVecF dir; /* 0x58 */
     float unk64; /* 0x64 */
@@ -757,4 +758,64 @@ void fn_1_2D8C(OMOBJ *obj)
         Hu3DModelAttrReset(lbl_1_bss_64.unk3C, HU3D_MOTATTR_LOOP);
         Hu3DModelAttrSet(lbl_1_bss_64.cliffMdlId, HU3D_ATTR_DISPOFF);
     }
+}
+
+void fn_1_35D8(OMOBJ *obj)
+{
+    M651_PLAYER *player;
+
+    player = obj->data;
+}
+
+void fn_1_35EC(M651_PLAYER *player, float startY, float endY, float startX, float endX)
+{
+    player->startPos.x = startX;
+    player->startPos.y = startY;
+    player->startPos.z = 1000.0f;
+    player->endPos.x = endX;
+    player->endPos.y = endY;
+    player->endPos.z = 1000.0f;
+    player->unk4C = player->startPos;
+    PSVECSubtract(&player->endPos, &player->startPos, &player->dir);
+    PSVECNormalize(&player->dir, &player->dir);
+    Hu3DModelAttrReset(player->mdlId, HU3D_MOTATTR_LOOP);
+    CharMotionSet(player->charNo, player->motId[0]);
+    if (startX < endX) {
+        player->unk64 = -90.0f;
+    }
+    else {
+        player->unk64 = 90.0f;
+    }
+}
+
+void fn_1_36F8(void)
+{
+    if (lbl_1_bss_A8[0].unk24 == 1 && lbl_1_bss_A8[1].unk24 == 1) {
+        s32 no = rand8() % 2;
+        s32 side = rand8() % 2;
+        float posY[2] = { 250.0f, -250.0f };
+        fn_1_35EC(&lbl_1_bss_A8[no], posY[side], posY[1 - side], -1600.0f, 1600.0f);
+        fn_1_35EC(&lbl_1_bss_A8[1 - no], posY[side], posY[1 - side], 1600.0f, -1600.0f);
+    }
+    else {
+        s32 winNo = (lbl_1_bss_A8[0].unk24 == 1) ? 1 : 0;
+        Hu3DModelAttrSet(lbl_1_bss_A8[winNo].mdlId, HU3D_MOTATTR_PAUSE);
+        CharMotionShiftSet(lbl_1_bss_A8[winNo].charNo, lbl_1_bss_A8[winNo].motId[3], 0.0f, 15.0f, 0);
+        {
+            s32 sideX = rand8() % 2;
+            s32 sideY = rand8() % 2;
+            float posY[2] = { 250.0f, -250.0f };
+            float posX[2] = { -1600.0f, 1600.0f };
+            fn_1_35EC(&lbl_1_bss_A8[1 - winNo], posY[sideY], posY[1 - sideY], posX[sideX], posX[1 - sideX]);
+        }
+    }
+}
+
+void fn_1_3F30(void)
+{
+    fn_1_1344();
+    fn_1_1220();
+    fn_1_13D8();
+    fn_1_25B0();
+    fn_1_D28();
 }
