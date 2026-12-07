@@ -5,3 +5,13 @@ Sections:
 	.rodata     type:rodata align:32
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/m658dll/m658.c:
+	.text       start:0x00000000 end:0x00007554
+	.rodata     start:0x00000000 end:0x000001C8
+	.data       start:0x00000000 end:0x00000974
+	.bss        start:0x00000000 end:0x0000003C
+
+REL/runtime.c:
+	.text       start:0x00007554 end:0x00007F98
+	.rodata     start:0x000001C8 end:0x000001E0
