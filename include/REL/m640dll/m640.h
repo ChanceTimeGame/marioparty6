@@ -108,7 +108,7 @@ void fn_1_86C(void);
 void fn_1_8D4(void);
 s32 fn_1_BEC(void);
 s16 fn_1_EC8(void);
-s16 fn_1_112C(s32 time);
+s16 fn_1_112C(s16 time);
 void fn_1_15C8(void);
 s32 fn_1_1C48(s16 time);
 void fn_1_26B8(s16 playerNo, s16 motNo);

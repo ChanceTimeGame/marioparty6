@@ -131,8 +131,8 @@ void fn_1_26C(s16 mode, s16 frameNo) { }
 
 void fn_1_270(s16 frameNo)
 {
-    u16 camBit[2] = { 1, 2 };
     s16 camTime[4] = { 40, 80, 120, 160 };
+    u16 camBit[2] = { 1, 2 };
     OM_CAMERA_VIEW view;
     s32 i;
     s32 j;
@@ -192,8 +192,8 @@ void fn_1_270(s16 frameNo)
 void fn_1_60C(void)
 {
     s32 i;
-    s16 playerNo1;
-    s16 playerNo2;
+    s32 playerNo1;
+    s32 playerNo2;
 
     switch (lbl_1_bss_4E8.mode) {
         case 0:
@@ -222,7 +222,7 @@ void fn_1_60C(void)
             }
             break;
         case 2:
-            if (fn_1_1C48(lbl_1_bss_4E8.time++)) {
+            if (fn_1_1C48((s32)lbl_1_bss_4E8.time++)) {
                 lbl_1_bss_4E8.mode++;
             }
             break;
@@ -339,49 +339,51 @@ s16 fn_1_EC8(void)
     return FALSE;
 }
 
-s16 fn_1_112C(s32 time)
+s16 fn_1_112C(s16 time)
 {
-    u16 camBit[2] = { 1, 2 };
-    float vpY;
-    float vpH;
     float split;
     float ofs;
     float aspect;
     s32 i;
 
-    if (60.0f == (s16)time) {
+    if (60.0f == time) {
         Hu3DMotionSpeedSet(lbl_1_bss_4FC[0].model6, 1.0f);
         Hu3DMotionSpeedSet(lbl_1_bss_4FC[1].model6, 1.0f);
         Hu3DMotionSpeedSet(lbl_1_bss_4FC[0].model8, 1.0f);
         Hu3DMotionSpeedSet(lbl_1_bss_4FC[1].model8, 1.0f);
     }
     lbl_1_bss_4E8.camTime += 4.0f;
-    split = 480.0f - 4.0f * (s16)time;
-    ofs = (40.0f * (s16)time) / 60.0f;
-    for (i = 0; i < 2; i++) {
-        CenterM[i].y -= 1.0f / 3.0f;
-        CenterM[i].z += 5.0f / 3.0f;
-        CRotM[i].x -= 1.0f / 60.0f;
-        CZoomM[i] += 10.0f / 3.0f;
-    }
-    for (i = 0; i < 2; i++) {
-        switch (i) {
-            case 0:
-                vpY = 0.0f;
-                vpH = split + ofs;
-                Hu3DCameraScissorSet(camBit[i], 0, 0, 640, split - 2.0f);
-                aspect = 576.0 / (1.0f + split);
-                Hu3DCameraPerspectiveSet(camBit[i], 20.0f, 60.0f, 25000.0f, aspect);
-                break;
-            case 1:
-                vpY = split - ofs;
-                vpH = (480.0f - split) + ofs;
-                Hu3DCameraScissorSet(camBit[i], 0, 2.0f + split, 640, (480.0f - split) - 2.0f);
-                aspect = 2.4f;
-                Hu3DCameraPerspectiveSet(camBit[i], 20.0f, 60.0f, 25000.0f, aspect);
-                break;
+    {
+        u16 camBit[2] = { 1, 2 };
+        float vp[2];
+
+        split = 480.0f - 4.0f * time;
+        ofs = (40.0f * time) / 60.0f;
+        for (i = 0; i < 2; i++) {
+            CenterM[i].y -= 1.0f / 3.0f;
+            CenterM[i].z += 5.0f / 3.0f;
+            CRotM[i].x -= 1.0f / 60.0f;
+            CZoomM[i] += 10.0f / 3.0f;
         }
-        Hu3DCameraViewportSet(camBit[i], 0.0f, vpY, 640.0f, vpH, 0.0f, 1.0f);
+        for (i = 0; i < 2; i++) {
+            switch (i) {
+                case 0:
+                    vp[0] = 0.0f;
+                    vp[1] = split + ofs;
+                    Hu3DCameraScissorSet(camBit[i], 0, 0, 640, split - 2.0f);
+                    aspect = 576.0 / (1.0f + split);
+                    Hu3DCameraPerspectiveSet(camBit[i], 20.0f, 60.0f, 25000.0f, aspect);
+                    break;
+                case 1:
+                    vp[0] = split - ofs;
+                    vp[1] = (480.0f - split) + ofs;
+                    Hu3DCameraScissorSet(camBit[i], 0, 2.0f + split, 640, (480.0f - split) - 2.0f);
+                    aspect = 2.4f;
+                    Hu3DCameraPerspectiveSet(camBit[i], 20.0f, 60.0f, 25000.0f, aspect);
+                    break;
+            }
+            Hu3DCameraViewportSet(camBit[i], 0.0f, vp[0], 640.0f, vp[1], 0.0f, 1.0f);
+        }
     }
     if (lbl_1_bss_4E8.camTime > 240.0f) {
         return TRUE;
@@ -392,10 +394,10 @@ s16 fn_1_112C(s32 time)
 void fn_1_15C8(void)
 {
     u16 camBit[2] = { 1, 2 };
-    char *hookName[4] = { "itemhook_fx0", "itemhook_fx1", "itemhook_fx2", "itemhook_fx3" };
-    HuVecF up;
-    HuVecF target;
     HuVecF pos;
+    HuVecF target;
+    HuVecF up;
+    char *hookName[4] = { "itemhook_fx0", "itemhook_fx1", "itemhook_fx2", "itemhook_fx3" };
     HU3D_MODELID modelId;
     s32 i;
     s32 j;
@@ -519,8 +521,7 @@ s32 fn_1_1C48(s16 time)
     }
     if (time < 60) {
         u16 camBit2[2] = { 1, 2 };
-        float vpY;
-        float vpH;
+        float vp[2];
 
         base = 4.0f * (60 - time);
         if (lbl_1_bss_4E8.winTeam != 0) {
@@ -532,14 +533,14 @@ s32 fn_1_1C48(s16 time)
         for (cam = 0; cam < 2; cam++) {
             switch (cam) {
                 case 0:
-                    vpY = 0.0f;
-                    vpH = split + ofs;
+                    vp[0] = 0.0f;
+                    vp[1] = split + ofs;
                     Hu3DCameraScissorSet(camBit2[cam], 0, 0, 640, split - 2.0f);
                     aspect = 576.0 / (1.0f + split);
                     break;
                 case 1:
-                    vpY = split - ofs;
-                    vpH = (480.0f - split) + ofs;
+                    vp[0] = split - ofs;
+                    vp[1] = (480.0f - split) + ofs;
                     Hu3DCameraScissorSet(camBit2[cam], 0, 2.0f + split, 640, (480.0f - split) - 2.0f);
                     aspect = 576.0 / (1.0f + (480.0f - split));
                     break;
@@ -547,7 +548,7 @@ s32 fn_1_1C48(s16 time)
             if (cam == lbl_1_bss_4E8.winTeam) {
                 Hu3DCameraPerspectiveSet(camBit2[cam], 20.0f, 60.0f, 25000.0f, aspect);
             }
-            Hu3DCameraViewportSet(camBit2[cam], 0.0f, vpY, 640.0f, vpH, 0.0f, 1.0f);
+            Hu3DCameraViewportSet(camBit2[cam], 0.0f, vp[0], 640.0f, vp[1], 0.0f, 1.0f);
         }
     }
     if (lbl_1_bss_4E8.jackpotF) {
@@ -639,8 +640,8 @@ void fn_1_2820(void)
     s16 teamTbl[4] = { 0, 0, 1, 1 };
     s16 teamNum[2];
     GXColor color;
-    HuVecF dir;
     HuVecF pos;
+    HuVecF dir;
     float rotY;
     s32 i;
     s32 j;
@@ -664,8 +665,7 @@ void fn_1_2820(void)
         charNo = GwPlayerConf[i].charNo;
         lbl_1_bss_3F8[i].charNo = charNo;
         lbl_1_bss_3F8[i].padNo = GwPlayerConf[i].padNo;
-        lbl_1_bss_3F8[i].unk24 = -1;
-        lbl_1_bss_3F8[i].unk28 = -1;
+        lbl_1_bss_3F8[i].unk28 = lbl_1_bss_3F8[i].unk24 = -1;
         if (errorF || teamNum[0] > 2 || teamNum[1] > 2) {
             lbl_1_bss_3F8[i].team = team = teamTbl[i];
         } else {
@@ -724,7 +724,7 @@ void fn_1_2820(void)
     dir.x = 0.0f;
     dir.y = -0.1f;
     dir.z = -1.0f;
-    color.a = color.b = color.g = color.r = 0xC0;
+    color.r = color.g = color.b = color.a = 0xC0;
     CharLightCreateV(&pos, &dir, &color);
     CharLightInfinitytSet();
 }
@@ -759,7 +759,7 @@ void fn_1_3090(void)
             Hu3DModelAttrSet(player->model1E, HU3D_MOTATTR_REV);
             Hu3DModelAttrReset(player->model1E, HU3D_MOTATTR_LOOP);
             Hu3DMotionTimeSet(player->model1E, 60.0f);
-        } else if (time != 0.0f) {
+        } else if (time) {
             Hu3DModelAttrSet(player->model1E, HU3D_MOTATTR_REV);
             Hu3DModelAttrReset(player->model1E, HU3D_MOTATTR_LOOP);
             Hu3DMotionTimeSet(player->model1E, time);
@@ -771,7 +771,7 @@ void fn_1_3090(void)
                 Hu3DMotionStartEndSet(player->model20, 81.0f, 140.0f);
                 Hu3DModelAttrReset(player->model20, HU3D_MOTATTR_LOOP);
                 Hu3DMotionTimeSet(player->model20, 81.0f);
-            } else if (time != 0.0f) {
+            } else if (time) {
                 Hu3DModelAttrSet(player->model20, HU3D_MOTATTR_REV);
                 Hu3DModelAttrReset(player->model20, HU3D_MOTATTR_LOOP);
                 Hu3DMotionTimeSet(player->model20, 0.0f);
