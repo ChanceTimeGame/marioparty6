@@ -72,8 +72,8 @@ typedef struct M636Work_s {
     HU3D_MODELID unk242[16]; /* 0x242 */
     s16 unk262[2]; /* 0x262 */
     s16 unk266[2]; /* 0x266 */
-    s32 unk26C; /* 0x26C */
-    s32 unk270; /* 0x270 */
+    ANIMDATA *unk26C; /* 0x26C */
+    ANIMDATA *unk270; /* 0x270 */
     s32 streamNo; /* 0x274 */
     HU3D_MODELID unk278; /* 0x278 */
     HU3D_MOTIONID unk27A; /* 0x27A */
@@ -86,7 +86,7 @@ extern unsigned int lbl_1_data_E0[11];
 extern u8 lbl_1_data_140[16];
 /* defined after fn_1_582C (their .data follows part 2's strings) */
 extern float lbl_1_data_230[4];
-extern HuVecF lbl_1_data_240[2][2];
+extern HuVecF lbl_1_data_240[4];
 extern float lbl_1_data_270[2][2];
 extern u32 lbl_1_data_280[2];
 extern u32 lbl_1_data_288[3];
@@ -94,7 +94,7 @@ extern u32 lbl_1_data_294[3];
 extern u32 lbl_1_data_2A0[3];
 extern u32 lbl_1_data_2AC[3][16];
 extern u32 lbl_1_data_36C[3];
-extern u8 lbl_1_data_378[0x300];
+extern u8 lbl_1_data_378[3][16][16];
 
 s32 fn_1_A0(s32 streamNo, s32 bgmNo);
 void fn_1_104(s32 streamNo);

@@ -156,6 +156,11 @@ void fn_1_5F0(s16 mode, s16 frameNo)
     s32 i;
     s32 result;
     MGPLAYER *player;
+    MGPLAYER *player2;
+    MGPLAYER *player3;
+    MGPLAYER *player4;
+    MGPLAYER *player5;
+    MGPLAYER *player6;
     s32 done0;
     s32 done1;
     s32 unused;
@@ -192,8 +197,8 @@ void fn_1_5F0(s16 mode, s16 frameNo)
         case 1:
             if (fn_1_35E0(lbl_1_bss_0.pic, lbl_1_bss_0.order[lbl_1_bss_0.round])) {
                 for (i = 0; i < 4; i++) {
-                    player = lbl_1_bss_0.player[i];
-                    MgPlayerAttrReset(player, MGPLAYER_ATTR_COMSTK);
+                    player2 = lbl_1_bss_0.player[i];
+                    MgPlayerAttrReset(player2, MGPLAYER_ATTR_COMSTK);
                 }
                 lbl_1_bss_0.unk98 = 1;
                 MgTimerParamSet(lbl_1_bss_0.timer, 1200, 0, 0);
@@ -274,7 +279,7 @@ void fn_1_5F0(s16 mode, s16 frameNo)
         case 3:
             if (lbl_1_bss_0.time == 0) {
                 for (i = 0; i < 4; i++) {
-                    player = lbl_1_bss_0.player[i];
+                    player3 = lbl_1_bss_0.player[i];
                     MgPlayerAttrSet(lbl_1_bss_0.player[i], MGPLAYER_ATTR_COMSTK);
                 }
                 lbl_1_bss_0.unk98 = 0;
@@ -293,19 +298,19 @@ void fn_1_5F0(s16 mode, s16 frameNo)
             }
             else {
                 for (i = 0; i < 4; i++) {
-                    player = lbl_1_bss_0.player[i];
-                    if (player->omObj->mtnId[0] != Hu3DMotionIDGet(player->actor->mdlId)) {
+                    player4 = lbl_1_bss_0.player[i];
+                    if (player4->omObj->mtnId[0] != Hu3DMotionIDGet(player4->actor->mdlId)) {
                         break;
                     }
                 }
                 if (i == 4) {
                     for (i = 0; i < 4; i++) {
-                        player = lbl_1_bss_0.player[i];
+                        player5 = lbl_1_bss_0.player[i];
                         if (lbl_1_bss_0.grpNo[i] == 0) {
-                            CharMotionShiftSet(lbl_1_bss_0.charNo[i], player->omObj->mtnId[(lbl_1_bss_0.result == 1) ? 5 : 6], 0.0f, 0.8f, HU3D_MOTATTR_NONE);
+                            CharMotionShiftSet(lbl_1_bss_0.charNo[i], player5->omObj->mtnId[(lbl_1_bss_0.result == 1) ? 5 : 6], 0.0f, 0.8f, HU3D_MOTATTR_NONE);
                         }
                         else {
-                            CharMotionShiftSet(lbl_1_bss_0.charNo[i], player->omObj->mtnId[(lbl_1_bss_0.result == 2) ? 5 : 6], 0.0f, 0.8f, HU3D_MOTATTR_NONE);
+                            CharMotionShiftSet(lbl_1_bss_0.charNo[i], player5->omObj->mtnId[(lbl_1_bss_0.result == 2) ? 5 : 6], 0.0f, 0.8f, HU3D_MOTATTR_NONE);
                         }
                     }
                     OSReport("****************************************\n");
@@ -326,12 +331,14 @@ void fn_1_5F0(s16 mode, s16 frameNo)
                 if (i == 4) {
                     OSReport("**** all charracter motion end.\n");
                     for (i = 0; i < 4; i++) {
-                        player = lbl_1_bss_0.player[i];
-                        CharMotionShiftSet(lbl_1_bss_0.charNo[i], player->omObj->mtnId[0], 0.0f, 10.0f, HU3D_MOTATTR_NONE);
+                        player6 = lbl_1_bss_0.player[i];
+                        CharMotionShiftSet(lbl_1_bss_0.charNo[i], player6->omObj->mtnId[0], 0.0f, 10.0f, HU3D_MOTATTR_NONE);
                     }
                     Hu3DMotionSet(lbl_1_bss_0.unk184, lbl_1_bss_0.unk186[0]);
                     Hu3DMotionSet(lbl_1_bss_0.unk1DC, lbl_1_bss_0.unk1DE[0]);
-                    (void)(lbl_1_bss_0.result == 1 || lbl_1_bss_0.result == 2);
+                    if (lbl_1_bss_0.result != 1) {
+                        lbl_1_bss_0.result == 2;
+                    }
                     lbl_1_bss_0.mode = 5;
                     lbl_1_bss_0.time = 0;
                 }
@@ -393,10 +400,10 @@ void fn_1_151C(s16 mode, s16 frameNo)
     s32 i;
     s32 j;
     s32 num;
+    HU3D_MODELID modelId;
     s32 grpNo;
     MGPLAYER *player;
     HuVecF *target;
-    HU3D_MODELID modelId;
     float dist;
     HuVecF pos;
     HuVecF dir;
@@ -456,9 +463,11 @@ void fn_1_151C(s16 mode, s16 frameNo)
     num = 0;
     do {
         s32 cnt[2] = { 0, 0 };
-        HuVecF targetPos[2][2] = {
-            { { -650.0f, 0.0f, 0.0f }, { -250.0f, 0.0f, 0.0f } },
-            { { 250.0f, 0.0f, 0.0f }, { 650.0f, 0.0f, 0.0f } },
+        HuVecF targetPos[4] = {
+            { -650.0f, 0.0f, 0.0f },
+            { -250.0f, 0.0f, 0.0f },
+            { 250.0f, 0.0f, 0.0f },
+            { 650.0f, 0.0f, 0.0f },
         };
 
         num = 0;
@@ -466,7 +475,7 @@ void fn_1_151C(s16 mode, s16 frameNo)
             player = lbl_1_bss_0.player[i];
             pos = player->actor->pos;
             grpNo = lbl_1_bss_0.grpNo[i];
-            target = &targetPos[grpNo][cnt[grpNo]];
+            target = &targetPos[grpNo * 2 + cnt[grpNo]];
             MgActorColAttrSet(lbl_1_bss_0.player[i]->actor, 0x100000C);
             pos.y = 0.0f;
             VECSubtract(&pos, target, &dir);
@@ -498,6 +507,8 @@ void fn_1_1C74(s16 mode, s16 frameNo)
 {
     s32 i;
     MGPLAYER *player;
+    MGPLAYER *player2;
+    MGPLAYER *player3;
 
     MgActorExec();
     if (frameNo == 0) {
@@ -515,21 +526,21 @@ void fn_1_1C74(s16 mode, s16 frameNo)
         }
         else if (lbl_1_bss_0.result == 2) {
             for (i = 0; i < 4; i++) {
-                player = lbl_1_bss_0.player[i];
+                player2 = lbl_1_bss_0.player[i];
                 if (lbl_1_bss_0.grpNo[i] == 0) {
-                    CharMotionShiftSet(lbl_1_bss_0.charNo[i], player->omObj->mtnId[6], 0.0f, 0.8f, HU3D_MOTATTR_NONE);
+                    CharMotionShiftSet(lbl_1_bss_0.charNo[i], player2->omObj->mtnId[6], 0.0f, 0.8f, HU3D_MOTATTR_NONE);
                     OSReport("### lose ... %d\n", i);
                 }
                 else {
-                    CharMotionShiftSet(lbl_1_bss_0.charNo[i], player->omObj->mtnId[5], 0.0f, 0.8f, HU3D_MOTATTR_NONE);
+                    CharMotionShiftSet(lbl_1_bss_0.charNo[i], player2->omObj->mtnId[5], 0.0f, 0.8f, HU3D_MOTATTR_NONE);
                     OSReport("### win ... %d\n", i);
                 }
             }
         }
         else {
             for (i = 0; i < 4; i++) {
-                player = lbl_1_bss_0.player[i];
-                CharMotionShiftSet(lbl_1_bss_0.charNo[i], player->omObj->mtnId[6], 0.0f, 0.8f, HU3D_MOTATTR_NONE);
+                player3 = lbl_1_bss_0.player[i];
+                CharMotionShiftSet(lbl_1_bss_0.charNo[i], player3->omObj->mtnId[6], 0.0f, 0.8f, HU3D_MOTATTR_NONE);
                 OSReport("### timeover ... ", i);
             }
         }
@@ -586,8 +597,9 @@ unsigned int lbl_1_data_E0[11] = {
 void fn_1_21E4(OMOBJ *obj)
 {
     s32 i;
-    s32 j;
     s32 k;
+    s32 j;
+    s32 l;
     s32 grpNo;
     HU3D_MODELID colModel;
     HU3D_MODELID linkModel;
@@ -595,9 +607,6 @@ void fn_1_21E4(OMOBJ *obj)
     float posX;
     float posY;
     float posZ;
-    HuVecF shadowPos;
-    HuVecF shadowUp;
-    HuVecF shadowTarget;
     MGACTOR_PARAM param;
 
     for (i = 0; i < 2; i++) {
@@ -607,10 +616,12 @@ void fn_1_21E4(OMOBJ *obj)
         HuVecF lightPos = { 0.0f, 500.0f, 0.0f };
         HuVecF lightDir = { 0.0f, -1.0f, -1.0f };
         GXColor lightColor = { 255, 255, 255, 255 };
+        HuVecF shadowPos;
+        HuVecF shadowUp;
+        HuVecF shadowTarget;
 
         lightId = Hu3DGLightCreateV(&lightPos, &lightDir, &lightColor);
         Hu3DGLightInfinitytSet(lightId);
-    }
     shadowPos.x = 0.0f;
     shadowPos.y = 10000.0f;
     shadowPos.z = 0.0f;
@@ -622,6 +633,7 @@ void fn_1_21E4(OMOBJ *obj)
     shadowTarget.z = -0.1f;
     Hu3DShadowCreate(8.5f, 5000.0f, 13000.0f);
     Hu3DShadowPosSet(&shadowPos, &shadowUp, &shadowTarget);
+    }
     fn_1_6478();
     fn_1_6790(1);
     lbl_1_bss_0.unk184 = Hu3DModelCreateData(DATANUM(DATA_m636, 0x22));
@@ -704,9 +716,9 @@ void fn_1_21E4(OMOBJ *obj)
         Hu3DModelAttrSet(lbl_1_bss_0.unk112[i], HU3D_ATTR_DISPOFF);
         Hu3DModelAttrSet(lbl_1_bss_0.unk118[i], HU3D_ATTR_DISPOFF);
         Hu3DModelAttrSet(lbl_1_bss_0.unk17E[i], HU3D_ATTR_DISPOFF);
-        for (j = 0; j < 16; j++) {
-            lbl_1_bss_0.unk11E[i][j] = Hu3DModelCreateData(lbl_1_data_2AC[i][j]);
-            Hu3DModelAttrSet(lbl_1_bss_0.unk11E[i][j], HU3D_ATTR_DISPOFF);
+        for (l = 0; l < 16; l++) {
+            lbl_1_bss_0.unk11E[i][l] = Hu3DModelCreateData(lbl_1_data_2AC[i][l]);
+            Hu3DModelAttrSet(lbl_1_bss_0.unk11E[i][l], HU3D_ATTR_DISPOFF);
         }
     }
     MgActorColMapInit(&colModel, 1, 5);
@@ -730,9 +742,9 @@ void fn_1_21E4(OMOBJ *obj)
             lbl_1_bss_0.player[i] = MgPlayerCreate(i, &param, 8, 1, -13, lbl_1_data_E0);
             MgPlayerVibrateCreate(lbl_1_bss_0.player[i]);
             param.param++;
-            lbl_1_bss_0.player[i]->actor->pos.x = lbl_1_data_240[grpNo][cnt[grpNo]].x;
-            lbl_1_bss_0.player[i]->actor->pos.y = lbl_1_data_240[grpNo][cnt[grpNo]].y;
-            lbl_1_bss_0.player[i]->actor->pos.z = lbl_1_data_240[grpNo][cnt[grpNo]].z;
+            lbl_1_bss_0.player[i]->actor->pos.x = lbl_1_data_240[grpNo * 2 + cnt[grpNo]].x;
+            lbl_1_bss_0.player[i]->actor->pos.y = lbl_1_data_240[grpNo * 2 + cnt[grpNo]].y;
+            lbl_1_bss_0.player[i]->actor->pos.z = lbl_1_data_240[grpNo * 2 + cnt[grpNo]].z;
             cnt[grpNo]++;
             /* retail passes the player, not its actor */
             MgActorRotYSet((MGACTOR *)lbl_1_bss_0.player[i], 90.0f);
@@ -791,11 +803,11 @@ u8 lbl_1_data_140[16] = { 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0 };
 void fn_1_31BC(void)
 {
     s32 i;
-    s32 j;
     s32 piece;
+    HU3D_MODELID modelId;
+    s32 j;
     s32 corner;
     s32 prevCorner;
-    HU3D_MODELID modelId;
 
     lbl_1_bss_0.hookModel = Hu3DHookFuncCreate(fn_1_3C94);
     Hu3DModelLayerSet(lbl_1_bss_0.hookModel, 0);
@@ -831,7 +843,12 @@ void fn_1_31BC(void)
             if (j != i) {
                 continue;
             }
-            corner = (piece == 0 || piece == 3 || piece == 12 || piece == 15) ? 1 : 0;
+            if (piece == 0 || piece == 3 || piece == 12 || piece == 15) {
+                corner = 1;
+            }
+            else {
+                corner = 0;
+            }
             if (lbl_1_bss_0.pic == 2 && (piece == 0 || piece == 3)) {
                 if (piece == 0) {
                     OSReport("\x8D\xB6\x8F\xE3\x8F\x6F\x82\xBD\x82\xCC\x82\xC5\x83\x58\x83\x4C\x83\x62\x83\x76\n");
@@ -855,9 +872,11 @@ void fn_1_31BC(void)
 /* @@PART2@@ */
 /* part 1's stand-ins for part 2's data (the splice replaces this section) */
 float lbl_1_data_230[4] = { 44.0f, 56.0f, 528.0f, 56.0f };
-HuVecF lbl_1_data_240[2][2] = {
-    { { -650.0f, 0.0f, 0.0f }, { -250.0f, 0.0f, 0.0f } },
-    { { 250.0f, 0.0f, 0.0f }, { 650.0f, 0.0f, 0.0f } },
+HuVecF lbl_1_data_240[4] = {
+    { -650.0f, 0.0f, 0.0f },
+    { -250.0f, 0.0f, 0.0f },
+    { 250.0f, 0.0f, 0.0f },
+    { 650.0f, 0.0f, 0.0f },
 };
 float lbl_1_data_270[2][2] = { { 850.0f, 400.0f }, { -50.0f, 400.0f } };
 u32 lbl_1_data_280[2] = { DATANUM(DATA_m636, 0x31), DATANUM(DATA_m636, 0x30) };
