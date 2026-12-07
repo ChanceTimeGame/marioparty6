@@ -85,6 +85,20 @@ typedef struct M632Cell_s {
 } M632_CELL;
 
 extern M632_WORK lbl_1_bss_0;
+extern unsigned int lbl_1_data_78[5];
+extern s32 lbl_1_data_8C[5];
+extern unsigned int lbl_1_data_A0[4];
+extern unsigned int lbl_1_data_B0[3];
+extern char *lbl_1_data_108[4];
+extern s32 lbl_1_data_118[4];
+extern HuVecF lbl_1_data_128[4];
+extern unsigned int lbl_1_data_158[16];
+extern s32 lbl_1_data_198[4];
+extern s8 lbl_1_data_1A8[64];
+extern s8 lbl_1_data_1E8[64];
+extern s8 lbl_1_data_228[64];
+extern s8 lbl_1_data_268[64];
+extern s8 *lbl_1_data_2A8[4];
 
 s32 fn_1_A0(s32 streamNo, s32 bgmNo);
 void fn_1_104(s32 streamNo);
