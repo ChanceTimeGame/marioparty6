@@ -8,6 +8,7 @@
 #include "game/gamemes.h"
 #include "game/gamework.h"
 #include "game/hu3d.h"
+#include "game/hsfex.h"
 #include "game/memory.h"
 #include "game/mgscore.h"
 #include "game/object.h"
@@ -42,7 +43,7 @@ typedef struct M658Pool_s {
 typedef struct M658MdlDef_s {
     s32 dataNum;
     s32 type;
-    u32 attr;
+    s32 attr;
     s16 linkNum;
     s16 parent;
 } M658_MDLDEF;
