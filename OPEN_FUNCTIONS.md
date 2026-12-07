@@ -7,7 +7,7 @@ by hand.
 *bytes*: size of the original function. Functions at 0% either have no C yet or have C whose
 shape differs from the original (functions merged or split, wrong inlining).
 
-**Summary:** 4,259 functions short of 100%: 59 at 95% or better, 37 at 80-95%, 28 below 80%, 4,135 at 0%; in 221 units.
+**Summary:** 4,697 functions short of 100%: 61 at 95% or better, 37 at 80-95%, 28 below 80%, 4,571 at 0%; in 227 units.
 
 ## Started, not matching yet
 
@@ -26,6 +26,7 @@ order or one wrong type.
 | 99.57% | `fn_1_E234` | `w01Dll/REL/w01Dll/w01` | 2,764 |
 | 99.52% | `MgCallBattleExec` | `main/board/mgcall` | 3,312 |
 | 99.51% | `fn_1_AB00` | `mgmfreedll/REL/mgmfreedll/mgmfree` | 1,632 |
+| 99.49% | `fn_1_336C` | `m629Dll/REL/m629Dll/m629` | 2,336 |
 | 99.45% | `fn_1_E4A0` | `w05Dll/REL/w05Dll/w05` | 4,388 |
 | 99.35% | `_BodyMeshCol` | `main/game/colman` | 5,520 |
 | 99.31% | `fn_1_2718` | `w03Dll/REL/w03Dll/w03` | 12,776 |
@@ -45,6 +46,7 @@ order or one wrong type.
 | 98.01% | `MdPartyComSelMain` | `mdpartydll/REL/mdpartydll/mdparty` | 3,816 |
 | 97.93% | `MdSelModeSelect` | `mdseldll/REL/mdseldll/mdsel` | 10,056 |
 | 97.84% | `DiceRun` | `main/board/player` | 1,852 |
+| 97.81% | `fn_1_3C24` | `m640dll/REL/m640dll/object` | 4,204 |
 | 97.71% | `DiceObjEffCreate` | `main/board/dice` | 872 |
 | 97.63% | `CapSelect` | `main/board/capselect` | 4,720 |
 | 97.61% | `WipeImageDraw` | `main/board/wipe` | 1,676 |
@@ -210,6 +212,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `main/gssdk_lib/asrpho/common/blocks/flblocks/gender` | (no source yet) | 12 | 12 | 4,264 |
 | `resultDll/REL/resultDll/effect` | (no source yet) | 3 | 12 | 4,248 |
 | `main/board/opening` | (no source yet) | 1 | 22 | 4,244 |
+| `m640dll/REL/m640dll/object` | (no source yet) | 1 | 29 | 4,204 |
 | `main/dolphin/gx/GXTexture` | (no source yet) | 20 | 20 | 4,196 |
 | `main/gssdk_lib/asrpho/common/tos/mqueue` | (no source yet) | 16 | 16 | 4,140 |
 | `main/board/math` | (no source yet) | 7 | 56 | 4,120 |
@@ -233,8 +236,12 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m612dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m616dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m621dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m629Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m635dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m640dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m650dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m651dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m657Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m670dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mdbankdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mdminidll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
@@ -262,6 +269,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `main/dolphin/mtx/mtx` | (no source yet) | 17 | 17 | 2,424 |
 | `fileseldll/REL/fileseldll/saveload` | (no source yet) | 1 | 22 | 2,400 |
 | `main/dolphin/os/OSExec` | (no source yet) | 8 | 8 | 2,400 |
+| `m629Dll/REL/m629Dll/m629` | (no source yet) | 1 | 26 | 2,336 |
 | `main/dolphin/ai/ai` | (no source yet) | 20 | 20 | 2,304 |
 | `main/board/branch` | (no source yet) | 1 | 17 | 2,288 |
 | `main/gssdk_lib/asrpho/common/blocks/fft_maye` | (no source yet) | 2 | 2 | 2,288 |
