@@ -9,6 +9,7 @@
 #include "game/hu3d.h"
 #include "game/memory.h"
 #include "game/object.h"
+#include "game/pad.h"
 #include "game/seqman.h"
 #include "string.h"
 #include "dolphin.h"
@@ -42,17 +43,19 @@ typedef struct M640Player_s {
     s16 slot; /* 0x12 */
     s16 padNo; /* 0x14 */
     s16 comDif; /* 0x16 */
-    u8 unk18[6]; /* 0x18 */
+    s16 unk18; /* 0x18 */
+    s16 unk1A; /* 0x1A */
+    s16 unk1C; /* 0x1C */
     HU3D_MODELID model1E; /* 0x1E */
     HU3D_MODELID model20; /* 0x20 */
-    s16 unk22; /* 0x22 */
     s32 unk24; /* 0x24 */
     s32 unk28; /* 0x28 */
     HU3D_MODELID model2C; /* 0x2C */
-    s16 unk2E; /* 0x2E */
-    u8 unk30[4]; /* 0x30 */
+    float unk30; /* 0x30 */
     s16 unk34; /* 0x34 */
-    u8 unk36[6]; /* 0x36 */
+    s16 unk36; /* 0x36 */
+    s16 unk38; /* 0x38 */
+    s16 unk3A; /* 0x3A */
 } M640_PLAYER; /* size 0x3C */
 
 typedef struct M640Team_s {
@@ -69,17 +72,20 @@ typedef struct M640Team_s {
     M640_PLAYER *player[2]; /* 0x20 */
     s16 reel[4]; /* 0x28 */
     s16 unk30; /* 0x30 */
-    s16 unk32[3]; /* 0x32 */
+    s16 unk32; /* 0x32 */
+    s16 unk34[2]; /* 0x34 */
 } M640_TEAM; /* size 0x38 (GameCube) */
 
 typedef struct M640Item_s {
-    u8 unk0[0x10]; /* 0x00 */
+    HuVecF unk0; /* 0x00 */
+    float unkC; /* 0x0C */
     HU3D_MODELID model; /* 0x10 */
-    HU3D_MOTIONID motId; /* 0x12 */
-    HU3D_MOTIONID motId2; /* 0x14 */
-    u8 unk16[0xA]; /* 0x16 */
+    HU3D_MOTIONID motId[2]; /* 0x12 */
+    HU3D_MOTIONID unk16[4]; /* 0x16 */
+    s16 unk1E; /* 0x1E */
     s16 unk20; /* 0x20 */
-    u8 unk22[6]; /* 0x22 */
+    s16 unk22; /* 0x22 */
+    s16 unk24; /* 0x24 */
 } M640_ITEM; /* size 0x28 */
 
 extern M640_TEAM lbl_1_bss_4FC[2];

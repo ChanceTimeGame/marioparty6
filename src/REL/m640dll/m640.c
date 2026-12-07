@@ -49,6 +49,12 @@ u32 lbl_1_data_6C[2] = { DATANUM(DATA_m640, 0x04), DATANUM(DATA_m640, 0x05) };
 float lbl_1_data_74[2] = { -450.0f, 450.0f };
 u32 lbl_1_data_7C[2] = { DATANUM(DATA_m640, 0x0A), DATANUM(DATA_m640, 0x0B) };
 
+/* first used by part 2 */
+u32 lbl_1_data_84[12][2] = { { 0x0, 0x0 }, { 0x0, 0x0 }, { 0x63001a, 0x63001b }, { 0x63001f, 0x630020 }, { 0x0, 0x0 }, { 0x0, 0x0 }, { 0x63002e, 0x63002f }, { 0x630033, 0x630034 }, { 0x0, 0x0 }, { 0x0, 0x0 }, { 0x630042, 0x630043 }, { 0x630047, 0x630048 } };
+u32 lbl_1_data_E4[12][4] = { { 0x0, 0x630011, 0x630012, 0x630013 }, { 0x630014, 0x0, 0x630015, 0x630016 }, { 0x630017, 0x630018, 0x0, 0x630019 }, { 0x63001c, 0x63001d, 0x63001e, 0x0 }, { 0x0, 0x630025, 0x630026, 0x630027 }, { 0x630028, 0x0, 0x630029, 0x63002a }, { 0x63002b, 0x63002c, 0x0, 0x63002d }, { 0x630030, 0x630031, 0x630032, 0x0 }, { 0x0, 0x630039, 0x63003a, 0x63003b }, { 0x63003c, 0x0, 0x63003d, 0x63003e }, { 0x63003f, 0x630040, 0x0, 0x630041 }, { 0x630044, 0x630045, 0x630046, 0x0 } };
+u32 lbl_1_data_1A4[12] = { 0x63000d, 0x63000e, 0x63000f, 0x630010, 0x630021, 0x630022, 0x630023, 0x630024, 0x630035, 0x630036, 0x630037, 0x630038 };
+u32 lbl_1_data_1D4[12] = { 0x63004a, 0x63004b, 0x63004c, 0x63004d, 0x63004e, 0x63004f, 0x630050, 0x630051, 0x630052, 0x630053, 0x630054, 0x630055 };
+
 /* @@PART1@@ */
 int _prolog(void)
 {
@@ -557,7 +563,7 @@ s32 fn_1_1C48(s16 time)
                 if (time == 67) {
                     for (i = 0; i < 4; i++) {
                         item = &lbl_1_bss_C[team->reel[i]][lbl_1_bss_4E8.winTeam];
-                        if (item->motId2) {
+                        if (item->motId[1]) {
                             Hu3DMotionStartEndSet(item->model, 27.0f, 240.0f);
                         }
                     }
@@ -567,7 +573,7 @@ s32 fn_1_1C48(s16 time)
                 if (time == 100) {
                     for (i = 0; i < 4; i++) {
                         item = &lbl_1_bss_C[team->reel[i]][lbl_1_bss_4E8.winTeam];
-                        if (item->motId2) {
+                        if (item->motId[1]) {
                             Hu3DMotionStartEndSet(item->model, 60.0f, 240.0f);
                         }
                     }
@@ -577,7 +583,7 @@ s32 fn_1_1C48(s16 time)
                 if (time == 90) {
                     for (i = 0; i < 4; i++) {
                         item = &lbl_1_bss_C[team->reel[i]][lbl_1_bss_4E8.winTeam];
-                        if (item->motId2) {
+                        if (item->motId[1]) {
                             Hu3DMotionStartEndSet(item->model, 50.0f, 240.0f);
                         }
                     }
@@ -594,8 +600,8 @@ s32 fn_1_1C48(s16 time)
         if (lbl_1_bss_4E8.jackpotF) {
             for (i = 0; i < 4; i++) {
                 item = &lbl_1_bss_C[team->reel[i]][lbl_1_bss_4E8.winTeam];
-                if (item->motId2) {
-                    Hu3DMotionSet(item->model, item->motId2);
+                if (item->motId[1]) {
+                    Hu3DMotionSet(item->model, item->motId[1]);
                     Hu3DMotionSpeedSet(item->model, 1.0f);
                     Hu3DModelAttrSet(item->model, HU3D_MOTATTR_LOOP);
                 }
@@ -603,8 +609,8 @@ s32 fn_1_1C48(s16 time)
         } else {
             for (i = 0; i < 4; i++) {
                 item = &lbl_1_bss_C[team->reel[i]][lbl_1_bss_4E8.winTeam];
-                if (item->motId) {
-                    Hu3DMotionSet(item->model, item->motId);
+                if (item->motId[0]) {
+                    Hu3DMotionSet(item->model, item->motId[0]);
                     Hu3DMotionSpeedSet(item->model, 1.0f);
                     Hu3DModelAttrSet(item->model, HU3D_MOTATTR_LOOP);
                 }
