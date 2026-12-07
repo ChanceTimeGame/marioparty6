@@ -23,7 +23,11 @@ typedef struct M651Meteor_s {
 } M651_METEOR; /* size 0x50 */
 
 typedef struct M651Stage_s {
-    u8 unk0[0x24];
+    u8 unk0[0xC];
+    s32 unkC; /* 0x0C */
+    float unk10; /* 0x10 */
+    s32 unk14; /* 0x14 */
+    u8 unk18[0x24 - 0x18];
     float unk24; /* 0x24 */
     u8 unk28[0x30 - 0x28];
     float unk30; /* 0x30 */
@@ -330,6 +334,9 @@ void fn_1_13D8(void)
 
 void fn_1_192C(OMOBJ *obj);
 void fn_1_2034(OMOBJ *obj);
+void fn_1_23D4(OMOBJ *obj);
+void fn_1_242C(OMOBJ *obj);
+void fn_1_24BC(OMOBJ *obj);
 
 void fn_1_18EC(OMOBJ *obj);
 
@@ -434,5 +441,107 @@ void fn_1_192C(OMOBJ *obj)
             Hu3DMotionShiftSet(player->mdlId, player->motId[1], 0.0f, 60.0f, HU3D_MOTATTR_LOOP);
         }
         obj->objFunc = fn_1_2034;
+    }
+}
+
+void fn_1_1E60(void)
+{
+    s32 winNo;
+
+    if (lbl_1_bss_A8[0].unk28 == 1 || lbl_1_bss_A8[1].unk28 == 1) {
+        return;
+    }
+    if (lbl_1_bss_A8[0].unk24 != 0 || lbl_1_bss_A8[1].unk24 != 0) {
+        OSReport("finish.\n");
+        lbl_1_bss_14.mode = 1;
+        if (lbl_1_bss_A8[0].unk24 == 1 && lbl_1_bss_A8[1].unk24 == 1) {
+            if (lbl_1_bss_A8[0].unk2C == 0 && lbl_1_bss_A8[1].unk2C == 0) {
+                lbl_1_bss_A8[0].unk24 = 1;
+                lbl_1_bss_A8[1].unk24 = 1;
+                OSReport("draw.\n");
+            }
+            else {
+                winNo = rand8() % 2;
+                lbl_1_bss_A8[winNo].unk24 = 1;
+                lbl_1_bss_A8[1 - winNo].unk24 = 0;
+                OSReport("random.\n");
+            }
+        }
+        OSReport("%d ( %d ) : %d ( %d )\n", lbl_1_bss_A8[0].grpNo, lbl_1_bss_A8[0].unk2C, lbl_1_bss_A8[1].grpNo, lbl_1_bss_A8[1].unk2C);
+        lbl_1_bss_A8[0].unk28 = 1;
+        lbl_1_bss_A8[1].unk28 = 1;
+    }
+}
+
+void fn_1_2034(OMOBJ *obj)
+{
+    M651_PLAYER *player;
+
+    player = obj->data;
+    if (player->unk24 == 1) {
+        if (player->pos.z > 0.0f) {
+            char *hookName[2] = { "P1", "P2" };
+            Hu3DModelObjPosGet(player->markMdlId, hookName[player->grpNo], &player->pos);
+        }
+        else {
+            lbl_1_bss_64.unkC = 1;
+            lbl_1_bss_64.unk14 = 0;
+            lbl_1_bss_64.unk10 = lbl_1_bss_64.unk24 / 120.0f;
+            OSReport("void : %f\n", lbl_1_bss_64.unk10);
+            Hu3DModelAttrSet(player->mdlId, HU3D_ATTR_DISPOFF);
+            Hu3DModelHookReset(player->markMdlId);
+            obj->objFunc = fn_1_242C;
+            HuAudFXFadeOut(lbl_1_data_AC, 500);
+            HuAudFXPlay(0x80A);
+        }
+    }
+    else {
+        HuVecF goal = lbl_1_data_9C;
+        HuVecF pos = player->pos;
+        PSVECSubtract(&goal, &pos, &player->dir);
+        if (player->pos.x != lbl_1_data_9C.x || player->pos.y != lbl_1_data_9C.y || player->pos.z != lbl_1_data_9C.z) {
+            PSVECNormalize(&player->dir, &player->dir);
+        }
+        player->pos.x += lbl_1_bss_10 * player->dir.x;
+        player->pos.y += lbl_1_bss_10 * player->dir.y;
+        player->pos.z += lbl_1_bss_10 * player->dir.z;
+        if (player->pos.x < 1.0f + lbl_1_data_9C.x && player->pos.x > lbl_1_data_9C.x - 1.0f) {
+            player->pos.x = lbl_1_data_9C.x;
+        }
+        if (player->pos.y < 1.0f + lbl_1_data_9C.y && player->pos.y > lbl_1_data_9C.y - 1.0f) {
+            player->pos.y = lbl_1_data_9C.y;
+        }
+        if (player->pos.z < 1.0f + lbl_1_data_9C.z && player->pos.z > lbl_1_data_9C.z - 1.0f) {
+            player->pos.z = lbl_1_data_9C.z;
+        }
+        Hu3DModelPosSetV(player->mdlId, &player->pos);
+        if (MgSeqModeGet() == 6) {
+            Hu3DMotionShiftSet(player->mdlId, player->motId[0], 0.0f, 40.0f, HU3D_MOTATTR_LOOP);
+            obj->objFunc = fn_1_23D4;
+        }
+    }
+}
+
+void fn_1_23D4(OMOBJ *obj)
+{
+    M651_PLAYER *player;
+
+    player = obj->data;
+    if (Hu3DMotionEndCheck(player->mdlId)) {
+        Hu3DMotionTimeSet(player->mdlId, 35.0f);
+    }
+}
+
+void fn_1_242C(OMOBJ *obj)
+{
+    M651_PLAYER *player;
+
+    player = obj->data;
+    if (MgSeqModeGet() == 7 && player->unk24 == 1) {
+        Hu3DMotionSet(player->mdlId, player->motId[4]);
+        Hu3DModelAttrReset(player->mdlId, HU3D_MOTATTR_PAUSE);
+        Hu3DModelAttrSet(player->mdlId, HU3D_MOTATTR_LOOP);
+        CharModelVoiceFlagSet(player->charNo, FALSE);
+        obj->objFunc = fn_1_24BC;
     }
 }
