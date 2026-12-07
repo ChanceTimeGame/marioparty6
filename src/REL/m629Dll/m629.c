@@ -25,7 +25,7 @@ s32 lbl_1_bss_14;
 s32 lbl_1_bss_10;
 s32 lbl_1_bss_C;
 s32 lbl_1_bss_8;
-s32 lbl_1_bss_4;
+MGTIMER *lbl_1_bss_4;
 s32 lbl_1_bss_0;
 
 s32 lbl_1_data_0[14] = {
@@ -133,14 +133,14 @@ void fn_1_5CC(void)
     s32 zoomOut;
     Center.x += 5.0 * (((HuPadBtn[0] & PAD_BUTTON_RIGHT) != 0) - ((HuPadBtn[0] & PAD_BUTTON_LEFT) != 0));
     Center.y += 25.0 * (((HuPadBtn[0] & PAD_BUTTON_UP) != 0) - ((HuPadBtn[0] & PAD_BUTTON_DOWN) != 0));
-    Center.z += 20.0 * ((HuPadTrigL[0] - HuPadTrigR[0]) * 0.0078125);
+    Center.z += 20.0 * ((HuPadTrigL[0] - HuPadTrigR[0]) / 128.0);
     zoomOut = 0;
-    if ((HuPadBtn[0] & PAD_BUTTON_X) && CZoom > 25.0f) {
+    if ((HuPadBtn[0] & PAD_BUTTON_Y) && CZoom > 25.0f) {
         zoomOut = 1;
     }
-    CZoom += 25.0 * (((HuPadBtn[0] & PAD_BUTTON_Y) != 0) - zoomOut);
+    CZoom += 25.0 * (((HuPadBtn[0] & PAD_BUTTON_X) != 0) - zoomOut);
     CZoom = (CZoom <= 0.0f) ? 25.0f : CZoom;
-    CRot.y += HuPadSubStkX[0] * 0.03125;
+    CRot.y += HuPadSubStkX[0] / 32.0;
     CRot.x += HuPadSubStkY[0] / -32.0;
 }
 
@@ -161,19 +161,16 @@ void fn_1_9E8(OMOBJ *obj)
     M629_WORK *work;
     s32 hold;
     s32 press;
-    s32 btnY;
+    s32 btnL;
     s32 i;
     s32 no;
-    HuVecF hookPos;
-    HuVecF basePos;
-    HuVecF smokePos;
     float baseY;
     M629_WORK *players[4];
 
     work = obj->data;
     hold = 0;
     press = 0;
-    btnY = 0;
+    btnL = 0;
     no = work->no;
     lbl_1_bss_5DC = MgSeqModeGet();
     lbl_1_bss_0 = MgSeqFrameNoGet();
@@ -193,7 +190,7 @@ void fn_1_9E8(OMOBJ *obj)
     }
     else if (lbl_1_bss_5DC == 5) {
         if (work->padNo != -1) {
-            btnY = HuPadBtnDown[work->padNo] & PAD_BUTTON_Y;
+            btnL = HuPadBtnDown[work->padNo] & PAD_BUTTON_TRIGGER_L;
             press = HuPadBtnDown[work->padNo] & PAD_BUTTON_A;
             hold = HuPadBtn[work->padNo] & PAD_BUTTON_A;
         }
@@ -206,7 +203,7 @@ void fn_1_9E8(OMOBJ *obj)
                 if (lbl_1_bss_0 > 1) {
                     press = hold = 1;
                 }
-                work->comTimer = waitBase[work->dif] + (((rand8() % missRate[work->dif]) ? 1 : 0) + rand8() % (waitRand[work->dif] * 2 + 1)) - waitRand[work->dif];
+                work->comTimer = waitBase[work->dif] + ((rand8() % missRate[work->dif]) ? 1 : 0) + rand8() % (waitRand[work->dif] * 2 + 1) - waitRand[work->dif];
             }
         }
         else {
@@ -253,6 +250,7 @@ void fn_1_9E8(OMOBJ *obj)
                 M629_MOTSHIFT(obj, 6);
             }
             if (lbl_1_bss_5DC > 5 && work->mode == 6 && work->time >= 10) {
+                HuVecF hookPos;
                 Hu3DModelObjPosGet(obj->mdlId[0], CharModelItemHookGet(work->charNo, 2, 0), &hookPos);
                 work->ballPos.x = hookPos.x;
                 work->ballPos.y = hookPos.y;
@@ -267,6 +265,7 @@ void fn_1_9E8(OMOBJ *obj)
             }
         }
         else {
+            HuVecF basePos;
             Hu3DModelObjPosGet(lbl_1_bss_5E0->mdlId[work->no + 10], lbl_1_data_150, &basePos);
             baseY = (65.0f + basePos.y) - 55.5;
             work->modeTime++;
@@ -301,7 +300,7 @@ void fn_1_9E8(OMOBJ *obj)
                         work->vel = 0.0f;
                         M629_MOTSHIFT(obj, 2);
                     }
-                    else if (work->vel < 12.0f && (press | btnY) && work->modeTime > 0) {
+                    else if (work->vel < 12.0f && (press | btnL) && work->modeTime > 0) {
                         work->mode = 3;
                         work->modeTime = 0;
                         work->vel = 0.0f;
@@ -357,6 +356,7 @@ void fn_1_9E8(OMOBJ *obj)
         Hu3DModelRotSet(obj->mdlId[1], work->ballRotX, 0.0f, 0.0f);
         Hu3DModelScaleSet(obj->mdlId[1], work->ballScale, work->ballScale, work->ballScale);
         if (work->ballVelY < -1.0f) {
+            HuVecF smokePos;
             smokePos.x = work->ballPos.x;
             smokePos.y = work->ballPos.y;
             smokePos.z = work->ballPos.z;
@@ -369,10 +369,10 @@ void fn_1_9E8(OMOBJ *obj)
 
 float fn_1_1DCC(float t, float accel, float flat, float decel)
 {
-    float total = decel * 0.5f + (accel * 0.5f + flat);
-    return (t < accel) ? ((1.0f + t) * 0.5f * t / accel / total)
-        : (t < accel + flat) ? ((1.0f + accel) * 0.5f * accel / accel / total + (t - accel) / total)
-        : (t < decel + (accel + flat) - 1.0f) ? (1.0f - (1.0f + (decel + (accel + flat) - t - 1.0f)) * 0.5f * (decel + (accel + flat) - 1.0f - t) / (decel - 1.0f) / total)
+    float total = decel / 2.0f + (accel / 2.0f + flat);
+    return (t < accel) ? ((1.0f + t) / 2.0f * t / accel / total)
+        : (t < accel + flat) ? ((1.0f + accel) / 2.0f * accel / accel / total + (t - accel) / total)
+        : (t < decel + (accel + flat) - 1.0f) ? (1.0f - (1.0f + (decel + (accel + flat) - t - 1.0f)) / 2.0f * (decel + (accel + flat) - 1.0f - t - 1.0f) / (decel - 1.0f) / total)
         : 1.0f;
 }
 
@@ -380,7 +380,6 @@ void fn_1_1F90(OMOBJ *obj)
 {
     s32 i;
     s32 side;
-    s32 winner;
     float rate;
     float rest;
     float zoomRate;
@@ -431,7 +430,7 @@ void fn_1_1F90(OMOBJ *obj)
                     M629_QUEUE_PUSH(side ? 5 : 0, lbl_1_data_CC[side ? 2 : 0]);
                 }
                 if (lbl_1_bss_69C[side][i].time > (side ? 30 : 30)) {
-                    lbl_1_data_B8[side != 0] += lbl_1_bss_69C[side][i].power * 0.0625f;
+                    lbl_1_data_B8[side != 0] += lbl_1_bss_69C[side][i].power / 16.0f;
                     if (lbl_1_bss_69C[side][i].time >= (side ? 30 : 30) + 16) {
                         lbl_1_bss_69C[side][i].power = 0.0f;
                         lbl_1_bss_69C[side][i].time = 0;
@@ -441,11 +440,7 @@ void fn_1_1F90(OMOBJ *obj)
         }
     }
     if ((lbl_1_bss_14 == 1 || lbl_1_bss_14 == 2) && lbl_1_data_AC == -1 && (lbl_1_data_B8[0] >= 110.0f || lbl_1_data_B8[1] >= 165.0f)) {
-        winner = 0;
-        if (lbl_1_data_B8[0] >= 110.0f && lbl_1_data_B8[1] >= 165.0f) {
-            winner = 1;
-        }
-        lbl_1_data_AC = winner ? 4 : (lbl_1_data_B8[0] >= 110.0f) ? 0 : (lbl_1_data_B8[1] >= 165.0f) ? 1 : 4;
+        lbl_1_data_AC = (lbl_1_data_B8[0] >= 110.0f && lbl_1_data_B8[1] >= 165.0f) ? 4 : (lbl_1_data_B8[0] >= 110.0f) ? 0 : (lbl_1_data_B8[1] >= 165.0f) ? 1 : 4;
         if (lbl_1_data_AC == 0) {
             omVibrate(players[0]->playerNo, 30, 30, 0);
         }
@@ -459,8 +454,8 @@ void fn_1_1F90(OMOBJ *obj)
         rate = lbl_1_data_B8[i] / (i == 0 ? 110 : 165);
         if (lbl_1_bss_2C == 0) {
             lbl_1_bss_2C = 1;
-            lbl_1_data_160[0] = 360.0f * (rand8() * 0.00390625f);
-            lbl_1_data_160[1] = 360.0f * (rand8() * 0.00390625f);
+            lbl_1_data_160[0] = 360.0f * (rand8() / 256.0f);
+            lbl_1_data_160[1] = 360.0f * (rand8() / 256.0f);
         }
         if (rate >= 1.0f) {
             Hu3DModelAttrSet(obj->mdlId[i + 19], HU3D_ATTR_DISPOFF);
@@ -499,7 +494,7 @@ void fn_1_1F90(OMOBJ *obj)
     }
     if (lbl_1_data_C8 < 10) {
         Center.x = Center.x + 5.0f * ((10 - lbl_1_data_C8) * (2.0f * (rand8() / 255.0f) - 1.0f));
-        Center.y = Center.y + 5.0f * ((10 - lbl_1_data_C8) * (2.0f * (rand8() / 255.0f) - 1.0f));
+        Center.y += 5.0f * ((10 - lbl_1_data_C8) * (2.0f * (rand8() / 255.0f) - 1.0f));
     }
 }
 

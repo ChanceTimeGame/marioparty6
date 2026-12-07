@@ -1,13 +1,18 @@
 #ifndef _REL_M629DLL_M629_H
 #define _REL_M629DLL_M629_H
 
+/* Retail calls HuAudFXPanning unprototyped (no extsh on the pan argument; fn_1_336C) */
+#define HuAudFXPanning HuAudFXPanning_proto
 #include "game/audio.h"
+#undef HuAudFXPanning
+void HuAudFXPanning();
 #include "game/charman.h"
 #include "game/data.h"
 #include "game/flag.h"
 #include "game/gamemes.h"
 #include "game/gamework.h"
 #include "game/hu3d.h"
+#include "game/actman.h"
 #include "game/memory.h"
 #include "game/mgtimer.h"
 #include "game/object.h"
@@ -50,7 +55,8 @@ typedef struct M629Hit_s {
 /* A queue of up to three values */
 typedef struct M629Queue_s {
     s32 num;
-    float val[4];
+    float val[3];
+    s32 seNo; /* 0x10: HuAudFXPlay handle (fn_1_336C) */
 } M629_QUEUE;
 
 float fn_1_0(float x, float y);
@@ -68,6 +74,12 @@ void fn_1_3330(s16 mode, s16 frameNo);
 void fn_1_3334(s16 mode, s16 frameNo);
 void fn_1_3338(s16 mode, s16 frameNo);
 void fn_1_333C(s16 mode, s16 frameNo);
+void fn_1_336C(OMOBJ *obj);
+void fn_1_3C8C(OMOBJ *obj);
+void fn_1_4290(HU3D_MODEL *modelP, Mtx *mtx);
+void fn_1_4368(HU3D_MODEL *modelP, Mtx *mtx);
+void fn_1_444C(OMOBJ *obj);
+void fn_1_53B8(OMOBJ *obj);
 void ObjectSetup(void);
 void fn_1_58BC(s16 mode, s16 frameNo);
 void fn_1_5A08(s16 mode, s16 frameNo);
