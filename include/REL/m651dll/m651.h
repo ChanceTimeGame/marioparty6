@@ -11,6 +11,7 @@
 OMOBJMAN *fn_1_A0(void);
 void fn_1_B0(s16 playerNo);
 void fn_1_10C(s16 playerNo);
+void fn_1_190(void);
 void ObjectSetup(void);
 
 /* game.c */

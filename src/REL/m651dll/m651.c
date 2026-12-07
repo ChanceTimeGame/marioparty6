@@ -5,7 +5,6 @@ typedef void (*VoidFunc)(void);
 extern const VoidFunc _ctors[];
 extern const VoidFunc _dtors[];
 
-void fn_1_190(s16 mode, s16 frameNo);
 void fn_1_1B0(s16 mode, s16 frameNo);
 void fn_1_1D0(s16 mode, s16 frameNo);
 void fn_1_240(s16 mode, s16 frameNo);
@@ -78,7 +77,7 @@ void fn_1_10C(s16 playerNo)
     lbl_1_data_0[playerNo] = GwPlayerConf[playerNo].charNo;
 }
 
-void fn_1_190(s16 mode, s16 frameNo)
+void fn_1_190(void)
 {
     MgSeqModeNext();
 }

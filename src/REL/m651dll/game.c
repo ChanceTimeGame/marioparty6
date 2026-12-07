@@ -660,3 +660,101 @@ void fn_1_29A4(OMOBJ *obj)
         obj->objFunc = fn_1_2D8C;
     }
 }
+
+void fn_1_2D8C(OMOBJ *obj)
+{
+    M651_STAGE *stage;
+
+    stage = obj->data;
+    if (lbl_1_bss_64.unkC == 1) {
+        Hu3DModelAttrSet(lbl_1_bss_64.bgMdlId, HU3D_MOTATTR_SHAPE_REV);
+        lbl_1_bss_64.unk14++;
+        lbl_1_bss_64.unk1C -= 0.00833;
+        if (lbl_1_bss_64.unk1C < 0.0f) {
+            lbl_1_bss_64.unk1C = 0.0f;
+        }
+        lbl_1_bss_64.unk24 -= lbl_1_bss_64.unk10;
+        lbl_1_bss_64.unk28 -= lbl_1_bss_64.unk10;
+        if (lbl_1_bss_64.unk24 < 0.0f) {
+            lbl_1_bss_64.unk24 = 0.0f;
+        }
+        if (lbl_1_bss_64.unk28 < 0.0f) {
+            lbl_1_bss_64.unk28 = 0.0f;
+        }
+        if (lbl_1_bss_64.unk24 < 0.2f) {
+            Hu3DModelAttrReset(lbl_1_bss_64.kuriboMdlId, HU3D_MOTATTR_PAUSE);
+        }
+        if (90.0f == lbl_1_bss_64.unk14) {
+            HuAudFXPlay(0x80B);
+        }
+        if (lbl_1_bss_64.unk14 > 120.0f) {
+            fn_1_190();
+            obj->objFunc = NULL;
+        }
+    }
+    else {
+        lbl_1_bss_64.unk24 += 0.004f;
+        if (lbl_1_bss_64.unk24 > 3.0f) {
+            lbl_1_bss_64.unk24 = 3.0f;
+        }
+        lbl_1_bss_64.unk28 += 0.004f;
+        if (lbl_1_bss_64.unk28 > 1.5f) {
+            lbl_1_bss_64.unk28 = 1.5f;
+        }
+        Hu3DMotionSpeedSet(lbl_1_bss_64.skyMdlId, lbl_1_data_A8);
+        lbl_1_data_A8 += 0.05f;
+        if (lbl_1_data_A8 > 4.0f) {
+            lbl_1_data_A8 = 4.0f;
+        }
+        {
+            float seTime[6] = { 405, 426, 494, 540, 590, 630 };
+            s16 pan[6] = { 32, 32, 96, 32, 32, 96 };
+            s32 i = 0;
+            float time = Hu3DMotionTimeGet(lbl_1_bss_64.cliffMdlId);
+            for (i = 0; i < 6; i++) {
+                if (time == seTime[i]) {
+                    HuAudFXPlayPan(0x80C, pan[i]);
+                }
+            }
+        }
+        {
+            float seTime[19] = { 386, 490, 580, 666, 737, 760, 830, 870, 900, 932, 955, 1000, 1024, 1064, 1096, 1130, 1150, 1170, 1180 };
+            s32 i = 0;
+            float time = Hu3DMotionTimeGet(lbl_1_bss_64.cloudMdlId);
+            for (i = 0; i < 19; i++) {
+                if (time == seTime[i]) {
+                    HuAudFXPlay(0x808);
+                }
+            }
+        }
+    }
+    if (lbl_1_data_B0 != 0) {
+        lbl_1_data_B0 += 10;
+        if (lbl_1_data_B0 > 0) {
+            lbl_1_data_B0 = 0;
+        }
+        HuAudFXPitchSet(lbl_1_data_AC, lbl_1_data_B0);
+    }
+    lbl_1_bss_64.unk18 += 1.0f + lbl_1_bss_64.unk30;
+    Hu3DModelScaleSet(lbl_1_bss_64.skyMdlId, lbl_1_bss_64.unk1C, lbl_1_bss_64.unk1C, lbl_1_bss_64.unk1C);
+    Hu3DModelRotSet(lbl_1_bss_64.skyMdlId, 0.0f, 0.0f, lbl_1_bss_64.unk18);
+    lbl_1_bss_64.unk20 += 2.0f + lbl_1_bss_64.unk30;
+    Hu3DModelScaleSet(lbl_1_bss_64.cloudMdlId, lbl_1_bss_64.unk24, lbl_1_bss_64.unk24, lbl_1_bss_64.unk24);
+    Hu3DModelRotSet(lbl_1_bss_64.cloudMdlId, 0.0f, 0.0f, lbl_1_bss_64.unk20);
+    Hu3DModelScaleSet(lbl_1_bss_64.farMdlId, lbl_1_bss_64.unk28, lbl_1_bss_64.unk28, lbl_1_bss_64.unk28);
+    Hu3DModelRotSet(lbl_1_bss_64.farMdlId, 0.0f, 0.0f, lbl_1_bss_64.unk20);
+    lbl_1_bss_64.unk2C -= 2.0f + lbl_1_bss_64.unk30;
+    Hu3DModelRotSet(lbl_1_bss_64.bgMdlId, 0.0f, 0.0f, lbl_1_bss_64.unk2C);
+    if (lbl_1_bss_A8[0].pos.z < 1700.0f || lbl_1_bss_A8[1].pos.z < 1700.0f) {
+        Hu3DModelAttrReset(lbl_1_bss_64.unk3E, HU3D_ATTR_DISPOFF);
+        Hu3DModelAttrSet(lbl_1_bss_64.unk3E, HU3D_MOTATTR_LOOP);
+    }
+    else {
+        Hu3DModelAttrReset(lbl_1_bss_64.unk3E, HU3D_MOTATTR_LOOP);
+    }
+    if (lbl_1_bss_A8[0].unk24 == 1 || lbl_1_bss_A8[1].unk24 == 1) {
+        Hu3DModelAttrReset(lbl_1_bss_64.unk3E, HU3D_MOTATTR_LOOP);
+        Hu3DModelAttrReset(lbl_1_bss_64.unk3C, HU3D_MOTATTR_LOOP);
+        Hu3DModelAttrSet(lbl_1_bss_64.cliffMdlId, HU3D_ATTR_DISPOFF);
+    }
+}
