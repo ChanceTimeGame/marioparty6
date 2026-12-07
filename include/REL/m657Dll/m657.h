@@ -134,18 +134,18 @@ void fn_1_2748(OMOBJ *obj);
 void fn_1_2840(OMOBJ *obj, s16 motNo);
 
 /* part 2 (provisional: part 2 fixes these) */
-s32 fn_1_2B64(s32 no);
+s32 fn_1_2B64(s16 no);
 void fn_1_2BE4(s16 no, s32 flag);
 void fn_1_2C20(s32 no);
-s32 fn_1_2EEC(s32 no);
+s32 fn_1_2EEC(s16 no);
 float *fn_1_2F48(s16 grpNo);
 void fn_1_2F90(s16 no, s32 flag);
 void fn_1_306C(s16 no, HuVecF pos);
 void fn_1_30FC(s16 no);
-s32 fn_1_3154(s16 no);
+s32 fn_1_3154(s32 no);
 void fn_1_31CC(OMOBJ *obj);
 void fn_1_3E1C(OMOBJMAN *objman);
-s32 fn_1_3EEC(s16 no);
+s32 fn_1_3EEC(s32 no);
 s32 fn_1_3F2C(void);
 void fn_1_3F54(void);
 void fn_1_4570(OMOBJMAN *objman);

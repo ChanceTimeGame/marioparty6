@@ -25,7 +25,7 @@ OMOBJ *lbl_1_bss_28;
 
 /* file C: 0x2018 - */
 s32 lbl_1_data_D8[10] = { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
-s32 lbl_1_data_100[10] = { DATANUM(0x8E, 0xA1), DATANUM(0x8E, 0x0A), DATANUM(0x8E, 0x0B), 0, 0, 0, 0, 0, 0, 0 };
+s32 lbl_1_data_100[10] = { DATANUM(DATA_mario, 0xA1), DATANUM(DATA_mario, 0x0A), DATANUM(DATA_mario, 0x0B), 0, 0, 0, 0, 0, 0, 0 };
 s32 lbl_1_data_128[3] = { DATANUM(DATA_m657, 0x0C), DATANUM(DATA_m657, 0x0B), DATANUM(DATA_m657, 0x0A) };
 M657SHADOW lbl_1_data_134 = { 30.0f, 1.0f, 13000.0f, { 0.0f, 10000.0f, 0.0f }, { 0.0f, -100.0f, 0.0f }, { 0.0f, 0.0f, 1.0f }, 0.7f, 240, { 25, 25, 25, 0 } };
 s16 lbl_1_data_170 = -1;
@@ -109,10 +109,10 @@ void fn_1_438(OMOBJ *obj)
     M657PLAYERWORK *data = work->target->data;
     M657PLAYERWORK *player = data;
     s16 camNo = work->cameraBit - 1;
-    HuVecF posA = { 0.0f, 3334.0f, 3549.0f };
-    HuVecF posB = { 0.0f, 202.0f, 690.0f };
-    float *rate;
     HuVecF target;
+    HuVecF posA = { 0.0f, 3334.0f, 3549.0f };
+    HuVecF posB = { 0.0f, 202.0f, 691.0f };
+    float *rate;
 
     work->pos.x = 0.0f;
     rate = fn_1_2F48(player->grpNo);
@@ -120,7 +120,7 @@ void fn_1_438(OMOBJ *obj)
     work->pos.z = posA.z + *rate * (posB.z - posA.z);
     target = player->pos;
     target.x = 0.0f;
-    target.y = player->pos.y * 0.5f;
+    target.y = 0.5f * player->pos.y;
     target.z = target.z - 800.0f;
     Hu3DCameraPosSet(work->cameraBit, work->pos.x, work->pos.y, work->pos.z, 0.0f, 1.0f, 0.0f, target.x, target.y, target.z);
 }
@@ -237,8 +237,6 @@ void fn_1_CA0(s16 mode, s16 frameNo)
 
 void fn_1_D28(s16 mode, s16 frameNo)
 {
-    s16 playerNo[2] = { -1, -1 };
-    s16 charNo[2] = { -1, -1 };
     s32 score[2];
     OMOBJ *obj;
     M657PLAYERWORK *player;
@@ -246,6 +244,8 @@ void fn_1_D28(s16 mode, s16 frameNo)
     u16 winner;
 
     if (MgSeqFrameNoGet() == 0) {
+        s16 charNo[2] = { -1, -1 };
+        s16 playerNo[2] = { -1, -1 };
         obj = lbl_1_bss_30[0];
         player = obj->data;
         charNo[0] = player->charNo;
@@ -272,7 +272,7 @@ void fn_1_D28(s16 mode, s16 frameNo)
             lbl_1_data_0->result = 2;
         } else if (score[0] == score[1]) {
             winner = MgSeqWinnerSet(-1, -1, -1, -1);
-        } else if (abs(score[1]) > abs(score[0])) {
+        } else if (abs(score[0]) < abs(score[1])) {
             winner = MgSeqWinnerSet(charNo[0], -1, -1, -1);
             fn_1_2BE4(0, 1);
             lbl_1_data_0->winSide[0] = 0;
@@ -385,7 +385,8 @@ void fn_1_15C0(OMOBJMAN *objman)
     OMOBJ *obj;
     M657STAGEWORK *work;
 
-    obj = lbl_1_bss_28 = omAddObjEx(objman, 30, 6, 3, -1, fn_1_1B84);
+    obj = omAddObjEx(objman, 30, 6, 3, -1, fn_1_1B84);
+    lbl_1_bss_28 = obj;
     obj->stat |= 0x100;
     work = obj->data = HuMemDirectMallocNum(HEAP_HEAP, sizeof(M657STAGEWORK), HU_MEMNUM_OVL);
     memset(work, 0, sizeof(M657STAGEWORK));
@@ -395,9 +396,9 @@ void fn_1_1658(void) { }
 
 void fn_1_165C(OMOBJ *obj)
 {
-    s16 unused = 0;
     M657STAGEWORK *work = obj->data;
     HU3D_MODELID modelId = 0;
+    s16 unused = 0;
 
     modelId = obj->mdlId[0] = Hu3DModelCreateData(DATANUM(DATA_m657, 0x06));
     Hu3DModelLayerSet(modelId, 1);
@@ -555,9 +556,9 @@ void fn_1_21CC(OMOBJ *obj)
 {
     M657PLAYERWORK *data = obj->data;
     M657PLAYERWORK *work = data;
-    s32 grpNo;
-    s16 cameraBit[2] = { 1, 2 };
     M657SHADOW *shadow = &lbl_1_data_134;
+    u16 cameraBit[2] = { 1, 2 };
+    s32 grpNo;
     s16 charNo;
     HU3D_MODELID modelId;
     s16 i;
@@ -591,14 +592,16 @@ void fn_1_21CC(OMOBJ *obj)
 void fn_1_23F4(OMOBJ *obj)
 {
     M657PLAYERWORK *work = obj->data;
-    char *hookName = NULL;
-    s16 i = 0;
+    s16 i;
     HU3D_MODELID modelId;
     HU3D_MOTIONID motId;
+    char *hookName;
     HU3D_MODELID rocketL;
     HU3D_MODELID rocketR;
     HU3D_MODELID rocketC;
 
+    hookName = NULL;
+    i = 0;
     modelId = obj->mdlId[1] = Hu3DModelCreateData(DATANUM(DATA_m657, 0x09));
     for (i = 0; i < 3; i++) {
         motId = obj->mtnId[i + 3] = Hu3DJointMotionData(modelId, lbl_1_data_128[i]);
