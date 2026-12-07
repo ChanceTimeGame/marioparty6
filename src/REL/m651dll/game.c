@@ -23,17 +23,25 @@ typedef struct M651Meteor_s {
 } M651_METEOR; /* size 0x50 */
 
 typedef struct M651Stage_s {
-    u8 unk0[0xC];
+    HU3D_MODELID skyMdlId; /* 0x00 */
+    HU3D_MODELID cloudMdlId; /* 0x02 */
+    HU3D_MODELID farMdlId; /* 0x04 */
+    HU3D_MODELID kuriboMdlId; /* 0x06 */
+    HU3D_MODELID bgMdlId; /* 0x08 */
     s32 unkC; /* 0x0C */
     float unk10; /* 0x10 */
     s32 unk14; /* 0x14 */
-    u8 unk18[0x24 - 0x18];
+    float unk18; /* 0x18 */
+    float unk1C; /* 0x1C */
+    float unk20; /* 0x20 */
     float unk24; /* 0x24 */
-    u8 unk28[0x30 - 0x28];
+    float unk28; /* 0x28 */
+    float unk2C; /* 0x2C */
     float unk30; /* 0x30 */
-    u8 unk34[0x38 - 0x34];
+    HU3D_MODELID cliffMdlId; /* 0x34 */
     float unk38; /* 0x38 */
-    u8 unk3C[0x40 - 0x3C];
+    HU3D_MODELID unk3C; /* 0x3C */
+    HU3D_MODELID unk3E; /* 0x3E */
     s32 unk40; /* 0x40 */
 } M651_STAGE; /* size 0x44 */
 
@@ -51,7 +59,8 @@ typedef struct M651Player_s {
     s32 unk2C; /* 0x2C */
     HU3D_MODELID markMdlId; /* 0x30 */
     HU3D_MOTIONID markMotId; /* 0x32 */
-    u8 unk34[0x58 - 0x34];
+    u8 unk34[0x4C - 0x34];
+    HuVecF unk4C; /* 0x4C */
     HuVecF dir; /* 0x58 */
     float unk64; /* 0x64 */
     s32 type; /* 0x68 */
@@ -337,6 +346,7 @@ void fn_1_2034(OMOBJ *obj);
 void fn_1_23D4(OMOBJ *obj);
 void fn_1_242C(OMOBJ *obj);
 void fn_1_24BC(OMOBJ *obj);
+void fn_1_29A4(OMOBJ *obj);
 
 void fn_1_18EC(OMOBJ *obj);
 
@@ -544,4 +554,63 @@ void fn_1_242C(OMOBJ *obj)
         CharModelVoiceFlagSet(player->charNo, FALSE);
         obj->objFunc = fn_1_24BC;
     }
+}
+
+void fn_1_24BC(OMOBJ *obj)
+{
+    M651_PLAYER *player;
+
+    player = obj->data;
+    player->unk4C.x += 12.0f * player->dir.x;
+    player->unk4C.y += 12.0f * player->dir.y;
+    player->unk4C.z += 12.0f * player->dir.z;
+    Hu3DModelPosSet(player->mdlId, player->unk4C.x, player->unk4C.y, player->unk4C.z);
+    Hu3DModelRotSet(player->mdlId, 90.0f, 0.0f, player->unk64);
+    Hu3DModelAttrReset(player->mdlId, HU3D_ATTR_DISPOFF);
+    OSReport("pos : %f, %f, %f\n", player->dir.x, player->dir.y, player->dir.z);
+}
+
+void fn_1_25B0(void)
+{
+    OMOBJ *obj;
+
+    lbl_1_bss_64.skyMdlId = Hu3DModelCreate(HuDataSelHeapReadNum(DATANUM(DATA_m651, 0x00), HU_MEMNUM_OVL, HEAP_MODEL));
+    Hu3DModelAttrSet(lbl_1_bss_64.skyMdlId, HU3D_MOTATTR_LOOP);
+    lbl_1_bss_64.farMdlId = Hu3DModelCreate(HuDataSelHeapReadNum(DATANUM(DATA_m651, 0x02), HU_MEMNUM_OVL, HEAP_MODEL));
+    Hu3DModelAttrSet(lbl_1_bss_64.farMdlId, HU3D_MOTATTR_LOOP);
+    lbl_1_bss_64.cloudMdlId = Hu3DModelCreate(HuDataSelHeapReadNum(DATANUM(DATA_m651, 0x01), HU_MEMNUM_OVL, HEAP_MODEL));
+    Hu3DModelAttrSet(lbl_1_bss_64.cloudMdlId, HU3D_MOTATTR_SHAPE_LOOP);
+    Hu3DModelAttrSet(lbl_1_bss_64.cloudMdlId, HU3D_MOTATTR_LOOP);
+    lbl_1_bss_64.kuriboMdlId = Hu3DModelCreate(HuDataSelHeapReadNum(DATANUM(DATA_m651, 0x04), HU_MEMNUM_OVL, HEAP_MODEL));
+    Hu3DModelAttrSet(lbl_1_bss_64.kuriboMdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DMotionSpeedSet(lbl_1_bss_64.kuriboMdlId, 2.0f);
+    lbl_1_bss_64.bgMdlId = Hu3DModelCreate(HuDataSelHeapReadNum(DATANUM(DATA_m651, 0x03), HU_MEMNUM_OVL, HEAP_MODEL));
+    Hu3DModelAttrReset(lbl_1_bss_64.bgMdlId, HU3D_MOTATTR_LOOP);
+    lbl_1_bss_64.unk30 = 0.0f;
+    lbl_1_bss_64.cliffMdlId = Hu3DModelCreate(HuDataSelHeapReadNum(DATANUM(DATA_m651, 0x05), HU_MEMNUM_OVL, HEAP_MODEL));
+    lbl_1_bss_64.unk38 = 1.0f;
+    Hu3DModelAttrSet(lbl_1_bss_64.cliffMdlId, HU3D_MOTATTR_LOOP);
+    lbl_1_bss_64.unk3C = Hu3DModelCreate(HuDataSelHeapReadNum(DATANUM(DATA_m651, 0x06), HU_MEMNUM_OVL, HEAP_MODEL));
+    lbl_1_bss_64.unk3E = Hu3DModelCreate(HuDataSelHeapReadNum(DATANUM(DATA_m651, 0x07), HU_MEMNUM_OVL, HEAP_MODEL));
+    Hu3DModelAttrSet(lbl_1_bss_64.unk3C, HU3D_MOTATTR_LOOP);
+    Hu3DModelAttrSet(lbl_1_bss_64.unk3E, HU3D_MOTATTR_LOOP);
+    Hu3DModelAttrSet(lbl_1_bss_64.unk3E, HU3D_ATTR_DISPOFF);
+    Hu3DModelLayerSet(lbl_1_bss_64.bgMdlId, 0);
+    Hu3DModelLayerSet(lbl_1_bss_64.skyMdlId, 1);
+    Hu3DModelLayerSet(lbl_1_bss_64.farMdlId, 2);
+    Hu3DModelLayerSet(lbl_1_bss_64.cloudMdlId, 3);
+    Hu3DModelLayerSet(lbl_1_bss_64.cliffMdlId, 4);
+    Hu3DModelLayerSet(lbl_1_bss_64.unk3C, 4);
+    Hu3DModelLayerSet(lbl_1_bss_64.unk3E, 4);
+    obj = omAddObjEx(fn_1_A0(), 0x150, 0, 0, 0, fn_1_29A4);
+    obj->data = &lbl_1_bss_64;
+    lbl_1_bss_64.unk14 = 0;
+    lbl_1_bss_64.unk18 = 0.0f;
+    lbl_1_bss_64.unk1C = 0.0f;
+    lbl_1_bss_64.unk20 = 0.0f;
+    lbl_1_bss_64.unk24 = 0.0f;
+    lbl_1_bss_64.unk28 = 0.0f;
+    lbl_1_bss_64.unk2C = 1.0f;
+    lbl_1_bss_64.unkC = 0;
+    lbl_1_bss_64.unk40 = 0;
 }
