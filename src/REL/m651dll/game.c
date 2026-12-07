@@ -799,7 +799,8 @@ void fn_1_36F8(void)
     }
     else {
         s32 winNo = (lbl_1_bss_A8[0].unk24 == 1) ? 1 : 0;
-        Hu3DModelAttrSet(lbl_1_bss_A8[winNo].mdlId, HU3D_MOTATTR_PAUSE);
+        HU3D_MODELID mdlId = lbl_1_bss_A8[winNo].mdlId;
+        Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
         CharMotionShiftSet(lbl_1_bss_A8[winNo].charNo, lbl_1_bss_A8[winNo].motId[3], 0.0f, 15.0f, 0);
         {
             s32 sideX = rand8() % 2;
