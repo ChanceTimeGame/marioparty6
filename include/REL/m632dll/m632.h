@@ -32,9 +32,7 @@ typedef struct M632Work_s {
     s16 unk020[2]; /* 0x020 */
     s16 unk024[4]; /* 0x024: per-player hakoniwa models */
     s16 unk02C; /* 0x02C */
-    s16 unk02E; /* 0x02E */
-    s16 unk030; /* 0x030 */
-    s16 unk032; /* 0x032 */
+    s16 unk02E[3]; /* 0x02E */
     s16 unk034; /* 0x034 */
     s16 unk036; /* 0x036 */
     s16 unk038; /* 0x038 */
@@ -64,7 +62,7 @@ typedef struct M632Work_s {
     HuVecF unk1DC; /* 0x1DC */
     MGTIMER *timer; /* 0x1E8 */
     s32 unk1EC; /* 0x1EC */
-    u32 unk1F0; /* 0x1F0: player bits */
+    s32 unk1F0; /* 0x1F0: player bits */
     s32 unk1F4[64]; /* 0x1F4 */
     s32 unk2F4[64]; /* 0x2F4 */
     s32 streamNo; /* 0x3F4 */
@@ -77,6 +75,14 @@ typedef struct M632Work_s {
     } unk404[10]; /* 0x404 */
     s32 unk454[10]; /* 0x454 */
 } M632_WORK; /* size 0x47C */
+
+/* A candidate cell for the computer's move (fn_1_604C) */
+typedef struct M632Cell_s {
+    s32 x;
+    s32 z;
+    float dist;
+    s32 score;
+} M632_CELL;
 
 extern M632_WORK lbl_1_bss_0;
 
@@ -98,6 +104,16 @@ void fn_1_2F90(void);
 void fn_1_3510(MGACTOR *actorP, int param);
 int fn_1_353C(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b);
 void ObjectSetup(void);
+void fn_1_4C8C(HU3D_MODEL *modelP, Mtx *mtx);
+void fn_1_4C90(void);
+void fn_1_4D48(void);
+void fn_1_50A0(s32 playerNo);
 void fn_1_535C(void);
+void fn_1_5400(s32 playerNo);
+void fn_1_597C(s32 playerNo);
+void fn_1_5D34(s32 playerNo);
+int fn_1_5FE4(const void *a, const void *b);
+s32 fn_1_604C(s32 playerNo, s32 x, s32 z, s32 *outX, s32 *outZ);
+void fn_1_6574(void *a, size_t n, size_t es, int (*cmp)(const void *, const void *));
 
 #endif
