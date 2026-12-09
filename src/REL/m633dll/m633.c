@@ -105,7 +105,7 @@ void fn_1_310(s16 mode, s16 frameNo)
     if (frameNo == 0) {
         fn_1_7E70(0);
         for (i = 0; i < 4; i++) {
-            if (lbl_1_bss_0.com[i]) {
+            if (lbl_1_bss_0.runner[i]) {
                 lbl_1_bss_0.playerObj[i]->objFunc = fn_1_32C0;
             }
             else {
@@ -115,7 +115,7 @@ void fn_1_310(s16 mode, s16 frameNo)
     }
     else if (fn_1_7F40()) {
         for (i = 0; i < 4; i++) {
-            if (!lbl_1_bss_0.com[i] && lbl_1_bss_0.playerObj[i]->work[1] == 4) {
+            if (!lbl_1_bss_0.runner[i] && lbl_1_bss_0.playerObj[i]->work[1] == 4) {
                 num++;
             }
         }
@@ -144,7 +144,7 @@ void fn_1_690(s16 mode, s16 frameNo)
         fn_1_70A8(0);
         for (i = 0; i < 4; i++) {
             lbl_1_bss_0.unk80[i] = 0;
-            if (!lbl_1_bss_0.com[i]) {
+            if (!lbl_1_bss_0.runner[i]) {
                 lbl_1_bss_0.playerObj[i]->objFunc = fn_1_28A4;
             }
             else {
@@ -177,7 +177,7 @@ void fn_1_690(s16 mode, s16 frameNo)
         for (i = 0; i < 4; i++) {
             player = lbl_1_bss_0.player[i];
             MgPlayerDespawn(player);
-            if (!lbl_1_bss_0.com[i]) {
+            if (!lbl_1_bss_0.runner[i]) {
                 CharMotionShiftSet(player->charNo, player->omObj->mtnId[0], 0.0f, 6.0f, 0);
                 lbl_1_bss_0.playerObj[i]->objFunc = fn_1_26B4;
             }
@@ -244,7 +244,7 @@ void fn_1_C78(s16 mode, s16 frameNo)
         num = 0;
         for (i = 0; i < 4; i++) {
             player = lbl_1_bss_0.player[i];
-            if (!lbl_1_bss_0.com[i]) {
+            if (!lbl_1_bss_0.runner[i]) {
                 lbl_1_bss_0.playerObj[i]->objFunc = fn_1_26B4;
                 Hu3DModelRotSet(lbl_1_bss_0.cannonModel, 0.0f, 0.0f, 0.0f);
                 Hu3DModelRotSet(lbl_1_bss_0.unk112, 0.0f, 0.0f, 0.0f);
@@ -277,7 +277,7 @@ void fn_1_C78(s16 mode, s16 frameNo)
         }
         if (lbl_1_bss_0.unkE0 == 0) {
             for (i = 0; i < 4; i++) {
-                if (!lbl_1_bss_0.com[i]) {
+                if (!lbl_1_bss_0.runner[i]) {
                     winner[0] = lbl_1_bss_0.charNo[i];
                     lbl_1_bss_0.winFlag[i] = 1;
                     coin[i] = 10;
@@ -288,7 +288,7 @@ void fn_1_C78(s16 mode, s16 frameNo)
         else {
             num = 0;
             for (i = 0; i < 4; i++) {
-                if (lbl_1_bss_0.com[i]) {
+                if (lbl_1_bss_0.runner[i]) {
                     winner[num++] = lbl_1_bss_0.charNo[i];
                     lbl_1_bss_0.winFlag[i] = 1;
                     coin[i] = 10;
@@ -546,10 +546,10 @@ void fn_1_1598(OMOBJ *obj)
         lbl_1_bss_0.charNo[i] = GwPlayerConf[i].charNo;
         lbl_1_bss_0.padNo[i] = GwPlayerConf[i].padNo;
         if (GwPlayerConf[i].grpNo == 0) {
-            lbl_1_bss_0.com[i] = 0;
+            lbl_1_bss_0.runner[i] = 0;
         }
         else {
-            lbl_1_bss_0.com[i] = 1;
+            lbl_1_bss_0.runner[i] = 1;
         }
         if (lbl_1_bss_0.charNo[i] == 3) {
             lbl_1_bss_0.player[i] = MgPlayerCreate(i, &param, 2, 1, -15, lbl_1_data_220);
@@ -561,7 +561,7 @@ void fn_1_1598(OMOBJ *obj)
         param.param++;
         llightId = Hu3DLLightCreate(lbl_1_bss_0.player[i]->actor->mdlId, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 160, 160, 160);
         Hu3DLLightInfinitytSet(lbl_1_bss_0.player[i]->actor->mdlId, llightId);
-        if (!lbl_1_bss_0.com[i]) {
+        if (!lbl_1_bss_0.runner[i]) {
             Hu3DModelHookSet(lbl_1_bss_0.cannonModel, "633biribiri-P1st", lbl_1_bss_0.player[i]->actor->mdlId);
             MgPlayerDespawn(lbl_1_bss_0.player[i]);
             lbl_1_bss_0.playerObj[i] = omAddObjEx(lbl_1_bss_0.objman, 32730, 0, 0, -1, fn_1_26B4);
@@ -770,7 +770,7 @@ void fn_1_28A4(OMOBJ *obj)
         playerPos = lbl_1_bss_0.player[i]->actor->pos;
         hit = 0;
         playerPos.y = 0.0f;
-        if (lbl_1_bss_0.com[i] && !lbl_1_bss_0.unk80[i]) {
+        if (lbl_1_bss_0.runner[i] && !lbl_1_bss_0.unk80[i]) {
             PSVECSubtract(&pos68, &playerPos, &diff);
             dist = PSVECMag(&diff);
             if (dist < lbl_1_bss_0.unkA34) {
@@ -897,7 +897,7 @@ void fn_1_382C(OMOBJ *obj) { }
 void fn_1_3830(s32 playerNo)
 {
     if (GwPlayerConf[playerNo].type != 0 && !lbl_1_bss_0.unk80[playerNo]) {
-        if (!lbl_1_bss_0.com[playerNo]) {
+        if (!lbl_1_bss_0.runner[playerNo]) {
             fn_1_38C0(playerNo);
         }
         else {

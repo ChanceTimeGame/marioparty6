@@ -54,7 +54,7 @@ typedef struct M633Work_s {
     MGPLAYER *player[4]; /* 0x040 */
     s32 charNo[4]; /* 0x050 */
     s32 padNo[4]; /* 0x060 */
-    s32 com[4]; /* 0x070: 0 = the cannon player */
+    s32 runner[4]; /* 0x070: 0 = the cannon player (GwPlayerConf grpNo 0), 1 = a runner */
     s32 unk80[4]; /* 0x080: out (hit) */
     HuVecF unk90[4]; /* 0x090 */
     s32 unkC0[4]; /* 0x0C0 */
