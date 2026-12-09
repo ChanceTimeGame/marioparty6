@@ -68,9 +68,17 @@ struct M667Effect_s {
     s16 unk4; /* 0x04 */
     HU3D_MODELID mdlId; /* 0x06 */
     s16 unk8; /* 0x08 */
-    u8 unkA[0x24 - 0xA];
+    s16 num; /* 0x0A (part 2) */
+    s16 count; /* 0x0C (part 2) */
+    u8 unkE[0x14 - 0xE];
+    float alpha; /* 0x14 (part 2) */
+    u8 unk18[0x24 - 0x18];
     HuVecF pos; /* 0x24 */
-    u8 unk30[0x50 - 0x30];
+    HuVecF vel; /* 0x30 (part 2) */
+    u8 unk3C[0x40 - 0x3C];
+    struct M667Trail_s *trail; /* 0x40 (part 2) */
+    M667_EFFECT **list; /* 0x44 (part 2) */
+    u8 unk48[0x50 - 0x48];
 };
 
 /* One entry of the effect table lbl_1_data_494. */
@@ -118,13 +126,18 @@ typedef struct M667Player_s {
     float rotYStart; /* 0x30 */
     float rotY; /* 0x34 */
     float rotYEnd; /* 0x38 */
-    u8 unk3C[0x68 - 0x3C];
+    u8 unk3C[0x44 - 0x3C];
+    HuVecF posStart; /* 0x44 (part 2) */
+    HuVecF posEnd; /* 0x50 (part 2) */
+    u8 unk5C[0x68 - 0x5C];
     HuVecF dir; /* 0x68 */
     u8 unk74[0x7C - 0x74];
     s16 unk7C; /* 0x7C */
     s16 unk7E; /* 0x7E */
     s16 cloudNo; /* 0x80 */
-    u8 unk82[0x8A - 0x82];
+    s16 ballNo; /* 0x82 (part 2) */
+    char *hookName; /* 0x84 (part 2) */
+    u8 unk88[0x8A - 0x88];
     s16 comDif; /* 0x8A */
     s16 unk8C; /* 0x8C */
     s16 unk8E; /* 0x8E */
@@ -177,7 +190,7 @@ typedef struct M667Ball_s {
     HU3D_MODELID mdlId; /* 0x06 */
     s16 x; /* 0x08 */
     s16 z; /* 0x0A */
-    u32 unkC; /* 0x0C */
+    float radius; /* 0x0C (part 2) */
     float t; /* 0x10 */
     float speed; /* 0x14 */
     HuVecF start; /* 0x18 */
@@ -188,7 +201,8 @@ typedef struct M667Ball_s {
 
 /* The ball manager (lbl_1_bss_8, fn_1_6988); size 0x334. */
 typedef struct M667BallMan_s {
-    u32 unk0;
+    s16 unk0;
+    s16 unk2; /* (part 2) */
     M667_BALL ball[12];
 } M667_BALLMAN;
 
@@ -336,9 +350,9 @@ float fn_1_7FA0(float start, float end, float t);
 float fn_1_80AC(HuVecF *a, HuVecF *b);
 void fn_1_8254(float *curve, HuVecF *a, HuVecF *b, HuVecF *c);
 float fn_1_84E8(float *curve, float t);
-void fn_1_8544(HuVecF *in, HuVecF *out);
-void *fn_1_895C(HU3D_MODELID mdlId);
-void fn_1_8AE4(HU3D_MODELID mdlId, void *buf, float r, float g, float b);
+s32 fn_1_8544(HuVecF *in, HuVecF *out);
+s8 *fn_1_895C(s32 mdlId);
+void fn_1_8AE4(s32 mdlId, s8 *buf, float r, float g, float b);
 void fn_1_8CBC(HuVecF *pos, s32 seNo);
 int fn_1_8E5C(s32 seNo);
 M667_MDLDEF *fn_1_8F58(s32 no);
