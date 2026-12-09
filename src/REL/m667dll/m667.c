@@ -291,7 +291,7 @@ M667_EFFECT *fn_1_2098(int type, HuVecF *pos);
 void fn_1_21B8(M667_EFFECT *eff);
 void fn_1_21CC(s16 no, int mode);
 M667_BALL *fn_1_2230(s16 no);
-int fn_1_2270(int side);
+s16 fn_1_2270(int side);
 void fn_1_2338(s16 no, HuVecF *from, HuVecF *to, float height);
 void fn_1_25E8(void);
 void fn_1_2644(s16 no);
@@ -794,7 +794,7 @@ void fn_1_D6C(int no, HuVecF *pos)
     HSF_OBJECT *hsfObj = NULL;
     Mtx mtx;
     s32 type;
-    HU3D_MODELID mdlId;
+    s32 mdlId;
 
     if (lbl_1_bss_18 != NULL) {
         (void)lbl_1_data_364[no];
@@ -807,7 +807,7 @@ void fn_1_D6C(int no, HuVecF *pos)
                 break;
             case 1:
                 hsfObj = Hu3DModelObjPtrGet(mdlId, lbl_1_data_334[no]);
-                if (hsfObj != NULL) {
+                if (hsfObj) {
                     pos->x = hsfObj->mesh.base.pos.x;
                     pos->y = hsfObj->mesh.base.pos.y;
                     pos->z = hsfObj->mesh.base.pos.z;
@@ -908,8 +908,8 @@ void fn_1_1338(int no)
 {
     M667_RAIL *rail;
     s16 idx;
-    HuVecF dir;
     HuVecF pos;
+    HuVecF dir;
     float angle;
     float t;
 
@@ -1003,9 +1003,10 @@ void fn_1_1810(int no, int x, int z)
 
 M667_CLOUD *fn_1_1934(int no)
 {
-    if (lbl_1_bss_18 != NULL) {
-        return &lbl_1_bss_18->cloud[no];
+    if (lbl_1_bss_18 == NULL) {
+        return;
     }
+    return &lbl_1_bss_18->cloud[no];
 }
 
 void fn_1_1968(int no, int dx, int dz)
@@ -1056,18 +1057,20 @@ BOOL fn_1_1AD4(int no, int x, int z)
     M667_CLOUD *other;
     s32 i;
 
-    if (lbl_1_bss_18 != NULL) {
-        cloud = &lbl_1_bss_18->cloud[no];
-        if (cloud->on) {
-            for (i = 0; i < 4; i++) {
-                other = &lbl_1_bss_18->cloud[i];
-                if (cloud != other && other->on && other->x == x && other->z == z) {
-                    return TRUE;
-                }
-            }
-            return FALSE;
+    if (lbl_1_bss_18 == NULL) {
+        return;
+    }
+    cloud = &lbl_1_bss_18->cloud[no];
+    if (!cloud->on) {
+        return;
+    }
+    for (i = 0; i < 4; i++) {
+        other = &lbl_1_bss_18->cloud[i];
+        if (cloud != other && other->on && other->x == x && other->z == z) {
+            return TRUE;
         }
     }
+    return FALSE;
 }
 
 void fn_1_1B98(void)
@@ -1228,7 +1231,7 @@ void fn_1_21CC(s16 no, int mode)
 {
     M667_BALL *ball = fn_1_2230(no);
 
-    if (ball != NULL && ball->mode != mode) {
+    if (ball && ball->mode != mode) {
         ball->time = 0;
         ball->mode = mode;
     }
@@ -1242,7 +1245,7 @@ M667_BALL *fn_1_2230(s16 no)
     return &lbl_1_bss_8->ball[no];
 }
 
-int fn_1_2270(int side)
+s16 fn_1_2270(int side)
 {
     HuVecF pos = { 0.0f, 0.0f, 0.0f };
     M667_BALLMAN *work;
@@ -1264,19 +1267,19 @@ int fn_1_2270(int side)
 void fn_1_2338(s16 no, HuVecF *from, HuVecF *to, float height)
 {
     M667_BALL *ball;
+    HuVecF mid;
+    HuVecF ofs;
+    HuVecF dir;
     HuVecF start;
     HuVecF end;
-    HuVecF dir;
-    HuVecF ofs;
-    HuVecF mid;
     float dist;
-    float len;
     float y;
+    float len;
 
     ball = fn_1_2230(no);
-    if (ball != NULL) {
-        ball->x = (from->x - -300.0f) / 200.0f;
-        ball->z = (from->z - -700.0f) / 200.0f;
+    if (ball) {
+        ball->x = (to->x - -300.0f) / 200.0f;
+        ball->z = (to->z - -700.0f) / 200.0f;
         dist = fn_1_80AC(from, to);
         start = *from;
         end = *to;
@@ -1313,7 +1316,7 @@ void fn_1_25E8(void)
 
     for (i = 0; i < 12; i++) {
         ball = fn_1_2230(i);
-        if (ball != NULL) {
+        if (ball) {
             MgActorKill(ball->actor);
         }
     }
@@ -1328,9 +1331,10 @@ void fn_1_2644(s16 no)
     float scale;
 
     ball = fn_1_2230(no);
-    if (ball != NULL) {
+    if (ball) {
         switch (ball->mode) {
             case 0:
+            case 1:
                 break;
             case 2:
                 ball->time++;
@@ -1401,10 +1405,10 @@ int fn_1_2998(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b)
     M667_BALL *ball;
     s16 no;
     s16 playerNo;
-    HuVecF pos;
-    HuVecF up;
-    HuVecF playerPos;
     HuVecF start;
+    HuVecF playerPos;
+    HuVecF up;
+    HuVecF pos;
 
     if (a->type == b->type) {
         return FALSE;
@@ -1592,12 +1596,11 @@ void fn_1_30C4(OMOBJ *obj)
 
 void fn_1_3300(OMOBJ *obj)
 {
-    M667_MAIN *work;
+    M667_MAIN *work = obj->data;
     s32 unused = 0;
     s32 charNo[3];
     s32 i;
 
-    work = obj->data;
     MgSeqModeChangeOff();
     switch (work->subMode) {
         case 0:
@@ -1608,13 +1611,14 @@ void fn_1_3300(OMOBJ *obj)
             work->subMode++;
             break;
         case 1:
-            if (--work->time > 0) {
+            work->time--;
+            if (work->time > 0) {
                 break;
             }
             WipeCreate(WIPE_MODE_OUT, WIPE_TYPE_NORMAL, 60);
             work->time = 60;
             for (i = 0; i < 3; i++) {
-                if (lbl_1_bss_2C->list[i] != NULL) {
+                if (lbl_1_bss_2C->list[i]) {
                     fn_1_6BF0(lbl_1_bss_2C->list[i]->playerNo, 10);
                     charNo[i] = lbl_1_bss_2C->list[i]->charNo;
                 } else {
@@ -1625,7 +1629,8 @@ void fn_1_3300(OMOBJ *obj)
             work->subMode++;
             break;
         case 2:
-            if (--work->time > 0) {
+            work->time--;
+            if (work->time > 0) {
                 break;
             }
             MgSeqModeChangeOn();
@@ -1636,13 +1641,12 @@ void fn_1_3300(OMOBJ *obj)
 
 void fn_1_34EC(OMOBJ *obj)
 {
-    M667_MAIN *work;
+    M667_MAIN *work = obj->data;
     s32 unused = 0;
     s32 i;
     HU3D_MODELID mdlId;
 
-    work = obj->data;
-    if (lbl_1_bss_2C->obj[5] != NULL) {
+    if (lbl_1_bss_2C->obj[5]) {
         work->seTime++;
         switch (lbl_1_bss_2C->seMode) {
             case 0:
@@ -1666,10 +1670,11 @@ void fn_1_34EC(OMOBJ *obj)
             work->subMode++;
             break;
         case 1:
-            if (--work->time > 0) {
+            work->time--;
+            if (work->time > 0) {
                 break;
             }
-            if (lbl_1_bss_2C->obj[5] != NULL) {
+            if (lbl_1_bss_2C->obj[5]) {
                 mdlId = lbl_1_bss_2C->obj[5]->mdlId[0];
                 Hu3DMotionTimeSet(mdlId, 0.0f);
                 Hu3DMotionSpeedSet(mdlId, 1.0f);
@@ -1681,7 +1686,8 @@ void fn_1_34EC(OMOBJ *obj)
             break;
         case 2:
             if (lbl_1_bss_2C->listNum > 1) {
-                if (--work->time > 0) {
+                work->time--;
+                if (work->time > 0) {
                     break;
                 }
             } else if (lbl_1_bss_10->mode != 0) {
@@ -1725,7 +1731,7 @@ void fn_1_38D0(OMOBJ *obj)
 void fn_1_38E4(OMOBJ *obj)
 {
     M667_CAMERA *work = obj->data;
-    s32 camBit = 1;
+    s16 camBit = 1;
 
     Hu3DCameraCreate(camBit);
     Hu3DCameraPerspectiveSet(camBit, 45.0f, 20.0f, 15000.0f, 1.2f);
@@ -1764,14 +1770,13 @@ void fn_1_39D4(OMOBJ *obj)
 
 void fn_1_3ACC(OMOBJ *obj)
 {
-    M667_STAGE *work;
+    M667_STAGE *work = obj->data;
     s32 unused = 0;
-    s32 unk[8] = { 0 };
     COL_ATTRPARAM attrParam;
+    MGACTOR_PARAM param = { 0 };
     s32 i;
     s32 mdlId;
 
-    work = obj->data;
     fn_1_1238(work, lbl_1_bss_2C->obj[1]->mdlId[0]);
     MgActorColMapInit(work->colMdlId, lbl_1_bss_18->colMdlNum, 40);
     for (i = 0; i < 4; i++) {
@@ -1814,8 +1819,8 @@ void fn_1_3D74(OMOBJ *obj)
     M667_PLAYER *work = obj->data;
     MGACTOR_PARAM param = { 0 };
     HuVecF pos;
-    s32 side;
     s32 camBit;
+    s32 side;
     s32 actFlag;
     s16 time;
     s16 step;
