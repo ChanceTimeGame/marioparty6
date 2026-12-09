@@ -1030,10 +1030,830 @@ void fn_1_38C0(s32 playerNo)
 }
 
 /* @@PART2@@ */
-void fn_1_3FFC(s32 playerNo) { }
-void fn_1_5ED0(HuVecF *pos, HuVecF *dir) { }
-void fn_1_6DE8(void) { }
-void fn_1_70A8(s32 no) { }
-void fn_1_7E70(s32 no) { }
-s32 fn_1_7F40(void) { return 0; }
+/* part 2's data (part 1 owns the unit's data; these follow fn_1_38C0's lbl_1_data_260) */
+s32 lbl_1_data_270[4] = { 20, 45, 55, 100 };
+s32 lbl_1_data_280[4] = { 15, 25, 40, 100 };
+
+#include "humath.h"
+
+void fn_1_3FFC(s32 playerNo)
+{
+    MGPLAYER *player;
+    M633_COM *com;
+    HuVecF pos;
+
+    player = lbl_1_bss_0.player[playerNo];
+    com = &lbl_1_bss_0.comWork[playerNo];
+    if (lbl_1_bss_0.unk108 == 0) {
+        fn_1_55D0(player, com);
+        if (com->mode == 2) {
+            pos = player->actor->pos;
+            com->angle = HuAtan(pos.z, pos.x);
+            com->targetPos = pos;
+            com->timer = 0;
+        }
+        com->mode = 0;
+    } else if (com->mode == 0) {
+        if (frandmod(100) < lbl_1_data_270[GwPlayerConf[playerNo].comDif]) {
+            com->mode = 2;
+        } else {
+            com->mode = 1;
+        }
+    }
+    if (com->mode == 1 && lbl_1_bss_0.unkAD4 != 0) {
+        if (frandmod(100) < lbl_1_data_280[GwPlayerConf[playerNo].comDif]) {
+            com->mode = 2;
+        }
+    }
+    switch (com->mode) {
+        case 0:
+        case 1:
+            fn_1_55D0(player, com);
+            break;
+        case 2:
+            switch (lbl_1_bss_0.unk108) {
+                case 0:
+                    fn_1_55D0(player, com);
+                    break;
+                case 1:
+                    fn_1_45EC(player, com, NULL);
+                    break;
+                case 2:
+                    fn_1_4A00(player, com, NULL, NULL);
+                    break;
+                default:
+                    fn_1_51D4(player, com);
+                    break;
+            }
+            break;
+    }
+}
+
+BOOL fn_1_4260(HuVecF *start, HuVecF *end, HuVecF *pos, HuVecF *out, float *dist)
+{
+    HuVecF line;
+    HuVecF ofs;
+    HuVecF diff;
+    float dot;
+    float len;
+
+    if (start->x == end->x && start->y == end->y) {
+        return FALSE;
+    }
+    PSVECSubtract(end, start, &line);
+    PSVECSubtract(pos, start, &ofs);
+    dot = PSVECDotProduct(&line, &ofs);
+    len = PSVECMag(&line);
+    if (dot >= 0.0f && dot <= len * len) {
+        PSVECNormalize(&line, &line);
+        dot = PSVECDotProduct(&ofs, &line);
+        out->x = start->x + dot * line.x;
+        out->y = start->y + dot * line.y;
+        out->z = start->z + dot * line.z;
+        if (dist) {
+            PSVECSubtract(out, pos, &diff);
+            *dist = PSVECMag(&diff);
+        }
+        return TRUE;
+    }
+    return FALSE;
+}
+
+BOOL fn_1_43D4(M633_SHOT *shot, HuVecF *pos, HuVecF *out, float *dist)
+{
+    BOOL result = FALSE;
+    HuVecF start;
+    HuVecF end;
+
+    start = shot->start;
+    end = shot->pos;
+    start.y = end.y = pos->y = 0.0f;
+    return fn_1_4260(&start, &end, pos, out, dist);
+}
+
+void fn_1_4598(M633_SHOT *shot, HuVecF *out)
+{
+    out->x = (shot->start.x + shot->pos.x) / 2.0f;
+    out->y = 0.0f;
+    out->z = (shot->start.z + shot->pos.z) / 2.0f;
+}
+
+#pragma auto_inline off
+void fn_1_45EC(MGPLAYER *player, M633_COM *com, M633_SHOT *shot)
+{
+    M633_SHOT *b;
+    HuVecF pos;
+    HuVecF near;
+    HuVecF dir;
+    float dist;
+
+    b = (shot == NULL) ? &lbl_1_bss_0.shot[0] : shot;
+    pos = player->actor->pos;
+    if (b->start.x == b->pos.x && b->start.z == b->pos.z) {
+        fn_1_55D0(player, com);
+        return;
+    }
+    pos.y = 0.0f;
+    if (fn_1_43D4(b, &pos, &near, &dist)) {
+        if (dist < 100.0f) {
+            PSVECSubtract(&pos, &near, &dir);
+            PSVECNormalize(&dir, &dir);
+            MgPlayerPadSet(player, 56.0f * dir.x, -56.0f * dir.z, 0, 0);
+        } else {
+            com->angle = HuAtan(pos.z, pos.x);
+            com->targetPos = pos;
+        }
+    } else {
+        PSVECSubtract(&pos, &b->pos, &dir);
+        dist = PSVECMag(&dir);
+        if (dist < 300.0f) {
+            PSVECNormalize(&dir, &dir);
+            com->timer = 0;
+            com->targetPos.x = pos.x + 100.0f * dir.x;
+            com->targetPos.y = 0.0f;
+            com->targetPos.z = pos.z + 100.0f * dir.z;
+            fn_1_55D0(player, com);
+        } else {
+            com->angle = HuAtan(pos.z, pos.x);
+            com->targetPos = pos;
+            fn_1_55D0(player, com);
+        }
+    }
+}
+
+#pragma auto_inline reset
+
+void fn_1_4A00(MGPLAYER *player, M633_COM *com, M633_SHOT *shot0, M633_SHOT *shot1)
+{
+    M633_SHOT *b0;
+    M633_SHOT *b1;
+    BOOL hit0;
+    BOOL hit1;
+    HuVecF mid0;
+    HuVecF mid1;
+    HuVecF mid;
+    HuVecF near0;
+    HuVecF near1;
+    HuVecF dir;
+    HuVecF pos;
+    float dist;
+    float dist0;
+    float dist1;
+
+    b0 = (shot0 == NULL) ? &lbl_1_bss_0.shot[0] : shot0;
+    b1 = (shot1 == NULL) ? &lbl_1_bss_0.shot[1] : shot1;
+    pos = player->actor->pos;
+    pos.y = 0.0f;
+    hit0 = fn_1_43D4(b0, &pos, &near0, &dist0);
+    hit1 = fn_1_43D4(b1, &pos, &near1, &dist1);
+    fn_1_4598(b0, &mid0);
+    fn_1_4598(b1, &mid1);
+    if (!hit0 && !hit1) {
+        PSVECSubtract(&pos, &b0->pos, &dir);
+        dist = PSVECMag(&dir);
+        if (dist < 300.0f) {
+            fn_1_45EC(player, com, b0);
+        } else {
+            PSVECSubtract(&pos, &b1->pos, &dir);
+            dist = PSVECMag(&dir);
+            if (dist < 300.0f) {
+                fn_1_45EC(player, com, b1);
+            } else {
+                fn_1_55D0(player, com);
+            }
+        }
+    } else if (hit0 != hit1) {
+        if (hit0) {
+            PSVECSubtract(&pos, &b1->pos, &dir);
+            dist = PSVECMag(&dir);
+            (dist < 300.0f) ? fn_1_45EC(player, com, b1) : fn_1_45EC(player, com, b0);
+        } else {
+            PSVECSubtract(&pos, &b0->pos, &dir);
+            dist = PSVECMag(&dir);
+            (dist < 300.0f) ? fn_1_45EC(player, com, b0) : fn_1_45EC(player, com, b1);
+        }
+    } else {
+        if (!fn_1_4260(&near0, &near1, &pos, &mid, &dist)) {
+            if (dist0 < dist1) {
+                fn_1_45EC(player, com, b0);
+            } else {
+                fn_1_45EC(player, com, b1);
+            }
+        }
+        mid.x = (near0.x + near1.x) / 2.0f;
+        mid.y = 0.0f;
+        mid.z = (near0.z + near1.z) / 2.0f;
+        PSVECSubtract(&mid, &pos, &dir);
+        if (PSVECMag(&dir) > 70.0f) {
+            com->timer = 0;
+            com->targetPos = mid;
+        }
+    }
+}
+
+void fn_1_51D4(MGPLAYER *player, M633_COM *com)
+{
+    M633_SHOT *near[2] = { NULL, NULL };
+    float nearDist[2] = { 99999.0f, 99999.0f };
+    HuVecF pos;
+    HuVecF dir;
+    HuVecF nearPos;
+    M633_SHOT *shot;
+    s32 i;
+    BOOL hit;
+    float lineDist;
+    float dist;
+    float d;
+    s32 j;
+
+    pos = player->actor->pos;
+    pos.y = 0.0f;
+    for (shot = &lbl_1_bss_0.shot[0], i = 0; i < lbl_1_bss_0.unk108; shot++, i++) {
+        hit = fn_1_43D4(shot, &pos, &nearPos, &lineDist);
+        PSVECSubtract(&pos, &shot->pos, &dir);
+        dist = PSVECMag(&dir);
+        for (j = 0; j < 2; j++) {
+            if (near[j] == NULL) {
+                if (hit || dist < 300.0f) {
+                    near[j] = shot;
+                    nearDist[j] = hit ? lineDist : dist;
+                }
+                break;
+            }
+            d = hit ? lineDist : dist;
+            if (d < nearDist[j]) {
+                near[j] = shot;
+                nearDist[j] = d;
+                break;
+            }
+        }
+    }
+    if (near[0] == NULL && near[1] == NULL) {
+        fn_1_55D0(player, com);
+    } else if (near[0] != NULL && near[1] != NULL) {
+        fn_1_4A00(player, com, near[0], near[1]);
+    } else if (near[0] != NULL) {
+        fn_1_45EC(player, com, near[0]);
+    } else {
+        fn_1_45EC(player, com, near[1]);
+    }
+}
+
+void fn_1_55D0(MGPLAYER *player, M633_COM *com)
+{
+    BOOL nextF;
+    s32 rnd;
+    HuVecF pos;
+    HuVecF target;
+    HuVecF stick;
+    HuVecF playerPos;
+    HuVecF rot;
+    float angle;
+    float rotY;
+    float speed;
+    float comAngle;
+    float dist;
+    float diff;
+    float x;
+    float z;
+
+    nextF = FALSE;
+    if (com->timer < 0) {
+        com->timer++;
+        if (com->timer >= 0) {
+            nextF = TRUE;
+        }
+    } else {
+        pos = player->actor->pos;
+        target = com->targetPos;
+        com->timer++;
+        if (com->timer >= 90) {
+            nextF = TRUE;
+            com->angle = HuAtan(pos.z, pos.x);
+            com->unk10 = -com->unk10;
+        }
+        pos.y = 0.0f;
+        PSVECSubtract(&target, &pos, &stick);
+        dist = PSVECMag(&stick);
+        if (dist < 20.0f) {
+            nextF = TRUE;
+        }
+        fn_1_5B20(player, &pos, &target, &stick);
+        MgPlayerPadSet(player, 56.0f * stick.x, -56.0f * stick.z, 0, 0);
+    }
+    rnd = frandmod(100);
+    if (GwPlayerConf[player->playerNo == 3].comDif != 0 || GwPlayerConf[player->playerNo == 2].comDif != 0) {
+        playerPos = player->actor->pos;
+        Hu3DModelRotGet(lbl_1_bss_0.cannonModel, &rot);
+        angle = HuAtan(playerPos.x, playerPos.z);
+        rotY = rot.y;
+        while (angle < 0.0f) {
+            angle += 360.0f;
+        }
+        while (angle > 360.0f) {
+            angle -= 360.0f;
+        }
+        while (rotY < 0.0f) {
+            rotY += 360.0f;
+        }
+        while (rotY > 360.0f) {
+            rotY -= 360.0f;
+        }
+        diff = angle - rotY;
+        if (abs((int)diff) < 30 && com->timer < 0) {
+            rnd = 100;
+            nextF = TRUE;
+        }
+    }
+    if (nextF) {
+        if (rnd < 10) {
+            com->timer = -(frandmod(120) + 60);
+        } else {
+            if (frandmod(100) < 4) {
+                com->unk10 = -com->unk10;
+            }
+            speed = frandmod(30) + 35;
+            com->angle += speed * com->unk10;
+            comAngle = com->angle;
+            speed = 310.0f;
+            x = speed * HuCos(comAngle) - speed * HuSin(comAngle);
+            z = speed * HuSin(comAngle) + speed * HuCos(comAngle);
+            com->targetPos.x = x;
+            com->targetPos.y = 0.0f;
+            com->targetPos.z = z;
+            com->timer = 0;
+        }
+    }
+}
+
+void fn_1_5B20(MGPLAYER *player, HuVecF *pos, HuVecF *target, HuVecF *out)
+{
+    float startDist;
+    float angle;
+    float side;
+    float adjust;
+    float otherDist;
+    float dist;
+    BOOL hitF;
+    MGPLAYER *self;
+    MGPLAYER *other;
+    s32 i;
+    HuVecF otherPos;
+    HuVecF diff;
+    HuVecF start;
+
+    adjust = 0.0f;
+    hitF = FALSE;
+    start = *pos;
+    PSVECSubtract(target, pos, out);
+    dist = PSVECMag(out);
+    self = player;
+    angle = HuAtan(out->z, out->x);
+    for (i = 0; i < 4; i++) {
+        other = lbl_1_bss_0.player[i];
+        if (self == other) {
+            continue;
+        }
+        if (!lbl_1_bss_0.runner[i]) {
+            continue;
+        }
+        if (lbl_1_bss_0.unk80[i]) {
+            continue;
+        }
+        otherPos = other->actor->pos;
+        otherPos.y = 0.0f;
+        PSVECSubtract(target, &otherPos, &diff);
+        otherDist = PSVECMag(&diff);
+        if (dist < otherDist) {
+            continue;
+        }
+        if (otherDist < 40.0f) {
+            continue;
+        }
+        hitF = TRUE;
+        PSVECSubtract(&start, &otherPos, &diff);
+        startDist = PSVECMag(&diff);
+        if (startDist < 140.0f) {
+            side = (otherPos.x - target->x) * HuSin(angle) + (target->z - otherPos.z) * HuCos(angle);
+            side /= 90.0f;
+            if (side >= 0.0f) {
+                adjust += 80.0f / (1.0f + side);
+            } else {
+                adjust -= 80.0f / (1.0f - side);
+            }
+        }
+    }
+    if (hitF) {
+        angle += adjust;
+        out->x = HuCos(angle);
+        out->z = HuSin(angle);
+    }
+    startDist = PSVECMag(out);
+    if (0.0f != startDist) {
+        out->x /= startDist;
+        out->y /= startDist;
+        out->z /= startDist;
+    }
+}
+
+s32 fn_1_5ED0(HuVecF *pos, HuVecF *dir)
+{
+    OMOBJ *obj;
+    M633_SHOT *shot;
+    float rotY;
+
+    dir->y = 0.0f;
+    rotY = HuAtan(dir->x, dir->z) - 90.0;
+    obj = omAddObjEx(lbl_1_bss_0.objman, 10000, 1, 0, 0, fn_1_60F4);
+    obj->grpNo = -1;
+    obj->memberNo = 0;
+    shot = &lbl_1_bss_0.shot[lbl_1_bss_0.unk108];
+    shot->start = *pos;
+    shot->pos = *pos;
+    shot->dir = *dir;
+    obj->work[0] = (u32)shot;
+    obj->mdlId[0] = Hu3DModelLink(lbl_1_bss_0.unk11A);
+    Hu3DModelLayerSet(obj->mdlId[0], 6);
+    omSetRot(obj, 0.0f, rotY, 0.0f);
+    omSetTra(obj, pos->x, pos->y, pos->z);
+    omSetSca(obj, 1.0f, 0.0f, 0.0f);
+    Hu3DModelScaleSet(obj->mdlId[0], 1.0f, 0.0f, 0.0f);
+    shot->state = 0;
+    lbl_1_bss_0.unk108++;
+}
+
+void fn_1_60F4(OMOBJ *obj)
+{
+    float scale;
+    float dot;
+    float dot2;
+    float len;
+    float width;
+    float mag;
+    float width2;
+    float mag2;
+    float range;
+    float range2;
+    M633_SHOT *shot;
+    s32 i;
+    HU3D_MODELID modelId;
+    MGACTOR_COLMAP_POLY poly;
+    HuVecF step;
+    HuVecF next;
+    HuVecF reflect;
+    HuVecF nbt;
+    HuVecF pos;
+    HuVecF playerPos;
+    HuVecF start;
+    HuVecF cur;
+    HuVecF line;
+    HuVecF ofs;
+    HuVecF near;
+    HuVecF hitPos;
+    HuVecF playerPos2;
+    HuVecF start2;
+    HuVecF cur2;
+    HuVecF line2;
+    HuVecF ofs2;
+    HuVecF near2;
+    HuVecF hitPos2;
+
+    shot = (M633_SHOT *)obj->work[0];
+    switch (shot->state) {
+        case 0:
+            step.x = 22.5f * shot->dir.x;
+            step.y = 22.5f * shot->dir.y;
+            step.z = 22.5f * shot->dir.z;
+            next.x = shot->pos.x + step.x;
+            next.y = shot->pos.y + step.y;
+            next.z = shot->pos.z + step.z;
+            if (MgActorColMapPolyGet(&shot->pos, &next, 1, &poly) == TRUE) {
+                nbt = *(HuVecF *)((HSF_FACE *)poly.obj->mesh.face->data)[poly.triNo].nbt;
+                if (!(poly.code & 0x80) && PSVECDotProduct(&shot->dir, &nbt) <= 0.0f) {
+                    C_VECReflect(&shot->dir, &nbt, &step);
+                    reflect.x = poly.pos.x + step.x;
+                    reflect.y = poly.pos.y + step.y;
+                    reflect.z = poly.pos.z + step.z;
+                    fn_1_5ED0(&reflect, &step);
+                    shot->state = 1;
+                    shot->pos = poly.pos;
+                    Hu3DModelAttrSet(lbl_1_bss_0.shotModel[shot->no], HU3D_ATTR_DISPOFF);
+                    lbl_1_bss_0.unkAD4 = 1;
+                    break;
+                }
+            }
+            shot->pos = next;
+            break;
+        case 1:
+            break;
+    }
+    if (shot->state == 0) {
+        scale = 1.0f;
+        if (lbl_1_bss_0.unk198 <= 0) {
+            scale = (lbl_1_bss_0.unk198 + 6) / 6.0f;
+            scale += 0.2f;
+            if (scale > 1.0f) {
+                scale = 1.0f;
+            }
+        }
+        pos = shot->pos;
+        modelId = lbl_1_bss_0.shotModel[shot->no];
+        Hu3DModelPosSet(modelId, pos.x, (70.0f + pos.y) - 70.0f * (1.0f - scale), pos.z);
+        Hu3DModelScaleSet(modelId, scale, scale, scale);
+        Hu3DModelAttrReset(modelId, HU3D_ATTR_DISPOFF);
+    }
+    if (lbl_1_bss_0.unk198 <= 0) {
+        if (lbl_1_bss_0.unk198 < -6) {
+            lbl_1_bss_0.unk108--;
+            if (lbl_1_bss_0.unk108 == 0 && lbl_1_bss_0.unkADC == 0) {
+                fn_1_70A8(0);
+            }
+            Hu3DModelAttrSet(lbl_1_bss_0.shotModel[shot->no], HU3D_ATTR_DISPOFF);
+            Hu3DModelKill(obj->mdlId[0]);
+            obj->mdlId[0] = HU3D_MODELID_NONE;
+            omDelObjEx(lbl_1_bss_0.objman, obj);
+            return;
+        }
+        width = (lbl_1_bss_0.unk198 + 6) / 6.0f;
+        PSVECSubtract(&shot->pos, &shot->start, &step);
+        len = PSVECMag(&step);
+        omSetSca(obj, len / 100.0f, width, width);
+        Hu3DModelScaleSet(obj->mdlId[0], len / 100.0f, width, width);
+        for (i = 0; i < 4; i++) {
+            playerPos = lbl_1_bss_0.player[i]->actor->pos;
+            start = shot->start;
+            cur = shot->pos;
+            if (lbl_1_bss_0.runner[i]) {
+                range = 90.0f * width;
+                playerPos.y = start.y = cur.y = 0.0f;
+                PSVECSubtract(&cur, &start, &line);
+                PSVECSubtract(&playerPos, &start, &ofs);
+                dot = PSVECDotProduct(&line, &ofs);
+                mag = PSVECMag(&line);
+                if (dot >= 0.0f && dot <= mag * mag) {
+                    PSVECNormalize(&line, &line);
+                    dot = PSVECDotProduct(&ofs, &line);
+                    near.x = start.x + dot * line.x;
+                    near.y = start.y + dot * line.y;
+                    near.z = start.z + dot * line.z;
+                    PSVECSubtract(&near, &playerPos, &near);
+                    mag = PSVECMag(&near);
+                    if (mag < range && !lbl_1_bss_0.unk80[i]) {
+                        OSReport("hit!!!!!!!!(%f)\n", mag);
+                        MgPlayerAttrSet(lbl_1_bss_0.player[i], MGPLAYER_ATTR_COMSTK);
+                        MgPlayerDespawn(lbl_1_bss_0.player[i]);
+                        lbl_1_bss_0.unk80[i] = TRUE;
+                        lbl_1_bss_0.unkE0--;
+                        lbl_1_bss_0.playerObj[i]->objFunc = fn_1_34B0;
+                        hitPos = lbl_1_bss_0.player[i]->actor->pos;
+                        fn_1_24EC(1851, &hitPos);
+                    }
+                }
+            }
+        }
+    } else if (lbl_1_bss_0.unk198 > 1) {
+        width2 = 1.0f;
+        PSVECSubtract(&shot->pos, &shot->start, &step);
+        len = PSVECMag(&step);
+        omSetSca(obj, len / 100.0f, width2, width2);
+        Hu3DModelScaleSet(obj->mdlId[0], len / 100.0f, width2, width2);
+        for (i = 0; i < 4; i++) {
+            playerPos2 = lbl_1_bss_0.player[i]->actor->pos;
+            start2 = shot->start;
+            cur2 = shot->pos;
+            if (lbl_1_bss_0.runner[i]) {
+                range2 = 90.0f * width2;
+                playerPos2.y = start2.y = cur2.y = 0.0f;
+                PSVECSubtract(&cur2, &start2, &line2);
+                PSVECSubtract(&playerPos2, &start2, &ofs2);
+                dot2 = PSVECDotProduct(&line2, &ofs2);
+                mag2 = PSVECMag(&line2);
+                if (dot2 >= 0.0f && dot2 <= mag2 * mag2) {
+                    PSVECNormalize(&line2, &line2);
+                    dot2 = PSVECDotProduct(&ofs2, &line2);
+                    near2.x = start2.x + dot2 * line2.x;
+                    near2.y = start2.y + dot2 * line2.y;
+                    near2.z = start2.z + dot2 * line2.z;
+                    PSVECSubtract(&near2, &playerPos2, &near2);
+                    mag2 = PSVECMag(&near2);
+                    if (mag2 < range2 && !lbl_1_bss_0.unk80[i]) {
+                        OSReport("hit!!!!!!!!(%f)\n", mag2);
+                        MgPlayerAttrSet(lbl_1_bss_0.player[i], MGPLAYER_ATTR_COMSTK);
+                        MgPlayerDespawn(lbl_1_bss_0.player[i]);
+                        CharMotionShiftSet(lbl_1_bss_0.player[i]->charNo, lbl_1_bss_0.player[i]->omObj->mtnId[MGPLAYER_MOT_HIT_FRONT], 0.0f, 5.0f, HU3D_MOTATTR_NONE);
+                        lbl_1_bss_0.unk80[i] = TRUE;
+                        lbl_1_bss_0.unkE0--;
+                        lbl_1_bss_0.playerObj[i]->objFunc = fn_1_34B0;
+                        hitPos2 = lbl_1_bss_0.player[i]->actor->pos;
+                        fn_1_24EC(1851, &hitPos2);
+                    }
+                }
+            }
+        }
+    }
+}
+
+void fn_1_6DE8(void)
+{
+    float time;
+    float maxTime;
+    float time2;
+    float maxTime2;
+    s32 i;
+    s32 endF;
+
+    switch (lbl_1_bss_0.unk10C) {
+        case 3:
+            lbl_1_bss_0.unkA34 = 0.0f;
+            break;
+        case 2:
+            lbl_1_bss_0.unkA34 = 90.0f;
+            break;
+        case 0:
+            endF = FALSE;
+            for (i = 0; i < 2; i++) {
+                if (Hu3DMotionEndCheck(lbl_1_bss_0.unk180[i]) == TRUE) {
+                    fn_1_70A8(2);
+                    endF = TRUE;
+                } else if (i == 0) {
+                    maxTime = Hu3DMotionMotionMaxTimeGet(lbl_1_bss_0.unk180[i]);
+                    time = Hu3DMotionTimeGet(lbl_1_bss_0.unk180[i]);
+                    lbl_1_bss_0.unkA34 = 90.0f * time / maxTime;
+                }
+            }
+            if (endF && lbl_1_bss_0.unkADC == 0) {
+                for (i = 0; i < 4; i++) {
+                    if (lbl_1_bss_0.runner[i] == 0) {
+                        omVibrate(i, 20, 7, 3);
+                        break;
+                    }
+                }
+            }
+            break;
+        case 1:
+            for (i = 0; i < 2; i++) {
+                if (Hu3DMotionEndCheck(lbl_1_bss_0.unk180[i]) == TRUE) {
+                    fn_1_70A8(3);
+                } else if (i == 0) {
+                    maxTime2 = Hu3DMotionMotionMaxTimeGet(lbl_1_bss_0.unk180[i]);
+                    time2 = Hu3DMotionTimeGet(lbl_1_bss_0.unk180[i]);
+                    lbl_1_bss_0.unkA34 = 90.0f * time2 / maxTime2;
+                }
+            }
+            break;
+    }
+    if (lbl_1_bss_0.unkA34 > 90.0f) {
+        lbl_1_bss_0.unkA34 = 90.0f;
+    }
+}
+
+void fn_1_70A8(s32 mode)
+{
+    s16 no;
+    s32 i;
+    s32 loopF;
+    HU3D_MOTIONID motId0;
+    HU3D_MOTIONID motId1;
+    HU3D_MOTIONID motId2;
+
+    switch (mode) {
+        case 3:
+            loopF = TRUE;
+            motId0 = lbl_1_bss_0.unk184[mode];
+            motId1 = lbl_1_bss_0.unk18C[mode];
+            motId2 = lbl_1_bss_0.stageObj->mtnId[0];
+            no = 0;
+            break;
+        case 2:
+            loopF = TRUE;
+            motId0 = lbl_1_bss_0.unk184[mode];
+            motId1 = lbl_1_bss_0.unk18C[mode];
+            motId2 = lbl_1_bss_0.stageObj->mtnId[2];
+            no = 2;
+            break;
+        case 0:
+            loopF = FALSE;
+            motId0 = lbl_1_bss_0.unk184[mode];
+            motId1 = lbl_1_bss_0.unk18C[mode];
+            motId2 = lbl_1_bss_0.stageObj->mtnId[1];
+            no = 1;
+            break;
+        case 1:
+            loopF = FALSE;
+            motId0 = lbl_1_bss_0.unk184[mode];
+            motId1 = lbl_1_bss_0.unk18C[mode];
+            motId2 = lbl_1_bss_0.stageObj->mtnId[3];
+            no = 3;
+            break;
+    }
+    Hu3DMotionSet(lbl_1_bss_0.unk180[0], motId0);
+    Hu3DMotionSet(lbl_1_bss_0.unk180[1], motId1);
+    Hu3DMotionSet(lbl_1_bss_0.stageObj->mdlId[0], motId2);
+    for (i = 0; i < 4; i++) {
+        Hu3DModelAttrSet(lbl_1_bss_0.unk34[i], HU3D_ATTR_DISPOFF);
+    }
+    Hu3DModelAttrReset(lbl_1_bss_0.unk34[no], HU3D_ATTR_DISPOFF);
+    Hu3DMotionTimeSet(lbl_1_bss_0.unk34[no], 0.0f);
+    if (loopF) {
+        Hu3DModelAttrSet(lbl_1_bss_0.unk180[0], HU3D_MOTATTR_LOOP);
+        Hu3DModelAttrSet(lbl_1_bss_0.unk180[1], HU3D_MOTATTR_LOOP);
+        Hu3DModelAttrSet(lbl_1_bss_0.stageObj->mdlId[0], HU3D_MOTATTR_LOOP);
+        Hu3DModelAttrSet(lbl_1_bss_0.unk34[no], HU3D_MOTATTR_LOOP);
+    } else {
+        Hu3DModelAttrReset(lbl_1_bss_0.unk180[0], HU3D_MOTATTR_LOOP);
+        Hu3DModelAttrReset(lbl_1_bss_0.unk180[1], HU3D_MOTATTR_LOOP);
+        Hu3DModelAttrReset(lbl_1_bss_0.stageObj->mdlId[0], HU3D_MOTATTR_LOOP);
+        Hu3DModelAttrReset(lbl_1_bss_0.unk34[no], HU3D_MOTATTR_LOOP);
+    }
+    lbl_1_bss_0.unk10C = mode;
+}
+
+/* MSL's sqrtf with plain constants (0.5 and 3.0 sit in this unit's .rodata pool) */
+static inline float M633Sqrtf(float x)
+{
+    const double _half = .5;
+    const double _three = 3.0;
+    volatile float y;
+    if (x > 0.0f) {
+        double guess = __frsqrte((double)x);
+        guess = _half * guess * (_three - guess * guess * x);
+        guess = _half * guess * (_three - guess * guess * x);
+        guess = _half * guess * (_three - guess * guess * x);
+        y = (float)(x * guess);
+        return y;
+    }
+    return x;
+}
+
+void fn_1_73D8(OMOBJ *obj)
+{
+    HuVecF pos;
+    HuVecF target;
+    HuVecF up;
+    HuVecF dir;
+    HuVecF camPos;
+    HuVecF camTarget;
+    HuVecF newUp;
+    HuVecF camUp;
+    HuVecF axis;
+    float rotX;
+    float rotY;
+    float rotZ;
+
+    lbl_1_bss_0.camTime = Hu3DMotionTimeGet(lbl_1_bss_0.camMotNo);
+    Hu3DCameraPosGet(1, &pos, &up, &target);
+    Center = target;
+    dir.x = pos.x - target.x;
+    dir.y = pos.y - target.y;
+    dir.z = pos.z - target.z;
+    CRot.x = HuAtan(-dir.y, M633Sqrtf((dir.x * dir.x) + (dir.z * dir.z)));
+    CRot.y = HuAtan(dir.x, dir.z);
+    CRot.z = 0.0f;
+    CZoom = M633Sqrtf((dir.z * dir.z) + ((dir.x * dir.x) + (dir.y * dir.y)));
+    rotX = CRot.x;
+    rotY = CRot.y;
+    rotZ = CRot.z;
+    camPos.x = Center.x + (CZoom * (HuSin(rotY) * HuCos(rotX)));
+    camPos.y = Center.y + (CZoom * -HuSin(rotX));
+    camPos.z = Center.z + (CZoom * (HuCos(rotY) * HuCos(rotX)));
+    camTarget.x = Center.x;
+    camTarget.y = Center.y;
+    camTarget.z = Center.z;
+    camUp.x = HuSin(rotY) * HuSin(rotX);
+    camUp.y = HuCos(rotX);
+    camUp.z = HuCos(rotY) * HuSin(rotX);
+    PSVECSubtract(&camPos, &camTarget, &axis);
+    PSVECNormalize(&axis, &axis);
+    newUp.x = (camUp.x * ((axis.x * axis.x) + ((1.0f - (axis.x * axis.x)) * HuCos(rotZ))))
+        + (camUp.y * (((axis.x * axis.y) * (1.0 - HuCos(rotZ))) - (axis.z * HuSin(rotZ))))
+        + (camUp.z * (((axis.x * axis.z) * (1.0 - HuCos(rotZ))) + (axis.y * HuSin(rotZ))));
+    newUp.y = (camUp.y * ((axis.y * axis.y) + ((1.0f - (axis.y * axis.y)) * HuCos(rotZ))))
+        + (camUp.x * (((axis.x * axis.y) * (1.0 - HuCos(rotZ))) + (axis.z * HuSin(rotZ))))
+        + (camUp.z * (((axis.y * axis.z) * (1.0 - HuCos(rotZ))) - (axis.x * HuSin(rotZ))));
+    newUp.z = (camUp.z * ((axis.z * axis.z) + ((1.0f - (axis.z * axis.z)) * HuCos(rotZ))))
+        + ((camUp.x * (((axis.x * axis.z) * (1.0 - HuCos(rotZ))) - (axis.y * HuSin(rotZ))))
+        + (camUp.y * (((axis.y * axis.z) * (1.0 - HuCos(rotZ))) + (axis.x * HuSin(rotZ)))));
+    PSVECNormalize(&newUp, &newUp);
+    Hu3DCameraPosSet(1, camPos.x, camPos.y, camPos.z, newUp.x, newUp.y, newUp.z, camTarget.x, camTarget.y, camTarget.z);
+}
+
+void fn_1_7E70(s32 camNo)
+{
+    HU3D_MOTIONID motId = lbl_1_bss_0.camMot[camNo];
+    HU3D_MODELID mdlId = lbl_1_bss_0.camId[camNo];
+
+    Hu3DCameraMotionStart(mdlId, HU3D_CAM0);
+    lbl_1_bss_0.camTime = 0.0f;
+    lbl_1_bss_0.camSpeed = Hu3DMotionMaxTimeGet(mdlId);
+    if (lbl_1_bss_0.camMotNo != -1) {
+        Hu3DCameraMotionOff(lbl_1_bss_0.camMotNo);
+    }
+    lbl_1_bss_0.camMotNo = mdlId;
+    Hu3DCameraMotionOn(mdlId, HU3D_CAM0);
+}
+
+s32 fn_1_7F40(void)
+{
+    return Hu3DMotionEndCheck(lbl_1_bss_0.camMotNo);
+}
 /* @@END@@ */
