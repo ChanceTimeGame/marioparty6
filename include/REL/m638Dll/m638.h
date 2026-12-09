@@ -174,6 +174,23 @@ typedef struct M638Record_s {
 
 typedef s32 (*M638_TASKFUNC)(void *arg);
 
+struct M638TaskList_s;
+
+/* A queued per-frame task: func(arg) runs each frame until it returns nonzero (size 0x14) */
+typedef struct M638Task_s {
+    struct M638TaskList_s *list; /* 0x00 */
+    struct M638Task_s *prev; /* 0x04 */
+    struct M638Task_s *next; /* 0x08 */
+    M638_TASKFUNC func; /* 0x0C */
+    void *arg; /* 0x10 */
+} M638_TASK;
+
+typedef struct M638TaskList_s {
+    M638_TASK *free; /* 0x00 */
+    M638_TASK *active; /* 0x04 */
+    M638_TASK *pool; /* 0x08 */
+} M638_TASKLIST;
+
 /* Part 1 */
 void ObjectSetup(void);
 void fn_1_1EC(s16 mode, s16 frameNo);

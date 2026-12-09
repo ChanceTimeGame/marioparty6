@@ -11,11 +11,14 @@ extern const VoidFunc _dtors[];
 
 const u16 lbl_1_rodata_10[4] = { HU3D_CAM0, HU3D_CAM1, HU3D_CAM2, HU3D_CAM3 };
 
-s32 lbl_1_bss_0;
-OMOBJ *lbl_1_bss_4;
-s32 lbl_1_bss_8;
-OMOBJMAN *lbl_1_bss_C;
+/* .bss comes out in reverse definition order */
+M638_TASKLIST lbl_1_bss_A18;
+M638_TASK lbl_1_bss_18[128];
 M638_RECORD lbl_1_bss_10;
+OMOBJMAN *lbl_1_bss_C;
+s32 lbl_1_bss_8;
+OMOBJ *lbl_1_bss_4;
+s32 lbl_1_bss_0;
 
 MGSEQ_PARAM lbl_1_data_0 = {
     300,
