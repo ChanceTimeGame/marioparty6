@@ -7,10 +7,18 @@ Sections:
 	.bss        type:bss align:8
 
 REL/m667dll/m667.c:
-	.text       start:0x00000000 end:0x00008FD4
-	.rodata     start:0x00000000 end:0x000002A8
-	.data       start:0x00000000 end:0x00000AF0
+	.text       start:0x00000000 end:0x00006C88
+	.rodata     start:0x00000000 end:0x00000200
+	.data       start:0x00000000 end:0x00000558
 	.bss        start:0x00000000 end:0x00000030
+
+REL/m667dll/util.c:
+	.text       start:0x00006C88 end:0x00008F58
+	.rodata     start:0x00000200 end:0x000002A8
+
+REL/m667dll/model.c:
+	.text       start:0x00008F58 end:0x00008FD4
+	.data       start:0x00000558 end:0x00000AF0
 
 REL/runtime.c:
 	.text       start:0x00008FD4 end:0x00009A18

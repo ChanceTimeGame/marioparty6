@@ -925,6 +925,8 @@ config.libs = [
         "m667dll",
         objects={
             Object(NonMatching, "REL/m667dll/m667.c"),
+            Object(NonMatching, "REL/m667dll/util.c"),
+            Object(Matching, "REL/m667dll/model.c"),
         },
     ),
     Rel(
