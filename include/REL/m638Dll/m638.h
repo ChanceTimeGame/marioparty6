@@ -42,7 +42,8 @@ typedef struct M638Boat_s {
 
 /* Course scenery (part 2's: fn_1_5814) (size 0x174) */
 typedef struct M638Course_s {
-    M638_ITEM item[14]; /* 0x000 */
+    M638_ITEM item[6]; /* 0x000 */
+    M638_ITEM item1[8]; /* 0x078 */
     M638_ITEM item2[4]; /* 0x118 */
     s32 unk168; /* 0x168 */
     s32 unk16C; /* 0x16C */
@@ -67,7 +68,7 @@ typedef struct M638Stage_s {
 } M638_STAGE;
 
 typedef struct M638Splash_s {
-    s32 unk0; /* 0x00 */
+    float unk0; /* 0x00 */
     s16 mode; /* 0x04 */
     s16 mdlId; /* 0x06 */
 } M638_SPLASH;
@@ -85,11 +86,7 @@ typedef struct M638Player_s {
     s32 unk2C; /* 0x2C */
     s32 unk30; /* 0x30 */
     s16 mdlId; /* 0x34 */
-    s16 unk36; /* 0x36 */
-    s16 unk38; /* 0x38 */
-    s16 winMotId; /* 0x3A */
-    s16 loseMotId; /* 0x3C */
-    s16 unk3E; /* 0x3E */
+    s16 motId[5]; /* 0x36 */
     s16 playerNo; /* 0x40 */
     s16 charNo; /* 0x42 */
     s16 unk44; /* 0x44 */
@@ -174,22 +171,22 @@ typedef struct M638Record_s {
 
 typedef s32 (*M638_TASKFUNC)(void *arg);
 
-struct M638TaskList_s;
+struct M638TaskMan_s;
 
 /* A queued per-frame task: func(arg) runs each frame until it returns nonzero (size 0x14) */
 typedef struct M638Task_s {
-    struct M638TaskList_s *list; /* 0x00 */
+    struct M638TaskMan_s *man; /* 0x00 */
     struct M638Task_s *prev; /* 0x04 */
     struct M638Task_s *next; /* 0x08 */
     M638_TASKFUNC func; /* 0x0C */
     void *arg; /* 0x10 */
 } M638_TASK;
 
-typedef struct M638TaskList_s {
+typedef struct M638TaskMan_s {
     M638_TASK *free; /* 0x00 */
-    M638_TASK *active; /* 0x04 */
-    M638_TASK *pool; /* 0x08 */
-} M638_TASKLIST;
+    M638_TASK *head; /* 0x04 */
+    M638_TASK *base; /* 0x08 */
+} M638_TASKMAN;
 
 /* Part 1 */
 void ObjectSetup(void);

@@ -12,7 +12,7 @@ extern const VoidFunc _dtors[];
 const u16 lbl_1_rodata_10[4] = { HU3D_CAM0, HU3D_CAM1, HU3D_CAM2, HU3D_CAM3 };
 
 /* .bss comes out in reverse definition order */
-M638_TASKLIST lbl_1_bss_A18;
+M638_TASKMAN lbl_1_bss_A18;
 M638_TASK lbl_1_bss_18[128];
 M638_RECORD lbl_1_bss_10;
 OMOBJMAN *lbl_1_bss_C;
@@ -419,10 +419,10 @@ void fn_1_D84(s16 mode, s16 frameNo)
     switch (work->winnerMode) {
         case 0:
             if (work->winTeam < 0) {
-                CharMotionShiftSet(work->team[0].player[0]->charNo, work->team[0].player[0]->loseMotId, 0.0f, 5.0f, 0);
-                CharMotionShiftSet(work->team[0].player[1]->charNo, work->team[0].player[1]->loseMotId, 0.0f, 5.0f, 0);
-                CharMotionShiftSet(work->team[1].player[0]->charNo, work->team[1].player[0]->loseMotId, 0.0f, 5.0f, 0);
-                CharMotionShiftSet(work->team[1].player[1]->charNo, work->team[1].player[1]->loseMotId, 0.0f, 5.0f, 0);
+                CharMotionShiftSet(work->team[0].player[0]->charNo, work->team[0].player[0]->motId[3], 0.0f, 5.0f, 0);
+                CharMotionShiftSet(work->team[0].player[1]->charNo, work->team[0].player[1]->motId[3], 0.0f, 5.0f, 0);
+                CharMotionShiftSet(work->team[1].player[0]->charNo, work->team[1].player[0]->motId[3], 0.0f, 5.0f, 0);
+                CharMotionShiftSet(work->team[1].player[1]->charNo, work->team[1].player[1]->motId[3], 0.0f, 5.0f, 0);
                 CharLoseVoicePlay(work->team[0].player[0]->charNo, work->team[0].player[1]->charNo, work->team[1].player[0]->charNo,
                     work->team[1].player[1]->charNo);
                 Hu3DModelObjPosGet(work->team[0].boat.baseMdlId, "l", &work->team[0].player[0]->pos);
@@ -443,8 +443,8 @@ void fn_1_D84(s16 mode, s16 frameNo)
                 fn_1_7554(work->team[1].player[1]);
             }
             else {
-                CharMotionShiftSet(work->team[work->winTeam].player[0]->charNo, work->team[work->winTeam].player[0]->winMotId, 0.0f, 5.0f, 0);
-                CharMotionShiftSet(work->team[work->winTeam].player[1]->charNo, work->team[work->winTeam].player[1]->winMotId, 0.0f, 5.0f, 0);
+                CharMotionShiftSet(work->team[work->winTeam].player[0]->charNo, work->team[work->winTeam].player[0]->motId[2], 0.0f, 5.0f, 0);
+                CharMotionShiftSet(work->team[work->winTeam].player[1]->charNo, work->team[work->winTeam].player[1]->motId[2], 0.0f, 5.0f, 0);
                 GWMgCoinBonusSet(work->team[work->winTeam].player[0]->playerNo, 10);
                 GWMgCoinBonusSet(work->team[work->winTeam].player[1]->playerNo, 10);
                 Hu3DModelObjPosGet(work->team[work->winTeam].boat.baseMdlId, "l", &work->team[work->winTeam].player[0]->pos);
