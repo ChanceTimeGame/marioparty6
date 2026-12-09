@@ -7,10 +7,16 @@ Sections:
 	.bss        type:bss align:8
 
 REL/m638Dll/m638.c:
-	.text       start:0x00000000 end:0x00007830
-	.rodata     start:0x00000000 end:0x00000258
-	.data       start:0x00000000 end:0x0000055C
-	.bss        start:0x00000000 end:0x00000A24
+	.text       start:0x00000000 end:0x000067EC
+	.rodata     start:0x00000000 end:0x000001B0
+	.data       start:0x00000000 end:0x00000548
+	.bss        start:0x00000000 end:0x00000018
+
+REL/m638Dll/player.c:
+	.text       start:0x000067EC end:0x00007830
+	.rodata     start:0x000001B0 end:0x00000258
+	.data       start:0x00000548 end:0x0000055C
+	.bss        start:0x00000018 end:0x00000A24
 
 REL/runtime.c:
 	.text       start:0x00007830 end:0x00008274

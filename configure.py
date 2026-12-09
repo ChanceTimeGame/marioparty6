@@ -935,7 +935,8 @@ config.libs = [
     Rel(
         "m638Dll",
         objects={
-            Object(NonMatching, "REL/m638Dll/m638.c"),
+            Object(Matching, "REL/m638Dll/m638.c"),
+            Object(Matching, "REL/m638Dll/player.c"),
         },
     ),
     Rel(
