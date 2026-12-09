@@ -918,7 +918,12 @@ config.libs = [
     Rel(
         "m633dll",
         objects={
-            Object(NonMatching, "REL/m633dll/m633.c"),
+            Object(Matching, "REL/m633dll/m633.c"),
+            Object(Matching, "REL/m633dll/setup.c"),
+            Object(Matching, "REL/m633dll/cannon.c"),
+            Object(Matching, "REL/m633dll/com.c"),
+            Object(Matching, "REL/m633dll/shot.c"),
+            Object(Matching, "REL/m633dll/camera.c"),
         },
     ),
     Rel(

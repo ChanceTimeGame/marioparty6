@@ -97,6 +97,15 @@ int abs(int n);
 extern M633_WORK lbl_1_bss_0;
 
 extern MGSEQ_PARAM lbl_1_data_0;
+extern char *lbl_1_data_F4[4];
+/* camera.c (retail keeps these tables in the last file's .data) */
+extern u32 lbl_1_data_1B8[6];
+extern u32 lbl_1_data_1D0[4];
+extern unsigned int lbl_1_data_1E0[16];
+extern unsigned int lbl_1_data_220[16];
+extern s32 lbl_1_data_260[4];
+extern s32 lbl_1_data_270[4];
+extern s32 lbl_1_data_280[4];
 
 int _prolog(void);
 void _epilog(void);
