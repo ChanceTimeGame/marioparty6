@@ -8,7 +8,6 @@ typedef void (*VoidFunc)(void);
 extern const VoidFunc _ctors[];
 extern const VoidFunc _dtors[];
 
-#define M638_PI ((float)acos(-1.0))
 
 const u16 lbl_1_rodata_10[4] = { HU3D_CAM0, HU3D_CAM1, HU3D_CAM2, HU3D_CAM3 };
 
@@ -116,8 +115,8 @@ void _epilog(void)
 void ObjectSetup(void)
 {
     OMOBJ *obj;
-    M638_WORK *work;
     s32 i;
+    M638_WORK *work;
 
     lbl_1_bss_C = omInitObjMan(10, 0x1000);
     omGameSysInit(lbl_1_bss_C);
@@ -228,8 +227,7 @@ void fn_1_598(s16 mode, s16 frameNo)
     M638_WORK *work = lbl_1_bss_4->data;
     s32 doneA;
     s32 doneB;
-    float timeA;
-    float timeB;
+    float time[2];
 
     switch (work->mainMode) {
         case 0:
@@ -247,13 +245,13 @@ void fn_1_598(s16 mode, s16 frameNo)
             doneA = work->team[0].count == 10;
             doneB = work->team[1].count == 10;
             if (doneA || doneB) {
-                timeA = Hu3DMotionTimeGet(work->team[0].stage.riverMdlId);
-                timeB = Hu3DMotionTimeGet(work->team[1].stage.riverMdlId);
+                time[0] = Hu3DMotionTimeGet(work->team[0].stage.riverMdlId);
+                time[1] = Hu3DMotionTimeGet(work->team[1].stage.riverMdlId);
                 if (doneA && doneB) {
-                    if (timeA > timeB) {
+                    if (time[0] > time[1]) {
                         work->winTeam = 0;
                     }
-                    else if (timeB > timeA) {
+                    else if (time[1] > time[0]) {
                         work->winTeam = 1;
                     }
                     else {
@@ -513,11 +511,11 @@ void fn_1_13B4(M638_WORK *work)
 
 void fn_1_1470(M638_WORK *work)
 {
-    HuVecF up = { 0.0f, 1.0f, 0.0f };
-    HuVecF pos;
-    HuVecF side;
-    HuVecF dir;
     HuVecF camUp;
+    HuVecF dir;
+    HuVecF side;
+    HuVecF pos;
+    HuVecF up = { 0.0f, 1.0f, 0.0f };
 
     pos.x = work->lightPos.x;
     pos.y = 0.3f * work->lightPos.y;
@@ -715,10 +713,10 @@ void fn_1_2288(M638_TEAM *team)
     if (team->activeF) {
         team->blinkTime++;
         if (team->blinkTime > 5) {
-            espAttrSet(team->espId[team->side * 2 + team->blinkNo + 1], 4);
+            espAttrSet(team->espId[team->side * 2 + 1 + team->blinkNo], 4);
             team->blinkTime = 0;
             team->blinkNo ^= 1;
-            espAttrReset(team->espId[team->side * 2 + team->blinkNo + 1], 4);
+            espAttrReset(team->espId[team->side * 2 + 1 + team->blinkNo], 4);
         }
         fn_1_2CDC(team);
     }
@@ -752,7 +750,7 @@ void fn_1_2288(M638_TEAM *team)
             while (team->boat.unk10 > 360.0f) {
                 team->boat.unk10 -= 360.0f;
             }
-            target = -15.0f * team->boat.speed * cos(team->boat.unk10 * M638_PI / 180.0f);
+            target = -15.0f * team->boat.speed * cos(team->boat.unk10 * acosf(-1.0f) / 180.0f);
             if (team->boat.unk14 > 0.5f) {
                 team->boat.unk14 -= 0.1f;
             }
@@ -807,7 +805,7 @@ void fn_1_2288(M638_TEAM *team)
         team->side = work->countSide[team->count];
         if (team->count < 10) {
             if (team->activeF) {
-                espAttrReset(team->espId[team->side * 2 + team->blinkNo + 1], 4);
+                espAttrReset(team->espId[team->side * 2 + 1 + team->blinkNo], 4);
             }
             if (fn_1_7660(fn_1_2ED0, &team->wave[team->waveNo])) {
                 team->wave[team->waveNo].mode = 0;
@@ -816,8 +814,8 @@ void fn_1_2288(M638_TEAM *team)
             fish = &team->stage.fish[team->side][team->stage.fishNo[team->side]];
             if (fn_1_7660(fn_1_2F94, fish)) {
                 Hu3DModelObjPosGet(team->stage.unk1FC[team->count - 1], "db_ab", &pos);
-                fish->pos.x = 152.22f * sin(lbl_1_data_380[team->count - 1] * M638_PI / 180.0f);
-                fish->pos.y = -152.22f * cos(lbl_1_data_380[team->count - 1] * M638_PI / 180.0f);
+                fish->pos.x = 152.22f * sin(lbl_1_data_380[team->count - 1] * acosf(-1.0f) / 180.0f);
+                fish->pos.y = -152.22f * cos(lbl_1_data_380[team->count - 1] * acosf(-1.0f) / 180.0f);
                 fish->pos.z = pos.z;
                 Hu3DModelAttrSet(team->stage.unk210[team->count - 1], HU3D_ATTR_DISPOFF);
                 Hu3DModelRotSet(fish->mdlId, 0.0f, 0.0f, lbl_1_data_380[team->count - 1]);
@@ -1064,7 +1062,7 @@ s32 fn_1_368C(void *arg)
     if (angle > 180.0f) {
         angle -= 180.0f;
     }
-    y = 4.0 * sin(angle * M638_PI / 180.0f);
+    y = 4.0 * sin(angle * acosf(-1.0f) / 180.0f);
     if (boat->waveTime >= 20) {
         y = 0.0f;
         result = 1;
