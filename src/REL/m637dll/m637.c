@@ -703,49 +703,664 @@ void fn_1_3460(void)
 }
 
 /* @@PART2@@ */
+/* Part 2 needs espEntry prototyped (s16 result); frandmod stays unprototyped, as part 1 calls it. */
+#include "game/esprite.h"
+
 s32 fn_1_36E8(s32 arg0)
 {
-    return 0;
+    s32 i;
+    s32 j;
+    s32 playerNo;
+    s32 result;
+    s32 doneA;
+    s32 doneB;
+    float pos;
+    float sign;
+    float rotY;
+
+    result = 0;
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 2; j++) {
+            playerNo = (i * 2) + j;
+            if (arg0 != 0) {
+                if (HuPadBtnDown[GwPlayerConf[lbl_1_bss_290[playerNo]].padNo] & PAD_BUTTON_A) {
+                    lbl_1_bss_1D0[i].unk10[j] += 1.0f;
+                    if (lbl_1_bss_1D0[i].unk10[j] > 4.0f) {
+                        lbl_1_bss_1D0[i].unk10[j] = 4.0f;
+                    }
+                    if (lbl_1_bss_1D0[i].unk10[j] == 0.0f) {
+                        lbl_1_bss_1D0[i].unk10[j] += 0.01f;
+                    }
+                    lbl_1_bss_2A0[playerNo].unk18 = 0;
+                    lbl_1_bss_354 = 1;
+                } else if (HuPadBtnDown[GwPlayerConf[lbl_1_bss_290[playerNo]].padNo] & PAD_BUTTON_B) {
+                    lbl_1_bss_1D0[i].unk10[j] -= 1.0f;
+                    if (lbl_1_bss_1D0[i].unk10[j] < -4.0f) {
+                        lbl_1_bss_1D0[i].unk10[j] = -4.0f;
+                    }
+                    if (lbl_1_bss_1D0[i].unk10[j] == 0.0f) {
+                        lbl_1_bss_1D0[i].unk10[j] -= 0.01f;
+                    }
+                    lbl_1_bss_2A0[playerNo].unk18 = 0;
+                    lbl_1_bss_354 = 2;
+                } else {
+                    lbl_1_bss_2A0[playerNo].unk18++;
+                }
+                if (lbl_1_bss_2A0[playerNo].unk18 > 10) {
+                    if (lbl_1_bss_1D0[i].unk10[j] > 0.0f) {
+                        lbl_1_bss_1D0[i].unk10[j] -= 0.05f;
+                        if (lbl_1_bss_1D0[i].unk10[j] < 0.0f) {
+                            lbl_1_bss_1D0[i].unk10[j] = 0.0f;
+                        }
+                    } else if (lbl_1_bss_1D0[i].unk10[j] < 0.0f) {
+                        lbl_1_bss_1D0[i].unk10[j] += 0.05f;
+                        if (lbl_1_bss_1D0[i].unk10[j] > 0.0f) {
+                            lbl_1_bss_1D0[i].unk10[j] = 0.0f;
+                        }
+                    }
+                }
+            } else {
+                if (lbl_1_bss_1D0[i].unk10[j] > 0.0f) {
+                    lbl_1_bss_1D0[i].unk10[j] -= 0.1f;
+                    if (lbl_1_bss_1D0[i].unk10[j] < 0.0f) {
+                        lbl_1_bss_1D0[i].unk10[j] = 0.0f;
+                    }
+                } else if (lbl_1_bss_1D0[i].unk10[j] < 0.0f) {
+                    lbl_1_bss_1D0[i].unk10[j] += 0.1f;
+                    if (lbl_1_bss_1D0[i].unk10[j] > 0.0f) {
+                        lbl_1_bss_1D0[i].unk10[j] = 0.0f;
+                    }
+                }
+            }
+            if (i == 0) {
+                sign = 1.0f;
+            } else {
+                sign = -1.0f;
+            }
+            rotY = 40.0f * sign;
+            if (lbl_1_bss_1D0[i].unk10[j]) {
+                lbl_1_bss_1D0[i].unk08[j] += lbl_1_bss_1D0[i].unk10[j];
+                if (lbl_1_bss_1D0[i].unk08[j] <= -30.0f) {
+                    lbl_1_bss_1D0[i].unk08[j] += 240.0f;
+                    Hu3DModelAttrSet(lbl_1_bss_1D0[i].model[j][lbl_1_bss_1D0[i].unk28[j]], HU3D_ATTR_DISPOFF);
+                    lbl_1_bss_1D0[i].unk28[j] ^= 1;
+                    Hu3DModelAttrReset(lbl_1_bss_1D0[i].model[j][lbl_1_bss_1D0[i].unk28[j]], HU3D_ATTR_DISPOFF);
+                }
+                if (lbl_1_bss_1D0[i].unk08[j] >= 210.0f) {
+                    lbl_1_bss_1D0[i].unk08[j] -= 240.0f;
+                    Hu3DModelAttrSet(lbl_1_bss_1D0[i].model[j][lbl_1_bss_1D0[i].unk28[j]], HU3D_ATTR_DISPOFF);
+                    lbl_1_bss_1D0[i].unk28[j] ^= 1;
+                    Hu3DModelAttrReset(lbl_1_bss_1D0[i].model[j][lbl_1_bss_1D0[i].unk28[j]], HU3D_ATTR_DISPOFF);
+                }
+                Hu3DModelRotSet(lbl_1_bss_1D0[i].model[j][lbl_1_bss_1D0[i].unk28[j]], -lbl_1_bss_1D0[i].unk08[j], rotY, 0.0f);
+                lbl_1_bss_1D0[i].unk30[j] += lbl_1_bss_1D0[i].unk10[j];
+                if (lbl_1_bss_1D0[i].unk30[j] >= 30.0f) {
+                    lbl_1_bss_1D0[i].unk30[j] -= 480.0f;
+                }
+                if (lbl_1_bss_1D0[i].unk30[j] < -450.0f) {
+                    lbl_1_bss_1D0[i].unk30[j] += 480.0f;
+                }
+                lbl_1_bss_358 = lbl_1_bss_1D0[i].unk18[j];
+                pos = lbl_1_bss_1D0[i].unk30[j];
+                if (pos >= -30.0f && pos < 30.0f) {
+                    lbl_1_bss_1D0[i].unk18[j] = 0;
+                } else if (pos >= -90.0f && pos < -30.0f) {
+                    lbl_1_bss_1D0[i].unk18[j] = 1;
+                } else if (pos >= -150.0f && pos < -90.0f) {
+                    lbl_1_bss_1D0[i].unk18[j] = 2;
+                } else if (pos >= -210.0f && pos < -150.0f) {
+                    lbl_1_bss_1D0[i].unk18[j] = 3;
+                } else if (pos >= -270.0f && pos < -210.0f) {
+                    lbl_1_bss_1D0[i].unk18[j] = 4;
+                } else if (pos >= -330.0f && pos < -270.0f) {
+                    lbl_1_bss_1D0[i].unk18[j] = 5;
+                } else if (pos >= -390.0f && pos < -330.0f) {
+                    lbl_1_bss_1D0[i].unk18[j] = 6;
+                } else if (pos >= -450.0f && pos < -390.0f) {
+                    lbl_1_bss_1D0[i].unk18[j] = 7;
+                }
+                if (lbl_1_bss_358 != lbl_1_bss_1D0[i].unk18[j]) {
+                    if (i == 0) {
+                        HuAudFXPlay((lbl_1_bss_354 == 1) ? 0x750 : 0x752);
+                    } else {
+                        HuAudFXPlay((lbl_1_bss_354 == 1) ? 0x751 : 0x753);
+                    }
+                }
+                pos = lbl_1_bss_1D0[i].unk30[j] + 60.0f * lbl_1_bss_1D0[i].unk18[j];
+                if (pos > 10.0f || pos < -10.0f) {
+                    lbl_1_bss_1D0[i].unk20[j] = 0;
+                } else if (lbl_1_bss_1D0[i].unk20[j] == 0) {
+                    lbl_1_bss_1D0[i].unk20[j] = 1;
+                }
+            }
+        }
+        if (lbl_1_bss_1D0[i].unk10[0] != 0.0f || lbl_1_bss_1D0[i].unk10[1] != 0.0f) {
+            Hu3DMotionSpeedSet(lbl_1_bss_1D0[i].model38, 1.0f);
+            if (lbl_1_bss_1D0[i].unk44 == 0) {
+                Hu3DMotionSet(lbl_1_bss_1D0[i].model3A, lbl_1_bss_1D0[i].mot3C[1]);
+                lbl_1_bss_1D0[i].unk44 = 1;
+                Hu3DMotionSet(lbl_1_bss_1D0[i].model48[0], lbl_1_bss_1D0[i].mot4C[0][1]);
+                Hu3DMotionSet(lbl_1_bss_1D0[i].model48[1], lbl_1_bss_1D0[i].mot4C[1][1]);
+            }
+        } else {
+            Hu3DMotionSpeedSet(lbl_1_bss_1D0[i].model38, 0.0f);
+            if (lbl_1_bss_1D0[i].unk44 == 1) {
+                Hu3DMotionSet(lbl_1_bss_1D0[i].model3A, lbl_1_bss_1D0[i].mot3C[0]);
+                lbl_1_bss_1D0[i].unk44 = 0;
+                Hu3DMotionSet(lbl_1_bss_1D0[i].model48[0], lbl_1_bss_1D0[i].mot4C[0][0]);
+                Hu3DMotionSet(lbl_1_bss_1D0[i].model48[1], lbl_1_bss_1D0[i].mot4C[1][0]);
+            }
+        }
+    }
+    if (arg0 == 0 && lbl_1_bss_1D0[0].unk10[0] == 0.0f && lbl_1_bss_1D0[0].unk10[1] == 0.0f && lbl_1_bss_1D0[1].unk10[0] == 0.0f
+        && lbl_1_bss_1D0[1].unk10[1] == 0.0f) {
+        result = 1;
+    }
+    if (arg0 != 0) {
+        doneA = 0;
+        doneB = 0;
+        for (i = 0; i < 2; i++) {
+            for (j = 0; j < 2; j++) {
+                if (lbl_1_bss_1D0[i].unk20[j] != 0 && lbl_1_bss_118[j].unk48 == lbl_1_bss_1D0[i].unk18[j]) {
+                    Hu3DModelAttrReset(lbl_1_bss_1D0[i].model54[j], HU3D_ATTR_DISPOFF);
+                    if (lbl_1_bss_1D0[i].unk20[j] == 1) {
+                        if (i == 0) {
+                            HuAudFXPlay(0x755);
+                        } else {
+                            HuAudFXPlay(0x756);
+                        }
+                        lbl_1_bss_1D0[i].unk20[j] = 2;
+                    }
+                } else {
+                    Hu3DModelAttrSet(lbl_1_bss_1D0[i].model54[j], HU3D_ATTR_DISPOFF);
+                }
+            }
+        }
+        if (lbl_1_bss_1D0[0].unk10[0] == 0.0f && lbl_1_bss_1D0[0].unk20[0] != 0 && lbl_1_bss_118[0].unk48 == lbl_1_bss_1D0[0].unk18[0]
+            && lbl_1_bss_1D0[0].unk10[1] == 0.0f && lbl_1_bss_1D0[0].unk20[1] != 0 && lbl_1_bss_118[1].unk48 == lbl_1_bss_1D0[0].unk18[1]) {
+            doneA = 1;
+        }
+        if (lbl_1_bss_1D0[1].unk10[0] == 0.0f && lbl_1_bss_1D0[1].unk20[0] != 0 && lbl_1_bss_118[0].unk48 == lbl_1_bss_1D0[1].unk18[0]
+            && lbl_1_bss_1D0[1].unk10[1] == 0.0f && lbl_1_bss_1D0[1].unk20[1] != 0 && lbl_1_bss_118[1].unk48 == lbl_1_bss_1D0[1].unk18[1]) {
+            doneB = 1;
+        }
+        if (doneA) {
+            lbl_1_bss_2A0[0].unk1C = lbl_1_bss_2A0[1].unk1C = 1;
+            if (!doneB) {
+                lbl_1_bss_2A0[2].unk1C = lbl_1_bss_2A0[3].unk1C = 0;
+            }
+            lbl_1_bss_2A0[0].unk20++;
+            lbl_1_bss_2A0[1].unk20++;
+            result = 1;
+        }
+        if (doneB) {
+            if (!doneA) {
+                lbl_1_bss_2A0[0].unk1C = lbl_1_bss_2A0[1].unk1C = 0;
+            }
+            lbl_1_bss_2A0[2].unk1C = lbl_1_bss_2A0[3].unk1C = 1;
+            lbl_1_bss_2A0[2].unk20++;
+            lbl_1_bss_2A0[3].unk20++;
+            result = 1;
+        }
+        if (result) {
+            fn_1_5C98(2);
+        }
+    }
+    return result;
 }
 
 s32 fn_1_4C24(s32 arg0)
 {
-    return 0;
+    s32 i;
+    s32 result;
+
+    result = 0;
+    switch (lbl_1_bss_114) {
+        case 0:
+            lbl_1_bss_110++;
+            lbl_1_bss_104 = 0;
+            for (i = 0; i < 2; i++) {
+                lbl_1_bss_118[i].unk48 = fn_1_5444(i, (lbl_1_bss_110 == arg0) ? 1 : 0);
+                if (lbl_1_bss_118[i].unk48 == lbl_1_bss_118[i].unk58) {
+                    lbl_1_bss_104++;
+                }
+            }
+            if (lbl_1_bss_104 == 2 && lbl_1_bss_110 == arg0 && lbl_1_bss_374 == 0) {
+                fn_1_55A4(arg0);
+            } else {
+                for (i = 0; i < 2; i++) {
+                    lbl_1_bss_118[i].unk54 = lbl_1_bss_118[i].unk48;
+                    if (lbl_1_bss_110 == arg0 && lbl_1_bss_374 == 0) {
+                        lbl_1_bss_118[i].unk50 = lbl_1_bss_118[i].unk48;
+                    }
+                    lbl_1_bss_118[i].unk40 = -20.0f;
+                    Hu3DModelRotSet(lbl_1_bss_118[i].model[lbl_1_bss_118[i].unk48][0], lbl_1_bss_118[i].unk40, 0.0f, 0.0f);
+                    Hu3DModelAttrReset(lbl_1_bss_118[i].model[lbl_1_bss_118[i].unk48][0], HU3D_ATTR_DISPOFF);
+                    Hu3DModelAttrSet(lbl_1_bss_118[i].model[lbl_1_bss_118[i].unk48][1], HU3D_ATTR_DISPOFF);
+                    lbl_1_bss_118[i].unk44 = 0.0f;
+                    Hu3DModelRotSet(lbl_1_bss_118[i].model[lbl_1_bss_118[i].unk4C][0], lbl_1_bss_118[i].unk44, 0.0f, 0.0f);
+                    Hu3DModelAttrReset(lbl_1_bss_118[i].model[lbl_1_bss_118[i].unk4C][0], HU3D_ATTR_DISPOFF);
+                    Hu3DModelRotSet(lbl_1_bss_118[i].model[lbl_1_bss_118[i].unk4C][0], 0.0f, 0.0f, 0.0f);
+                    Hu3DModelAttrReset(lbl_1_bss_118[i].model[lbl_1_bss_118[i].unk4C][1], HU3D_ATTR_DISPOFF);
+                }
+            }
+            lbl_1_bss_114++;
+            HuAudFXPlay(0x75A);
+            break;
+        case 1:
+        case 2:
+        case 3:
+            for (i = 0; i < 2; i++) {
+                lbl_1_bss_118[i].unk44 += 20.0f;
+                Hu3DModelRotSet(lbl_1_bss_118[i].model[lbl_1_bss_118[i].unk4C][0], lbl_1_bss_118[i].unk44, 0.0f, 0.0f);
+                if (lbl_1_bss_118[i].unk44 >= 90.0f) {
+                    Hu3DModelAttrSet(lbl_1_bss_118[i].model[lbl_1_bss_118[i].unk4C][0], HU3D_ATTR_DISPOFF);
+                    Hu3DModelAttrReset(lbl_1_bss_118[i].model[lbl_1_bss_118[i].unk48][1], HU3D_ATTR_DISPOFF);
+                    Hu3DModelRotSet(lbl_1_bss_118[i].model[lbl_1_bss_118[i].unk48][1], -180.0f + lbl_1_bss_118[i].unk44, 0.0f, 0.0f);
+                }
+                if (lbl_1_bss_114 == 1) {
+                    lbl_1_bss_118[i].unk40 += 20.0f;
+                    Hu3DModelRotSet(lbl_1_bss_118[i].model[lbl_1_bss_118[i].unk48][0], lbl_1_bss_118[i].unk40, 0.0f, 0.0f);
+                    Hu3DModelAttrReset(lbl_1_bss_118[i].model[lbl_1_bss_118[i].unk48][0], HU3D_ATTR_DISPOFF);
+                }
+                if (lbl_1_bss_114 == 3) {
+                    Hu3DModelAttrSet(lbl_1_bss_118[i].model[lbl_1_bss_118[i].unk4C][1], HU3D_ATTR_DISPOFF);
+                }
+            }
+            if (lbl_1_bss_118[0].unk44 == 20.0f || lbl_1_bss_118[0].unk44 == 160.0f || lbl_1_bss_118[0].unk44 == 180.0f) {
+                lbl_1_bss_114++;
+            }
+            break;
+        case 4:
+            lbl_1_bss_114 = 0;
+            lbl_1_bss_118[0].unk4C = lbl_1_bss_118[0].unk48;
+            lbl_1_bss_118[1].unk4C = lbl_1_bss_118[1].unk48;
+            if (lbl_1_bss_110 == arg0) {
+                lbl_1_bss_110 = 0;
+                result = 1;
+            }
+            break;
+    }
+    return result;
 }
 
 s32 fn_1_5444(s32 boardNo, s32 mode)
 {
-    return 0;
+    s32 num;
+    s32 i;
+    s32 max;
+    s32 list[8];
+
+    i = num = 0;
+    if (mode == 0) {
+        for (; i < 8; i++) {
+            if (i != lbl_1_bss_118[boardNo].unk54) {
+                list[num] = i;
+                num++;
+            }
+        }
+    } else {
+        for (; i < 8; i++) {
+            if (mode == 1) {
+                if (i != lbl_1_bss_118[boardNo].unk50 && i != lbl_1_bss_118[boardNo].unk54) {
+                    list[num] = i;
+                    num++;
+                }
+            } else if (i != lbl_1_bss_118[boardNo].unk50 && i != lbl_1_bss_118[boardNo].unk54 && i != lbl_1_bss_118[boardNo].unk58) {
+                list[num] = i;
+                num++;
+            }
+        }
+    }
+    max = num;
+    return list[frandmod(max)];
 }
 
 void fn_1_55A4(s32 arg0)
 {
+    s32 i;
+    s32 j;
+    s32 num;
+    s32 sel;
+    s32 max;
+    s32 list[8];
+
+    for (i = 0; i < 2; i++) {
+        j = num = 0;
+        for (; j < 8; j++) {
+            if (j != lbl_1_bss_118[i].unk50 && j != lbl_1_bss_118[i].unk54 && j != lbl_1_bss_118[i].unk58) {
+                list[num] = j;
+                num++;
+            }
+        }
+        max = num;
+        sel = list[frandmod(max)];
+        lbl_1_bss_118[i].unk48 = sel;
+        lbl_1_bss_118[i].unk50 = lbl_1_bss_118[i].unk48;
+        lbl_1_bss_118[i].unk54 = lbl_1_bss_118[i].unk48;
+        lbl_1_bss_118[i].unk40 = -20.0f;
+        Hu3DModelRotSet(lbl_1_bss_118[i].model[lbl_1_bss_118[i].unk48][0], lbl_1_bss_118[i].unk40, 0.0f, 0.0f);
+        Hu3DModelAttrReset(lbl_1_bss_118[i].model[lbl_1_bss_118[i].unk48][0], HU3D_ATTR_DISPOFF);
+        Hu3DModelAttrSet(lbl_1_bss_118[i].model[lbl_1_bss_118[i].unk48][1], HU3D_ATTR_DISPOFF);
+        lbl_1_bss_118[i].unk44 = 0.0f;
+        Hu3DModelRotSet(lbl_1_bss_118[i].model[lbl_1_bss_118[i].unk4C][0], lbl_1_bss_118[i].unk44, 0.0f, 0.0f);
+        Hu3DModelAttrReset(lbl_1_bss_118[i].model[lbl_1_bss_118[i].unk4C][0], HU3D_ATTR_DISPOFF);
+        Hu3DModelRotSet(lbl_1_bss_118[i].model[lbl_1_bss_118[i].unk4C][0], 0.0f, 0.0f, 0.0f);
+        Hu3DModelAttrReset(lbl_1_bss_118[i].model[lbl_1_bss_118[i].unk4C][1], HU3D_ATTR_DISPOFF);
+    }
 }
 
-void fn_1_5914(s32 arg0)
+void fn_1_5914(s32 mode)
 {
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        if (mode == 0) {
+            lbl_1_bss_B8[i].unk02 = 108;
+            lbl_1_bss_B8[i].unk04 = 36;
+            if (i == 0) {
+                lbl_1_bss_B8[i].unk10 = 16.0f + lbl_1_bss_B8[i].unk02 / 2.0f;
+                lbl_1_bss_B8[i].unk08 = lbl_1_bss_B8[i].unk10 - 150.0f;
+            } else {
+                lbl_1_bss_B8[i].unk10 = 560.0f - lbl_1_bss_B8[i].unk02 / 2.0f;
+                lbl_1_bss_B8[i].unk08 = 150.0f + lbl_1_bss_B8[i].unk10;
+            }
+            lbl_1_bss_B8[i].unk0C = 40.0f + lbl_1_bss_B8[i].unk04 / 2.0f;
+            lbl_1_bss_B8[i].unk00 = MgScoreBoxCreate(lbl_1_bss_B8[i].unk02, lbl_1_bss_B8[i].unk04);
+            MgScoreBoxPosSet(lbl_1_bss_B8[i].unk00, lbl_1_bss_B8[i].unk08, lbl_1_bss_B8[i].unk0C);
+            if (i == 0) {
+                MgScoreBoxColorSet(lbl_1_bss_B8[i].unk00, 250, 0, 30);
+            } else {
+                MgScoreBoxColorSet(lbl_1_bss_B8[i].unk00, 0, 50, 250);
+            }
+        } else {
+            lbl_1_bss_B8[i].unk08 = lbl_1_bss_B8[i].unk10;
+            MgScoreBoxPosSet(lbl_1_bss_B8[i].unk00, lbl_1_bss_B8[i].unk08, lbl_1_bss_B8[i].unk0C);
+        }
+    }
+    fn_1_5C98(mode);
 }
 
 void fn_1_5C98(s32 mode)
 {
+    s32 i;
+    s32 j;
+    float posX;
+
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 3; j++) {
+            posX = 32.0f * j + (lbl_1_bss_B8[i].unk08 - 32.0f);
+            if (mode == 0) {
+                lbl_1_bss_B8[i].unk14[j] = espEntry(DATANUM(DATA_mgconst, 0x1E), 0, 0);
+                espDrawNoSet(lbl_1_bss_B8[i].unk14[j], 0);
+                espPriSet(lbl_1_bss_B8[i].unk14[j], 1);
+                espPosSet(lbl_1_bss_B8[i].unk14[j], posX, lbl_1_bss_B8[i].unk0C);
+                espTPLvlSet(lbl_1_bss_B8[i].unk14[j], 0.5f);
+                lbl_1_bss_B8[i].unk1A[j] = espEntry(DATANUM(DATA_mgconst, 0x1F), 0, 0);
+                espDrawNoSet(lbl_1_bss_B8[i].unk1A[j], 0);
+                espPriSet(lbl_1_bss_B8[i].unk1A[j], 1);
+                espPosSet(lbl_1_bss_B8[i].unk1A[j], posX, lbl_1_bss_B8[i].unk0C);
+                espDispOff(lbl_1_bss_B8[i].unk1A[j]);
+            } else if (mode == 1) {
+                espPosSet(lbl_1_bss_B8[i].unk14[j], posX, lbl_1_bss_B8[i].unk0C);
+                espPosSet(lbl_1_bss_B8[i].unk1A[j], posX, lbl_1_bss_B8[i].unk0C);
+            } else if (lbl_1_bss_2A0[i * 2].unk20 > j) {
+                espDispOn(lbl_1_bss_B8[i].unk1A[j]);
+                espDispOff(lbl_1_bss_B8[i].unk14[j]);
+            } else {
+                espDispOn(lbl_1_bss_B8[i].unk14[j]);
+                espDispOff(lbl_1_bss_B8[i].unk1A[j]);
+            }
+        }
+    }
 }
 
 s32 fn_1_603C(void)
 {
-    return 0;
+    s32 i;
+    s32 result;
+    s32 motNo;
+
+    result = 0;
+    if (lbl_1_bss_368 == 0) {
+        for (i = 0; i < 4; i++) {
+            if (lbl_1_bss_2A0[i].unk1C != 0) {
+                motNo = 5;
+            } else {
+                motNo = 6;
+            }
+            CharMotionShiftSet(GwPlayerConf[lbl_1_bss_290[i]].charNo, lbl_1_bss_2A0[i].motId[motNo], 0.0f, 4.0f, HU3D_MOTATTR_NONE);
+            if (lbl_1_bss_2A0[i].unk1C != 0) {
+                CharFXPlay(GwPlayerConf[lbl_1_bss_290[i]].charNo, 0x243);
+            }
+        }
+        lbl_1_bss_368++;
+        if (lbl_1_bss_34C->stopF == FALSE) {
+            lbl_1_bss_34C->stopF = TRUE;
+            lbl_1_bss_34C->mode = MGTIMER_MODE_ON;
+        }
+        if (lbl_1_bss_2A0[0].unk1C != 0) {
+            Hu3DMotionSet(lbl_1_bss_1D0[0].model3A, lbl_1_bss_1D0[0].mot3C[2]);
+            Hu3DMotionSet(lbl_1_bss_1D0[1].model3A, lbl_1_bss_1D0[1].mot3C[0]);
+        }
+        if (lbl_1_bss_2A0[2].unk1C != 0) {
+            Hu3DMotionSet(lbl_1_bss_1D0[0].model3A, lbl_1_bss_1D0[0].mot3C[0]);
+            Hu3DMotionSet(lbl_1_bss_1D0[1].model3A, lbl_1_bss_1D0[1].mot3C[2]);
+        }
+        Hu3DModelAttrReset(lbl_1_bss_10A, HU3D_ATTR_DISPOFF);
+        if (lbl_1_bss_2A0[0].unk1C != 0) {
+            Hu3DModelAttrReset(lbl_1_bss_1D0[0].model54[0], HU3D_ATTR_DISPOFF);
+            Hu3DModelAttrReset(lbl_1_bss_1D0[0].model54[1], HU3D_ATTR_DISPOFF);
+            Hu3DModelAttrReset(lbl_1_bss_1D0[0].model5C, HU3D_ATTR_DISPOFF);
+            HuAudFXPlay(0x757);
+        } else {
+            Hu3DModelAttrSet(lbl_1_bss_1D0[0].model54[0], HU3D_ATTR_DISPOFF);
+            Hu3DModelAttrSet(lbl_1_bss_1D0[0].model54[1], HU3D_ATTR_DISPOFF);
+            Hu3DModelAttrSet(lbl_1_bss_1D0[0].model5C, HU3D_ATTR_DISPOFF);
+        }
+        if (lbl_1_bss_2A0[2].unk1C != 0) {
+            Hu3DModelAttrReset(lbl_1_bss_1D0[1].model54[0], HU3D_ATTR_DISPOFF);
+            Hu3DModelAttrReset(lbl_1_bss_1D0[1].model54[1], HU3D_ATTR_DISPOFF);
+            Hu3DModelAttrReset(lbl_1_bss_1D0[1].model5C, HU3D_ATTR_DISPOFF);
+            HuAudFXPlay(0x758);
+        } else {
+            Hu3DModelAttrSet(lbl_1_bss_1D0[1].model54[0], HU3D_ATTR_DISPOFF);
+            Hu3DModelAttrSet(lbl_1_bss_1D0[1].model54[1], HU3D_ATTR_DISPOFF);
+            Hu3DModelAttrSet(lbl_1_bss_1D0[1].model5C, HU3D_ATTR_DISPOFF);
+        }
+    } else if (Hu3DMotionShiftIDGet(GwPlayerConf[lbl_1_bss_290[0]].charNo) == -1
+        && CharMotionEndCheck(GwPlayerConf[lbl_1_bss_290[0]].charNo)) {
+        for (i = 0; i < 4; i++) {
+            CharMotionShiftSet(GwPlayerConf[lbl_1_bss_290[i]].charNo, lbl_1_bss_2A0[i].motId[0], 0.0f, 8.0f, HU3D_MOTATTR_LOOP);
+        }
+        lbl_1_bss_368 = 0;
+        result = 1;
+        Hu3DMotionSet(lbl_1_bss_1D0[0].model3A, lbl_1_bss_1D0[0].mot3C[0]);
+        Hu3DMotionSet(lbl_1_bss_1D0[1].model3A, lbl_1_bss_1D0[1].mot3C[0]);
+        lbl_1_bss_1D0[0].unk44 = lbl_1_bss_1D0[1].unk44 = 0;
+        lbl_1_bss_2A0[0].unk1C = lbl_1_bss_2A0[0].unk1C = 0;
+        lbl_1_bss_2A0[2].unk1C = lbl_1_bss_2A0[3].unk1C = 0;
+        Hu3DModelAttrSet(lbl_1_bss_10A, HU3D_ATTR_DISPOFF);
+        for (i = 0; i < 2; i++) {
+            Hu3DModelAttrSet(lbl_1_bss_1D0[i].model54[0], HU3D_ATTR_DISPOFF);
+            Hu3DModelAttrSet(lbl_1_bss_1D0[i].model54[1], HU3D_ATTR_DISPOFF);
+            Hu3DModelAttrSet(lbl_1_bss_1D0[i].model5C, HU3D_ATTR_DISPOFF);
+        }
+    }
+    return result;
 }
 
 s32 fn_1_65A0(void)
 {
-    return 0;
+    s32 i;
+    s32 result;
+
+    result = 0;
+    if (lbl_1_bss_368 == 0) {
+        for (i = 0; i < 4; i++) {
+            CharMotionShiftSet(GwPlayerConf[lbl_1_bss_290[i]].charNo, lbl_1_bss_2A0[i].motId[6], 0.0f, 4.0f, HU3D_MOTATTR_NONE);
+        }
+        for (i = 0; i < 2; i++) {
+            Hu3DModelAttrSet(lbl_1_bss_1D0[i].model54[0], HU3D_ATTR_DISPOFF);
+            Hu3DModelAttrSet(lbl_1_bss_1D0[i].model54[1], HU3D_ATTR_DISPOFF);
+            Hu3DModelAttrSet(lbl_1_bss_1D0[i].model5C, HU3D_ATTR_DISPOFF);
+        }
+        lbl_1_bss_368++;
+    } else if (Hu3DMotionShiftIDGet(GwPlayerConf[lbl_1_bss_290[0]].charNo) == -1
+        && CharMotionEndCheck(GwPlayerConf[lbl_1_bss_290[0]].charNo)) {
+        for (i = 0; i < 4; i++) {
+            CharMotionShiftSet(GwPlayerConf[lbl_1_bss_290[i]].charNo, lbl_1_bss_2A0[i].motId[0], 0.0f, 8.0f, HU3D_MOTATTR_LOOP);
+        }
+        lbl_1_bss_368 = 0;
+        result = 1;
+    }
+    return result;
 }
 
 void fn_1_67C4(void)
 {
+    s32 i;
+    s32 changeF;
+    s32 teamNo;
+    s32 wheelNo;
+
+    fn_1_1464(0);
+    if (lbl_1_bss_368 == 0) {
+        for (i = 0; i < 4; i++) {
+            changeF = 0;
+            if (Hu3DMotionShiftIDGet(GwPlayerConf[lbl_1_bss_290[i]].charNo) == -1) {
+                teamNo = i / 2;
+                wheelNo = i % 2;
+                if (lbl_1_bss_1D0[teamNo].unk10[wheelNo] == 0.0f) {
+                    if (lbl_1_bss_2A0[i].curMot != lbl_1_bss_2A0[i].motId[0]) {
+                        lbl_1_bss_2A0[i].curMot = lbl_1_bss_2A0[i].motId[0];
+                        changeF = 1;
+                    }
+                } else if (lbl_1_bss_1D0[teamNo].unk10[wheelNo] > 3.0f) {
+                    if (lbl_1_bss_2A0[i].curMot != lbl_1_bss_2A0[i].motId[2]) {
+                        lbl_1_bss_2A0[i].curMot = lbl_1_bss_2A0[i].motId[2];
+                        changeF = 1;
+                    }
+                } else if (lbl_1_bss_1D0[teamNo].unk10[wheelNo] > 0.0f) {
+                    if (lbl_1_bss_2A0[i].curMot != lbl_1_bss_2A0[i].motId[1]) {
+                        lbl_1_bss_2A0[i].curMot = lbl_1_bss_2A0[i].motId[1];
+                        changeF = 1;
+                    }
+                } else if (lbl_1_bss_1D0[teamNo].unk10[wheelNo] < -3.0f) {
+                    if (lbl_1_bss_2A0[i].curMot != lbl_1_bss_2A0[i].motId[3]) {
+                        lbl_1_bss_2A0[i].curMot = lbl_1_bss_2A0[i].motId[3];
+                        changeF = 1;
+                    }
+                } else if (lbl_1_bss_1D0[teamNo].unk10[wheelNo] < 0.0f) {
+                    if (lbl_1_bss_2A0[i].curMot != lbl_1_bss_2A0[i].motId[4]) {
+                        lbl_1_bss_2A0[i].curMot = lbl_1_bss_2A0[i].motId[4];
+                        changeF = 1;
+                    }
+                }
+                if (changeF) {
+                    CharMotionShiftSet(GwPlayerConf[lbl_1_bss_290[i]].charNo, lbl_1_bss_2A0[i].curMot, 0.0f, 4.0f, HU3D_MOTATTR_LOOP);
+                }
+            }
+        }
+    }
+    HuPrcVSleep();
 }
 
 void fn_1_6BD4(void)
 {
-}
+    s32 i;
+    s32 distL;
+    s32 distR;
 
+    for (i = 0; i < 4; i++) {
+        if (GwPlayerConf[lbl_1_bss_290[i]].type == 0) {
+            continue;
+        }
+        HuPadBtnDown[GwPlayerConf[lbl_1_bss_290[i]].padNo] = 0;
+        if (lbl_1_bss_8[i].unk04 == 0) {
+            if (lbl_1_bss_118[lbl_1_bss_8[i].unk14].unk4C > lbl_1_bss_1D0[lbl_1_bss_8[i].unk18].unk18[lbl_1_bss_8[i].unk1C]) {
+                distL = (lbl_1_bss_1D0[lbl_1_bss_8[i].unk18].unk18[lbl_1_bss_8[i].unk1C] + 8) - lbl_1_bss_118[lbl_1_bss_8[i].unk14].unk4C;
+                distR = lbl_1_bss_118[lbl_1_bss_8[i].unk14].unk4C - lbl_1_bss_1D0[lbl_1_bss_8[i].unk18].unk18[lbl_1_bss_8[i].unk1C];
+                lbl_1_bss_8[i].unk28 = 0;
+            } else if (lbl_1_bss_118[lbl_1_bss_8[i].unk14].unk4C < lbl_1_bss_1D0[lbl_1_bss_8[i].unk18].unk18[lbl_1_bss_8[i].unk1C]) {
+                distL = lbl_1_bss_1D0[lbl_1_bss_8[i].unk18].unk18[lbl_1_bss_8[i].unk1C] - lbl_1_bss_118[lbl_1_bss_8[i].unk14].unk4C;
+                distR = (lbl_1_bss_118[lbl_1_bss_8[i].unk14].unk4C + 8) - lbl_1_bss_1D0[lbl_1_bss_8[i].unk18].unk18[lbl_1_bss_8[i].unk1C];
+                lbl_1_bss_8[i].unk28 = 0;
+            } else if (lbl_1_bss_118[lbl_1_bss_8[i].unk14].unk4C == lbl_1_bss_1D0[lbl_1_bss_8[i].unk18].unk18[lbl_1_bss_8[i].unk1C]) {
+                distL = distR = 0;
+                lbl_1_bss_8[i].unk28 = -1;
+                if (lbl_1_bss_1D0[lbl_1_bss_8[i].unk18].unk20[lbl_1_bss_8[i].unk1C] == 0) {
+                    lbl_1_bss_8[i].unk08 = 2;
+                    lbl_1_bss_8[i].unk24 = 0;
+                    lbl_1_bss_8[i].unk28 = 1;
+                }
+            } else {
+                distL = distR = 4;
+                lbl_1_bss_8[i].unk28 = 0;
+            }
+            if (distL < distR) {
+                lbl_1_bss_8[i].unk20 = 0;
+                lbl_1_bss_8[i].unk08 = (distL > 2) ? 2 : distL;
+            } else if (distL > distR) {
+                lbl_1_bss_8[i].unk20 = 1;
+                lbl_1_bss_8[i].unk08 = (distR > 2) ? 2 : distR;
+            } else if (distL != 0 && distR != 0) {
+                lbl_1_bss_8[i].unk20 = frandmod(2);
+                if (lbl_1_bss_8[i].unk20 == 0) {
+                    lbl_1_bss_8[i].unk08 = (distL > 2) ? 2 : distL;
+                } else {
+                    lbl_1_bss_8[i].unk08 = (distR > 2) ? 2 : distR;
+                }
+            } else if (lbl_1_bss_8[i].unk28 != 1) {
+                lbl_1_bss_8[i].unk08 = 0;
+            }
+            lbl_1_bss_8[i].unk04 = 1;
+            if (lbl_1_bss_8[i].unk0C > 0) {
+                lbl_1_bss_8[i].unk20 ^= 1;
+                lbl_1_bss_8[i].unk08 = (lbl_1_bss_8[i].unk08 == 1) ? 2 : ((lbl_1_bss_8[i].unk08 == 2) ? 1 : frandmod(2) + 1);
+                lbl_1_bss_8[i].unk0C--;
+            }
+        }
+        if (lbl_1_bss_8[i].unk28 == 1) {
+            if (lbl_1_bss_8[i].unk24 == 0) {
+                if (lbl_1_bss_8[i].unk08 > 0) {
+                    HuPadBtnDown[GwPlayerConf[lbl_1_bss_290[i]].padNo] = (lbl_1_bss_8[i].unk20 == 0) ? PAD_BUTTON_A : PAD_BUTTON_B;
+                    lbl_1_bss_8[i].unk08--;
+                    lbl_1_bss_8[i].unk24 = lbl_1_data_5C[1];
+                    if (lbl_1_bss_118[lbl_1_bss_8[i].unk14].unk4C == lbl_1_bss_1D0[lbl_1_bss_8[i].unk18].unk18[lbl_1_bss_8[i].unk1C]
+                        && lbl_1_bss_1D0[lbl_1_bss_8[i].unk18].unk20[lbl_1_bss_8[i].unk1C] != 0) {
+                        HuPadBtnDown[GwPlayerConf[lbl_1_bss_290[i]].padNo] = (lbl_1_bss_8[i].unk20 != 0) ? PAD_BUTTON_A : PAD_BUTTON_B;
+                    }
+                }
+                if (lbl_1_bss_1D0[lbl_1_bss_8[i].unk18].unk10[lbl_1_bss_8[i].unk1C] == 0.0f) {
+                    if (lbl_1_bss_8[i].unk08 == 0) {
+                        lbl_1_bss_8[i].unk04 = 0;
+                    } else if (lbl_1_bss_118[lbl_1_bss_8[i].unk14].unk4C == lbl_1_bss_1D0[lbl_1_bss_8[i].unk18].unk18[lbl_1_bss_8[i].unk1C]
+                        && lbl_1_bss_1D0[lbl_1_bss_8[i].unk18].unk20[lbl_1_bss_8[i].unk1C] != 0) {
+                        lbl_1_bss_8[i].unk04 = 0;
+                    }
+                }
+            } else {
+                lbl_1_bss_8[i].unk24--;
+            }
+        } else if (lbl_1_bss_8[i].unk24 == 0) {
+            if (lbl_1_bss_8[i].unk08 > 0) {
+                HuPadBtnDown[GwPlayerConf[lbl_1_bss_290[i]].padNo] = (lbl_1_bss_8[i].unk20 == 0) ? PAD_BUTTON_A : PAD_BUTTON_B;
+                lbl_1_bss_8[i].unk08--;
+                if (lbl_1_bss_118[lbl_1_bss_8[i].unk14].unk4C == lbl_1_bss_1D0[lbl_1_bss_8[i].unk18].unk18[lbl_1_bss_8[i].unk1C]
+                    && lbl_1_bss_1D0[lbl_1_bss_8[i].unk18].unk20[lbl_1_bss_8[i].unk1C] != 0) {
+                    HuPadBtnDown[GwPlayerConf[lbl_1_bss_290[i]].padNo] = (lbl_1_bss_8[i].unk20 != 0) ? PAD_BUTTON_A : PAD_BUTTON_B;
+                }
+            }
+            if (lbl_1_bss_1D0[lbl_1_bss_8[i].unk18].unk10[lbl_1_bss_8[i].unk1C] == 0.0f) {
+                lbl_1_bss_8[i].unk04 = 0;
+                if (lbl_1_bss_8[i].unk08 == 0) {
+                    lbl_1_bss_8[i].unk24 = lbl_1_data_5C[0];
+                }
+            }
+        } else {
+            lbl_1_bss_8[i].unk24--;
+        }
+    }
+}
 /* @@END@@ */
