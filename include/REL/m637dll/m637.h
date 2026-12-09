@@ -4,6 +4,7 @@
 #include "game/audio.h"
 #include "game/charman.h"
 #include "game/data.h"
+#include "game/esprite.h"
 #include "game/flag.h"
 #include "game/gamework.h"
 #include "game/hu3d.h"
@@ -146,10 +147,10 @@ void fn_1_2D7C(void);
 void fn_1_3460(void);
 s32 fn_1_36E8(s32 arg0);
 s32 fn_1_4C24(s32 arg0);
-void fn_1_5444(void);
-void fn_1_55A4(void);
+s32 fn_1_5444(s32 boardNo, s32 mode);
+void fn_1_55A4(s32 arg0);
 void fn_1_5914(s32 arg0);
-void fn_1_5C98(void);
+void fn_1_5C98(s32 mode);
 s32 fn_1_603C(void);
 s32 fn_1_65A0(void);
 void fn_1_67C4(void);
