@@ -108,7 +108,7 @@ void fn_1_1284(s16 mode, s16 frameNo);
 void fn_1_1288(s16 mode, s16 frameNo);
 void ObjectSetup(void);
 void fn_1_1598(OMOBJ *obj);
-void fn_1_24EC(s32 seNo, HuVecF *pos);
+void fn_1_24EC(s32 seId, HuVecF *pos);
 void fn_1_258C(void);
 void fn_1_26B4(OMOBJ *obj);
 void fn_1_26B8(OMOBJ *obj);
