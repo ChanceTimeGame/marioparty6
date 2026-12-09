@@ -25,7 +25,10 @@
 
 typedef struct M633Shot_s {
     s32 no; /* 0x00 */
-    u8 unk4[0x28]; /* 0x04 */
+    s16 state; /* 0x04: 0 flying, 1 reflected */
+    HuVecF start; /* 0x08 */
+    HuVecF dir; /* 0x14 */
+    HuVecF pos; /* 0x20 */
 } M633_SHOT; /* size 0x2C */
 
 typedef struct M633Com_s {
@@ -128,7 +131,17 @@ void fn_1_38C0(s32 playerNo);
 
 /* part 2 */
 void fn_1_3FFC(s32 playerNo);
-void fn_1_5ED0(HuVecF *pos, HuVecF *dir);
+BOOL fn_1_4260(HuVecF *start, HuVecF *end, HuVecF *pos, HuVecF *out, float *dist);
+BOOL fn_1_43D4(M633_SHOT *shot, HuVecF *pos, HuVecF *out, float *dist);
+void fn_1_4598(M633_SHOT *shot, HuVecF *out);
+void fn_1_45EC(MGPLAYER *player, M633_COM *com, M633_SHOT *shot);
+void fn_1_4A00(MGPLAYER *player, M633_COM *com, M633_SHOT *shot0, M633_SHOT *shot1);
+void fn_1_51D4(MGPLAYER *player, M633_COM *com);
+void fn_1_55D0(MGPLAYER *player, M633_COM *com);
+void fn_1_5B20(MGPLAYER *player, HuVecF *pos, HuVecF *target, HuVecF *out);
+s32 fn_1_5ED0(HuVecF *pos, HuVecF *dir); /* no return statement: retail's implicit int */
+void fn_1_60F4(OMOBJ *obj);
+void fn_1_73D8(OMOBJ *obj);
 void fn_1_6DE8(void);
 void fn_1_70A8(s32 no);
 void fn_1_7E70(s32 no);
