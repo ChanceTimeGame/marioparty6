@@ -344,7 +344,7 @@ void ObjectSetup(void)
     lbl_1_bss_0.unkA34 = 0.0f;
     for (i = 0; i < 4; i++) {
         memset(&lbl_1_bss_0.comWork[i], 0, sizeof(M633_COM));
-        lbl_1_bss_0.comWork[i].unk0 = -1;
+        lbl_1_bss_0.comWork[i].timer = -1;
         lbl_1_bss_0.comWork[i].unk4 = -1;
     }
     for (i = 0; i < 50; i++) {
@@ -572,7 +572,7 @@ void fn_1_1598(OMOBJ *obj)
             lbl_1_bss_0.player[i]->actor->pos = playerPos;
             lbl_1_bss_0.playerObj[i] = omAddObjEx(lbl_1_bss_0.objman, 32730, 0, 0, -1, fn_1_34AC);
             MgPlayerDespawn(lbl_1_bss_0.player[i]);
-            lbl_1_bss_0.comWork[i].unkC = 180.0 * (atan2(playerPos.z, playerPos.x) / M_PI);
+            lbl_1_bss_0.comWork[i].angle = 180.0 * (atan2(playerPos.z, playerPos.x) / M_PI);
             lbl_1_bss_0.comWork[i].unk10 = (frandmod(100) < 50) ? -1.0f : 1.0f;
             num++;
         }
@@ -906,7 +906,128 @@ void fn_1_3830(s32 playerNo)
     }
 }
 
-void fn_1_38C0(s32 playerNo) { }
+s32 lbl_1_data_260[4] = { 100, 70, 30, 0 };
+
+void fn_1_38C0(s32 playerNo)
+{
+    M633_COM *com;
+    s32 target;
+    MGPLAYER *player;
+    s32 mode;
+    float angle;
+    float rotY;
+    float rotY2;
+    float angle2;
+    float t;
+    float radius;
+    float diff;
+    float diff2;
+    HuVecF nozzle;
+    HuVecF targetPos;
+    HuVecF rot;
+    HuVecF rot2;
+
+    com = &lbl_1_bss_0.comWork[playerNo];
+    lbl_1_bss_0.unkAD0 = 0;
+    lbl_1_bss_0.unkAD2 = 0;
+    if (lbl_1_bss_0.unkE0 == 0) {
+        return;
+    }
+    if (com->timer < 0.0f) {
+        if (frandmod(100) < lbl_1_data_260[GwPlayerConf[playerNo].comDif]) {
+            mode = 1;
+        }
+        else {
+            mode = 0;
+        }
+        com->mode = mode;
+        switch (com->mode) {
+            case 0:
+                do {
+                    target = frandmod(4);
+                } while (target == playerNo || lbl_1_bss_0.unk80[target]);
+                com->target = target;
+                com->timer = frandmod(60) + 60;
+                break;
+            case 1:
+                radius = 250.0f;
+                t = frandmod(360);
+                com->angle = t;
+                com->targetPos.x = radius * cos(M_PI * t / 180.0) - radius * sin(M_PI * t / 180.0);
+                com->targetPos.y = 0.0f;
+                com->targetPos.z = radius * sin(M_PI * t / 180.0) + radius * cos(M_PI * t / 180.0);
+                com->timer = frandmod(180) + 180;
+                break;
+        }
+    }
+    switch (com->mode) {
+        case 0:
+            target = com->target;
+            player = lbl_1_bss_0.player[target];
+            Hu3DModelObjPosGet(lbl_1_bss_0.cannonModel, "633biribiri-nozzleNull", &nozzle);
+            targetPos = player->actor->pos;
+            break;
+        case 1:
+            targetPos = com->targetPos;
+            Hu3DModelObjPosGet(lbl_1_bss_0.cannonModel, "633biribiri-nozzleNull", &nozzle);
+            break;
+    }
+    com->timer--;
+    Hu3DModelRotGet(lbl_1_bss_0.cannonModel, &rot);
+    angle = 180.0 * (atan2(targetPos.x, targetPos.z) / M_PI);
+    rotY = rot.y;
+    while (angle < 0.0f) {
+        angle += 360.0f;
+    }
+    while (angle > 360.0f) {
+        angle -= 360.0f;
+    }
+    while (rotY < 0.0f) {
+        rotY += 360.0f;
+    }
+    while (rotY > 360.0f) {
+        rotY -= 360.0f;
+    }
+    diff = angle - rotY;
+    if (abs(diff) >= 15.0f) {
+        lbl_1_bss_0.unkAD8 = 1;
+    }
+    else if (abs(diff) < 7) {
+        lbl_1_bss_0.unkAD8 = 0;
+    }
+    if (lbl_1_bss_0.unkAD8) {
+        PSVECSubtract(&targetPos, &nozzle, &targetPos);
+        t = nozzle.x * targetPos.z - nozzle.z * targetPos.x;
+        if (t >= 0.0f) {
+            lbl_1_bss_0.unkAD0 = 0x2000;
+        }
+        else {
+            lbl_1_bss_0.unkAD0 = 0x4000;
+        }
+    }
+    Hu3DModelRotGet(lbl_1_bss_0.cannonModel, &rot2);
+    rotY2 = rot2.y;
+    angle2 = 180.0 * (atan2(targetPos.z, targetPos.x) / M_PI);
+    while (rotY2 < 0.0f) {
+        rotY2 += 360.0f;
+    }
+    while (rotY2 > 360.0f) {
+        rotY2 -= 360.0f;
+    }
+    while (angle2 < 0.0f) {
+        angle2 += 360.0f;
+    }
+    while (angle2 > 360.0f) {
+        angle2 -= 360.0f;
+    }
+    diff2 = angle2 - rotY2;
+    if (lbl_1_bss_0.unk10C == 2) {
+        if (abs(diff2) < 20.0f || com->timer < 0.0f) {
+            lbl_1_bss_0.unkAD2 = PAD_BUTTON_A;
+            com->timer = -1;
+        }
+    }
+}
 
 /* @@PART2@@ */
 void fn_1_3FFC(s32 playerNo) { }

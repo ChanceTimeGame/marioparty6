@@ -29,12 +29,13 @@ typedef struct M633Shot_s {
 } M633_SHOT; /* size 0x2C */
 
 typedef struct M633Com_s {
-    s32 unk0; /* 0x00 */
+    s32 timer; /* 0x00 */
     s32 unk4; /* 0x04 */
-    u8 unk8[4]; /* 0x08 */
-    float unkC; /* 0x0C */
+    s32 mode; /* 0x08: 0 aim at a player, 1 aim at a random point */
+    float angle; /* 0x0C */
     float unk10; /* 0x10 */
-    u8 unk14[0x10]; /* 0x14 */
+    s32 target; /* 0x14 */
+    HuVecF targetPos; /* 0x18 */
 } M633_COM; /* size 0x24 */
 
 typedef struct M633Work_s {
@@ -87,6 +88,8 @@ typedef struct M633Work_s {
     s32 streamNo; /* 0xAE0 */
     s32 seNo; /* 0xAE4 */
 } M633_WORK; /* size 0xAE8 */
+
+int abs(int n);
 
 extern M633_WORK lbl_1_bss_0;
 
