@@ -1094,19 +1094,20 @@ void fn_1_52F4(s32 playerNo)
         { 5, 15, 50, 30, 0 },
         { 20, 30, 30, 20, 0 },
     };
-    s32 stkTbl[4] = { 56, 56, 56, 56 };
-    s32 unusedTbl1[4] = { 70, 80, 90, 98 };
-    s32 unusedTbl2[4] = { 50, 75, 90, 98 };
     HuVecF near[3];
     HuVecF playerPos;
     HuVecF pos;
     HuVecF dir;
+    s32 stkTbl[4] = { 56, 56, 56, 56 };
+    s32 unusedTbl1[4] = { 70, 80, 90, 98 };
+    s32 unusedTbl2[4] = { 50, 75, 90, 98 };
     float margin;
     float dist;
     float range;
     s32 i;
-    s32 j;
     s32 num;
+    s32 k;
+    s32 j;
     s32 sum;
     s32 rand;
 
@@ -1118,12 +1119,12 @@ void fn_1_52F4(s32 playerNo)
         playerPos = lbl_1_bss_754[playerNo].pos;
         sum = 0;
         rand = frandmod(100);
-        for (i = 0; i < 5; i++) {
-            sum += rangeChance[lbl_1_bss_174[playerNo].comDif][i];
+        for (k = 0; k < 5; k++) {
+            sum += rangeChance[lbl_1_bss_174[playerNo].comDif][k];
             if (rand < sum) {
-                range = frandmod(rangeTbl[i]);
-                if (range < rangeTbl[i + 1]) {
-                    range = rangeTbl[i + 1];
+                range = frandmod(rangeTbl[k]);
+                if (range < rangeTbl[k + 1]) {
+                    range = rangeTbl[k + 1];
                 }
                 break;
             }
