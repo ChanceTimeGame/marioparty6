@@ -139,7 +139,7 @@ typedef struct M642Item_s M642_ITEM;
 struct M642Item_s {
     u16 flags; /* 0x00 */
     s16 mdlId; /* 0x02 */
-    s32 side; /* 0x04 */
+    u32 side; /* 0x04 */
     float radius; /* 0x08 */
     float height; /* 0x0C */
     HuVecF pos; /* 0x10 */
@@ -240,7 +240,7 @@ float fn_1_378(float start, float end, float t);
 void fn_1_47C(M642_MAIN *work);
 int fn_1_594(M642_PLAYER *work);
 void fn_1_5CC(void);
-BOOL fn_1_608(void);
+void fn_1_608(void);
 BOOL fn_1_64C(void);
 BOOL fn_1_698(void);
 void fn_1_6E4(M642_SCOREDEF *def);
@@ -260,14 +260,14 @@ void fn_1_1108(M642_PLAYER *work, M642_ITEM *item);
 void fn_1_11E4(s32 side, s32 tblNo);
 void fn_1_1564(M642_EFFECT *eff);
 BOOL fn_1_1660(s32 side, HuVecF *from, HuVecF *out, u32 flags);
-s16 fn_1_1ABC(s32 side, s16 i, s16 j);
+s16 fn_1_1ABC(s32 side, s32 i, s32 j);
 BOOL fn_1_1BC8(s32 side, HuVecF *from, HuVecF *out);
 void fn_1_1F98(HU3D_MODELID mdlId, HU3D_MOTIONID motId, BOOL lagF);
 void fn_1_29BC(M642_PLAYER *work, int motNo, float shift, u32 attr);
 float fn_1_2A38(HuVecF *a, HuVecF *b, float y);
 void fn_1_2AEC(M642_PLAYER *work, s32 mode);
 void fn_1_2AFC(M642_PLAYER *work);
-u16 fn_1_2B08(M642_EFFECT *eff, u16 mask);
+u32 fn_1_2B08(M642_EFFECT *eff, u32 mask);
 void fn_1_2B28(s32 side, float scale, HuVecF *pos, float yScale);
 M642_EFFECT *fn_1_302C(s32 type);
 void fn_1_30D8(M642_EFFECT *eff);

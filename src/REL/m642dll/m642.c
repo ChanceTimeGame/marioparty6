@@ -254,12 +254,11 @@ void fn_1_5CC(void)
     lbl_1_bss_2C = fn_1_A0(100, sizeof(M642_MAIN), fn_1_31CC);
 }
 
-BOOL fn_1_608(void)
+void fn_1_608(void)
 {
-    if (lbl_1_bss_2C == NULL) {
-        return;
+    if (lbl_1_bss_2C != NULL) {
+        lbl_1_bss_2C->mode == 1;
     }
-    return lbl_1_bss_2C->mode == 1;
 }
 
 BOOL fn_1_64C(void)
@@ -280,13 +279,13 @@ BOOL fn_1_698(void)
 
 void fn_1_6E4(M642_SCOREDEF *def)
 {
-    HUSPR_GROUPID boxId;
+    s32 boxId;
+    s32 grpId;
     MGSCORE *score;
-    HUSPR_GROUPID grpId;
-    s16 no;
+    s32 no;
     s32 i;
     s32 sprNo;
-    HUSPRID sprId;
+    s32 sprId;
 
     boxId = MgScoreBoxCreate(88, 40);
     MgScoreBoxPosSet(boxId, def->x, def->y);
@@ -360,7 +359,7 @@ void fn_1_A90(M642_PLAYER *work)
     if (lbl_1_bss_18 != NULL) {
         side = work->side;
         slot = frandmod(2);
-        if (lbl_1_bss_18->player[side][slot] != NULL) {
+        if (lbl_1_bss_18->player[side][slot]) {
             slot = 1 - slot;
         }
         lbl_1_bss_18->player[side][slot] = work;
@@ -414,7 +413,7 @@ M642_ITEM *fn_1_D6C(s32 side, M642_ITEM *def)
         return;
     }
     item = fn_1_86B0(lbl_1_bss_18->pool[side]);
-    if (item == NULL) {
+    if (!item) {
         return;
     }
     *item = *def;
@@ -429,17 +428,17 @@ void fn_1_E48(s32 side, M642_PLAYER *work)
     M642_PLAYER *player;
     MGACTOR *actor;
     COLBODY *body;
-    float radius;
     float itemRadius;
+    float radius;
     float len;
     float range;
-    HuVecF dist;
-    HuVecF pos;
     HuVecF itemPos;
+    HuVecF pos;
+    HuVecF dist;
 
     stage = lbl_1_bss_18;
     pool = stage->pool[side];
-    for (item = fn_1_8794(pool); item != NULL; item = fn_1_87D0(pool, item)) {
+    for (item = fn_1_8794(pool); item; item = fn_1_87D0(pool, item)) {
         item->flags &= ~2;
     }
     player = work;
@@ -448,8 +447,8 @@ void fn_1_E48(s32 side, M642_PLAYER *work)
     radius = body->param.radius;
     MgActorPosGet(actor, &pos);
     pos.y += 75.0f;
-    for (item = fn_1_8794(pool); item != NULL; item = fn_1_87D0(pool, item)) {
-        if (!(item->flags & 4) && item->update != NULL) {
+    for (item = fn_1_8794(pool); item; item = fn_1_87D0(pool, item)) {
+        if (!(item->flags & 4) && item->update) {
             item->update(item);
         }
         if (!(item->flags & 6)) {
@@ -460,7 +459,7 @@ void fn_1_E48(s32 side, M642_PLAYER *work)
             range = itemRadius + radius;
             if (fn_1_77A4(len) < range) {
                 item->flags |= 2;
-                if (item->hit != NULL) {
+                if (item->hit) {
                     item->hit(player, item);
                 }
             }
@@ -488,13 +487,6 @@ void fn_1_10BC(M642_ITEM *item)
     item->rot.y += 5.0f;
 }
 
-static inline void M642ItemSePlay(HuVecF *pos, s32 camBit, s32 seNo)
-{
-    float a = 0.0f;
-    float b = 640.0f;
-    fn_1_8F9C(pos, camBit, a, b, seNo);
-}
-
 void fn_1_1108(M642_PLAYER *work, M642_ITEM *item)
 {
     s32 camBit;
@@ -502,7 +494,12 @@ void fn_1_1108(M642_PLAYER *work, M642_ITEM *item)
     item->flags |= 4;
     camBit = (item->side == 0) ? 1 : 2;
     CharEffectCoinGlowCreate(camBit, &item->pos);
-    M642ItemSePlay(&item->pos, camBit, 7);
+    {
+        s32 seNo = 7;
+        float vol = 0.0f;
+        float pan = 640.0f;
+        fn_1_8F9C(&item->pos, camBit, vol, pan, seNo);
+    }
     Hu3DModelAttrSet(item->mdlId, HU3D_ATTR_DISPOFF);
     fn_1_9FC(work->side, 1);
 }
@@ -555,10 +552,10 @@ end:
 
 void fn_1_1564(M642_EFFECT *eff)
 {
-    HU3D_MODELID mdlId = eff->mdlId;
-    s16 time = eff->time;
-    HuVecF pos;
+    s32 mdlId = eff->mdlId;
+    s32 time = eff->time;
     HuVecF scale;
+    HuVecF pos;
 
     if (time == 0) {
         Hu3DModelCameraSet(mdlId, eff->camBit);
@@ -679,18 +676,18 @@ BOOL fn_1_1660(s32 side, HuVecF *from, HuVecF *out, u32 flags)
     return TRUE;
 }
 
-s16 fn_1_1ABC(s32 side, s16 i, s16 j)
+s16 fn_1_1ABC(s32 side, s32 i, s32 j)
 {
-    s32 rangeJ = 2;
-    s32 rangeI = 2;
-    s16 iMin;
-    s16 iMax;
-    s16 jMin;
-    s16 jMax;
-    s32 num;
     s16 a;
     s16 b;
     M642_ITEM *item;
+    s16 jMin;
+    s16 jMax;
+    s16 iMin;
+    s16 iMax;
+    s32 num;
+    s32 rangeJ = 2;
+    s32 rangeI = 2;
 
     iMin = i;
     if (iMin < 0) {
@@ -712,7 +709,7 @@ s16 fn_1_1ABC(s32 side, s16 i, s16 j)
     for (a = iMin; a <= iMax; a++) {
         for (b = jMin; b <= jMax; b++) {
             item = lbl_1_bss_18->item[side][a][b];
-            if (item != NULL && !(item->flags & 4)) {
+            if (item && !(item->flags & 4)) {
                 num++;
             }
         }
@@ -1013,7 +1010,7 @@ void fn_1_2AFC(M642_PLAYER *work)
     work->mode = work->modeNext;
 }
 
-u16 fn_1_2B08(M642_EFFECT *eff, u16 mask)
+u32 fn_1_2B08(M642_EFFECT *eff, u32 mask)
 {
     if (eff->time == 0) {
         return 0;
@@ -1097,7 +1094,7 @@ M642_EFFECT *fn_1_302C(s32 type)
 {
     M642_EFFECT *eff;
 
-    for (eff = fn_1_8794(lbl_1_bss_C->pool); eff != NULL; eff = fn_1_87D0(lbl_1_bss_C->pool, eff)) {
+    for (eff = fn_1_8794(lbl_1_bss_C->pool); eff; eff = fn_1_87D0(lbl_1_bss_C->pool, eff)) {
         if (!(eff->flags & 1) && eff->type == type) {
             eff->flags |= 1;
             eff->time = 0;
@@ -1116,7 +1113,7 @@ M642_EFFECT *fn_1_30EC(s32 side, HuVecF *pos)
 {
     M642_EFFECT *eff = fn_1_302C(0);
 
-    if (eff != NULL) {
+    if (eff) {
         eff->camBit = (side == 0) ? 1 : 2;
         eff->unkA = 0;
         eff->time = 0;
@@ -1229,6 +1226,7 @@ void fn_1_33D4(OMOBJ *obj)
                 lbl_1_bss_18->edge[3] = pos3d.x;
                 work->time = 0;
                 fn_1_140(obj, fn_1_37B4);
+                return;
             }
             break;
     }
@@ -1396,6 +1394,7 @@ void fn_1_40DC(OMOBJ *obj)
         }
         work->time = 0;
         fn_1_140(obj, fn_1_4180);
+        return;
     }
 }
 
@@ -1403,8 +1402,8 @@ void fn_1_4180(OMOBJ *obj)
 {
     M642_MAIN *work = obj->data;
     s32 i;
-    s32 side;
     s32 coin;
+    s32 side;
 
     for (i = 0; i < 4; i++) {
         if (lbl_1_bss_1C[i]->mode == 10 && lbl_1_bss_2C->seNo == -1) {
