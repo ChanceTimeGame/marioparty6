@@ -969,7 +969,13 @@ config.libs = [
     Rel(
         "m644dll",
         objects={
-            Object(NonMatching, "REL/m644dll/m644.c"),
+            Object(Matching, "REL/m644dll/m644.c"),
+            Object(Matching, "REL/m644dll/camera.c"),
+            Object(Matching, "REL/m644dll/stage.c"),
+            Object(NonMatching, "REL/m644dll/player.c"),
+            Object(Matching, "REL/m644dll/rock.c"),
+            Object(Matching, "REL/m644dll/cart.c"),
+            Object(Matching, "REL/m644dll/gauge.c"),
         },
     ),
     Rel(
