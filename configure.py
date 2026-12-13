@@ -1025,7 +1025,7 @@ config.libs = [
     Rel(
         "w10Dll",
         objects={
-            Object(NonMatching, "REL/w10Dll/w10.c"),
+            Object(Matching, "REL/w10Dll/w10.c"),
         },
     ),
     Rel(
