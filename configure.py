@@ -987,6 +987,66 @@ config.libs = [
         },
     ),
     Rel(
+        "openingDll",
+        objects={
+            Object(NonMatching, "REL/openingDll/opening.c"),
+        },
+    ),
+    Rel(
+        "meschkdll",
+        objects={
+            Object(NonMatching, "REL/meschkdll/meschk.c"),
+        },
+    ),
+    Rel(
+        "selmenuDll",
+        objects={
+            Object(NonMatching, "REL/selmenuDll/selmenu.c"),
+        },
+    ),
+    Rel(
+        "s01Dll",
+        objects={
+            Object(NonMatching, "REL/s01Dll/s01.c"),
+        },
+    ),
+    Rel(
+        "s02Dll",
+        objects={
+            Object(NonMatching, "REL/s02Dll/s02.c"),
+        },
+    ),
+    Rel(
+        "s03Dll",
+        objects={
+            Object(NonMatching, "REL/s03Dll/s03.c"),
+        },
+    ),
+    Rel(
+        "w10Dll",
+        objects={
+            Object(NonMatching, "REL/w10Dll/w10.c"),
+        },
+    ),
+    Rel(
+        "w11Dll",
+        objects={
+            Object(NonMatching, "REL/w11Dll/w11.c"),
+        },
+    ),
+    Rel(
+        "safdll",
+        objects={
+            Object(NonMatching, "REL/safdll/saf.c"),
+        },
+    ),
+    Rel(
+        "ttwarsdll",
+        objects={
+            Object(NonMatching, "REL/ttwarsdll/ttwars.c"),
+        },
+    ),
+    Rel(
         "mdbankdll",
         objects={
             Object(NonMatching, "REL/mdbankdll/mdbank.c"),
