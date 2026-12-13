@@ -995,7 +995,7 @@ config.libs = [
     Rel(
         "meschkdll",
         objects={
-            Object(NonMatching, "REL/meschkdll/meschk.c"),
+            Object(Matching, "REL/meschkdll/meschk.c"),
         },
     ),
     Rel(
