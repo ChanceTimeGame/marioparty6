@@ -1037,7 +1037,7 @@ config.libs = [
     Rel(
         "safdll",
         objects={
-            Object(NonMatching, "REL/safdll/saf.c"),
+            Object(Matching, "REL/safdll/saf.c"),
         },
     ),
     Rel(
