@@ -966,7 +966,7 @@ config.libs = [
             Object(Matching, "REL/m668DLL/setup.c"),
             Object(Matching, "REL/m668DLL/vecmath.c"),
             Object(Matching, "REL/m668DLL/hit.c"),
-            Object(NonMatching, "REL/m668DLL/m668.c"),
+            Object(Matching, "REL/m668DLL/m668.c"),
         },
     ),
     Rel(

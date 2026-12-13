@@ -35,6 +35,33 @@ s32 lbl_1_data_28[5] = {
     DATANUM(DATA_m668, 0x05),
 };
 
+unsigned int lbl_1_data_3C[10] = {
+    DATANUM(DATA_mariomot, 0x00),
+    DATANUM(DATA_mariomot, 0x01),
+    DATANUM(DATA_mariomot, 0x02),
+    DATANUM(DATA_mariomot, 0x03),
+    DATANUM(DATA_mariomot, 0x04),
+    DATANUM(DATA_mario, 0x17),
+    DATANUM(DATA_mariomot, 0x06),
+    DATANUM(DATA_mariomot, 0x07),
+    DATANUM(DATA_mariomot, 0x14),
+    0,
+};
+
+HuVecF lbl_1_data_64[4] = {
+    { -650.0f, 0.0f, 0.0f },
+    { -450.0f, 0.0f, 0.0f },
+    { 450.0f, 0.0f, 0.0f },
+    { 650.0f, 0.0f, 0.0f },
+};
+
+HuVecF lbl_1_data_94[2] = {
+    { -550.0f, 0.0f, 0.0f },
+    { 550.0f, 0.0f, 0.0f },
+};
+
+s32 lbl_1_data_AC = 1;
+
 int _prolog(void)
 {
     const VoidFunc *ctors = _ctors;

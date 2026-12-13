@@ -1,7 +1,53 @@
 /* @@HEAD@@ */
+/* Retail keeps include/math.h out of this file: its .rodata has no sqrtf statics, and the
+   0.5 and 3.0 of sqrtf are pooled with the file's own constants (.rodata 0x1D0). */
+#define _MATH_H
 #include "REL/m668DLL/m668.h"
 #include "string.h"
-#include "math.h"
+
+#define M_PI 3.141592653589793
+
+double cos(double x);
+double sin(double x);
+double acos(double x);
+double atan2(double y, double x);
+double fmod(double x, double y);
+
+#pragma cplusplus on
+extern inline float sqrtf(float x)
+{
+    volatile float y;
+    if (x > 0.0f) {
+        double guess = __frsqrte((double)x);
+        guess = .5 * guess * (3.0 - guess * guess * x);
+        guess = .5 * guess * (3.0 - guess * guess * x);
+        guess = .5 * guess * (3.0 - guess * guess * x);
+        y = (float)(x * guess);
+        return y;
+    }
+    return x;
+}
+#pragma cplusplus reset
+
+static inline double fabs(double x)
+{
+    return __fabs(x);
+}
+
+static inline float fabsf(float x)
+{
+    return fabs(x);
+}
+
+static inline float atan2f(float y, float x)
+{
+    return (float)atan2((double)y, (double)x);
+}
+
+static inline float fmodf(float x, float m)
+{
+    return (float)fmod((double)x, (double)m);
+}
 
 #include "datadir_enum.h"
 
@@ -23,32 +69,10 @@ s32 lbl_1_bss_10;
 s32 lbl_1_bss_C;
 s32 lbl_1_bss_8;
 
-s32 lbl_1_data_3C[10] = {
-    DATANUM(DATA_mariomot, 0x00),
-    DATANUM(DATA_mariomot, 0x01),
-    DATANUM(DATA_mariomot, 0x02),
-    DATANUM(DATA_mariomot, 0x03),
-    DATANUM(DATA_mariomot, 0x04),
-    DATANUM(DATA_mario, 0x17),
-    DATANUM(DATA_mariomot, 0x06),
-    DATANUM(DATA_mariomot, 0x07),
-    DATANUM(DATA_mariomot, 0x14),
-    0,
-};
-
-HuVecF lbl_1_data_64[4] = {
-    { -650.0f, 0.0f, 0.0f },
-    { -450.0f, 0.0f, 0.0f },
-    { 450.0f, 0.0f, 0.0f },
-    { 650.0f, 0.0f, 0.0f },
-};
-
-HuVecF lbl_1_data_94[2] = {
-    { -550.0f, 0.0f, 0.0f },
-    { 550.0f, 0.0f, 0.0f },
-};
-
-s32 lbl_1_data_AC = 1;
+extern unsigned int lbl_1_data_3C[10];
+extern HuVecF lbl_1_data_64[4];
+extern HuVecF lbl_1_data_94[2];
+extern s32 lbl_1_data_AC;
 
 /* @@PART1@@ */
 M668_PLAYER *fn_1_18B4(s32 no)
@@ -655,7 +679,7 @@ void fn_1_494C(OMOBJ *obj)
         param.correctHookParam = 0;
         param.narrowHook = NULL;
         param.correctHook = NULL;
-        work->player = MgPlayerCreate(work->no, &param, 2, 1, 0x23, (unsigned int *)lbl_1_data_3C);
+        work->player = MgPlayerCreate(work->no, &param, 2, 1, 0x23, lbl_1_data_3C);
         MgPlayerComStkOn(work->player);
         MgPlayerVibrateCreate(work->player);
         Hu3DModelLayerSet(work->player->actor->mdlId, 7);

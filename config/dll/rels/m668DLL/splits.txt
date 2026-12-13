@@ -9,7 +9,7 @@ Sections:
 REL/m668DLL/setup.c:
 	.text       start:0x00000000 end:0x00000220
 	.rodata     start:0x00000000 end:0x00000010
-	.data       start:0x00000000 end:0x0000003C
+	.data       start:0x00000000 end:0x000000B0
 	.bss        start:0x00000000 end:0x00000008
 
 REL/m668DLL/vecmath.c:
@@ -23,7 +23,6 @@ REL/m668DLL/hit.c:
 REL/m668DLL/m668.c:
 	.text       start:0x000018B4 end:0x000081A4
 	.rodata     start:0x00000068 end:0x00000340
-	.data       start:0x0000003C end:0x000000B0
 	.bss        start:0x00000008 end:0x00000648
 
 REL/runtime.c:
