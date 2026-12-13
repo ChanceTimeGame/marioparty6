@@ -1019,7 +1019,7 @@ config.libs = [
     Rel(
         "s03Dll",
         objects={
-            Object(NonMatching, "REL/s03Dll/s03.c"),
+            Object(Matching, "REL/s03Dll/s03.c"),
         },
     ),
     Rel(
