@@ -951,7 +951,9 @@ config.libs = [
     Rel(
         "m630dll",
         objects={
-            Object(NonMatching, "REL/m630dll/m630.c"),
+            Object(Matching, "REL/m630dll/m630.c"),
+            Object(Matching, "REL/m630dll/game.c"),
+            Object(Matching, "REL/m630dll/util.c"),
         },
     ),
     Rel(

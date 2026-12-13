@@ -106,6 +106,35 @@ s32 fn_1_4CD4(s32 playerNo);
 void fn_1_4F10(void);
 void fn_1_52F4(s32 playerNo);
 void fn_1_75C8(void);
+void fn_1_6360(s32 playerNo);
+void fn_1_6D70(s32 playerNo);
+void fn_1_7204(s32 playerNo);
+s16 fn_1_7724(s16 seNo, s16 mdlId, s16 camBit);
 void fn_1_78A4(M630_PLAYER *player);
+void fn_1_7C34(Mtx mtx, s32 camBit);
+s32 fn_1_7EF4(HuVecF *in, HuVecF *out);
+
+extern OMOBJMAN *lbl_1_bss_0;
+extern s32 lbl_1_bss_8;
+extern s32 lbl_1_bss_C[3];
+extern s32 lbl_1_bss_18[4];
+extern M630_NPC lbl_1_bss_28[10];
+extern float lbl_1_bss_168;
+extern s32 lbl_1_bss_16C;
+extern s32 lbl_1_bss_170;
+extern M630_COM lbl_1_bss_174[4];
+extern M630_TRAIL lbl_1_bss_1D4[3];
+extern M630_WHEEL lbl_1_bss_6E4[3];
+extern M630_CART lbl_1_bss_6FC[3];
+extern HuVecF lbl_1_bss_744;
+extern s32 lbl_1_bss_750;
+extern M630_PLAYER lbl_1_bss_754[4];
+extern s32 lbl_1_bss_824;
+extern M630_WORK lbl_1_bss_828;
+extern HUPROCESS *lbl_1_bss_834;
+extern MGSEQ_PARAM lbl_1_data_0;
+extern s32 lbl_1_data_28[9];
+extern HuVecF lbl_1_data_4C[4];
+extern float lbl_1_data_7C[4][2];
 
 #endif
