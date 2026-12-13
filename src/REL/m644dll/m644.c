@@ -170,10 +170,10 @@ s32 fn_1_4E84(void)
         work->unk18 = 0;
         work->unk1C = 1;
         work->padNo = GwPlayerConf[i].padNo;
-        work->unk34 = 0;
-        work->unk36 = 0;
-        work->unk38 = -1;
-        work->unk40 = lbl_1_data_178[work->comDif];
+        work->comMode = 0;
+        work->comTimer = 0;
+        work->comTarget = -1;
+        work->comSpeed = lbl_1_data_178[work->comDif];
     }
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 4; j++) {
@@ -189,10 +189,10 @@ s32 fn_1_4E84(void)
 #pragma auto_inline off
 void fn_1_50E0(s32 no)
 {
-    if (lbl_1_bss_78[no].unk38 == lbl_1_bss_78[no].partner->unk38) {
-        lbl_1_bss_78[no].partner->unk38 = -1;
+    if (lbl_1_bss_78[no].comTarget == lbl_1_bss_78[no].partner->comTarget) {
+        lbl_1_bss_78[no].partner->comTarget = -1;
     }
-    lbl_1_bss_78[no].unk38 = -1;
+    lbl_1_bss_78[no].comTarget = -1;
 }
 
 MGPLAYER *fn_1_5150(s32 no)
@@ -415,7 +415,7 @@ void fn_1_5C04(OMOBJ *obj)
         CharModelVoiceFlagSet(work->player->charNo, TRUE);
         CharModelLandDustCreate(work->player->charNo, &pos);
         no = fn_1_9124(work->grpNo);
-        fn_1_1EA8(no >> 1, &target, work->mtx);
+        fn_1_1EA8(no >> 1, &target, work->comMtx);
         MgActorVecChase(work->player->actor, &target, 0.0f, 0.0f);
         if (work->type == 1) {
             fn_1_215C(work);
