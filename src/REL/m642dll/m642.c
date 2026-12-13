@@ -1023,29 +1023,29 @@ M642_PARPARAM lbl_1_data_450 = {
 
 void fn_1_2B28(s32 side, float scale, HuVecF *pos, float yScale)
 {
-    s32 camBit;
-    s32 num;
-    float speedMin;
-    float speedRange;
-    float velMul;
-    float gravityBase;
-    float gravityAdd;
-    float gravityMul;
-    float angStep;
-    float distMin;
-    float distRange;
-    float angle;
-    float sizeMin;
-    float sizeRange;
     s16 i;
+    s32 num;
+    s32 camBit;
+    float dist;
+    float speedMin;
+    float velMul;
+    float angStep;
+    float angle;
     float s;
     float c;
-    float dist;
     float size;
+    float sizeMin;
+    float gravityBase;
+    float distMin;
+    float speedRange;
+    float gravityAdd;
     float speed;
-    HuVecF vec;
-    HuVecF dir;
+    float sizeRange;
+    float distRange;
+    float gravityMul;
     HuVecF parPos;
+    HuVecF dir;
+    HuVecF vec;
 
     camBit = (side == 0) ? 1 : 2;
     num = 12;
