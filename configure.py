@@ -1043,7 +1043,7 @@ config.libs = [
     Rel(
         "ttwarsdll",
         objects={
-            Object(NonMatching, "REL/ttwarsdll/ttwars.c"),
+            Object(Matching, "REL/ttwarsdll/ttwars.c"),
         },
     ),
     Rel(
