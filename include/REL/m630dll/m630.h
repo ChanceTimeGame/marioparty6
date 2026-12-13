@@ -51,7 +51,9 @@ typedef struct M630Trail_s {
 
 typedef struct M630Cart_s {
     HU3D_MODELID model; /* 0x00 */
+    s16 unk02; /* 0x02 */
     HU3D_MODELID shadowModel; /* 0x04 */
+    s16 unk06; /* 0x06 */
     HuVecF pos; /* 0x08 */
     s32 dir; /* 0x14 */
 } M630_CART; /* size 0x18 */

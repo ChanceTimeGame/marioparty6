@@ -111,12 +111,12 @@ void fn_1_F0(s16 mode, s16 frameNo)
     Hu3DCameraPerspectiveSet(HU3D_CAM0, 10.0f, 20.0f, 30000.0f, 1.2f);
     omAddObjEx(lbl_1_bss_0, 0x7FDA, 0, 0, -1, omOutView);
     {
-        HuVecF center = { 0.0f, 349.71820068359375f, -451.86000061035156f };
+        HuVecF center = { 0.0f, 349.7182f, -451.86f };
         HuVecF *centerP = &center;
         view.center = *centerP;
     }
     {
-        HuVecF rot = { -22.577001571655273f, 0.0f, 0.0f };
+        HuVecF rot = { -22.577f, 0.0f, 0.0f };
         HuVecF *rotP = &rot;
         view.rot = *rotP;
     }
@@ -354,16 +354,16 @@ void fn_1_B50(void)
                         Hu3DModelAttrReset(lbl_1_bss_1D4[i].effModel[j], HU3D_ATTR_DISPOFF);
                         Hu3DMotionSpeedSet(lbl_1_bss_1D4[i].effModel[j], 1.0f);
                         Hu3DMotionTimeSet(lbl_1_bss_1D4[i].effModel[j], 0.0f);
-                        Hu3DModelScaleSet(lbl_1_bss_1D4[i].effModel[j], 1.8f, 1.8f, 1.8f);
+                        Hu3DModelScaleSet(lbl_1_bss_1D4[i].effModel[j], 1.8000001f, 1.8000001f, 1.8000001f);
                     }
-                    Hu3DModelScaleSet(lbl_1_bss_1D4[i].model[j], 1.8f + (5.0f - 5.0f * lbl_1_bss_1D4[i].tpLvl[j]), 1.8f + (5.0f - 5.0f * lbl_1_bss_1D4[i].tpLvl[j]), 1.8f + (5.0f - 5.0f * lbl_1_bss_1D4[i].tpLvl[j]));
+                    Hu3DModelScaleSet(lbl_1_bss_1D4[i].model[j], 1.8000001f + (5.0f - 5.0f * lbl_1_bss_1D4[i].tpLvl[j]), 1.8000001f + (5.0f - 5.0f * lbl_1_bss_1D4[i].tpLvl[j]), 1.8000001f + (5.0f - 5.0f * lbl_1_bss_1D4[i].tpLvl[j]));
                 }
                 Hu3DModelTPLvlSet(lbl_1_bss_1D4[i].model[j], lbl_1_bss_1D4[i].tpLvl[j]);
                 lbl_1_bss_1D4[i].tpLvl[j] -= 0.1f;
                 if (lbl_1_bss_1D4[i].tpLvl[j] < 0.0f) {
                     lbl_1_bss_1D4[i].tpLvl[j] = 0.0f;
                     Hu3DModelAttrSet(lbl_1_bss_1D4[i].model[j], HU3D_ATTR_DISPOFF);
-                    Hu3DModelScaleSet(lbl_1_bss_1D4[i].model[j], 1.8f, 1.8f, 1.8f);
+                    Hu3DModelScaleSet(lbl_1_bss_1D4[i].model[j], 1.8000001f, 1.8000001f, 1.8000001f);
                     lbl_1_bss_1D4[i].state[j] = 0;
                 }
             }
@@ -377,8 +377,6 @@ s32 fn_1_1670(void)
     s32 i;
     s32 result;
     s32 doneNum;
-    s32 dirNo;
-    s32 dir;
     float target;
 
     result = 0;
@@ -439,10 +437,8 @@ s32 fn_1_1670(void)
                 CharMotionShiftSet(lbl_1_bss_754[i + 1].charNo, lbl_1_bss_754[i + 1].motId[0], 0.0f, 8.0f, HU3D_MOTATTR_LOOP);
             }
         }
-        dirNo = (lbl_1_bss_824 == 1) ? 0 : 1;
-        target = lbl_1_data_7C[i + 1][dirNo];
-        dir = (lbl_1_bss_6FC[i].pos.x < target) ? 0 : 1;
-        lbl_1_bss_6FC[i].dir = dir;
+        target = lbl_1_data_7C[i + 1][(lbl_1_bss_824 == 1) ? 0 : 1];
+        lbl_1_bss_6FC[i].dir = (lbl_1_bss_6FC[i].pos.x < target) ? 0 : 1;
         if (fn_1_3B2C(i + 1, target)) {
             doneNum++;
         }
@@ -487,8 +483,8 @@ void fn_1_1EB0(void)
     s32 k;
     s32 j;
     s32 comNum;
-    s32 others[3];
     s32 order[3];
+    s32 others[3];
 
     for (i = 0; i < 4; i++) {
         if (GwPlayerConf[i].grpNo == 0) {
@@ -684,7 +680,7 @@ void fn_1_25E0(void)
             Hu3DModelAttrSet(lbl_1_bss_1D4[i].model[j], HU3D_ATTR_DISPOFF);
             lbl_1_bss_1D4[i].state[j] = 0;
             Hu3DModelShadowSet(lbl_1_bss_1D4[i].model[j]);
-            Hu3DModelScaleSet(lbl_1_bss_1D4[i].model[j], 1.8f, 1.8f, 1.8f);
+            Hu3DModelScaleSet(lbl_1_bss_1D4[i].model[j], 1.8000001f, 1.8000001f, 1.8000001f);
             lbl_1_bss_1D4[i].effModel[j] = Hu3DModelCreateData(DATANUM(DATA_m630, 0x1A));
             Hu3DModelCameraSet(lbl_1_bss_1D4[i].effModel[j], HU3D_CAM0);
             pos = lbl_1_bss_754[i + 1].pos;
