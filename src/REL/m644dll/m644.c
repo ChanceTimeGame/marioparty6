@@ -122,6 +122,9 @@ void fn_1_21B8(M644_PLAYER *work)
 }
 
 /* @@PART2@@ */
+#include "game/wipe.h"
+#include "game/esprite.h"
+#include "game/charman.h"
 void fn_1_58A8(OMOBJ *obj);
 void fn_1_5AE4(OMOBJ *obj);
 void fn_1_5C04(OMOBJ *obj);
