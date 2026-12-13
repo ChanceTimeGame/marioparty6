@@ -70,15 +70,16 @@ typedef struct M642AnimDef_s {
     ANIMDATA *anim;
 } M642_ANIMDEF;
 
+/* A key of an effect track (lbl_1_data_374). */
 typedef struct M642Key_s {
     s32 time;
-    float *value;
+    float value[3];
 } M642_KEY;
 
 typedef struct M642KeyTrack_s {
     s16 type;
     s16 num;
-    u32 unk4;
+    s16 len;
     M642_KEY *key;
 } M642_KEYTRACK;
 
@@ -118,8 +119,8 @@ typedef struct M642Main_s {
     s16 subMode; /* 0x004 */
     s16 round; /* 0x006 */
     s16 scoreNum; /* 0x008 */
-    M642_SCORE score[4]; /* 0x00C */
-    u32 unk11C; /* 0x11C */
+    M642_SCORE score[2]; /* 0x00C */
+    u8 unk94[0x120 - 0x94];
     OMOBJ *obj[8]; /* 0x120 */
     M642_PARDEF *parDef; /* 0x140 */
     M642_ANIMDEF *animDef; /* 0x144 */
@@ -129,7 +130,8 @@ typedef struct M642Main_s {
     int seNo; /* 0x15C */
     s16 seMode; /* 0x160 */
     s16 seTime; /* 0x162 */
-    u8 unk164[0x174 - 0x164];
+    s32 endF[2]; /* 0x164 (part 2) */
+    u8 unk16C[0x174 - 0x16C];
 } M642_MAIN;
 
 typedef struct M642Player_s M642_PLAYER;
@@ -150,21 +152,35 @@ struct M642Item_s {
 
 /* A player's work (fn_1_51D4 and on); size 0x90. */
 struct M642Player_s {
-    u32 unk0; /* 0x00 */
+    u16 flags; /* 0x00 (part 2) */
+    s16 comF; /* 0x02 (part 2) */
     s8 mode; /* 0x04 */
     s8 modeNext; /* 0x05 */
-    u8 unk6[0x10 - 0x6];
+    s32 seNo; /* 0x08 (part 2) */
+    s32 time; /* 0x0C (part 2) */
     MGPLAYER *player; /* 0x10 */
-    u8 unk14[0x16 - 0x14];
+    s16 unk14; /* 0x14 */
     s16 playerNo; /* 0x16 */
     s16 charNo; /* 0x18 */
     s8 side; /* 0x1A */
     s8 slot; /* 0x1B */
     HuVecF pos; /* 0x1C */
     int motNo; /* 0x28 */
-    u8 unk2C[0x48 - 0x2C];
-    float rotY; /* 0x48 */
-    u8 unk4C[0x90 - 0x4C];
+    float gravity; /* 0x2C (part 2) */
+    HuVecF vel; /* 0x30 (part 2) */
+    HuVecF stick; /* 0x3C (part 2) */
+    float rotYEnd; /* 0x48 */
+    float rotY; /* 0x4C (part 2) */
+    HuVecF posStart; /* 0x50 (part 2) */
+    HuVecF posEnd; /* 0x5C (part 2) */
+    s16 dif; /* 0x68 (part 2) */
+    s16 comMode; /* 0x6A (part 2) */
+    s16 comTime; /* 0x6C (part 2) */
+    s16 comWait; /* 0x6E (part 2) */
+    s32 jumpNum; /* 0x70 (part 2) */
+    HuVecF comStick; /* 0x74 (part 2) */
+    HuVecF comTarget; /* 0x80 (part 2) */
+    s32 *comTbl; /* 0x8C (part 2) */
 };
 
 /* The stage work (fn_1_4EC4); size 0x1EEC. */
@@ -173,44 +189,53 @@ typedef struct M642Stage_s {
     M642_PLAYER *player[2][2]; /* 0x0004 */
     s8 num[2]; /* 0x0014 */
     s8 turn; /* 0x0016 */
-    u8 unk17[0x1C38 - 0x17];
+    u8 unk17;
+    u8 buf[2][0xE10]; /* 0x0018 (part 2) */
     M642_POOL *pool[2]; /* 0x1C38 */
     M642_ITEM *item[2][9][9]; /* 0x1C40 */
     int timingMot; /* 0x1EC8 */
     int timingStep; /* 0x1ECC */
     int timingRow; /* 0x1ED0 */
-    float edge[4]; /* 0x1ED4 */
+    float range[2][2]; /* 0x1ED4 */
     int itemNum; /* 0x1EE4 */
-    u32 unk1EE8; /* 0x1EE8 */
+    s32 effNum; /* 0x1EE8 (part 2) */
 } M642_STAGE;
 
-/* An effect (fn_1_302C and on). */
-typedef struct M642Effect_s {
+/* An effect (fn_1_302C and on); size 0x38. */
+typedef struct M642Effect_s M642_EFFECT;
+struct M642Effect_s {
     u16 flags; /* 0x00 */
     s16 time; /* 0x02 */
     s16 type; /* 0x04 */
     s16 camBit; /* 0x06 */
     s16 mdlId; /* 0x08 */
     s16 unkA; /* 0x0A */
-    u8 unkC[0x28 - 0xC];
-    void *anim; /* 0x28 */
+    u8 unkC[0x24 - 0xC];
+    void (*func)(M642_EFFECT *eff); /* 0x24 (part 2) */
+    M642_KEYTRACK **tracks; /* 0x28 */
     HuVecF pos; /* 0x2C */
-} M642_EFFECT;
+};
 
 /* The effect manager (lbl_1_bss_C, fn_1_7558); size 0x1018. */
 typedef struct M642EffMan_s {
-    u8 unk0[0x1014];
+    u32 unk0;
+    u8 buf[0x1010]; /* 0x0004 */
     M642_POOL *pool; /* 0x1014 */
 } M642_EFFMAN;
+
+/* One view of the camera work (part 2). */
+typedef struct M642CamView_s {
+    HuVecF pos; /* 0x00 */
+    HuVecF target; /* 0x0C */
+    struct M642Player_s *focus; /* 0x18 */
+} M642_CAMVIEW;
 
 /* The camera work (lbl_1_bss_14, fn_1_42D0); size 0x48. */
 typedef struct M642Camera_s {
     s16 mode; /* 0x00 */
     s16 time; /* 0x02 */
-    u8 unk4[0x10 - 0x4];
-    HuVecF pos; /* 0x10 */
-    HuVecF target; /* 0x1C */
-    u8 unk28[0x48 - 0x28];
+    u8 unk4[0xC];
+    M642_CAMVIEW view[2]; /* 0x10 */
 } M642_CAMERA;
 
 /* An object's work that only counts frames (fn_1_33D4 and on). */
@@ -301,8 +326,8 @@ M642_ANIMDEF *fn_1_859C(M642_ANIMDEF *tbl);
 void *fn_1_86B0(M642_POOL *pool);
 void *fn_1_8794(M642_POOL *pool);
 void *fn_1_87D0(M642_POOL *pool, void *data);
-BOOL fn_1_8814(void *list, s32 time);
-void fn_1_8870(void *tracks, s32 time, s32 no, float *out);
+BOOL fn_1_8814(M642_KEYTRACK **tracks, s32 time);
+void fn_1_8870(M642_KEYTRACK **tracks, s32 time, s32 no, float *out);
 s32 fn_1_8A50(HuVecF *in, HuVecF *out);
 void fn_1_8F9C(HuVecF *pos, s32 camBit, float a, float b, s32 seNo);
 void fn_1_9008(HuVecF *pos, float vol, float pan, s32 seNo);

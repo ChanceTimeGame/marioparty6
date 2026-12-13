@@ -7,19 +7,6 @@ typedef void (*VoidFunc)(void);
 extern const VoidFunc _ctors[];
 extern const VoidFunc _dtors[];
 
-/* A key of an effect's scale track (lbl_1_data_374). */
-typedef struct M642ScaleKey_s {
-    s32 time;
-    float value[3];
-} M642_SCALEKEY;
-
-typedef struct M642ScaleTrack_s {
-    s16 type;
-    s16 num;
-    u32 unk4;
-    M642_SCALEKEY *key;
-} M642_SCALETRACK;
-
 MGSEQ_PARAM lbl_1_data_0 = {
     0, 0,
     fn_1_1C0, fn_1_1F4, fn_1_1F8, fn_1_254, fn_1_280, fn_1_2E0, fn_1_30C, fn_1_310, fn_1_314
@@ -53,14 +40,14 @@ HuVecF lbl_1_data_344 = { 0.0f, 0.0f, 2000.0f };
 HuVecF lbl_1_data_350 = { 0.0f, 0.0f, 2000.0f };
 HuVecF lbl_1_data_35C = { 0.0f, 0.0f, 1500.0f };
 HuVecF lbl_1_data_368 = { 0.0f, 1.0f, 0.0f };
-M642_SCALEKEY lbl_1_data_374[4] = {
+M642_KEY lbl_1_data_374[4] = {
     { 0, { 0.3f, 0.3f, 0.3f } },
     { 10, { 1.0f, 1.0f, 1.0f } },
     { 30, { 0.0f, 0.0f, 0.0f } },
     { -1, { 0.0f, 0.0f, 0.0f } },
 };
-M642_SCALETRACK lbl_1_data_3B4 = { 0, 3, 0x001E0000, lbl_1_data_374 };
-M642_SCALETRACK *lbl_1_data_3C0[3] = { NULL, NULL, (M642_SCALETRACK *)&lbl_1_data_3B4 };
+M642_KEYTRACK lbl_1_data_3B4 = { 0, 3, 30, lbl_1_data_374 };
+M642_KEYTRACK *lbl_1_data_3C0[3] = { NULL, NULL, &lbl_1_data_3B4 };
 MGPLAYER_MODE_FUNC lbl_1_data_3CC[MGPLAYER_MODE_MAX] = {
     NULL, fn_1_31C, fn_1_318, NULL, NULL, NULL, NULL, NULL, NULL,
     NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL
@@ -370,8 +357,8 @@ void fn_1_A90(M642_PLAYER *work)
         MgActorPosSet(work->player->actor, &pos);
         work->pos = pos;
         work->slot = slot;
-        work->rotY = hsfObj->mesh.base.rot.y;
-        MgActorRotYSet(work->player->actor, work->rotY);
+        work->rotYEnd = hsfObj->mesh.base.rot.y;
+        MgActorRotYSet(work->player->actor, work->rotYEnd);
         work->player->actor->gravity = 0.0f;
         lbl_1_bss_18->num[side]++;
     }
@@ -567,9 +554,9 @@ void fn_1_1564(M642_EFFECT *eff)
         pos.x *= 0.8f;
         Hu3DModelPosSetV(mdlId, &pos);
     }
-    fn_1_8870(eff->anim, eff->time, 2, &scale.x);
+    fn_1_8870(eff->tracks, eff->time, 2, &scale.x);
     Hu3DModelScaleSet(mdlId, scale.x, scale.y, scale.z);
-    if (fn_1_8814(eff->anim, eff->time)) {
+    if (fn_1_8814(eff->tracks, eff->time)) {
         fn_1_3190(eff);
     }
 }
@@ -1225,22 +1212,22 @@ void fn_1_33D4(OMOBJ *obj)
                 pos2d.y = 0.0f;
                 pos2d.z = 1000.0f;
                 Hu3D2Dto3D(&pos2d, 1, &pos3d);
-                lbl_1_bss_18->edge[0] = pos3d.x;
+                lbl_1_bss_18->range[0][0] = pos3d.x;
                 pos2d.x = 540.0f;
                 pos2d.y = 0.0f;
                 pos2d.z = 1000.0f;
                 Hu3D2Dto3D(&pos2d, 1, &pos3d);
-                lbl_1_bss_18->edge[1] = pos3d.x;
+                lbl_1_bss_18->range[0][1] = pos3d.x;
                 pos2d.x = 40.0f;
                 pos2d.y = 0.0f;
                 pos2d.z = 1000.0f;
                 Hu3D2Dto3D(&pos2d, 2, &pos3d);
-                lbl_1_bss_18->edge[2] = pos3d.x;
+                lbl_1_bss_18->range[1][0] = pos3d.x;
                 pos2d.x = 560.0f;
                 pos2d.y = 0.0f;
                 pos2d.z = 1000.0f;
                 Hu3D2Dto3D(&pos2d, 2, &pos3d);
-                lbl_1_bss_18->edge[3] = pos3d.x;
+                lbl_1_bss_18->range[1][1] = pos3d.x;
                 work->time = 0;
                 fn_1_140(obj, fn_1_37B4);
                 return;
@@ -1448,13 +1435,13 @@ void fn_1_42D0(OMOBJ *obj)
     Hu3DCameraCreate(camBit);
     Hu3DCameraPerspectiveSet(camBit, 45.0f, 20.0f, 30000.0f, 1.2f);
     Hu3DCameraViewportSet(camBit, 0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
-    work->target.x = lbl_1_data_32C.x;
-    work->target.y = lbl_1_data_32C.y;
-    work->target.z = lbl_1_data_32C.z;
-    work->pos.x = work->target.x + lbl_1_data_344.x;
-    work->pos.y = work->target.y + lbl_1_data_344.y;
-    work->pos.z = work->target.z + lbl_1_data_344.z;
-    Hu3DCameraPosSetV(1, &work->pos, &lbl_1_data_368, &work->target);
+    work->view[0].target.x = lbl_1_data_32C.x;
+    work->view[0].target.y = lbl_1_data_32C.y;
+    work->view[0].target.z = lbl_1_data_32C.z;
+    work->view[0].pos.x = work->view[0].target.x + lbl_1_data_344.x;
+    work->view[0].pos.y = work->view[0].target.y + lbl_1_data_344.y;
+    work->view[0].pos.z = work->view[0].target.z + lbl_1_data_344.z;
+    Hu3DCameraPosSetV(1, &work->view[0].pos, &lbl_1_data_368, &work->view[0].target);
     Hu3DCameraScissorSet(2, 0, 0, 0, 0);
     work->time = 0;
     fn_1_140(obj, fn_1_4BBC);
