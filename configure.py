@@ -959,7 +959,10 @@ config.libs = [
     Rel(
         "m642dll",
         objects={
-            Object(NonMatching, "REL/m642dll/m642.c"),
+            Object(Matching, "REL/m642dll/m642.c"),
+            Object(Matching, "REL/m642dll/seesaw.c"),
+            Object(Matching, "REL/m642dll/util.c"),
+            Object(Matching, "REL/m642dll/model.c"),
         },
     ),
     Rel(

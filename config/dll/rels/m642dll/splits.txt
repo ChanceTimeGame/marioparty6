@@ -7,10 +7,25 @@ Sections:
 	.bss        type:bss align:8
 
 REL/m642dll/m642.c:
-	.text       start:0x00000000 end:0x000092E4
-	.rodata     start:0x00000000 end:0x000002E8
-	.data       start:0x00000000 end:0x00001BCC
-	.bss        start:0x00000000 end:0x00000030
+	.text       start:0x00000000 end:0x00000320
+	.rodata     start:0x00000000 end:0x00000010
+	.data       start:0x00000000 end:0x00000030
+	.bss        start:0x00000000 end:0x00000008
+
+REL/m642dll/seesaw.c:
+	.text       start:0x00000320 end:0x000078A0
+	.rodata     start:0x00000010 end:0x00000288
+	.data       start:0x00000030 end:0x000004CC
+	.bss        start:0x00000008 end:0x00000030
+
+REL/m642dll/util.c:
+	.text       start:0x000078A0 end:0x000091EC
+	.rodata     start:0x00000288 end:0x000002E8
+	.data       start:0x000004D0 end:0x000004F0
+
+REL/m642dll/model.c:
+	.text       start:0x000091EC end:0x000092E4
+	.data       start:0x000004F0 end:0x00001BCC
 
 REL/runtime.c:
 	.text       start:0x000092E4 end:0x00009D28
