@@ -358,7 +358,7 @@ void fn_1_58A8(OMOBJ *obj)
     param.correctHookParam = 0;
     param.narrowHook = fn_1_213C;
     param.correctHook = NULL;
-    work->player = MgPlayerCreate(work->no, &param, 4, camBit[work->grpNo], ~MGPLAYER_ACTFLAG_HIPDROP, lbl_1_data_188);
+    work->player = MgPlayerCreate(work->no, &param, 4, camBit[work->grpNo], ~MGPLAYER_ACTFLAG_HIPDROP, (unsigned int *)lbl_1_data_188);
     {
         HuVecF pos = { 0.0f, 0.0f, 89000.0f };
         fn_1_7FF4(work->grpNo, work->grpIdx, &pos);
