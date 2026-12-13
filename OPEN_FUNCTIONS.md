@@ -7,7 +7,7 @@ by hand.
 *bytes*: size of the original function. Functions at 0% either have no C yet or have C whose
 shape differs from the original (functions merged or split, wrong inlining).
 
-**Summary:** 5,578 functions short of 100%: 62 at 95% or better, 43 at 80-95%, 30 below 80%, 5,443 at 0%; in 239 units.
+**Summary:** 6,015 functions short of 100%: 63 at 95% or better, 43 at 80-95%, 30 below 80%, 5,879 at 0%; in 244 units.
 
 ## Started, not matching yet
 
@@ -52,6 +52,7 @@ order or one wrong type.
 | 97.61% | `WipeImageDraw` | `main/board/wipe` | 1,676 |
 | 97.48% | `MdPartyTeamConfirm` | `mdpartydll/REL/mdpartydll/mdparty` | 3,016 |
 | 97.37% | `fn_1_5898` | `m667dll/REL/m667dll/m667` | 608 |
+| 97.24% | `fn_1_24D4` | `m644dll/REL/m644dll/player` | 1,016 |
 | 97.22% | `fn_1_47AC` | `mdbankdll/REL/mdbankdll/mdbank` | 288 |
 | 97.06% | `ev_CapKoopaStart` | `main/board/capspecial` | 3,532 |
 | 96.99% | `fn_1_1E1AC` | `mdminidll/REL/mdminidll/mdmini` | 1,728 |
@@ -248,6 +249,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m616dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m621dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m629Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m630dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m632dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m633dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m635dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
@@ -255,12 +257,15 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m637dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m638Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m640dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m642dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m644dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m650dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m651dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m657Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m658dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m659Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m667dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m668DLL/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m670dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mdbankdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mdminidll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
@@ -334,6 +339,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `main/dolphin/card/CARDRead` | (no source yet) | 4 | 4 | 1,140 |
 | `main/gssdk_lib/asrpho/common/blocks/flfxblks/median` | (no source yet) | 4 | 4 | 1,136 |
 | `main/dolphin/card/CARDBlock` | (no source yet) | 6 | 6 | 1,028 |
+| `m644dll/REL/m644dll/player` | (no source yet) | 1 | 39 | 1,016 |
 | `main/board/audio` | (no source yet) | 1 | 49 | 1,008 |
 | `m667dll/REL/m667dll/m667` | (no source yet) | 3 | 114 | 988 |
 | `main/gssdk_lib/asrpho/common/blocks/flfxblks/statio` | (no source yet) | 4 | 4 | 956 |
