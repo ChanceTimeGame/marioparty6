@@ -144,7 +144,7 @@ static inline void PlayerModeSet(MGPLAYER *playerP, s32 mode)
     MgPlayerModeSet(playerP, mode);
 }
 
-void fn_1_4E84(s32 arg0)
+s32 fn_1_4E84(void)
 {
     s32 i = 0;
     s32 grpIdx[2] = { 0, 0 };
@@ -183,6 +183,8 @@ void fn_1_4E84(s32 arg0)
     }
 }
 
+/* Retail calls these from its later files; one file here, so keep them out of line. */
+#pragma auto_inline off
 void fn_1_50E0(s32 no)
 {
     if (lbl_1_bss_78[no].unk38 == lbl_1_bss_78[no].partner->unk38) {
@@ -206,7 +208,7 @@ void fn_1_5180(s32 no)
     lbl_1_bss_78[no].unk18 = 0;
 }
 
-s16 fn_1_519C(s32 no)
+s32 fn_1_519C(s32 no)
 {
     return lbl_1_bss_78[no].grpNo;
 }
@@ -316,6 +318,8 @@ void fn_1_56D4(s32 grpNo)
         }
     }
 }
+
+#pragma auto_inline reset
 
 void fn_1_5780(OMOBJ *obj, HuVecF *posOut)
 {
@@ -616,12 +620,12 @@ s16 fn_1_6500(s32 type)
     return lbl_1_data_320[type].life;
 }
 
-s32 fn_1_6518(s32 type)
+s16 fn_1_6518(s32 type)
 {
     return lbl_1_data_320[type].radius;
 }
 
-s32 fn_1_6544(s32 type)
+s16 fn_1_6544(s32 type)
 {
     return lbl_1_data_320[type].height;
 }
@@ -688,7 +692,7 @@ s16 fn_1_6814(s32 no, s32 i)
     return lbl_1_data_35C[no >> 1].no[i];
 }
 
-void fn_1_6838(void)
+s32 fn_1_6838(void)
 {
     s32 i = 0;
     M644_ROCKDEF rockDef[9] = {
@@ -794,7 +798,6 @@ int fn_1_6FBC(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b)
 {
     s32 rockNo;
     s32 playerNo;
-    s32 result;
     s32 no;
     HuVecF pos;
     HuVecF rockPos;
@@ -805,8 +808,7 @@ int fn_1_6FBC(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b)
     if ((b->paramB & 0x100) && fn_1_5168(b->paramB - 0x100)) {
         rockNo = a->paramB - 0x80;
         playerNo = b->paramB - 0x100;
-        result = fn_1_6C90(rockNo, b->type);
-        if (result == 1) {
+        if (fn_1_6C90(rockNo, b->type) == 1) {
             fn_1_50E0(playerNo);
             fn_1_5660(lbl_1_bss_5AC[rockNo].grp);
             if (rockNo == 8 || rockNo == 17) {
