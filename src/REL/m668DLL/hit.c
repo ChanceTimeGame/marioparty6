@@ -16,5 +16,7 @@ BOOL fn_1_16FC(M668_SPHERE *sphere, M668_SLAB *slab)
 
 BOOL fn_1_1844(M668_SPHERE *a, M668_SPHERE *b)
 {
-    return fn_1_404(&a->pos, &b->pos) <= a->radius + b->radius;
+    float dist = fn_1_404(&a->pos, &b->pos);
+
+    return dist <= a->radius + b->radius;
 }

@@ -152,8 +152,8 @@ BOOL fn_1_E80(HuVecF *rot, Mtx mtx)
     float scaleX;
     float scaleY;
     float scaleZ;
-    float sinY;
     float angle;
+    float sinY;
     float cosY;
 
     scaleX = sqrtf(mtx[0][0] * mtx[0][0] + mtx[1][0] * mtx[1][0] + mtx[2][0] * mtx[2][0]);
@@ -207,8 +207,8 @@ void fn_1_150C(Mtx mtx, float angle)
 
 void fn_1_15E4(Mtx out, Mtx in, float scale)
 {
-    s32 i;
     s32 j;
+    s32 i;
 
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 3; j++) {
