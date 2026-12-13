@@ -260,7 +260,7 @@ void fn_1_1108(M642_PLAYER *work, M642_ITEM *item);
 void fn_1_11E4(s32 side, s32 tblNo);
 void fn_1_1564(M642_EFFECT *eff);
 BOOL fn_1_1660(s32 side, HuVecF *from, HuVecF *out, u32 flags);
-s16 fn_1_1ABC(s32 side, s32 i, s32 j);
+int fn_1_1ABC(s32 side, s32 i, s32 j);
 BOOL fn_1_1BC8(s32 side, HuVecF *from, HuVecF *out);
 void fn_1_1F98(HU3D_MODELID mdlId, HU3D_MOTIONID motId, BOOL lagF);
 void fn_1_29BC(M642_PLAYER *work, int motNo, float shift, u32 attr);

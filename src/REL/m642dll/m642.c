@@ -508,12 +508,14 @@ void fn_1_11E4(s32 side, s32 tblNo)
 {
     M642_STAGE *stage = lbl_1_bss_18;
     M642_ITEM def = { 0 };
-    u32 unused[8] = { 0 };
+    struct {
+        u32 unk[8];
+    } unused = { 0 };
     s32 i = 0;
     s32 j = 0;
     s32 num = 0;
     s32 camBit;
-    HU3D_MODELID mdlId;
+    s32 mdlId;
     float w;
     float h;
     HuVecF pos;
@@ -581,23 +583,21 @@ typedef struct M642ComCand_s {
 
 BOOL fn_1_1660(s32 side, HuVecF *from, HuVecF *out, u32 flags)
 {
-    s32 row;
     s32 num;
-    M642_ITEM *item;
-    s32 found;
+    s32 sel;
+    s32 a;
     s32 i;
     s32 j;
-    M642_ITEM *cand;
-    s32 ok;
-    float dist;
-    s32 a;
     s32 b;
-    s32 sel;
-    s32 dir;
-    float dx;
-    M642_COMCAND tmp;
-    HuVecF pos;
+    M642_ITEM *cand;
+    s32 row;
+    s32 ok;
+    M642_ITEM *item;
+    s32 found;
+    float dist;
     M642_COMCAND list[9];
+    HuVecF pos;
+    M642_COMCAND tmp;
 
     row = (5400.0f - from->y) / 200.0f;
     row = abs(row);
@@ -610,7 +610,7 @@ BOOL fn_1_1660(s32 side, HuVecF *from, HuVecF *out, u32 flags)
     for (i = row; i < 9; i++) {
         for (j = 0; j < 9; j++) {
             cand = lbl_1_bss_18->item[side][i][j];
-            if (cand != NULL) {
+            if (cand) {
                 ok = !(cand->flags & 4) ? TRUE : FALSE;
                 if ((flags & 3) && lbl_1_bss_2C->lastI == i && lbl_1_bss_2C->lastJ == j) {
                     ok = FALSE;
@@ -668,15 +668,14 @@ BOOL fn_1_1660(s32 side, HuVecF *from, HuVecF *out, u32 flags)
     }
     Hu3DModelPosGet(item->mdlId, out);
     if (flags & 2) {
-        dx = out->x - from->x;
-        dir = (dx > 0.0f) ? 1 : -1;
-        out->x += 100.0f * dir;
+        dist = out->x - from->x;
+        out->x += 100.0f * (!(dist > 0.0f) ? -1 : 1);
         out->y += 200.0f;
     }
     return TRUE;
 }
 
-s16 fn_1_1ABC(s32 side, s32 i, s32 j)
+int fn_1_1ABC(s32 side, s32 i, s32 j)
 {
     s16 a;
     s16 b;
@@ -685,7 +684,7 @@ s16 fn_1_1ABC(s32 side, s32 i, s32 j)
     s16 jMax;
     s16 iMin;
     s16 iMax;
-    s32 num;
+    s16 num;
     s32 rangeJ = 2;
     s32 rangeI = 2;
 
@@ -737,9 +736,9 @@ BOOL fn_1_1BC8(s32 side, HuVecF *from, HuVecF *out)
     s32 b;
     M642_COMCELL *cell;
     s32 sel;
-    M642_COMCELL tmp;
-    HuVecF d;
     M642_COMCELL list[9];
+    HuVecF d;
+    M642_COMCELL tmp;
 
     row = (5400.0f - from->y) / 200.0f;
     row = abs(row);
@@ -751,7 +750,7 @@ BOOL fn_1_1BC8(s32 side, HuVecF *from, HuVecF *out)
     for (i = row; i <= row; i++) {
         for (j = 0; j < 9; j++) {
             item = lbl_1_bss_18->item[side][i][j];
-            if (item == NULL) {
+            if (!item) {
                 ok = TRUE;
             } else if (item->flags & 4) {
                 ok = TRUE;
