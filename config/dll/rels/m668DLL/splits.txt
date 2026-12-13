@@ -6,11 +6,25 @@ Sections:
 	.data       type:data align:8
 	.bss        type:bss align:8
 
+REL/m668DLL/setup.c:
+	.text       start:0x00000000 end:0x00000220
+	.rodata     start:0x00000000 end:0x00000010
+	.data       start:0x00000000 end:0x0000003C
+	.bss        start:0x00000000 end:0x00000008
+
+REL/m668DLL/vecmath.c:
+	.text       start:0x00000220 end:0x000016FC
+	.rodata     start:0x00000010 end:0x00000060
+
+REL/m668DLL/hit.c:
+	.text       start:0x000016FC end:0x000018B4
+	.rodata     start:0x00000060 end:0x00000068
+
 REL/m668DLL/m668.c:
-	.text       start:0x00000000 end:0x000081A4
-	.rodata     start:0x00000000 end:0x00000340
-	.data       start:0x00000000 end:0x000000B0
-	.bss        start:0x00000000 end:0x00000648
+	.text       start:0x000018B4 end:0x000081A4
+	.rodata     start:0x00000068 end:0x00000340
+	.data       start:0x0000003C end:0x000000B0
+	.bss        start:0x00000008 end:0x00000648
 
 REL/runtime.c:
 	.text       start:0x000081A4 end:0x00008BE8
