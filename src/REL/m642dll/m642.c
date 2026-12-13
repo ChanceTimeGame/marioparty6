@@ -442,9 +442,9 @@ void fn_1_E48(s32 side, M642_PLAYER *work)
             itemRadius = item->radius;
             itemPos = item->pos;
             PSVECSubtract(&pos, &itemPos, &dist);
-            len = fn_1_77AC(dist.z * dist.z + (dist.x * dist.x + dist.y * dist.y));
+            len = sqrtf(dist.z * dist.z + (dist.x * dist.x + dist.y * dist.y));
             range = itemRadius + radius;
-            if (fn_1_77A4(len) < range) {
+            if (fabs(len) < range) {
                 item->flags |= 2;
                 if (item->hit) {
                     item->hit(player, item);
@@ -605,7 +605,7 @@ BOOL fn_1_1660(s32 side, HuVecF *from, HuVecF *out, u32 flags)
                 }
                 if (ok) {
                     Hu3DModelPosGet(cand->mdlId, &pos);
-                    dist = fn_1_77A4(pos.x - from->x);
+                    dist = fabs(pos.x - from->x);
                     list[num].item = cand;
                     list[num].dist = dist;
                     list[num].i = i;
@@ -748,7 +748,7 @@ BOOL fn_1_1BC8(s32 side, HuVecF *from, HuVecF *out)
                 list[num].num = fn_1_1ABC(side, i, j);
                 d.x = list[num].x - from->x;
                 d.y = list[num].y - from->y;
-                list[num].dist = fn_1_77AC(d.x * d.x + d.y * d.y);
+                list[num].dist = sqrtf(d.x * d.x + d.y * d.y);
                 if (list[num].dist < 40.0f) {
                     num++;
                 }
