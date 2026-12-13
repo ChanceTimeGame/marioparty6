@@ -129,7 +129,7 @@ void fn_1_B0(s16 grpNo)
 }
 
 #pragma auto_inline off
-s16 fn_1_224(void)
+s32 fn_1_224(void)
 {
     return lbl_1_data_A;
 }
@@ -248,7 +248,7 @@ void fn_1_5A8(void)
     }
 }
 
-void fn_1_690(s32 side, s16 motNo)
+void fn_1_690(s32 side, s32 motNo)
 {
     s32 camBit[2] = { HU3D_CAM0, HU3D_CAM1 };
     lbl_1_bss_8.motNo[side] = motNo;
@@ -339,10 +339,10 @@ void fn_1_EE0(OMOBJ *obj)
     float speed;
 
     fn_1_11F0();
-    if (!fn_1_6F8(0) && lbl_1_bss_8.playF[0] == 0) {
+    if (fn_1_6F8(0) == FALSE && lbl_1_bss_8.playF[0] == 0) {
         fn_1_94A4(0);
     }
-    if (!fn_1_6F8(1) && lbl_1_bss_8.playF[1] == 0) {
+    if (fn_1_6F8(1) == FALSE && lbl_1_bss_8.playF[1] == 0) {
         fn_1_94A4(1);
     }
     for (i = 0; i < 2; i++) {
@@ -465,9 +465,6 @@ void fn_1_16F4(OMOBJ *obj)
     M644_STAGE *work = obj->data;
     HU3D_LIGHTID lightId;
     HU3D_MODELID colMdl[2];
-    HuVecF shadowPos;
-    HuVecF shadowUp;
-    HuVecF shadowTarget;
 
     Hu3DLighInit();
     work->colMdl[0] = Hu3DModelCreateData(DATANUM(DATA_m644, 0x17));
@@ -555,7 +552,6 @@ void fn_1_16F4(OMOBJ *obj)
         HuVecF pos = { -100.0f, 3000.0f, 0.0f };
         HuVecF up = { 0.0f, 0.0f, 1.0f };
         HuVecF target = { 0.0f, 0.0f, 0.0f };
-        shadowPos = pos;
     }
     Hu3DShadowMultiCreate(45.0f, 20.0f, 5000.0f, HU3D_CAM0 | HU3D_CAM1);
     Hu3DShadowMultiSizeSet(64, HU3D_CAM0 | HU3D_CAM1);
@@ -665,7 +661,7 @@ void fn_1_21B8(M644_PLAYER *work)
 void fn_1_2288(M644_PLAYER *work)
 {
     HuVecF pos;
-    s16 target = work->comTarget;
+    s32 target = work->comTarget;
     HuVecF a = work->comPosA[target];
     HuVecF b = work->comPosB[target];
     s32 rockNo = fn_1_9124(work->grpNo);
@@ -682,10 +678,10 @@ void fn_1_2288(M644_PLAYER *work)
         a = work->comPosA[target];
         a.z += work->comLen * scaleZ[type];
         if (side > 0) {
-            a.x += work->comLen * 0.5f * scaleX[type];
+            a.x += (work->comLen / 2.0f) * scaleX[type];
         }
         else {
-            a.x -= work->comLen * 0.5f * scaleX[type];
+            a.x -= (work->comLen / 2.0f) * scaleX[type];
         }
         PSMTXMultVec(work->comMtx, &a, &a);
     }
@@ -697,22 +693,22 @@ void fn_1_24D4(M644_PLAYER *work)
     s32 i;
     s32 target = 0;
     float min = -1.0f;
-    s32 tries;
 
     if (work->comDif == 2 || work->comDif == 3) {
         for (i = 0; i < 3; i++) {
-            if (work->comDist[i] >= 0.0f) {
-                if (min < 0.0f) {
-                    min = work->comDist[i];
+            if (work->comDist[i] < 0.0f) {
+                continue;
+            }
+            if (min < 0.0f) {
+                min = work->comDist[i];
+                target = i;
+            }
+            else {
+                if (work->comDist[i] < min) {
                     target = i;
                 }
-                else {
-                    if (work->comDist[i] < min) {
-                        target = i;
-                    }
-                    if (work->comDist[i] == min && rand8() % 100 < 50) {
-                        target = i;
-                    }
+                if (work->comDist[i] == min && rand8() % 100 < 50) {
+                    target = i;
                 }
             }
         }
@@ -721,7 +717,7 @@ void fn_1_24D4(M644_PLAYER *work)
         }
     }
     else {
-        tries = 10;
+        s32 tries = 10;
         do {
             i = rand8() % 3;
             if (--tries == 0) {
@@ -749,12 +745,12 @@ void fn_1_28CC(M644_PLAYER *work)
     fn_1_1EA8(rockNo >> 1, &rockPos, mtx);
     fn_1_7FF4(work->grpNo, 0, &a);
     fn_1_7FF4(work->grpNo, 1, &b);
-    mid.x = (a.x + b.x) * 0.5f;
-    mid.y = (a.y + b.y) * 0.5f;
-    mid.z = (a.z + b.z) * 0.5f;
-    work->comGoal.x = (rockPos.x + mid.x) * 0.5f;
-    work->comGoal.y = (rockPos.y + mid.y) * 0.5f;
-    work->comGoal.z = (rockPos.z + mid.z) * 0.5f;
+    mid.x = (a.x + b.x) / 2.0f;
+    mid.y = (a.y + b.y) / 2.0f;
+    mid.z = (a.z + b.z) / 2.0f;
+    work->comGoal.x = (rockPos.x + mid.x) / 2.0f;
+    work->comGoal.y = (rockPos.y + mid.y) / 2.0f;
+    work->comGoal.z = (rockPos.z + mid.z) / 2.0f;
     OSReport("%d,  %d : %f, %f, %f\n", rockNo >> 1, work->no, work->comGoal.x, work->comGoal.y, work->comGoal.z);
     work->comGoal.x += frandmod(400) - 200.0f;
     if ((rockNo >> 1) == 4) {
@@ -776,7 +772,7 @@ BOOL fn_1_2B44(M644_PLAYER *work)
         fn_1_24D4(work);
     }
     if (MgPlayerVecChase(work->player, &work->comGoal, work->comSpeed, 40.0f)) {
-        s16 target = work->comTarget;
+        s32 target = work->comTarget;
         HuVecF pos = work->comPosA[target];
         PSMTXMultVec(work->comMtx, &pos, &pos);
         MgPlayerComStkOff(work->player);
@@ -806,15 +802,14 @@ BOOL fn_1_2B44(M644_PLAYER *work)
     return FALSE;
 }
 
-void fn_1_2FE0(M644_PLAYER *work)
+s32 fn_1_2FE0(M644_PLAYER *work)
 {
     s32 chance;
 
-    if (work->player->mode == MGPLAYER_MODE_PUNCH || work->player->mode == MGPLAYER_MODE_KICK) {
-        return;
-    }
+    if (work->player->mode != MGPLAYER_MODE_PUNCH && work->player->mode != MGPLAYER_MODE_KICK) {
     if (work->player->mode == MGPLAYER_MODE_JUMP) {
-        if (--work->comTimer == 0) {
+        work->comTimer--;
+        if (work->comTimer == 0) {
             MgPlayerPadSet(work->player, 0, 0, PAD_BUTTON_B, 0);
             work->comMode = 6;
         }
@@ -870,9 +865,10 @@ void fn_1_2FE0(M644_PLAYER *work)
     if (work->comTimer == 0 && work->comMode != 6) {
         work->comMode != 6;
     }
+    }
 }
 
-void fn_1_32D0(M644_PLAYER *work)
+s32 fn_1_32D0(M644_PLAYER *work)
 {
     if (work->player->mode != MGPLAYER_MODE_PUNCH && work->player->mode != MGPLAYER_MODE_KICK
         && !MgPlayerModeAttrCheck(work->player, MGPLAYER_MODEATTR_AIR)) {
@@ -915,7 +911,8 @@ void fn_1_3338(OMOBJ *obj)
             }
             break;
         case 4:
-            if (--work->comTimer == 0) {
+            work->comTimer--;
+            if (work->comTimer == 0) {
                 work->comMode = 5;
                 fn_1_2FE0(work);
             }
@@ -927,7 +924,8 @@ void fn_1_3338(OMOBJ *obj)
             fn_1_32D0(work);
             break;
         case 1:
-            if (--work->comTimer == 0) {
+            work->comTimer--;
+            if (work->comTimer == 0) {
                 fn_1_21B8(work);
                 if (rand8() % 100 < 50) {
                     fn_1_24D4(work);
@@ -977,7 +975,8 @@ void fn_1_3BBC(OMOBJ *obj)
             }
             break;
         case 4:
-            if (--work->comTimer == 0) {
+            work->comTimer--;
+            if (work->comTimer == 0) {
                 work->comMode = 5;
                 fn_1_2FE0(work);
             }
@@ -989,7 +988,8 @@ void fn_1_3BBC(OMOBJ *obj)
             fn_1_32D0(work);
             break;
         case 1:
-            if (--work->comTimer == 0) {
+            work->comTimer--;
+            if (work->comTimer == 0) {
                 fn_1_21B8(work);
                 if (rand8() % 100 < 75) {
                     fn_1_24D4(work);
@@ -1027,7 +1027,8 @@ void fn_1_4440(OMOBJ *obj)
             work->comTimer = 8;
             break;
         case 4:
-            if (--work->comTimer == 0) {
+            work->comTimer--;
+            if (work->comTimer == 0) {
                 work->comMode = 5;
                 fn_1_2FE0(work);
             }
@@ -1064,7 +1065,8 @@ void fn_1_46C0(OMOBJ *obj)
             work->comTimer = 5;
             break;
         case 4:
-            if (--work->comTimer == 0) {
+            work->comTimer--;
+            if (work->comTimer == 0) {
                 work->comMode = 5;
                 fn_1_2FE0(work);
             }
