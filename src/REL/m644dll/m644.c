@@ -633,7 +633,7 @@ int fn_1_213C(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b)
 
 void fn_1_215C(M644_PLAYER *work)
 {
-    if (work->comF) {
+    if (work->type) {
         work->comMode = 0;
         work->comTimer = 0;
         work->comTarget = -1;

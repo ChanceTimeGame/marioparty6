@@ -52,20 +52,22 @@ typedef struct M644Player_s M644_PLAYER;
 struct M644Player_s {
     s16 no; /* 0x00 */
     s16 grpNo; /* 0x02 */
-    s16 unk4; /* 0x04 */
-    s32 comF; /* 0x08 */
+    s16 grpIdx; /* 0x04 */
+    s32 type; /* 0x08: GwPlayerConf type, nonzero for a com */
     s16 comDif; /* 0x0C */
     s16 padNo; /* 0x0E */
     MGPLAYER *player; /* 0x10 */
-    u8 unk14[4]; /* 0x14 */
+    s16 unk14; /* 0x14 */
+    s16 unk16; /* 0x16 */
     s32 unk18; /* 0x18 */
     s32 unk1C; /* 0x1C */
-    u8 unk20[0x10]; /* 0x20 */
+    s16 unk20; /* 0x20 */
+    HuVecF unk24; /* 0x24 */
     M644_PLAYER *partner; /* 0x30: the other player of the same group */
     s16 comMode; /* 0x34 */
     s16 comTimer; /* 0x36 */
-    s16 comTarget; /* 0x38 */
-    u8 unk3A[6]; /* 0x3A */
+    s16 comTarget; /* 0x38: rock slot the com walks to, -1 none */
+    s32 unk3C; /* 0x3C */
     float comSpeed; /* 0x40 */
     float comDist[3]; /* 0x44 */
     HuVecF comGoal; /* 0x50 */
@@ -135,7 +137,7 @@ void fn_1_46C0(OMOBJ *obj);
 void fn_1_4940(OMOBJ *obj);
 
 /* part 2 */
-void fn_1_4E84(void);
+s32 fn_1_4E84(void);
 void fn_1_559C(s32 grpNo);
 void fn_1_56D4(s32 grpNo);
 void fn_1_58A8(OMOBJ *obj);
@@ -145,7 +147,7 @@ void fn_1_6684(s32 rockNo, s32 no, HuVecF *pos);
 void fn_1_671C(s32 rockNo, s32 no, HuVecF *pos);
 float fn_1_6768(s32 rockNo, s32 no);
 s32 fn_1_67CC(s32 rockNo, s32 no);
-void fn_1_6838(void);
+s32 fn_1_6838(void);
 void fn_1_7D98(void);
 void fn_1_7FF4(s32 grpNo, s32 no, HuVecF *pos);
 void fn_1_80D4(s32 grpNo, Mtx mtx);
