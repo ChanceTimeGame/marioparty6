@@ -949,6 +949,30 @@ config.libs = [
         },
     ),
     Rel(
+        "m630dll",
+        objects={
+            Object(NonMatching, "REL/m630dll/m630.c"),
+        },
+    ),
+    Rel(
+        "m642dll",
+        objects={
+            Object(NonMatching, "REL/m642dll/m642.c"),
+        },
+    ),
+    Rel(
+        "m668DLL",
+        objects={
+            Object(NonMatching, "REL/m668DLL/m668.c"),
+        },
+    ),
+    Rel(
+        "m644dll",
+        objects={
+            Object(NonMatching, "REL/m644dll/m644.c"),
+        },
+    ),
+    Rel(
         "mdbankdll",
         objects={
             Object(NonMatching, "REL/mdbankdll/mdbank.c"),
