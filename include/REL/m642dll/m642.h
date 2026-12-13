@@ -42,6 +42,14 @@ typedef struct M642MdlDef_s {
     s16 parent;
 } M642_MDLDEF;
 
+/* An object's model table (lbl_1_data_4F0 and on); size 0x108. */
+typedef struct M642MdlTbl_s {
+    s16 mdlNum;
+    s16 linkNum;
+    s32 motNum;
+    M642_MDLDEF def[16];
+} M642_MDLTBL;
+
 typedef struct M642ParParam_s {
     u32 attr;
     GXColor colorEnd;
@@ -79,7 +87,7 @@ typedef struct M642Key_s {
 typedef struct M642KeyTrack_s {
     s16 type;
     s16 num;
-    s16 len;
+    s16 time;
     M642_KEY *key;
 } M642_KEYTRACK;
 
@@ -310,31 +318,69 @@ void fn_1_40DC(OMOBJ *obj);
 void fn_1_4180(OMOBJ *obj);
 void fn_1_42D0(OMOBJ *obj);
 /* part 2 */
+void fn_1_4460(OMOBJ *obj);
+void fn_1_44A0(OMOBJ *obj);
+void fn_1_486C(OMOBJ *obj);
+void fn_1_48E4(OMOBJ *obj);
+void fn_1_4A28(OMOBJ *obj);
 void fn_1_4BBC(OMOBJ *obj);
 void fn_1_4C60(OMOBJ *obj);
+void fn_1_4E58(OMOBJ *obj);
 void fn_1_4E5C(OMOBJ *obj);
+void fn_1_4EC0(OMOBJ *obj);
 void fn_1_4EC4(OMOBJ *obj);
+void fn_1_5080(OMOBJ *obj);
 void fn_1_51D4(OMOBJ *obj);
+void fn_1_5564(OMOBJ *obj);
+void fn_1_577C(OMOBJ *obj);
+void fn_1_5A84(OMOBJ *obj);
+void fn_1_5F5C(OMOBJ *obj);
+void fn_1_6268(OMOBJ *obj);
+void fn_1_645C(OMOBJ *obj);
+void fn_1_64B0(OMOBJ *obj);
+void fn_1_65F0(OMOBJ *obj);
+void fn_1_6788(OMOBJ *obj);
+void fn_1_68A0(OMOBJ *obj);
+void fn_1_68F0(OMOBJ *obj);
+void fn_1_6A74(OMOBJ *obj);
+void fn_1_6E64(OMOBJ *obj);
+void fn_1_6F6C(OMOBJ *obj);
+void fn_1_7018(OMOBJ *obj);
+void fn_1_74B4(OMOBJ *obj);
 void fn_1_7558(OMOBJ *obj);
-double fn_1_77A4(double x);
-float fn_1_77AC(float x);
-void fn_1_7878(s16 playerNo, s16 coin);
+void fn_1_7708(OMOBJ *obj);
+void fn_1_7878(s32 playerNo, s16 coin);
+s16 fn_1_7890(void);
+void fn_1_78A0(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx);
 s16 fn_1_7D1C(M642_PARDEF *def, s16 camBit, float x, float y, float z, float scale, M642_PARPARAM *param);
-OMOBJ *fn_1_84D8(M642_MDLDEF *tbl);
+BOOL fn_1_7F68(M642_PARDEF *def);
+void fn_1_8024(OMOBJ *obj, M642_MDLTBL *tbl);
+void fn_1_82D4(M642_PARDEF *tbl);
+void fn_1_8440(M642_ANIMDEF *tbl);
+OMOBJ *fn_1_84D8(M642_MDLTBL *tbl);
 M642_PARDEF *fn_1_8568(M642_PARDEF *tbl);
 M642_ANIMDEF *fn_1_859C(M642_ANIMDEF *tbl);
+void fn_1_85D0(M642_NODE *node);
+M642_POOL *fn_1_8618(u8 *buf, s32 size, s32 itemSize);
 void *fn_1_86B0(M642_POOL *pool);
+void fn_1_8724(M642_POOL *pool, void *data);
 void *fn_1_8794(M642_POOL *pool);
 void *fn_1_87D0(M642_POOL *pool, void *data);
-BOOL fn_1_8814(M642_KEYTRACK **tracks, s32 time);
+BOOL fn_1_8814(M642_KEYTRACK **list, s32 time);
 void fn_1_8870(M642_KEYTRACK **tracks, s32 time, s32 no, float *out);
+float fn_1_89E8(float a, float b, float t);
+void fn_1_89F8(HuVecF *a, HuVecF *b, float t, HuVecF *out);
 s32 fn_1_8A50(HuVecF *in, HuVecF *out);
-void fn_1_8F9C(HuVecF *pos, s32 camBit, float a, float b, s32 seNo);
-void fn_1_9008(HuVecF *pos, float vol, float pan, s32 seNo);
+void fn_1_8BA8(Mtx mtx, s32 camBit);
+s16 fn_1_8E68(HuVecF *pos, s32 camBit, float min, float max);
+int fn_1_8F9C(HuVecF *pos, s32 camBit, float min, float max, s32 seNo);
+int fn_1_9008(HuVecF *pos, float min, float max, s32 seNo);
 int fn_1_9120(s32 seNo);
-M642_MDLDEF *fn_1_91EC(s32 no);
+s32 fn_1_9150(u32 max, s32 num, s32 *tbl);
+M642_MDLTBL *fn_1_91EC(s32 no);
 M642_PARDEF *fn_1_9250(s32 no);
 M642_ANIMDEF *fn_1_92B4(void);
+s16 fn_1_92D4(void);
 
 extern OMOBJMAN *lbl_1_bss_0;
 extern M642_MAIN *lbl_1_bss_2C;
