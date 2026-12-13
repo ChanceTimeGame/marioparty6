@@ -305,7 +305,7 @@ BOOL fn_1_8814(void *list, s32 time);
 void fn_1_8870(void *tracks, s32 time, s32 no, float *out);
 s32 fn_1_8A50(HuVecF *in, HuVecF *out);
 void fn_1_8F9C(HuVecF *pos, s32 camBit, float a, float b, s32 seNo);
-void fn_1_9008(HuVecF *pos, s32 seNo, float a, float b);
+void fn_1_9008(HuVecF *pos, float vol, float pan, s32 seNo);
 int fn_1_9120(s32 seNo);
 M642_MDLDEF *fn_1_91EC(s32 no);
 M642_PARDEF *fn_1_9250(s32 no);

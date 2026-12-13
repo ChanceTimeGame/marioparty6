@@ -799,178 +799,196 @@ BOOL fn_1_1BC8(s32 side, HuVecF *from, HuVecF *out)
     return TRUE;
 }
 
-static inline void M642SePlay(M642_PLAYER *player, HuVecF *pos, s32 se1, s32 se2)
-{
-    M642_PLAYER *p = player;
-    u16 camBit = p->player->camBit;
-    s32 seNo = (camBit == 1) ? se1 : se2;
-    float a = 0.0f;
-    float b = 640.0f;
-    MgActorPosGet(p->player->actor, pos);
-    fn_1_8F9C(pos, camBit, a, b, seNo);
-}
+/* Sound and voice helpers of the seesaw timing hook: statement sequences on the hook's
+   locals (an inline function would fold the constants into the calls). */
+#define SEESAW_FX(p, se)                                     \
+    {                                                        \
+        player = (p);                           \
+        seNo = (se);                                     \
+        _CharFXPlay(player->player->charNo, seNo, FALSE);    \
+    }
 
-static inline void M642SePlayNoPos(M642_PLAYER *player, HuVecF *pos, s32 se1, s32 se2)
-{
-    M642_PLAYER *p = player;
-    u16 camBit = p->player->camBit;
-    s32 seNo = (camBit == 1) ? se1 : se2;
-    float a = 0.0f;
-    float b = 640.0f;
-    fn_1_8F9C(pos, camBit, a, b, seNo);
-}
+#define SEESAW_SE(p, se1, se2)                               \
+    {                                                        \
+        player = (p);                           \
+        camBit = player->player->camBit;                 \
+        seNo = (camBit == 1) ? (se1) : (se2);            \
+        vol = 0.0f;                                    \
+        pan = 640.0f;                                  \
+        fn_1_8F9C(&pos, camBit, vol, pan, seNo);             \
+    }
 
-static inline void M642SePlayAll(M642_PLAYER *player, HuVecF *pos, s32 se1, s32 se2)
-{
-    M642_PLAYER *p = player;
-    u16 camBit = p->player->camBit;
-    s32 seNo = (camBit == 1) ? se1 : se2;
-    float a = 0.0f;
-    float b = 640.0f;
-    fn_1_9008(pos, seNo, a, b);
-}
+#define SEESAW_SE_POS(p, se1, se2)                           \
+    {                                                        \
+        player = (p);                           \
+        camBit = player->player->camBit;                 \
+        seNo = (camBit == 1) ? (se1) : (se2);            \
+        vol = 0.0f;                                    \
+        pan = 640.0f;                                  \
+        MgActorPosGet(player->player->actor, &pos);          \
+        fn_1_8F9C(&pos, camBit, vol, pan, seNo);             \
+    }
 
-static inline void M642FXPlay(M642_PLAYER *player, s32 seNo)
-{
-    M642_PLAYER *p = player;
-    s32 no = seNo;
-    _CharFXPlay(p->player->charNo, no, FALSE);
-}
+#define SEESAW_SE_ALL(p, se1, se2)                           \
+    {                                                        \
+        player = (p);                           \
+        camBit = player->player->camBit;                 \
+        seNo = (camBit == 1) ? (se1) : (se2);            \
+        vol = 0.0f;                                    \
+        pan = 640.0f;                                  \
+        fn_1_9008(&pos, vol, pan, seNo);                     \
+    }
+
+#define SEESAW_SE_ALL_POS(p, se1, se2)                       \
+    {                                                        \
+        player = (p);                           \
+        camBit = player->player->camBit;                 \
+        seNo = (camBit == 1) ? (se1) : (se2);            \
+        vol = 0.0f;                                    \
+        pan = 640.0f;                                  \
+        MgActorPosGet((p)->player->actor, &pos);             \
+        fn_1_9008(&pos, vol, pan, seNo);                     \
+    }
 
 void fn_1_1F98(HU3D_MODELID mdlId, HU3D_MOTIONID motId, BOOL lagF)
 {
-    M642_PLAYER *back[2];
-    M642_PLAYER *front[2];
-    HuVecF pos;
-    s32 mot[6];
     s32 i;
+    M642_PLAYER *player;
+    s32 seNo;
+    s32 camBit;
+    s32 j;
     s32 loop;
     s32 code;
+    float vol;
+    float pan;
+    s32 mot[6];
+    HuVecF pos;
+    M642_PLAYER *front[2];
+    M642_PLAYER *back[2];
 
     front[0] = lbl_1_bss_18->player[0][0];
     front[1] = lbl_1_bss_18->player[1][0];
     back[0] = lbl_1_bss_18->player[0][1];
     back[1] = lbl_1_bss_18->player[1][1];
-    if (lagF == FALSE) {
-        return;
-    }
-    if (lbl_1_bss_18->timingMot != motId) {
-        lbl_1_bss_18->timingMot = motId;
-        lbl_1_bss_18->timingStep = 0;
-        mot[0] = lbl_1_bss_2C->obj[3]->mtnId[1];
-        mot[1] = lbl_1_bss_2C->obj[3]->mtnId[3];
-        mot[2] = lbl_1_bss_2C->obj[3]->mtnId[4];
-        mot[3] = lbl_1_bss_2C->obj[3]->mtnId[5];
-        mot[4] = lbl_1_bss_2C->obj[3]->mtnId[6];
-        mot[5] = lbl_1_bss_2C->obj[3]->mtnId[7];
-        lbl_1_bss_18->timingRow = -1;
-        for (i = 0; i < 6; i++) {
-            if (motId == mot[i]) {
-                lbl_1_bss_18->timingRow = i;
-                break;
+    if (lagF) {
+        if (lbl_1_bss_18->timingMot != motId) {
+            lbl_1_bss_18->timingMot = motId;
+            lbl_1_bss_18->timingStep = 0;
+            mot[0] = lbl_1_bss_2C->obj[3]->mtnId[1];
+            mot[1] = lbl_1_bss_2C->obj[3]->mtnId[3];
+            mot[2] = lbl_1_bss_2C->obj[3]->mtnId[4];
+            mot[3] = lbl_1_bss_2C->obj[3]->mtnId[5];
+            mot[4] = lbl_1_bss_2C->obj[3]->mtnId[6];
+            mot[5] = lbl_1_bss_2C->obj[3]->mtnId[7];
+            lbl_1_bss_18->timingRow = -1;
+            for (j = 0; j < 6; j++) {
+                if (motId == mot[j]) {
+                    lbl_1_bss_18->timingRow = j;
+                    break;
+                }
             }
         }
-    }
-    for (loop = TRUE; loop; lbl_1_bss_18->timingStep++) {
-        code = lbl_1_data_12C[lbl_1_bss_18->timingRow][lbl_1_bss_18->timingStep];
-        switch (code) {
-            case 0:
-                loop = FALSE;
-                break;
-            case 11:
-                for (i = 0; i < 2; i++) {
-                    fn_1_29BC(front[i], 3, 5.0f, 0);
-                    if (i == 0) {
-                        M642FXPlay(front[i], 0xC1);
+        for (loop = TRUE; loop; lbl_1_bss_18->timingStep++) {
+            code = lbl_1_data_12C[lbl_1_bss_18->timingRow][lbl_1_bss_18->timingStep];
+            switch (code) {
+                case 11:
+                    for (i = 0; i < 2; i++) {
+                        fn_1_29BC(front[i], 3, 5.0f, 0);
+                        if (i == 0) {
+                            SEESAW_FX(front[i], 0xC1);
+                        }
                     }
-                }
-                break;
-            case 12:
-                for (i = 0; i < 2; i++) {
-                    fn_1_29BC(front[i], 0, 5.0f, 0);
-                    MgActorPosGet(front[i]->player->actor, &pos);
-                    CharModelLandDustCreate(front[i]->charNo, &pos);
-                    if (i == 0) {
-                        M642SePlayAll(front[i], &pos, 0x79C, 0x79D);
+                    break;
+                case 12:
+                    for (i = 0; i < 2; i++) {
+                        fn_1_29BC(front[i], 0, 5.0f, 0);
+                        MgActorPosGet(front[i]->player->actor, &pos);
+                        CharModelLandDustCreate(front[i]->charNo, &pos);
+                        if (i == 0) {
+                            SEESAW_SE_ALL(front[i], 0x79C, 0x79D);
+                        }
                     }
-                }
-                break;
-            case 1:
-                for (i = 0; i < 2; i++) {
-                    fn_1_29BC(front[i], 3, 5.0f, 0);
-                    M642SePlay(front[i], &pos, 0x798, 0x799);
-                }
-                break;
-            case 2:
-                for (i = 0; i < 2; i++) {
-                    fn_1_29BC(front[i], 4, 5.0f, 0);
-                }
-                break;
-            case 3:
-                for (i = 0; i < 2; i++) {
-                    fn_1_29BC(front[i], 0, 5.0f, 0);
-                    MgActorPosGet(front[i]->player->actor, &pos);
-                    CharModelLandDustCreate(front[i]->charNo, &pos);
-                    M642SePlayNoPos(front[i], &pos, 0x79C, 0x79D);
-                }
-                break;
-            case 4:
-                Hu3DMotionShiftSet(lbl_1_bss_2C->obj[4]->mdlId[0], lbl_1_bss_2C->obj[4]->mtnId[1], 0.0f, 0.0f, 0);
-                for (i = 0; i < 2; i++) {
-                    if (i == 0) {
-                        M642SePlayAll(front[i], &pos, 0x796, 0x797);
+                    break;
+                case 1:
+                    for (i = 0; i < 2; i++) {
+                        fn_1_29BC(front[i], 3, 5.0f, 0);
+                        SEESAW_SE_POS(front[i], 0x798, 0x799);
                     }
-                }
-                break;
-            case 13:
-                for (i = 0; i < 2; i++) {
-                    fn_1_29BC(back[i], 3, 5.0f, 0);
-                    M642FXPlay(back[i], 0xC1);
-                }
-                break;
-            case 5:
-                for (i = 0; i < 2; i++) {
-                    fn_1_29BC(back[i], 3, 5.0f, 0);
-                    M642SePlay(back[i], &pos, 0x798, 0x799);
-                }
-                break;
-            case 6:
-                for (i = 0; i < 2; i++) {
-                    fn_1_29BC(back[i], 4, 5.0f, 0);
-                }
-                break;
-            case 7:
-                for (i = 0; i < 2; i++) {
-                    fn_1_29BC(back[i], 0, 5.0f, 0);
-                    MgActorPosGet(back[i]->player->actor, &pos);
-                    CharModelLandDustCreate(back[i]->charNo, &pos);
-                    M642SePlayNoPos(back[i], &pos, 0x79C, 0x79D);
-                }
-                break;
-            case 14:
-                for (i = 0; i < 2; i++) {
-                    fn_1_29BC(back[i], 0, 5.0f, 0);
-                    MgActorPosGet(back[i]->player->actor, &pos);
-                    CharModelLandDustCreate(back[i]->charNo, &pos);
-                    M642FXPlay(back[i], 0xB9);
-                }
-                break;
-            case 8:
-                Hu3DMotionShiftSet(lbl_1_bss_2C->obj[5]->mdlId[0], lbl_1_bss_2C->obj[5]->mtnId[1], 0.0f, 0.0f, 0);
-                for (i = 0; i < 2; i++) {
-                    M642SePlayNoPos(back[i], &pos, 0x796, 0x797);
-                }
-                break;
-            case 9:
-                for (i = 0; i < 2; i++) {
-                    omVibrate(front[i]->player->playerNo, 20, 4, 4);
-                }
-                break;
-            case 10:
-                for (i = 0; i < 2; i++) {
-                    omVibrate(back[i]->player->playerNo, 20, 4, 4);
-                }
-                break;
+                    break;
+                case 2:
+                    for (i = 0; i < 2; i++) {
+                        fn_1_29BC(front[i], 4, 5.0f, 0);
+                    }
+                    break;
+                case 3:
+                    for (i = 0; i < 2; i++) {
+                        fn_1_29BC(front[i], 0, 5.0f, 0);
+                        MgActorPosGet(front[i]->player->actor, &pos);
+                        CharModelLandDustCreate(front[i]->charNo, &pos);
+                        SEESAW_SE(front[i], 0x79C, 0x79D);
+                    }
+                    break;
+                case 4:
+                    Hu3DMotionShiftSet(lbl_1_bss_2C->obj[4]->mdlId[0], lbl_1_bss_2C->obj[4]->mtnId[1], 0.0f, 0.0f, 0);
+                    for (i = 0; i < 2; i++) {
+                        if (i == 0) {
+                            SEESAW_SE_ALL_POS(front[i], 0x796, 0x797);
+                        }
+                    }
+                    break;
+                case 13:
+                    for (i = 0; i < 2; i++) {
+                        fn_1_29BC(back[i], 3, 5.0f, 0);
+                        SEESAW_FX(back[i], 0xC1);
+                    }
+                    break;
+                case 5:
+                    for (i = 0; i < 2; i++) {
+                        fn_1_29BC(back[i], 3, 5.0f, 0);
+                        SEESAW_SE_POS(back[i], 0x798, 0x799);
+                    }
+                    break;
+                case 6:
+                    for (i = 0; i < 2; i++) {
+                        fn_1_29BC(back[i], 4, 5.0f, 0);
+                    }
+                    break;
+                case 7:
+                    for (i = 0; i < 2; i++) {
+                        fn_1_29BC(back[i], 0, 5.0f, 0);
+                        MgActorPosGet(back[i]->player->actor, &pos);
+                        CharModelLandDustCreate(back[i]->charNo, &pos);
+                        SEESAW_SE(back[i], 0x79C, 0x79D);
+                    }
+                    break;
+                case 14:
+                    for (i = 0; i < 2; i++) {
+                        fn_1_29BC(back[i], 0, 5.0f, 0);
+                        MgActorPosGet(back[i]->player->actor, &pos);
+                        CharModelLandDustCreate(back[i]->charNo, &pos);
+                        SEESAW_FX(back[i], 0xB9);
+                    }
+                    break;
+                case 8:
+                    Hu3DMotionShiftSet(lbl_1_bss_2C->obj[5]->mdlId[0], lbl_1_bss_2C->obj[5]->mtnId[1], 0.0f, 0.0f, 0);
+                    for (i = 0; i < 2; i++) {
+                        SEESAW_SE(back[i], 0x796, 0x797);
+                    }
+                    break;
+                case 9:
+                    for (i = 0; i < 2; i++) {
+                        omVibrate(front[i]->player->playerNo, 20, 4, 4);
+                    }
+                    break;
+                case 10:
+                    for (i = 0; i < 2; i++) {
+                        omVibrate(back[i]->player->playerNo, 20, 4, 4);
+                    }
+                    break;
+                case 0:
+                    loop = FALSE;
+                    break;
+            }
         }
     }
 }
