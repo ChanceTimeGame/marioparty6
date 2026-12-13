@@ -7,7 +7,7 @@ by hand.
 *bytes*: size of the original function. Functions at 0% either have no C yet or have C whose
 shape differs from the original (functions merged or split, wrong inlining).
 
-**Summary:** 6,015 functions short of 100%: 63 at 95% or better, 43 at 80-95%, 30 below 80%, 5,879 at 0%; in 244 units.
+**Summary:** 7,108 functions short of 100%: 63 at 95% or better, 46 at 80-95%, 30 below 80%, 6,969 at 0%; in 256 units.
 
 ## Started, not matching yet
 
@@ -106,6 +106,7 @@ order or one wrong type.
 | 88.89% | `fn_1_4A8` | `m667dll/REL/m667dll/m667` | 180 |
 | 88.83% | `FileBoxInit` | `fileseldll/REL/fileseldll/saveload` | 2,400 |
 | 88.11% | `fn_1_5A8` | `m632dll/REL/m632dll/m632` | 4,500 |
+| 87.84% | `SMCharSelMain` | `selmenuDll/REL/selmenuDll/selmenu` | 3,520 |
 | 87.23% | `fn_1_3CC8` | `w02Dll/REL/w02Dll/w02` | 752 |
 | 86.58% | `MasuFind` | `main/board/masu` | 1,580 |
 | 86.30% | `CapEffTrailOMExec` | `main/board/capsule` | 1,748 |
@@ -114,8 +115,10 @@ order or one wrong type.
 | 85.49% | `fn_1_F4` | `w02Dll/REL/w02Dll/w02` | 6,780 |
 | 85.46% | `fn_1_B5D8` | `resultDll/REL/resultDll/effect` | 3,656 |
 | 84.97% | `fn_1_147DC` | `w01Dll/REL/w01Dll/w01` | 692 |
+| 84.97% | `fn_1_19A0` | `s01Dll/REL/s01Dll/s01` | 692 |
 | 84.97% | `fn_1_E64C` | `w04Dll/REL/w04Dll/w04` | 692 |
 | 84.92% | `fn_1_144C0` | `w01Dll/REL/w01Dll/w01` | 796 |
+| 84.92% | `fn_1_1684` | `s01Dll/REL/s01Dll/s01` | 796 |
 | 84.92% | `fn_1_E330` | `w04Dll/REL/w04Dll/w04` | 796 |
 | 84.66% | `MdMiniPlayerJumpUpdate` | `mdminidll/REL/mdminidll/mdmini` | 1,460 |
 | 84.14% | `MdPartyPlayerJumpUpdate` | `mdpartydll/REL/mdpartydll/mdparty` | 1,412 |
@@ -233,6 +236,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `main/dolphin/dvd/dvdlow` | (no source yet) | 21 | 21 | 3,708 |
 | `resultDll/REL/resultDll/result` | (no source yet) | 1 | 20 | 3,608 |
 | `main/board/dice` | (no source yet) | 4 | 68 | 3,528 |
+| `selmenuDll/REL/selmenuDll/selmenu` | (no source yet) | 1 | 25 | 3,520 |
 | `main/dolphin/demo/DEMOStats` | (no source yet) | 3 | 3 | 3,416 |
 | `main/dolphin/mic/m2s` | (no source yet) | 14 | 14 | 3,408 |
 | `m636dll/REL/m636dll/m636` | (no source yet) | 1 | 45 | 3,312 |
@@ -272,14 +276,24 @@ Every unit with a function short of 100%, largest remaining code first.
 | `mdpartydll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mdpresultdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mdseldll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `meschkdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mgmfreedll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `openingDll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `resultDll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `s01Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `s02Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `s03Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `safdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `selmenuDll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `ttwarsdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `w01Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `w02Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `w03Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `w04Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `w05Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `w06Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `w10Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `w11Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `main/dolphin/os/OSRtc` | (no source yet) | 18 | 18 | 3,068 |
 | `main/gssdk_lib/asrpho/common/blocks/flblocks/window` | (no source yet) | 5 | 5 | 3,068 |
 | `main/dolphin/os/OS` | (no source yet) | 17 | 17 | 2,832 |
@@ -322,6 +336,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `main/dolphin/demo/DEMOPuts` | (no source yet) | 3 | 3 | 1,584 |
 | `main/dolphin/mtx/quat` | (no source yet) | 11 | 11 | 1,576 |
 | `main/dolphin/card/CARDOpen` | (no source yet) | 7 | 7 | 1,508 |
+| `s01Dll/REL/s01Dll/s01` | (no source yet) | 2 | 44 | 1,488 |
 | `main/gssdk_lib/asrpho/common/blocks/pitchwin` | (no source yet) | 5 | 5 | 1,476 |
 | `main/dolphin/exi/EXIUart` | (no source yet) | 4 | 4 | 1,464 |
 | `main/gssdk_lib/asrpho/common/blocks/flfxblks/combiner` | (no source yet) | 4 | 4 | 1,440 |
