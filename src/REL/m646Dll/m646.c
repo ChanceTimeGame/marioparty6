@@ -1461,17 +1461,20 @@ void fn_1_9118(void)
     M646SCOREWORK *work = lbl_1_bss_B8->data;
     M646RANK rank[4];
     s32 i;
+    s32 k;
     s32 j;
-    s32 no;
     s32 score;
     s32 rankNo;
-    s32 prev;
+    s32 no;
+    s32 rankPlayer;
     s16 rankS;
+    s32 mgPlayer;
+    s32 mgScore;
 
-    for (i = 0; i < 4; i++) {
-        rank[i].no = i;
-        rank[i].score = fn_1_8FA4(i);
-        rank[i].rank = 3;
+    for (k = 0; k < 4; k++) {
+        rank[k].no = k;
+        rank[k].score = fn_1_8FA4(k);
+        rank[k].rank = 3;
     }
     for (i = 0; i < 4; i++) {
         for (j = i; j < 4; j++) {
@@ -1486,23 +1489,25 @@ void fn_1_9118(void)
     }
     if (rank[0].score > 0) {
         rankNo = 0;
-        prev = -1;
+        score = -1;
         for (i = 0; i < 4; i++) {
-            if (prev > rank[i].score) {
+            if (score > rank[i].score) {
                 rankNo++;
             }
             rank[i].rank = rankNo;
-            prev = rank[i].score;
+            score = rank[i].score;
         }
     }
     for (i = 0; i < 4; i++) {
         rankS = rank[i].rank;
-        no = rank[i].no;
+        rankPlayer = rank[i].no;
         if (!_CheckFlag(FLAG_MG_PRACTICE)) {
-            GwPlayer[no].mgCoinBonus = rankS;
+            GwPlayer[rankPlayer].mgCoinBonus = rankS;
         }
         if (_CheckFlag(0x30002)) {
-            GwPlayer[rank[i].no].mgScore = rank[i].score;
+            mgScore = rank[i].score;
+            mgPlayer = rank[i].no;
+            GwPlayer[mgPlayer].mgScore = mgScore;
         }
     }
 }
