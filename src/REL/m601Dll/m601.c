@@ -9,12 +9,12 @@ extern const VoidFunc _dtors[];
 /* .bss is laid out in reverse definition order */
 M601_TILE lbl_1_bss_244[16];
 M601_SE lbl_1_bss_184[6];
-s32 lbl_1_bss_180;
+OMOBJ *lbl_1_bss_180;
 OMOBJ *lbl_1_bss_16C[5];
-s32 lbl_1_bss_168;
+OMOBJ *lbl_1_bss_168;
 MGPLAYER *lbl_1_bss_158[4];
 s32 lbl_1_bss_154;
-s32 lbl_1_bss_150;
+OMOBJMAN *lbl_1_bss_150;
 s16 lbl_1_bss_14C;
 u32 lbl_1_bss_124[10];
 void *lbl_1_bss_120;
@@ -55,7 +55,7 @@ MGSEQ_PARAM lbl_1_data_30 = {
     fn_1_5628,
     fn_1_A3B0,
 };
-HuVecF lbl_1_data_58[12] = {
+float lbl_1_data_58[12][3] = {
     { -530.0f, -830.0f, 0.0f },
     { -305.0f, -830.0f, 0.0f },
     { 305.0f, -830.0f, 0.0f },
@@ -638,7 +638,7 @@ void fn_1_2A3C(OMOBJ *obj)
             if (lbl_1_bss_154 > 2 || (lbl_1_bss_154 == 2 && lbl_1_bss_0 >= 105)) {
                 if (lbl_1_data_F8[i] == 61) {
                     Hu3DModelAttrReset(obj->mdlId[i + 0x11], 0x40000002);
-                    M601_SE_PUSH(5, lbl_1_data_58[i].x, lbl_1_data_58[i].y);
+                    M601_SE_PUSH(5, lbl_1_data_58[i][0], lbl_1_data_58[i][1]);
                 } else if (lbl_1_data_F8[i] == 1) {
                     Hu3DMotionSet(obj->mdlId[i + 0x11], obj->mtnId[0]);
                     Hu3DModelAttrSet(obj->mdlId[i + 0x11], 0x40000002);
@@ -680,7 +680,7 @@ void fn_1_2A3C(OMOBJ *obj)
     }
     for (i = 0; i < 12; i++) {
         if (26.0f == Hu3DMotionTimeGet(obj->mdlId[i + 0x11])) {
-            M601_SE_PUSH(4, lbl_1_data_58[i].x, lbl_1_data_58[i].y);
+            M601_SE_PUSH(4, lbl_1_data_58[i][0], lbl_1_data_58[i][1]);
         }
     }
 }
