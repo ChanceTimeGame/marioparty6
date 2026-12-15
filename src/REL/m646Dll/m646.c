@@ -1118,14 +1118,15 @@ void fn_1_8380(OMOBJ *obj, s32 grpNo)
     HU3D_MODELID mdlId;
     HU3D_MODELID mdlId2;
     HU3D_MODELID parentMdlId;
-    HU3D_MODELID targetMdlId;
     M646TARGET *target;
-    s32 row;
+    HU3D_MODELID targetMdlId;
     s16 j;
+    s32 row;
     HU3D_MOTIONID motId;
     HSF_OBJECT *objPtr;
     HSF_OBJECT *collObjPtr;
     M646COLL *coll;
+    M646COLL *grpColl;
 
     grp = &work->grp[grpNo];
     memset(grp, 0, sizeof(M646TARGETGRP));
@@ -1188,18 +1189,18 @@ void fn_1_8380(OMOBJ *obj, s32 grpNo)
     }
     collObjPtr = Hu3DModelObjPtrGet(mdlId2, lbl_1_data_308[type]);
     if (collObjPtr != NULL) {
-        coll = &grp->coll;
-        coll->active = 1;
-        coll->type = 4;
-        coll->score = 12;
-        coll->no = 0;
-        coll->unk10 = 10;
-        coll->owner = obj;
-        coll->func18 = NULL;
-        coll->func1C = NULL;
-        fn_1_436C(coll, collObjPtr);
-        fn_1_43A0(coll);
-        fn_1_3EF8(coll);
+        grpColl = &grp->coll;
+        grpColl->active = 1;
+        grpColl->type = 4;
+        grpColl->score = 12;
+        grpColl->no = 0;
+        grpColl->unk10 = 10;
+        grpColl->owner = obj;
+        grpColl->func18 = NULL;
+        grpColl->func1C = NULL;
+        fn_1_436C(grpColl, collObjPtr);
+        fn_1_43A0(grpColl);
+        fn_1_3EF8(grpColl);
     }
 }
 #pragma dont_inline reset
@@ -1260,13 +1261,15 @@ void fn_1_89EC(OMOBJ *obj)
     u32 n = 0;
     s32 i = 0;
 
-    work->type[i++] = 5;
+    work->type[i] = 5;
+    i++;
     while (mask != 0x1F) {
         n = frand() % 5;
         bit = 1 << n;
         if (!(mask & bit)) {
-            work->type[i++] = n;
+            work->type[i] = n;
             mask |= bit;
+            i++;
         }
     }
     n = frand() % 3;
@@ -1590,8 +1593,7 @@ void fn_1_9764(OMOBJ *obj)
                 MgScoreDispOn(entry->scoreP);
             }
         case 1:
-            work->tpLvl += 0.1;
-            if (work->tpLvl >= 1.0) {
+            if ((work->tpLvl += 0.1) >= 1.0) {
                 work->mode++;
             }
             for (i = 0; i < 4; i++) {
