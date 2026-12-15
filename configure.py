@@ -1073,13 +1073,13 @@ config.libs = [
     Rel(
         "sequencedll",
         objects={
-            Object(NonMatching, "REL/sequencedll/sequence.c"),
+            Object(Matching, "REL/sequencedll/sequence.c"),
         },
     ),
     Rel(
         "actmanDLL",
         objects={
-            Object(NonMatching, "REL/actmanDLL/actman.c"),
+            Object(Matching, "REL/actmanDLL/actman.c"),
         },
     ),
     Rel(

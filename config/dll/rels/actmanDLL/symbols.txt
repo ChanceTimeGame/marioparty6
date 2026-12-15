@@ -1,6 +1,6 @@
 _prolog = .text:0x00000000; // type:function size:0x54 scope:global
 _epilog = .text:0x00000054; // type:function size:0x4C scope:global
-fn_1_A0 = .text:0x000000A0; // type:function size:0x21C
+ObjectSetup = .text:0x000000A0; // type:function size:0x21C
 fn_1_2BC = .text:0x000002BC; // type:function size:0x300
 fn_1_5BC = .text:0x000005BC; // type:function size:0x24
 fn_1_5E0 = .text:0x000005E0; // type:function size:0x30
