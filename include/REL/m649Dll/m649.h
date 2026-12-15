@@ -307,7 +307,7 @@ void fn_1_4788(u32 bits, s32 seNo, s32 seId, HuVecF *pos, s32 panF, s32 volF);
 void fn_1_4800(void);
 s32 fn_1_4858(s32 dataNum);
 s32 fn_1_48DC(s32 dataNum);
-s32 fn_1_49E4(s16 modelId, s32 dataNum);
+s32 fn_1_49E4(s32 modelId, s32 dataNum);
 float fn_1_4AF4(float start, float end, float t);
 float fn_1_4C10(float start, float end);
 float fn_1_4CC4(HuVecF *a, HuVecF *b);

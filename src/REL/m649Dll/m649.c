@@ -878,10 +878,10 @@ void fn_1_27A8(u32 bits, float aspect)
 
 void fn_1_281C(s32 bit, float x, float y, float w, float h)
 {
-    float ofsX;
-    float ofsY;
     float sizeW;
     float sizeH;
+    float ofsX;
+    float ofsY;
 
     ofsX = 0.0f;
     ofsY = 0.0f;
@@ -988,7 +988,7 @@ void fn_1_2BCC(u32 bits, void *data)
     OMOBJ *obj;
     M649_CAMWORK *work;
     M649_CAMERA *cam;
-    s16 motId;
+    s32 motId;
     s32 i;
     u32 bit;
 
@@ -1409,7 +1409,7 @@ s32 fn_1_48DC(s32 dataNum)
     return -1;
 }
 
-s32 fn_1_49E4(s16 modelId, s32 dataNum)
+s32 fn_1_49E4(s32 modelId, s32 dataNum)
 {
     s32 idx;
     s32 motId;
@@ -1514,8 +1514,8 @@ void fn_1_5044(OMOBJ *obj)
 
 void fn_1_5094(OMOBJ *obj)
 {
-    s32 i;
     M649_PLAYER *player;
+    s32 i;
 
     if (lbl_1_bss_310 == 0) {
         lbl_1_bss_310 = 1;
