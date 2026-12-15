@@ -168,7 +168,7 @@ void fn_1_36C(s16 mode, s16 frameNo)
             lbl_1_bss_68 = 0;
             lbl_1_bss_8 = 1;
         case 2:
-            t = 0.016666666666666666 * lbl_1_bss_68;
+            t = 0.016666666666666666 * (float)lbl_1_bss_68;
             t = sin(M_PI * (90.0 * t) / 180.0);
             lbl_1_bss_4 = 642.0 - 322.0 * t;
             lbl_1_bss_0 = 482.0 - 242.0 * t;
@@ -322,7 +322,9 @@ void fn_1_AD4(s16 mode, s16 frameNo)
 
 void fn_1_B78(s16 mode, s16 frameNo)
 {
-    if (!fn_1_BD8(mode, frameNo)) { }
+    if (fn_1_BD8(mode, frameNo)) {
+        return;
+    }
 }
 
 void fn_1_BB0(s16 mode, s16 frameNo)
@@ -337,7 +339,7 @@ s32 fn_1_BD8(s16 mode, s16 frameNo)
     return 0;
 }
 
-void fn_1_BE0(OM_CAMERA_VIEW *a, OM_CAMERA_VIEW *b, float t, OM_CAMERA_VIEW *out)
+void fn_1_BE0(OM_CAMERA_VIEW *a, OM_CAMERA_VIEW *b, OM_CAMERA_VIEW *out, float t)
 {
     fn_1_4ECC(&a->center, &b->center, t, &out->center);
     fn_1_4ECC(&a->rot, &b->rot, t, &out->rot);
@@ -388,9 +390,9 @@ void fn_1_C78(OMOBJ *obj, s32 bit, u32 no)
             cam->state++;
             cam->time = 0;
         case 2:
-            t = 0.016666666666666666 * cam->time;
+            t = 0.016666666666666666 * (float)cam->time;
             t = sin(M_PI * (90.0 * t) / 180.0);
-            fn_1_BE0(&lbl_1_data_0, target, t, view);
+            fn_1_BE0(&lbl_1_data_0, target, view, t);
             if (++cam->time >= 60) {
                 cam->state++;
                 cam->time = 0;
@@ -429,7 +431,7 @@ void fn_1_C78(OMOBJ *obj, s32 bit, u32 no)
 
 s32 fn_1_1210(s32 fileNo)
 {
-    return DATANUM(DATA_m649, fileNo);
+    return fileNo + DATA_m649;
 }
 
 u32 fn_1_1218(u32 playerNo)
@@ -816,25 +818,23 @@ void fn_1_211C(OMOBJ *obj, s32 bit, u32 no)
     }
 }
 
-void fn_1_2590(s16 bits, HuVecF *dir, HuVecF *target, float fov, float dist)
+void fn_1_2590(u32 bits, HuVecF *dir, HuVecF *target, float fov, float dist)
 {
     static const HuVecF upTbl[2] = { { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 1.0f } };
     const HuVecF *up = upTbl;
     float angle;
     float tanV;
     float camDist;
-    float dirY;
-    HuVecF dirN;
     HuVecF pos;
+    HuVecF dirN;
 
-    angle = (M_PI * (fov * 0.5f)) / 180.0;
+    angle = (M_PI * (fov / 2.0f)) / 180.0;
     tanV = tan(angle);
     camDist = dist / tanV;
     PSVECNormalize(dir, &dirN);
     PSVECScale(&dirN, &pos, camDist);
     PSVECSubtract(target, &pos, &pos);
-    dirY = dirN.y;
-    if (fabs(dirY) > 0.5) {
+    if (fabs(dirN.y) > 0.5) {
         up++;
     }
     Hu3DShadowMultiCreate(fov, camDist - dist, camDist + dist, bits);
@@ -847,11 +847,10 @@ s32 fn_1_273C(u32 bits)
 {
     s32 i;
 
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < 16; i++, bits >>= 1) {
         if (bits & 1) {
             return i;
         }
-        bits >>= 1;
     }
     return 0;
 }
@@ -1180,7 +1179,8 @@ s32 fn_1_34E8(u32 bits, float x)
         work = lbl_1_bss_2F8->data;
         for (param = work->paramTbl; param->bits != 0; param++) {
             if (param->bits & bits) {
-                pan = param->panMin + x * ((param->panMax - param->panMin) / 576.0f);
+                x *= (param->panMax - param->panMin) / 576.0f;
+                pan = param->panMin + x;
                 if (pan < param->panMin) {
                     pan = param->panMin;
                 }
@@ -1279,9 +1279,7 @@ s32 fn_1_3AE8(u32 bits, s32 seNo, HuVecF *pos)
     seId = -1;
     for (i = 0, bit = 1; i < 16; i++, bit <<= 1) {
         if (bits & bit) {
-            pan = fn_1_3630(bit, pos);
-            vol = fn_1_3850(bit, pos);
-            seId = HuAudFXPlayVolPan(seNo, vol, pan);
+            seId = HuAudFXPlayVolPan(seNo, fn_1_3850(bit, pos), fn_1_3630(bit, pos));
         }
     }
     return seId;
@@ -1302,8 +1300,7 @@ s32 fn_1_3FBC(u32 bits, s32 seNo, HuVecF *pos)
     seId = -1;
     for (i = 0, bit = 1; i < 16; i++, bit <<= 1) {
         if (bits & bit) {
-            pan = fn_1_3630(bit, pos);
-            seId = HuAudFXPlayPan(seNo, pan);
+            seId = HuAudFXPlayPan(seNo, fn_1_3630(bit, pos));
         }
     }
     return seId;
@@ -1316,8 +1313,8 @@ s32 fn_1_41FC(s32 seNo, HuVecF *pos, s32 panF, s32 volF)
 
 s32 fn_1_4240(u32 bits, s32 seNo, HuVecF *pos, s32 panF, s32 volF)
 {
-    s32 seId;
     s32 i;
+    s32 seId;
     u32 bit;
     s32 pan;
     s32 vol;
