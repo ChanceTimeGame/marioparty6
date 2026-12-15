@@ -228,7 +228,6 @@ void fn_1_EE4(OMOBJ *obj)
     float minDist;
     float dist;
     float dist7;
-    s32 motNo;
     HuVecF playerPos[4];
     M601_WORK *works[4];
     HuVecF pos;
@@ -380,8 +379,7 @@ void fn_1_EE4(OMOBJ *obj)
         if (lbl_1_bss_154 == 8) {
             work->unk58 = 2;
             player->actor->rotY = 0.0f;
-            motNo = work->unk54 < 0 || lbl_1_data_4 == 4;
-            CharMotionShiftSet(player->charNo, player->omObj->mtnId[motNo + 5], 0.0f, 0.0f, 0);
+            CharMotionShiftSet(player->charNo, player->omObj->mtnId[(work->unk54 < 0 || lbl_1_data_4 == 4) + 5], 0.0f, 0.0f, 0);
         }
     } else if (work->unk58 == 2) {
         player->actor->rotY = 0.0f;
