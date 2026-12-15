@@ -111,16 +111,21 @@ typedef struct M646PlayerWork_s {
 
 extern OMOBJ *lbl_1_bss_70[4];
 extern HuVecF lbl_1_bss_84[4];
-extern HuVecF lbl_1_data_190[4];
-extern char *lbl_1_data_1EC[4];
-extern u32 lbl_1_data_1FC[4];
-extern u32 lbl_1_data_20C[4];
-extern s8 lbl_1_data_21C[14];
-extern s8 lbl_1_data_22A[14];
-extern s32 lbl_1_data_238[7];
-extern u32 lbl_1_data_254[7];
-extern char lbl_1_data_270[];
-extern char lbl_1_data_279[];
+HuVecF lbl_1_data_190[4] = { { 356.0f, 0.0f, 0.0f }, { 119.0f, 0.0f, 0.0f }, { -119.0f, 0.0f, 0.0f }, { -356.0f, 0.0f, 0.0f } };
+char lbl_1_data_1C0[] = "gun1p_null";
+char lbl_1_data_1CB[] = "gun2p_null";
+char lbl_1_data_1D6[] = "gun3p_null";
+char lbl_1_data_1E1[] = "gun4p_null";
+char *lbl_1_data_1EC[] = { lbl_1_data_1C0, lbl_1_data_1CB, lbl_1_data_1D6, lbl_1_data_1E1 };
+u32 lbl_1_data_1FC[4] = { DATANUM(DATA_m646, 0xE), DATANUM(DATA_m646, 0xF), DATANUM(DATA_m646, 0x10), DATANUM(DATA_m646, 0x11) };
+u32 lbl_1_data_20C[4] = { DATANUM(DATA_m646, 0x16), DATANUM(DATA_m646, 0x17), DATANUM(DATA_m646, 0x18), DATANUM(DATA_m646, 0x19) };
+s8 lbl_1_data_21C[14] = { 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0 };
+s8 lbl_1_data_22A[14] = { 0 };
+s32 lbl_1_data_238[7] = { 1, 0, 0, 0, 0, 1, 1 };
+u32 lbl_1_data_254[7] = { DATANUM(DATA_mariomot, 0x0), DATANUM(DATA_mariomot, 0x6), DATANUM(DATA_mariomot, 0x7), DATANUM(DATA_mario, 0x25), DATANUM(DATA_mario, 0x26),
+    DATANUM(DATA_mario, 0x27), DATANUM(DATA_mariomot, 0x1) };
+char lbl_1_data_270[] = "ske_head";
+char lbl_1_data_279[] = "ske_R_arm1";
 
 void fn_1_1E4(s32 arg0);
 s32 fn_1_2CC(void);
@@ -281,11 +286,11 @@ void fn_1_6158(OMOBJ *obj)
     M646PLAYERWORK *work2 = obj->data;
     M646PLAYERWORK *work = work2;
     HU3D_MODELID mdlId = obj->mdlId[0];
-    HuVecF rot;
-    HuVecF dir;
-    HuVecF pos;
-    Mtx invMtx;
     Mtx rotMtx;
+    Mtx invMtx;
+    HuVecF pos;
+    HuVecF dir;
+    HuVecF rot;
 
     Hu3DModelObjPosGet(mdlId, lbl_1_data_270, &pos);
     VECSubtract(&work2->aimPos, &pos, &dir);
@@ -312,11 +317,11 @@ void fn_1_6308(OMOBJ *obj)
 {
     M646PLAYERWORK *work = obj->data;
     HU3D_MODELID mdlId = obj->mdlId[0];
-    HuVecF rot;
-    HuVecF dir;
-    HuVecF pos;
-    Mtx invMtx;
     Mtx rotMtx;
+    Mtx invMtx;
+    HuVecF pos;
+    HuVecF dir;
+    HuVecF rot;
     float rotX;
     float rotZ;
 
