@@ -345,4 +345,54 @@ s32 fn_1_A0FC(void);
 void fn_1_B3C0(HuVecF *pos, s32 seId);
 int fn_1_B4BC(s32 seNo);
 
+/* Target table (target file; also read by the COM file). */
+typedef struct M646TargetRow_s {
+    /* 0x00 */ char **names;
+    /* 0x04 */ char **colNames;
+    /* 0x08 */ s16 num;
+    /* 0x0C */ s32 score;
+} M646TARGETROW;
+
+typedef struct M646TargetData_s {
+    /* 0x00 */ u32 mdlFile;
+    /* 0x04 */ u32 mdl2File;
+    /* 0x08 */ char *hookName;
+    /* 0x0C */ M646TARGETROW row[5];
+} M646TARGETDATA; /* size 0x5C */
+
+/* .data shared between retail files */
+extern M646TARGETDATA lbl_1_data_1AB4[7]; /* target.c */
+
+/* Part 2 functions */
+void fn_1_6308(OMOBJ *obj);
+void fn_1_6538(OMOBJ *obj, u32 mode);
+void fn_1_6554(OMOBJ *obj);
+void fn_1_6B84(OMOBJ *obj);
+s32 fn_1_6C48(OMOBJ *obj);
+void fn_1_728C(OMOBJ *obj);
+void fn_1_7858(OMOBJ *obj);
+void fn_1_81FC(s16 no, HuVecF *pos);
+void fn_1_8270(OMOBJ *obj);
+void fn_1_8380(OMOBJ *obj, s32 grpNo);
+void fn_1_8800(OMOBJ *obj);
+void fn_1_8914(void);
+void fn_1_89EC(OMOBJ *obj);
+void fn_1_8ACC(OMOBJ *obj);
+void fn_1_8C88(OMOBJ *obj);
+s32 fn_1_8DAC(M646COLLCYL *coll);
+s32 fn_1_8FA4(s32 no);
+s32 fn_1_8FFC(void);
+s32 fn_1_9380(void);
+void fn_1_93E0(OMOBJ *obj);
+void fn_1_9764(OMOBJ *obj);
+void fn_1_9978(OMOBJ *obj);
+void fn_1_99A4(OMOBJ *obj);
+void fn_1_9CD8(OMOBJ *obj);
+void fn_1_9E3C(OMOBJ *obj);
+void fn_1_9F80(OMOBJ *obj);
+void fn_1_A028(OMOBJ *obj);
+void fn_1_A124(void);
+void fn_1_A158(void);
+void mbObjRotGet();
+
 #endif

@@ -1055,7 +1055,15 @@ config.libs = [
     Rel(
         "m646Dll",
         objects={
-            Object(NonMatching, "REL/m646Dll/m646.c"),
+            Object(Matching, "REL/m646Dll/m646.c"),
+            Object(Matching, "REL/m646Dll/ball.c"),
+            Object(NonMatching, "REL/m646Dll/coll.c"),
+            Object(Matching, "REL/m646Dll/stage.c"),
+            Object(Matching, "REL/m646Dll/player.c"),
+            Object(Matching, "REL/m646Dll/target.c"),
+            Object(Matching, "REL/m646Dll/score.c"),
+            Object(Matching, "REL/m646Dll/com.c"),
+            Object(Matching, "REL/m646Dll/sound.c"),
         },
     ),
     Rel(
