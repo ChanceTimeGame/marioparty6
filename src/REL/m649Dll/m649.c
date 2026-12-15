@@ -1025,12 +1025,13 @@ s32 fn_1_2C84(u32 bits)
 
 double fn_1_2D08(M649_FIT *fit, M649_SPHERE *sphere, s32 num, HuVecF *out)
 {
-    HuVecF zero = { 0.0f, 0.0f, 0.0f };
     Mtx view;
     Mtx viewInv;
     HuVecF min;
     HuVecF max;
+    HuVecF zero = { 0.0f, 0.0f, 0.0f };
     HuVecF pos;
+    HuVecF pos2;
     HuVecF center;
     HuVecF dirN;
     M649_SPHERE *p;
@@ -1045,11 +1046,12 @@ double fn_1_2D08(M649_FIT *fit, M649_SPHERE *sphere, s32 num, HuVecF *out)
     double distX;
     double distY;
     double dist;
+    double h;
 
     C_MTXLookAt(view, &zero, &fit->up, &fit->dir);
     PSMTXInverse(view, viewInv);
     aspect = (double)fit->w / (double)fit->h;
-    tanV = tan(fit->fov * 0.5f);
+    tanV = tan(fit->fov / 2.0f);
     scaleX = aspect * (tanV * ((double)(fit->w - fit->marginX * 2) / (double)fit->w));
     scaleY = tanV * ((double)(fit->h - fit->marginY * 2) / (double)fit->h);
     p = sphere;
@@ -1063,22 +1065,23 @@ double fn_1_2D08(M649_FIT *fit, M649_SPHERE *sphere, s32 num, HuVecF *out)
     }
     p = sphere;
     for (i = 0; i < num; i++, p++) {
-        PSMTXMultVecSR(view, &p->pos, &pos);
-        rX = p->radius + scaleX * (pos.z - minZ);
-        rY = p->radius + scaleY * (pos.z - minZ);
-        min.x = (min.x < pos.x - rX) ? min.x : pos.x - rX;
-        min.y = (min.y < pos.y - rY) ? min.y : pos.y - rY;
-        max.x = (max.x > pos.x + rX) ? max.x : pos.x + rX;
-        max.y = (max.y > pos.y + rY) ? max.y : pos.y + rY;
+        PSMTXMultVecSR(view, &p->pos, &pos2);
+        rX = p->radius + scaleX * (pos2.z - minZ);
+        rY = p->radius + scaleY * (pos2.z - minZ);
+        min.x = (min.x < pos2.x - rX) ? min.x : pos2.x - rX;
+        min.y = (min.y < pos2.y - rY) ? min.y : pos2.y - rY;
+        max.x = (max.x > pos2.x + rX) ? max.x : pos2.x + rX;
+        max.y = (max.y > pos2.y + rY) ? max.y : pos2.y + rY;
     }
-    distX = ((max.x - min.x) * 0.5f) / scaleX;
-    distY = ((max.y - min.y) * 0.5f) / scaleY;
+    distX = ((max.x - min.x) / 2.0f) / scaleX;
+    distY = ((max.y - min.y) / 2.0f) / scaleY;
     dist = (distX > distY) ? distX : distY;
     if (distX > distY) {
-        max.y = min.y + (max.x - min.x) * (scaleY / scaleX);
+        h = (max.x - min.x) * (scaleY / scaleX);
+        max.y = min.y + h;
     }
-    center.x = (min.x + max.x) * 0.5f;
-    center.y = (min.y + max.y) * 0.5f;
+    center.x = (min.x + max.x) / 2.0f;
+    center.y = (min.y + max.y) / 2.0f;
     center.z = minZ;
     PSMTXMultVecSR(viewInv, &center, &center);
     PSVECNormalize(&fit->dir, &dirN);
