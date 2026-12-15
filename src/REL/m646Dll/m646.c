@@ -400,14 +400,14 @@ void fn_1_680C(OMOBJ *obj)
     M646TARGET *target = NULL;
     M646COLL *coll = NULL;
     HU3D_MODELID mdlId = obj->mdlId[2];
-    HuVecF pos = { 0.0f, 0.0f, 0.0f };
-    HuVecF dir;
     HuVecF aim;
+    HuVecF dir;
+    HuVecF pos = { 0.0f, 0.0f, 0.0f };
     float range;
     float dist;
 
     target = work->comTarget;
-    if (target != NULL) {
+    if (target) {
         coll = &work->comTarget->coll;
         pos.x = coll->u.hit.pos.x + work->comOfsX;
         pos.y = 50.0f + coll->u.hit.pos.y + work->comOfsY;
@@ -455,7 +455,8 @@ void fn_1_680C(OMOBJ *obj)
     aim.x = work->aimPos.x;
     aim.y = work->aimPos.y;
     aim.z = 120.0f + work->aimPos.z;
-    range = 3.0f + work->comRange;
+    range = 3.0f;
+    range += work->comRange;
     dist = fn_1_2968(aim, pos);
     if (dist < range) {
         work->comMoveF = 0;
@@ -517,10 +518,10 @@ void fn_1_6E20(OMOBJ *obj)
     M646PLAYERWORK *work = NULL;
     s32 i = 0;
     HU3D_MODELID mdlId;
-    HU3D_MODELID gunMdlId;
-    char *hookName;
     s16 charNo;
     s16 no;
+    HU3D_MODELID gunMdlId;
+    char *hookName;
     M646COLL *coll;
 
     work = obj->data;
