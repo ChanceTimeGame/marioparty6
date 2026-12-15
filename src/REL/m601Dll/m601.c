@@ -171,7 +171,7 @@ void fn_1_BC4(int seNo, float x, float y)
 
 void fn_1_D14(MGPLAYER *player)
 {
-    s16 subMode = player->subMode;
+    s32 subMode = player->subMode;
 
     lbl_1_bss_114[0](player);
     if (subMode == 2 && player->subMode == 3) {
@@ -208,6 +208,7 @@ void fn_1_EE4(OMOBJ *obj)
 {
     M601_WORK *work;
     MGPLAYER *player;
+    s32 best;
     float unk94;
     s32 unk90;
     s32 unk8C;
@@ -215,8 +216,21 @@ void fn_1_EE4(OMOBJ *obj)
     s32 unk84;
     s32 i;
     HU3D_MODEL *modelP;
-    M601_WORK *works[4];
+    s32 stkX7;
+    s32 stkY7;
+    s32 stkX;
+    s32 stkY;
+    s32 btn;
+    s32 btnDown;
+    s32 attr;
+    float targetX;
+    float targetZ;
+    float minDist;
+    float dist;
+    float dist7;
+    s32 motNo;
     HuVecF playerPos[4];
+    M601_WORK *works[4];
     HuVecF pos;
 
     work = obj->data;
@@ -261,17 +275,6 @@ void fn_1_EE4(OMOBJ *obj)
             s32 walkWait[4] = { 30, 25, 15, 5 };
             s32 giveUp[4] = { 50, 45, 30, 15 };
             float jumpDist[4] = { 20.0f, 50.0f, 150.0f, 180.0f };
-            s32 stkX;
-            s32 stkY;
-            s32 btn;
-            s32 btnDown;
-            s32 attr;
-            float mag;
-            float targetX;
-            float targetZ;
-            float minDist;
-            s32 best;
-            float dist;
 
             stkX = 0;
             stkY = 0;
@@ -301,11 +304,7 @@ void fn_1_EE4(OMOBJ *obj)
                                                                                 : pos.z;
                         stkX = 5.6f * (targetX - pos.x);
                         stkY = -(s32)(5.6f * (targetZ - pos.z));
-                        mag = fn_1_0(stkX, stkY);
-                        if (mag > 56.0f) {
-                            stkX = 56.0f * (stkX / mag);
-                            stkY = 56.0f * (stkY / mag);
-                        }
+                        fn_1_2DC(&stkX, &stkY, 56.0f);
                         if (attr & 0x10) {
                             work->comJump += work->comJump != 8 || fn_1_0(targetX - pos.x, targetZ - pos.z) < 5.0f;
                             if (work->comJump >= 0 && work->comJump <= 8) {
@@ -361,25 +360,15 @@ void fn_1_EE4(OMOBJ *obj)
     } else if (lbl_1_bss_154 == 7 && lbl_1_data_4 != -1) {
         MgPlayerPadSet(player, 0, 0, HuPadBtnDown[player->padNo] & ~0x100, HuPadBtn[player->padNo] & ~0x100);
         if (lbl_1_bss_0 >= 0) {
-            s32 stkX;
-            s32 stkY;
-            float dist;
-            float mag;
-            s32 state;
-
-            stkX = 0;
-            stkY = 0;
-            dist = (work->unk64 - pos.x) * (work->unk64 - pos.x) + (work->unk68 - pos.z) * (work->unk68 - pos.z);
-            stkX = 5.6f * (work->targetX - pos.x);
-            stkY = -(s32)(5.6f * (work->targetZ - pos.z));
-            mag = fn_1_0(stkX, stkY);
-            if (mag > 56.0f) {
-                stkX = 56.0f * (stkX / mag);
-                stkY = 56.0f * (stkY / mag);
-            }
-            MgPlayerPadSet(player, stkX, stkY, HuPadBtnDown[player->padNo] & ~0x100, HuPadBtn[player->padNo] & ~0x100);
-            state = work->state;
-            work->state = stkX == 0 && stkY == 0 && dist <= 4.0f && pos.y <= 5.0f;
+            stkX7 = 0;
+            stkY7 = 0;
+            dist7 = (work->unk64 - pos.x) * (work->unk64 - pos.x) + (work->unk68 - pos.z) * (work->unk68 - pos.z);
+            stkX7 = 5.6f * (work->targetX - pos.x);
+            stkY7 = -(s32)(5.6f * (work->targetZ - pos.z));
+            fn_1_2DC(&stkX7, &stkY7, 56.0f);
+            MgPlayerPadSet(player, stkX7, stkY7, HuPadBtnDown[player->padNo] & ~0x100, HuPadBtn[player->padNo] & ~0x100);
+            i = work->state;
+            work->state = stkX7 == 0 && stkY7 == 0 && dist7 <= 4.0f && pos.y <= 5.0f;
         }
     } else {
         MgPlayerPadSet(player, 0, 0, HuPadBtnDown[player->padNo] & ~0x100, HuPadBtn[player->padNo] & ~0x100);
@@ -389,7 +378,6 @@ void fn_1_EE4(OMOBJ *obj)
             player->actor->rotY = 0.0f;
         }
         if (lbl_1_bss_154 == 8) {
-            s32 motNo;
             work->state = 2;
             player->actor->rotY = 0.0f;
             motNo = work->unk54 < 0 || lbl_1_data_4 == 4;
@@ -419,20 +407,18 @@ float fn_1_2878(float t, float accel, float flat, float decel)
 void fn_1_2A3C(OMOBJ *obj)
 {
     s32 i;
-    s32 time;
     s32 j;
     s32 level;
-    s32 try;
+    MGPLAYER *player;
     s32 r;
     s32 g;
     s32 b;
     float t;
+    float t2;
     float cx;
     float cz;
     float dist;
-    MGPLAYER *player;
     M601_WORK *works[4];
-    HuVecF pos;
 
     for (i = 0; i < 4; i++) {
         works[i] = lbl_1_bss_16C[i]->data;
@@ -442,42 +428,40 @@ void fn_1_2A3C(OMOBJ *obj)
     lbl_1_data_C++;
     if (lbl_1_bss_154 <= 3 || (lbl_1_bss_154 >= 8 && lbl_1_bss_C == 0 && lbl_1_bss_154 < 11)) {
         for (i = 0; i < 16; i++) {
-            time = 0;
-            if ((lbl_1_bss_154 == 2 && lbl_1_bss_0 > 105) || (lbl_1_bss_154 == 3 && lbl_1_bss_0 > 45)) {
-                if (lbl_1_bss_20 % 60 == 0) {
-                    if (lbl_1_bss_20 % 120 / 60 == (i == 5 || i == 6 || i == 9 || i == 10)) {
-                        time = 60;
-                    }
+            j = 0;
+            if ((lbl_1_bss_154 == 2 && lbl_1_bss_0 > 105) || (lbl_1_bss_154 == 3 && lbl_1_bss_0 <= 45)) {
+                if (lbl_1_bss_20 % 60 == 0 && lbl_1_bss_20 % 120 / 60 == (i == 5 || i == 6 || i == 9 || i == 10)) {
+                    j = 60;
                 }
             } else if (lbl_1_bss_154 <= 3) {
                 lbl_1_bss_244[i].idle = 0;
             } else if (lbl_1_bss_4[0] == 1) {
-                if (lbl_1_bss_20 % 60 == 0 && lbl_1_bss_20 % 120 / 60 == (i + (i % 8 >= 2) + (i % 8 >= 6) + (i >= 8)) % 2) {
-                    time = 60;
+                if (lbl_1_bss_20 % 60 == 0 && lbl_1_bss_20 % 120 / 60 == (i + (i >= 8) + (i % 8 >= 6) + (i % 8 >= 2)) % 2) {
+                    j = 60;
                 }
             } else if (lbl_1_bss_4[0] == 2) {
-                time = (i < 8) ? i : 15 - i;
-                time = (time >= 4) ? 11 - time : time;
-                if (lbl_1_bss_20 % 30 == 0 && time == lbl_1_bss_20 % 270 / 30) {
-                    time = 30;
+                j = (i < 8) ? i : 15 - i;
+                j = (j >= 4) ? 11 - j : j;
+                if (lbl_1_bss_20 % 30 == 0 && j == lbl_1_bss_20 % 270 / 30) {
+                    j = 30;
                 } else {
-                    time = 0;
+                    j = 0;
                 }
             } else if (lbl_1_bss_4[0] == 3) {
                 if (rand8() == 0 && lbl_1_bss_14 < 4) {
-                    time = 60;
+                    j = 60;
                 }
             } else if (lbl_1_data_4 != 4 && lbl_1_bss_4[0] == 4) {
-                time = 1;
+                j = 1;
             }
-            if (time > 0) {
+            if (j > 0) {
                 if (lbl_1_bss_244[i].state == 3) {
                     lbl_1_bss_1C--;
                 }
                 if (lbl_1_bss_244[i].state == 1 || lbl_1_bss_244[i].state == 2) {
                     lbl_1_bss_14--;
                 }
-                lbl_1_bss_244[i].time = lbl_1_bss_244[i].maxTime = time + 1;
+                lbl_1_bss_244[i].time = lbl_1_bss_244[i].maxTime = j + 1;
                 lbl_1_bss_244[i].state = 1;
                 lbl_1_bss_244[i].hit = 0;
                 if (lbl_1_data_4 != 4 && lbl_1_bss_4[0] == 4) {
@@ -499,8 +483,8 @@ void fn_1_2A3C(OMOBJ *obj)
         level = 2 - (u32)MgSeqTimerValueGet() / 60 / 10;
         level = (level < 0) ? 0 : ((level > 2) ? 2 : level);
         if (lbl_1_bss_14 < level + 4) {
+            s32 try = 0;
             s32 corner[4] = { 0, 2, 10, 8 };
-            try = 0;
             if (lbl_1_bss_24 == 0) {
                 lbl_1_bss_24++;
                 lbl_1_bss_110 = rand8() % 4;
@@ -546,6 +530,7 @@ void fn_1_2A3C(OMOBJ *obj)
     for (j = 0; j < 4; j++) {
         player = lbl_1_bss_158[j];
         if (player->work[2]) {
+            HuVecF pos;
             MgActorPosGet(player->actor, &pos);
             player->work[2] = 0;
             for (i = 0; i < 16; i++) {
@@ -611,13 +596,13 @@ void fn_1_2A3C(OMOBJ *obj)
                 b = 192.0 * (0.5 - 0.5 * t / 0.25);
             }
         } else if (lbl_1_bss_244[i].state == 2) {
-            t = (float)lbl_1_bss_244[i].time / lbl_1_bss_244[i].maxTime;
+            t2 = (float)lbl_1_bss_244[i].time / lbl_1_bss_244[i].maxTime;
             Hu3DMotionTimeSet(obj->mdlId[i + 0x3A], 0.0f);
             Hu3DMotionTimeSet(obj->mdlId[i + 0x4A], (1.0f - (float)lbl_1_bss_244[i].time / lbl_1_bss_244[i].maxTime) * Hu3DMotionMaxTimeGet(obj->mdlId[i + 0x4A]));
             lbl_1_bss_244[i].time -= lbl_1_bss_244[i].time > 0;
-            r = 192.0 * (t * (((i + i / 4) % 2) ? 0.8 : 1.0));
-            g = 192.0 * (t * (((i + i / 4) % 2) ? 0.8 : 0.1));
-            b = 192.0 * (0.25 * t);
+            r = 192.0 * (t2 * (((i + i / 4) % 2) ? 0.8 : 1.0));
+            g = 192.0 * (t2 * (((i + i / 4) % 2) ? 0.8 : 0.1));
+            b = 192.0 * (0.25 * t2);
         }
         for (j = 0; j < 4; j++) {
             cx = (lbl_1_bss_16C[j]->trans.x < lbl_1_bss_244[i].x - lbl_1_bss_244[i].size * 0.25f)
