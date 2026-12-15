@@ -1273,8 +1273,6 @@ s32 fn_1_3AE8(u32 bits, s32 seNo, HuVecF *pos)
     s32 seId;
     s32 i;
     u32 bit;
-    s32 pan;
-    s32 vol;
 
     seId = -1;
     for (i = 0, bit = 1; i < 16; i++, bit <<= 1) {
@@ -1295,7 +1293,6 @@ s32 fn_1_3FBC(u32 bits, s32 seNo, HuVecF *pos)
     s32 seId;
     s32 i;
     u32 bit;
-    s32 pan;
 
     seId = -1;
     for (i = 0, bit = 1; i < 16; i++, bit <<= 1) {
