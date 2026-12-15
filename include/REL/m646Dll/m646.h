@@ -4,6 +4,7 @@
 #include "game/audio.h"
 #include "game/charman.h"
 #include "game/data.h"
+#include "game/esprite.h"
 #include "game/flag.h"
 #include "game/frand.h"
 #include "game/gamemes.h"
@@ -11,11 +12,14 @@
 #include "game/hsfex.h"
 #include "game/hu3d.h"
 #include "game/memory.h"
+#include "game/mgscore.h"
 #include "game/object.h"
 #include "game/pad.h"
 #include "game/process.h"
 #include "game/seqman.h"
+#include "game/sprite.h"
 #include "game/wipe.h"
+#include "humath.h"
 #include "string.h"
 #include "dolphin.h"
 
@@ -139,11 +143,16 @@ typedef struct M646BallWork_s {
     u8 unk90[0x64]; /* 0x90 */
 } M646BALLWORK; /* size 0xF4 */
 
-/* Player sub-record (M646PLAYERWORK.unkC0). */
-typedef struct M646PlayerSub_s {
-    u8 unk0[0xAC]; /* 0x00 */
-    s32 unkAC; /* 0xAC */
-} M646PLAYERSUB;
+/* One target (M646STAGEPART.target). */
+typedef struct M646Target_s {
+    s16 parentMdlId; /* 0x00 */
+    s16 mdlId; /* 0x02 */
+    s16 motId; /* 0x04 */
+    s16 hitCnt; /* 0x06 */
+    M646COLLCYL coll; /* 0x08 */
+    s32 lockF; /* 0xAC a COM player is aiming at it */
+    HuVecF pos; /* 0xB0 position when hit */
+} M646TARGET; /* size 0xBC */
 
 /* Player object work (lbl_1_bss_70[player]->data). */
 typedef struct M646PlayerWork_s {
@@ -151,24 +160,41 @@ typedef struct M646PlayerWork_s {
     s16 charNo; /* 0x02 */
     s16 motNo; /* 0x04 */
     s16 motId[7]; /* 0x06 */
-    HuVecF target; /* 0x14 aim point */
-    u8 unk20[0x1C]; /* 0x20 */
+    HuVecF target; /* 0x14 aim point (collision position) */
+    HuVecF vel; /* 0x20 */
+    HuVecF rot; /* 0x2C */
+    u32 mode; /* 0x38 */
     s32 winF; /* 0x3C */
     s32 rotF; /* 0x40 turning round (fn_1_5694) */
     float rotStart; /* 0x44 */
     float rotTime; /* 0x48 */
-    u8 unk4C[0x4]; /* 0x4C */
+    float headRot; /* 0x4C */
     HuVecF pos; /* 0x50 cursor position */
     HuVecF shotVel; /* 0x5C */
     HuVecF shotPos; /* 0x68 gun muzzle */
-    u8 unk74[0x3C]; /* 0x74 */
+    HuVecF gunPos; /* 0x74 */
+    HuVecF gunRot; /* 0x80 */
+    float gunTime; /* 0x8C */
+    float gunMaxTime; /* 0x90 */
+    u8 unk94[0xC]; /* 0x94 */
+    s16 padNo; /* 0xA0 */
+    float stkX; /* 0xA4 */
+    float stkY; /* 0xA8 */
+    u32 btnDown; /* 0xAC */
     s32 type; /* 0xB0 GwPlayerConf type (0 = player) */
     s16 comDif; /* 0xB4 */
-    s16 unkB6; /* 0xB6 */
-    s32 unkB8; /* 0xB8 */
-    s32 unkBC; /* 0xBC */
-    M646PLAYERSUB *unkC0; /* 0xC0 */
-    u8 unkC4[0xBC]; /* 0xC4 */
+    s32 comAimF; /* 0xB8 */
+    s32 comMoveF; /* 0xBC */
+    M646TARGET *comTarget; /* 0xC0 */
+    float comRange; /* 0xC4 */
+    float comOfsX; /* 0xC8 */
+    float comOfsY; /* 0xCC */
+    s16 comWait; /* 0xD0 */
+    s16 comShotNum; /* 0xD2 */
+    float comX; /* 0xD4 */
+    float comY; /* 0xD8 */
+    M646COLL coll; /* 0xDC */
+    u8 unk11C[0x64]; /* 0x11C */
 } M646PLAYERWORK; /* size 0x180 */
 
 /* Field object work (lbl_1_bss_68->data). */
@@ -180,18 +206,24 @@ typedef struct M646FieldWork_s {
     HuVecF shadowUp; /* 0x350 */
 } M646FIELDWORK; /* size 0x35C */
 
-/* One target lane of the stage (M646STAGEWORK.part). */
+/* One target board of the stage (M646STAGEWORK.part). */
 typedef struct M646StagePart_s {
-    u8 unk0[0x2C28]; /* 0x0000 */
+    s16 mdlId; /* 0x0000 */
+    s16 mdlId2; /* 0x0002 */
+    s16 parentMdlId; /* 0x0004 */
+    u32 type; /* 0x0008 lbl_1_data_1AB4 index */
+    M646TARGET target[5][12]; /* 0x000C */
+    s16 num[5]; /* 0x2C1C */
     M646COLLOBJ coll; /* 0x2C28 */
     u8 unk2C68[0x64]; /* 0x2C68 */
 } M646STAGEPART; /* size 0x2CCC */
 
 /* Stage object work (lbl_1_bss_80->data). */
 typedef struct M646StageWork_s {
-    u8 unk0[0x1C]; /* 0x00 */
+    s32 unk0; /* 0x00 */
+    u32 type[6]; /* 0x04 */
     M646STAGEPART part[6]; /* 0x1C */
-} M646STAGEWORK;
+} M646STAGEWORK; /* size 0x10CE4 */
 
 extern M646WORK lbl_1_bss_0;
 extern M646WORK *lbl_1_data_0;
@@ -294,7 +326,7 @@ void fn_1_5C98(OMOBJ *obj);
 void fn_1_5DAC(OMOBJ *obj);
 void fn_1_5F80(OMOBJ *obj);
 
-/* part 2 (called from part 1) */
+/* part 2 (called from part 1); definitions checked */
 void fn_1_6158(OMOBJ *obj);
 void fn_1_6658(OMOBJ *obj);
 void fn_1_680C(OMOBJ *obj);
@@ -305,12 +337,12 @@ void fn_1_8E78(OMOBJMAN *objman);
 void fn_1_8F04(s32 playerNo, s32 score);
 void fn_1_8F5C(s32 playerNo);
 u16 fn_1_8FD4(void);
-void fn_1_9024(void);
+s32 fn_1_9024(void);
 void fn_1_9118(void);
 void fn_1_98E0(OMOBJMAN *objman);
 s32 fn_1_A0D4(void);
 s32 fn_1_A0FC(void);
 void fn_1_B3C0(HuVecF *pos, s32 seId);
-void fn_1_B4BC(s32 seId);
+int fn_1_B4BC(s32 seNo);
 
 #endif
