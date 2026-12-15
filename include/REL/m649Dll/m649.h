@@ -173,13 +173,14 @@ typedef struct M649Player_s {
     s32 playerNo; /* 0xE4 */
     s32 charNo; /* 0xE8 */
     s32 unkEC; /* 0xEC */
-    u8 unkF0[8]; /* 0xF0 */
+    s32 unkF0; /* 0xF0 */
+    s32 unkF4; /* 0xF4: frame counter (fn_1_5E04) */
     s32 unkF8; /* 0xF8 */
 } M649_PLAYER;
 
 /* lbl_1_data_E0 (part 2) (size 0xC) */
 typedef struct M649DataE0_s {
-    s16 no; /* 0x00 */
+    u16 no; /* 0x00: lhz in fn_1_6068 */
     s16 unk2; /* 0x02 */
     float unk4; /* 0x04 */
     u32 unk8; /* 0x08 */
