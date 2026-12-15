@@ -5,3 +5,13 @@ Sections:
 	.rodata     type:rodata align:8
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/m601Dll/m601.c:
+	.text       start:0x00000000 end:0x0000A44C
+	.rodata     start:0x00000000 end:0x00000490
+	.data       start:0x00000000 end:0x000001F0
+	.bss        start:0x00000000 end:0x00000444
+
+REL/runtime.c:
+	.text       start:0x0000A44C end:0x0000AE90
+	.rodata     start:0x00000490 end:0x000004A8

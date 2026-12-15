@@ -1047,6 +1047,42 @@ config.libs = [
         },
     ),
     Rel(
+        "m601Dll",
+        objects={
+            Object(NonMatching, "REL/m601Dll/m601.c"),
+        },
+    ),
+    Rel(
+        "m646Dll",
+        objects={
+            Object(NonMatching, "REL/m646Dll/m646.c"),
+        },
+    ),
+    Rel(
+        "m649Dll",
+        objects={
+            Object(NonMatching, "REL/m649Dll/m649.c"),
+        },
+    ),
+    Rel(
+        "m656DLL",
+        objects={
+            Object(NonMatching, "REL/m656DLL/m656.c"),
+        },
+    ),
+    Rel(
+        "sequencedll",
+        objects={
+            Object(NonMatching, "REL/sequencedll/sequence.c"),
+        },
+    ),
+    Rel(
+        "actmanDLL",
+        objects={
+            Object(NonMatching, "REL/actmanDLL/actman.c"),
+        },
+    ),
+    Rel(
         "mdbankdll",
         objects={
             Object(NonMatching, "REL/mdbankdll/mdbank.c"),
