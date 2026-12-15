@@ -148,9 +148,37 @@ typedef struct M646PlayerSub_s {
 /* Player object work (lbl_1_bss_70[player]->data). */
 typedef struct M646PlayerWork_s {
     s16 playerNo; /* 0x00 */
-    u8 unk2[0xBE]; /* 0x02 */
+    s16 charNo; /* 0x02 */
+    s16 motNo; /* 0x04 */
+    s16 motId[7]; /* 0x06 */
+    HuVecF target; /* 0x14 aim point */
+    u8 unk20[0x1C]; /* 0x20 */
+    s32 winF; /* 0x3C */
+    s32 rotF; /* 0x40 turning round (fn_1_5694) */
+    float rotStart; /* 0x44 */
+    float rotTime; /* 0x48 */
+    u8 unk4C[0x4]; /* 0x4C */
+    HuVecF pos; /* 0x50 cursor position */
+    HuVecF shotVel; /* 0x5C */
+    HuVecF shotPos; /* 0x68 gun muzzle */
+    u8 unk74[0x3C]; /* 0x74 */
+    s32 type; /* 0xB0 GwPlayerConf type (0 = player) */
+    s16 comDif; /* 0xB4 */
+    s16 unkB6; /* 0xB6 */
+    s32 unkB8; /* 0xB8 */
+    s32 unkBC; /* 0xBC */
     M646PLAYERSUB *unkC0; /* 0xC0 */
-} M646PLAYERWORK;
+    u8 unkC4[0xBC]; /* 0xC4 */
+} M646PLAYERWORK; /* size 0x180 */
+
+/* Field object work (lbl_1_bss_68->data). */
+typedef struct M646FieldWork_s {
+    u8 unk0[0x334]; /* 0x000 */
+    s16 mode; /* 0x334 */
+    HuVecF shadowPos; /* 0x338 */
+    HuVecF shadowTarget; /* 0x344 */
+    HuVecF shadowUp; /* 0x350 */
+} M646FIELDWORK; /* size 0x35C */
 
 /* One target lane of the stage (M646STAGEWORK.part). */
 typedef struct M646StagePart_s {
@@ -215,7 +243,7 @@ void fn_1_1630(OMOBJ *obj);
 void fn_1_1B08(OMOBJ *obj);
 void fn_1_1F24(OMOBJ *obj);
 s32 fn_1_1F80(M646COLL *self, M646COLL *other);
-OMOBJ *fn_1_23D0(HuVecF *pos, HuVecF *vel, OMOBJ *owner);
+OMOBJ *fn_1_23D0(); /* old-style: callers pass (HuVecF pos, double, HuVecF vel, OMOBJ *owner) */
 float fn_1_2594(HuVecF *a, HuVecF *b);
 float fn_1_25C4(HuVecF *a, HuVecF *n, HuVecF *b);
 void fn_1_263C(HuVecF *p0, HuVecF *p1, HuVecF *n, HuVecF *q, HuVecF *out);
@@ -242,14 +270,35 @@ s32 fn_1_48A4(M646COLLOBJ *b, HuVecF *pos);
 void fn_1_48DC(M646COLLCYL *b, HSF_OBJECT *objs, s16 mdlId, char *name);
 void fn_1_4DD0(M646COLLCYL *b);
 void fn_1_4E28(OMOBJMAN *objman);
+void fn_1_4ED0(void);
+void fn_1_4ED4(OMOBJ *obj);
+void fn_1_51D0(void);
+void fn_1_521C(void);
+void fn_1_5268(void);
+void fn_1_52B4(OMOBJ *obj);
+void fn_1_52F0(OMOBJ *obj);
 void fn_1_543C(OMOBJMAN *objman);
+void fn_1_5540(void);
 void fn_1_5564(s16 playerNo, s32 flag);
+void fn_1_55A0(void);
+void fn_1_5634(OMOBJ *obj);
+s32 fn_1_5694(OMOBJ *obj);
+BOOL fn_1_57DC(s16 playerNo);
+void fn_1_5850(s16 playerNo);
+void fn_1_589C(s16 playerNo);
 void fn_1_5964(s16 playerNo, s32 flag);
+void fn_1_59E0(s16 playerNo, HuVecF *pos);
+void fn_1_5A64(OMOBJ *obj, s16 motNo);
+void fn_1_5BD4(OMOBJ *obj);
+void fn_1_5C98(OMOBJ *obj);
+void fn_1_5DAC(OMOBJ *obj);
+void fn_1_5F80(OMOBJ *obj);
 
 /* part 2 (called from part 1) */
 void fn_1_6158(OMOBJ *obj);
 void fn_1_6658(OMOBJ *obj);
 void fn_1_680C(OMOBJ *obj);
+void fn_1_6E20(OMOBJ *obj);
 void fn_1_8158(OMOBJMAN *objman);
 void fn_1_8980(void);
 void fn_1_8E78(OMOBJMAN *objman);

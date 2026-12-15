@@ -614,7 +614,11 @@ s32 fn_1_1F80(M646COLL *self, M646COLL *other)
     return 1;
 }
 
-OMOBJ *fn_1_23D0(HuVecF *pos, HuVecF *vel, OMOBJ *owner)
+/* retail: defined old-style, so every caller passes (HuVecF pos, 0.3, HuVecF vel, OMOBJ *owner) unchecked */
+OMOBJ *fn_1_23D0(pos, vel, owner)
+HuVecF *pos;
+HuVecF *vel;
+OMOBJ *owner;
 {
     OMOBJ *ownerObj = owner;
     M646PLAYERWORK *player = ownerObj->data;
@@ -1353,6 +1357,358 @@ void fn_1_4DD0(M646COLLCYL *b)
     b->xf.pos.x = pos.x;
     b->xf.pos.y = pos.y;
     b->xf.pos.z = pos.z;
+}
+
+void fn_1_4E28(OMOBJMAN *objman)
+{
+    OMOBJ *obj;
+    M646FIELDWORK *work;
+
+    obj = omAddObjEx(objman, 30, 6, 2, -1, fn_1_52B4);
+    lbl_1_bss_68 = obj;
+    obj->stat |= OM_STAT_MODELPAUSE;
+    work = obj->data = HuMemDirectMallocNum(HEAP_HEAP, sizeof(M646FIELDWORK), HU_MEMNUM_OVL);
+    memset(work, 0, sizeof(M646FIELDWORK));
+    fn_1_8158(objman);
+}
+
+void fn_1_4ED0(void) { }
+
+void fn_1_4ED4(OMOBJ *obj)
+{
+    M646FIELDWORK *work = obj->data;
+    HU3D_MODELID mdlId;
+    HU3D_MOTIONID motId;
+
+    mdlId = obj->mdlId[0] = Hu3DModelCreateData(DATANUM(DATA_m646, 0x06));
+    Hu3DModelLayerSet(mdlId, 1);
+    mdlId = obj->mdlId[5] = Hu3DModelCreateData(DATANUM(DATA_m646, 0x09));
+    Hu3DModelLayerSet(mdlId, 6);
+    mdlId = obj->mdlId[1] = Hu3DModelCreateData(DATANUM(DATA_m646, 0x08));
+    Hu3DModelLayerSet(mdlId, 6);
+    work->shadowPos.x = 0.0f;
+    work->shadowPos.y = 10000.0f;
+    work->shadowPos.z = 0.0f;
+    work->shadowUp.x = 0.0f;
+    work->shadowUp.y = 0.0f;
+    work->shadowUp.z = 1.0f;
+    work->shadowTarget.x = 0.0f;
+    work->shadowTarget.y = -100.0f;
+    work->shadowTarget.z = 0.0f;
+    Hu3DShadowCreate(30.0f, 1.0f, 13000.0f);
+    Hu3DShadowPosSet(&work->shadowPos, &work->shadowUp, &work->shadowTarget);
+    Hu3DShadowColSet(50, 50, 50);
+    Hu3DShadowSizeSet(192);
+    Hu3DShadowTPLvlSet(0.7f);
+    Hu3DShadowColSet(50, 50, 50);
+    Hu3DShadowSizeSet(240);
+    Hu3DModelShadowMapSet(mdlId);
+    mdlId = obj->mdlId[2] = Hu3DModelCreateData(DATANUM(DATA_m646, 0x02));
+    motId = obj->mtnId[0] = Hu3DJointMotion(mdlId, HuDataSelHeapReadNum(lbl_1_data_140.dataNum[0], HU_MEMNUM_OVL, HEAP_MODEL));
+    Hu3DMotionSet(mdlId, motId);
+    Hu3DMotionSpeedSet(mdlId, 0.0f);
+    Hu3DModelLayerSet(mdlId, 1);
+    mdlId = obj->mdlId[3] = Hu3DModelCreateData(DATANUM(DATA_m646, 0x04));
+    motId = obj->mtnId[1] = Hu3DJointMotion(mdlId, HuDataSelHeapReadNum(lbl_1_data_140.dataNum[1], HU_MEMNUM_OVL, HEAP_MODEL));
+    Hu3DMotionSet(mdlId, motId);
+    Hu3DMotionSpeedSet(mdlId, 0.0f);
+    Hu3DModelLayerSet(mdlId, 1);
+    Hu3DZClearLayerSet(1);
+    Hu3DBGColorSet(178, 178, 178);
+}
+
+void fn_1_51D0(void)
+{
+    HU3D_MODELID mdlId = lbl_1_bss_68->mdlId[2];
+
+    Hu3DMotionSpeedSet(mdlId, 1.0f);
+}
+
+void fn_1_521C(void)
+{
+    HU3D_MODELID mdlId = lbl_1_bss_68->mdlId[3];
+
+    Hu3DMotionSpeedSet(mdlId, 1.0f);
+}
+
+void fn_1_5268(void)
+{
+    HU3D_MODELID mdlId = lbl_1_bss_68->mdlId[3];
+
+    Hu3DMotionSpeedSet(mdlId, 0.0f);
+}
+
+void fn_1_52B4(OMOBJ *obj)
+{
+    fn_1_4ED4(obj);
+    obj->objFunc = fn_1_52F0;
+}
+
+void fn_1_52F0(OMOBJ *obj)
+{
+    M646FIELDWORK *work = obj->data;
+    HU3D_MODELID mdlId;
+
+    switch (work->mode) {
+        case 0:
+            fn_1_51D0();
+            work->mode++;
+            break;
+        case 1:
+            mdlId = obj->mdlId[2];
+            if (Hu3DMotionTimeGet(mdlId) == 30.0f) {
+                fn_1_B4BC(0x7C7);
+            }
+            if (Hu3DMotionEndCheck(mdlId)) {
+                work->mode++;
+            }
+            break;
+        case 2:
+            if (MgSeqModeGet() == 3) {
+                fn_1_8980();
+                fn_1_521C();
+                work->mode++;
+            }
+            break;
+        case 3:
+            if (MgSeqModeGet() == 6) {
+                fn_1_B4BC(0x7C6);
+                work->mode++;
+            }
+            break;
+    }
+}
+
+void fn_1_543C(OMOBJMAN *objman)
+{
+    OMOBJ *obj = NULL;
+    M646PLAYERWORK *work = NULL;
+    s32 i = 0;
+
+    for (i = 0; i < 4; i++) {
+        obj = lbl_1_bss_70[i] = omAddObjEx(objman, 110, 3, 7, -1, fn_1_6E20);
+        work = HuMemDirectMallocNum(HEAP_HEAP, sizeof(M646PLAYERWORK), HU_MEMNUM_OVL);
+        obj->data = work;
+        memset(work, 0, sizeof(M646PLAYERWORK));
+        work->playerNo = i;
+        work->type = GwPlayerConf[i].type;
+        work->comDif = -1;
+        if (work->type != 0) {
+            work->comDif = GwPlayerConf[i].comDif;
+        }
+    }
+}
+
+void fn_1_5540(void)
+{
+    CharModelKill(-1);
+}
+
+void fn_1_5564(s16 playerNo, s32 flag)
+{
+    OMOBJ *obj = lbl_1_bss_70[playerNo];
+    M646PLAYERWORK *work = obj->data;
+
+    work->winF = flag;
+}
+
+void fn_1_55A0(void)
+{
+    OMOBJ *obj = NULL;
+    M646PLAYERWORK *work = NULL;
+    s32 i = 0;
+    s32 motNo;
+
+    for (i = 0; i < 4; i++) {
+        obj = lbl_1_bss_70[i];
+        work = obj->data;
+        motNo = 2;
+        if (work->winF) {
+            motNo = 1;
+        }
+        fn_1_5A64(obj, motNo);
+    }
+}
+
+void fn_1_5634(OMOBJ *obj)
+{
+    M646PLAYERWORK *work = obj->data;
+
+    work->rotF = 1;
+    work->rotStart = obj->rot.y;
+    work->rotTime = 0.0f;
+    fn_1_5A64(obj, 6);
+}
+
+s32 fn_1_5694(OMOBJ *obj)
+{
+    M646PLAYERWORK *work = obj->data;
+    float start = work->rotStart;
+    float rotY;
+
+    if (work->rotF) {
+        if (work->rotTime > 30.0f) {
+            work->rotTime = 30.0f;
+            work->rotF = 0;
+        }
+        if (work->rotStart < 0.0f) {
+            rotY = start + (-180.0f - start) * (work->rotTime / 30.0f);
+        }
+        else {
+            rotY = start + (180.0f - start) * (work->rotTime / 30.0f);
+        }
+        omSetRot(obj, 0.0f, rotY, 0.0f);
+        work->rotTime += 1.0f;
+    }
+    return work->rotF;
+}
+
+BOOL fn_1_57DC(s16 playerNo)
+{
+    OMOBJ *obj = lbl_1_bss_70[playerNo];
+    M646PLAYERWORK *work = obj->data;
+    HU3D_MODELID mdlId = obj->mdlId[0];
+
+    if (Hu3DMotionEndCheck(mdlId)) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+void fn_1_5850(s16 playerNo)
+{
+    OMOBJ *obj = lbl_1_bss_70[playerNo];
+
+    fn_1_5A64(obj, 3);
+}
+
+#pragma push
+#pragma dont_inline on
+/* retail: fn_1_23D0 lives in another file, so it is called, not inlined */
+void fn_1_589C(s16 playerNo)
+{
+    OMOBJ *obj = lbl_1_bss_70[playerNo];
+    M646PLAYERWORK *work = obj->data;
+
+    fn_1_5A64(obj, 4);
+    fn_1_23D0(work->shotPos, 0.3, work->shotVel, obj);
+    fn_1_B3C0(&work->shotPos, 0x7C1);
+}
+#pragma pop
+
+void fn_1_5964(s16 playerNo, s32 flag)
+{
+    OMOBJ *obj = lbl_1_bss_70[playerNo];
+    HU3D_MODELID mdlId = obj->mdlId[2];
+
+    if (flag) {
+        Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+    }
+    else {
+        Hu3DModelAttrSet(mdlId, HU3D_ATTR_DISPOFF);
+    }
+}
+
+void fn_1_59E0(s16 playerNo, HuVecF *pos)
+{
+    OMOBJ *obj = lbl_1_bss_70[playerNo];
+    M646PLAYERWORK *work = obj->data;
+    HU3D_MODELID mdlId = obj->mdlId[2];
+
+    work->pos.x = pos->x;
+    work->pos.y = pos->y;
+    Hu3DModelPosSetV(mdlId, &work->pos);
+}
+
+void fn_1_5A64(OMOBJ *obj, s16 motNo)
+{
+    M646PLAYERWORK *work = obj->data;
+    s16 charNo = work->charNo;
+    HU3D_MODELID mdlId = obj->mdlId[0];
+    u32 attr = HU3D_MOTATTR_NONE;
+
+    if (lbl_1_data_238[motNo]) {
+        attr = HU3D_MOTATTR_LOOP;
+    }
+    if (work->motNo != motNo) {
+        CharMotionShiftSet(charNo, work->motId[motNo], 0.0f, 16.0f, attr);
+    }
+    else {
+        CharMotionSet(charNo, work->motId[motNo]);
+    }
+    switch (motNo) {
+        case 0:
+            Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
+            break;
+        case 5:
+            Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
+            break;
+        case 3:
+            Hu3DModelAttrReset(mdlId, HU3D_MOTATTR_LOOP);
+            break;
+        case 6:
+            Hu3DModelAttrReset(mdlId, HU3D_MOTATTR_LOOP);
+            break;
+        default:
+            Hu3DModelAttrReset(mdlId, HU3D_MOTATTR_LOOP);
+            break;
+    }
+    work->motNo = motNo;
+}
+
+void fn_1_5BD4(OMOBJ *obj)
+{
+    M646PLAYERWORK *work = obj->data;
+    HuVecF dir;
+    float rotY;
+
+    PSVECSubtract(&work->pos, &work->target, &dir);
+    PSVECNormalize(&dir, &dir);
+    rotY = 90.0 - 180.0 * (atan2(dir.z, dir.x) / M_PI);
+    omSetRot(obj, 0.0f, rotY, 0.0f);
+}
+
+void fn_1_5C98(OMOBJ *obj)
+{
+    M646PLAYERWORK *work = obj->data;
+    HU3D_MODELID mdlId = obj->mdlId[0];
+    HuVecF dir;
+    HuVecF pos;
+
+    Hu3DModelObjPosGet(mdlId, lbl_1_data_1EC[work->playerNo], &pos);
+    dir.x = work->pos.x - pos.x;
+    dir.y = work->pos.y - pos.y;
+    dir.z = (120.0f + work->pos.z) - pos.z;
+    PSVECNormalize(&dir, &dir);
+    work->shotPos = pos;
+    work->shotVel.x = 40.0f * dir.x;
+    work->shotVel.y = 40.0f * dir.y;
+    work->shotVel.z = 40.0f * dir.z;
+}
+
+void fn_1_5DAC(OMOBJ *obj)
+{
+    M646PLAYERWORK *work = obj->data;
+
+    if (MgSeqModeGet() == 5) {
+        fn_1_6658(obj);
+    }
+    fn_1_5BD4(obj);
+    fn_1_5C98(obj);
+    fn_1_6158(obj);
+}
+
+void fn_1_5F80(OMOBJ *obj)
+{
+    M646PLAYERWORK *work = obj->data;
+    HU3D_MODELID mdlId = obj->mdlId[0];
+
+    if (work->unkB8 && work->unkBC) {
+        fn_1_680C(obj);
+    }
+    fn_1_5BD4(obj);
+    fn_1_5C98(obj);
+    fn_1_6158(obj);
 }
 
 /* @@PART2@@ */
