@@ -7,7 +7,7 @@ by hand.
 *bytes*: size of the original function. Functions at 0% either have no C yet or have C whose
 shape differs from the original (functions merged or split, wrong inlining).
 
-**Summary:** 7,108 functions short of 100%: 63 at 95% or better, 46 at 80-95%, 30 below 80%, 6,969 at 0%; in 256 units.
+**Summary:** 7,551 functions short of 100%: 65 at 95% or better, 48 at 80-95%, 33 below 80%, 7,405 at 0%; in 265 units.
 
 ## Started, not matching yet
 
@@ -50,6 +50,7 @@ order or one wrong type.
 | 97.71% | `DiceObjEffCreate` | `main/board/dice` | 872 |
 | 97.63% | `CapSelect` | `main/board/capselect` | 4,720 |
 | 97.61% | `WipeImageDraw` | `main/board/wipe` | 1,676 |
+| 97.55% | `fn_1_88FC` | `m649Dll/REL/m649Dll/object` | 816 |
 | 97.48% | `MdPartyTeamConfirm` | `mdpartydll/REL/mdpartydll/mdparty` | 3,016 |
 | 97.37% | `fn_1_5898` | `m667dll/REL/m667dll/m667` | 608 |
 | 97.24% | `fn_1_24D4` | `m644dll/REL/m644dll/player` | 1,016 |
@@ -66,6 +67,7 @@ order or one wrong type.
 | 96.41% | `MdPartyPlayerNumSelExec` | `mdpartydll/REL/mdpartydll/mdparty` | 4,012 |
 | 96.39% | `mbSingleCall` | `main/board/single` | 2,440 |
 | 96.38% | `SNpcDiceValueGet` | `main/board/snpc` | 2,432 |
+| 96.26% | `fn_1_2590` | `m649Dll/REL/m649Dll/lib` | 428 |
 | 96.10% | `ev_DiceZoromeCoin` | `main/board/dice` | 820 |
 | 96.04% | `StarChangeExec` | `main/board/snpc` | 404 |
 | 95.88% | `Last5RouletteCreate` | `main/board/last5` | 680 |
@@ -112,6 +114,7 @@ order or one wrong type.
 | 86.30% | `CapEffTrailOMExec` | `main/board/capsule` | 1,748 |
 | 86.11% | `ConfigPadMain` | `main/board/config` | 2,444 |
 | 85.97% | `ev_SingleKoopaMgEnd` | `main/board/single` | 6,116 |
+| 85.70% | `fn_1_2A3C` | `m601Dll/REL/m601Dll/m601` | 11,220 |
 | 85.49% | `fn_1_F4` | `w02Dll/REL/w02Dll/w02` | 6,780 |
 | 85.46% | `fn_1_B5D8` | `resultDll/REL/resultDll/effect` | 3,656 |
 | 84.97% | `fn_1_147DC` | `w01Dll/REL/w01Dll/w01` | 692 |
@@ -125,6 +128,8 @@ order or one wrong type.
 | 82.95% | `fn_1_5900` | `w03Dll/REL/w03Dll/w03` | 10,324 |
 | 81.90% | `fn_1_17C0` | `m632dll/REL/m632dll/m632` | 2,984 |
 | 81.88% | `mbMathDistScale` | `main/board/math` | 596 |
+| 81.19% | `fn_1_51FC` | `m649Dll/REL/m649Dll/player` | 872 |
+| 79.50% | `fn_1_48DC` | `m646Dll/REL/m646Dll/coll` | 1,268 |
 | 79.46% | `GetBiriQEffectRadius` | `main/board/player` | 1,032 |
 | 79.12% | `ObjectCullHook` | `main/board/math` | 728 |
 | 78.85% | `fn_1_17A84` | `w05Dll/REL/w05Dll/w05` | 6,620 |
@@ -152,8 +157,10 @@ order or one wrong type.
 | 58.78% | `fn_1_7100` | `w06Dll/REL/w06Dll/w06` | 8,648 |
 | 55.10% | `MdPartyResume` | `mdpartydll/REL/mdpartydll/mdparty` | 6,432 |
 | 54.72% | `mbHermiteCalcV` | `main/board/math` | 212 |
+| 48.81% | `fn_1_EE4` | `m601Dll/REL/m601Dll/m601` | 6,548 |
 | 41.22% | `fn_1_B404` | `resultDll/REL/resultDll/effect` | 468 |
 | 29.47% | `fn_1_12D7C` | `mdpresultdll/REL/mdpresultdll/mdpresult` | 9,724 |
+| 25.68% | `fn_1_5658` | `m601Dll/REL/m601Dll/m601` | 7,056 |
 | 15.25% | `ParticleColorCopy` | `main/board/effect` | 468 |
 
 ## By unit
@@ -167,6 +174,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `w03Dll/REL/w03Dll/w03` | (no source yet) | 4 | 45 | 37,568 |
 | `main/dolphin/thp/THPDec` | (no source yet) | 19 | 19 | 30,016 |
 | `w05Dll/REL/w05Dll/w05` | (no source yet) | 5 | 100 | 24,840 |
+| `m601Dll/REL/m601Dll/m601` | (no source yet) | 3 | 32 | 24,824 |
 | `mdpresultdll/REL/mdpresultdll/mdpresult` | (no source yet) | 6 | 184 | 23,884 |
 | `main/board/capspecial` | (no source yet) | 4 | 44 | 23,016 |
 | `main/gssdk_lib/asrpho/rec1600/spi1600` | (no source yet) | 57 | 57 | 22,404 |
@@ -248,6 +256,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `bootDll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `fileseldll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `instDll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m601Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m608dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m612dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m616dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
@@ -263,8 +272,11 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m640dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m642dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m644dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m646Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m649Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m650dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m651dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m656DLL/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m657Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m658dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m659Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
@@ -344,6 +356,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m658dll/REL/m658dll/m658` | (no source yet) | 3 | 127 | 1,360 |
 | `main/gssdk_lib/asrpho/common/blocks/flfxblks/slidhist` | (no source yet) | 8 | 8 | 1,340 |
 | `main/dolphin/thp/THPAudio` | (no source yet) | 3 | 3 | 1,328 |
+| `m646Dll/REL/m646Dll/coll` | (no source yet) | 1 | 25 | 1,268 |
 | `main/gssdk_lib/asrpho/common/blocks/flblocks/vq1500` | (no source yet) | 9 | 9 | 1,264 |
 | `main/gssdk_lib/asrpho/common/blocks/exev_dp` | (no source yet) | 6 | 6 | 1,240 |
 | `main/dolphin/card/CARDStat` | (no source yet) | 4 | 4 | 1,224 |
@@ -366,7 +379,9 @@ Every unit with a function short of 100%, largest remaining code first.
 | `main/gssdk_lib/asrpho/common/blocks/stacker` | (no source yet) | 4 | 4 | 900 |
 | `main/dolphin/card/CARDWrite` | (no source yet) | 4 | 4 | 892 |
 | `main/dolphin/os/OSStopwatch` | (no source yet) | 6 | 6 | 880 |
+| `m649Dll/REL/m649Dll/player` | (no source yet) | 1 | 27 | 872 |
 | `main/gssdk_lib/common/rsrc/rsrc` | (no source yet) | 3 | 3 | 856 |
+| `m649Dll/REL/m649Dll/object` | (no source yet) | 1 | 32 | 816 |
 | `main/dolphin/gx/GXGeometry` | (no source yet) | 9 | 9 | 800 |
 | `main/dolphin/os/OSFont` | (no source yet) | 3 | 3 | 788 |
 | `m650dll/REL/m650dll/player` | (no source yet) | 1 | 34 | 780 |
@@ -395,6 +410,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `main/gssdk_lib/asrpho/common/blocks/flblocks/logexp` | (no source yet) | 2 | 2 | 456 |
 | `main/gssdk_lib/gsapi/sid/sid` | (no source yet) | 8 | 8 | 452 |
 | `main/dolphin/mtx/mtxvec` | (no source yet) | 4 | 4 | 444 |
+| `m649Dll/REL/m649Dll/lib` | (no source yet) | 1 | 62 | 428 |
 | `main/dolphin/dvd/dvderror` | (no source yet) | 2 | 2 | 408 |
 | `main/dolphin/mtx/mtx44` | (no source yet) | 2 | 2 | 360 |
 | `main/dolphin/mtx/psmtx` | (no source yet) | 2 | 2 | 356 |
