@@ -9,32 +9,33 @@ typedef void (*VoidFunc)(void);
 extern const VoidFunc _ctors[];
 extern const VoidFunc _dtors[];
 
-float lbl_1_bss_0;
-float lbl_1_bss_4;
-s32 lbl_1_bss_8;
-s32 lbl_1_bss_C[4];
-u32 lbl_1_bss_1C[4];
-s32 lbl_1_bss_2C[4];
-s32 lbl_1_bss_3C[4];
-s32 lbl_1_bss_4C[4];
-s32 lbl_1_bss_5C;
-s32 lbl_1_bss_60;
-s32 lbl_1_bss_64;
-s32 lbl_1_bss_68;
-s32 lbl_1_bss_6C;
-s32 lbl_1_bss_70;
-OMOBJMAN *lbl_1_bss_74;
-s32 lbl_1_bss_78[80];
-s32 lbl_1_bss_1B8[80];
-OMOBJ *lbl_1_bss_2F8;
-OMOBJ *lbl_1_bss_2FC;
-OMOBJ *lbl_1_bss_300;
-OMOBJ *lbl_1_bss_304;
-OMOBJ *lbl_1_bss_308;
-s32 lbl_1_bss_310;
-M649_PLAYER *lbl_1_bss_314[4];
-OMOBJ *lbl_1_bss_324[4];
+/* CodeWarrior emits .bss in reverse definition order. */
 OMOBJ *lbl_1_bss_334;
+OMOBJ *lbl_1_bss_324[4];
+M649_PLAYER *lbl_1_bss_314[4];
+s32 lbl_1_bss_310;
+OMOBJ *lbl_1_bss_308;
+OMOBJ *lbl_1_bss_304;
+OMOBJ *lbl_1_bss_300;
+OMOBJ *lbl_1_bss_2FC;
+OMOBJ *lbl_1_bss_2F8;
+s32 lbl_1_bss_1B8[80];
+s32 lbl_1_bss_78[80];
+OMOBJMAN *lbl_1_bss_74;
+s32 lbl_1_bss_70;
+s32 lbl_1_bss_6C;
+s32 lbl_1_bss_68;
+s32 lbl_1_bss_64;
+s32 lbl_1_bss_60;
+s32 lbl_1_bss_5C;
+s32 lbl_1_bss_4C[4];
+s32 lbl_1_bss_3C[4];
+s32 lbl_1_bss_2C[4];
+u32 lbl_1_bss_1C[4];
+s32 lbl_1_bss_C[4];
+s32 lbl_1_bss_8;
+float lbl_1_bss_4;
+float lbl_1_bss_0;
 
 OM_CAMERA_VIEW lbl_1_data_0 = { { 0.0f, 0.0f, 0.0f }, { -60.0f, 0.0f, 0.0f }, 1000.0f };
 HuVecF lbl_1_data_1C = { 0.0f, 800.0f, 0.0f };
@@ -1483,6 +1484,10 @@ void fn_1_4ECC(HuVecF *a, HuVecF *b, float t, HuVecF *out)
     out->z = a->z + t * (b->z - a->z);
 }
 
+/* Retail: fn_1_4F24 on is another source file, so file 1's fn_1_1338 stays a call
+   (scoring stand-in until the unit is split). */
+#pragma push
+#pragma dont_inline on
 void fn_1_4F24(OMOBJMAN *objman)
 {
     s32 i;
@@ -1500,6 +1505,7 @@ void fn_1_4F24(OMOBJMAN *objman)
     }
 }
 
+#pragma pop
 void fn_1_5020(void)
 {
     CharModelKill(-1);
@@ -1560,9 +1566,11 @@ void fn_1_51FC(OMOBJ *obj)
     s32 charNo;
     s32 no;
     s32 unk8;
-    HU3D_MODELID modelId;
+    s32 modelId;
+    char *hookName;
     s32 i;
-    HU3D_MOTIONID motId;
+    s32 motId;
+    M649_PLAYERPARAM *param;
 
     work = HuMemDirectMallocNum(HEAP_HEAP, sizeof(M649_PLAYER), HU_MEMNUM_OVL);
     obj->data = work;
@@ -1576,7 +1584,7 @@ void fn_1_51FC(OMOBJ *obj)
     no = obj->work[1];
     player->no = no;
     unk8 = obj->work[2];
-    player->unk8 = player->unk4 = unk8;
+    player->unk4 = player->unk8 = unk8;
     player->unkC = 1;
     player->type = GwPlayerConf[playerNo].type;
     player->comDif = GwPlayerConf[playerNo].comDif & 3;
@@ -1591,7 +1599,8 @@ void fn_1_51FC(OMOBJ *obj)
     Hu3DModelCameraSet(player->itemMdlId, fn_1_1218(no));
     Hu3DModelLayerSet(player->itemMdlId, 4);
     Hu3DModelShadowSet(player->itemMdlId);
-    Hu3DModelHookSet(modelId, CharModelItemHookGet(charNo, 8, 0), player->itemMdlId);
+    hookName = CharModelItemHookGet(charNo, 8, 0);
+    Hu3DModelHookSet(modelId, hookName, player->itemMdlId);
     for (i = 0; i < 6; i++) {
         motId = CharMotionCreate(charNo, lbl_1_data_C8[i]);
         obj->mtnId[i] = motId;
@@ -1599,8 +1608,9 @@ void fn_1_51FC(OMOBJ *obj)
     CharMotionDataClose(charNo);
     player->motNo = -1;
     fn_1_6068(obj, 2);
-    player->param = lbl_1_data_174;
-    player->param.height = CharModelHeightGet(charNo);
+    param = &player->param;
+    *param = lbl_1_data_174;
+    param->height = CharModelHeightGet(charNo);
     fn_1_5130(player);
     work->unkEC = 0;
     work->unkF8 = 1;
