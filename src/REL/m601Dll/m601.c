@@ -7,8 +7,8 @@ extern const VoidFunc _ctors[];
 extern const VoidFunc _dtors[];
 
 /* .bss is laid out in reverse definition order */
-M601_PANEL lbl_1_bss_244[16];
-M601_QUEUE lbl_1_bss_184[6];
+M601_TILE lbl_1_bss_244[16];
+M601_SE lbl_1_bss_184[6];
 s32 lbl_1_bss_180;
 OMOBJ *lbl_1_bss_16C[5];
 s32 lbl_1_bss_168;
@@ -76,10 +76,10 @@ s32 lbl_1_data_F8[12] = { -1 };
 s32 lbl_1_data_128[12] = { 0 };
 s32 lbl_1_data_158 = 100;
 
-#define M601_QUEUE_PUSH(q, px, pz) \
+#define M601_SE_PUSH(q, px, pz) \
     if (lbl_1_bss_184[q].num < 3) { \
-        lbl_1_bss_184[q].x[lbl_1_bss_184[q].num] = (px); \
-        lbl_1_bss_184[q].z[lbl_1_bss_184[q].num] = (pz); \
+        lbl_1_bss_184[q].pan[lbl_1_bss_184[q].num] = (px); \
+        lbl_1_bss_184[q].vol[lbl_1_bss_184[q].num] = (pz); \
         lbl_1_bss_184[q].num++; \
     }
 
@@ -265,7 +265,7 @@ void fn_1_EE4(OMOBJ *obj)
         CharMotionShiftSet(player->charNo, player->omObj->mtnId[0], 12.0f, 0.0f, 0x40000001);
     }
     if (lbl_1_bss_10) {
-        Hu3DLLightColorSet(obj->mdlId[0], work->lightId2, 0x54, 0x54, 0x6C, 0xFF);
+        Hu3DLLightColorSet(obj->mdlId[0], work->unk1C, 0x54, 0x54, 0x6C, 0xFF);
         Hu3DModelAmbSet(obj->mdlId[0], 0.325f, 0.325f, 0.325f);
     }
     if (lbl_1_bss_154 == 5) {
@@ -283,24 +283,24 @@ void fn_1_EE4(OMOBJ *obj)
             attr = MgPlayerModeAttrCheck(player, 0x13);
             switch (work->comMode) {
                 case 2:
-                    work->comCount++;
+                    work->unk80++;
                     if (lbl_1_bss_244[work->comPanel].state != 1) {
-                        work->comTimer++;
-                        if (work->comTimer >= giveUp[work->dif] || work->comJump >= 15) {
+                        work->unk78++;
+                        if (work->unk78 >= giveUp[work->dif] || work->comJump >= 15) {
                             work->comMode = 0;
-                            work->comCount = countRand[work->dif] * (rand8() / 255.0f) / 5.0f - countRand[work->dif] / 5 / 2;
+                            work->unk80 = countRand[work->dif] * (rand8() / 255.0f) / 5.0f - countRand[work->dif] / 5 / 2;
                             work->comJump = 0;
-                            work->comTimer = waitRand[work->dif] * (rand8() / 255.0f) / 5.0f - waitRand[work->dif] / 5 / 2;
+                            work->unk78 = waitRand[work->dif] * (rand8() / 255.0f) / 5.0f - waitRand[work->dif] / 5 / 2;
                         }
                     }
-                    if (work->comMode == 2 && work->comCount >= walkWait[work->dif]) {
+                    if (work->comMode == 2 && work->unk80 >= walkWait[work->dif]) {
                         targetX = lbl_1_bss_244[work->comPanel].x;
                         targetZ = lbl_1_bss_244[work->comPanel].z;
-                        targetX = (pos.x < targetX - lbl_1_bss_244[i].size / 3.0f)   ? targetX - lbl_1_bss_244[i].size / 3.0f
-                            : (pos.x > targetX + lbl_1_bss_244[i].size / 3.0f) ? targetX + lbl_1_bss_244[i].size / 3.0f
+                        targetX = (pos.x < targetX - lbl_1_bss_244[i].unk18 / 3.0f)   ? targetX - lbl_1_bss_244[i].unk18 / 3.0f
+                            : (pos.x > targetX + lbl_1_bss_244[i].unk18 / 3.0f) ? targetX + lbl_1_bss_244[i].unk18 / 3.0f
                                                                                 : pos.x;
-                        targetZ = (pos.z < targetZ - lbl_1_bss_244[i].size / 3.0f)   ? targetZ - lbl_1_bss_244[i].size / 3.0f
-                            : (pos.z > targetZ + lbl_1_bss_244[i].size / 3.0f) ? targetZ + lbl_1_bss_244[i].size / 3.0f
+                        targetZ = (pos.z < targetZ - lbl_1_bss_244[i].unk18 / 3.0f)   ? targetZ - lbl_1_bss_244[i].unk18 / 3.0f
+                            : (pos.z > targetZ + lbl_1_bss_244[i].unk18 / 3.0f) ? targetZ + lbl_1_bss_244[i].unk18 / 3.0f
                                                                                 : pos.z;
                         stkX = 5.6f * (targetX - pos.x);
                         stkY = -(s32)(5.6f * (targetZ - pos.z));
@@ -323,10 +323,10 @@ void fn_1_EE4(OMOBJ *obj)
                     }
                     break;
                 case 0:
-                    work->comCount++;
-                    if (work->comCount >= countRand[work->dif] && player->mode == 0) {
-                        work->comTimer++;
-                        if (work->comTimer >= waitRand[work->dif]) {
+                    work->unk80++;
+                    if (work->unk80 >= countRand[work->dif] && player->mode == 0) {
+                        work->unk78++;
+                        if (work->unk78 >= waitRand[work->dif]) {
                             minDist = 10000.0f;
                             best = -1;
                             for (i = 0; i < 16; i++) {
@@ -338,8 +338,8 @@ void fn_1_EE4(OMOBJ *obj)
                                     if (minDist > dist) {
                                         work->comPanel = i;
                                         work->comMode = 2;
-                                        work->comTimer = 0;
-                                        work->comCount = 0;
+                                        work->unk78 = 0;
+                                        work->unk80 = 0;
                                         minDist = dist;
                                     }
                                 }
@@ -354,7 +354,7 @@ void fn_1_EE4(OMOBJ *obj)
     } else if ((lbl_1_bss_154 == 6 || lbl_1_bss_154 == 7) && lbl_1_bss_C) {
         if (player->mode == 0) {
             player->actor->rotY *= 0.7;
-            work->state = 1;
+            work->unk58 = 1;
         }
         MgPlayerPadSet(player, 0, 0, HuPadBtnDown[player->padNo] & ~0x100, HuPadBtn[player->padNo] & ~0x100);
     } else if (lbl_1_bss_154 == 7 && lbl_1_data_4 != -1) {
@@ -363,31 +363,31 @@ void fn_1_EE4(OMOBJ *obj)
             stkX7 = 0;
             stkY7 = 0;
             dist7 = (work->unk64 - pos.x) * (work->unk64 - pos.x) + (work->unk68 - pos.z) * (work->unk68 - pos.z);
-            stkX7 = 5.6f * (work->targetX - pos.x);
-            stkY7 = -(s32)(5.6f * (work->targetZ - pos.z));
+            stkX7 = 5.6f * (work->unk5C - pos.x);
+            stkY7 = -(s32)(5.6f * (work->unk60 - pos.z));
             fn_1_2DC(&stkX7, &stkY7, 56.0f);
             MgPlayerPadSet(player, stkX7, stkY7, HuPadBtnDown[player->padNo] & ~0x100, HuPadBtn[player->padNo] & ~0x100);
-            i = work->state;
-            work->state = stkX7 == 0 && stkY7 == 0 && dist7 <= 4.0f && pos.y <= 5.0f;
+            i = work->unk58;
+            work->unk58 = stkX7 == 0 && stkY7 == 0 && dist7 <= 4.0f && pos.y <= 5.0f;
         }
     } else {
         MgPlayerPadSet(player, 0, 0, HuPadBtnDown[player->padNo] & ~0x100, HuPadBtn[player->padNo] & ~0x100);
     }
-    if (work->state == 1) {
+    if (work->unk58 == 1) {
         if (lbl_1_bss_C == 0) {
             player->actor->rotY = 0.0f;
         }
         if (lbl_1_bss_154 == 8) {
-            work->state = 2;
+            work->unk58 = 2;
             player->actor->rotY = 0.0f;
             motNo = work->unk54 < 0 || lbl_1_data_4 == 4;
             CharMotionShiftSet(player->charNo, player->omObj->mtnId[motNo + 5], 0.0f, 0.0f, 0);
         }
-    } else if (work->state == 2) {
+    } else if (work->unk58 == 2) {
         player->actor->rotY = 0.0f;
     }
-    if (work->state == 0 && lbl_1_bss_154 == 8) {
-        work->state = 1;
+    if (work->unk58 == 0 && lbl_1_bss_154 == 8) {
+        work->unk58 = 1;
     }
     work->scoreScale -= (work->scoreScale > 0.0f) ? 0.125f : work->scoreScale;
     if (lbl_1_data_20[work->no]) {
@@ -469,7 +469,7 @@ void fn_1_2A3C(OMOBJ *obj)
                     lbl_1_bss_244[i].time = lbl_1_bss_20 % 120 + 1;
                     lbl_1_bss_244[i].time = (lbl_1_bss_244[i].time > lbl_1_bss_244[i].maxTime) ? lbl_1_bss_244[i].maxTime : lbl_1_bss_244[i].time;
                 }
-                M601_QUEUE_PUSH(2, lbl_1_bss_244[i].x, lbl_1_bss_244[i].z);
+                M601_SE_PUSH(2, lbl_1_bss_244[i].x, lbl_1_bss_244[i].z);
                 Hu3DMotionTimeSet(obj->mdlId[i + 0x3A], 0.0f);
                 Hu3DModelAttrReset(obj->mdlId[i + 0x3A], HU3D_ATTR_DISPOFF);
                 Hu3DMotionTimeSet(obj->mdlId[i + 0x4A], 0.0f);
@@ -507,7 +507,7 @@ void fn_1_2A3C(OMOBJ *obj)
                 lbl_1_bss_244[i].time = lbl_1_bss_244[i].maxTime = (level == 0) ? 180 : ((level == 1) ? 180 : 180);
                 lbl_1_bss_244[i].state = 1;
                 lbl_1_bss_244[i].hit = 0;
-                M601_QUEUE_PUSH(2, lbl_1_bss_244[i].x, lbl_1_bss_244[i].z);
+                M601_SE_PUSH(2, lbl_1_bss_244[i].x, lbl_1_bss_244[i].z);
                 Hu3DMotionTimeSet(obj->mdlId[i + 0x3A], 0.0f);
                 Hu3DModelAttrReset(obj->mdlId[i + 0x3A], HU3D_ATTR_DISPOFF);
                 Hu3DMotionTimeSet(obj->mdlId[i + 0x4A], 0.0f);
@@ -535,14 +535,14 @@ void fn_1_2A3C(OMOBJ *obj)
             player->work[2] = 0;
             for (i = 0; i < 16; i++) {
                 if (lbl_1_bss_244[i].state != 0 && lbl_1_bss_244[i].state != 3 && lbl_1_bss_154 == 5
-                    && lbl_1_bss_244[i].x - lbl_1_bss_244[i].size * 0.5f - 16.666666f <= pos.x
-                    && pos.x <= lbl_1_bss_244[i].x + lbl_1_bss_244[i].size * 0.5f + 16.666666f
-                    && lbl_1_bss_244[i].z - lbl_1_bss_244[i].size * 0.5f - 16.666666f <= pos.z
-                    && pos.z <= lbl_1_bss_244[i].z + lbl_1_bss_244[i].size * 0.5f + 16.666666f) {
+                    && lbl_1_bss_244[i].x - lbl_1_bss_244[i].unk18 * 0.5f - 16.666666f <= pos.x
+                    && pos.x <= lbl_1_bss_244[i].x + lbl_1_bss_244[i].unk18 * 0.5f + 16.666666f
+                    && lbl_1_bss_244[i].z - lbl_1_bss_244[i].unk18 * 0.5f - 16.666666f <= pos.z
+                    && pos.z <= lbl_1_bss_244[i].z + lbl_1_bss_244[i].unk18 * 0.5f + 16.666666f) {
                     lbl_1_bss_244[i].hit = 1;
-                    works[j]->score += works[j]->score < 99;
+                    works[j]->unk4C += works[j]->unk4C < 99;
                     if (lbl_1_data_20[j]) {
-                        MgScoreValueSet(lbl_1_data_20[j], works[j]->score);
+                        MgScoreValueSet(lbl_1_data_20[j], works[j]->unk4C);
                     }
                     works[j]->scoreScale = 1.0f;
                 }
@@ -565,7 +565,7 @@ void fn_1_2A3C(OMOBJ *obj)
             Hu3DModelAttrReset(obj->mdlId[i + 0x5A], HU3D_ATTR_DISPOFF);
             Hu3DMotionTimeSet(obj->mdlId[i + 0x4A], 0.0f);
             Hu3DModelAttrReset(obj->mdlId[i + 0x4A], HU3D_ATTR_DISPOFF);
-            M601_QUEUE_PUSH(3, lbl_1_bss_244[i].x, lbl_1_bss_244[i].z);
+            M601_SE_PUSH(3, lbl_1_bss_244[i].x, lbl_1_bss_244[i].z);
         }
         if ((lbl_1_bss_244[i].state == 1 || lbl_1_bss_244[i].state == 2)
             && (lbl_1_bss_244[i].time <= 1 || (lbl_1_bss_244[i].state == 1 && lbl_1_bss_154 == 6))) {
@@ -605,14 +605,14 @@ void fn_1_2A3C(OMOBJ *obj)
             b = 192.0 * (0.25 * t2);
         }
         for (j = 0; j < 4; j++) {
-            cx = (lbl_1_bss_16C[j]->trans.x < lbl_1_bss_244[i].x - lbl_1_bss_244[i].size * 0.25f)
-                ? lbl_1_bss_244[i].x - lbl_1_bss_244[i].size * 0.25f
-                : ((lbl_1_bss_16C[j]->trans.x > lbl_1_bss_244[i].x + lbl_1_bss_244[i].size * 0.25f) ? lbl_1_bss_244[i].x + lbl_1_bss_244[i].size * 0.25f
+            cx = (lbl_1_bss_16C[j]->trans.x < lbl_1_bss_244[i].x - lbl_1_bss_244[i].unk18 * 0.25f)
+                ? lbl_1_bss_244[i].x - lbl_1_bss_244[i].unk18 * 0.25f
+                : ((lbl_1_bss_16C[j]->trans.x > lbl_1_bss_244[i].x + lbl_1_bss_244[i].unk18 * 0.25f) ? lbl_1_bss_244[i].x + lbl_1_bss_244[i].unk18 * 0.25f
                                                                                                       : lbl_1_bss_16C[j]->trans.x);
             dist = (lbl_1_bss_16C[j]->trans.x - cx) * (lbl_1_bss_16C[j]->trans.x - cx);
-            cz = (lbl_1_bss_16C[j]->trans.z < lbl_1_bss_244[i].z - lbl_1_bss_244[i].size * 0.25f)
-                ? lbl_1_bss_244[i].z - lbl_1_bss_244[i].size * 0.25f
-                : ((lbl_1_bss_16C[j]->trans.z > lbl_1_bss_244[i].z + lbl_1_bss_244[i].size * 0.25f) ? lbl_1_bss_244[i].z + lbl_1_bss_244[i].size * 0.25f
+            cz = (lbl_1_bss_16C[j]->trans.z < lbl_1_bss_244[i].z - lbl_1_bss_244[i].unk18 * 0.25f)
+                ? lbl_1_bss_244[i].z - lbl_1_bss_244[i].unk18 * 0.25f
+                : ((lbl_1_bss_16C[j]->trans.z > lbl_1_bss_244[i].z + lbl_1_bss_244[i].unk18 * 0.25f) ? lbl_1_bss_244[i].z + lbl_1_bss_244[i].unk18 * 0.25f
                                                                                                       : lbl_1_bss_16C[j]->trans.z);
             dist += (lbl_1_bss_16C[j]->trans.z - cz) * (lbl_1_bss_16C[j]->trans.z - cz);
             dist = sqrtf(dist);
@@ -626,7 +626,7 @@ void fn_1_2A3C(OMOBJ *obj)
         works[j]->colR = (works[j]->colR > 255) ? 255 : works[j]->colR;
         works[j]->colG = (works[j]->colG > 255) ? 255 : works[j]->colG;
         works[j]->colB = (works[j]->colB > 255) ? 255 : works[j]->colB;
-        Hu3DLLightColorSet(lbl_1_bss_16C[j]->mdlId[0], works[j]->lightId, works[j]->colR, works[j]->colG, works[j]->colB, 0xFF);
+        Hu3DLLightColorSet(lbl_1_bss_16C[j]->mdlId[0], works[j]->unk18, works[j]->colR, works[j]->colG, works[j]->colB, 0xFF);
     }
     if (lbl_1_bss_10) {
         if (lbl_1_data_F8[0] == -1) {
@@ -638,7 +638,7 @@ void fn_1_2A3C(OMOBJ *obj)
             if (lbl_1_bss_154 > 2 || (lbl_1_bss_154 == 2 && lbl_1_bss_0 >= 105)) {
                 if (lbl_1_data_F8[i] == 61) {
                     Hu3DModelAttrReset(obj->mdlId[i + 0x11], 0x40000002);
-                    M601_QUEUE_PUSH(5, lbl_1_data_58[i].x, lbl_1_data_58[i].y);
+                    M601_SE_PUSH(5, lbl_1_data_58[i].x, lbl_1_data_58[i].y);
                 } else if (lbl_1_data_F8[i] == 1) {
                     Hu3DMotionSet(obj->mdlId[i + 0x11], obj->mtnId[0]);
                     Hu3DModelAttrSet(obj->mdlId[i + 0x11], 0x40000002);
@@ -680,7 +680,7 @@ void fn_1_2A3C(OMOBJ *obj)
     }
     for (i = 0; i < 12; i++) {
         if (26.0f == Hu3DMotionTimeGet(obj->mdlId[i + 0x11])) {
-            M601_QUEUE_PUSH(4, lbl_1_data_58[i].x, lbl_1_data_58[i].y);
+            M601_SE_PUSH(4, lbl_1_data_58[i].x, lbl_1_data_58[i].y);
         }
     }
 }
