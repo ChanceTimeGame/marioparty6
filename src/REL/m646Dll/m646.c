@@ -1935,7 +1935,7 @@ void fn_1_A028(OMOBJ *obj)
     if (work->mode == 0) {
         *com != NULL;
         *com = HuMemDirectMallocNum(HEAP_HEAP, sizeof(M646COM), HU_MEMNUM_OVL);
-        if (*com != NULL) {
+        if (*com) {
             (*com)->obj = obj;
             (*com)->comF = *comF;
         }
@@ -2102,7 +2102,7 @@ void fn_1_A85C(M646COM *com, M646COMTARGET *comTarget)
     player->comMoveF = 1;
     player->comX = comTarget->x;
     player->comY = comTarget->y;
-    if (target != NULL) {
+    if (target) {
         target->lockF = 1;
     }
     work->lockNum++;
@@ -2117,12 +2117,12 @@ M646COMTARGET *fn_1_A8E0(M646COM *com)
     s16 row = 0;
     s16 j = 0;
     double minDist = 10000.0;
+    s16 k;
     s16 num = 0;
     s16 odd = player->comShotNum % 2;
-    M646COMTARGET *list[13];
+    M646COMTARGET *list[12];
     HuVecF aim;
     HuVecF pos;
-    s16 k;
     float dist;
 
     if (player->comWait > 0) {
@@ -2150,7 +2150,7 @@ M646COMTARGET *fn_1_A8E0(M646COM *com)
                 best = list[k];
             }
         }
-        if (best != NULL) {
+        if (best) {
             player->comRange = fn_1_B2BC(com);
             player->comWait = lbl_1_data_1DC8[player->comDif].wait;
             player->comOfsX = frand() % 50;
@@ -2170,11 +2170,11 @@ M646COMTARGET *fn_1_ABB0(M646COM *com)
     s16 row = 0;
     s16 j = 0;
     double minDist = 10000.0;
+    s16 k;
     s16 num = 0;
-    M646COMTARGET *list[13];
+    M646COMTARGET *list[12];
     HuVecF aim;
     HuVecF pos;
-    s16 k;
     float dist;
 
     if (player->comWait > 0) {
@@ -2202,7 +2202,7 @@ M646COMTARGET *fn_1_ABB0(M646COM *com)
                 best = list[k];
             }
         }
-        if (best != NULL) {
+        if (best) {
             player->comRange = fn_1_B2BC(com);
             player->comWait = lbl_1_data_1DC8[player->comDif].wait;
             player->comOfsX = frand() % 30;
@@ -2250,7 +2250,7 @@ M646COMTARGET *fn_1_AE64(M646COM *com)
             }
         }
     }
-    if (best != NULL) {
+    if (best) {
         player->comRange = fn_1_B2BC(com);
         player->comWait = lbl_1_data_1DC8[player->comDif].wait;
         player->comOfsX = 0.0f;
@@ -2269,11 +2269,11 @@ M646COMTARGET *fn_1_B07C(M646COM *com)
     s16 row = 0;
     s16 j = 0;
     double minDist = 10000.0;
+    s16 k;
     s16 num = 0;
-    M646COMTARGET *list[13];
+    M646COMTARGET *list[12];
     HuVecF aim;
     HuVecF pos;
-    s16 k;
     float dist;
 
     aim.x = player->aimPos.x;
@@ -2298,7 +2298,7 @@ M646COMTARGET *fn_1_B07C(M646COM *com)
                 best = list[k];
             }
         }
-        if (best != NULL) {
+        if (best) {
             player->comRange = fn_1_B2BC(com);
             player->comWait = lbl_1_data_1DC8[player->comDif].wait;
             player->comOfsX = 0.0f;
