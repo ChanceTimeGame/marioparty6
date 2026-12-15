@@ -71,20 +71,77 @@ typedef struct M656CourseItem_s {
 
 /* The game object's work (fn_1_5050) (size 0xC) */
 typedef struct M656Work_s {
-    s32 unk0; /* 0x00 */
+    s32 timer; /* 0x00 */
     s16 streamNo; /* 0x04 */
     s32 seNo; /* 0x08 */
 } M656_WORK;
 
-/* A player's object work (fn_1_6990, part 2) (size 0x60); fields part 1 sets */
+/* A player's submarine (fn_1_6990) (size 0x60) */
 typedef struct M656Player_s {
-    s32 unk0; /* 0x00 */
-    s16 unk4; /* 0x04 */
-    s16 unk6; /* 0x06 */
-    s16 unk8; /* 0x08 */
+    OMOBJ *obj; /* 0x00 */
+    s16 no; /* 0x04 */
+    s16 charNo; /* 0x06 */
+    s16 side; /* 0x08: screen half and course, 0 top, 1 bottom */
     s16 playerNo; /* 0x0A */
-    u8 unkC[0x60 - 0xC];
+    s16 motNo; /* 0x0C */
+    s32 timer; /* 0x10 */
+    HuVecF vel; /* 0x14 */
+    HuVecF pos; /* 0x20 */
+    u8 unk2C[0xC]; /* 0x2C */
+    HU3D_MODELID bgMdlId; /* 0x38 */
+    HU3D_TEXSCRID texScrId; /* 0x3A */
+    s16 state; /* 0x3C: 0 waiting, 1 moving, 2 hit, 3 goal */
+    HUSPR_GROUPID sprGrpId; /* 0x3E */
+    float time; /* 0x40 */
+    float progress; /* 0x44 */
+    HU3D_MODELID loseMdlId; /* 0x48 */
+    HU3D_MODELID drawMdlId; /* 0x4A */
+    u8 unk4C[4]; /* 0x4C */
+    HU3D_MODELID hitMdlId; /* 0x50 */
+    HuVecF comTarget; /* 0x54 */
 } M656_PLAYER;
+
+/* A meteor of a course (fn_1_8E24) (size 0x50) */
+typedef struct M656Meteo_s {
+    s16 no; /* 0x00 */
+    s16 side; /* 0x02 */
+    M656_COURSEITEM *data; /* 0x04: pos.z is the y speed */
+    u8 unk8[4]; /* 0x08 */
+    HuVecF pos; /* 0x0C */
+    HuVecF vel; /* 0x18 */
+    HU3D_MODELID mdlId; /* 0x24 */
+    M656_SPHERE sphere; /* 0x28 */
+    s16 hitF; /* 0x38 */
+    s16 timer; /* 0x3A */
+    HuVecF axis; /* 0x3C */
+    float rotSpeed; /* 0x48 */
+    float rotAngle; /* 0x4C */
+} M656_METEO;
+
+/* A course's goal (fn_1_9398) (size 0x18) */
+typedef struct M656Goal_s {
+    s16 side; /* 0x00 */
+    HU3D_MODELID mdlId; /* 0x02 */
+    float rotX; /* 0x04 */
+    s16 state; /* 0x08 */
+    HuVecF pos; /* 0x0C */
+} M656_GOAL;
+
+/* The background and result stage (fn_1_5FF8) (size 0x210) */
+typedef struct M656Stage_s {
+    HUSPR_GROUPID sprGrpId; /* 0x00 */
+    HU3D_MODELID mdlId; /* 0x02 */
+    HU3D_MODELID subMdlId; /* 0x04 */
+    HU3D_MODELID meteoMdlId[20]; /* 0x06 */
+    HU3D_MODELID hookMdlId; /* 0x2E */
+    HuVecF meteoRot[20]; /* 0x30 */
+    HuVecF meteoRotVel[20]; /* 0x120 */
+} M656_STAGE;
+
+/* The camera object's work (fn_1_5780) (size 0x2) */
+typedef struct M656Camera_s {
+    s16 unk0; /* 0x00 */
+} M656_CAMERA;
 
 /* A course object's work (fn_1_8B4C, part 2) (size 0x4) */
 typedef struct M656Course_s {
@@ -153,8 +210,8 @@ float fn_1_4CF8(M656_SPHERE *sphere, M656_CAPSULE *capsule);
 
 /* m656.c (0x4F4C-) */
 M656_PLAYER *fn_1_4F4C(s32 no);
-void *fn_1_4F64(s16 courseNo, s32 itemNo);
-void *fn_1_4F88(s16 no);
+M656_METEO *fn_1_4F64(s16 courseNo, s32 itemNo);
+M656_GOAL *fn_1_4F88(s16 no);
 void fn_1_4FA4(s16 *teamPlayer);
 void fn_1_5050(OMOBJ *obj);
 void fn_1_5338(OMOBJ *obj);
