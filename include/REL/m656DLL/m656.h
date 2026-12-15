@@ -44,12 +44,24 @@ typedef struct M656Sphere_s {
     float radius; /* 0x0C */
 } M656_SPHERE;
 
-/* A swept sphere: start, direction (end = start + dir), radius (size 0x1C) */
-typedef struct M656Capsule_s {
-    HuVecF start; /* 0x00 */
+/* A segment: origin and direction, the end is origin + dir (size 0x18) */
+typedef struct M656Seg_s {
+    HuVecF origin; /* 0x00 */
     HuVecF dir; /* 0x0C */
+} M656_SEG;
+
+/* A capsule: a segment with a radius (size 0x1C) */
+typedef struct M656Capsule_s {
+    M656_SEG seg; /* 0x00 */
     float radius; /* 0x18 */
 } M656_CAPSULE;
+
+/* A triangle: origin and two edges (size 0x24) */
+typedef struct M656Tri_s {
+    HuVecF origin; /* 0x00 */
+    HuVecF edge0; /* 0x0C */
+    HuVecF edge1; /* 0x18 */
+} M656_TRI;
 
 /* An entry of a course table (lbl_1_data_7C) (size 0x10) */
 typedef struct M656CourseItem_s {
@@ -123,7 +135,21 @@ void fn_1_22FC(M656_VEC4 *vec, float x, float y, float z, float w);
 /* col.c (0x2310-0x4F4C) */
 void fn_1_2310(M656_BOX *box, M656_CAPSULE *capsule);
 void fn_1_24C8(M656_BOX *box, M656_SPHERE *sphere);
+void fn_1_255C(M656_BOX *box, M656_TRI *tri);
 BOOL fn_1_27C0(M656_BOX *a, M656_BOX *b);
+BOOL fn_1_2830(M656_SPHERE *a, HuVecF *velA, M656_SPHERE *b, HuVecF *velB, float maxT, float *t, HuVecF *hitPos);
+float fn_1_2BE8(M656_SPHERE *a, M656_SPHERE *b);
+float fn_1_2C8C(M656_SPHERE *a, M656_SPHERE *b);
+float fn_1_2E18(HuVecF *point, M656_TRI *tri, float *s, float *t);
+float fn_1_36BC(HuVecF *point, M656_TRI *tri, float *s, float *t);
+float fn_1_37E8(M656_SEG *seg0, M656_SEG *seg1, float *s, float *t);
+float fn_1_43E4(M656_SEG *seg0, M656_SEG *seg1, float *s, float *t);
+float fn_1_4510(HuVecF *point, M656_SEG *seg);
+float fn_1_4608(HuVecF *point, M656_SEG *seg);
+float fn_1_47EC(M656_SPHERE *sphere, M656_SEG *seg);
+float fn_1_4948(M656_SPHERE *sphere, M656_SEG *seg);
+float fn_1_4B8C(M656_SPHERE *sphere, M656_CAPSULE *capsule);
+float fn_1_4CF8(M656_SPHERE *sphere, M656_CAPSULE *capsule);
 
 /* m656.c (0x4F4C-) */
 M656_PLAYER *fn_1_4F4C(s32 no);
