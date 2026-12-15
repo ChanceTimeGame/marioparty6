@@ -2028,12 +2028,15 @@ s32 fn_1_A34C(M646COM *com)
 void fn_1_A3AC(M646COM *com, M646COMTARGET *comTarget)
 {
     M646PLAYERWORK *player = com->obj->data;
+    s32 range;
 
     comTarget->target = NULL;
     comTarget->row = 0;
-    comTarget->x = frand() % 813;
+    range = 813;
+    comTarget->x = frand() % range;
     comTarget->x += -404.0f;
-    comTarget->y = frand() % 412;
+    range = 412;
+    comTarget->y = frand() % range;
     comTarget->y += 192.0f;
     player->comWait = lbl_1_data_1DC8[player->comDif].wait;
     player->comOfsX = player->comOfsY = 0.0f;
@@ -2083,7 +2086,7 @@ void fn_1_A4E8(M646COM *com)
             result = fn_1_B07C(com);
             break;
     }
-    if (result != NULL) {
+    if (result) {
         fn_1_A85C(com, result);
     }
 }
@@ -2309,9 +2312,14 @@ M646COMTARGET *fn_1_B07C(M646COM *com)
 float fn_1_B2BC(M646COM *com)
 {
     M646PLAYERWORK *player = com->obj->data;
-    s32 rnd = abs(frand()) % 10;
-    float rate = 0.1f * rnd;
-    float range = rate * lbl_1_data_1DC8[player->comDif].rangeMul;
+    s32 rnd;
+    float range;
+    float rate;
+
+    rnd = abs(frand());
+    rnd = rnd % 10;
+    rate = 0.1f * rnd;
+    range = rate * lbl_1_data_1DC8[player->comDif].rangeMul;
     return range;
 }
 
