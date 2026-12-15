@@ -227,6 +227,7 @@ void fn_1_7AC(s16 mode, s16 frameNo)
     s32 score;
     s32 cur;
     s32 max;
+    s32 mgScore;
     s16 rank;
     s32 scores[4];
     s32 order[4];
@@ -237,8 +238,8 @@ void fn_1_7AC(s16 mode, s16 frameNo)
     }
     if (_CheckFlag(0x30002)) {
         for (i = 0; i < 4; i++) {
-            score = fn_1_A644(i);
-            GwPlayer[i].mgScore = score;
+            mgScore = fn_1_A644(i);
+            GwPlayer[i].mgScore = mgScore;
         }
         MgSeqModeSet(9);
         return;
@@ -297,6 +298,7 @@ void fn_1_7AC(s16 mode, s16 frameNo)
     }
     if (lbl_1_bss_60 == 0 && frameNo >= 120) {
         MgSeqModeNext();
+        return;
     }
 }
 
@@ -525,8 +527,8 @@ void fn_1_149C(OMOBJ *obj) { }
 
 void fn_1_14A0(OMOBJMAN *objman, HuVecF *pos, HuVecF *target, GXColor *color)
 {
-    OMOBJ *obj;
     M649_LIGHT *light;
+    OMOBJ *obj;
 
     obj = omAddObjEx(objman, 24, 0, 0, -1, fn_1_15A8);
     lbl_1_bss_304 = obj;
@@ -535,10 +537,7 @@ void fn_1_14A0(OMOBJMAN *objman, HuVecF *pos, HuVecF *target, GXColor *color)
     memset(light, 0, sizeof(M649_LIGHT));
     light->pos = *pos;
     light->target = *target;
-    light->color.r = color->r;
-    light->color.g = color->g;
-    light->color.b = color->b;
-    light->color.a = color->a;
+    light->color = *color;
     light->lightId = -1;
     PSVECSubtract(&light->target, &light->pos, &light->dir);
     PSVECNormalize(&light->dir, &light->dir);
@@ -563,7 +562,7 @@ void fn_1_1600(void)
     fn_1_2B14(&light->dir);
 }
 
-void fn_1_1664(HU3D_MODELID modelId, char *name)
+void fn_1_1664(s32 modelId, char *name)
 {
     M649_LIGHT *light = lbl_1_bss_304->data;
     HU3D_LIGHT *gLight = Hu3DGlobalLight;
@@ -610,7 +609,7 @@ HuVecF *fn_1_1810(void)
     return &light->dir;
 }
 
-void fn_1_1838(u8 r, u8 g, u8 b, u8 a)
+void fn_1_1838(s32 r, s32 g, s32 b, s32 a)
 {
     M649_LIGHT *light = lbl_1_bss_304->data;
 
@@ -623,9 +622,9 @@ void fn_1_1838(u8 r, u8 g, u8 b, u8 a)
 
 void fn_1_18BC(OMOBJMAN *objman, M649_FOG *fogTbl)
 {
-    OMOBJ *obj;
-    M649_FOGWORK *work;
     s32 i;
+    M649_FOGWORK *work;
+    OMOBJ *obj;
 
     obj = omAddObjEx(objman, 26, 0, 0, -1, fn_1_19BC);
     lbl_1_bss_300 = obj;
@@ -709,10 +708,7 @@ void fn_1_1B88(OMOBJMAN *objman, u32 bits, float fov, float near, float far, flo
     work->bits = bits;
     work->shadowDist = shadowDist;
     work->shadowFov = 20.0f;
-    work->shadowCol.r = lbl_1_data_C4.r;
-    work->shadowCol.g = lbl_1_data_C4.g;
-    work->shadowCol.b = lbl_1_data_C4.b;
-    work->shadowCol.a = lbl_1_data_C4.a;
+    work->shadowCol = lbl_1_data_C4;
     if (lbl_1_bss_304 == NULL) {
         work->shadowDir = lbl_1_data_B8;
     } else {
