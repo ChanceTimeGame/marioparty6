@@ -289,7 +289,7 @@ void fn_1_6158(OMOBJ *obj)
     HuVecF rot;
 
     Hu3DModelObjPosGet(mdlId, lbl_1_data_270, &pos);
-    VECSubtract(&work2->aimPos, &pos, &dir);
+    VECSubtract(&work2->pos, &pos, &dir);
     Hu3DModelRotGet(mdlId, &rot);
     mtxRot(rotMtx, rot.x, rot.y, rot.z);
     MTXInverse(rotMtx, invMtx);
@@ -322,7 +322,7 @@ void fn_1_6308(OMOBJ *obj)
     float rotZ;
 
     Hu3DModelObjPosGet(mdlId, lbl_1_data_279, &pos);
-    VECSubtract(&work->aimPos, &pos, &dir);
+    VECSubtract(&work->pos, &pos, &dir);
     mbObjRotGet(mdlId, &rot);
     mtxRot(rotMtx, rot.x, rot.y, rot.z);
     MTXInverse(rotMtx, invMtx);
@@ -356,14 +356,14 @@ void fn_1_6554(OMOBJ *obj)
     M646PLAYERWORK *work = obj->data;
     HU3D_MODELID mdlId;
 
-    mdlId = obj->mdlId[2] = Hu3DModelCreateData(lbl_1_data_20C[work->no]);
+    mdlId = obj->mdlId[2] = Hu3DModelCreateData(lbl_1_data_20C[work->playerNo]);
     Hu3DModelLayerSet(mdlId, 7);
     Hu3DModelAttrSet(obj->mdlId[2], HU3D_ATTR_DISPOFF);
-    work->aimPos.x = 0.0f;
-    work->aimPos.y = 0.0f;
-    work->aimPos.z = lbl_1_bss_84[0].z - 120.0f;
+    work->pos.x = 0.0f;
+    work->pos.y = 0.0f;
+    work->pos.z = lbl_1_bss_84[0].z - 120.0f;
     Hu3DModelScaleSet(mdlId, 1.0f, 1.0f, 1.0f);
-    Hu3DModelPosSetV(mdlId, &work->aimPos);
+    Hu3DModelPosSetV(mdlId, &work->pos);
 }
 
 void fn_1_6658(OMOBJ *obj)
@@ -373,28 +373,28 @@ void fn_1_6658(OMOBJ *obj)
 
     work->stkX = 0.15f * -HuPadStkX[work->padNo];
     work->stkY = 0.15f * HuPadStkY[work->padNo];
-    work->aimPos.x += work->stkX;
-    work->aimPos.y += work->stkY;
-    if (work->aimPos.x > 425.0f) {
-        work->aimPos.x = 425.0f;
+    work->pos.x += work->stkX;
+    work->pos.y += work->stkY;
+    if (work->pos.x > 425.0f) {
+        work->pos.x = 425.0f;
     }
-    if (work->aimPos.x < -420.0f) {
-        work->aimPos.x = -420.0f;
+    if (work->pos.x < -420.0f) {
+        work->pos.x = -420.0f;
     }
-    if (work->aimPos.y > 620.0f) {
-        work->aimPos.y = 620.0f;
+    if (work->pos.y > 620.0f) {
+        work->pos.y = 620.0f;
     }
-    if (work->aimPos.y < 176.0f) {
-        work->aimPos.y = 176.0f;
+    if (work->pos.y < 176.0f) {
+        work->pos.y = 176.0f;
     }
-    Hu3DModelPosSetV(mdlId, &work->aimPos);
+    Hu3DModelPosSetV(mdlId, &work->pos);
 }
 
 void fn_1_680C(OMOBJ *obj)
 {
     M646PLAYERWORK *work = obj->data;
     M646TARGET *target = NULL;
-    M646COLL *coll = NULL;
+    M646COLLCYL *coll = NULL;
     HU3D_MODELID mdlId = obj->mdlId[2];
     HuVecF aim;
     HuVecF dir;
@@ -405,10 +405,10 @@ void fn_1_680C(OMOBJ *obj)
     target = work->comTarget;
     if (target) {
         coll = &work->comTarget->coll;
-        pos.x = coll->u.hit.pos.x + work->comOfsX;
-        pos.y = 50.0f + coll->u.hit.pos.y + work->comOfsY;
-        pos.z = coll->u.hit.pos.z;
-        if (coll->u.hit.pos.y > 560.0f) {
+        pos.x = coll->xf.pos.x + work->comOfsX;
+        pos.y = 50.0f + coll->xf.pos.y + work->comOfsY;
+        pos.z = coll->xf.pos.z;
+        if (coll->xf.pos.y > 560.0f) {
             work->comAimF = 0;
             work->comMoveF = 0;
             work->comWait = 0;
@@ -418,46 +418,46 @@ void fn_1_680C(OMOBJ *obj)
             work->comMoveF = 0;
             work->comWait = 0;
         }
-        dir.x = pos.x - work->aimPos.x;
-        dir.y = pos.y - work->aimPos.y;
-        dir.z = pos.z - (120.0f + work->aimPos.z);
+        dir.x = pos.x - work->pos.x;
+        dir.y = pos.y - work->pos.y;
+        dir.z = pos.z - (120.0f + work->pos.z);
     }
     else {
         pos.x = work->comX;
         pos.y = work->comY;
-        pos.z = 120.0f + work->aimPos.z;
-        dir.x = pos.x - work->aimPos.x;
-        dir.y = pos.y - work->aimPos.y;
+        pos.z = 120.0f + work->pos.z;
+        dir.x = pos.x - work->pos.x;
+        dir.y = pos.y - work->pos.y;
         dir.z = 0.0f;
     }
     VECNormalize(&dir, &dir);
     dir.x *= 6.5f;
     dir.y *= 6.5f;
     dir.z *= 6.5f;
-    work->aimPos.x += dir.x;
-    work->aimPos.y += dir.y;
-    if (work->aimPos.x > 425.0f) {
-        work->aimPos.x = 425.0f;
+    work->pos.x += dir.x;
+    work->pos.y += dir.y;
+    if (work->pos.x > 425.0f) {
+        work->pos.x = 425.0f;
     }
-    if (work->aimPos.x < -420.0f) {
-        work->aimPos.x = -420.0f;
+    if (work->pos.x < -420.0f) {
+        work->pos.x = -420.0f;
     }
-    if (work->aimPos.y > 620.0f) {
-        work->aimPos.y = 620.0f;
+    if (work->pos.y > 620.0f) {
+        work->pos.y = 620.0f;
     }
-    if (work->aimPos.y < 176.0f) {
-        work->aimPos.y = 176.0f;
+    if (work->pos.y < 176.0f) {
+        work->pos.y = 176.0f;
     }
-    aim.x = work->aimPos.x;
-    aim.y = work->aimPos.y;
-    aim.z = 120.0f + work->aimPos.z;
+    aim.x = work->pos.x;
+    aim.y = work->pos.y;
+    aim.z = 120.0f + work->pos.z;
     range = 3.0f;
     range += work->comRange;
     dist = fn_1_2968(aim, pos);
     if (dist < range) {
         work->comMoveF = 0;
     }
-    Hu3DModelPosSetV(mdlId, &work->aimPos);
+    Hu3DModelPosSetV(mdlId, &work->pos);
 }
 
 void fn_1_6B84(OMOBJ *obj)
@@ -521,7 +521,7 @@ void fn_1_6E20(OMOBJ *obj)
     M646COLL *coll;
 
     work = obj->data;
-    no = work->no;
+    no = work->playerNo;
     work->charNo = charNo = GwPlayerConf[no].charNo;
     work->padNo = GwPlayerConf[no].padNo;
     mdlId = obj->mdlId[0] = CharModelCreate(work->charNo, 4);
@@ -531,40 +531,40 @@ void fn_1_6E20(OMOBJ *obj)
     CharMotionDataClose(charNo);
     fn_1_5A64(obj, 5);
     work->stkX = work->stkY = 0.0f;
-    work->pos.x = work->pos.y = work->pos.z = 0.0f;
+    work->target.x = work->target.y = work->target.z = 0.0f;
     work->vel.x = work->vel.y = work->vel.z = 0.0f;
     work->rot.x = work->rot.y = work->rot.z = 0.0f;
-    work->pos.x = lbl_1_data_190[work->no].x;
-    work->pos.y = lbl_1_data_190[work->no].y;
-    work->pos.z = lbl_1_data_190[work->no].z;
-    omSetTra(obj, work->pos.x, work->pos.y, work->pos.z);
+    work->target.x = lbl_1_data_190[work->playerNo].x;
+    work->target.y = lbl_1_data_190[work->playerNo].y;
+    work->target.z = lbl_1_data_190[work->playerNo].z;
+    omSetTra(obj, work->target.x, work->target.y, work->target.z);
     omSetRot(obj, work->rot.x, work->rot.y, work->rot.z);
     Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
     Hu3DModelLayerSet(mdlId, 4);
     Hu3DModelShadowSet(mdlId);
-    gunMdlId = obj->mdlId[1] = Hu3DModelCreateData(lbl_1_data_1FC[work->no]);
+    gunMdlId = obj->mdlId[1] = Hu3DModelCreateData(lbl_1_data_1FC[work->playerNo]);
     hookName = CharModelItemHookGet(charNo, 4, 0);
     Hu3DModelHookSet(obj->mdlId[0], hookName, gunMdlId);
     Hu3DModelLayerSet(gunMdlId, 4);
-    work->aimPos.x = work->aimPos.y = work->aimPos.z = 0.0f;
+    work->pos.x = work->pos.y = work->pos.z = 0.0f;
     fn_1_6554(obj);
     coll = &work->coll;
     coll->active = 1;
-    coll->type = 7;
-    coll->score = 0;
-    coll->no = work->no;
-    coll->unk10 = 0;
-    coll->owner = obj;
-    coll->func18 = NULL;
-    coll->func1C = NULL;
-    coll->posP = &work->pos;
-    coll->rotP = &work->vel;
-    coll->u.sphere.pos = *coll->posP;
-    coll->u.sphere.radius = 40.0f;
-    coll->u.sphere.unk38 = 0.5f;
+    coll->group = 7;
+    coll->type = 0;
+    coll->unkC = work->playerNo;
+    coll->shape = 0;
+    coll->obj = obj;
+    coll->func = NULL;
+    coll->hook = NULL;
+    coll->pos = &work->target;
+    coll->vel = &work->vel;
+    coll->prevPos = *coll->pos;
+    coll->radius = 40.0f;
+    coll->push = 0.5f;
     fn_1_3E80(coll);
     fn_1_A028(obj);
-    if (work->comF == 0) {
+    if (work->type == 0) {
         obj->objFunc = fn_1_728C;
     }
     else {
@@ -594,7 +594,7 @@ void fn_1_728C(OMOBJ *obj)
             if (MgSeqModeGet() == 5) {
                 work->btnDown = HuPadBtnDown[work->padNo];
                 if (work->btnDown & PAD_BUTTON_A) {
-                    fn_1_589C(work->no);
+                    fn_1_589C(work->playerNo);
                     work->mode++;
                 }
             }
@@ -603,7 +603,7 @@ void fn_1_728C(OMOBJ *obj)
             }
             break;
         case 3:
-            if (fn_1_57DC(work->no)) {
+            if (fn_1_57DC(work->playerNo)) {
                 work->mode--;
             }
             break;
@@ -648,7 +648,7 @@ void fn_1_7858(OMOBJ *obj)
         case 2:
             if (MgSeqModeGet() == 5) {
                 if (work->comAimF && !work->comMoveF) {
-                    fn_1_589C(work->no);
+                    fn_1_589C(work->playerNo);
                     work->comShotNum++;
                     work->mode++;
                 }
@@ -658,7 +658,7 @@ void fn_1_7858(OMOBJ *obj)
             }
             break;
         case 3:
-            if (fn_1_57DC(work->no)) {
+            if (fn_1_57DC(work->playerNo)) {
                 work->comAimF = 0;
                 work->mode--;
             }
@@ -699,31 +699,13 @@ typedef struct M646TargetData_s {
     /* 0x0C */ M646TARGETROW row[5];
 } M646TARGETDATA; /* size 0x5C */
 
-typedef struct M646TargetGrp_s {
-    /* 0x0000 */ s16 mdlId;
-    /* 0x0002 */ s16 mdlId2;
-    /* 0x0004 */ s16 parentMdlId;
-    /* 0x0008 */ u32 type;
-    /* 0x000C */ M646TARGET target[5][12];
-    /* 0x2C1C */ s16 num[5];
-    /* 0x2C28 */ M646COLL coll;
-} M646TARGETGRP; /* size 0x2CCC */
-
-typedef struct M646TargetWork_s {
-    /* 0x00 */ s32 unk0;
-    /* 0x04 */ u32 type[6];
-    /* 0x1C */ M646TARGETGRP grp[6];
-} M646TARGETWORK; /* size 0x10CE4 */
-
-OMOBJ *lbl_1_bss_80;
-HuVecF lbl_1_bss_84[4];
 
 void fn_1_8270(OMOBJ *obj);
 void fn_1_8380(OMOBJ *obj, s32 grpNo);
 void fn_1_89EC(OMOBJ *obj);
 void fn_1_8ACC(OMOBJ *obj);
 void fn_1_8C88(OMOBJ *obj);
-s32 fn_1_8DAC(M646COLL *coll);
+s32 fn_1_8DAC(M646COLLCYL *coll);
 void fn_1_8E74(void);
 
 u32 lbl_1_data_2C0[4] = { DATANUM(DATA_m646, 0x4A), DATANUM(DATA_m646, 0x4C), DATANUM(DATA_m646, 0x4E), DATANUM(DATA_m646, 0x50) };
@@ -1071,21 +1053,21 @@ u32 lbl_1_data_1D50[6] = { DATANUM(DATA_m646, 0x31), DATANUM(DATA_m646, 0x33), D
 void fn_1_8158(OMOBJMAN *objman)
 {
     OMOBJ *obj;
-    M646TARGETWORK *work;
+    M646STAGEWORK *work;
 
     obj = omAddObjEx(objman, 30, 6, 6, -1, fn_1_8ACC);
     lbl_1_bss_80 = obj;
     obj->stat |= OM_STAT_MODELPAUSE;
-    work = HuMemDirectMallocNum(HEAP_HEAP, sizeof(M646TARGETWORK), HU_MEMNUM_OVL);
+    work = HuMemDirectMallocNum(HEAP_HEAP, sizeof(M646STAGEWORK), HU_MEMNUM_OVL);
     obj->data = work;
-    memset(work, 0, sizeof(M646TARGETWORK));
+    memset(work, 0, sizeof(M646STAGEWORK));
 }
 
 void fn_1_81F8(void) { }
 
 void fn_1_81FC(s16 no, HuVecF *pos)
 {
-    M646TARGETWORK *work = lbl_1_bss_80->data;
+    M646STAGEWORK *work = lbl_1_bss_80->data;
     pos->x = lbl_1_bss_84[no].x;
     pos->y = lbl_1_bss_84[no].y;
     pos->z = lbl_1_bss_84[no].z;
@@ -1093,7 +1075,7 @@ void fn_1_81FC(s16 no, HuVecF *pos)
 
 void fn_1_8270(OMOBJ *obj)
 {
-    M646TARGETWORK *work = obj->data;
+    M646STAGEWORK *work = obj->data;
     HU3D_MODELID mdlId = 0;
     HU3D_MOTIONID motId;
     s32 i;
@@ -1112,8 +1094,8 @@ void fn_1_8270(OMOBJ *obj)
 #pragma dont_inline on
 void fn_1_8380(OMOBJ *obj, s32 grpNo)
 {
-    M646TARGETWORK *work = obj->data;
-    M646TARGETGRP *grp = NULL;
+    M646STAGEWORK *work = obj->data;
+    M646STAGEPART *grp = NULL;
     M646TARGETDATA *data = NULL;
     M646TARGETROW *rowData = NULL;
     u32 type;
@@ -1127,11 +1109,11 @@ void fn_1_8380(OMOBJ *obj, s32 grpNo)
     HU3D_MOTIONID motId;
     HSF_OBJECT *objPtr;
     HSF_OBJECT *collObjPtr;
-    M646COLL *coll;
-    M646COLL *grpColl;
+    M646COLLCYL *coll;
+    M646COLLOBJ *grpColl;
 
-    grp = &work->grp[grpNo];
-    memset(grp, 0, sizeof(M646TARGETGRP));
+    grp = &work->part[grpNo];
+    memset(grp, 0, sizeof(M646STAGEPART));
     type = work->type[grpNo];
     grp->type = type;
     data = &lbl_1_data_1AB4[type];
@@ -1168,18 +1150,18 @@ void fn_1_8380(OMOBJ *obj, s32 grpNo)
             objPtr = Hu3DModelObjPtrGet(mdlId2, rowData->colNames[grp->num[row]]);
             if (objPtr != NULL) {
                 coll = &grp->target[row][j].coll;
-                coll->owner = &grp->target[row][j];
+                coll->obj = &grp->target[row][j];
                 coll->active = 1;
-                coll->type = 10;
-                coll->unk10 = 11;
-                coll->func18 = fn_1_8E74;
-                coll->func1C = fn_1_8DAC;
-                coll->row = row;
+                coll->group = 10;
+                coll->shape = 11;
+                coll->func = (void (*)(void *))fn_1_8E74;
+                coll->hook = (M646COLL_HOOK)fn_1_8DAC;
+                coll->rangeNo = row;
                 if (type == 5) {
-                    coll->score = rowData->score + j;
+                    coll->type = rowData->score + j;
                 }
                 else {
-                    coll->score = rowData->score;
+                    coll->type = rowData->score;
                 }
                 if (type == 5) {
                     Hu3DModelObjPosGet(parentMdlId, rowData->names[j], &lbl_1_bss_84[j]);
@@ -1193,24 +1175,24 @@ void fn_1_8380(OMOBJ *obj, s32 grpNo)
     if (collObjPtr != NULL) {
         grpColl = &grp->coll;
         grpColl->active = 1;
-        grpColl->type = 4;
-        grpColl->score = 12;
-        grpColl->no = 0;
-        grpColl->unk10 = 10;
-        grpColl->owner = obj;
-        grpColl->func18 = NULL;
-        grpColl->func1C = NULL;
+        grpColl->group = 4;
+        grpColl->type = 12;
+        grpColl->unkC = 0;
+        grpColl->shape = 10;
+        grpColl->obj = obj;
+        grpColl->func = NULL;
+        grpColl->hook = NULL;
         fn_1_436C(grpColl, collObjPtr);
         fn_1_43A0(grpColl);
-        fn_1_3EF8(grpColl);
+        fn_1_3EF8((M646COLL *)grpColl);
     }
 }
 #pragma dont_inline reset
 
 void fn_1_8800(OMOBJ *obj)
 {
-    M646TARGETWORK *work = obj->data;
-    M646TARGETGRP *grp = NULL;
+    M646STAGEWORK *work = obj->data;
+    M646STAGEPART *grp = NULL;
     M646TARGETDATA *data = NULL;
     M646TARGETROW *rowData = NULL;
     s32 i = 0;
@@ -1219,12 +1201,12 @@ void fn_1_8800(OMOBJ *obj)
     HuVecF pos;
 
     for (i = 0; i < 6; i++) {
-        grp = &work->grp[i];
+        grp = &work->part[i];
         data = &lbl_1_data_1AB4[grp->type];
         Hu3DModelPosGet(obj->mdlId[i], &pos);
-        (*grp->coll.u.box.shape)->x = pos.x;
-        (*grp->coll.u.box.shape)->y = pos.y;
-        (*grp->coll.u.box.shape)->z = pos.z;
+        (*grp->coll.xform)->pos.x = pos.x;
+        (*grp->coll.xform)->pos.y = pos.y;
+        (*grp->coll.xform)->pos.z = pos.z;
         for (row = 0; row < 5; row++) {
             rowData = &data->row[row];
             for (j = 0; j < rowData->num; j++) {
@@ -1256,7 +1238,7 @@ void fn_1_8980(void)
 
 void fn_1_89EC(OMOBJ *obj)
 {
-    M646TARGETWORK *work = obj->data;
+    M646STAGEWORK *work = obj->data;
     s32 unused = 0;
     u32 mask = 0;
     u32 bit = 0;
@@ -1280,8 +1262,8 @@ void fn_1_89EC(OMOBJ *obj)
 
 void fn_1_8ACC(OMOBJ *obj)
 {
-    M646TARGETWORK *work = obj->data;
-    M646TARGETWORK *work2 = obj->data;
+    M646STAGEWORK *work = obj->data;
+    M646STAGEWORK *work2 = obj->data;
     HU3D_MODELID mdlId = 0;
     HU3D_MOTIONID motId;
     s32 i;
@@ -1300,24 +1282,24 @@ void fn_1_8ACC(OMOBJ *obj)
 
 void fn_1_8C88(OMOBJ *obj)
 {
-    M646TARGETWORK *work = obj->data;
+    M646STAGEWORK *work = obj->data;
     s32 unused = 0;
     fn_1_8800(obj);
 }
 
-s32 fn_1_8DAC(M646COLL *coll)
+s32 fn_1_8DAC(M646COLLCYL *coll)
 {
-    M646TARGETWORK *work = lbl_1_bss_80->data;
-    M646TARGET *target = coll->owner;
+    M646STAGEWORK *work = lbl_1_bss_80->data;
+    M646TARGET *target = coll->obj;
 
     if (target->hitCnt == 0) {
-        target->pos.x = coll->u.hit.pos.x;
-        target->pos.y = coll->u.hit.pos.y;
-        target->pos.z = coll->u.hit.pos.z;
+        target->pos.x = coll->xf.pos.x;
+        target->pos.y = coll->xf.pos.y;
+        target->pos.z = coll->xf.pos.z;
         Hu3DModelHookObjReset(target->parentMdlId, coll->name);
         target->parentMdlId = -1;
         Hu3DModelPosSetV(target->mdlId, &target->pos);
-        switch (coll->score) {
+        switch (coll->type) {
             case 3:
             case 4:
             case 5:
@@ -1364,7 +1346,6 @@ typedef struct M646Rank_s {
     s32 rank;
 } M646RANK;
 
-OMOBJ *lbl_1_bss_B8;
 
 void fn_1_93E0(OMOBJ *obj);
 void fn_1_9764(OMOBJ *obj);
@@ -1655,7 +1636,6 @@ typedef struct M646ComParam_s {
     /* 0x08 */ s32 unk8;
 } M646COMPARAM;
 
-OMOBJ *lbl_1_bss_C0;
 
 void fn_1_9978(OMOBJ *obj);
 void fn_1_99A4(OMOBJ *obj);
@@ -1930,9 +1910,9 @@ void fn_1_9F80(OMOBJ *obj)
 void fn_1_A028(OMOBJ *obj)
 {
     M646PLAYERWORK *player = obj->data;
-    s32 *comF = &player->comF;
+    s32 *comF = &player->type;
     M646COMWORK *work = lbl_1_bss_C0->data;
-    M646COM **com = &work->com[player->no];
+    M646COM **com = &work->com[player->playerNo];
 
     if (work->mode == 0) {
         *com != NULL;
@@ -1965,11 +1945,11 @@ void fn_1_A124(void)
 
 void fn_1_A158(void)
 {
-    M646TARGETWORK *tgtWork = lbl_1_bss_80->data;
-    M646TARGETGRP *grp = NULL;
+    M646STAGEWORK *tgtWork = lbl_1_bss_80->data;
+    M646STAGEPART *grp = NULL;
     M646TARGETDATA *data = NULL;
     M646TARGETROW *rowData = NULL;
-    M646COLL *coll = NULL;
+    M646COLLCYL *coll = NULL;
     M646COMWORK *work = lbl_1_bss_C0->data;
     M646COMTARGET *comTarget = NULL;
     s32 loopF = TRUE;
@@ -1982,7 +1962,7 @@ void fn_1_A158(void)
     memset(work->rowNum, 0, sizeof(work->rowNum));
     while (loopF) {
         for (grpNo = 1; grpNo < 6; grpNo++) {
-            grp = &tgtWork->grp[grpNo];
+            grp = &tgtWork->part[grpNo];
             data = &lbl_1_data_1AB4[grp->type];
             for (row = 0; row < 5; row++) {
                 rowData = &data->row[row];
@@ -1994,7 +1974,7 @@ void fn_1_A158(void)
                     comTarget = &work->target[work->targetNum];
                     comTarget->target = target;
                     coll = &target->coll;
-                    if (coll->u.hit.pos.y > 620.0f || coll->u.hit.pos.y < 176.0f) {
+                    if (coll->xf.pos.y > 620.0f || coll->xf.pos.y < 176.0f) {
                         continue;
                     }
                     comTarget->row = row;
@@ -2115,7 +2095,7 @@ M646COMTARGET *fn_1_A8E0(M646COM *com)
     M646COMWORK *work = lbl_1_bss_C0->data;
     M646COMTARGET *best = NULL;
     M646PLAYERWORK *player = com->obj->data;
-    M646COLL *coll = NULL;
+    M646COLLCYL *coll = NULL;
     s16 row = 0;
     s16 j = 0;
     double minDist = 10000.0;
@@ -2130,9 +2110,9 @@ M646COMTARGET *fn_1_A8E0(M646COM *com)
     if (player->comWait > 0) {
         return NULL;
     }
-    aim.x = player->aimPos.x;
-    aim.y = player->aimPos.y;
-    aim.z = player->aimPos.z;
+    aim.x = player->pos.x;
+    aim.y = player->pos.y;
+    aim.z = player->pos.z;
     for (row = 0; row < 4; row++) {
         best = NULL;
         for (j = 0; j < work->rowNum[row]; j++) {
@@ -2143,9 +2123,9 @@ M646COMTARGET *fn_1_A8E0(M646COM *com)
         }
         for (k = 0; k < num; k++) {
             coll = &list[k]->target->coll;
-            pos.x = coll->u.hit.pos.x;
-            pos.y = coll->u.hit.pos.y;
-            pos.z = coll->u.hit.pos.z;
+            pos.x = coll->xf.pos.x;
+            pos.y = coll->xf.pos.y;
+            pos.z = coll->xf.pos.z;
             dist = fn_1_2968(pos, aim);
             if (dist < minDist) {
                 minDist = dist;
@@ -2168,7 +2148,7 @@ M646COMTARGET *fn_1_ABB0(M646COM *com)
     M646COMWORK *work = lbl_1_bss_C0->data;
     M646COMTARGET *best = NULL;
     M646PLAYERWORK *player = com->obj->data;
-    M646COLL *coll = NULL;
+    M646COLLCYL *coll = NULL;
     s16 row = 0;
     s16 j = 0;
     double minDist = 10000.0;
@@ -2182,9 +2162,9 @@ M646COMTARGET *fn_1_ABB0(M646COM *com)
     if (player->comWait > 0) {
         return NULL;
     }
-    aim.x = player->aimPos.x;
-    aim.y = player->aimPos.y;
-    aim.z = player->aimPos.z;
+    aim.x = player->pos.x;
+    aim.y = player->pos.y;
+    aim.z = player->pos.z;
     for (row = 0; row < 4; row++) {
         best = NULL;
         for (j = 0; j < work->rowNum[row]; j++) {
@@ -2195,9 +2175,9 @@ M646COMTARGET *fn_1_ABB0(M646COM *com)
         }
         for (k = 0; k < num; k++) {
             coll = &list[k]->target->coll;
-            pos.x = coll->u.hit.pos.x;
-            pos.y = coll->u.hit.pos.y;
-            pos.z = coll->u.hit.pos.z;
+            pos.x = coll->xf.pos.x;
+            pos.y = coll->xf.pos.y;
+            pos.z = coll->xf.pos.z;
             dist = fn_1_2968(pos, aim);
             if (dist < minDist) {
                 minDist = dist;
@@ -2223,7 +2203,7 @@ M646COMTARGET *fn_1_AE64(M646COM *com)
     HuVecF zero = { 0.0f, 0.0f, 0.0f };
     s16 row = 0;
     s16 j = 0;
-    M646COLL *coll = NULL;
+    M646COLLCYL *coll = NULL;
     double minDist = 10000.0;
     M646COMTARGET *comTarget;
     HuVecF pos;
@@ -2241,9 +2221,9 @@ M646COMTARGET *fn_1_AE64(M646COM *com)
             comTarget = work->rowTarget[row][j];
             if (comTarget->target->lockF == 0) {
                 coll = &comTarget->target->coll;
-                pos.x = coll->u.hit.pos.x;
-                pos.y = coll->u.hit.pos.y;
-                pos.z = coll->u.hit.pos.z;
+                pos.x = coll->xf.pos.x;
+                pos.y = coll->xf.pos.y;
+                pos.z = coll->xf.pos.z;
                 dist = fn_1_2968(pos, zero);
                 if (dist < minDist) {
                     minDist = dist;
@@ -2267,7 +2247,7 @@ M646COMTARGET *fn_1_B07C(M646COM *com)
     M646COMWORK *work = lbl_1_bss_C0->data;
     M646COMTARGET *best = NULL;
     M646PLAYERWORK *player = com->obj->data;
-    M646COLL *coll = NULL;
+    M646COLLCYL *coll = NULL;
     s16 row = 0;
     s16 j = 0;
     double minDist = 10000.0;
@@ -2278,9 +2258,9 @@ M646COMTARGET *fn_1_B07C(M646COM *com)
     HuVecF pos;
     float dist;
 
-    aim.x = player->aimPos.x;
-    aim.y = player->aimPos.y;
-    aim.z = player->aimPos.z;
+    aim.x = player->pos.x;
+    aim.y = player->pos.y;
+    aim.z = player->pos.z;
     for (row = 3; row >= 0; row--) {
         best = NULL;
         for (j = 0; j < work->rowNum[row]; j++) {
@@ -2291,9 +2271,9 @@ M646COMTARGET *fn_1_B07C(M646COM *com)
         }
         for (k = 0; k < num; k++) {
             coll = &list[k]->target->coll;
-            pos.x = coll->u.hit.pos.x;
-            pos.y = coll->u.hit.pos.y;
-            pos.z = coll->u.hit.pos.z;
+            pos.x = coll->xf.pos.x;
+            pos.y = coll->xf.pos.y;
+            pos.z = coll->xf.pos.z;
             dist = fn_1_2968(pos, aim);
             if (dist < minDist) {
                 minDist = dist;
