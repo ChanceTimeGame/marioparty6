@@ -91,6 +91,29 @@ typedef struct M646CollObj_s {
     M646COLLSEG *hitSeg; /* 0x3C */
 } M646COLLOBJ; /* size 0x40 */
 
+/* Cylinder-like collision target: shape 11, one segment and a range from lbl_1_data_108. */
+typedef struct M646CollCyl_s {
+    u32 active; /* 0x00 */
+    u32 group; /* 0x04 */
+    u32 type; /* 0x08 */
+    s32 unkC; /* 0x0C */
+    s32 shape; /* 0x10 */
+    void *obj; /* 0x14 */
+    void (*func)(void *obj); /* 0x18 */
+    M646COLL_HOOK hook; /* 0x1C */
+    s32 unk20; /* 0x20 */
+    M646COLLSEG *seg; /* 0x24 */
+    M646COLLSEG *segOld; /* 0x28 */
+    s32 objNum; /* 0x2C */
+    HSF_TRANSFORM xf; /* 0x30 xf.pos is the centre */
+    Mtx *mtx; /* 0x54 */
+    M646COLLSEG *hitSeg; /* 0x58 */
+    s16 rangeNo; /* 0x5C lbl_1_data_108 index */
+    s16 mdlId; /* 0x5E */
+    char name[0x40]; /* 0x60 */
+    HSF_OBJECT *hsfObj; /* 0xA0 */
+} M646COLLCYL; /* size 0xA4 */
+
 /* Collision registry work (lbl_1_bss_60->data). */
 typedef struct M646CollWork_s {
     M646COLL *actor[30]; /* 0x000 */
@@ -204,14 +227,20 @@ void fn_1_2BD8(void);
 void fn_1_2BDC(OMOBJ *obj);
 void fn_1_2BEC(OMOBJ *obj);
 s32 fn_1_2EE0(M646COLL *a, M646COLL *b);
-s32 fn_1_3350(M646COLL *a, M646COLL *b);
-s32 fn_1_3894(M646COLL *a, M646COLL *b);
+s32 fn_1_3350(M646COLL *a, M646COLLOBJ *b);
+s32 fn_1_3894(M646COLL *a, M646COLLCYL *b);
 s32 fn_1_3E80(M646COLL *coll);
 s32 fn_1_3EF8(M646COLL *coll);
 void fn_1_3F70(s32 idx);
 M646COLL *fn_1_3FD4(s32 idx);
+void fn_1_4044(M646COLLOBJ *b, HSF_OBJECT *objs, s32 num);
+void fn_1_4314(M646COLLOBJ *b, s16 mdlId);
+void fn_1_436C(M646COLLOBJ *b, HSF_OBJECT *obj);
+void fn_1_43A0(M646COLLOBJ *b);
 s32 fn_1_4804(M646COLLOBJ *b, HuVecF *pos);
 s32 fn_1_48A4(M646COLLOBJ *b, HuVecF *pos);
+void fn_1_48DC(M646COLLCYL *b, HSF_OBJECT *objs, s16 mdlId, char *name);
+void fn_1_4DD0(M646COLLCYL *b);
 void fn_1_4E28(OMOBJMAN *objman);
 void fn_1_543C(OMOBJMAN *objman);
 void fn_1_5564(s16 playerNo, s32 flag);
