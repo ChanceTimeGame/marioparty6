@@ -129,7 +129,7 @@ char lbl_1_data_279[] = "ske_R_arm1";
 
 void fn_1_1E4(s32 arg0);
 s32 fn_1_2CC(void);
-void fn_1_23D0(HuVecF *pos, HuVecF *dir, double speed, OMOBJ *obj);
+void fn_1_23D0(HuVecF pos, HuVecF dir, double speed, OMOBJ *obj);
 float fn_1_2968(HuVecF a, HuVecF b);
 s32 fn_1_3E80(M646COLL *coll);
 s32 fn_1_3EF8(M646COLL *coll);
@@ -179,12 +179,8 @@ void fn_1_589C(s16 no)
 {
     OMOBJ *obj = lbl_1_bss_70[no];
     M646PLAYERWORK *work = obj->data;
-    HuVecF dir;
-    HuVecF pos;
     fn_1_5A64(obj, 4);
-    dir = work->shotDir;
-    pos = work->shotPos;
-    fn_1_23D0(&pos, &dir, 0.3, obj);
+    fn_1_23D0(work->shotPos, work->shotDir, 0.3, obj);
     fn_1_B3C0(&work->shotPos, 0x7C1);
 }
 
