@@ -1562,7 +1562,7 @@ void fn_1_93E0(OMOBJ *obj)
             score = MgScoreCreate(DATANUM(DATA_mgconst, 0x31), -1, TRUE);
             entry->scoreP = score;
             MgScoreMaxDigitSet(score, 4);
-            entry->score = work->total = 0;
+            work->total = entry->score = 0;
             MgScoreValueSet(score, entry->score);
             MgScorePosSet(score, lbl_1_data_1D68[i][0] - 19.0f, lbl_1_data_1D68[i][1]);
             MgScoreColorSet(score, 66, 255, 122);
@@ -2328,7 +2328,7 @@ float fn_1_B2BC(M646COM *com)
 void fn_1_B3C0(HuVecF *pos, s32 seNo)
 {
     s16 vol;
-    s32 camBit;
+    s16 camBit;
     s16 pan;
     HuVecF pos2D;
     float t;
