@@ -1107,7 +1107,7 @@ config.libs = [
     Rel(
         "staffdll",
         objects={
-            Object(NonMatching, "REL/staffdll/staff.c"),
+            Object(Matching, "REL/staffdll/staff.c"),
         },
     ),
     Rel(
