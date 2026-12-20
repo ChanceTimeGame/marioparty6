@@ -43,6 +43,14 @@ typedef struct M602CamView_s {
     HuVecF target; /* 0x18 */
 } M602_CAMVIEW;
 
+/* The global light (size 0x20) */
+typedef struct M602Light_s {
+    s16 id; /* 0x00 */
+    HuVecF pos; /* 0x04 */
+    HuVecF target; /* 0x10 */
+    GXColor color; /* 0x1C */
+} M602_LIGHT;
+
 /* A card (size 0x54) */
 typedef struct M602Card_s {
     s16 modelId[5]; /* 0x00 */
@@ -128,12 +136,12 @@ void fn_1_4D68(void);
 void fn_1_4E48(void);
 void fn_1_4EEC(void);
 s16 fn_1_4F90(void);
-void fn_1_4FE8(void);
+s16 fn_1_4FE8(s16 no);
 s16 fn_1_502C(s16 no);
 s16 fn_1_5048(void);
 s16 fn_1_50D4(s16 no);
-void fn_1_50F0(void);
-void fn_1_5150(void);
+void fn_1_50F0(s16 no);
+void fn_1_5150(s16 no);
 s16 fn_1_5170(void);
 s16 fn_1_51D4(void);
 s16 fn_1_5238(s16 no);
