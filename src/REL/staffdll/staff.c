@@ -632,6 +632,96 @@ void fn_1_2BD4(OMOBJ *obj)
     fn_1_9E30(1, &fly2->pos, 1);
 }
 
+void fn_1_3140(OMOBJ *obj)
+{
+    OMOBJ *obj1 = lbl_1_bss_8;
+    OMOBJ *obj2 = lbl_1_bss_C;
+    STAFF_FLY *fly1 = &lbl_1_bss_5C[0];
+    STAFF_FLY *fly2 = &lbl_1_bss_5C[1];
+    if (obj->work[0] < 30) {
+        Hu3DModelObjPosGet(obj1->mdlId[0], "gN00m1-itemhook_R", &fly1->pos);
+        Hu3DModelObjPosGet(obj2->mdlId[0], "gN00m1-itemhook_R", &fly2->pos);
+        fn_1_9E30(0, &fly1->pos, 1);
+        fn_1_9E30(1, &fly2->pos, 1);
+    }
+    if (obj->work[0] == 30) {
+        Hu3DModelObjPosGet(obj1->mdlId[0], "gN00m1-itemhook_R", &fly1->pos);
+        Hu3DModelObjPosGet(obj2->mdlId[0], "gN00m1-itemhook_R", &fly2->pos);
+        lbl_1_bss_C->work[0] = 0;
+        lbl_1_bss_C->work[1] = 180;
+        lbl_1_bss_C->objFunc = fn_1_2BD4;
+    }
+    if (obj->work[0] == 60) {
+        Hu3DMotionShiftSet(obj1->mdlId[0], obj1->mtnId[3], 0.0f, 30.0f, HU3D_MOTATTR_NONE);
+        Hu3DMotionShiftSet(obj2->mdlId[0], obj2->mtnId[3], 0.0f, 30.0f, HU3D_MOTATTR_NONE);
+    } else if (obj->work[0] == 180) {
+        Hu3DMotionShiftSet(obj1->mdlId[0], obj1->mtnId[4], 0.0f, 30.0f, HU3D_MOTATTR_LOOP);
+        Hu3DMotionShiftSet(obj2->mdlId[0], obj2->mtnId[4], 0.0f, 30.0f, HU3D_MOTATTR_LOOP);
+        lbl_1_bss_8->objFunc = NULL;
+    }
+    obj->work[0]++;
+}
+
+void fn_1_3378(void)
+{
+    OMOBJ *obj = lbl_1_bss_8;
+    OMOBJ *obj1 = lbl_1_bss_8;
+    OMOBJ *obj2 = lbl_1_bss_C;
+    STAFF_FLY *fly1 = &lbl_1_bss_5C[0];
+    STAFF_FLY *fly2 = &lbl_1_bss_5C[1];
+    Hu3DMotionShiftSet(obj1->mdlId[0], obj1->mtnId[2], 0.0f, 30.0f, HU3D_MOTATTR_NONE);
+    Hu3DMotionShiftSet(obj2->mdlId[0], obj2->mtnId[2], 0.0f, 30.0f, HU3D_MOTATTR_NONE);
+    obj->work[0] = 0;
+    obj->objFunc = fn_1_3140;
+}
+
+void fn_1_3460(void)
+{
+    HuSprAttrReset(lbl_1_bss_82A, 0, HUSPR_ATTR_DISPOFF);
+    HuSprTPLvlSet(lbl_1_bss_82A, 0, 0.0f);
+    lbl_1_bss_30 = 1.0f;
+    lbl_1_bss_2C = 0.0f;
+}
+
+void fn_1_34E4(void)
+{
+    HuSprTPLvlSet(lbl_1_bss_82A, 0, 0.0f);
+    HuSprAttrSet(lbl_1_bss_82A, 0, HUSPR_ATTR_DISPOFF);
+    lbl_1_bss_30 = 0.0f;
+    lbl_1_bss_2C = 0.0f;
+}
+
+void fn_1_3568(OMOBJ *obj)
+{
+    HuVecF rot;
+    float y = fn_1_44(0.0f, 10.0f, obj->work[1], 360.0f);
+    Hu3DModelPosSet(lbl_1_bss_4->mdlId[0], -180.0f, 325.0f + y, 0.0f);
+    if (++obj->work[1] > 360) {
+        obj->work[1] -= 360;
+    }
+    Hu3DModelRotGet(lbl_1_bss_4->mdlId[0], &rot);
+    rot.x += 0.04f;
+    if (rot.x >= 360.0f) {
+        rot.x -= 360.0f;
+    }
+    rot.y += 0.12f;
+    if (rot.y >= 360.0f) {
+        rot.y -= 360.0f;
+    }
+    rot.z += 0.08f;
+    if (rot.z >= 360.0f) {
+        rot.z -= 360.0f;
+    }
+    Hu3DModelRotSetV(lbl_1_bss_4->mdlId[0], &rot);
+    if (lbl_1_bss_30 == 1.0f) {
+        lbl_1_bss_2C += 0.02f;
+        if (lbl_1_bss_2C > 1.0f) {
+            lbl_1_bss_2C = 1.0f;
+        }
+        HuSprTPLvlSet(lbl_1_bss_82A, 0, lbl_1_bss_2C);
+    }
+}
+
 /* @@PART2@@ */
 /* stand-ins until the splice (part 2 owns these) */
 void fn_1_9D14() { }
