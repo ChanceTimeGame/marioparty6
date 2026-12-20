@@ -1111,6 +1111,30 @@ config.libs = [
         },
     ),
     Rel(
+        "m627dll",
+        objects={
+            Object(NonMatching, "REL/m627dll/m627.c"),
+        },
+    ),
+    Rel(
+        "m602Dll",
+        objects={
+            Object(NonMatching, "REL/m602Dll/m602.c"),
+        },
+    ),
+    Rel(
+        "m662dll",
+        objects={
+            Object(NonMatching, "REL/m662dll/m662.c"),
+        },
+    ),
+    Rel(
+        "m631Dll",
+        objects={
+            Object(NonMatching, "REL/m631Dll/m631.c"),
+        },
+    ),
+    Rel(
         "mdbankdll",
         objects={
             Object(NonMatching, "REL/mdbankdll/mdbank.c"),
