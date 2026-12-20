@@ -7,10 +7,26 @@ Sections:
 	.bss        type:bss align:8
 
 REL/m662dll/m662.c:
-	.text       start:0x00000000 end:0x0000AFAC
-	.rodata     start:0x00000000 end:0x00000568
-	.data       start:0x00000000 end:0x00000568
-	.bss        start:0x00000000 end:0x00000C62
+	.text       start:0x00000000 end:0x000057C8
+	.rodata     start:0x00000000 end:0x000001E0
+	.data       start:0x00000000 end:0x00000100
+	.bss        start:0x00000000 end:0x00000C58
+
+REL/m662dll/game.c:
+	.text       start:0x000057C8 end:0x00008C08
+	.rodata     start:0x000001E0 end:0x00000300
+	.data       start:0x00000100 end:0x00000448
+	.bss        start:0x00000C58 end:0x00000C60
+
+REL/m662dll/stage.c:
+	.text       start:0x00008C08 end:0x0000A4B0
+	.rodata     start:0x00000300 end:0x00000520
+	.data       start:0x00000448 end:0x00000568
+	.bss        start:0x00000C60 end:0x00000C62
+
+REL/m662dll/end.c:
+	.text       start:0x0000A4B0 end:0x0000AFAC
+	.rodata     start:0x00000520 end:0x00000568
 
 REL/runtime.c:
 	.text       start:0x0000AFAC end:0x0000B9F0
