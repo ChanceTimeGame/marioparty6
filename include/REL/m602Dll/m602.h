@@ -15,6 +15,7 @@
 #include "game/frand.h"
 #include "game/gamemes.h"
 #include "game/mgscore.h"
+#include "game/mgtimer.h"
 #include "game/pad.h"
 #include "game/sprite.h"
 
@@ -75,15 +76,31 @@ typedef struct M602Round_s {
 
 /* A player (size 0x58) */
 typedef struct M602Player_s {
-    s16 unk0; /* 0x00 */
+    s16 unk0; /* 0x00: player number */
     s16 charNo; /* 0x02 */
-    u8 unk4[0x24 - 0x4]; /* 0x04 */
-    s16 state; /* 0x24 */
-    u8 unk26[0x52 - 0x26]; /* 0x26 */
-    s16 cardNo; /* 0x52 */
+    s16 padNo; /* 0x04 */
+    s16 grpNo; /* 0x06 */
+    s16 comDif; /* 0x08: -1 for a human player */
+    s16 mdlId; /* 0x0A */
+    s16 motId[12]; /* 0x0C */
+    s16 state; /* 0x24: motion number */
+    s16 unk26; /* 0x26 */
+    HuVecF pos; /* 0x28 */
+    HuVecF rot; /* 0x34 */
+    HuVecF scale; /* 0x40 */
+    s16 llightId; /* 0x4C */
+    s16 cardMdlId; /* 0x4E */
+    s16 cardAnimId; /* 0x50 */
+    s16 cardNo; /* 0x52: bank of the held card; 3 = none */
     s16 score; /* 0x54 */
-    s16 unk56; /* 0x56 */
+    s16 btn; /* 0x56: card buttons this frame (0x200 B, 0x100 A, 0x20 X) */
 } M602_PLAYER;
+
+/* The COM players' plan: card and press time per round (size 0x28) */
+typedef struct M602ComCard_s {
+    s16 card[10]; /* 0x00 */
+    s16 time[10]; /* 0x14 */
+} M602_COMCARD;
 
 void ObjectSetup(void);
 void fn_1_10C(s16 mode, s16 frameNo);
@@ -151,6 +168,7 @@ u8 fn_1_5C7C(s16 frameNo);
 void fn_1_6078(void);
 void fn_1_61E0(void);
 void fn_1_647C(void);
+void fn_1_6C5C(void);
 void fn_1_6DB8(void);
 void fn_1_6F00(void);
 s16 fn_1_6F14(void);
@@ -159,7 +177,10 @@ s16 fn_1_8E64(s16 frameNo);
 void fn_1_90B4(void);
 void fn_1_9378(void);
 void fn_1_9480(s32 flag);
+void fn_1_96EC(void);
+void fn_1_9D10(void);
 void fn_1_9ED8(void);
+s32 fn_1_9EEC(void);
 void fn_1_9F34(void);
 s32 fn_1_9FD8(void);
 void fn_1_A034(void);
@@ -168,6 +189,9 @@ void fn_1_A648(s16 frameNo);
 void fn_1_A78C(void);
 void fn_1_A81C(void);
 void fn_1_A914(s16 no, s16 arg1);
+s16 fn_1_AB40(s16 no);
+s32 fn_1_AB5C(void);
+void fn_1_AB64(void);
 void fn_1_AB68(s32 flag);
 
 #endif
