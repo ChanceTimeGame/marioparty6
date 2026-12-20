@@ -44,6 +44,16 @@ typedef struct StaffFly_s {
     HuVecF radiusEnd; //0x58
 } STAFF_FLY; //size 0x64
 
+/* a background flyer (13 of them, models of the fn_1_43D4 object) */
+typedef struct StaffBird_s {
+    s16 dir; //0x00
+    float time; //0x04
+    u8 unk8[4]; //0x08
+    HuVecF pos; //0x0C
+    float speed; //0x18
+    u8 unk1C[0x48]; //0x1C
+} STAFF_BIRD; //size 0x64
+
 float fn_1_44(float start, float end, float time, float maxTime);
 void fn_1_9E30(s16 no, HuVecF *pos, s32 arg2);
 void fn_1_9D14();
@@ -55,7 +65,7 @@ HU3D_LIGHTID lbl_1_bss_82C[2];
 HUSPR_GROUPID lbl_1_bss_82A;
 HUSPRID lbl_1_bss_828;
 s32 lbl_1_bss_824;
-float lbl_1_bss_310[325];
+STAFF_BIRD lbl_1_bss_310[13];
 s16 lbl_1_bss_304[6];
 HUWINID lbl_1_bss_2AC[44];
 HuVecF lbl_1_bss_12C[32];
@@ -804,6 +814,85 @@ void fn_1_3D8C(OMOBJ *obj)
         omDelObjEx(lbl_1_bss_0, obj);
     }
     obj = NULL;
+}
+
+void fn_1_3E2C(OMOBJ *obj)
+{
+    STAFF_BIRD *bird = lbl_1_bss_310;
+    s16 i;
+    for (i = 0; i < 13; i++, bird++) {
+        if (bird->time > 0.0f) {
+            Hu3DModelAttrReset(obj->mdlId[i], HU3D_ATTR_DISPOFF);
+            if (bird->dir == 0) {
+                bird->pos.x -= bird->speed;
+                if (bird->pos.x < -1500.0f) {
+                    bird->dir = rand8() % 2;
+                    bird->time = -frandmod(600);
+                    if (bird->dir == 0) {
+                        bird->pos.x = 1500.0f;
+                        bird->pos.y = frandmod(800) - 25;
+                        bird->pos.z = -200 - i * 100;
+                        Hu3DModelRotSet(obj->mdlId[i], 0.0f, -90.0f, 0.0f);
+                    } else {
+                        bird->pos.x = -1500.0f;
+                        bird->pos.y = frandmod(800) - 25;
+                        bird->pos.z = -200 - i * 100;
+                        Hu3DModelRotSet(obj->mdlId[i], 0.0f, 90.0f, 0.0f);
+                    }
+                    bird->speed = frandmod(8) + 2;
+                    Hu3DModelAttrSet(obj->mdlId[i], HU3D_ATTR_DISPOFF);
+                    Hu3DMotionSpeedSet(obj->mdlId[i], 1.0f + bird->speed / 10.0f);
+                }
+            } else {
+                bird->pos.x += bird->speed;
+                if (bird->pos.x > 1500.0f) {
+                    bird->dir = rand8() % 2;
+                    bird->time = -frandmod(600);
+                    if (bird->dir == 0) {
+                        bird->pos.x = 1500.0f;
+                        bird->pos.y = frandmod(800) - 25;
+                        bird->pos.z = -200 - i * 100;
+                        Hu3DModelRotSet(obj->mdlId[i], 0.0f, -90.0f, 0.0f);
+                    } else {
+                        bird->pos.x = -1500.0f;
+                        bird->pos.y = frandmod(800) - 25;
+                        bird->pos.z = -200 - i * 100;
+                        Hu3DModelRotSet(obj->mdlId[i], 0.0f, 90.0f, 0.0f);
+                    }
+                    bird->speed = frandmod(8) + 2;
+                    Hu3DModelAttrSet(obj->mdlId[i], HU3D_ATTR_DISPOFF);
+                    Hu3DMotionSpeedSet(obj->mdlId[i], 1.0f + bird->speed / 10.0f);
+                }
+            }
+            Hu3DModelPosSetV(obj->mdlId[i], &bird->pos);
+        } else {
+            bird->time += 1.0f;
+        }
+    }
+}
+
+void fn_1_43D4(OMOBJ *obj)
+{
+    STAFF_BIRD *bird = lbl_1_bss_310;
+    s16 i;
+    for (i = 0; i < 13; i++, bird++) {
+        bird->dir = rand8() % 2;
+        bird->time = -frandmod(600);
+        if (bird->dir == 0) {
+            bird->pos.x = 1500.0f;
+            bird->pos.y = frandmod(800) - 25;
+            bird->pos.z = -200 - i * 100;
+            Hu3DModelRotSet(obj->mdlId[i], 0.0f, -90.0f, 0.0f);
+        } else {
+            bird->pos.x = -1500.0f;
+            bird->pos.y = frandmod(800) - 25;
+            bird->pos.z = -200 - i * 100;
+            Hu3DModelRotSet(obj->mdlId[i], 0.0f, 90.0f, 0.0f);
+        }
+        bird->speed = frandmod(8) + 2;
+        Hu3DMotionSpeedSet(obj->mdlId[i], 1.0f + bird->speed / 10.0f);
+    }
+    obj->objFunc = fn_1_3E2C;
 }
 
 /* @@PART2@@ */
