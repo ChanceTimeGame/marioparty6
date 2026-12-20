@@ -1099,6 +1099,18 @@ config.libs = [
         },
     ),
     Rel(
+        "miraclebookdll",
+        objects={
+            Object(NonMatching, "REL/miraclebookdll/miraclebook.c"),
+        },
+    ),
+    Rel(
+        "staffdll",
+        objects={
+            Object(NonMatching, "REL/staffdll/staff.c"),
+        },
+    ),
+    Rel(
         "mdbankdll",
         objects={
             Object(NonMatching, "REL/mdbankdll/mdbank.c"),
