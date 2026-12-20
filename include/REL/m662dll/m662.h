@@ -349,15 +349,14 @@ void fn_1_7DE8(void);
 s16 fn_1_8754(void);
 void fn_1_887C(void);
 s32 fn_1_8B34(void);
-s16 fn_1_8B8C(void);
-s16 fn_1_8BCC(void);
+/* fn_1_8B8C and fn_1_8BCC (s16) are called unprototyped by m662.c's hooks: not declared here */
 void fn_1_8C08(void);
 void fn_1_90AC(void);
 void fn_1_9910(void);
 /* fn_1_9C1C (s16) is called unprototyped by fn_1_8B8C/8BCC: not declared here */
 s16 fn_1_A170(void);
 s32 fn_1_A430(void);
-s16 fn_1_A474(void);
+/* fn_1_A474 (s16) is called unprototyped by fn_1_310: not declared here */
 s32 fn_1_A4B0(void);
 s32 fn_1_A758(void);
 s32 fn_1_A780(void);
@@ -379,5 +378,14 @@ extern M662_PLAYER lbl_1_bss_2F4[2];
 extern M662_GAME lbl_1_bss_210;
 extern M662_EYE lbl_1_bss_D0[4];
 extern M662_BALL lbl_1_bss_0[13];
+
+/* Start a motion shift (M662_MOTION.shift*). */
+#define M662_MOTSET(no, mot, start, shift, attr, attrReset_) \
+    lbl_1_bss_3F4[no].shiftMode = 1;                         \
+    lbl_1_bss_3F4[no].shiftNo = mot;                         \
+    lbl_1_bss_3F4[no].shiftStart = start;                    \
+    lbl_1_bss_3F4[no].shiftEnd = shift;                    \
+    lbl_1_bss_3F4[no].shiftAttr = attr;                      \
+    lbl_1_bss_3F4[no].attrReset = attrReset_
 
 #endif
