@@ -55,10 +55,10 @@ typedef struct StaffBird_s {
 } STAFF_BIRD; //size 0x64
 
 float fn_1_44(float start, float end, float time, float maxTime);
-void fn_1_9E30(s16 no, HuVecF *pos, s32 arg2);
+void fn_1_9E30(s16 no, HuVecF *pos, s16 mode);
 void fn_1_9D14();
-void fn_1_A1F4(s16 no, HuVecF *pos, s32 arg2);
-void fn_1_A434(s16 no, HuVecF *pos, s32 arg2);
+void fn_1_A1F4(s16 no, HuVecF *pos, s16 mode);
+void fn_1_A434(s16 no, HuVecF *pos, s16 mode);
 
 /* .bss is laid out in reverse definition order */
 HU3D_LIGHTID lbl_1_bss_82C[2];
@@ -74,7 +74,7 @@ s16 lbl_1_bss_128;
 float lbl_1_bss_124;
 STAFF_FLY lbl_1_bss_5C[2];
 HuVecF lbl_1_bss_50;
-s32 lbl_1_bss_48[2];
+ANIMDATA *lbl_1_bss_48[2];
 s16 lbl_1_bss_44[2];
 s16 lbl_1_bss_40[2];
 s16 lbl_1_bss_3E;
@@ -995,8 +995,8 @@ void fn_1_4CD0(void)
 /* @@PART2@@ */
 /* stand-ins until the splice (part 2 owns these) */
 void fn_1_9D14() { }
-void fn_1_9E30(s16 no, HuVecF *pos, s32 arg2) { }
-void fn_1_A1F4(s16 no, HuVecF *pos, s32 arg2) { }
-void fn_1_A434(s16 no, HuVecF *pos, s32 arg2) { }
+void fn_1_9E30(s16 no, HuVecF *pos, s16 mode) { }
+void fn_1_A1F4(s16 no, HuVecF *pos, s16 mode) { }
+void fn_1_A434(s16 no, HuVecF *pos, s16 mode) { }
 
 /* @@END@@ */
