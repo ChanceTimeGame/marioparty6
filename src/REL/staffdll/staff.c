@@ -33,6 +33,7 @@ typedef struct StaffLine_s {
 typedef struct StaffFly_s {
     s16 state; //0x00
     float time; //0x04
+    float unk8; //0x08
     HuVecF pos; //0x0C
     HuVecF mid; //0x18
     HuVecF end; //0x24
@@ -44,9 +45,9 @@ typedef struct StaffFly_s {
 } STAFF_FLY; //size 0x64
 
 float fn_1_44(float start, float end, float time, float maxTime);
-float fn_1_9E30();
+void fn_1_9E30(s16 no, HuVecF *pos, s32 arg2);
 void fn_1_9D14();
-void fn_1_A1F4();
+void fn_1_A1F4(s16 no, HuVecF *pos, s32 arg2);
 void fn_1_A434(s16 no, HuVecF *pos, s32 arg2);
 
 /* .bss is laid out in reverse definition order */
@@ -369,10 +370,10 @@ void fn_1_67C(HuVecF *out, float t, HuVecF *a, HuVecF *b, HuVecF *c)
     out->z = fn_1_620(a->z, b->z, c->z, t);
 }
 
-void fn_1_884(void)
+void fn_1_884(OMOBJ *obj)
 {
-    HuVecF target;
     HuVecF pos;
+    HuVecF target;
     pos.x = fn_1_118(0.0f, -180.0f, lbl_1_bss_28, 120.0f);
     pos.y = fn_1_118(340.0f, 280.0f, lbl_1_bss_28, 120.0f);
     pos.z = fn_1_118(1400.0f, 1300.0f, lbl_1_bss_28, 120.0f);
@@ -472,7 +473,7 @@ void fn_1_1110(OMOBJ *obj)
     }
     for (i = 0; i < 31; i++) {
         if (lbl_1_bss_2AC[i] != -1) {
-            HuVecF *pos = &lbl_1_bss_12C[i];
+            lbl_1_bss_12C[i];
             lbl_1_bss_12C[i].y -= speed;
             HuWinPosSet(lbl_1_bss_2AC[i], lbl_1_bss_12C[i].x, lbl_1_bss_12C[i].y);
             if (lbl_1_bss_12C[i].y <= -60.0f) {
@@ -497,6 +498,145 @@ void fn_1_1684(OMOBJ *obj)
     obj->objFunc = fn_1_1110;
 }
 
+void fn_1_1758(OMOBJ *obj)
+{
+    OMOBJ *obj1 = lbl_1_bss_8;
+    OMOBJ *obj2 = lbl_1_bss_C;
+    STAFF_FLY *fly1 = &lbl_1_bss_5C[0];
+    STAFF_FLY *fly2 = &lbl_1_bss_5C[1];
+    HuVecF pos;
+    HuVecF tbl[3] = { { -380.0f, 250.0f, 0.0f }, { 20.0f, 250.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } };
+
+    if (fly1->state == 0) {
+        fn_1_370(&fly1->radius, &fly1->radiusEnd, 60.0f);
+        pos.x = fly1->radius.x * HuSin(fly1->time - 90.0f) - 180.0;
+        pos.y = 350.0 + -(fly1->radius.y * HuCos(fly1->time));
+        pos.z = fly1->radius.z * HuSin(fly1->time);
+        Hu3DModelPosSetV(obj1->mdlId[0], &pos);
+        Hu3DModelRotSet(obj1->mdlId[0], 45.0f + -fly1->time, 0.0f, -45.0f + 10.0f * ((fly1->radius.y - 100.0f) / 200.0f));
+        if ((fly1->time += fly1->speed) > 270.0f) {
+            fly1->time -= 360.0f;
+            fly1->radiusEnd.x = frandmod(100) + 150;
+            fly1->radiusEnd.y = frandmod(100) + 150;
+            fly1->radiusEnd.z = 200.0f;
+        }
+        if (obj->work[1] == 1) {
+            fly1->state = 1;
+            fly1->time = 0.0f;
+            Hu3DMotionShiftSet(obj1->mdlId[0], obj1->mtnId[1], 0.0f, 30.0f, HU3D_MOTATTR_LOOP);
+            Hu3DModelPosGet(obj1->mdlId[0], &fly1->pos);
+            fn_1_610(&fly1->mid, (fly1->pos.x + tbl[0].x) / 2.0f, 2.0f * ((fly1->pos.y + tbl[0].y) / 2.0f), 2.0f * ((fly1->pos.z + tbl[0].z) / 2.0f));
+            fn_1_610(&fly1->end, tbl[0].x, tbl[0].y, 200.0f + tbl[0].z);
+            Hu3DModelRotGet(obj1->mdlId[0], &fly1->rot);
+        }
+    } else if (fly1->state == 1) {
+        fn_1_67C(&pos, fn_1_118(0.0f, 1.0f, fly1->time, 120.0f), &fly1->pos, &fly1->mid, &fly1->end);
+        Hu3DModelPosSetV(obj1->mdlId[0], &pos);
+        fn_1_370(&fly1->rot, &tbl[2], 10.0f);
+        Hu3DModelRotSetV(obj1->mdlId[0], &fly1->rot);
+        if ((fly1->time += 1.0f) > 121.0f) {
+            fly1->state = 2;
+        }
+    }
+    if (fly2->state == 0) {
+        fn_1_370(&fly2->radius, &fly2->radiusEnd, 60.0f);
+        pos.x = fly2->radius.x * HuSin(90.0f + fly2->time) - 180.0;
+        pos.y = 350.0 + -(fly2->radius.y * HuCos(fly2->time));
+        pos.z = fly2->radius.z * HuSin(fly2->time);
+        Hu3DModelPosSetV(obj2->mdlId[0], &pos);
+        Hu3DModelRotSet(obj2->mdlId[0], 45.0f + -fly2->time, 0.0f, 45.0f - 10.0f * ((fly2->radius.y - 100.0f) / 200.0f));
+        if ((fly2->time += fly2->speed) > 270.0f) {
+            fly2->time -= 360.0f;
+            fly2->radiusEnd.x = frandmod(100) + 150;
+            fly2->radiusEnd.y = frandmod(100) + 150;
+            fly2->radiusEnd.z = 200.0f;
+        }
+        if (obj->work[1] == 1) {
+            fly2->state = 1;
+            fly2->time = 0.0f;
+            Hu3DMotionShiftSet(obj2->mdlId[0], obj2->mtnId[1], 0.0f, 30.0f, HU3D_MOTATTR_LOOP);
+            Hu3DModelPosGet(obj2->mdlId[0], &fly2->pos);
+            fn_1_610(&fly2->mid, (fly2->pos.x + tbl[1].x) / 2.0f, 2.0f * ((fly2->pos.y + tbl[1].y) / 2.0f), 2.0f * ((fly2->pos.z + tbl[1].z) / 2.0f));
+            fn_1_610(&fly2->end, tbl[1].x, tbl[1].y, 200.0f + tbl[1].z);
+            Hu3DModelRotGet(obj2->mdlId[0], &fly2->rot);
+        }
+    } else if (fly2->state == 1) {
+        fn_1_67C(&pos, fn_1_118(0.0f, 1.0f, fly2->time, 120.0f), &fly2->pos, &fly2->mid, &fly2->end);
+        Hu3DModelPosSetV(obj2->mdlId[0], &pos);
+        fn_1_370(&fly2->rot, &tbl[2], 10.0f);
+        Hu3DModelRotSetV(obj2->mdlId[0], &fly2->rot);
+        if ((fly2->time += 1.0f) > 121.0f) {
+            fly2->state = 2;
+        }
+    }
+    Hu3DModelPosGet(obj1->mdlId[0], &pos);
+    fn_1_A434(0, &pos, 1);
+    Hu3DModelPosGet(obj2->mdlId[0], &pos);
+    fn_1_A434(1, &pos, 1);
+}
+
+void fn_1_29D4(void)
+{
+    OMOBJ *obj = lbl_1_bss_8;
+    STAFF_FLY *fly1 = &lbl_1_bss_5C[0];
+    STAFF_FLY *fly2 = &lbl_1_bss_5C[1];
+    fly1->time = 0.0f;
+    fly1->speed = 0.5f;
+    fly1->state = 0;
+    fly1->radiusEnd.x = fly1->radius.x = frandmod(100) + 100;
+    fly1->radiusEnd.y = fly1->radius.y = frandmod(200) + 100;
+    fly1->radiusEnd.z = fly1->radius.z = 200.0f;
+    fly2->time = 270.0f;
+    fly2->speed = 0.5f;
+    fly2->state = 0;
+    fly2->radiusEnd.x = fly2->radius.x = frandmod(100) + 100;
+    fly2->radiusEnd.y = fly2->radius.y = frandmod(200) + 100;
+    fly2->radiusEnd.z = fly2->radius.z = 200.0f;
+    obj->work[1] = 0;
+    obj->objFunc = fn_1_1758;
+}
+
+void fn_1_2B94(void)
+{
+    OMOBJ *obj = lbl_1_bss_8;
+    obj->work[1] = 1;
+    lbl_1_bss_C->objFunc = fn_1_884;
+}
+
+void fn_1_2BD4(OMOBJ *obj)
+{
+    STAFF_FLY *fly1 = &lbl_1_bss_5C[0];
+    STAFF_FLY *fly2 = &lbl_1_bss_5C[1];
+    HuVecF pos;
+    pos.x = 200.0 * HuSin(obj->work[0]) - 180.0;
+    pos.y = 50.0f + fly1->pos.y;
+    if (pos.y > 600.0f) {
+        fn_1_A1F4(0, NULL, 1);
+    }
+    pos.z = 200.0 * HuCos(obj->work[0]);
+    fn_1_370(&fly1->pos, &pos, 10.0f);
+    pos.x = 200.0 * HuSin(obj->work[1]) - 180.0;
+    pos.y = 50.0f + fly2->pos.y;
+    if (pos.y > 600.0f) {
+        fn_1_A1F4(1, NULL, 1);
+    }
+    pos.z = 200.0 * HuCos(obj->work[1]);
+    fn_1_370(&fly2->pos, &pos, 10.0f);
+    if ((obj->work[0] += 4) > 360) {
+        obj->work[0] -= 360;
+    }
+    if ((obj->work[1] += 4) > 360) {
+        obj->work[1] -= 360;
+    }
+    fn_1_9E30(0, &fly1->pos, 1);
+    fn_1_9E30(1, &fly2->pos, 1);
+}
+
 /* @@PART2@@ */
+/* stand-ins until the splice (part 2 owns these) */
+void fn_1_9D14() { }
+void fn_1_9E30(s16 no, HuVecF *pos, s32 arg2) { }
+void fn_1_A1F4(s16 no, HuVecF *pos, s32 arg2) { }
+void fn_1_A434(s16 no, HuVecF *pos, s32 arg2) { }
 
 /* @@END@@ */
