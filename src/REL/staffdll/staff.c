@@ -895,6 +895,58 @@ void fn_1_43D4(OMOBJ *obj)
     obj->objFunc = fn_1_3E2C;
 }
 
+void fn_1_4668(OMOBJ *obj)
+{
+    HuVecF pos;
+    float speed = 2.6f;
+    s16 no = obj->work[0];
+    if (obj->work[1] == 0) {
+        obj->work[1] = 1;
+        obj->work[2] = rand8() % 2;
+        if (rand8() % 2 == 0) {
+            Hu3DModelPosSet(obj->mdlId[no], 900.0f, frandmod(200) + 525, -500.0f);
+        } else {
+            Hu3DModelPosSet(obj->mdlId[no], 900.0f, -frandmod(200) + 125, -500.0f);
+        }
+        Hu3DModelPosGet(obj->mdlId[no], &pos);
+        Hu3DModelRotSet(obj->mdlId[no], 0.0f, -90.0f, 0.0f);
+        if (obj->work[2] == 1) {
+            pos.x = -900.0f;
+            Hu3DModelPosSetV(obj->mdlId[no], &pos);
+            Hu3DModelRotSet(obj->mdlId[no], 0.0f, 90.0f, 0.0f);
+        }
+        Hu3DModelAttrReset(obj->mdlId[no], HU3D_ATTR_DISPOFF);
+        lbl_1_bss_50.x = 0.1f * (frandmod(10) - 5);
+        lbl_1_bss_50.y = 0.1f * (frandmod(10) - 5);
+        lbl_1_bss_50.z = 0.1f * (frandmod(10) - 5);
+    }
+    if (obj->work[1] == 1) {
+        Hu3DModelPosGet(obj->mdlId[no], &pos);
+        if (obj->work[2] == 0) {
+            pos.x -= speed;
+        } else {
+            pos.x += speed;
+        }
+        Hu3DModelPosSetV(obj->mdlId[no], &pos);
+        if ((pos.x < -900.0f && obj->work[2] == 0) || (pos.x > 900.0f && obj->work[2] == 1)) {
+            obj->work[1] = 0;
+            obj->work[0]++;
+            if (obj->work[0] >= 13) {
+                obj->objFunc = NULL;
+                obj->work[0] = 0;
+            }
+            Hu3DModelAttrSet(obj->mdlId[no], HU3D_ATTR_DISPOFF);
+        }
+        if (obj->work[0] >= 13) {
+            Hu3DModelRotGet(obj->mdlId[no], &pos);
+            pos.x += lbl_1_bss_50.x;
+            pos.y += lbl_1_bss_50.y;
+            pos.z += lbl_1_bss_50.z;
+            Hu3DModelRotSetV(obj->mdlId[no], &pos);
+        }
+    }
+}
+
 /* @@PART2@@ */
 /* stand-ins until the splice (part 2 owns these) */
 void fn_1_9D14() { }
