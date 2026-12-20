@@ -13,6 +13,8 @@
 #include "game/pad.h"
 #include "game/printfunc.h"
 #include "game/seqman.h"
+#include "game/sprite.h"
+#include "game/flag.h"
 #include "string.h"
 #include "dolphin.h"
 
@@ -22,7 +24,7 @@
 typedef struct M662Pad_s {
     s32 btn; /* 0x00 */
     s32 btnDown; /* 0x04 */
-    s16 btnRep; /* 0x08 */
+    u16 btnRep; /* 0x08 */
     s8 stkX; /* 0x0A */
     s8 stkY; /* 0x0B */
     s8 subStkX; /* 0x0C */
@@ -67,28 +69,28 @@ typedef struct M662Player_s {
 typedef struct M662Motion_s {
     HU3D_MOTIONID motId[6]; /* 0x00 */
     s16 no; /* 0x0C */
-    s16 nextNo; /* 0x0E */
+    s16 curNo; /* 0x0E */
     float speed; /* 0x10 */
-    float unk14; /* 0x14 */
-    float unk18; /* 0x18 */
-    float unk1C; /* 0x1C */
-    float unk20; /* 0x20 */
+    float curSpeed; /* 0x14 */
+    float time; /* 0x18 */
+    float curTime; /* 0x1C */
+    float maxTime; /* 0x20 */
     u32 attr; /* 0x24 */
-    s32 unk28; /* 0x28 */
-    s32 unk2C; /* 0x2C */
-    s32 unk30; /* 0x30 */
-    s16 unk34; /* 0x34 */
-    s16 unk36; /* 0x36 */
-    float unk38; /* 0x38 */
-    s32 unk3C; /* 0x3C */
-    s32 unk40; /* 0x40 */
-    s16 unk44; /* 0x44 */
-    s16 unk46; /* 0x46 */
-    s32 unk48; /* 0x48 */
-    float unk4C; /* 0x4C */
-    float unk50; /* 0x50 */
-    float unk54; /* 0x54 */
-    float unk58; /* 0x58 */
+    u32 curAttr; /* 0x28 */
+    u32 attrReset; /* 0x2C */
+    s32 endF; /* 0x30 */
+    s16 nextF; /* 0x34 */
+    s16 nextNo; /* 0x36 */
+    float nextTime; /* 0x38 */
+    u32 nextAttr; /* 0x3C */
+    u32 nextAttrReset; /* 0x40 */
+    s16 shiftMode; /* 0x44 */
+    s16 shiftNo; /* 0x46 */
+    u32 shiftAttr; /* 0x48 */
+    float shiftStart; /* 0x4C */
+    float shiftEnd; /* 0x50 */
+    float shiftTime; /* 0x54 */
+    float shiftMaxTime; /* 0x58 */
     u8 unk5C[4]; /* 0x5C */
 } M662_MOTION; /* size 0x60 */
 
@@ -104,14 +106,37 @@ typedef struct M662Model_s {
 
 #define M662_MODEL_MAX 46
 
+/* Pan (by x) and volume (by z) of a sound from where it is (fn_1_48E8, fn_1_5008). */
 typedef struct M662Sound_s {
-    s16 unkC4; /* 0x00 */
-    s16 unkC6; /* 0x02 */
-    s16 unkC8; /* 0x04 */
-    s16 padCA; /* 0x06 */
-    float unkCC; /* 0x08 */
-    float unkD0; /* 0x0C */
+    s16 min; /* 0x00 */
+    s16 max; /* 0x02 */
+    s16 mid; /* 0x04 */
+    s16 pad06; /* 0x06 */
+    float posMin; /* 0x08 */
+    float posMax; /* 0x0C */
 } M662_SOUND; /* size 0x10 */
+
+/* The particle effect's work, one per particle (fn_1_3F94, fn_1_4470). */
+typedef struct M662PartWork_s {
+    s32 unk00; /* 0x00 */
+    HuVecF unk04; /* 0x04 */
+    GXColor color; /* 0x10 */
+    GXColor colorEnd; /* 0x14 */
+    HuVecF velMul; /* 0x18 */
+    float gravity; /* 0x24 */
+    float rotSpeed; /* 0x28 */
+    float scaleSpeed; /* 0x2C */
+    float scaleMul; /* 0x30 */
+    float alphaSpeed; /* 0x34 */
+    float colorSpeed; /* 0x38 */
+} M662_PARTWORK; /* size 0x3C */
+
+/* lbl_1_bss_A74 */
+typedef struct M662Particle_s {
+    HU3D_MODELID id[1]; /* 0x00 */
+    s16 num[1]; /* 0x02 */
+    M662_PARTWORK *work[1]; /* 0x04 */
+} M662_PARTICLE; /* size 0x08 */
 
 /* The game's shared state (lbl_1_bss_210). */
 typedef struct M662Game_s {
@@ -139,9 +164,9 @@ typedef struct M662Game_s {
     float unk90; /* 0x90 */
     u8 unk94[4]; /* 0x94 */
     s32 bgmNo; /* 0x98 */
-    s32 unk9C; /* 0x9C */
+    s32 bgmId; /* 0x9C */
     s32 jingleNo; /* 0xA0 */
-    s32 unkA4; /* 0xA4 */
+    s32 jingleId; /* 0xA4 */
     u8 unkA8[4]; /* 0xA8 */
     s32 seNo[4]; /* 0xAC */
     s16 seF[4]; /* 0xBC */
@@ -231,10 +256,43 @@ void fn_1_1DFC(void);
 void fn_1_1FD0(void);
 void fn_1_223C(void);
 void fn_1_234C(void);
+void fn_1_2670(void);
+s16 fn_1_2DA0(float *value, float div, float start, float end);
+MGTIMER *fn_1_2EC0(int type, int maxTime, int endTime, float x, float y);
+void fn_1_2F34(MGTIMER *timer);
+BOOL fn_1_2F60(MGTIMER *timer);
+void fn_1_2F88(MGTIMER *timer);
+void fn_1_2FC0(s16 padNo, s16 min, s16 max);
+void fn_1_3258(s16 padNo, s16 no);
+s16 fn_1_3AC4(s16 mdlId, s16 lightId);
+s16 fn_1_3BDC(s16 mdlId, s16 lightId);
+float fn_1_3C74(float max);
+void fn_1_3CEC(void);
+void fn_1_3F94(HuVecF *pos);
+s16 fn_1_4270(s16 no, s16 parManId, HuVecF pos, HuVecF vel, float scale, s16 time, M662_PARTWORK *work);
+void fn_1_4470(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx);
+void fn_1_48E8(M662_PLAYER *player, s16 type);
 void fn_1_4D04(void);
+void fn_1_4E48(void);
+void fn_1_4EAC(void);
+void fn_1_4EFC(s16 bgmF, s16 speed);
+void fn_1_4FA8(s16 bgmF);
+void fn_1_5008(s16 no, s16 type, HuVecF *pos);
+void fn_1_5468(s16 no, s16 pan);
+void fn_1_54F8(s16 no, s16 pitch);
+void fn_1_5588(s16 no, s16 vol);
+void fn_1_5618(s16 no);
+void fn_1_56E0(s16 no);
+void fn_1_57A8(void);
 s32 fn_1_57C8(void);
+void fn_1_5884(void);
+s16 fn_1_58B0(void);
 
 /* Part 2 (0x5A5C-) */
+void fn_1_5A5C(void);
+void fn_1_7DE8(void);
+void fn_1_887C(void);
+void fn_1_AD68(void);
 void fn_1_8B34(void);
 s32 fn_1_8B8C(void);
 s32 fn_1_8BCC(void);
@@ -250,7 +308,7 @@ extern M662_WORK lbl_1_bss_C50;
 extern M662_CAMERAWORK lbl_1_bss_B08;
 extern M662_LIGHT lbl_1_bss_ACC;
 extern M662_SHADOW lbl_1_bss_A7C;
-extern u8 lbl_1_bss_A74[8];
+extern M662_PARTICLE lbl_1_bss_A74;
 extern M662_MODEL lbl_1_bss_4B4[M662_MODEL_MAX];
 extern M662_MOTION lbl_1_bss_3F4[2];
 extern M662_PLAYER lbl_1_bss_2F4[2];
