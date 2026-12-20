@@ -1,4 +1,5 @@
 /* @@HEAD@@ */
+#define _MATH_H
 #include "game/actman.h"
 #include "game/audio.h"
 #include "game/charman.h"
@@ -86,17 +87,21 @@ typedef struct M627Player_s {
     s16 team; /* 0x16 */
     s16 charNo; /* 0x18 */
     int motNo; /* 0x1C */
-    int timer; /* 0x20 */
+    int seqTimer; /* 0x20 */
     s16 actState; /* 0x24 */
     s16 actTimer; /* 0x26 */
     HU3D_MODELID mdlId; /* 0x28 */
     float motSpeed; /* 0x2C */
     s16 comF; /* 0x30 */
-    s16 comDif; /* 0x32 */
+    s16 comLevel; /* 0x32 */
     M627_TILE *target; /* 0x34 */
-    u8 unk38[0x56 - 0x38];
+    HuVecF targetPos; /* 0x38 */
+    s16 timer; /* 0x44 */
+    s16 stuck; /* 0x46 */
+    HuVecF lastPos; /* 0x48 */
+    s16 wait; /* 0x54 */
     s16 unk56; /* 0x56 */
-    s16 unk58; /* 0x58 */
+    s16 mode; /* 0x58 */
     M627_TILE *recent[2]; /* 0x5C */
 } M627_PLAYER;
 
@@ -105,7 +110,15 @@ typedef struct M627Ball_s {
     MGACTOR *actor; /* 0x00 */
     s16 no; /* 0x04 */
     HU3D_MODELID mdlId; /* 0x06 */
-    u8 unk8[0x34 - 0x8];
+    HU3D_MOTIONID motId; /* 0x08 */
+    u32 unkC; /* 0x0C */
+    HuVecF vel; /* 0x10 */
+    HuVecF unk1C; /* 0x1C */
+    s16 unk28; /* 0x28 */
+    s16 seF; /* 0x2A */
+    int seId; /* 0x2C */
+    s16 unk30; /* 0x30 */
+    s16 unk32; /* 0x32 */
 } M627_BALL;
 
 void *fn_1_A0(int prio, u32 size, OMOBJ_FUNC func);
@@ -121,7 +134,7 @@ void fn_1_420(s16 mode, s16 frameNo);
 void fn_1_424(s16 mode, s16 frameNo);
 void fn_1_428(s16 mode, s16 frameNo);
 void fn_1_42C(s16 mode, s16 frameNo);
-void fn_1_430(s16 camBit, HuVecF *pos, s16 seNo);
+int fn_1_430(s16 camBit, HuVecF *pos, s16 seNo);
 void fn_1_5B8(s16 camBit, HuVecF *pos, int seNo);
 void fn_1_73C(int seNo);
 int fn_1_764(s16 pan, s16 seNo);
@@ -465,7 +478,7 @@ void fn_1_42C(s16 mode, s16 frameNo)
 }
 
 #pragma auto_inline on
-void fn_1_430(s16 camBit, HuVecF *pos, s16 seNo)
+int fn_1_430(s16 camBit, HuVecF *pos, s16 seNo)
 {
     HuVecF pos2D;
     s16 pan;
@@ -487,7 +500,7 @@ void fn_1_430(s16 camBit, HuVecF *pos, s16 seNo)
             pan = 64.0f + (32.0f * (pos2D.x - 324.0f)) / 300.0f;
         }
     }
-    HuAudFXPlayVolPan(seNo, 127, pan);
+    return HuAudFXPlayVolPan(seNo, 127, pan);
 }
 
 void fn_1_5B8(s16 camBit, HuVecF *pos, int seNo)
@@ -1299,12 +1312,12 @@ void fn_1_39A8(OMOBJ *obj)
     M627_PLAYER *work = obj->data;
     MGACTOR_PARAM param = { 0 };
     char *hookName;
-    u16 camBit;
+    int camBit;
 
-    work->timer = 0;
+    work->seqTimer = 0;
     work->charNo = GwPlayerConf[work->playerNo].charNo;
     work->team = (GwPlayerConf[work->playerNo].grpNo == 0) ? 0 : 1;
-    work->comDif = GwPlayerConf[work->playerNo].comDif;
+    work->comLevel = GwPlayerConf[work->playerNo].comDif;
     work->actState = 0;
     work->winF = 0;
     camBit = (work->team == 0) ? 1 : 2;
@@ -1327,7 +1340,7 @@ void fn_1_39A8(OMOBJ *obj)
     work->comF = GwPlayerConf[work->playerNo].type;
     work->target = NULL;
     work->unk56 = 0;
-    work->unk58 = 0;
+    work->mode = 0;
     work->recent[0] = work->recent[1] = NULL;
     MgPlayerComStkOn(work->player);
     MgActorColMaskSet(work->player->actor, (work->team == 0) ? 1 : 2);
@@ -1353,7 +1366,7 @@ void fn_1_3D6C(OMOBJ *obj)
 {
     M627_PLAYER *work = obj->data;
     if (MgSeqModeGet() == MGSEQ_MODE_FADEIN) {
-        work->timer = 0;
+        work->seqTimer = 0;
         fn_1_140(obj, fn_1_3DC8);
         return;
     }
@@ -1365,13 +1378,13 @@ void fn_1_3DC8(OMOBJ *obj)
     HSF_OBJECT *hsfObj;
     HuVecF pos;
 
-    work->timer++;
+    work->seqTimer++;
     pos.x = pos.y = pos.z = 0.0f;
-    if (work->timer == 60) {
+    if (work->seqTimer == 60) {
         MgActorColAttrSet(work->player->actor, 6);
         Hu3DModelAttrReset(lbl_1_bss_30, HU3D_MOTATTR_PAUSE);
         fn_1_3924(work, 1, 1.0f, HU3D_MOTATTR_LOOP);
-    } else if (work->timer > 60) {
+    } else if (work->seqTimer > 60) {
         hsfObj = Hu3DModelObjPtrGet(lbl_1_bss_30, lbl_1_data_F68[work->posNo]);
         pos.x = hsfObj->mesh.curr.pos.x;
         pos.y = 10.0f + hsfObj->mesh.curr.pos.y;
@@ -1381,7 +1394,7 @@ void fn_1_3DC8(OMOBJ *obj)
         Hu3DModelPosSetV(work->player->actor->mdlId, &pos);
         Hu3DModelRotSet(work->player->actor->mdlId, 0.0f, hsfObj->mesh.curr.rot.y, 0.0f);
         Hu3DModelAttrReset(work->player->actor->mdlId, HU3D_ATTR_DISPOFF);
-        if (work->timer == 260) {
+        if (work->seqTimer == 260) {
             MgActorPosSetRaw(work->player->actor, &pos);
             Hu3DModelPosSetV(work->player->actor->mdlId, &pos);
             fn_1_3924(work, 0, 5.0f, HU3D_MOTATTR_LOOP);
@@ -1391,7 +1404,7 @@ void fn_1_3DC8(OMOBJ *obj)
         Hu3DModelAttrSet(lbl_1_bss_30, HU3D_ATTR_DISPOFF);
         MgActorColAttrReset(work->player->actor, 6);
         work->player->actor->gravity = 150.0f;
-        work->timer = 0;
+        work->seqTimer = 0;
         fn_1_140(obj, fn_1_4070);
         return;
     }
@@ -1494,21 +1507,22 @@ void fn_1_492C(OMOBJ *obj)
     M627_PLAYER *work = obj->data;
     if (MgSeqModeGet() == MGSEQ_MODE_PREWIN) {
         MgPlayerComStkOn(work->player);
-        work->timer = 0;
+        work->seqTimer = 0;
         if (lbl_1_bss_10 != -1) {
             fn_1_140(obj, fn_1_49B8);
+            return;
         } else {
             fn_1_140(obj, fn_1_4B04);
+            return;
         }
-        return;
     }
 }
 
 void fn_1_49B8(OMOBJ *obj)
 {
     M627_PLAYER *work = obj->data;
-    work->timer++;
-    if (work->timer == 140) {
+    work->seqTimer++;
+    if (work->seqTimer == 140) {
         if (work->winF != 0) {
             Hu3DModelCameraSet(work->player->actor->mdlId, 1);
             MgActorPosSet(work->player->actor, &lbl_1_data_E88[work->posNo]);
@@ -1531,9 +1545,9 @@ void fn_1_4B04(OMOBJ *obj)
     M627_PLAYER *work = obj->data;
     s16 dispF;
 
-    work->timer++;
-    if (work->timer < 30) {
-        dispF = (work->timer % 5 == 0) ? 0 : 1;
+    work->seqTimer++;
+    if (work->seqTimer < 30) {
+        dispF = ((work->seqTimer / 5) % 2 == 0) ? 0 : 1;
         if (dispF) {
             Hu3DModelAttrReset(work->mdlId, HU3D_ATTR_DISPOFF);
         } else {
@@ -1577,7 +1591,11 @@ void fn_1_4D54(M627_PLAYER *work, M627_TILE *tile)
 
 s16 fn_1_4DB4(M627_PLAYER *work, M627_TILE *tile)
 {
-    return (work->recent[0] == tile || work->recent[1] == tile) ? 1 : 0;
+    if (work->recent[0] == tile || work->recent[1] == tile) {
+        return 1;
+    } else {
+        return 0;
+    }
 }
 
 void fn_1_4DDC(M627_PLAYER *work)
@@ -1644,7 +1662,7 @@ M627_TILE *fn_1_5090(M627_PLAYER *work)
         if (work->target == tile) {
             continue;
         }
-        if (work->comDif >= 2 && tile->pos.z < lbl_1_bss_8[0]->actor->pos.z - 75.0f) {
+        if (work->comLevel >= 2 && tile->pos.z < lbl_1_bss_8[0]->actor->pos.z - 75.0f) {
             continue;
         }
         if (fn_1_4DB4(work, tile)) {
@@ -1652,7 +1670,7 @@ M627_TILE *fn_1_5090(M627_PLAYER *work)
         }
         PSVECSubtract(&tile->pos, &ball->actor->pos, &dir);
         dir.y = 0.0f;
-        if (work->comDif < 3) {
+        if (work->comLevel < 3) {
             dist = PSVECSquareMag(&dir);
         } else {
             dist = dir.x * dir.x + dir.z * dir.z / 3.0f;
@@ -1677,8 +1695,8 @@ M627_TILE *fn_1_5248(M627_PLAYER *work)
     HuVecF cross;
     M627_TILE *best = NULL;
     M627_TILE *best2 = NULL;
-    s16 num = 0;
     s16 i;
+    s16 num = 0;
     float max;
     float max2;
     M627_TILE *tile;
@@ -1703,7 +1721,7 @@ M627_TILE *fn_1_5248(M627_PLAYER *work)
         if (fn_1_4DB4(work, tile)) {
             continue;
         }
-        if (work->comDif >= 2) {
+        if (work->comLevel >= 2) {
             found = 0;
             for (num = 0; num < 4; num++) {
                 if (lbl_1_bss_18[num]->team != 0 && work->playerNo != lbl_1_bss_18[num]->playerNo && lbl_1_bss_18[num]->target == tile) {
@@ -1721,7 +1739,7 @@ M627_TILE *fn_1_5248(M627_PLAYER *work)
         PSVECCrossProduct(&dirA, &dirB, &cross);
         PSVECSubtract(&pos, &lbl_1_bss_8[1]->actor->pos, &dirA);
         dirA.y = 0.0f;
-        switch (work->comDif) {
+        switch (work->comLevel) {
             case 0:
                 dist = PSVECSquareMag(&cross);
                 break;
@@ -1736,7 +1754,7 @@ M627_TILE *fn_1_5248(M627_PLAYER *work)
                 break;
         }
         Hu3D3Dto2D(&pos, 2, &pos2D);
-        if ((work->comDif < 2 || pos.z >= lbl_1_bss_8[1]->actor->pos.z - 175.0f) && pos2D.y >= 50.0f && pos2D.y <= 420.0f) {
+        if ((work->comLevel < 2 || pos.z >= lbl_1_bss_8[1]->actor->pos.z - 175.0f) && pos2D.y >= 50.0f && pos2D.y <= 420.0f) {
             if (dist > max) {
                 best = tile;
                 max = dist;
