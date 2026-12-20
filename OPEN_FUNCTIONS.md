@@ -7,7 +7,7 @@ by hand.
 *bytes*: size of the original function. Functions at 0% either have no C yet or have C whose
 shape differs from the original (functions merged or split, wrong inlining).
 
-**Summary:** 7,770 functions short of 100%: 65 at 95% or better, 49 at 80-95%, 33 below 80%, 7,623 at 0%; in 268 units.
+**Summary:** 8,211 functions short of 100%: 67 at 95% or better, 51 at 80-95%, 34 below 80%, 8,059 at 0%; in 276 units.
 
 ## Started, not matching yet
 
@@ -31,6 +31,7 @@ order or one wrong type.
 | 99.35% | `_BodyMeshCol` | `main/game/colman` | 5,520 |
 | 99.31% | `fn_1_2718` | `w03Dll/REL/w03Dll/w03` | 12,776 |
 | 99.29% | `fn_1_8C9C` | `w02Dll/REL/w02Dll/w02` | 6,168 |
+| 99.26% | `fn_1_6A14` | `m631Dll/REL/m631Dll/player` | 536 |
 | 99.25% | `mbev_CapKillerMove` | `main/board/capmove` | 6,368 |
 | 99.17% | `DiceNumObjBendOMExec` | `main/board/dice` | 968 |
 | 98.97% | `fn_1_12D20` | `w05Dll/REL/w05Dll/w05` | 3,868 |
@@ -63,6 +64,7 @@ order or one wrong type.
 | 96.72% | `mbPos2Dto3D` | `main/board/math` | 244 |
 | 96.57% | `ev_CapKettouStart` | `main/board/capspecial` | 6,532 |
 | 96.52% | `PlayerMoveOMExec` | `main/board/player` | 916 |
+| 96.51% | `fn_1_A074` | `m602Dll/REL/m602Dll/score` | 1,492 |
 | 96.43% | `fn_1_B75C` | `mgmfreedll/REL/mgmfreedll/mgmfree` | 4,372 |
 | 96.41% | `MdPartyPlayerNumSelExec` | `mdpartydll/REL/mdpartydll/mdparty` | 4,012 |
 | 96.39% | `mbSingleCall` | `main/board/single` | 2,440 |
@@ -125,7 +127,9 @@ order or one wrong type.
 | 84.92% | `fn_1_1684` | `s01Dll/REL/s01Dll/s01` | 796 |
 | 84.92% | `fn_1_E330` | `w04Dll/REL/w04Dll/w04` | 796 |
 | 84.66% | `MdMiniPlayerJumpUpdate` | `mdminidll/REL/mdminidll/mdmini` | 1,460 |
+| 84.21% | `fn_1_8B8C` | `m662dll/REL/m662dll/game` | 64 |
 | 84.14% | `MdPartyPlayerJumpUpdate` | `mdpartydll/REL/mdpartydll/mdparty` | 1,412 |
+| 83.33% | `fn_1_8BCC` | `m662dll/REL/m662dll/game` | 60 |
 | 82.95% | `fn_1_5900` | `w03Dll/REL/w03Dll/w03` | 10,324 |
 | 81.90% | `fn_1_17C0` | `m632dll/REL/m632dll/m632` | 2,984 |
 | 81.88% | `mbMathDistScale` | `main/board/math` | 596 |
@@ -160,6 +164,7 @@ order or one wrong type.
 | 54.72% | `mbHermiteCalcV` | `main/board/math` | 212 |
 | 48.81% | `fn_1_EE4` | `m601Dll/REL/m601Dll/m601` | 6,548 |
 | 41.22% | `fn_1_B404` | `resultDll/REL/resultDll/effect` | 468 |
+| 36.03% | `fn_1_6F14` | `m602Dll/REL/m602Dll/player` | 7,804 |
 | 29.47% | `fn_1_12D7C` | `mdpresultdll/REL/mdpresultdll/mdpresult` | 9,724 |
 | 25.68% | `fn_1_5658` | `m601Dll/REL/m601Dll/m601` | 7,056 |
 | 15.25% | `ParticleColorCopy` | `main/board/effect` | 468 |
@@ -200,6 +205,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `main/dolphin/mic/mic` | (no source yet) | 41 | 41 | 8,224 |
 | `main/gssdk_lib/asrpho/rec1600/userword` | (no source yet) | 21 | 21 | 8,064 |
 | `main/gssdk_lib/asrpho/common/blocks/flblocks/vad` | (no source yet) | 11 | 11 | 7,844 |
+| `m602Dll/REL/m602Dll/player` | (no source yet) | 1 | 25 | 7,804 |
 | `main/gssdk_lib/asrpho/common/tos/tinyos` | (no source yet) | 25 | 25 | 7,568 |
 | `m632dll/REL/m632dll/m632` | (no source yet) | 2 | 33 | 7,484 |
 | `main/board/snpc` | (no source yet) | 3 | 85 | 7,324 |
@@ -259,12 +265,15 @@ Every unit with a function short of 100%, largest remaining code first.
 | `fileseldll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `instDll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m601Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m602Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m608dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m612dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m616dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m621dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m627dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m629Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m630dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m631Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m632dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m633dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m635dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
@@ -282,6 +291,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m657Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m658dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m659Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m662dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m667dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m668DLL/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m670dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
@@ -352,6 +362,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `main/dolphin/demo/DEMOPuts` | (no source yet) | 3 | 3 | 1,584 |
 | `main/dolphin/mtx/quat` | (no source yet) | 11 | 11 | 1,576 |
 | `main/dolphin/card/CARDOpen` | (no source yet) | 7 | 7 | 1,508 |
+| `m602Dll/REL/m602Dll/score` | (no source yet) | 1 | 9 | 1,492 |
 | `s01Dll/REL/s01Dll/s01` | (no source yet) | 2 | 44 | 1,488 |
 | `main/gssdk_lib/asrpho/common/blocks/pitchwin` | (no source yet) | 5 | 5 | 1,476 |
 | `main/dolphin/exi/EXIUart` | (no source yet) | 4 | 4 | 1,464 |
@@ -403,6 +414,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `main/gssdk_lib/asrpho/common/blocks/undersam` | (no source yet) | 4 | 4 | 600 |
 | `main/dolphin/dvd/fstload` | (no source yet) | 2 | 2 | 576 |
 | `main/dolphin/os/OSMutex` | (no source yet) | 4 | 4 | 540 |
+| `m631Dll/REL/m631Dll/player` | (no source yet) | 1 | 36 | 536 |
 | `main/dolphin/dsp/dsp` | (no source yet) | 9 | 9 | 536 |
 | `main/dolphin/os/OSMessage` | (no source yet) | 3 | 3 | 516 |
 | `main/dolphin/gx/GXDisplayList` | (no source yet) | 3 | 3 | 512 |
@@ -430,6 +442,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `main/dolphin/card/CARDNet` | (no source yet) | 1 | 1 | 196 |
 | `main/dolphin/os/OSSync` | (no source yet) | 3 | 3 | 136 |
 | `main/dolphin/os/OSReboot` | (no source yet) | 2 | 2 | 132 |
+| `m662dll/REL/m662dll/game` | (no source yet) | 2 | 12 | 124 |
 | `main/dolphin/mtx/mtx44vec` | (no source yet) | 1 | 1 | 120 |
 | `main/dolphin/dsp/dsp_debug` | (no source yet) | 1 | 1 | 80 |
 | `main/dolphin/os/OSArena` | (no source yet) | 5 | 5 | 76 |
