@@ -44,6 +44,25 @@ typedef struct M631Effect_s {
 } M631_EFFECT;
 
 struct M631Man2_s;
+struct M631Player_s;
+
+/* A COM player's AI state; its circle steers the COM (size 0x98) */
+typedef struct M631Com_s {
+    M631_COLL coll; /* 0x00 (player 0x078) */
+    HuVecF pos; /* 0x48 (player 0x0C0) */
+    HuVecF vel; /* 0x54 (player 0x0CC) */
+    HuVecF target; /* 0x60 (player 0x0D8) */
+    s32 hitF; /* 0x6C (player 0x0E4) */
+    s32 role; /* 0x70 (player 0x0E8) */
+    s32 mode; /* 0x74 (player 0x0EC) */
+    s32 ballF; /* 0x78 (player 0x0F0) */
+    s32 time; /* 0x7C (player 0x0F4) */
+    s32 unk80; /* 0x80 (player 0x0F8) */
+    u8 unk84[8]; /* 0x84 (player 0x0FC) */
+    float anglePrev; /* 0x8C (player 0x104) */
+    float velScale; /* 0x90 (player 0x108) */
+    struct M631Player_s *target2; /* 0x94 (player 0x10C) */
+} M631_COM;
 
 typedef struct M631Player_s {
     OMOBJ *obj; /* 0x000 */
@@ -53,11 +72,7 @@ typedef struct M631Player_s {
     M631_COLL coll; /* 0x028 */
     HU3D_MODELID boatMdlId[2]; /* 0x070 */
     struct M631Man2_s *man2; /* 0x074 */
-    u8 unk78[0x70]; /* 0x078 */
-    s32 role; /* 0x0E8 */
-    u8 unkEC[0xC]; /* 0x0EC */
-    s32 unkF8; /* 0x0F8 */
-    u8 unkFC[0x14]; /* 0x0FC */
+    M631_COM com; /* 0x078 */
     M631_EFFECT effect; /* 0x110 */
     s32 activeF; /* 0x120 */
     float angle; /* 0x124 */
@@ -249,7 +264,7 @@ void fn_1_3D00(M631_WORK *work);
 void fn_1_3E60(M631_WORK *work);
 void fn_1_40BC(M631_BG *bg, s32 no);
 void fn_1_449C(M631_WORK *work);
-M631_PLAYER *fn_1_469C(HuVecF *pos);
+M631_PLAYER *fn_1_469C(HuVecF pos);
 s32 fn_1_48D4(HuVecF *pos);
 void fn_1_49B4(void);
 void fn_1_4A34(HuVecF pos, float radius, M631_COLL *self);
@@ -278,8 +293,30 @@ void fn_1_6090(M631_PLAYER *player);
 void fn_1_636C(M631_PLAYER *player);
 void fn_1_6694(M631_PLAYER *player);
 void fn_1_66DC(M631_PLAYER *player);
+void fn_1_6724(void *arg);
+s32 fn_1_674C(void *arg);
+void fn_1_6A14(M631_COLL *coll, M631_COLL *other, float dist);
+void fn_1_6C2C(void *arg);
+s32 fn_1_6C3C(void *arg);
+void fn_1_6D80(M631_COLL *coll, M631_COLL *other, float dist);
+void fn_1_738C(M631_PLAYER *player);
+s32 fn_1_7448(void *arg);
+s32 fn_1_749C(void *arg);
+void fn_1_75D0(M631_PLAYER *player);
+void fn_1_7738(M631_PLAYER *player);
+void fn_1_80F8(M631_PLAYER *player);
+void fn_1_954C(M631_PLAYER *player);
+void fn_1_9A70(M631_PLAYER *player);
+void fn_1_A2A4(void *arg);
+void fn_1_A2F4(void *arg);
+s32 fn_1_A334(void *arg);
+s32 fn_1_A418(void *arg);
+void fn_1_A4FC(M631_COLL *coll, M631_COLL *other, float dist);
+void fn_1_A730(M631_COLL *coll, M631_COLL *other, float dist);
 void fn_1_A8F0(M631_PLAYER *player);
+s32 fn_1_A920(void *arg);
 void fn_1_AA78(M631_PLAYER *player);
+s32 fn_1_AAD8(void *arg);
 void fn_1_AB4C(void);
 void fn_1_AB60(void);
 void fn_1_AF2C(M631_COLL *coll, void *owner, M631_COLLFUNC func, M631_COLLCHECK check, M631_COLLHIT hit, HuVecF *pos);

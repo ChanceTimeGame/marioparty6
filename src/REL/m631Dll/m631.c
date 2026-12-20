@@ -1,4 +1,3 @@
-/* @@HEAD@@ */
 /* Retail calls these unprototyped (no extsh on the s32 pan) */
 #define HuAudFXPanning HuAudFXPanning_proto
 #define HuAudFXPlayPan HuAudFXPlayPan_proto
@@ -19,9 +18,6 @@ extern const VoidFunc _dtors[];
 const u16 lbl_1_rodata_10[4] = { HU3D_CAM0, HU3D_CAM1, HU3D_CAM2, HU3D_CAM3 };
 
 /* .bss comes out in reverse definition order */
-M631_TASKMAN lbl_1_bss_1414;
-M631_TASK lbl_1_bss_14[256];
-M631_COLL *lbl_1_bss_10;
 OMOBJMAN *lbl_1_bss_C;
 OMOBJ *lbl_1_bss_8;
 s32 lbl_1_bss_4;
@@ -54,10 +50,7 @@ s32 lbl_1_data_28[30] = {
 
 s32 lbl_1_data_A0 = -1;
 
-/* the second retail file's (text 0x5284-0xAB4C) */
-s32 lbl_1_data_100[8] = { 0x930000, 0x930001, 0x930002, 0x930037, 0x930014, 0x930018, 0x930027, 0x930028 };
 
-/* @@PART1@@ */
 int _prolog(void)
 {
     const VoidFunc *ctors = _ctors;
@@ -243,7 +236,7 @@ void fn_1_644(s16 mode, s16 frameNo)
                 player = work->player[i];
                 player->activeF = 0;
                 player->unk15E = 0;
-                player->unkF8 = 0;
+                player->com.unk80 = 0;
             }
             for (i = 0; i < work->team[1].num; i++) {
                 player = work->team[1].player[i];
@@ -678,20 +671,20 @@ void fn_1_1F78(M631_WORK *work)
         if (player->grpNo == 0) {
             work->team[work->nightF].player[0] = player;
             if (work->nightF) {
-                player->role = 1;
+                player->com.role = 1;
             }
             else {
-                player->role = 0;
+                player->com.role = 0;
             }
             fn_1_5AAC(player, 0, work->nightF);
         }
         else {
             work->team[work->nightF ^ 1].player[j] = player;
             if (work->nightF) {
-                player->role = 2;
+                player->com.role = 2;
             }
             else {
-                player->role = 3;
+                player->com.role = 3;
             }
             fn_1_5AAC(player, j, work->nightF ^ 1);
             j++;
@@ -1405,7 +1398,7 @@ void fn_1_449C(M631_WORK *work)
     Hu3DModelPosSetV(work->bg[1].mdlId, &pos);
 }
 
-M631_PLAYER *fn_1_469C(HuVecF *pos)
+M631_PLAYER *fn_1_469C(HuVecF pos)
 {
     M631_WORK *work = lbl_1_bss_8->data;
     s32 idx[3] = { 0, 1, 2 };
@@ -1425,8 +1418,8 @@ M631_PLAYER *fn_1_469C(HuVecF *pos)
     for (i = 0; i < 3; i++) {
         if (work->team[1].player[i]->outF == 0) {
             idx[num] = i;
-            dist[num] = (pos->x - work->team[1].player[i]->pos.x) * (pos->x - work->team[1].player[i]->pos.x)
-                + (pos->z - work->team[1].player[i]->pos.z) * (pos->z - work->team[1].player[i]->pos.z);
+            dist[num] = (pos.x - work->team[1].player[i]->pos.x) * (pos.x - work->team[1].player[i]->pos.x)
+                + (pos.z - work->team[1].player[i]->pos.z) * (pos.z - work->team[1].player[i]->pos.z);
             num++;
         }
     }
@@ -1657,138 +1650,3 @@ s32 fn_1_51D0(float x)
     pan = 48.0f + 32.0f * t;
     return pan;
 }
-
-/* m631's second retail file starts here (text 0x5284, .rodata 0x290, .data 0x100) */
-
-void fn_1_5284(OMOBJ *obj)
-{
-    M631_PLAYER *player;
-    s32 i;
-    HU3D_MOTIONID motId;
-
-    player = obj->data;
-    player->obj = obj;
-    player->playerNo = obj->work[0];
-    player->charNo = GwPlayerConf[player->playerNo].charNo;
-    player->grpNo = GwPlayerConf[player->playerNo].grpNo;
-    player->padNo = GwPlayerConf[player->playerNo].padNo;
-    player->comF = GwPlayerConf[player->playerNo].type;
-    player->comDif = GwPlayerConf[player->playerNo].comDif;
-    obj->mdlId[0] = CharModelCreate(player->charNo, 2);
-    player->mdlId = obj->mdlId[0];
-    for (i = 0; i < 8; i++) {
-        motId = CharMotionCreate(player->charNo, lbl_1_data_100[i]);
-        player->motId[i] = motId;
-        obj->mtnId[i] = motId;
-    }
-    CharMotionSet(player->charNo, obj->mtnId[0]);
-    CharModelAttrReset(player->charNo, HU3D_MOTATTR_PAUSE);
-    CharModelAttrSet(player->charNo, HU3D_MOTATTR_LOOP);
-    CharModelAttrReset(player->charNo, HU3D_ATTR_DISPOFF);
-    CharMotionDataClose(player->charNo);
-    CharModelVoiceFlagSet(player->charNo, TRUE);
-    CharEffectLayerSet(6);
-    CharModelStepSet(player->charNo, 0);
-    Hu3DModelLayerSet(player->mdlId, 3);
-    player->activeF = 0;
-    player->outF = 0;
-    player->unk158 = 0;
-    player->unk15A = 0;
-    player->pos.x = 0.0f;
-    player->pos.y = 0.0f;
-    player->pos.z = 0.0f;
-    player->rot.x = 0.0f;
-    player->rot.y = 0.0f;
-    player->rot.z = 0.0f;
-    player->angle = 0.0f;
-    player->vel.x = 0.0f;
-    player->vel.y = 0.0f;
-    player->vel.z = 0.0f;
-    player->unk15C = 0;
-    player->unk15E = 0;
-    player->unk128 = 0.0f;
-    player->unk160 = 0;
-    player->unk12C = 360.0f * (frandmod(10001) / 10000.0f);
-    Hu3DModelPosSetV(player->mdlId, &player->pos);
-    omSetTra(player->obj, player->pos.x, player->pos.y, player->pos.z);
-    Hu3DModelRotSetV(player->mdlId, &player->rot);
-    omSetRot(player->obj, player->rot.x, player->rot.y, player->rot.z);
-    fn_1_3B44(player);
-    obj->objFunc = fn_1_55CC;
-}
-
-void fn_1_55CC(OMOBJ *obj)
-{
-    M631_PLAYER *player;
-
-    player = obj->data;
-    if (player->activeF) {
-        if (player->teamNo) {
-            if (player->outF == 0) {
-                if (player->comF) {
-                    fn_1_66DC(player);
-                }
-                else {
-                    fn_1_636C(player);
-                }
-                fn_1_5F20(player);
-                fn_1_5870(player);
-                fn_1_3B7C(&player->pos);
-            }
-        }
-        else {
-            if (player->comF) {
-                fn_1_6694(player);
-            }
-            else {
-                fn_1_6090(player);
-            }
-            fn_1_5BBC(player);
-            fn_1_5E5C(player);
-            fn_1_56B0(player);
-        }
-    }
-    else if (player->teamNo == 0) {
-        fn_1_5E5C(player);
-    }
-}
-
-void fn_1_56B0(M631_PLAYER *player)
-{
-    float diff;
-
-    while (player->angle > 180.0f) {
-        player->angle -= 360.0f;
-    }
-    while (player->angle < -180.0f) {
-        player->angle += 360.0f;
-    }
-    while (player->rot.y > 180.0f) {
-        player->rot.y -= 360.0f;
-    }
-    while (player->rot.y < -180.0f) {
-        player->rot.y += 360.0f;
-    }
-    diff = player->angle - player->rot.y;
-    while (diff > 180.0f) {
-        diff -= 360.0f;
-    }
-    while (diff < -180.0f) {
-        diff += 360.0f;
-    }
-    if (diff > 0.0f) {
-        if (diff > 9.0f) {
-            diff = 9.0f;
-        }
-    }
-    else if (diff < 0.0f) {
-        if (diff < -9.0f) {
-            diff = -9.0f;
-        }
-    }
-    player->rot.y += diff;
-}
-
-/* @@PART2@@ */
-
-/* @@END@@ */
