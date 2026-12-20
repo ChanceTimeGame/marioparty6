@@ -1,0 +1,761 @@
+/* @@HEAD@@ */
+#include "game/actman.h"
+#include "game/audio.h"
+#include "game/charman.h"
+#include "game/data.h"
+#include "game/flag.h"
+#include "game/frand.h"
+#include "game/gamemes.h"
+#include "game/gamework.h"
+#include "game/hu3d.h"
+#include "game/memory.h"
+#include "game/mgscore.h"
+#include "game/object.h"
+#include "game/process.h"
+#include "game/seqman.h"
+#include "dolphin.h"
+#include "string.h"
+
+#include "datadir_enum.h"
+
+double sin(double x);
+double cos(double x);
+double atan2(double y, double x);
+
+typedef void (*VoidFunc)(void);
+extern const VoidFunc _ctors[];
+extern const VoidFunc _dtors[];
+
+/* The camera object (fn_1_A64 and on), 0x6C bytes. */
+typedef struct M627Camera_s {
+    HuVecF pos; /* 0x00 */
+    HuVecF pos2; /* 0x0C */
+    HuVecF target; /* 0x18 */
+    HuVecF target2; /* 0x24 */
+    u32 unk30; /* 0x30 */
+    int timer; /* 0x34 */
+    s16 histNo; /* 0x38 */
+    float last[2]; /* 0x3C */
+    float hist[2][5]; /* 0x44 */
+} M627_CAMERA;
+
+/* A player object (fn_1_39A8), 0x64 bytes. */
+typedef struct M627Player_s {
+    MGPLAYER *player; /* 0x00 */
+    u8 unk4[0xC];
+    s16 winF; /* 0x10 */
+    s16 playerNo; /* 0x12 */
+    s16 unk14;
+    s16 team; /* 0x16 */
+    u8 unk18[0x64 - 0x18];
+} M627_PLAYER;
+
+/* A ball object (fn_1_6CE0, part 2), 0x34 bytes. */
+typedef struct M627Ball_s {
+    u32 unk0;
+    s16 no; /* 0x04 */
+    u8 unk6[0x34 - 0x6];
+} M627_BALL;
+
+void *fn_1_A0(int prio, u32 size, OMOBJ_FUNC func);
+void fn_1_140(OMOBJ *obj, OMOBJ_FUNC func);
+void ObjectSetup(void);
+void fn_1_2CC(void);
+void fn_1_2F0(s16 mode, s16 frameNo);
+void fn_1_368(s16 mode, s16 frameNo);
+void fn_1_36C(s16 mode, s16 frameNo);
+void fn_1_3C8(s16 mode, s16 frameNo);
+void fn_1_3CC(s16 mode, s16 frameNo);
+void fn_1_420(s16 mode, s16 frameNo);
+void fn_1_424(s16 mode, s16 frameNo);
+void fn_1_428(s16 mode, s16 frameNo);
+void fn_1_42C(s16 mode, s16 frameNo);
+void fn_1_430(s16 camBit, HuVecF *pos, s16 seNo);
+void fn_1_5B8(s16 camBit, HuVecF *pos, int seNo);
+void fn_1_73C(int seNo);
+int fn_1_764(s16 pan, s16 seNo);
+void fn_1_798(OMOBJ *obj);
+void fn_1_8DC(OMOBJ *obj);
+void fn_1_92C(OMOBJ *obj);
+void fn_1_A64(OMOBJ *obj);
+void fn_1_BE8(OMOBJ *obj);
+void fn_1_C50(OMOBJ *obj);
+void fn_1_DD8(OMOBJ *obj);
+void fn_1_11F8(OMOBJ *obj);
+s16 fn_1_12CC(M627_CAMERA *work, s16 no, float *out);
+void fn_1_1508(OMOBJ *obj);
+void fn_1_1C70(OMOBJ *obj);
+void fn_1_2BF4(OMOBJ *obj);
+void fn_1_3590(MGPLAYER *player);
+void fn_1_37C8(MGPLAYER *player);
+void fn_1_39A8(OMOBJ *obj);
+void fn_1_6CE0(OMOBJ *obj);
+
+MGSEQ_PARAM lbl_1_data_0 = {
+    300, MGSEQ_TIMER_TOP,
+    fn_1_2F0, fn_1_368, fn_1_36C, fn_1_3C8, fn_1_3CC, fn_1_420, fn_1_424, fn_1_428, fn_1_42C
+};
+s32 lbl_1_data_28[2] = { -1, 0 };
+unsigned int lbl_1_data_30[7] = {
+    DATANUM(DATA_m627, 1), DATANUM(DATA_m627, 2), DATANUM(DATA_m627, 3), DATANUM(DATA_m627, 4),
+    DATANUM(DATA_m627, 5), DATANUM(DATA_m627, 6), DATANUM(DATA_m627, 0)
+};
+/* First used by part 2 (fn_1_6CE0). */
+unsigned int lbl_1_data_4C[2] = { DATANUM(DATA_m627, 7), DATANUM(DATA_m627, 8) };
+unsigned int lbl_1_data_54[2] = { DATANUM(DATA_m627, 9), DATANUM(DATA_m627, 10) };
+u8 lbl_1_data_5C[0xCE4] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+    1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1,
+    1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0,
+    1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1, 1, 0, 0, 1, 2, 2, 1, 1,
+    1, 0, 1, 0, 0, 0, 1, 2, 2, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0,
+    0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1,
+    1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0,
+    1, 0, 1, 2, 2, 0, 1, 1, 0, 0, 0, 0, 1, 0, 2, 2, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1,
+    0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0,
+    0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1, 0,
+    0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0,
+    0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 2, 2, 0, 0, 1, 0, 0, 1, 1, 0,
+    1, 2, 2, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1,
+    0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 0, 2, 2,
+    0, 0, 1, 0, 1, 0, 1, 1, 0, 2, 2, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1,
+    1, 0, 1, 1, 0, 1, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0,
+    1, 0, 1, 0, 0, 2, 2, 0, 0, 0, 0, 0, 1, 1, 0, 0, 2, 2, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1,
+    0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 0,
+    1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+    1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1, 1, 0, 0,
+    1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 2, 2, 0, 0, 1, 0, 1, 1, 0,
+    1, 0, 2, 2, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1,
+    1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1,
+    0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1,
+    0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0,
+    1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 2, 2, 1, 0, 1,
+    0, 0, 0, 1, 0, 0, 2, 2, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0,
+    0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+    1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0,
+    1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 2, 2, 1, 0, 1, 1, 0,
+    1, 0, 1, 0, 2, 2, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1,
+    1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 2, 2,
+    0, 1, 0, 0, 1, 0, 0, 1, 0, 2, 2, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1,
+    1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0,
+    1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 2, 2, 1, 1, 0, 1,
+    0, 0, 0, 1, 0, 2, 2, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0,
+    0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0,
+    1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0,
+    0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0,
+    1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1, 1, 0, 0, 0, 2, 2, 1, 1,
+    1, 0, 1, 0, 1, 0, 1, 2, 2, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0,
+    0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1,
+    0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0,
+    1, 0, 0, 2, 2, 0, 1, 0, 0, 0, 0, 0, 1, 0, 2, 2, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0,
+    0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0,
+    0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0,
+    1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1,
+    1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1,
+    0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 1, 2, 2, 1, 0, 0, 1, 1,
+    1, 0, 0, 1, 2, 2, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0,
+    1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0,
+    1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0,
+    0, 1, 1, 0, 2, 2, 1, 0, 1, 0, 1, 1, 0, 1, 0, 2, 2, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0,
+    0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0,
+    0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 1,
+    0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1,
+    0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 2, 2, 0, 1, 0, 0, 1,
+    0, 0, 0, 0, 2, 2, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1,
+    0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2, 2, 0,
+    1, 1, 1, 0, 1, 0, 0, 0, 2, 2, 0, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1,
+    1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0,
+    0, 0, 2, 2, 0, 0, 1, 0, 1, 0, 0, 0, 1, 2, 2, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0,
+    0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0,
+    1, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0,
+    1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0,
+    1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 2, 2, 0, 0, 1, 0, 0, 1,
+    0, 0, 0, 2, 2, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1,
+    1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0,
+    1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0,
+    1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0,
+    0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 2, 2, 0, 0,
+    0, 1, 0, 1, 0, 0, 1, 2, 2, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0,
+    0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0,
+    1, 0, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1,
+    1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 2, 2, 0, 0, 0, 0, 1, 0, 0, 1,
+    0, 2, 2, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1,
+    1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 2, 2, 0,
+    1, 0, 1, 0, 1, 0, 1, 0, 2, 2, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0,
+    1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0,
+    0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 1, 2, 2, 0,
+    0, 1, 0, 1, 0, 0, 1, 0, 2, 2, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0,
+    0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0,
+    1, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0,
+    0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0,
+    0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 1, 2, 2, 0, 0, 0, 1, 1,
+    1, 0, 0, 1, 2, 2, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0,
+    0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0,
+    1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0,
+    0, 0, 1, 0, 2, 2, 0, 0, 1, 0, 1, 1, 0, 1, 0, 2, 2, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0,
+    0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0,
+    0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+s16 lbl_1_data_D40 = 10;
+HuVecF lbl_1_data_D44[10] = {
+    { -550.0f, 0.0f, -60.0f },
+    { 550.0f, 0.0f, -60.0f },
+    { 550.0f, 0.0f, 2842.9f },
+    { 250.0f, 0.0f, 3131.57f },
+    { 250.0f, 0.0f, 3416.47f },
+    { 200.2f, 0.0f, 3600.0f },
+    { -200.2f, 0.0f, 3600.0f },
+    { -250.0f, 0.0f, 3416.47f },
+    { -250.0f, 0.0f, 3131.57f },
+    { -550.0f, 0.0f, 2842.9f },
+};
+s16 lbl_1_data_DBC[18] = { 9, 8, 8, 7, 7, 6, 5, 4, 4, 3, 3, 2, 2, 1, 1, 0, 0, 9 };
+/* First used by part 2 (fn_1_7B98). */
+float lbl_1_data_DE0[9] = { 0.0f, -1942.1f, 3292.98f, 0.0f, -2181.4f, 3292.98f, 300.0f, 200.0f, 22.6793f };
+HuVecF lbl_1_data_E04 = { 0.0f, 2598.0762f, 1500.0f };
+HuVecF lbl_1_data_E10 = { 0.0f, 1.0f, 0.0f };
+HuVecF lbl_1_data_E1C = { 0.0f, 0.0f, 3000.0f };
+HuVecF lbl_1_data_E28 = { 0.0f, 0.0f, 0.0f };
+HuVecF lbl_1_data_E34 = { 0.0f, 0.0f, 3300.0f };
+HuVecF lbl_1_data_E40 = { 0.0f, 0.0f, 1420.0f };
+HuVecF lbl_1_data_E4C = { 0.0f, 766.044f, 642.7876f };
+HuVecF lbl_1_data_E58[4] = {
+    { -300.0f, 1.0f, 0.0f },
+    { -450.0f, 1.0f, 0.0f },
+    { -300.0f, 1.0f, 0.0f },
+    { 450.0f, 1.0f, 0.0f },
+};
+HuVecF lbl_1_data_E88[4] = {
+    { 0.0f, 1.0f, 1420.0f },
+    { 0.0f, 1.0f, 1310.0f },
+    { -135.0f, 1.0f, 1470.0f },
+    { 135.0f, 1.0f, 1470.0f },
+};
+unsigned int lbl_1_data_EB8[7] = {
+    DATANUM(DATA_mario, 0x5A), DATANUM(DATA_mario, 0x5B), DATANUM(DATA_mario, 0xA0),
+    DATANUM(DATA_mariomot, 0x00), DATANUM(DATA_mariomot, 0x06), DATANUM(DATA_mariomot, 0x28), 0
+};
+MGPLAYER_MODE_FUNC lbl_1_data_ED4[MGPLAYER_MODE_MAX] = {
+    fn_1_3590, NULL, NULL, fn_1_37C8
+};
+/* First used by part 2 (fn_1_6CE0). */
+HuVecF lbl_1_data_F1C[2] = { { 0.0f, 0.0f, 200.0f }, { 0.0f, 0.0f, 200.0f } };
+char *lbl_1_data_F68[4] = { "stnull-grid1", "stnull-grid4", "stnull-grid2", "stnull-grid3" };
+/* First used by part 2 (fn_1_7020). */
+char lbl_1_data_F78[] = "ball200cm";
+char lbl_1_data_F82[] = "ball350cm";
+
+OMOBJMAN *lbl_1_bss_0;
+s32 lbl_1_bss_4;
+M627_BALL *lbl_1_bss_8[2];
+s16 lbl_1_bss_10;
+s32 lbl_1_bss_14;
+M627_PLAYER *lbl_1_bss_18[4];
+s16 lbl_1_bss_28;
+void *lbl_1_bss_2C;
+s16 lbl_1_bss_30;
+
+/* @@PART1@@ */
+int _prolog(void)
+{
+    const VoidFunc *ctors = _ctors;
+    while (*ctors != 0) {
+        (**ctors)();
+        ctors++;
+    }
+    ObjectSetup();
+    return 0;
+}
+
+void _epilog(void)
+{
+    const VoidFunc *dtors = _dtors;
+    while (*dtors != 0) {
+        (**dtors)();
+        dtors++;
+    }
+}
+
+void *fn_1_A0(int prio, u32 size, OMOBJ_FUNC func)
+{
+    OMOBJ *obj = omAddObjEx(lbl_1_bss_0, prio, 0, 0, 0, func);
+    if (size != 0) {
+        obj->data = HuMemDirectMallocNum(HEAP_HEAP, size, HU_MEMNUM_OVL);
+        memset(obj->data, 0, size);
+    } else {
+        obj->data = NULL;
+    }
+    return obj->data;
+}
+
+void fn_1_140(OMOBJ *obj, OMOBJ_FUNC func)
+{
+    obj->objFunc = func;
+}
+
+void ObjectSetup(void)
+{
+    HU3D_LIGHTID lightId;
+    lbl_1_bss_0 = MgActorObjectSetup();
+    lightId = Hu3DGLightCreate(0, 1000, 1000, -1, -1, -1, 255, 255, 255);
+    Hu3DGLightInfinitytSet(lightId);
+    {
+        HuVecF pos = { -100.0f, 8000.0f, 0.0f };
+        HuVecF up = { 0.0f, 1.0f, 0.0f };
+        HuVecF target = { 0.0f, 0.0f, 0.0f };
+        Hu3DShadowMultiCreate(24, 10, 10000, 3);
+        Hu3DShadowMultiColSet(16, 16, 16, 3);
+        Hu3DShadowMultiPosSet(&pos, &up, &target, 3);
+        Hu3DShadowMultiTPLvlSet(0.3f, 3);
+    }
+    HuPrcChildCreate(fn_1_2CC, 100, 0x3000, 0, lbl_1_bss_0);
+}
+
+void fn_1_2CC(void)
+{
+    MgSeqCreate(&lbl_1_data_0);
+    while (TRUE) {
+        MgActorExec();
+        HuPrcVSleep();
+    }
+}
+
+void fn_1_2F0(s16 mode, s16 frameNo)
+{
+    OMOBJ *obj = omAddObjEx(lbl_1_bss_0, 100, 0, 0, 0, fn_1_798);
+    obj->data = HuMemDirectMallocNum(HEAP_HEAP, 8, HU_MEMNUM_OVL);
+    memset(obj->data, 0, 8);
+    MgSeqModeNext();
+}
+
+void fn_1_368(s16 mode, s16 frameNo)
+{
+}
+
+void fn_1_36C(s16 mode, s16 frameNo)
+{
+    if (lbl_1_data_28[0] == -1 && GameMesFXPlayCheck(MgSeqGameMesIdGet())) {
+        lbl_1_data_28[0] = HuAudSStreamPlay(0x4E);
+    }
+}
+
+void fn_1_3C8(s16 mode, s16 frameNo)
+{
+}
+
+void fn_1_3CC(s16 mode, s16 frameNo)
+{
+    if (lbl_1_data_28[0] != -1) {
+        HuAudSStreamFadeOut(lbl_1_data_28[0], 100);
+        lbl_1_data_28[0] = -1;
+    }
+}
+
+void fn_1_420(s16 mode, s16 frameNo)
+{
+}
+
+void fn_1_424(s16 mode, s16 frameNo)
+{
+}
+
+void fn_1_428(s16 mode, s16 frameNo)
+{
+}
+
+void fn_1_42C(s16 mode, s16 frameNo)
+{
+}
+
+void fn_1_430(s16 camBit, HuVecF *pos, s16 seNo)
+{
+    HuVecF pos2D;
+    s16 pan;
+    Hu3D3Dto2D(pos, camBit, &pos2D);
+    if (camBit == 1) {
+        if (pos2D.x > 316.0f) {
+            pan = 64;
+        } else if (pos2D.x < 16.0f) {
+            pan = 32;
+        } else {
+            pan = 32.0f + (32.0f * (pos2D.x - 16.0f)) / 300.0f;
+        }
+    } else {
+        if (pos2D.x > 624.0f) {
+            pan = 96;
+        } else if (pos2D.x < 324.0f) {
+            pan = 64;
+        } else {
+            pan = 64.0f + (32.0f * (pos2D.x - 324.0f)) / 300.0f;
+        }
+    }
+    HuAudFXPlayVolPan(seNo, 127, pan);
+}
+
+void fn_1_5B8(s16 camBit, HuVecF *pos, int seNo)
+{
+    HuVecF pos2D;
+    s16 pan;
+    Hu3D3Dto2D(pos, camBit, &pos2D);
+    if (camBit == 1) {
+        if (pos2D.x > 316.0f) {
+            pan = 64;
+        } else if (pos2D.x < 16.0f) {
+            pan = 32;
+        } else {
+            pan = 32.0f + (32.0f * (pos2D.x - 16.0f)) / 300.0f;
+        }
+    } else {
+        if (pos2D.x > 624.0f) {
+            pan = 96;
+        } else if (pos2D.x < 324.0f) {
+            pan = 64;
+        } else {
+            pan = 64.0f + (32.0f * (pos2D.x - 324.0f)) / 300.0f;
+        }
+    }
+    HuAudFXPanning(seNo, pan);
+}
+
+void fn_1_73C(int seNo)
+{
+    HuAudFXStop(seNo);
+}
+
+int fn_1_764(s16 pan, s16 seNo)
+{
+    return HuAudFXPlayVolPan(seNo, 127, pan);
+}
+
+void fn_1_798(OMOBJ *obj)
+{
+    void *work = obj->data;
+    int i;
+    fn_1_A0(10, sizeof(M627_CAMERA), fn_1_A64);
+    lbl_1_bss_2C = fn_1_A0(10, 0x24, fn_1_2BF4);
+    lbl_1_bss_14 = 1;
+    for (i = 0; i < 4; i++) {
+        lbl_1_bss_18[i] = fn_1_A0(20, 0x64, fn_1_39A8);
+        lbl_1_bss_18[i]->playerNo = i;
+    }
+    for (i = 0; i < 2; i++) {
+        lbl_1_bss_8[i] = fn_1_A0(20, 0x34, fn_1_6CE0);
+        lbl_1_bss_8[i]->no = i;
+    }
+    Hu3DReflectNoSet(1);
+    lbl_1_bss_10 = -1;
+    fn_1_140(obj, fn_1_8DC);
+}
+
+void fn_1_8DC(OMOBJ *obj)
+{
+    void *work = obj->data;
+    if (MgSeqModeGet() == MGSEQ_MODE_FADEIN) {
+        fn_1_140(obj, fn_1_92C);
+        return;
+    }
+}
+
+void fn_1_92C(OMOBJ *obj)
+{
+    void *work = obj->data;
+    int num;
+    int i;
+    if (MgSeqModeGet() == MGSEQ_MODE_FINISH) {
+        s32 winner[4] = { -1, -1, -1, -1 };
+        num = 0;
+        for (i = 0; i < 4; i++) {
+            if (lbl_1_bss_18[i]->winF == 1) {
+                winner[num] = lbl_1_bss_18[i]->player->charNo;
+                num++;
+                if (!_CheckFlag(FLAG_MG_PRACTICE)) {
+                    GwPlayer[i].mgCoinBonus = 10;
+                }
+            }
+        }
+        MgSeqWinnerSet(winner[0], winner[1], winner[2], winner[3]);
+        fn_1_140(obj, NULL);
+        return;
+    }
+}
+
+void fn_1_A64(OMOBJ *obj)
+{
+    M627_CAMERA *work = obj->data;
+    Hu3DCameraCreate(3);
+    Hu3DCameraPerspectiveSet(3, 45.0f, 20.0f, 15000.0f, 1.2f);
+    Hu3DCameraViewportSet(3, 0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
+    work->target.x = lbl_1_data_E1C.x;
+    work->target.y = 0.0f;
+    work->target.z = lbl_1_data_E1C.z;
+    work->pos.x = work->target.x + lbl_1_data_E04.x;
+    work->pos.y = work->target.y + lbl_1_data_E04.y;
+    work->pos.z = work->target.z + lbl_1_data_E04.z;
+    Hu3DCameraPosSetV(1, &work->pos, &lbl_1_data_E10, &work->target);
+    Hu3DCameraScissorSet(2, 0, 0, 0, 0);
+    work->timer = 0;
+    fn_1_140(obj, fn_1_BE8);
+}
+
+void fn_1_BE8(OMOBJ *obj)
+{
+    M627_CAMERA *work = obj->data;
+    work->timer++;
+    if (work->timer > 30) {
+        work->timer = 0;
+        fn_1_140(obj, fn_1_C50);
+        return;
+    }
+}
+
+void fn_1_C50(OMOBJ *obj)
+{
+    M627_CAMERA *work = obj->data;
+    float t = work->timer / 90.0f;
+    work->target.x = lbl_1_data_E1C.x + t * (lbl_1_data_E28.x - lbl_1_data_E1C.x);
+    work->target.y = 0.0f;
+    work->target.z = lbl_1_data_E1C.z + t * (lbl_1_data_E28.z - lbl_1_data_E1C.z);
+    work->pos.x = work->target.x + lbl_1_data_E04.x;
+    work->pos.y = work->target.y + lbl_1_data_E04.y;
+    work->pos.z = work->target.z + lbl_1_data_E04.z;
+    Hu3DCameraPosSetV(1, &work->pos, &lbl_1_data_E10, &work->target);
+    work->timer++;
+    if (work->timer > 90) {
+        work->timer = 0;
+        fn_1_140(obj, fn_1_DD8);
+        return;
+    }
+}
+
+void fn_1_DD8(OMOBJ *obj)
+{
+    M627_CAMERA *work = obj->data;
+    float t = work->timer / 60.0f;
+    float scissorX = 640.0f + (-320.0f * t);
+    float width = 640.0f * t;
+    float vpX = (640.0f + (-304.0f * t)) * 0.5f - 320.0f;
+    float vpX2 = 640.0f - 3.0f * width * 0.25f - 8.0f * t;
+    if (work->timer == 0) {
+        work->target.x = lbl_1_data_E28.x;
+        work->target.y = 0.0f;
+        work->target.z = lbl_1_data_E28.z;
+        work->pos.x = work->target.x + lbl_1_data_E04.x;
+        work->pos.y = work->target.y + lbl_1_data_E04.y;
+        work->pos.z = work->target.z + lbl_1_data_E04.z;
+        Hu3DCameraPosSetV(1, &work->pos, &lbl_1_data_E10, &work->target);
+        work->target2.x = lbl_1_data_E28.x;
+        work->target2.y = 0.0f;
+        work->target2.z = lbl_1_data_E28.z;
+        work->pos2.x = work->target2.x + lbl_1_data_E04.x;
+        work->pos2.y = work->target2.y + lbl_1_data_E04.y;
+        work->pos2.z = work->target2.z + lbl_1_data_E04.z;
+        Hu3DCameraPosSetV(2, &work->pos2, &lbl_1_data_E10, &work->target2);
+    }
+    Hu3DCameraViewportSet(1, vpX, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
+    if (scissorX > 2.0f) {
+        Hu3DCameraScissorSet(1, 0, 0, (unsigned int)scissorX - 2, 480);
+    } else {
+        Hu3DCameraScissorSet(1, 0, 0, 0, 480);
+    }
+    if (work->timer >= 1) {
+        Hu3DCameraViewportSet(2, vpX2, 0.0f, width, 480.0f, 0.0f, 1.0f);
+        if (scissorX > 2.0f) {
+            Hu3DCameraScissorSet(2, (unsigned int)scissorX + 2, 0, 638 - (unsigned int)scissorX, 480);
+        } else {
+            Hu3DCameraScissorSet(2, 0, 0, 0, 480);
+        }
+    }
+    work->timer++;
+    if (work->timer > 60) {
+        work->timer = 0;
+        fn_1_140(obj, fn_1_11F8);
+        return;
+    }
+}
+
+void fn_1_11F8(OMOBJ *obj)
+{
+    M627_CAMERA *work;
+    int i;
+    int j;
+    if (MgSeqModeGet() == MGSEQ_MODE_MAIN) {
+        work = obj->data;
+        work->timer = 0;
+        for (i = 0; i < 2; i++) {
+            for (j = 0; j < 5; j++) {
+                work->hist[i][j] = 0.0f;
+            }
+            work->last[i] = 0.0f;
+            work->histNo = 0;
+        }
+        fn_1_140(obj, fn_1_1508);
+        return;
+    }
+}
+
+s16 fn_1_12CC(M627_CAMERA *work, s16 no, float *out)
+{
+    s16 dir = 0;
+    float val = 0.0f;
+    s16 i;
+    s16 histNo;
+    for (i = 0; i < 5; i++) {
+        histNo = work->histNo - i;
+        if (histNo < 0) {
+            histNo += 5;
+        }
+        if (dir == 0) {
+            if (work->hist[no][histNo] < 0.0f) {
+                dir = -1;
+                val = work->hist[no][histNo];
+            } else if (work->hist[no][histNo] > 0.0f) {
+                dir = 1;
+                val = work->hist[no][histNo];
+            }
+        } else if (dir < 0) {
+            if (work->hist[no][histNo] > 0.0f) {
+                return 0;
+            }
+            if (work->hist[no][histNo] < val) {
+                val = work->hist[no][histNo];
+            }
+        } else if (dir > 0) {
+            if (work->hist[no][histNo] < 0.0f) {
+                return 0;
+            }
+            if (work->hist[no][histNo] > val) {
+                val = work->hist[no][histNo];
+            }
+        }
+    }
+    *out = val;
+    return 1;
+}
+
+void fn_1_1508(OMOBJ *obj)
+{
+    M627_CAMERA *work = obj->data;
+    int i;
+    s16 j;
+    float delta;
+    HuVecF pos2D;
+    HuVecF pos;
+    HuVecF pos2Old;
+    HuVecF target2Old;
+    HuVecF target;
+    HuVecF up;
+    HuVecF shadowPos;
+    float min;
+    float max;
+    float mid;
+
+    if (MgSeqModeGet() == MGSEQ_MODE_FINISH) {
+        if (lbl_1_bss_10 == -1) {
+            fn_1_140(obj, NULL);
+            return;
+        }
+        if (lbl_1_bss_10 == 0) {
+            lbl_1_bss_28 = 1;
+        } else {
+            lbl_1_bss_28 = 2;
+        }
+        work->timer = 0;
+        fn_1_140(obj, fn_1_1C70);
+        return;
+    }
+    for (i = 0; i < 4; i++) {
+        if (lbl_1_bss_18[i]->team == 0) {
+            work->hist[0][work->histNo] = lbl_1_bss_18[i]->player->actor->pos.z - work->last[0];
+            work->last[0] = lbl_1_bss_18[i]->player->actor->pos.z;
+            if (fn_1_12CC(work, 0, &delta)) {
+                if (delta > 2.0f) {
+                    work->target.z += (delta > 10.0f) ? 10.0f : delta;
+                } else if (delta < -2.0f) {
+                    work->target.z += (delta < -10.0f) ? -10.0f : delta;
+                }
+                work->pos.y = lbl_1_data_E04.y;
+                work->pos.z = work->target.z + lbl_1_data_E04.z;
+                Hu3DCameraPosSetV(1, &work->pos, &lbl_1_data_E10, &work->target);
+            }
+            break;
+        }
+    }
+    up.x = 0.0f;
+    up.y = 1.0f;
+    up.z = 0.0f;
+    target = work->target;
+    shadowPos.x = target.x - 100.0f;
+    shadowPos.y = 8000.0f + target.y;
+    shadowPos.z = target.z;
+    Hu3DShadowMultiPosSet(&shadowPos, &up, &target, 1);
+    target2Old = work->target2;
+    pos2Old = work->pos2;
+    min = 1e39f;
+    max = -1e39f;
+    for (i = 0; i < 4; i++) {
+        if (lbl_1_bss_18[i]->team != 0) {
+            if (min > lbl_1_bss_18[i]->player->actor->pos.z) {
+                min = lbl_1_bss_18[i]->player->actor->pos.z;
+            }
+            if (max < lbl_1_bss_18[i]->player->actor->pos.z) {
+                max = lbl_1_bss_18[i]->player->actor->pos.z;
+            }
+        }
+    }
+    work->target2.y = 0.0f;
+    mid = (min + max) * 0.5f;
+    work->hist[1][work->histNo] = mid - work->last[1];
+    work->last[1] = mid;
+    if (fn_1_12CC(work, 1, &delta)) {
+        if (delta > 2.0f) {
+            work->target2.z += (delta > 10.0f) ? 10.0f : delta;
+        } else if (delta < -2.0f) {
+            work->target2.z += (delta < -10.0f) ? -10.0f : delta;
+        }
+        work->pos2.y = lbl_1_data_E04.y;
+        work->pos2.z = work->target2.z + lbl_1_data_E04.z;
+        Hu3DCameraPosSetV(2, &work->pos2, &lbl_1_data_E10, &work->target2);
+        for (j = 0; j < 4; j++) {
+            if (lbl_1_bss_18[j]->team != 0) {
+                MgActorPosGet(lbl_1_bss_18[j]->player->actor, &pos);
+                Hu3D3Dto2D(&pos, 2, &pos2D);
+                if ((delta < 0.0f && pos2D.y > 420.0f) || (delta > 0.0f && pos2D.y < 70.0f)) {
+                    break;
+                }
+            }
+        }
+        if (j < 4) {
+            work->target2 = target2Old;
+            work->pos2 = pos2Old;
+            Hu3DCameraPosSetV(2, &work->pos2, &lbl_1_data_E10, &work->target2);
+        }
+    }
+    work->histNo = (work->histNo + 1) % 5;
+    target = work->target2;
+    shadowPos.x = target.x - 100.0f;
+    shadowPos.y = 8000.0f + target.y;
+    shadowPos.z = target.z;
+    Hu3DShadowMultiPosSet(&shadowPos, &up, &target, 2);
+}
+
+/* @@PART2@@ */
+/* @@END@@ */
