@@ -1,4 +1,12 @@
 /* @@HEAD@@ */
+/* Retail calls these unprototyped (no extsh on the s32 pan) */
+#define HuAudFXPanning HuAudFXPanning_proto
+#define HuAudFXPlayPan HuAudFXPlayPan_proto
+#include "game/audio.h"
+#undef HuAudFXPanning
+#undef HuAudFXPlayPan
+void HuAudFXPanning();
+int HuAudFXPlayPan();
 #include "REL/m631Dll/m631.h"
 #include "math.h"
 
@@ -38,10 +46,10 @@ s32 lbl_1_data_28[30] = {
     DATANUM(DATA_m631, 0x04), DATANUM(DATA_m631, 0x05), DATANUM(DATA_m631, 0x06), DATANUM(DATA_m631, 0x07),
     DATANUM(DATA_m631, 0x08), DATANUM(DATA_m631, 0x09), DATANUM(DATA_m631, 0x0A), DATANUM(DATA_m631, 0x0B),
     DATANUM(DATA_m631, 0x0C), DATANUM(DATA_m631, 0x0D), DATANUM(DATA_m631, 0x0E), DATANUM(DATA_m631, 0x0F),
-    DATANUM(DATA_m631, 0x10), DATANUM(DATA_m631, 0x11), DATANUM(DATA_m631, 0x12), DATANUM(DATA_m631, 0x13),
-    DATANUM(DATA_m631, 0x14), DATANUM(DATA_m631, 0x15), DATANUM(DATA_m631, 0x16), DATANUM(DATA_m631, 0x17),
-    DATANUM(DATA_m631, 0x18), DATANUM(DATA_m631, 0x19), DATANUM(DATA_m631, 0x1A), DATANUM(DATA_m631, 0x1B),
-    DATANUM(DATA_m631, 0x1C), DATANUM(DATA_m631, 0x1D),
+    DATANUM(DATA_m631, 0x10), DATANUM(DATA_m631, 0x10), DATANUM(DATA_m631, 0x10), DATANUM(DATA_m631, 0x10),
+    DATANUM(DATA_m631, 0x10), DATANUM(DATA_m631, 0x11), DATANUM(DATA_m631, 0x11), DATANUM(DATA_m631, 0x11),
+    DATANUM(DATA_m631, 0x11), DATANUM(DATA_m631, 0x11), DATANUM(DATA_m631, 0x12), DATANUM(DATA_m631, 0x13),
+    DATANUM(DATA_m631, 0x14), DATANUM(DATA_m631, 0x15),
 };
 
 s32 lbl_1_data_A0 = -1;
@@ -188,8 +196,6 @@ void fn_1_4FC(s16 mode, s16 frameNo)
             lbl_1_bss_4 = HuAudBGMPlay(75);
             work->startMode++;
             break;
-        case 1:
-            break;
     }
 }
 
@@ -313,14 +319,14 @@ void fn_1_990(s16 mode, s16 frameNo)
             work->camNo = 1;
             work->rotA = 0.0f;
             work->rotB = 0.0f;
-            for (coll = fn_1_B004(); coll != NULL; coll = next) {
+            for (coll = fn_1_B004(); coll; coll = next) {
                 next = coll->next;
                 fn_1_AF94(coll);
             }
-            for (node1 = work->man1.head; node1 != NULL; node1 = node1->next) {
+            for (node1 = work->man1.head; node1; node1 = node1->next) {
                 Hu3DModelAttrSet(node1->mdlId, HU3D_ATTR_DISPOFF);
             }
-            for (node2 = work->man2.head; node2 != NULL; node2 = node2->next) {
+            for (node2 = work->man2.head; node2; node2 = node2->next) {
                 Hu3DModelAttrSet(node2->mdlId, HU3D_ATTR_DISPOFF);
                 if (node2->seNo >= 0) {
                     HuAudFXStop(node2->seNo);
@@ -452,12 +458,12 @@ void fn_1_1218(s16 mode, s16 frameNo) { }
 
 void fn_1_121C(M631_WORK *work)
 {
-    HuVecF up = { 0.0f, 1.0f, 0.0f };
-    HuVecF side;
-    HuVecF camUp;
-    HuVecF dir;
-    HuVecF target = { 0.0f, 200.0f, -70.0f };
     HuVecF pos = { 0.0f, 2000.0f, 2800.0f };
+    HuVecF target = { 0.0f, 200.0f, -70.0f };
+    HuVecF dir;
+    HuVecF camUp;
+    HuVecF side;
+    HuVecF up = { 0.0f, 1.0f, 0.0f };
 
     Hu3DCameraCreate(lbl_1_rodata_10[0]);
     Hu3DCameraPerspectiveSet(lbl_1_rodata_10[0], 25.0f, 20.0f, 50000.0f, 1.2f);
@@ -472,9 +478,9 @@ void fn_1_121C(M631_WORK *work)
 
 void fn_1_1374(M631_WORK *work)
 {
-    HuVecF dir;
-    HuVecF target = { 0.0f, 0.0f, 0.0f };
     HuVecF pos = { 0.0f, 10000.0f, 10000.0f };
+    HuVecF target = { 0.0f, 0.0f, 0.0f };
+    HuVecF dir;
     HU3D_LIGHTID lightId;
 
     PSVECSubtract(&target, &pos, &dir);
@@ -494,12 +500,12 @@ void fn_1_1374(M631_WORK *work)
 
 void fn_1_14D0(M631_WORK *work)
 {
-    HuVecF target = { 0.0f, 0.0f, 0.1f };
-    HuVecF pos = { 0.0f, 4000.0f, 0.0f };
-    HuVecF up = { 0.0f, 1.0f, 0.0f };
-    HuVecF side;
-    HuVecF dir;
     HuVecF camUp;
+    HuVecF dir;
+    HuVecF side;
+    HuVecF up = { 0.0f, 1.0f, 0.0f };
+    HuVecF pos = { 0.0f, 4000.0f, 0.0f };
+    HuVecF target = { 0.0f, 0.0f, 0.1f };
 
     PSVECSubtract(&target, &pos, &dir);
     PSVECNormalize(&dir, &dir);
@@ -961,7 +967,7 @@ void fn_1_2B64(M631_MAN1 *man)
                 }
                 for (i = 0; i < num; i++) {
                     node = fn_1_2798(man);
-                    if (node != NULL) {
+                    if (node) {
                         node->pos.x = 800.0f;
                         node->pos.y = 0.0f;
                         node->pos.z = 100.0f + 200.0f * type[i] - 500.0f;
@@ -1334,6 +1340,7 @@ void fn_1_3E60(M631_WORK *work)
 
 void fn_1_40BC(M631_BG *bg, s32 no)
 {
+    M631_WORK *work = lbl_1_bss_8->data;
     HuVecF posTbl[5] = {
         { -3000.0f, -3700.0f, -12000.0f },
         { 2500.0f, -2000.0f, -7000.0f },
@@ -1343,7 +1350,6 @@ void fn_1_40BC(M631_BG *bg, s32 no)
     };
     float scaleTbl[5] = { 0.7f, 0.92f, 0.9f, 0.83f, 0.75f };
     float timeTbl[5] = { 0.0f, 60.0f, 120.0f, 60.0f, 120.0f };
-    M631_WORK *work = lbl_1_bss_8->data;
     HU3D_MODELID mdlId;
     float t;
 
@@ -1501,7 +1507,7 @@ void fn_1_4A34(HuVecF pos, float radius, M631_COLL *self)
     float distSq;
     float hitDist;
 
-    for (coll = fn_1_B004(); coll != NULL; coll = coll->next) {
+    for (coll = fn_1_B004(); coll; coll = coll->next) {
         if (coll == self) {
             continue;
         }
@@ -1550,7 +1556,7 @@ void fn_1_4DD4(HuVecF pos, float radius)
         work->head3 = node;
         node->pos = pos;
         fn_1_AFF8(&node->coll, radius, 7);
-        fn_1_AF2C(&node->coll, node, (M631_COLLFUNC)fn_1_4F18, (M631_COLLCHECK)fn_1_4F6C, fn_1_5010, &node->pos);
+        fn_1_AF2C(&node->coll, node, fn_1_4F18, fn_1_4F6C, fn_1_5010, &node->pos);
     }
 }
 
@@ -1572,8 +1578,9 @@ void fn_1_4EA4(M631_NODE3 *node)
     work->free3 = node;
 }
 
-void fn_1_4F18(M631_NODE3 *node)
+void fn_1_4F18(void *arg)
 {
+    M631_NODE3 *node = arg;
     M631_WORK *work = lbl_1_bss_8->data;
 
     if (work->scrollF) {
@@ -1581,8 +1588,10 @@ void fn_1_4F18(M631_NODE3 *node)
     }
 }
 
-s32 fn_1_4F6C(M631_NODE3 *node)
+s32 fn_1_4F6C(void *arg)
 {
+    M631_NODE3 *node = arg;
+
     if (node->pos.x < -700.0f) {
         fn_1_4EA4(node);
         return 1;

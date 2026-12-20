@@ -159,6 +159,7 @@ typedef struct M631Work_s {
     M631_MAN2 man2; /* 0x0754 */
     HU3D_MODELID mdlId[30]; /* 0x175C */
     HU3D_MODELID unk1798[1]; /* 0x1798 */
+    s32 unk179C; /* 0x179C */
     M631_BG bg[5]; /* 0x17A0 */
     M631_NODE3 *head3; /* 0x1804 */
     M631_NODE3 *free3; /* 0x1808 */
@@ -254,8 +255,8 @@ void fn_1_49B4(void);
 void fn_1_4A34(HuVecF pos, float radius, M631_COLL *self);
 void fn_1_4DD4(HuVecF pos, float radius);
 void fn_1_4EA4(M631_NODE3 *node);
-void fn_1_4F18(M631_NODE3 *node);
-s32 fn_1_4F6C(M631_NODE3 *node);
+void fn_1_4F18(void *arg);
+s32 fn_1_4F6C(void *arg);
 void fn_1_5010(M631_COLL *coll, M631_COLL *other, float dist);
 void fn_1_5014(HuVecF *pos);
 void fn_1_5054(void);
