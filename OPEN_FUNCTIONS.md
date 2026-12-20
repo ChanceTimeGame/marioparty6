@@ -7,7 +7,7 @@ by hand.
 *bytes*: size of the original function. Functions at 0% either have no C yet or have C whose
 shape differs from the original (functions merged or split, wrong inlining).
 
-**Summary:** 7,551 functions short of 100%: 65 at 95% or better, 48 at 80-95%, 33 below 80%, 7,405 at 0%; in 265 units.
+**Summary:** 7,770 functions short of 100%: 65 at 95% or better, 49 at 80-95%, 33 below 80%, 7,623 at 0%; in 268 units.
 
 ## Started, not matching yet
 
@@ -115,6 +115,7 @@ order or one wrong type.
 | 86.11% | `ConfigPadMain` | `main/board/config` | 2,444 |
 | 85.97% | `ev_SingleKoopaMgEnd` | `main/board/single` | 6,116 |
 | 85.70% | `fn_1_2A3C` | `m601Dll/REL/m601Dll/m601` | 11,220 |
+| 85.58% | `fn_1_A30` | `miraclebookdll/REL/miraclebookdll/miraclebook` | 9,628 |
 | 85.49% | `fn_1_F4` | `w02Dll/REL/w02Dll/w02` | 6,780 |
 | 85.46% | `fn_1_B5D8` | `resultDll/REL/resultDll/effect` | 3,656 |
 | 84.97% | `fn_1_147DC` | `w01Dll/REL/w01Dll/w01` | 692 |
@@ -190,6 +191,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `mdseldll/REL/mdseldll/mdsel` | (no source yet) | 1 | 113 | 10,056 |
 | `main/gssdk_lib/asrpho/rec1600/creaspch` | (no source yet) | 12 | 12 | 9,932 |
 | `main/game/hsfdraw` | (no source yet) | 1 | 54 | 9,764 |
+| `miraclebookdll/REL/miraclebookdll/miraclebook` | (no source yet) | 1 | 39 | 9,628 |
 | `main/gssdk_lib/gsapi/gsapi` | (no source yet) | 30 | 30 | 9,516 |
 | `mdminidll/REL/mdminidll/mdmini` | (no source yet) | 5 | 183 | 9,372 |
 | `main/gssdk_lib/asrpho/asrspi` | (no source yet) | 22 | 22 | 9,196 |
@@ -290,6 +292,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `mdseldll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `meschkdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mgmfreedll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `miraclebookdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `openingDll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `resultDll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `s01Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
@@ -297,6 +300,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `s03Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `safdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `selmenuDll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `staffdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `ttwarsdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `w01Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `w02Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
