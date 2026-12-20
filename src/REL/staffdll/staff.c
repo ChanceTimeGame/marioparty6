@@ -722,6 +722,90 @@ void fn_1_3568(OMOBJ *obj)
     }
 }
 
+void fn_1_389C(OMOBJ *obj)
+{
+    s16 i;
+    omSetStatBit(obj, 0x100);
+    for (i = 0; i < 2; i++) {
+        obj->mdlId[i] = Hu3DModelCreateData(DATA_staff + i);
+        obj->mtnId[i] = Hu3DMotionIDGet(obj->mdlId[i]);
+        Hu3DMotionShiftSet(obj->mdlId[i], obj->mtnId[i], 0.0f, 0.0f, HU3D_MOTATTR_LOOP);
+    }
+    obj->work[0] = Hu3DTexScrollCreate(obj->mdlId[1], "bg03");
+    Hu3DTexScrollPosMoveSet(obj->work[0], 0.0f, -0.001f, 0.0f);
+    Hu3DModelScaleSet(obj->mdlId[0], 2.0f, 2.0f, 2.0f);
+    obj->objFunc = fn_1_3568;
+}
+
+void fn_1_3A08(OMOBJ *obj)
+{
+    s16 i;
+    if (obj) {
+        for (i = 0; i < 2; i++) {
+            Hu3DMotionKill(obj->mtnId[i]);
+            Hu3DModelKill(obj->mdlId[i]);
+        }
+        omDelObjEx(lbl_1_bss_0, obj);
+    }
+    obj = NULL;
+}
+
+void fn_1_3A98(OMOBJ *obj)
+{
+    s16 i;
+    omSetStatBit(obj, 0x100);
+    obj->mdlId[0] = Hu3DModelCreateData(DATA_staff + 0x1C);
+    for (i = 0; i < 5; i++) {
+        obj->mtnId[i] = Hu3DJointMotionData(obj->mdlId[0], DATA_staff + 0x1D + i);
+    }
+    Hu3DMotionShiftSet(obj->mdlId[0], obj->mtnId[0], 0.0f, 0.0f, HU3D_MOTATTR_LOOP);
+    Hu3DModelScaleSet(obj->mdlId[0], 0.85f, 0.85f, 0.85f);
+    obj->objFunc = NULL;
+}
+
+void fn_1_3BB0(OMOBJ *obj)
+{
+    s16 i;
+    if (obj) {
+        for (i = 0; i < 5; i++) {
+            Hu3DMotionKill(obj->mtnId[i]);
+        }
+        Hu3DModelKill(obj->mdlId[0]);
+        omDelObjEx(lbl_1_bss_0, obj);
+    }
+    obj = NULL;
+}
+
+void fn_1_3C38(OMOBJ *obj)
+{
+    s16 i;
+    omSetStatBit(obj, 0x100);
+    obj->mdlId[0] = Hu3DModelCreateData(DATA_staff + 0x22);
+    obj->mdlId[1] = Hu3DModelCreateData(DATA_staff + 0x23);
+    for (i = 0; i < 5; i++) {
+        obj->mtnId[i] = Hu3DJointMotionData(obj->mdlId[0], DATA_staff + 0x24 + i);
+    }
+    Hu3DModelHookSet(obj->mdlId[0], "gN01m1-itemhook_R", obj->mdlId[1]);
+    Hu3DMotionShiftSet(obj->mdlId[0], obj->mtnId[0], 0.0f, 0.0f, HU3D_MOTATTR_LOOP);
+    Hu3DModelScaleSet(obj->mdlId[0], 0.85f, 0.85f, 0.85f);
+    obj->objFunc = NULL;
+}
+
+void fn_1_3D8C(OMOBJ *obj)
+{
+    s16 i;
+    if (obj) {
+        Hu3DModelHookReset(obj->mdlId[0]);
+        for (i = 0; i < 5; i++) {
+            Hu3DMotionKill(obj->mtnId[i]);
+        }
+        Hu3DModelKill(obj->mdlId[0]);
+        Hu3DModelKill(obj->mdlId[1]);
+        omDelObjEx(lbl_1_bss_0, obj);
+    }
+    obj = NULL;
+}
+
 /* @@PART2@@ */
 /* stand-ins until the splice (part 2 owns these) */
 void fn_1_9D14() { }
