@@ -2,18 +2,18 @@
 #include "REL/miraclebookdll/miraclebook.h"
 #include "math.h"
 #include "humath.h"
+#include "messdir_enum.h"
 
 typedef void (*VoidFunc)(void);
 extern const VoidFunc _ctors[];
 extern const VoidFunc _dtors[];
 
 typedef struct MbookWork18_s {
-    HuVecF pos; /* 0x00 */
-    HuVecF rot; /* 0x0C */
+    float indMtx[2][3]; /* 0x00 */
     GXColor color; /* 0x18 */
-    float unk1C; /* 0x1C */
-    float unk20; /* 0x20 */
-    float unk24; /* 0x24 */
+    float scroll; /* 0x1C */
+    float scrollSpeed; /* 0x20 */
+    float time; /* 0x24 */
 } MBOOK_WORK18;
 
 s32 lbl_1_bss_224;
@@ -40,7 +40,7 @@ s32 lbl_1_bss_17C;
 s16 lbl_1_bss_17A;
 s16 lbl_1_bss_178;
 s16 lbl_1_bss_174[2];
-s16 lbl_1_bss_16C[4];
+s16 lbl_1_bss_16C[2][2];
 s16 lbl_1_bss_144[20];
 s32 lbl_1_bss_140;
 s32 lbl_1_bss_13C;
@@ -60,7 +60,7 @@ s32 lbl_1_bss_A4[2];
 s32 lbl_1_bss_A0;
 s32 lbl_1_bss_98[2];
 s16 lbl_1_bss_90[3];
-OMOBJ *lbl_1_bss_8C;
+s32 lbl_1_bss_8C;
 float lbl_1_bss_88;
 float lbl_1_bss_84;
 HuVecF lbl_1_bss_78;
