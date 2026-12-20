@@ -94,14 +94,20 @@ OMOBJ *lbl_1_bss_8;
 OMOBJ *lbl_1_bss_4;
 OMOBJMAN *lbl_1_bss_0;
 
-s32 lbl_1_data_0[26] = {
-    DATANUM(DATA_staff, 2), DATANUM(DATA_staff, 13), DATANUM(DATA_staff, 3), DATANUM(DATA_staff, 14),
-    DATANUM(DATA_staff, 4), DATANUM(DATA_staff, 15), DATANUM(DATA_staff, 5), DATANUM(DATA_staff, 16),
-    DATANUM(DATA_staff, 6), DATANUM(DATA_staff, 17), DATANUM(DATA_staff, 7), DATANUM(DATA_staff, 18),
-    DATANUM(DATA_staff, 8), DATANUM(DATA_staff, 19), DATANUM(DATA_staff, 9), DATANUM(DATA_staff, 20),
-    DATANUM(DATA_staff, 10), DATANUM(DATA_staff, 21), DATANUM(DATA_staff, 11), DATANUM(DATA_staff, 22),
-    DATANUM(DATA_staff, 12), DATANUM(DATA_staff, 23), DATANUM(DATA_staff, 24), DATANUM(DATA_staff, 25),
-    DATANUM(DATA_staff, 26), DATANUM(DATA_staff, 27)
+s32 lbl_1_data_0[13][2] = {
+    { DATANUM(DATA_staff, 2), DATANUM(DATA_staff, 13) },
+    { DATANUM(DATA_staff, 3), DATANUM(DATA_staff, 14) },
+    { DATANUM(DATA_staff, 4), DATANUM(DATA_staff, 15) },
+    { DATANUM(DATA_staff, 5), DATANUM(DATA_staff, 16) },
+    { DATANUM(DATA_staff, 6), DATANUM(DATA_staff, 17) },
+    { DATANUM(DATA_staff, 7), DATANUM(DATA_staff, 18) },
+    { DATANUM(DATA_staff, 8), DATANUM(DATA_staff, 19) },
+    { DATANUM(DATA_staff, 9), DATANUM(DATA_staff, 20) },
+    { DATANUM(DATA_staff, 10), DATANUM(DATA_staff, 21) },
+    { DATANUM(DATA_staff, 11), DATANUM(DATA_staff, 22) },
+    { DATANUM(DATA_staff, 12), DATANUM(DATA_staff, 23) },
+    { DATANUM(DATA_staff, 24), DATANUM(DATA_staff, 25) },
+    { DATANUM(DATA_staff, 26), DATANUM(DATA_staff, 27) }
 };
 
 STAFF_LINE lbl_1_data_68[196] = {
@@ -945,6 +951,45 @@ void fn_1_4668(OMOBJ *obj)
             Hu3DModelRotSetV(obj->mdlId[no], &pos);
         }
     }
+}
+
+void fn_1_4AF4(OMOBJ *obj)
+{
+    s16 i;
+    omSetStatBit(obj, 0x100);
+    for (i = 0; i < 13; i++) {
+        obj->mdlId[i] = Hu3DModelCreateData(lbl_1_data_0[i][0]);
+        obj->mtnId[i] = Hu3DJointMotionData(obj->mdlId[i], lbl_1_data_0[i][1]);
+        Hu3DModelAttrSet(obj->mdlId[i], HU3D_ATTR_DISPOFF);
+        Hu3DMotionShiftSet(obj->mdlId[i], obj->mtnId[i], 0.0f, 0.0f, HU3D_MOTATTR_LOOP);
+    }
+    obj->work[0] = 0;
+    obj->work[1] = 0;
+    obj->objFunc = NULL;
+}
+
+void fn_1_4C40(OMOBJ *obj)
+{
+    s16 i;
+    if (obj) {
+        for (i = 0; i < 13; i++) {
+            Hu3DMotionKill(obj->mtnId[i]);
+            Hu3DModelKill(obj->mdlId[i]);
+        }
+        omDelObjEx(lbl_1_bss_0, obj);
+    }
+    obj = NULL;
+}
+
+void fn_1_4CD0(void)
+{
+    fn_1_3A08(lbl_1_bss_4);
+    fn_1_3BB0(lbl_1_bss_8);
+    fn_1_3D8C(lbl_1_bss_C);
+    fn_1_4C40(lbl_1_bss_10[0]);
+    fn_1_9D14();
+    fn_1_10B8();
+    fn_1_F44();
 }
 
 /* @@PART2@@ */
