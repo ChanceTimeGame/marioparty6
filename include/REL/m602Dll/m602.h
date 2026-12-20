@@ -152,8 +152,11 @@ void fn_1_4CD4(void);
 void fn_1_4D68(void);
 void fn_1_4E48(void);
 void fn_1_4EEC(void);
+/* stage.c sees both as s32 (retail: it defines fn_1_4F90 as s32 and declares fn_1_4FE8 as s32) */
+#ifndef M602_STAGE_C
 s16 fn_1_4F90(void);
 s16 fn_1_4FE8(s16 no);
+#endif
 s16 fn_1_502C(s16 no);
 s16 fn_1_5048(void);
 s16 fn_1_50D4(s16 no);
@@ -193,5 +196,9 @@ s16 fn_1_AB40(s16 no);
 s32 fn_1_AB5C(void);
 void fn_1_AB64(void);
 void fn_1_AB68(s32 flag);
+
+/* Shared between the REL's files */
+extern s16 lbl_1_bss_23C[3];
+extern M602_ROUND lbl_1_bss_3C[10];
 
 #endif

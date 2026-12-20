@@ -1119,7 +1119,13 @@ config.libs = [
     Rel(
         "m602Dll",
         objects={
-            Object(NonMatching, "REL/m602Dll/m602.c"),
+            Object(Matching, "REL/m602Dll/m602.c"),
+            Object(Matching, "REL/m602Dll/camera.c"),
+            Object(Matching, "REL/m602Dll/card.c"),
+            Object(Matching, "REL/m602Dll/stage.c"),
+            Object(NonMatching, "REL/m602Dll/player.c"),
+            Object(Matching, "REL/m602Dll/timer.c"),
+            Object(NonMatching, "REL/m602Dll/score.c"),
         },
     ),
     Rel(
