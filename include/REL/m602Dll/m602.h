@@ -59,6 +59,12 @@ typedef struct M602Card_s {
     s32 unk50; /* 0x50 */
 } M602_CARD;
 
+/* A round of the card table (size 0x8) */
+typedef struct M602Round_s {
+    s16 face; /* 0x00 */
+    s16 bank[3]; /* 0x02 */
+} M602_ROUND;
+
 /* A player (size 0x58) */
 typedef struct M602Player_s {
     s16 unk0; /* 0x00 */
@@ -93,22 +99,22 @@ void fn_1_1784(void);
 void fn_1_1788(void);
 s16 fn_1_178C(void);
 void fn_1_179C(void);
-void fn_1_2250(void);
+void fn_1_2250(s16 layerNo);
 void fn_1_22A0(void);
 void fn_1_22DC(void);
 void fn_1_2998(void);
 s16 fn_1_2B28(void);
-void fn_1_2BB0(s16 time, s16 arg1);
-void fn_1_2C00(void);
-void fn_1_2CBC(void);
+void fn_1_2BB0(s16 time, s16 turns);
+void fn_1_2C00(s16 no, s16 time, s16 turns);
+void fn_1_2CBC(s16 round, s32 delay);
 s16 fn_1_2D5C(void);
 s16 fn_1_2E3C(s16 no);
-void fn_1_2FDC(void);
-void fn_1_3000(void);
+void fn_1_2FDC(s16 time);
+s32 fn_1_3000(s32 initF);
 s16 fn_1_34A4(s16 frameNo);
 void fn_1_3908(void);
 void fn_1_39D0(void);
-void fn_1_3FD0(void);
+void fn_1_3FD0(s16 no, s16 face, s16 bank);
 void fn_1_411C(void);
 void fn_1_48B4(void);
 void fn_1_4998(void);
