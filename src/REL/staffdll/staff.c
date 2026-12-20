@@ -1,0 +1,502 @@
+/* @@HEAD@@ */
+#include "game/hu3d.h"
+#include "game/window.h"
+#include "game/sprite.h"
+#include "game/object.h"
+#include "game/process.h"
+#include "game/data.h"
+#include "game/gamework.h"
+#include "game/memory.h"
+#include "math.h"
+#include "humath.h"
+#include "dolphin.h"
+
+#include "datadir_enum.h"
+#include "messdir_enum.h"
+
+/* frandmod and rand8 are called unprototyped: game/frand.h stays out of this unit */
+s32 frandmod();
+s32 rand8();
+
+typedef void (*VoidFunc)(void);
+extern const VoidFunc _ctors[];
+extern const VoidFunc _dtors[];
+
+/* one credits line: type 0/1 shows mess (type 0 in colour 4, 1 in colour 7), type 2 waits mess lines */
+typedef struct StaffLine_s {
+    s16 type; //0x00
+    u32 mess; //0x04
+    s16 unk8; //0x08
+} STAFF_LINE; //size 0x0C
+
+/* a flying character (two of them, models of lbl_1_bss_8 and lbl_1_bss_C) */
+typedef struct StaffFly_s {
+    s16 state; //0x00
+    float time; //0x04
+    HuVecF pos; //0x0C
+    HuVecF mid; //0x18
+    HuVecF end; //0x24
+    float speed; //0x30
+    u8 unk34[0xC]; //0x34
+    HuVecF rot; //0x40
+    HuVecF radius; //0x4C
+    HuVecF radiusEnd; //0x58
+} STAFF_FLY; //size 0x64
+
+float fn_1_44(float start, float end, float time, float maxTime);
+float fn_1_9E30();
+void fn_1_9D14();
+void fn_1_A1F4();
+void fn_1_A434(s16 no, HuVecF *pos, s32 arg2);
+
+/* .bss is laid out in reverse definition order */
+HU3D_LIGHTID lbl_1_bss_82C[2];
+HUSPR_GROUPID lbl_1_bss_82A;
+HUSPRID lbl_1_bss_828;
+s32 lbl_1_bss_824;
+float lbl_1_bss_310[325];
+s16 lbl_1_bss_304[6];
+HUWINID lbl_1_bss_2AC[44];
+HuVecF lbl_1_bss_12C[32];
+s16 lbl_1_bss_12A;
+s16 lbl_1_bss_128;
+float lbl_1_bss_124;
+STAFF_FLY lbl_1_bss_5C[2];
+HuVecF lbl_1_bss_50;
+s32 lbl_1_bss_48[2];
+s16 lbl_1_bss_44[2];
+s16 lbl_1_bss_40[2];
+s16 lbl_1_bss_3E;
+s16 lbl_1_bss_3A[2];
+s16 lbl_1_bss_36[2];
+s16 lbl_1_bss_34;
+float lbl_1_bss_30;
+float lbl_1_bss_2C;
+float lbl_1_bss_28;
+s16 lbl_1_bss_24;
+ANIMDATA *lbl_1_bss_20;
+OMOBJ *lbl_1_bss_1C;
+OMOBJ *lbl_1_bss_18;
+OMOBJ *lbl_1_bss_10[2];
+OMOBJ *lbl_1_bss_C;
+OMOBJ *lbl_1_bss_8;
+OMOBJ *lbl_1_bss_4;
+OMOBJMAN *lbl_1_bss_0;
+
+s32 lbl_1_data_0[26] = {
+    DATANUM(DATA_staff, 2), DATANUM(DATA_staff, 13), DATANUM(DATA_staff, 3), DATANUM(DATA_staff, 14),
+    DATANUM(DATA_staff, 4), DATANUM(DATA_staff, 15), DATANUM(DATA_staff, 5), DATANUM(DATA_staff, 16),
+    DATANUM(DATA_staff, 6), DATANUM(DATA_staff, 17), DATANUM(DATA_staff, 7), DATANUM(DATA_staff, 18),
+    DATANUM(DATA_staff, 8), DATANUM(DATA_staff, 19), DATANUM(DATA_staff, 9), DATANUM(DATA_staff, 20),
+    DATANUM(DATA_staff, 10), DATANUM(DATA_staff, 21), DATANUM(DATA_staff, 11), DATANUM(DATA_staff, 22),
+    DATANUM(DATA_staff, 12), DATANUM(DATA_staff, 23), DATANUM(DATA_staff, 24), DATANUM(DATA_staff, 25),
+    DATANUM(DATA_staff, 26), DATANUM(DATA_staff, 27)
+};
+
+STAFF_LINE lbl_1_data_68[196] = {
+    { 0, MESSNUM(MESS_STAFF_NAME, 0x90), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x0), 0 },
+    { 2, 1, 0 },
+    { 0, MESSNUM(MESS_STAFF_NAME, 0x91), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x1), 0 },
+    { 2, 1, 0 },
+    { 0, MESSNUM(MESS_STAFF_NAME, 0x92), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x2), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x3), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x4), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x5), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x6), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x7), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x8), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x9), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0xA), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0xB), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0xC), 0 },
+    { 2, 1, 0 },
+    { 0, MESSNUM(MESS_STAFF_NAME, 0x93), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0xD), 0 },
+    { 2, 1, 0 },
+    { 0, MESSNUM(MESS_STAFF_NAME, 0x94), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0xE), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0xF), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x10), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x11), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x12), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x13), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x14), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x15), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x16), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x17), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x18), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x19), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x1A), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x1B), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x1C), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x1D), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x1E), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x1F), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x20), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x21), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x22), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x23), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x24), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x25), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x26), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x27), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x28), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x29), 0 },
+    { 2, 1, 0 },
+    { 0, MESSNUM(MESS_STAFF_NAME, 0x95), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x2A), 0 },
+    { 2, 1, 0 },
+    { 0, MESSNUM(MESS_STAFF_NAME, 0x96), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x2B), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x2C), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x2D), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x2E), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x2F), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x30), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x31), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x32), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x33), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x34), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x35), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x36), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x37), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x38), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x39), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x3A), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x3B), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x3C), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x3D), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x3E), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x3F), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x40), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x41), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x42), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x43), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x44), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x45), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x46), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x47), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x48), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x49), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x4A), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x4B), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x4C), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x4D), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x4E), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x4F), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x50), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x51), 0 },
+    { 2, 1, 0 },
+    { 0, MESSNUM(MESS_STAFF_NAME, 0x97), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x52), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x53), 0 },
+    { 2, 1, 0 },
+    { 0, MESSNUM(MESS_STAFF_NAME, 0x98), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x54), 0 },
+    { 2, 1, 0 },
+    { 0, MESSNUM(MESS_STAFF_NAME, 0x99), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x55), 0 },
+    { 2, 1, 0 },
+    { 0, MESSNUM(MESS_STAFF_NAME, 0x9A), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x56), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x57), 0 },
+    { 2, 1, 0 },
+    { 0, MESSNUM(MESS_STAFF_NAME, 0x9B), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x58), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x59), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x5A), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x5B), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x5C), 0 },
+    { 2, 1, 0 },
+    { 0, MESSNUM(MESS_STAFF_NAME, 0x9C), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x5D), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x5E), 0 },
+    { 2, 1, 0 },
+    { 0, MESSNUM(MESS_STAFF_NAME, 0x9D), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x5F), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x60), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x61), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x62), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x63), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x64), 0 },
+    { 2, 1, 0 },
+    { 0, MESSNUM(MESS_STAFF_NAME, 0x9E), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x65), 0 },
+    { 2, 1, 0 },
+    { 0, MESSNUM(MESS_STAFF_NAME, 0x9F), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x66), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x67), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x68), 0 },
+    { 2, 1, 0 },
+    { 0, MESSNUM(MESS_STAFF_NAME, 0xA7), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x7C), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x7D), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x7E), 0 },
+    { 2, 1, 0 },
+    { 0, MESSNUM(MESS_STAFF_NAME, 0xA8), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x7F), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x80), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x81), 0 },
+    { 2, 1, 0 },
+    { 0, MESSNUM(MESS_STAFF_NAME, 0xA9), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x82), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x83), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x84), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x85), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x86), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x87), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x88), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x89), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x8A), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x8B), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x8C), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x8D), 0 },
+    { 2, 1, 0 },
+    { 0, MESSNUM(MESS_STAFF_NAME, 0xA0), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x8E), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x8F), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x69), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x6A), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x6B), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x6C), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x6D), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x6E), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x6F), 0 },
+    { 2, 1, 0 },
+    { 0, MESSNUM(MESS_STAFF_NAME, 0xA1), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x70), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x71), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x72), 0 },
+    { 2, 1, 0 },
+    { 0, MESSNUM(MESS_STAFF_NAME, 0xA2), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x73), 0 },
+    { 2, 1, 0 },
+    { 0, MESSNUM(MESS_STAFF_NAME, 0xA3), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x74), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x75), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x76), 0 },
+    { 2, 1, 0 },
+    { 0, MESSNUM(MESS_STAFF_NAME, 0xA4), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x77), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x78), 0 },
+    { 2, 1, 0 },
+    { 0, MESSNUM(MESS_STAFF_NAME, 0xA5), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x79), 0 },
+    { 2, 1, 0 },
+    { 0, MESSNUM(MESS_STAFF_NAME, 0xA6), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x7A), 0 },
+    { 1, MESSNUM(MESS_STAFF_NAME, 0x7B), 0 },
+    { -1, -1, -1 },
+};
+
+/* @@PART1@@ */
+float fn_1_0(float start, float end, float time, float maxTime)
+{
+    if (time <= 0.0f) {
+        return start;
+    }
+    if (time >= maxTime) {
+        return end;
+    }
+    return start + (time / maxTime) * (end - start);
+}
+
+float fn_1_44(float start, float end, float time, float maxTime)
+{
+    if (time <= 0.0f || time >= maxTime) {
+        return start;
+    }
+    return start + (end - start) * HuSin((360.0f / maxTime) * time);
+}
+
+float fn_1_118(float start, float end, float time, float maxTime)
+{
+    if (time <= 0.0f) {
+        return start;
+    }
+    if (time >= maxTime) {
+        return end;
+    }
+    return start + (end - start) * HuSin((90.0f / maxTime) * time);
+}
+
+float fn_1_200(float start, float end, float time, float maxTime)
+{
+    if (time <= 0.0f) {
+        return start;
+    }
+    if (time >= maxTime) {
+        return end;
+    }
+    return start + (end - start) * HuSin((180.0f / maxTime) * time);
+}
+
+float fn_1_2E8(float cur, float target, s16 speed)
+{
+    if (cur == target || speed <= 1) {
+        return target;
+    }
+    return (target + cur * (speed - 1)) / speed;
+}
+
+void fn_1_370(HuVecF *cur, HuVecF *target, float speed)
+{
+    cur->x = fn_1_2E8(cur->x, target->x, speed);
+    cur->y = fn_1_2E8(cur->y, target->y, speed);
+    cur->z = fn_1_2E8(cur->z, target->z, speed);
+}
+
+void fn_1_610(HuVecF *vec, float x, float y, float z)
+{
+    vec->x = x;
+    vec->y = y;
+    vec->z = z;
+}
+
+float fn_1_620(float a, float b, float c, float t)
+{
+    float u = 1.0f - t;
+    return c * (t * t) + (a * (u * u) + 2.0f * (b * (u * t)));
+}
+
+void fn_1_67C(HuVecF *out, float t, HuVecF *a, HuVecF *b, HuVecF *c)
+{
+    out->x = fn_1_620(a->x, b->x, c->x, t);
+    out->y = fn_1_620(a->y, b->y, c->y, t);
+    out->z = fn_1_620(a->z, b->z, c->z, t);
+}
+
+void fn_1_884(void)
+{
+    HuVecF target;
+    HuVecF pos;
+    pos.x = fn_1_118(0.0f, -180.0f, lbl_1_bss_28, 120.0f);
+    pos.y = fn_1_118(340.0f, 280.0f, lbl_1_bss_28, 120.0f);
+    pos.z = fn_1_118(1400.0f, 1300.0f, lbl_1_bss_28, 120.0f);
+    target.x = fn_1_118(0.0f, -180.0f, lbl_1_bss_28, 120.0f);
+    target.y = fn_1_118(340.0f, 280.0f, lbl_1_bss_28, 120.0f);
+    target.z = fn_1_118(-700.0f, -1100.0f, lbl_1_bss_28, 120.0f);
+    Hu3DCameraPosSet(HU3D_CAM0, pos.x, pos.y, pos.z, 0.0f, 1.0f, 0.0f, target.x, target.y, target.z);
+    lbl_1_bss_28 += 1.0f;
+}
+
+void fn_1_E20(void)
+{
+    Hu3DCameraCreate(HU3D_CAM0);
+    Hu3DCameraPerspectiveSet(HU3D_CAM0, 30.0f, 10.0f, 10000.0f, 1.2f);
+    Hu3DCameraViewportSet(HU3D_CAM0, 0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
+    Hu3DCameraPosSet(HU3D_CAM0, 0.0f, 340.0f, 1400.0f, 0.0f, 1.0f, 0.0f, 0.0f, 340.0f, -700.0f);
+}
+
+void fn_1_F44(void)
+{
+    Hu3DCameraKill(HU3D_CAM0);
+}
+
+void fn_1_F68(void)
+{
+    HuVecF pos[2] = { { 0.0f, 1.0f, 1.0f }, { -1.0f, 1.0f, -1.0f } };
+    HuVecF dir[2] = { { 0.0f, -1.0f, -1.0f }, { 1.0f, -1.0f, -1.0f } };
+    GXColor color = { 255, 255, 255, 255 };
+    s16 i;
+    for (i = 0; i < 2; i++) {
+        lbl_1_bss_82C[i] = Hu3DGLightCreateV(&pos[i], &dir[i], &color);
+        Hu3DGLightInfinitytSet(lbl_1_bss_82C[i]);
+        Hu3DGLightStaticSet(lbl_1_bss_82C[i], TRUE);
+    }
+}
+
+void fn_1_10B8(void)
+{
+    s16 i;
+    for (i = 0; i < 2; i++) {
+        Hu3DGLightKill(lbl_1_bss_82C[i]);
+    }
+}
+
+void fn_1_1110(OMOBJ *obj)
+{
+    float speed = 0.5f;
+    float wait = 24.0f;
+    s16 i;
+    if (lbl_1_bss_12A == 0) {
+        if (lbl_1_data_68[lbl_1_bss_128].type == -1) {
+            lbl_1_bss_12A = 2;
+        } else {
+            for (i = 0; i < 31; i++) {
+                if (lbl_1_bss_2AC[i] == -1) {
+                    break;
+                }
+            }
+            if (i != 31) {
+                if (lbl_1_data_68[lbl_1_bss_128].type != 2) {
+                    lbl_1_bss_12C[i].x = 0.0f;
+                    lbl_1_bss_12C[i].y = 480.0f;
+                    lbl_1_bss_2AC[i] = HuWinCreate(lbl_1_bss_12C[i].x, lbl_1_bss_12C[i].y, 544, 40, 0);
+                    HuWinDispOn(lbl_1_bss_2AC[i]);
+                    HuWinBGTPLvlSet(lbl_1_bss_2AC[i], 0.0f);
+                    lbl_1_bss_124 = wait;
+                    lbl_1_bss_12A = 1;
+                    if (lbl_1_data_68[lbl_1_bss_128].type == 0) {
+                        HuWinMesColSet(lbl_1_bss_2AC[i], 4);
+                    } else {
+                        HuWinMesColSet(lbl_1_bss_2AC[i], 7);
+                    }
+                    HuWinAttrSet(lbl_1_bss_2AC[i], 0x1001);
+                    HuWinMesSet(lbl_1_bss_2AC[i], lbl_1_data_68[lbl_1_bss_128].mess);
+                    HuWinMesSpeedSet(lbl_1_bss_2AC[i], 0);
+                } else {
+                    lbl_1_bss_124 = wait * lbl_1_data_68[lbl_1_bss_128].mess;
+                    lbl_1_bss_12A = 1;
+                }
+            }
+        }
+    } else if (lbl_1_bss_12A == 1) {
+        lbl_1_bss_124 -= speed;
+        if (lbl_1_bss_124 < 0.0f) {
+            lbl_1_bss_12A = 0;
+            lbl_1_bss_128++;
+        }
+    } else if (lbl_1_bss_12A == 2) {
+        for (i = 0; i < 31; i++) {
+            if (lbl_1_bss_2AC[i] != -1) {
+                break;
+            }
+        }
+        if (i == 31) {
+            obj->objFunc = NULL;
+        }
+    }
+    for (i = 0; i < 31; i++) {
+        if (lbl_1_bss_2AC[i] != -1) {
+            HuVecF *pos = &lbl_1_bss_12C[i];
+            lbl_1_bss_12C[i].y -= speed;
+            HuWinPosSet(lbl_1_bss_2AC[i], lbl_1_bss_12C[i].x, lbl_1_bss_12C[i].y);
+            if (lbl_1_bss_12C[i].y <= -60.0f) {
+                HuWinKill(lbl_1_bss_2AC[i]);
+                lbl_1_bss_2AC[i] = -1;
+            }
+        }
+    }
+}
+
+void fn_1_1684(OMOBJ *obj)
+{
+    s16 i;
+    for (i = 0; i < 31; i++) {
+        lbl_1_bss_2AC[i] = -1;
+        lbl_1_bss_12C[i].x = 0.0f;
+        lbl_1_bss_12C[i].y = 0.0f;
+    }
+    lbl_1_bss_12A = 0;
+    lbl_1_bss_128 = 0;
+    lbl_1_bss_124 = 0.0f;
+    obj->objFunc = fn_1_1110;
+}
+
+/* @@PART2@@ */
+
+/* @@END@@ */
