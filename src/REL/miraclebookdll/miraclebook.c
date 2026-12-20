@@ -319,7 +319,6 @@ void fn_1_A30(void)
     s32 i;
     float time;
     float sign;
-    s32 seNo;
 
     switch (lbl_1_bss_224) {
         case 0:
@@ -328,7 +327,7 @@ void fn_1_A30(void)
             break;
         case 1:
             if (0.0f == lbl_1_bss_19C) {
-                seNo = HuAudFXPlay(1408);
+                HuAudFXPlay(1408);
             }
             Hu3DModelAttrReset(lbl_1_bss_21A, HU3D_MOTATTR_PAUSE);
             Hu3DModelClusterAttrReset(lbl_1_bss_21A, 0, HU3D_CLUSTER_ATTR_PAUSE);
@@ -340,7 +339,7 @@ void fn_1_A30(void)
                 fn_1_6B8C();
                 lbl_1_bss_19C = 0.0f;
                 lbl_1_bss_11C = 0.0f;
-                lbl_1_bss_120[3] = lbl_1_bss_120[2] = 0.0f;
+                lbl_1_bss_120[2] = lbl_1_bss_120[3] = 0.0f;
                 if (MBookEvtNo != 0) {
                     if (MBookEvtNo == 1) {
                         espDispOff(lbl_1_bss_178);
@@ -370,13 +369,13 @@ void fn_1_A30(void)
                     }
                     else {
                         if (lbl_1_bss_1E8[lbl_1_bss_1E4] == 0xFF) {
-                            seNo = HuAudFXPlay(4);
+                            HuAudFXPlay(4);
                             break;
                         }
                         fn_1_7324();
                         fn_1_3734(1);
                     }
-                    seNo = HuAudFXPlay(2);
+                    HuAudFXPlay(2);
                 }
             }
             else {
@@ -703,7 +702,7 @@ void fn_1_A30(void)
                 break;
             }
             if (lbl_1_bss_1E0 == 119) {
-                seNo = HuAudFXPlay((lbl_1_bss_224 == 5) ? 1410 : 1409);
+                HuAudFXPlay((lbl_1_bss_224 == 5) ? 1410 : 1409);
             }
             if (lbl_1_bss_224 == 5) {
                 if (lbl_1_bss_1E0 == 119) {
@@ -941,8 +940,6 @@ void fn_1_3418(void)
 void fn_1_34C4(void)
 {
     OMOBJ *obj;
-    HuVecF center = { 0.0f, 0.0f, 0.0f };
-    HuVecF rot = { -25.0f, 0.0f, 0.0f };
 
     obj = omAddObjEx(lbl_1_bss_74, OM_OUTVIEW_PRIO, 0, 0, -1, omOutViewMulti);
     omOutViewMultiCntSet(obj, 2);
@@ -952,8 +949,8 @@ void fn_1_34C4(void)
     Hu3DCameraCreate(HU3D_CAM1);
     Hu3DCameraViewportSet(HU3D_CAM1, 0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
     Hu3DCameraPerspectiveSet(HU3D_CAM1, 35.259f, 20.0f, 30000.0f, 1.2f);
-    lbl_1_bss_1A4.center = center;
-    lbl_1_bss_1A4.rot = rot;
+    lbl_1_bss_1A4.center = (HuVecF) { 0.0f, 0.0f, 0.0f };
+    lbl_1_bss_1A4.rot = (HuVecF) { -25.0f, 0.0f, 0.0f };
     lbl_1_bss_1A4.zoom = 701.8f;
     omCameraViewSetMulti(HU3D_CAM0, &lbl_1_bss_1A4);
     omCameraViewSetMulti(HU3D_CAM1, &lbl_1_bss_1A4);
@@ -1010,7 +1007,7 @@ void fn_1_3734(s32 dir)
             lbl_1_bss_19C = 0.0f;
             fn_1_71E0(0);
             lbl_1_bss_11C = 0.0f;
-            lbl_1_bss_120[3] = lbl_1_bss_120[2] = 0.0f;
+            lbl_1_bss_120[2] = lbl_1_bss_120[3] = 0.0f;
         }
     }
 }
