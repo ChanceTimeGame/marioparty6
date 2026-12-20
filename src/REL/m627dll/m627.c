@@ -8,6 +8,7 @@
 #include "game/gamemes.h"
 #include "game/gamework.h"
 #include "game/hu3d.h"
+#include "game/hsfex.h"
 #include "game/memory.h"
 #include "game/mgscore.h"
 #include "game/object.h"
@@ -17,6 +18,8 @@
 #include "string.h"
 
 #include "datadir_enum.h"
+
+#pragma dont_inline on
 
 double sin(double x);
 double cos(double x);
@@ -448,7 +451,6 @@ int fn_1_764(s16 pan, s16 seNo)
 
 void fn_1_798(OMOBJ *obj)
 {
-    void *work = obj->data;
     int i;
     fn_1_A0(10, sizeof(M627_CAMERA), fn_1_A64);
     lbl_1_bss_2C = fn_1_A0(10, 0x24, fn_1_2BF4);
@@ -481,7 +483,7 @@ void fn_1_92C(OMOBJ *obj)
     int num;
     int i;
     if (MgSeqModeGet() == MGSEQ_MODE_FINISH) {
-        s32 winner[4] = { -1, -1, -1, -1 };
+        int winner[4] = { -1, -1, -1, -1 };
         num = 0;
         for (i = 0; i < 4; i++) {
             if (lbl_1_bss_18[i]->winF == 1) {
@@ -552,8 +554,8 @@ void fn_1_DD8(OMOBJ *obj)
     float t = work->timer / 60.0f;
     float scissorX = 640.0f + (-320.0f * t);
     float width = 640.0f * t;
-    float vpX = (640.0f + (-304.0f * t)) * 0.5f - 320.0f;
-    float vpX2 = 640.0f - 3.0f * width * 0.25f - 8.0f * t;
+    float vpX = (640.0f + (-304.0f * t)) / 2.0f - 320.0f;
+    float vpX2 = 640.0f - 3.0f * width / 4.0f - 8.0f * t;
     if (work->timer == 0) {
         work->target.x = lbl_1_data_E28.x;
         work->target.y = 0.0f;
@@ -657,13 +659,13 @@ void fn_1_1508(OMOBJ *obj)
     int i;
     s16 j;
     float delta;
-    HuVecF pos2D;
-    HuVecF pos;
-    HuVecF pos2Old;
-    HuVecF target2Old;
-    HuVecF target;
-    HuVecF up;
     HuVecF shadowPos;
+    HuVecF up;
+    HuVecF target;
+    HuVecF target2Old;
+    HuVecF pos2Old;
+    HuVecF pos;
+    HuVecF pos2D;
     float min;
     float max;
     float mid;
@@ -722,7 +724,7 @@ void fn_1_1508(OMOBJ *obj)
         }
     }
     work->target2.y = 0.0f;
-    mid = (min + max) * 0.5f;
+    mid = (min + max) / 2.0f;
     work->hist[1][work->histNo] = mid - work->last[1];
     work->last[1] = mid;
     if (fn_1_12CC(work, 1, &delta)) {
