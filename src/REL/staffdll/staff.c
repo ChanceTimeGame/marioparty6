@@ -993,10 +993,774 @@ void fn_1_4CD0(void)
 }
 
 /* @@PART2@@ */
-/* stand-ins until the splice (part 2 owns these) */
-void fn_1_9D14() { }
-void fn_1_9E30(s16 no, HuVecF *pos, s16 mode) { }
-void fn_1_A1F4(s16 no, HuVecF *pos, s16 mode) { }
-void fn_1_A434(s16 no, HuVecF *pos, s16 mode) { }
+#include "game/wipe.h"
+#include "game/audio.h"
+#include "game/pad.h"
+
+void fn_1_6840(void);
+void fn_1_96A4(void);
+
+void fn_1_4EF4(OMOBJ *obj)
+{
+    if (!WipeCheck()) {
+        HuAudFadeOut(1000);
+        fn_1_4CD0();
+        omOvlReturnEx(1, 1);
+        obj->objFunc = NULL;
+    }
+}
+
+void fn_1_5148(OMOBJ *obj)
+{
+    HuWinDispOff(lbl_1_bss_304[4]);
+    if (!WipeCheck()) {
+        if (lbl_1_bss_24 == 1) {
+            obj->work[0]++;
+            if (obj->work[0] < 60) {
+                return;
+            }
+        } else {
+            obj->work[0] = 0;
+            return;
+        }
+        HuWinDispOn(lbl_1_bss_304[4]);
+        HuWinMesSet(lbl_1_bss_304[4], 0x10005);
+        HuWinMesSpeedSet(lbl_1_bss_304[4], 0);
+        switch (lbl_1_bss_34) {
+            case 0:
+                if (lbl_1_bss_24 == 1 && (HuPadBtnDown[0] & PAD_BUTTON_START)) {
+                    lbl_1_bss_34 = 1;
+                    HuAudSStreamFadeOut(lbl_1_bss_824, 1000);
+                    WipeCreate(WIPE_MODE_OUT, WIPE_TYPE_NORMAL, 60);
+                    obj->objFunc = fn_1_4EF4;
+                }
+                break;
+        }
+    }
+}
+
+void fn_1_528C(void)
+{
+    fn_1_6840();
+    HuAudSStreamFadeOut(lbl_1_bss_824, 1000);
+    WipeCreate(WIPE_MODE_OUT, WIPE_TYPE_NORMAL, 60);
+    while (WipeCheck()) {
+        HuPrcVSleep();
+    }
+    fn_1_4CD0();
+    omOvlReturnEx(1, 1);
+    HuPrcEnd();
+    while (TRUE) {
+        HuPrcVSleep();
+    }
+}
+
+void fn_1_54F0(void)
+{
+    s32 num;
+    lbl_1_bss_0 = omInitObjMan(11, 0x2000);
+    HuWinInit(1);
+    fn_1_E20();
+    fn_1_F68();
+    fn_1_96A4();
+    lbl_1_bss_4 = omAddObjEx(lbl_1_bss_0, 0x1000, 2, 2, -1, fn_1_389C);
+    lbl_1_bss_8 = omAddObjEx(lbl_1_bss_0, 0x1000, 2, 4, -1, fn_1_3A98);
+    lbl_1_bss_C = omAddObjEx(lbl_1_bss_0, 0x1000, 2, 4, -1, fn_1_3C38);
+    lbl_1_bss_18 = omAddObjEx(lbl_1_bss_0, 0x1000, 0, 0, -1, fn_1_1684);
+    lbl_1_bss_20 = HuSprAnimRead(HuDataSelHeapReadNum(DATANUM(DATA_staff, 0x2B), HU_MEMNUM_OVL, HEAP_MODEL));
+    lbl_1_bss_82A = HuSprGrpCreate(1);
+    lbl_1_bss_828 = HuSprCreate(lbl_1_bss_20, 0, 0);
+    HuSprGrpMemberSet(lbl_1_bss_82A, 0, lbl_1_bss_828);
+    HuSprPosSet(lbl_1_bss_82A, 0, 288.0f, 400.0f);
+    HuSprTPLvlSet(lbl_1_bss_82A, 0, 0.0f);
+    HuSprAttrSet(lbl_1_bss_82A, 0, HUSPR_ATTR_DISPOFF);
+    lbl_1_bss_30 = 0.0f;
+    lbl_1_bss_2C = 0.0f;
+    num = 13;
+    lbl_1_bss_10[0] = omAddObjEx(lbl_1_bss_0, 0x1000, num, num, -1, fn_1_4AF4);
+    if (GwCommon.viewEnding) {
+        lbl_1_bss_304[4] = HuWinExCreateFrame(16.0f, 400.0f, 0x220, 0x2A, -1, 0);
+        HuWinDispOff(lbl_1_bss_304[4]);
+        HuWinBGTPLvlSet(lbl_1_bss_304[4], 0.0f);
+        lbl_1_bss_1C = omAddObjEx(lbl_1_bss_0, 0x1000, 0, 0, -1, fn_1_5148);
+    }
+    GwCommon.viewEnding = TRUE;
+    HuPrcChildCreate(fn_1_528C, 0x3000, 0x3000, 0, lbl_1_bss_0);
+}
+
+void ObjectSetup(void)
+{
+    OSReport("\n-----===== MARIO PARTY 6 :: STAFF ROLL =====-----\n\n");
+    fn_1_54F0();
+}
+
+int _prolog(void)
+{
+    const VoidFunc *ctors = _ctors;
+    while (*ctors != 0) {
+        (**ctors)();
+        ctors++;
+    }
+    ObjectSetup();
+    return 0;
+}
+
+void _epilog(void)
+{
+    const VoidFunc *dtors = _dtors;
+    while (*dtors != 0) {
+        (**dtors)();
+        dtors++;
+    }
+}
+
+void fn_1_6634(void)
+{
+    HuPrcSleep(5);
+    fn_1_29D4();
+    HuPrcSleep(10);
+    lbl_1_bss_824 = HuAudSStreamPlay(9);
+    WipeCreate(WIPE_MODE_IN, WIPE_TYPE_NORMAL, 60);
+    while (WipeCheck()) {
+        HuPrcVSleep();
+    }
+}
+
+void fn_1_6840(void)
+{
+    fn_1_6634();
+    lbl_1_bss_24 = 1;
+    HuPrcSleep(180);
+    lbl_1_bss_10[0]->objFunc = fn_1_4668;
+    while (TRUE) {
+        if (lbl_1_bss_18->objFunc == NULL) {
+            lbl_1_bss_24 = 0;
+            HuPrcSleep(60);
+            HuSprAttrReset(lbl_1_bss_82A, 0, HUSPR_ATTR_DISPOFF);
+            HuSprTPLvlSet(lbl_1_bss_82A, 0, 0.0f);
+            lbl_1_bss_30 = 1.0f;
+            lbl_1_bss_2C = 0.0f;
+            fn_1_2B94();
+            HuPrcSleep(180);
+            fn_1_3378();
+            HuPrcSleep(1100);
+            break;
+        }
+        HuPrcVSleep();
+    }
+    HuPrcSleep(100);
+}
+
+void fn_1_6C14(s16 no, s16 dispF)
+{
+    if (dispF) {
+        Hu3DModelAttrReset(lbl_1_bss_44[no], HU3D_ATTR_DISPOFF);
+    } else {
+        Hu3DModelAttrSet(lbl_1_bss_44[no], HU3D_ATTR_DISPOFF);
+    }
+}
+
+void fn_1_6C90(s16 no, HuVecF *pos, GXColor *color)
+{
+    HU3D_MODEL *modelP = &Hu3DData[lbl_1_bss_44[no]];
+    HU3D_PARTICLE *particle = modelP->hookData;
+    s16 i;
+    HU3D_PARTICLE_DATA *data;
+    for (i = 0, data = particle->data; i < particle->maxCnt; i++, data++) {
+        data->time = 1;
+        if (color != NULL) {
+            data->color.r = color->r;
+            data->color.g = color->g;
+            data->color.b = color->b;
+        }
+    }
+    if (pos != NULL) {
+        Hu3DModelPosSetV(lbl_1_bss_44[no], pos);
+    }
+    Hu3DModelAttrReset(lbl_1_bss_44[no], HU3D_ATTR_DISPOFF);
+}
+
+void fn_1_6D94(s16 no)
+{
+    HU3D_MODEL *modelP = &Hu3DData[lbl_1_bss_44[no]];
+    HU3D_PARTICLE *particle = modelP->hookData;
+    s16 i;
+    HU3D_PARTICLE_DATA *data;
+    for (i = 0, data = particle->data; i < particle->maxCnt; i++, data++) {
+        data->time = 2;
+    }
+}
+
+void fn_1_6E1C(HU3D_MODEL *modelP, HU3D_PARTICLE *particle, Mtx mtx)
+{
+    u8 tbl[5][2] = { { 16, 255 }, { 16, 255 }, { 48, 128 }, { 128, 64 }, { 255, 32 } };
+    s16 i;
+    HU3D_PARTICLE_DATA *data;
+    if (particle->count == 0) {
+        for (i = 0, data = particle->data; i < particle->maxCnt; i++, data++) {
+            data->time = 0;
+        }
+    }
+    for (i = 0, data = particle->data; i < particle->maxCnt; i++, data++) {
+        if (data->time == 1) {
+            data->pos.x = 0.0f;
+            data->pos.y = 0.0f;
+            data->pos.z = 0.0f;
+            data->vel.x = tbl[i % 5][1];
+            data->vel.y = tbl[i % 5][0];
+            data->color.a = fn_1_2E8(data->color.a, data->vel.x, 10);
+            data->scale = fn_1_2E8(data->scale, data->vel.y, 10);
+        } else if (data->time == 2) {
+            data->pos.x = 0.0f;
+            data->pos.y = 0.0f;
+            data->pos.z = 0.0f;
+            data->vel.x = 0.0f;
+            data->vel.y = 0.0f;
+            data->color.a = fn_1_2E8(data->color.a, data->vel.x, 10);
+            data->scale = fn_1_2E8(data->scale, data->vel.y, 10);
+        } else {
+            data->color.a = 0;
+            data->scale = 0.0f;
+        }
+    }
+    DCFlushRangeNoSync(particle->data, particle->maxCnt * sizeof(HU3D_PARTICLE_DATA));
+}
+
+void fn_1_72A4(void)
+{
+    s16 i;
+    for (i = 0; i < 2; i++) {
+        lbl_1_bss_44[i] = Hu3DParticleCreate(lbl_1_bss_48[0], 10);
+        Hu3DModelPosSet(lbl_1_bss_44[i], 0.0f, 0.0f, 0.0f);
+        Hu3DModelScaleSet(lbl_1_bss_44[i], 1.0f, 1.0f, 1.0f);
+        Hu3DModelAttrSet(lbl_1_bss_44[i], HU3D_ATTR_DISPOFF);
+        Hu3DModelLayerSet(lbl_1_bss_44[i], 2);
+        Hu3DParticleHookSet(lbl_1_bss_44[i], fn_1_6E1C);
+        Hu3DParticleBlendModeSet(lbl_1_bss_44[i], HU3D_PARTICLE_BLEND_ADDCOL);
+    }
+}
+
+void fn_1_7410(void)
+{
+    s16 i;
+    for (i = 0; i < 2; i++) {
+        Hu3DModelKill(lbl_1_bss_44[i]);
+    }
+}
+
+void fn_1_7468(s16 no, s16 dispF)
+{
+    if (dispF) {
+        Hu3DModelAttrReset(lbl_1_bss_40[no], HU3D_ATTR_DISPOFF);
+    } else {
+        Hu3DModelAttrSet(lbl_1_bss_40[no], HU3D_ATTR_DISPOFF);
+    }
+}
+
+void fn_1_74E4(s16 no, HuVecF *pos, GXColor *color)
+{
+    HU3D_PARTICLE *particle;
+    HU3D_MODEL *modelP;
+    modelP = &Hu3DData[lbl_1_bss_40[no]];
+    particle = modelP->hookData;
+    particle->dataCnt = 1;
+    if (color != NULL) {
+        particle->pos.x = color->r;
+        particle->pos.y = color->g;
+        particle->pos.z = color->b;
+    }
+    if (pos != NULL) {
+        particle->unk_10.x = pos->x;
+        particle->unk_10.y = pos->y;
+        particle->unk_10.z = pos->z;
+    }
+    Hu3DModelAttrReset(lbl_1_bss_40[no], HU3D_ATTR_DISPOFF);
+}
+
+void fn_1_761C(s16 no)
+{
+    HU3D_MODEL *modelP;
+    HU3D_PARTICLE *particle;
+    modelP = &Hu3DData[lbl_1_bss_40[no]];
+    particle = modelP->hookData;
+    particle->dataCnt = 0;
+}
+
+void fn_1_7670(HU3D_MODEL *modelP, HU3D_PARTICLE *particle, Mtx mtx)
+{
+    HU3D_PARTICLE_DATA *data;
+    s16 i;
+    s16 num;
+    float ofs;
+    float color;
+    num = 0;
+    if (particle->count == 0) {
+        for (i = 0, data = particle->data; i < particle->maxCnt; i++, data++) {
+            data->time = 0;
+        }
+        particle->dataCnt = 1;
+        particle->pos.x = 255;
+        particle->pos.y = 255;
+        particle->pos.z = 255;
+    }
+    for (i = 0, data = particle->data; i < particle->maxCnt; i++, data++) {
+        if (data->time == 0 && particle->dataCnt == 1 && num == 0) {
+            num = 1;
+            data->time = 1;
+            data->vel.x = 0;
+            data->vel.y = frandmod(30) + 30;
+            data->accel.x = frandmod(100) - 50;
+            data->accel.y = -frandmod(100) - 50;
+            data->accel.z = frandmod(100) - 50;
+            PSVECNormalize(&data->accel, &data->accel);
+            data->accel.x *= 2;
+            data->accel.y *= 5;
+            data->accel.z *= 2;
+            data->pos.x = particle->unk_10.x + frandmod(100) - 50;
+            data->pos.y = particle->unk_10.y + frandmod(100) - 50;
+            data->pos.z = particle->unk_10.z + frandmod(100) - 50;
+            ofs = frandmod(128);
+            color = particle->pos.x + ofs;
+            if (color > 255) {
+                color = 255;
+            }
+            data->color.r = color;
+            color = particle->pos.y + ofs;
+            if (color > 255) {
+                color = 255;
+            }
+            data->color.g = color;
+            color = particle->pos.z + ofs;
+            if (color > 255) {
+                color = 255;
+            }
+            data->color.b = color;
+            data->color.a = 0;
+        } else if (data->time == 1) {
+            data->pos.x += data->accel.x;
+            data->pos.y += data->accel.y;
+            data->pos.z += data->accel.z;
+            if (rand8() % 5 == 0) {
+                data->zRot = 0.017453292f * frandmod(360);
+                data->color.a = frandmod(127) + 128;
+            }
+            ofs = fn_1_0(1, 0, data->vel.x, data->vel.y);
+            data->scale = ofs * frandmod(60);
+            if ((data->vel.x += 1) > data->vel.y) {
+                data->time = 0;
+                data->scale = 0;
+                data->color.a = 0;
+            }
+        }
+    }
+    DCFlushRangeNoSync(particle->data, particle->maxCnt * sizeof(HU3D_PARTICLE_DATA));
+}
+
+void fn_1_7C70(void)
+{
+    s16 i;
+    for (i = 0; i < 2; i++) {
+        lbl_1_bss_40[i] = Hu3DParticleCreate(lbl_1_bss_48[1], 128);
+        Hu3DModelPosSet(lbl_1_bss_40[i], 0.0f, 0.0f, 0.0f);
+        Hu3DModelScaleSet(lbl_1_bss_40[i], 1.0f, 1.0f, 1.0f);
+        Hu3DModelAttrSet(lbl_1_bss_40[i], HU3D_ATTR_DISPOFF);
+        Hu3DModelLayerSet(lbl_1_bss_40[i], 2);
+        Hu3DParticleHookSet(lbl_1_bss_40[i], fn_1_7670);
+        Hu3DParticleBlendModeSet(lbl_1_bss_40[i], HU3D_PARTICLE_BLEND_ADDCOL);
+    }
+}
+
+void fn_1_7DDC(void)
+{
+    s16 i;
+    for (i = 0; i < 2; i++) {
+        Hu3DModelKill(lbl_1_bss_40[i]);
+    }
+}
+
+void fn_1_7E34(HU3D_MODEL *modelP, HU3D_PARTICLE *particle, Mtx mtx)
+{
+    HU3D_PARTICLE_DATA *data;
+    HU3D_PARTICLE_DATA *data2;
+    s16 i;
+    s16 num;
+    num = 0;
+    if (particle->count == 0) {
+        for (i = 0, data = particle->data; i < particle->maxCnt; i++, data++) {
+            data->time = 0;
+        }
+    }
+    for (i = 0, data = particle->data; i < particle->maxCnt / 2; i++, data++) {
+        if (data->time == 0) {
+            data2 = &particle->data[particle->maxCnt / 2 + i];
+            data->time = 1;
+            data->vel.x = 0.0f;
+            data->vel.y = frandmod(60) + 60;
+            data->pos.x = frandmod(2000) - 1000;
+            data->pos.y = frandmod(1000);
+            data->pos.z = frandmod(2000) - 1000;
+            data->color.r = 255;
+            data->color.g = 255;
+            data->color.b = 255;
+            data->color.a = 0;
+            data2->color.a = 0;
+            data->scale = 7.5f;
+        } else if (data->time == 1) {
+            data2 = &particle->data[particle->maxCnt / 2 + i];
+            data->pos.y -= 1.0f;
+            data2->pos.x = data->pos.x;
+            data2->pos.y = data->pos.y;
+            data2->pos.z = data->pos.z;
+            data2->color.r = 255;
+            data2->color.g = 255;
+            data2->color.b = 255;
+            data2->color.a = 16;
+            data2->scale = 150.0f;
+            data->color.a = fn_1_200(0.0f, 136.0f, data->vel.x, data->vel.y);
+            data2->color.a = fn_1_200(0.0f, 16.0f, data->vel.x, data->vel.y);
+            if ((data->vel.x += 1.0f) > data->vel.y) {
+                data->time = 0;
+                data->color.a = 0;
+                data2->color.a = 0;
+                data->scale = 0.0f;
+                data2->scale = 0.0f;
+            }
+        }
+    }
+    DCFlushRangeNoSync(particle->data, particle->maxCnt * sizeof(HU3D_PARTICLE_DATA));
+}
+
+void fn_1_8300(void)
+{
+    lbl_1_bss_3E = Hu3DParticleCreate(lbl_1_bss_48[0], 256);
+    Hu3DModelPosSet(lbl_1_bss_3E, 0.0f, 0.0f, 0.0f);
+    Hu3DModelScaleSet(lbl_1_bss_3E, 1.0f, 1.0f, 1.0f);
+    Hu3DModelLayerSet(lbl_1_bss_3E, 2);
+    Hu3DParticleHookSet(lbl_1_bss_3E, fn_1_7E34);
+    Hu3DParticleBlendModeSet(lbl_1_bss_3E, HU3D_PARTICLE_BLEND_ADDCOL);
+}
+
+void fn_1_83E4(void)
+{
+    Hu3DModelKill(lbl_1_bss_3E);
+}
+void fn_1_8410(s16 no, s16 dispF)
+{
+    if (dispF) {
+        Hu3DModelAttrReset(lbl_1_bss_3A[no], HU3D_ATTR_DISPOFF);
+    } else {
+        Hu3DModelAttrSet(lbl_1_bss_3A[no], HU3D_ATTR_DISPOFF);
+    }
+}
+
+void fn_1_848C(s16 no, HuVecF *pos, GXColor *color)
+{
+    HU3D_PARTICLE *particle;
+    HU3D_MODEL *modelP;
+    modelP = &Hu3DData[lbl_1_bss_3A[no]];
+    particle = modelP->hookData;
+    particle->dataCnt = 1;
+    if (color != NULL) {
+        particle->pos.x = color->r;
+        particle->pos.y = color->g;
+        particle->pos.z = color->b;
+    }
+    if (pos != NULL) {
+        particle->unk_10.x = pos->x;
+        particle->unk_10.y = pos->y;
+        particle->unk_10.z = pos->z;
+    }
+    Hu3DModelAttrReset(lbl_1_bss_3A[no], HU3D_ATTR_DISPOFF);
+}
+
+void fn_1_85C4(s16 no)
+{
+    HU3D_MODEL *modelP;
+    HU3D_PARTICLE *particle;
+    modelP = &Hu3DData[lbl_1_bss_3A[no]];
+    particle = modelP->hookData;
+    particle->dataCnt = 0;
+}
+
+void fn_1_8618(HU3D_MODEL *modelP, HU3D_PARTICLE *particle, Mtx mtx)
+{
+    HU3D_PARTICLE_DATA *data;
+    s16 i;
+    s16 num;
+    float ofs;
+    float color;
+    num = 0;
+    if (particle->count == 0) {
+        for (i = 0, data = particle->data; i < particle->maxCnt; i++, data++) {
+            data->time = 0;
+        }
+        particle->dataCnt = 1;
+        particle->pos.x = 255;
+        particle->pos.y = 255;
+        particle->pos.z = 255;
+    }
+    for (i = 0, data = particle->data; i < particle->maxCnt; i++, data++) {
+        if (data->time == 0 && particle->dataCnt == 1 && num == 0) {
+            num = 1;
+            data->time = 1;
+            data->vel.x = 0;
+            data->vel.y = frandmod(30) + 30;
+            data->accel.x = frandmod(100) - 50;
+            data->accel.y = -frandmod(100) - 50;
+            data->accel.z = frandmod(100) - 50;
+            PSVECNormalize(&data->accel, &data->accel);
+            data->accel.x *= 2;
+            data->accel.y *= 2;
+            data->accel.z *= 2;
+            data->pos.x = particle->unk_10.x + frandmod(100) - 50;
+            data->pos.y = particle->unk_10.y + frandmod(100) - 50;
+            data->pos.z = particle->unk_10.z + frandmod(100) - 50;
+            ofs = frandmod(128);
+            color = particle->pos.x + ofs;
+            if (color > 255) {
+                color = 255;
+            }
+            data->color.r = color;
+            color = particle->pos.y + ofs;
+            if (color > 255) {
+                color = 255;
+            }
+            data->color.g = color;
+            color = particle->pos.z + ofs;
+            if (color > 255) {
+                color = 255;
+            }
+            data->color.b = color;
+            data->color.a = 0;
+        } else if (data->time == 1) {
+            data->pos.y += data->accel.y;
+            if (rand8() % 5 == 0) {
+                data->zRot = 0.017453292f * frandmod(360);
+                data->color.a = frandmod(127) + 128;
+            }
+            ofs = fn_1_0(1, 0, data->vel.x, data->vel.y);
+            data->scale = ofs * frandmod(30);
+            if ((data->vel.x += 1) > data->vel.y) {
+                data->time = 0;
+                data->scale = 0;
+                data->color.a = 0;
+            }
+        }
+    }
+    DCFlushRangeNoSync(particle->data, particle->maxCnt * sizeof(HU3D_PARTICLE_DATA));
+}
+
+void fn_1_8BF8(void)
+{
+    s16 i;
+    for (i = 0; i < 2; i++) {
+        lbl_1_bss_3A[i] = Hu3DParticleCreate(lbl_1_bss_48[1], 128);
+        Hu3DModelPosSet(lbl_1_bss_3A[i], 0.0f, 0.0f, 0.0f);
+        Hu3DModelScaleSet(lbl_1_bss_3A[i], 1.0f, 1.0f, 1.0f);
+        Hu3DModelAttrSet(lbl_1_bss_3A[i], HU3D_ATTR_DISPOFF);
+        Hu3DModelLayerSet(lbl_1_bss_3A[i], 2);
+        Hu3DParticleHookSet(lbl_1_bss_3A[i], fn_1_8618);
+        Hu3DParticleBlendModeSet(lbl_1_bss_3A[i], HU3D_PARTICLE_BLEND_ADDCOL);
+    }
+}
+
+void fn_1_8D64(void)
+{
+    s16 i;
+    for (i = 0; i < 2; i++) {
+        Hu3DModelKill(lbl_1_bss_3A[i]);
+    }
+}
+void fn_1_8DBC(s16 no, s16 dispF)
+{
+    if (dispF) {
+        Hu3DModelAttrReset(lbl_1_bss_36[no], HU3D_ATTR_DISPOFF);
+    } else {
+        Hu3DModelAttrSet(lbl_1_bss_36[no], HU3D_ATTR_DISPOFF);
+    }
+}
+
+void fn_1_8E38(s16 no, HuVecF *pos, GXColor *color)
+{
+    HU3D_PARTICLE *particle;
+    HU3D_MODEL *modelP;
+    modelP = &Hu3DData[lbl_1_bss_36[no]];
+    particle = modelP->hookData;
+    particle->dataCnt = 1;
+    if (color != NULL) {
+        particle->pos.x = color->r;
+        particle->pos.y = color->g;
+        particle->pos.z = color->b;
+    }
+    if (pos != NULL) {
+        particle->unk_10.x = pos->x;
+        particle->unk_10.y = pos->y;
+        particle->unk_10.z = pos->z;
+    }
+    Hu3DModelAttrReset(lbl_1_bss_36[no], HU3D_ATTR_DISPOFF);
+}
+
+void fn_1_8F70(s16 no)
+{
+    HU3D_MODEL *modelP;
+    HU3D_PARTICLE *particle;
+    modelP = &Hu3DData[lbl_1_bss_36[no]];
+    particle = modelP->hookData;
+    particle->dataCnt = 0;
+}
+
+void fn_1_8FC4(HU3D_MODEL *modelP, HU3D_PARTICLE *particle, Mtx mtx)
+{
+    HU3D_PARTICLE_DATA *data;
+    s16 i;
+    s16 num;
+    float ofs;
+    float color;
+    num = 0;
+    if (particle->count == 0) {
+        for (i = 0, data = particle->data; i < particle->maxCnt; i++, data++) {
+            data->time = 0;
+        }
+        particle->dataCnt = 1;
+        particle->pos.x = 255;
+        particle->pos.y = 255;
+        particle->pos.z = 255;
+    }
+    for (i = 0, data = particle->data; i < particle->maxCnt; i++, data++) {
+        if (data->time == 0 && particle->dataCnt == 1 && num == 0) {
+            num = 1;
+            data->time = 1;
+            data->vel.x = 0;
+            data->vel.y = frandmod(30) + 30;
+            data->accel.x = frandmod(100) - 50;
+            data->accel.y = -frandmod(100);
+            data->accel.z = frandmod(100) - 50;
+            PSVECNormalize(&data->accel, &data->accel);
+            data->accel.x *= 2;
+            data->accel.y *= 5;
+            data->accel.z *= 2;
+            data->pos.x = frandmod(2000) - 1000;
+            data->pos.y = frandmod(100) + 1000;
+            data->pos.z = -frandmod(1000);
+            ofs = frandmod(128);
+            color = particle->pos.x + ofs;
+            if (color > 255) {
+                color = 255;
+            }
+            data->color.r = color;
+            color = particle->pos.y + ofs;
+            if (color > 255) {
+                color = 255;
+            }
+            data->color.g = color;
+            color = particle->pos.z + ofs;
+            if (color > 255) {
+                color = 255;
+            }
+            data->color.b = color;
+            data->color.a = 0;
+        } else if (data->time == 1) {
+            data->pos.x += data->accel.x;
+            data->pos.y += data->accel.y;
+            data->pos.z += data->accel.z;
+            if (rand8() % 5 == 0) {
+                data->zRot = 0.017453292f * frandmod(360);
+                data->color.a = frandmod(127) + 128;
+            }
+            data->scale = 0.7f * frandmod(60);
+            if (data->pos.y < 0.0f) {
+                data->time = 0;
+                data->scale = 0;
+                data->color.a = 0;
+            }
+        }
+    }
+    DCFlushRangeNoSync(particle->data, particle->maxCnt * sizeof(HU3D_PARTICLE_DATA));
+}
+
+void fn_1_94E0(void)
+{
+    s16 i;
+    for (i = 0; i < 2; i++) {
+        lbl_1_bss_36[i] = Hu3DParticleCreate(lbl_1_bss_48[1], 128);
+        Hu3DModelPosSet(lbl_1_bss_36[i], 0.0f, 0.0f, 0.0f);
+        Hu3DModelScaleSet(lbl_1_bss_36[i], 1.0f, 1.0f, 1.0f);
+        Hu3DModelAttrSet(lbl_1_bss_36[i], HU3D_ATTR_DISPOFF);
+        Hu3DModelLayerSet(lbl_1_bss_36[i], 2);
+        Hu3DParticleHookSet(lbl_1_bss_36[i], fn_1_8FC4);
+        Hu3DParticleBlendModeSet(lbl_1_bss_36[i], HU3D_PARTICLE_BLEND_ADDCOL);
+    }
+}
+
+void fn_1_964C(void)
+{
+    s16 i;
+    for (i = 0; i < 2; i++) {
+        Hu3DModelKill(lbl_1_bss_36[i]);
+    }
+}
+
+s32 lbl_1_data_9F8[2] = { DATANUM(DATA_staff, 0x29), DATANUM(DATA_staff, 0x2A) };
+
+void fn_1_96A4(void)
+{
+    s16 i;
+    for (i = 0; i < 2; i++) {
+        lbl_1_bss_48[i] = HuSprAnimRead(HuDataSelHeapReadNum(lbl_1_data_9F8[i], HU_MEMNUM_OVL, HEAP_MODEL));
+    }
+    fn_1_72A4();
+    fn_1_7C70();
+    fn_1_8300();
+    fn_1_8BF8();
+    fn_1_94E0();
+}
+
+void fn_1_9D14(void)
+{
+    fn_1_7410();
+    fn_1_7DDC();
+    fn_1_83E4();
+    fn_1_8D64();
+    fn_1_964C();
+}
+
+void fn_1_9E30(s16 no, HuVecF *pos, s16 mode)
+{
+    GXColor colorTbl[2] = { { 255, 114, 46, 0 }, { 109, 207, 246, 0 } };
+    if (mode == 1) {
+        fn_1_6C90(no, pos, &colorTbl[no]);
+        fn_1_74E4(no, pos, &colorTbl[no]);
+    } else if (mode == 0) {
+        fn_1_6D94(no);
+        fn_1_761C(no);
+    } else if (mode == 2) {
+        fn_1_6C14(no, FALSE);
+        fn_1_7468(no, FALSE);
+    }
+}
+
+void fn_1_A1F4(s16 no, HuVecF *pos, s16 mode)
+{
+    GXColor colorTbl[2] = { { 255, 114, 46, 0 }, { 109, 207, 246, 0 } };
+    if (mode == 1) {
+        fn_1_8E38(no, pos, &colorTbl[no]);
+    } else if (mode == 0) {
+        fn_1_8F70(no);
+    } else if (mode == 2) {
+        fn_1_8DBC(no, FALSE);
+    }
+}
+
+void fn_1_A434(s16 no, HuVecF *pos, s16 mode)
+{
+    GXColor colorTbl[2] = { { 255, 114, 46, 0 }, { 109, 207, 246, 0 } };
+    if (mode == 1) {
+        fn_1_848C(no, pos, &colorTbl[no]);
+    } else if (mode == 0) {
+        fn_1_85C4(no);
+    } else if (mode == 2) {
+        fn_1_8410(no, FALSE);
+    }
+}
 
 /* @@END@@ */
