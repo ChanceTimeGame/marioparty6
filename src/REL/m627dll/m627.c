@@ -1199,7 +1199,6 @@ void fn_1_32A4(s16 side, M627_TILE *tile)
 {
     s16 no = side;
     u32 mask;
-    int camBit;
 
     tile->effMdlId[no] = Hu3DModelLink(lbl_1_bss_2C->effMdlId);
     Hu3DModelPosSetV(tile->effMdlId[no], &tile->pos);
@@ -1207,12 +1206,7 @@ void fn_1_32A4(s16 side, M627_TILE *tile)
     Hu3DModelAttrReset(tile->effMdlId[no], HU3D_ATTR_DISPOFF);
     Hu3DMotionSet(tile->effMdlId[no], 0);
     Hu3DMotionCalc(tile->effMdlId[no]);
-    if (no == 0) {
-        camBit = 1;
-    } else {
-        camBit = 2;
-    }
-    Hu3DModelCameraSet(tile->effMdlId[no], camBit);
+    Hu3DModelCameraSet(tile->effMdlId[no], (no == 0) ? 1 : 2);
     mask = MgActorColMapMaskGet(tile->no);
     if (no == 0) {
         tile->camBit &= ~1;
@@ -1649,7 +1643,7 @@ M627_TILE *fn_1_5090(M627_PLAYER *work)
     HuVecF dir;
     M627_TILE *best = NULL;
     M627_BALL *ball = lbl_1_bss_8[0];
-    float min = 3.4028235e38f;
+    float min = 3.4028235e37f;
     s16 i;
     M627_TILE *tile;
     float dist;
@@ -1710,7 +1704,7 @@ M627_TILE *fn_1_5248(M627_PLAYER *work)
             num++;
         }
     }
-    max = max2 = -3.4028235e38f;
+    max = max2 = -3.4028235e37f;
     for (i = 0; i < lbl_1_bss_2C->tileNum; i++) {
         tile = &lbl_1_bss_2C->tile[i];
         if (!(tile->camBit & 2)) {
