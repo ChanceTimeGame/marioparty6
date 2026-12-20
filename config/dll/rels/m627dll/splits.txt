@@ -7,10 +7,15 @@ Sections:
 	.bss        type:bss align:8
 
 REL/m627dll/m627.c:
-	.text       start:0x00000000 end:0x0000AB48
-	.rodata     start:0x00000000 end:0x00000228
+	.text       start:0x00000000 end:0x000002CC
+	.rodata     start:0x00000000 end:0x00000050
+	.bss        start:0x00000000 end:0x00000008
+
+REL/m627dll/game.c:
+	.text       start:0x000002CC end:0x0000AB48
+	.rodata     start:0x00000050 end:0x00000228
 	.data       start:0x00000000 end:0x00000F8C
-	.bss        start:0x00000000 end:0x00000032
+	.bss        start:0x00000008 end:0x00000032
 
 REL/runtime.c:
 	.text       start:0x0000AB48 end:0x0000B58C
