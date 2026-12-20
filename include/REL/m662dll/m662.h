@@ -49,18 +49,26 @@ typedef struct M662Player_s {
     s8 unk1C; /* 0x1C */
     u8 unk1D[3]; /* 0x1D */
     s32 unk20; /* 0x20 */
-    u8 unk24[0xC]; /* 0x24 */
+    u8 unk24[4]; /* 0x24 */
+    s32 unk28; /* 0x28 */
+    s32 timer; /* 0x2C */
     HuVecF pos; /* 0x30 */
     HuVecF unk3C; /* 0x3C */
     HuVecF rot; /* 0x48 */
     s16 unk54; /* 0x54 */
-    u8 unk56[0xA]; /* 0x56 */
+    s16 laneMove; /* 0x56 */
+    s16 dir; /* 0x58 */
+    s16 unk5A; /* 0x5A */
+    float rotYEnd; /* 0x5C */
     float unk60; /* 0x60 */
     float unk64; /* 0x64 */
     float unk68; /* 0x68 */
     s16 unk6C; /* 0x6C */
     s16 unk6E; /* 0x6E */
-    u8 unk70[0xC]; /* 0x70 */
+    float velY; /* 0x70 */
+    float gravity; /* 0x74 */
+    s16 comMode; /* 0x78 */
+    s16 comTimer; /* 0x7A */
     s16 unk7C; /* 0x7C */
     s16 unk7E; /* 0x7E */
 } M662_PLAYER; /* size 0x80 */
@@ -150,7 +158,7 @@ typedef struct M662Game_s {
     s16 unk14; /* 0x14 */
     s16 unk16; /* 0x16 */
     M662_PAD pad[4]; /* 0x18 */
-    s32 unk68; /* 0x68 */
+    MGTIMER *timer; /* 0x68 */
     u8 unk6C[4]; /* 0x6C */
     s16 time; /* 0x70 */
     s16 unk72; /* 0x72 */
@@ -230,6 +238,51 @@ typedef struct M662Shadow_s {
     float tpLvl; /* 0x4C */
 } M662_SHADOW; /* size 0x50 */
 
+/* One of the four eyes' movement steps (M662_EYE.route). */
+typedef struct M662Route_s {
+    s16 path; /* 0x00 */
+    s16 type; /* 0x02 */
+} M662_ROUTE; /* size 0x04 */
+
+/* The four eyes (lbl_1_bss_D0): mdlA the eye, mdlB its stand. */
+typedef struct M662Eye_s {
+    s16 mode; /* 0x00 */
+    s16 unk02; /* 0x02 */
+    s16 mdlA; /* 0x04 */
+    s16 mdlB; /* 0x06 */
+    s16 timer; /* 0x08 */
+    s16 pad0A; /* 0x0A */
+    char *objName; /* 0x0C */
+    s16 type; /* 0x10 */
+    s16 path; /* 0x12 */
+    u8 unk14[4]; /* 0x14 */
+    float angle; /* 0x18 */
+    M662_ROUTE route[12]; /* 0x1C */
+    float ofsZ; /* 0x4C */
+} M662_EYE; /* size 0x50 */
+
+/* The thirteen hit spots (lbl_1_bss_0). */
+typedef struct M662Ball_s {
+    HuVecF pos; /* 0x00 */
+    float radius; /* 0x0C */
+} M662_BALL; /* size 0x10 */
+
+/* An arc path (lbl_1_data_150). */
+typedef struct M662Arc_s {
+    float speed; /* 0x00 */
+    HuVecF center; /* 0x04 */
+    float angleStart; /* 0x10 */
+    float angleEnd; /* 0x14 */
+    float radius; /* 0x18 */
+} M662_ARC; /* size 0x1C */
+
+/* A straight path (lbl_1_data_32C). */
+typedef struct M662Line_s {
+    float speed; /* 0x00 */
+    HuVecF start; /* 0x04 */
+    HuVecF end; /* 0x10 */
+} M662_LINE; /* size 0x1C */
+
 typedef struct M662Work_s {
     OMOBJMAN *objman; /* 0x00 */
     u8 unk04[4]; /* 0x04 */
@@ -290,17 +343,28 @@ s16 fn_1_58B0(void);
 
 /* Part 2 (0x5A5C-) */
 void fn_1_5A5C(void);
+s16 fn_1_795C(M662_EYE *eye);
+s16 fn_1_7AF8(void);
 void fn_1_7DE8(void);
+s16 fn_1_8754(void);
 void fn_1_887C(void);
-void fn_1_AD68(void);
-void fn_1_8B34(void);
-s32 fn_1_8B8C(void);
-s32 fn_1_8BCC(void);
+s32 fn_1_8B34(void);
+s16 fn_1_8B8C(void);
+s16 fn_1_8BCC(void);
+void fn_1_8C08(void);
+void fn_1_90AC(void);
+void fn_1_9910(void);
+/* fn_1_9C1C (s16) is called unprototyped by fn_1_8B8C/8BCC: not declared here */
+s16 fn_1_A170(void);
 s32 fn_1_A430(void);
-s32 fn_1_A474(void);
+s16 fn_1_A474(void);
 s32 fn_1_A4B0(void);
 s32 fn_1_A758(void);
 s32 fn_1_A780(void);
+/* fn_1_A7A4 (s16) is called unprototyped by fn_1_A430/A474: not declared here */
+void fn_1_AC88(void);
+void fn_1_AD68(void);
+void fn_1_ADD8(M662_PLAYER *player);
 
 extern s16 lbl_1_bss_C60;
 extern s16 lbl_1_bss_C58;
@@ -313,7 +377,7 @@ extern M662_MODEL lbl_1_bss_4B4[M662_MODEL_MAX];
 extern M662_MOTION lbl_1_bss_3F4[2];
 extern M662_PLAYER lbl_1_bss_2F4[2];
 extern M662_GAME lbl_1_bss_210;
-extern u8 lbl_1_bss_D0[4][0x50];
-extern u8 lbl_1_bss_0[13][0x10];
+extern M662_EYE lbl_1_bss_D0[4];
+extern M662_BALL lbl_1_bss_0[13];
 
 #endif
