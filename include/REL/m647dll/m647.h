@@ -155,6 +155,9 @@ void fn_1_5430(void);
 void fn_1_57C0(void);
 
 /* Part 2 */
+void fn_1_5978(void);
+void fn_1_5F08(void);
+s16 fn_1_62B8(void);
 void fn_1_62FC(s16 arg0);
 void fn_1_6414(void);
 void fn_1_64C4(void);

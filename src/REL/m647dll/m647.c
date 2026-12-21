@@ -860,7 +860,47 @@ void fn_1_2C2C(s16 playerNo, HuVecF *ofs)
     Hu3DModelPosSetV(lbl_1_bss_54[playerNo].modelId, &pos);
 }
 
+void fn_1_2CD0(void)
+{
+    s16 i;
+    float x;
+
+    switch (lbl_1_bss_174.unk1E) {
+        case 0:
+            fn_1_4204();
+            fn_1_1EB8();
+            break;
+        case 1:
+            fn_1_5430();
+            fn_1_1EB8();
+            break;
+        case 2:
+            fn_1_57C0();
+            fn_1_1EB8();
+            break;
+        case 3:
+            fn_1_5978();
+            break;
+        case 4:
+            fn_1_5F08();
+            break;
+        case 5:
+            for (i = 0; i < 4; i++) {
+                lbl_1_bss_54[i].unk34(i);
+            }
+            x = fn_1_12D8();
+            fn_1_1C04(x);
+            if (fn_1_62B8()) {
+                MgSeqModeNext();
+            }
+            break;
+    }
+}
+
 /* @@PART2@@ */
+void fn_1_5978(void) {}
+void fn_1_5F08(void) {}
+s16 fn_1_62B8(void) { return 0; }
 void fn_1_62FC(s16 arg0) {}
 void fn_1_6414(void) {}
 void fn_1_64C4(void) {}
