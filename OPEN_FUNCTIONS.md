@@ -7,7 +7,7 @@ by hand.
 *bytes*: size of the original function. Functions at 0% either have no C yet or have C whose
 shape differs from the original (functions merged or split, wrong inlining).
 
-**Summary:** 8,211 functions short of 100%: 67 at 95% or better, 51 at 80-95%, 34 below 80%, 8,059 at 0%; in 276 units.
+**Summary:** 8,651 functions short of 100%: 68 at 95% or better, 52 at 80-95%, 36 below 80%, 8,495 at 0%; in 284 units.
 
 ## Started, not matching yet
 
@@ -42,6 +42,7 @@ order or one wrong type.
 | 98.54% | `MdPartyHostWalkIn` | `mdpartydll/REL/mdpartydll/mdparty` | 824 |
 | 98.49% | `fn_1_3618` | `w04Dll/REL/w04Dll/w04` | 3,444 |
 | 98.48% | `fn_1_F4` | `w03Dll/REL/w03Dll/w03` | 5,788 |
+| 98.41% | `fn_1_83EC` | `m647dll/REL/m647dll/stage` | 248 |
 | 98.33% | `MdPartyMainSeq` | `mdpartydll/REL/mdpartydll/mdparty` | 2,396 |
 | 98.21% | `MasuDraw` | `main/board/masu` | 2,900 |
 | 98.01% | `MdPartyComSelMain` | `mdpartydll/REL/mdpartydll/mdparty` | 3,816 |
@@ -88,6 +89,7 @@ order or one wrong type.
 | 94.64% | `fn_1_6290` | `mdbankdll/REL/mdbankdll/mdbank` | 880 |
 | 94.64% | `Hu3DTevStageTexSet` | `main/game/hsfdraw` | 9,764 |
 | 94.55% | `fn_1_CAD4` | `mgmfreedll/REL/mgmfreedll/mgmfree` | 2,128 |
+| 94.39% | `fn_1_3B54` | `m647dll/REL/m647dll/game` | 1,712 |
 | 94.23% | `ev_Branch` | `main/board/branch` | 2,288 |
 | 94.19% | `MdPartyRuleConfirm` | `mdpartydll/REL/mdpartydll/mdparty` | 6,884 |
 | 93.59% | `MdPartyComSelect` | `mdpartydll/REL/mdpartydll/mdparty` | 5,612 |
@@ -146,6 +148,7 @@ order or one wrong type.
 | 74.33% | `fn_1_1B194` | `mdpresultdll/REL/mdpresultdll/mdpresult` | 2,400 |
 | 74.26% | `mbPlayerInit` | `main/board/player` | 2,284 |
 | 74.19% | `fn_1_4CC0` | `w06Dll/REL/w06Dll/w06` | 5,704 |
+| 73.96% | `fn_1_42C` | `m680Dll/REL/m680Dll/m680` | 4,500 |
 | 72.64% | `fn_1_15C8` | `instDll/REL/instDll/inst` | 5,204 |
 | 71.48% | `ev_Shop` | `main/board/shopevent` | 5,876 |
 | 71.14% | `ev_OpeningSingle` | `main/board/opening` | 4,244 |
@@ -165,6 +168,7 @@ order or one wrong type.
 | 48.81% | `fn_1_EE4` | `m601Dll/REL/m601Dll/m601` | 6,548 |
 | 41.22% | `fn_1_B404` | `resultDll/REL/resultDll/effect` | 468 |
 | 36.03% | `fn_1_6F14` | `m602Dll/REL/m602Dll/player` | 7,804 |
+| 31.36% | `fn_1_11AC` | `m614Dll/REL/m614Dll/m614` | 16,944 |
 | 29.47% | `fn_1_12D7C` | `mdpresultdll/REL/mdpresultdll/mdpresult` | 9,724 |
 | 25.68% | `fn_1_5658` | `m601Dll/REL/m601Dll/m601` | 7,056 |
 | 15.25% | `ParticleColorCopy` | `main/board/effect` | 468 |
@@ -186,6 +190,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `main/gssdk_lib/asrpho/rec1600/spi1600` | (no source yet) | 57 | 57 | 22,404 |
 | `main/gssdk_lib/asrpho/common/blocks/nbestdp` | (no source yet) | 25 | 25 | 20,688 |
 | `w06Dll/REL/w06Dll/w06` | (no source yet) | 3 | 57 | 20,028 |
+| `m614Dll/REL/m614Dll/m614` | (no source yet) | 1 | 33 | 16,944 |
 | `main/board/single` | (no source yet) | 4 | 58 | 13,352 |
 | `main/gssdk_lib/asrpho/common/blocks/flfxblks/dist16` | (no source yet) | 21 | 21 | 11,660 |
 | `mgmfreedll/REL/mgmfreedll/mgmfree` | (no source yet) | 4 | 83 | 10,544 |
@@ -234,6 +239,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `main/board/capselect` | (no source yet) | 1 | 32 | 4,720 |
 | `main/dolphin/card/CARDUnlock` | (no source yet) | 6 | 6 | 4,704 |
 | `main/gssdk_lib/asrpho/common/blocks/dpscruw` | (no source yet) | 14 | 14 | 4,532 |
+| `m680Dll/REL/m680Dll/m680` | (no source yet) | 1 | 75 | 4,500 |
 | `main/board/masu` | (no source yet) | 2 | 119 | 4,480 |
 | `main/gssdk_lib/asrpho/common/blocks/flblocks/specsub` | (no source yet) | 8 | 8 | 4,344 |
 | `main/gssdk_lib/asrpho/rec1600/creasp` | (no source yet) | 3 | 3 | 4,316 |
@@ -268,6 +274,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m602Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m608dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m612dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m614Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m616dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m621dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m627dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
@@ -284,6 +291,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m642dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m644dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m646Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m647dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m649Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m650dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m651dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
@@ -292,9 +300,11 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m658dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m659Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m662dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m664dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m667dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m668DLL/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m670dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m680Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mdbankdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mdminidll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mdpartydll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
@@ -355,6 +365,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `main/dolphin/gx/GXBump` | (no source yet) | 11 | 11 | 1,768 |
 | `main/gssdk_lib/asrpho/common/blocks/flfxblks/subsamp` | (no source yet) | 5 | 5 | 1,768 |
 | `main/dolphin/gx/GXLight` | (no source yet) | 13 | 13 | 1,760 |
+| `m647dll/REL/m647dll/game` | (no source yet) | 1 | 47 | 1,712 |
 | `main/gssdk_lib/asrpho/common/blocks/flblocks/smoother` | (no source yet) | 3 | 3 | 1,684 |
 | `main/board/wipe` | (no source yet) | 1 | 33 | 1,676 |
 | `main/dolphin/os/OSCache` | (no source yet) | 19 | 19 | 1,656 |
@@ -434,6 +445,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `main/dolphin/base/PPCArch` | (no source yet) | 23 | 23 | 288 |
 | `main/gssdk_lib/gsapi/wrddata` | (no source yet) | 2 | 2 | 280 |
 | `main/dolphin/si/SISamplingRate` | (no source yet) | 2 | 2 | 264 |
+| `m647dll/REL/m647dll/stage` | (no source yet) | 1 | 63 | 248 |
 | `main/dolphin/dvd/dvdidutils` | (no source yet) | 1 | 1 | 248 |
 | `main/dolphin/db/db` | (no source yet) | 5 | 5 | 236 |
 | `main/dolphin/os/__ppc_eabi_init` | (no source yet) | 5 | 5 | 236 |
