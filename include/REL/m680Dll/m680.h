@@ -102,13 +102,9 @@ typedef struct M680Node_s {
 /* (size 0x5C) */
 typedef struct M680Unk5D40_s {
     HuVecF pos; /* 0x00 */
-    float unkC; /* 0x0C */
-    float unk10; /* 0x10 */
-    float unk14; /* 0x14 */
+    HuVecF rot; /* 0x0C */
     HuVecF unk18; /* 0x18 */
-    float unk24; /* 0x24 */
-    float unk28; /* 0x28 */
-    float unk2C; /* 0x2C */
+    HuVecF end; /* 0x24 */
     HU3D_MODELID mdlId[3]; /* 0x30 */
     s16 unk36; /* 0x36 */
     float unk38; /* 0x38 */
@@ -151,6 +147,13 @@ typedef struct M680Unk5E28_s {
     s16 unkA; /* 0x0A */
 } M680_UNK5E28;
 
+/* The pad state the cursor reads, human or COM (size 0x6) */
+typedef struct M680Pad_s {
+    u16 btn; /* 0x00 */
+    u16 btnDown; /* 0x02 */
+    u16 btnPrev; /* 0x04 */
+} M680_PAD;
+
 typedef struct M680Work_s {
     M680_PLAYER *player[4]; /* 0x0000 */
     HU3D_MODELID mdlId[63]; /* 0x0010 */
@@ -176,9 +179,7 @@ typedef struct M680Work_s {
     HU3D_MODELID unk5E14; /* 0x5E14 */
     s16 unk5E16; /* 0x5E16 */
     M680_UNK5E18 unk5E18; /* 0x5E18 */
-    u16 unk5E20; /* 0x5E20 */
-    u16 unk5E22; /* 0x5E22 */
-    u16 unk5E24; /* 0x5E24 */
+    M680_PAD pad; /* 0x5E20 */
     s16 unk5E26; /* 0x5E26 */
     M680_UNK5E28 unk5E28; /* 0x5E28 */
     s16 mainMode; /* 0x5E34 */
@@ -263,7 +264,7 @@ void fn_1_6538(M680_PLAYER *player, s32 order);
 void fn_1_65FC(M680_WORK *work);
 void fn_1_6624(M680_WORK *work);
 void fn_1_6904(M680_WORK *work);
-void fn_1_6AE0(M680_NPC *npc, M680_STEP *step);
+void fn_1_6AE0(HuVecF *pos, M680_STEP *step);
 void fn_1_6B38(M680_NPC *npc);
 s32 fn_1_6DCC(M680_NPC *npc);
 s32 fn_1_700C(M680_NPC *npc, s32 x, s32 y);
@@ -289,7 +290,7 @@ void fn_1_9600(void);
 void fn_1_9630(M680_WORK *work, s32 no);
 void fn_1_9754(M680_WORK *work);
 void fn_1_9898(M680_WORK *work, s32 no);
-s32 fn_1_9944(void *arg);
+s32 fn_1_9944(M680_NPC *npc);
 void fn_1_99B4(M680_ANIM *anim, s32 frame, s32 reverseF);
 s32 fn_1_9A34(void *arg);
 s32 fn_1_9B00(void *arg);
@@ -313,7 +314,7 @@ void fn_1_AFF8(OMOBJ *obj);
 void fn_1_B0A4(M680_PLAYER *player);
 void fn_1_B0A8(M680_PLAYER *player);
 void fn_1_B0AC(M680_PLAYER *player);
-void fn_1_B26C(M680_PLAYER *player);
+s32 fn_1_B26C(void *arg);
 s32 fn_1_B6CC(void *arg);
 void fn_1_B844(M680_PLAYER *player, s32 no, s32 flag);
 void fn_1_BAF8(M680_PLAYER *player);
@@ -322,7 +323,7 @@ void fn_1_BCBC(M680_PLAYER *player);
 s32 fn_1_BD1C(void *arg);
 void fn_1_BD64(void);
 M680_TASK *fn_1_BE08(M680_TASKFUNC func, void *arg);
-void fn_1_BE70(M680_TASK *task);
+void fn_1_BE70(M680_TASK **taskP);
 void fn_1_BEFC(void);
 
 #endif

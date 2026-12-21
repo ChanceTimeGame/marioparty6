@@ -1162,6 +1162,7 @@ config.libs = [
         "m680Dll",
         objects={
             Object(NonMatching, "REL/m680Dll/m680.c"),
+            Object(Matching, "REL/m680Dll/player.c"),
         },
     ),
     Rel(

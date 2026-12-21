@@ -1,4 +1,11 @@
-/* @@HEAD@@ */
+/* Retail calls these unprototyped (no extsh on the s32 pan) */
+#define HuAudFXPanning HuAudFXPanning_proto
+#define HuAudFXPlayPan HuAudFXPlayPan_proto
+#include "game/audio.h"
+#undef HuAudFXPanning
+#undef HuAudFXPlayPan
+void HuAudFXPanning();
+int HuAudFXPlayPan();
 #include "REL/m680Dll/m680.h"
 #include "math.h"
 
@@ -99,7 +106,6 @@ s32 lbl_1_data_46C[15] = {
     (npc)->pos.y = (npc)->moveEnd.y * (t) + (npc)->moveStart.y * (1.0f - (t));                \
     (npc)->pos.z = (npc)->moveEnd.z * (t) + (npc)->moveStart.z * (1.0f - (t));
 
-/* @@PART1@@ */
 int _prolog(void)
 {
     const VoidFunc *ctors = _ctors;
@@ -900,7 +906,7 @@ void fn_1_1D10(M680_WORK *work)
     work->preWinnerMode = 0;
     work->finishMode = 0;
     work->winnerMode = 0;
-    work->unk5E22 = work->unk5E24 = work->unk5E20 = 0;
+    work->pad.btnDown = work->pad.btnPrev = work->pad.btn = 0;
     for (i = 0; i < 4; i++) {
         work->rankPlayer[i] = -1;
     }
@@ -1713,5 +1719,1450 @@ void fn_1_39D0(M680_NPC *npc)
     Hu3DModelRotSetV(npc->mdlId, &npc->rot);
 }
 
-/* @@PART2@@ */
-/* @@END@@ */
+/* .bss comes out in reverse definition order */
+
+void fn_1_613C(M680_NPC *unit)
+{
+    float diff;
+
+    while (unit->rotY > 180.0f) {
+        unit->rotY -= 360.0f;
+    }
+    while (unit->rotY < -180.0f) {
+        unit->rotY += 360.0f;
+    }
+    while (unit->rot.y > 180.0f) {
+        unit->rot.y -= 360.0f;
+    }
+    while (unit->rot.y < -180.0f) {
+        unit->rot.y += 360.0f;
+    }
+    diff = unit->rotY - unit->rot.y;
+    while (diff > 180.0f) {
+        diff -= 360.0f;
+    }
+    while (diff < -180.0f) {
+        diff += 360.0f;
+    }
+    if (diff > 0.0f) {
+        if (diff > 15.0f) {
+            diff = 15.0f;
+        }
+    }
+    else if (diff < 0.0f) {
+        if (diff < -15.0f) {
+            diff = -15.0f;
+        }
+    }
+    unit->rot.y += diff;
+}
+
+s32 fn_1_62FC(M680_NPC *unit)
+{
+    M680_WORK *work = lbl_1_bss_0->data;
+    s32 x;
+    s32 y;
+    s32 dirX[4] = { 0, 1, 0, -1 };
+    s32 dirY[4] = { 1, 0, -1, 0 };
+
+    if (unit->count < 15 && unit->unk7BC == 3) {
+        x = unit->x + dirX[unit->dir];
+        y = unit->y + dirY[unit->dir];
+        if (work->cell[x][y].flag == 0 && (s32)frandmod(100) < 30) {
+            unit->x = x;
+            unit->y = y;
+            unit->rotY = 90.0f * unit->dir;
+            unit->unk7BC++;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+void fn_1_646C(M680_NPC *unit)
+{
+    M680_WORK *work = lbl_1_bss_0->data;
+    s32 x;
+    s32 y;
+    s32 dirX[4] = { 0, 1, 0, -1 };
+    s32 dirY[4] = { 1, 0, -1, 0 };
+
+    x = unit->x - dirX[unit->dir];
+    y = unit->y - dirY[unit->dir];
+    work->cell[x][y].flag = 0;
+}
+
+void fn_1_6538(M680_PLAYER *player, s32 idx)
+{
+    M680_WORK *work;
+
+    work = lbl_1_bss_0->data;
+    work->player[idx] = player;
+    player->pos.x = (100.0f + (-150.0f * idx)) - 700.0f;
+    player->pos.y = 0.0f;
+    player->pos.z = 1350.0f;
+    player->angle = 180.0f;
+    player->rot.y = 180.0f;
+}
+
+void fn_1_65FC(M680_WORK *work)
+{
+    fn_1_765C(work);
+}
+
+void fn_1_6624(M680_WORK *work)
+{
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 14; i++) {
+        for (j = 0; j < 15; j++) {
+            work->cell[i][j].pos.x = 137.5f * (i - 1) - 687.5f;
+            work->cell[i][j].pos.y = 0.0f;
+            work->cell[i][j].pos.z = 137.5f * (j - 1) - 458.775f;
+            work->cell[i][j].flag = lbl_1_data_28[j][i];
+        }
+    }
+    work->cell[7][8].pos.y = 3.59992f;
+    work->cell[7][9].pos.y = 3.59992f;
+    work->cell[8][8].pos.y = 3.59992f;
+    work->cell[8][9].pos.y = 3.59992f;
+    work->cell[11][7].pos.y = 22.0f;
+    for (i = 0; i < 10; i++) {
+        work->npc[i].x = (i % 5) * 2 + 2;
+        work->npc[i].y = (i / 5) * 2 + 9;
+        work->npc[i].dir = 0;
+        work->npc[i].unk7BC = 5;
+        work->npc[i].pos = work->cell[work->npc[i].x][work->npc[i].y].pos;
+        work->cell[work->npc[i].x][work->npc[i].y].flag = 1;
+        work->npc[i].homeX = work->npc[i].x;
+        work->npc[i].homeY = work->npc[i].y;
+    }
+}
+
+void fn_1_6904(M680_WORK *work)
+{
+    s32 i;
+    HSF_DATA *hsf;
+    HSF_MATERIAL *material;
+
+    for (i = 0; i < 10; i++) {
+        work->npc[i].homeX = (i % 5) * 2 + 2;
+        work->npc[i].homeY = (i / 5) * 2 + 9;
+        Hu3DModelAttrReset(work->npc[i].lidMdlId, HU3D_ATTR_DISPOFF);
+        Hu3DModelPosSet(work->npc[i].lidMdlId, 0.0f, 800.0f, 0.0f);
+        if (i == 3) {
+            Hu3DMotionTimeSet(work->npc[i].mdlId, 12.0f);
+        }
+        else {
+            Hu3DMotionTimeSet(work->npc[i].mdlId, 0.0f);
+        }
+        Hu3DMotionTimeSet(work->npc[i].hookMdlId, 0.0f);
+        Hu3DModelScaleSet(work->npc[i].lidMdlId, 1.0f, 1.0f, 1.0f);
+        if (i < 5) {
+            hsf = Hu3DData[work->npc[i].hookMdlId].hsf;
+            material = hsf->material;
+            material += 2;
+            material->color[0] = 27;
+            material->color[1] = 149;
+            material->color[2] = 206;
+        }
+    }
+}
+
+void fn_1_6AE0(HuVecF *pos, M680_STEP *step)
+{
+    M680_WORK *work;
+
+    work = lbl_1_bss_0->data;
+    *pos = work->cell[step->x][step->y].pos;
+}
+
+void fn_1_6B38(M680_NPC *unit)
+{
+    M680_WORK *work = lbl_1_bss_0->data;
+    s32 num;
+    s32 dir;
+    s32 i;
+    s32 x;
+    s32 y;
+    s32 dirX[4] = { 0, 1, 0, -1 };
+    s32 dirY[4] = { 1, 0, -1, 0 };
+    s32 dirList[4];
+
+    num = 0;
+    dir = unit->dir;
+    for (i = 0; i < 4; i++) {
+        x = unit->x + dirX[dir];
+        y = unit->y + dirY[dir];
+        if (work->cell[x][y].flag == 0) {
+            dirList[num] = dir;
+            num++;
+        }
+        dir++;
+        dir %= 4;
+    }
+    if (num != 0) {
+        if (num == 1) {
+            unit->x += dirX[dirList[0]];
+            unit->y += dirY[dirList[0]];
+            if (unit->dir == dirList[0]) {
+                unit->unk7BC++;
+            }
+            else {
+                unit->dir = dirList[0];
+                unit->unk7BC = 0;
+            }
+        }
+        else {
+            if (dirList[0] != unit->dir || (s32)frandmod(100) < unit->unk7BC * 20) {
+                i = frandmod(num);
+            }
+            else {
+                i = 0;
+            }
+            unit->x += dirX[dirList[i]];
+            unit->y += dirY[dirList[i]];
+            if (unit->dir == dirList[i]) {
+                unit->unk7BC++;
+            }
+            else {
+                unit->dir = dirList[i];
+                unit->unk7BC = 0;
+            }
+        }
+    }
+    unit->rotY = 90.0f * unit->dir;
+}
+
+s32 fn_1_6DCC(M680_NPC *unit)
+{
+    M680_STEP *step;
+    M680_WORK *work = lbl_1_bss_0->data;
+    s32 dir;
+    s32 num;
+    s32 x;
+    s32 y;
+    s32 dir2;
+    s32 i;
+    s32 x2;
+    s32 y2;
+    s32 dirX[4] = { 0, 1, 0, -1 };
+    s32 dirY[4] = { 1, 0, -1, 0 };
+
+    step = unit->path;
+    num = 1;
+    step->x = unit->x;
+    step->y = unit->y;
+    dir2 = fn_1_700C(unit, step->x, step->y);
+    dir = (dir2 < 0) ? 0 : dir2;
+    while (num > 0) {
+        x = step->x;
+        y = step->y;
+        if (work->cell[x][y].flag == 0) {
+            work->cell[x][y].flag = 2;
+        }
+        if (work->cell[x][y].flag == 1) {
+            work->cell[x][y].flag = 3;
+        }
+        if (x == unit->homeX && y == unit->homeY) {
+            fn_1_7340(work);
+            return num;
+        }
+        dir2 = fn_1_700C(unit, step->x, step->y);
+        dir = (dir2 < 0) ? dir : dir2;
+        for (i = 0; i < 4; i++) {
+            x2 = x + dirX[dir];
+            y2 = y + dirY[dir];
+            if (work->cell[x2][y2].flag == 0) {
+                step->dir = dir;
+                num++;
+                step++;
+                step->x = x2;
+                step->y = y2;
+                break;
+            }
+            dir++;
+            dir %= 4;
+        }
+        if (i == 4) {
+            num--;
+            step--;
+        }
+    }
+    fn_1_7340(work);
+    return 0;
+}
+
+s32 fn_1_700C(M680_NPC *unit, s32 x, s32 y)
+{
+    s32 absX;
+    s32 absY;
+
+    x -= unit->homeX;
+    y -= unit->homeY;
+    absX = (x < 0) ? -x : x;
+    absY = (y < 0) ? -y : y;
+    if (absX == absY) {
+        return -1;
+    }
+    if (absX > absY) {
+        if (x < 0) {
+            return 1;
+        }
+        else {
+            return 3;
+        }
+    }
+    else if (y < 0) {
+        return 0;
+    }
+    else {
+        return 2;
+    }
+}
+
+s32 fn_1_70BC(M680_NPC *unit)
+{
+    M680_WORK *work;
+    s32 x;
+    s32 y;
+
+    work = lbl_1_bss_0->data;
+    x = unit->path[unit->pathNo + 1].x;
+    y = unit->path[unit->pathNo + 1].y;
+    if (work->cell[x][y].flag == 0) {
+        return 0;
+    }
+    else {
+        return -1;
+    }
+}
+
+s32 fn_1_7140(M680_NPC *unit)
+{
+    M680_WORK *work = lbl_1_bss_0->data;
+    s32 num;
+    s32 i;
+    s32 dir;
+    s32 x;
+    s32 y;
+    s32 dirX[4] = { 0, 1, 0, -1 };
+    s32 dirY[4] = { 1, 0, -1, 0 };
+    s32 dirList[4];
+
+    num = 0;
+    dir = unit->dir;
+    for (i = 0; i < 4; i++) {
+        x = unit->x + dirX[dir];
+        y = unit->y + dirY[dir];
+        if (work->cell[x][y].flag == 0) {
+            dirList[num] = dir;
+            num++;
+        }
+        dir++;
+        dir %= 4;
+    }
+    if (num == 0) {
+        return 0;
+    }
+    if (num == 1) {
+        unit->path[0].x = unit->x;
+        unit->path[0].y = unit->y;
+        unit->path[0].dir = dirList[0];
+        unit->path[1].x = unit->x + dirX[dirList[0]];
+        unit->path[1].y = unit->y + dirY[dirList[0]];
+        return 2;
+    }
+    i = frandmod(num);
+    unit->path[0].x = unit->x;
+    unit->path[0].y = unit->y;
+    unit->path[0].dir = dirList[i];
+    unit->path[1].x = unit->x + dirX[dirList[i]];
+    unit->path[1].y = unit->y + dirY[dirList[i]];
+    return 2;
+}
+
+void fn_1_7340(M680_WORK *work)
+{
+    s32 i;
+    s32 j;
+
+    for (i = 1; i < 13; i++) {
+        for (j = 1; j < 14; j++) {
+            if (work->cell[i][j].flag == 2) {
+                work->cell[i][j].flag = 0;
+            }
+            if (work->cell[i][j].flag == 3) {
+                work->cell[i][j].flag = 1;
+            }
+        }
+    }
+}
+
+void fn_1_73EC(M680_WORK *work)
+{
+    s32 i;
+
+    for (i = 0; i < 10; i++) {
+        work->npc[i].unk7D4 = (i >= 5);
+    }
+}
+
+void fn_1_7434(M680_WORK *work)
+{
+    M680_NPC *unit;
+    s32 i;
+    s32 col;
+    s32 a;
+    s32 row;
+    s32 b;
+    s32 temp;
+
+    for (i = 0; i < 10; i++) {
+        work->npcOrder[i] = i;
+    }
+    for (i = 0; i < 20; i++) {
+        a = frandmod(10);
+        b = (s32)(a + frandmod(9)) % 10;
+        temp = work->npcOrder[a];
+        work->npcOrder[a] = work->npcOrder[b];
+        work->npcOrder[b] = temp;
+    }
+    work->npcHead = &work->npc[work->npcOrder[0]];
+    for (i = 0; i < 10; i++) {
+        unit = &work->npc[work->npcOrder[i]];
+        col = i % 5;
+        row = i / 5;
+        unit->homeX = col * 2 + 2;
+        unit->homeY = row * 2 + 9;
+        if (col > 0) {
+            unit->left = &work->npc[work->npcOrder[i - 1]];
+        }
+        else {
+            unit->left = NULL;
+        }
+        if (col < 4) {
+            unit->right = &work->npc[work->npcOrder[i + 1]];
+        }
+        else {
+            unit->right = NULL;
+        }
+        if (row == 0) {
+            unit->up = NULL;
+            unit->down = &work->npc[work->npcOrder[i + 5]];
+        }
+        else {
+            unit->up = &work->npc[work->npcOrder[i - 5]];
+            unit->down = NULL;
+        }
+        unit->doneF = 0;
+    }
+}
+
+void fn_1_765C(M680_WORK *work)
+{
+    s32 i;
+
+    for (i = 0; i < 3; i++) {
+        work->node[i].player = work->player[i];
+        work->node[i].next = &work->node[i + 1];
+    }
+    work->node[i].player = work->player[i];
+    work->node[i].next = NULL;
+    work->nodeHead = &work->node[0];
+    work->nodeTail = &work->node[3];
+}
+
+void fn_1_76E8(M680_WORK *work, s32 removeF)
+{
+    M680_NODE *turn;
+
+    turn = work->nodeHead;
+    work->nodeHead = turn->next;
+    if (removeF == 0) {
+        turn->next = NULL;
+        work->nodeTail->next = turn;
+        work->nodeTail = turn;
+    }
+}
+
+void fn_1_7724(M680_NPC *unit)
+{
+    unit->doneF = 1;
+}
+
+M680_NPC *fn_1_7730(M680_WORK *work)
+{
+    M680_NPC *unit;
+
+    for (unit = work->npcHead; unit; unit = unit->right) {
+        if (unit->doneF == 0) {
+            return unit;
+        }
+        if (unit->down->doneF == 0) {
+            return unit->down;
+        }
+    }
+    return unit;
+}
+
+#define M680_MOTION_GET(mot, work, mdl, no)                                                                                   \
+    if ((work)->motId[no] < 0) {                                                                                         \
+        mot = (work)->motId[no] = Hu3DJointMotion(mdl, HuDataSelHeapReadNum(lbl_1_data_46C[no], HU_MEMNUM_OVL, HEAP_MODEL)); \
+    }                                                                                                                    \
+    else {                                                                                                               \
+        mot = (work)->motId[no];                                                                                         \
+    }
+
+void fn_1_7788(M680_WORK *work)
+{
+    HU3D_MODELID mdlId;
+    HU3D_MOTIONID motId;
+
+    M680_MODEL_GET(work, 53, mdlId);
+    M680_MOTION_GET(motId, work, mdlId, 8);
+    Hu3DMotionSet(mdlId, motId);
+    work->unk5DB0[1] = motId;
+    work->unk5DB0[0] = mdlId;
+    Hu3DModelAttrReset(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
+    Hu3DModelLayerSet(mdlId, 3);
+    Hu3DModelPosSet(mdlId, 608.0f, 320.0f, 207.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 90.0f, 0.0f);
+    Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+    M680_MODEL_GET(work, 40, mdlId);
+    Hu3DModelHookSet(work->unk5DB0[0], "itemhook_L", mdlId);
+    M680_MODEL_GET(work, 54, mdlId);
+    M680_MOTION_GET(motId, work, mdlId, 11);
+    Hu3DMotionSet(mdlId, motId);
+    work->unk5DC0[1] = motId;
+    work->unk5DC0[0] = mdlId;
+    Hu3DModelAttrReset(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
+    Hu3DModelLayerSet(mdlId, 3);
+    Hu3DModelPosSet(mdlId, 628.0f, 194.0f, 560.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 270.0f, 0.0f);
+    Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+    M680_MODEL_GET(work, 54, mdlId);
+    M680_MOTION_GET(motId, work, mdlId, 11);
+    Hu3DMotionSet(mdlId, motId);
+    Hu3DModelAttrReset(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
+    Hu3DModelLayerSet(mdlId, 3);
+    Hu3DModelPosSet(mdlId, 0.0f, 273.0f, -615.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+    M680_MODEL_GET(work, 55, mdlId);
+    M680_MOTION_GET(motId, work, mdlId, 12);
+    Hu3DMotionSet(mdlId, motId);
+    work->unk5D9C[1] = motId;
+    work->unk5D9C[0] = mdlId;
+    M680_MOTION_GET(motId, work, mdlId, 14);
+    work->unk5D9C[2] = motId;
+    Hu3DModelAttrReset(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelAttrReset(mdlId, HU3D_MOTATTR_LOOP);
+    Hu3DModelLayerSet(mdlId, 3);
+    Hu3DModelPosSet(mdlId, -213.0f, 231.0f, 291.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+    M680_MODEL_GET(work, 56, mdlId);
+    M680_MOTION_GET(motId, work, mdlId, 10);
+    Hu3DMotionSet(mdlId, motId);
+    work->unk5DC4.mdlId[1] = mdlId;
+    Hu3DModelAttrReset(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
+    Hu3DModelLayerSet(mdlId, 3);
+    Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 270.0f, 0.0f);
+    Hu3DModelAttrSet(mdlId, HU3D_ATTR_DISPOFF);
+    Hu3DModelShadowSet(mdlId);
+    M680_MODEL_GET(work, 57, mdlId);
+    M680_MOTION_GET(motId, work, mdlId, 10);
+    Hu3DMotionSet(mdlId, motId);
+    work->unk5DC4.mdlId[2] = mdlId;
+    Hu3DModelAttrReset(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
+    Hu3DModelLayerSet(mdlId, 3);
+    Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 270.0f, 0.0f);
+    Hu3DModelAttrSet(mdlId, HU3D_ATTR_DISPOFF);
+    Hu3DModelShadowSet(mdlId);
+    M680_MODEL_GET(work, 35, mdlId);
+    work->unk5DC4.mdlId[0] = mdlId;
+    Hu3DModelAttrReset(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
+    Hu3DModelLayerSet(mdlId, 3);
+    Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 270.0f, 0.0f);
+    Hu3DModelAttrSet(mdlId, HU3D_ATTR_DISPOFF);
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_SHAPE_LOOP);
+    Hu3DModelAttrReset(mdlId, HU3D_MOTATTR_SHAPE_PAUSE);
+    M680_MODEL_GET(work, 58, mdlId);
+    M680_MOTION_GET(motId, work, mdlId, 9);
+    Hu3DMotionSet(mdlId, motId);
+    work->unk5D40.mdlId[1] = motId;
+    work->unk5D40.mdlId[0] = mdlId;
+    M680_MOTION_GET(motId, work, mdlId, 13);
+    work->unk5D40.mdlId[2] = motId;
+    Hu3DModelAttrReset(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
+    Hu3DModelLayerSet(mdlId, 3);
+    work->unk5D40.pos.x = -825.0f;
+    work->unk5D40.pos.y = 0.0f;
+    work->unk5D40.pos.z = 1191.225f;
+    work->unk5D40.rot.x = 0.0f;
+    work->unk5D40.rot.y = 0.0f;
+    work->unk5D40.rot.z = 0.0f;
+    Hu3DModelPosSetV(mdlId, &work->unk5D40.pos);
+    Hu3DModelRotSetV(mdlId, &work->unk5D40.rot);
+    Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+    Hu3DModelShadowSet(mdlId);
+    M680_MODEL_GET(work, 39, mdlId);
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelLayerSet(mdlId, 3);
+    Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+    Hu3DModelHookSet(work->unk5D40.mdlId[0], "itemhook_R", mdlId);
+}
+
+s32 fn_1_8288(void *arg)
+{
+    M680_UNK5D40 *hook = arg;
+    s32 result = 0;
+    float t;
+    float diff;
+    s32 posX[8] = { 0, 3, 3, 5, 5, 7, 7, 12 };
+    s32 posZ[8] = { 13, 13, 10, 10, 12, 12, 13, 13 };
+    s32 dirTbl[8] = { 1, 2, 1, 0, 1, 0, 1, 1 };
+    s32 stopTbl[8] = { 0, 0, 0, 1, 0, 0, 1, 0 };
+    s32 lenTbl[8] = { 3, 3, 2, 2, 2, 1, 5, 0 };
+
+    switch (hook->mode) {
+        case 0:
+            hook->unk4C = 0;
+            hook->pos.y = 0.0f;
+            hook->rot.y = 90.0f;
+            Hu3DModelAttrReset(hook->mdlId[0], HU3D_ATTR_DISPOFF);
+            Hu3DMotionSet(hook->mdlId[0], hook->mdlId[2]);
+            Hu3DMotionSpeedSet(hook->mdlId[0], 1.3f);
+            hook->mode++;
+        case 1:
+            hook->pos.x = 137.5f * (posX[hook->unk4C] - 1) - 687.5f;
+            hook->pos.z = 137.5f * (posZ[hook->unk4C] - 1) - 458.775f;
+            hook->unk18 = hook->pos;
+            hook->end.x = 137.5f * (posX[hook->unk4C + 1] - 1) - 687.5f;
+            hook->end.z = 137.5f * (posZ[hook->unk4C + 1] - 1) - 458.775f;
+            hook->unk40 = 90.0f * dirTbl[hook->unk4C];
+            hook->time = 0;
+            hook->mode++;
+        case 2:
+            hook->time++;
+            t = hook->time / (35.0f * lenTbl[hook->unk4C]);
+            hook->pos.x = hook->end.x * t + hook->unk18.x * (1.0f - t);
+            hook->pos.z = hook->end.z * t + hook->unk18.z * (1.0f - t);
+            if (hook->time >= lenTbl[hook->unk4C] * 35) {
+                hook->unk4C++;
+                if (hook->unk4C == 7) {
+                    hook->mode = 5;
+                }
+                else if (stopTbl[hook->unk4C] != 0) {
+                    hook->mode++;
+                }
+                else {
+                    hook->mode = 1;
+                }
+            }
+            break;
+        case 3:
+            HuAudFXPlayPan(0x917, fn_1_AABC(hook->pos.x));
+            Hu3DMotionShiftSet(hook->mdlId[0], hook->mdlId[1], 0.0f, 5.0f, HU3D_MOTATTR_LOOP);
+            Hu3DMotionShiftSpeedSet(hook->mdlId[0], 1.0f);
+            hook->time = 0;
+            hook->mode++;
+        case 4:
+            hook->time++;
+            if (hook->time >= 60) {
+                Hu3DMotionShiftSet(hook->mdlId[0], hook->mdlId[2], 0.0f, 5.0f, HU3D_MOTATTR_LOOP);
+                Hu3DMotionShiftSpeedSet(hook->mdlId[0], 1.3f);
+                hook->mode = 1;
+            }
+            break;
+        case 5:
+            Hu3DModelAttrSet(hook->mdlId[0], HU3D_ATTR_DISPOFF);
+            result = 1;
+            break;
+    }
+    while (hook->unk40 > 180.0f) {
+        hook->unk40 -= 360.0f;
+    }
+    while (hook->unk40 < -180.0f) {
+        hook->unk40 += 360.0f;
+    }
+    while (hook->rot.y > 180.0f) {
+        hook->rot.y -= 360.0f;
+    }
+    while (hook->rot.y < -180.0f) {
+        hook->rot.y += 360.0f;
+    }
+    diff = hook->unk40 - hook->rot.y;
+    while (diff > 180.0f) {
+        diff -= 360.0f;
+    }
+    while (diff < -180.0f) {
+        diff += 360.0f;
+    }
+    if (diff > 0.0f) {
+        if (diff > 15.0f) {
+            diff = 15.0f;
+        }
+    }
+    else if (diff < 0.0f) {
+        if (diff < -15.0f) {
+            diff = -15.0f;
+        }
+    }
+    hook->rot.y += diff;
+    Hu3DModelPosSetV(hook->mdlId[0], &hook->pos);
+    Hu3DModelRotSetV(hook->mdlId[0], &hook->rot);
+    return result;
+}
+
+void fn_1_8AAC(M680_WORK *work)
+{
+    if (Hu3DMotionEndCheck(work->unk5D9C[0])) {
+        if ((s32)frandmod(5) == 0) {
+            Hu3DMotionSet(work->unk5D9C[0], work->unk5D9C[2]);
+        }
+        else {
+            Hu3DMotionSet(work->unk5D9C[0], work->unk5D9C[1]);
+        }
+        Hu3DMotionTimeSet(work->unk5D9C[0], 0.0f);
+    }
+}
+
+void fn_1_8B24(M680_WORK *work, M680_PLAYER *player)
+{
+    M680_PAD *pad;
+    s32 padNo;
+
+    if (player->comF) {
+        pad = &work->pad;
+        pad->btnPrev = pad->btn;
+        pad->btn = 0;
+        fn_1_9448(work);
+        pad->btnDown = pad->btn & (pad->btnPrev ^ pad->btn);
+    }
+    else {
+        padNo = player->padNo;
+        pad = &work->pad;
+        pad->btnPrev = pad->btn;
+        pad->btn = 0;
+        if (HuPadStkDirGet(padNo) & 1) {
+            pad->btn = 1;
+        }
+        if (HuPadStkDirGet(padNo) & 2) {
+            pad->btn |= 2;
+        }
+        if (HuPadStkDirGet(padNo) & 8) {
+            pad->btn |= 4;
+        }
+        if (HuPadStkDirGet(padNo) & 4) {
+            pad->btn |= 8;
+        }
+        if (HuPadBtn[padNo] & PAD_BUTTON_A) {
+            pad->btn |= 0x10;
+        }
+        pad->btnDown = pad->btn & (pad->btnPrev ^ pad->btn);
+    }
+}
+
+s32 fn_1_8CAC(M680_WORK *work)
+{
+    M680_NPC *unit;
+    M680_PAD *pad;
+    s32 numL;
+    s32 numR;
+    M680_NPC *unitL;
+
+    fn_1_8B24(work, work->nodeHead->player);
+    pad = &work->pad;
+    if (pad->btnDown & 0x10) {
+        HuAudFXPlay(0x911);
+        return 1;
+    }
+    if (pad->btnDown & 1) {
+        if ((pad->btnDown & 8) && work->npcCur->left && work->npcCur->left->down && work->npcCur->left->down->doneF == 0) {
+            HuAudFXPlay(0x910);
+            work->npcCur = work->npcCur->left->down;
+            fn_1_A7E8(work);
+            return 0;
+        }
+        if ((pad->btnDown & 4) && work->npcCur->left && work->npcCur->left->up && work->npcCur->left->up->doneF == 0) {
+            HuAudFXPlay(0x910);
+            work->npcCur = work->npcCur->left->up;
+            fn_1_A7E8(work);
+            return 0;
+        }
+        for (unit = work->npcCur->left; unit; unit = unit->left) {
+            if (unit->doneF == 0) {
+                HuAudFXPlay(0x910);
+                work->npcCur = unit;
+                fn_1_A7E8(work);
+                return 0;
+            }
+        }
+        if (unit == NULL) {
+            if (work->npcCur->up) {
+                unit = work->npcCur->up->left;
+            }
+            else {
+                unit = work->npcCur->down->left;
+            }
+            for (; unit; unit = unit->left) {
+                if (unit->doneF == 0) {
+                    HuAudFXPlay(0x910);
+                    work->npcCur = unit;
+                    fn_1_A7E8(work);
+                    return 0;
+                }
+            }
+        }
+    }
+    if (pad->btnDown & 2) {
+        if ((pad->btnDown & 8) && work->npcCur->right && work->npcCur->right->down && work->npcCur->right->down->doneF == 0) {
+            HuAudFXPlay(0x910);
+            work->npcCur = work->npcCur->right->down;
+            fn_1_A7E8(work);
+            return 0;
+        }
+        if ((pad->btnDown & 4) && work->npcCur->right && work->npcCur->right->up && work->npcCur->right->up->doneF == 0) {
+            HuAudFXPlay(0x910);
+            work->npcCur = work->npcCur->right->up;
+            fn_1_A7E8(work);
+            return 0;
+        }
+        for (unit = work->npcCur->right; unit; unit = unit->right) {
+            if (unit->doneF == 0) {
+                HuAudFXPlay(0x910);
+                work->npcCur = unit;
+                fn_1_A7E8(work);
+                return 0;
+            }
+        }
+        if (unit == NULL) {
+            if (work->npcCur->up) {
+                unit = work->npcCur->up->right;
+            }
+            else {
+                unit = work->npcCur->down->right;
+            }
+            for (; unit; unit = unit->right) {
+                if (unit->doneF == 0) {
+                    HuAudFXPlay(0x910);
+                    work->npcCur = unit;
+                    fn_1_A7E8(work);
+                    return 0;
+                }
+            }
+        }
+    }
+    if ((pad->btnDown & 8) && work->npcCur->down) {
+        if (work->npcCur->down->doneF == 0) {
+            HuAudFXPlay(0x910);
+            work->npcCur = work->npcCur->down;
+            fn_1_A7E8(work);
+            return 0;
+        }
+        numL = 0;
+        numR = 0;
+        unitL = NULL;
+        for (unit = work->npcCur->down->left; unit; unit = unit->left) {
+            numL++;
+            if (unit->doneF == 0) {
+                unitL = unit;
+                break;
+            }
+        }
+        for (unit = work->npcCur->down->right; unit; unit = unit->right) {
+            numR++;
+            if (unit->doneF == 0) {
+                if (unitL && numL <= numR) {
+                    HuAudFXPlay(0x910);
+                    work->npcCur = unitL;
+                    fn_1_A7E8(work);
+                    return 0;
+                }
+                HuAudFXPlay(0x910);
+                work->npcCur = unit;
+                fn_1_A7E8(work);
+                return 0;
+            }
+        }
+        if (unitL) {
+            HuAudFXPlay(0x910);
+            work->npcCur = unitL;
+            fn_1_A7E8(work);
+            return 0;
+        }
+    }
+    if ((pad->btnDown & 4) && work->npcCur->up) {
+        if (work->npcCur->up->doneF == 0) {
+            HuAudFXPlay(0x910);
+            work->npcCur = work->npcCur->up;
+            fn_1_A7E8(work);
+            return 0;
+        }
+        numL = 0;
+        numR = 0;
+        unitL = NULL;
+        for (unit = work->npcCur->up->left; unit; unit = unit->left) {
+            numL++;
+            if (unit->doneF == 0) {
+                unitL = unit;
+                break;
+            }
+        }
+        for (unit = work->npcCur->up->right; unit; unit = unit->right) {
+            numR++;
+            if (unit->doneF == 0) {
+                if (unitL && numL <= numR) {
+                    HuAudFXPlay(0x910);
+                    work->npcCur = unitL;
+                    fn_1_A7E8(work);
+                    return 0;
+                }
+                HuAudFXPlay(0x910);
+                work->npcCur = unit;
+                fn_1_A7E8(work);
+                return 0;
+            }
+        }
+        if (unitL) {
+            HuAudFXPlay(0x910);
+            work->npcCur = unitL;
+            fn_1_A7E8(work);
+            return 0;
+        }
+    }
+    return 0;
+}
+
+void fn_1_9400(M680_WORK *work)
+{
+    work->unk5E84 = 0;
+    work->unk5E8C = 0;
+    work->unk5E88 = frandmod(10) + 5;
+}
+
+void fn_1_9448(M680_WORK *work)
+{
+    M680_PAD *pad;
+    s32 rand;
+
+    pad = &work->pad;
+    work->unk5E84++;
+    if (work->unk5E84 >= 30) {
+        work->unk5E8C++;
+        if (work->unk5E8C == work->unk5E88) {
+            pad->btn = 0x10;
+        }
+        else {
+            work->unk5E84 = 0;
+            rand = frandmod(100);
+            if (rand < 10) {
+                pad->btn = 0;
+            }
+            else if (rand < 35) {
+                if (work->npcCur->down) {
+                    pad->btn = 8;
+                }
+                else {
+                    pad->btn = 4;
+                }
+            }
+            else if (work->npcCur->left == NULL) {
+                pad->btn = 2;
+            }
+            else if (work->npcCur->right == NULL) {
+                pad->btn = 1;
+            }
+            else if ((s32)frandmod(100) < 35) {
+                pad->btn = 1;
+            }
+            else {
+                pad->btn = 2;
+            }
+        }
+    }
+}
+
+void fn_1_9580(M680_WORK *work)
+{
+    s32 i;
+
+    for (i = 7; i < 12; i++) {
+        work->cell[i][13].flag = 0;
+    }
+    work->cell[12][12].flag = 0;
+}
+
+void fn_1_95C0(M680_WORK *work)
+{
+    s32 i;
+
+    for (i = 7; i < 12; i++) {
+        work->cell[i][13].flag = 1;
+    }
+    work->cell[12][12].flag = 1;
+}
+
+void fn_1_9600(void)
+{
+    M680_WORK *work;
+
+    work = lbl_1_bss_0->data;
+    work->doneNum++;
+}
+
+void fn_1_9630(M680_WORK *work, s32 start)
+{
+    float t;
+    float y;
+    s32 i;
+
+    t = work->time / 30.0f;
+    y = 800.0f * (1.0f - t * t);
+    for (i = start; i < start + 5; i++) {
+        Hu3DModelPosSet(work->npc[i].lidMdlId, 0.0f, y, 0.0f);
+        if (work->time >= 30) {
+            Hu3DMotionTimeSet(work->npc[i].hookMdlId, 5.0f);
+        }
+    }
+}
+
+void fn_1_9754(M680_WORK *work)
+{
+    float t;
+    float y;
+    s32 i;
+
+    t = work->time / 30.0f;
+    y = 150.0 * sin(1.5707963267948966 * t);
+    for (i = 0; i < 10; i++) {
+        if (work->npc[i].doneF == 0) {
+            Hu3DModelPosSet(work->npc[i].lidMdlId, 0.0f, y, 0.0f);
+            Hu3DModelScaleSet(work->npc[i].lidMdlId, 1.0f - t, 1.0f - t, 1.0f - t);
+        }
+    }
+}
+
+void fn_1_9898(M680_WORK *work, s32 start)
+{
+    s32 i;
+
+    for (i = start; i < start + 5; i++) {
+        HuAudFXPlay(0x90E);
+        Hu3DMotionShiftSet(work->npc[i].mdlId, work->npc[i].motId[3], 0.0f, 5.0f, 0);
+        fn_1_BE08((M680_TASKFUNC)fn_1_9944, &work->npc[i]);
+    }
+}
+
+s32 fn_1_9944(M680_NPC *unit)
+{
+    if (Hu3DMotionEndCheck(unit->mdlId)) {
+        Hu3DMotionShiftSet(unit->mdlId, unit->motId[0], 0.0f, 5.0f, HU3D_MOTATTR_LOOP);
+        return 1;
+    }
+    else {
+        return 0;
+    }
+}
+
+void fn_1_99B4(M680_ANIM *anim, s32 maxTime, s32 revF)
+{
+    anim->time = 0;
+    anim->frame = maxTime;
+    if (revF) {
+        HuAudFXPlay(0x919);
+        fn_1_BE08(fn_1_9B00, anim);
+    }
+    else {
+        HuAudFXPlay(0x918);
+        fn_1_BE08(fn_1_9A34, anim);
+    }
+}
+
+s32 fn_1_9A34(void *arg)
+{
+    M680_ANIM *anim = arg;
+    float t;
+
+    anim->time++;
+    t = anim->time / 15.0f;
+    Hu3DMotionTimeSet(anim->mdlId, t * anim->frame);
+    if (anim->time >= 15) {
+        return 1;
+    }
+    else {
+        return 0;
+    }
+}
+
+s32 fn_1_9B00(void *arg)
+{
+    M680_ANIM *anim = arg;
+    float t;
+
+    anim->time++;
+    t = anim->time / 15.0f;
+    Hu3DMotionTimeSet(anim->mdlId, (1.0f - t) * anim->frame);
+    if (anim->time >= 15) {
+        return 1;
+    }
+    else {
+        return 0;
+    }
+}
+
+s32 fn_1_9BDC(void *arg)
+{
+    M680_NPC *unit = arg;
+    float t;
+
+    unit->unk7DC++;
+    t = unit->unk7DC / 10.0f;
+    Hu3DMotionTimeSet(unit->hookMdlId, 5.0 + 10.0f * t);
+    if (unit->unk7DC >= 10) {
+        return 1;
+    }
+    else {
+        return 0;
+    }
+}
+
+s32 fn_1_9CA0(void *arg)
+{
+    M680_NPC *unit = arg;
+    float scale;
+
+    unit->unk7D8++;
+    scale = 1.0f - unit->unk7D8 / 10.0f;
+    Hu3DModelScaleSet(unit->lidMdlId, scale, scale, scale);
+    if (unit->unk7D8 >= 10) {
+        return 1;
+    }
+    else {
+        return 0;
+    }
+}
+
+void fn_1_9D5C(M680_UNK5E18 *pop)
+{
+    pop->time = 0;
+    fn_1_BE08(fn_1_9D9C, pop);
+}
+
+s32 fn_1_9D9C(void *arg)
+{
+    M680_UNK5E18 *pop = arg;
+    HuVecF pos;
+
+    pop->time++;
+    if (pop->time == 1) {
+        pos.x = 30.0f;
+        pos.y = 150.0f;
+        pos.z = 1300.0f;
+        Hu3DModelAttrReset(pop->mdlId[0], HU3D_ATTR_DISPOFF);
+        Hu3DMotionTimeSet(pop->mdlId[0], 0.0f);
+        Hu3DModelPosSetV(pop->mdlId[0], &pos);
+    }
+    if (pop->time == 6) {
+        pos.x = -70.0f;
+        pos.y = 100.0f;
+        pos.z = 1300.0f;
+        Hu3DModelAttrReset(pop->mdlId[1], HU3D_ATTR_DISPOFF);
+        Hu3DMotionTimeSet(pop->mdlId[1], 0.0f);
+        Hu3DModelPosSetV(pop->mdlId[1], &pos);
+    }
+    if (pop->time == 11) {
+        pos.x = 105.0f;
+        pos.y = 180.0f;
+        pos.z = 1350.0f;
+        Hu3DModelAttrReset(pop->mdlId[2], HU3D_ATTR_DISPOFF);
+        Hu3DMotionTimeSet(pop->mdlId[2], 0.0f);
+        Hu3DModelPosSetV(pop->mdlId[2], &pos);
+        return 1;
+    }
+    return 0;
+}
+
+s32 fn_1_9F18(void *arg)
+{
+    M680_NPC *unit = arg;
+    float t;
+    float s;
+    HSF_DATA *hsf;
+    HSF_MATERIAL *material;
+
+    unit->unk7E0++;
+    t = unit->unk7E0 / 60.0f;
+    s = 0.5 * (1.0 + sin(25.132741228718345 * t));
+    hsf = Hu3DData[unit->hookMdlId].hsf;
+    material = hsf->material;
+    material += 2;
+    material->color[0] = 27.0f * (1.0f - s) + 255.0f * s;
+    material->color[1] = 149.0f * (1.0f - s);
+    material->color[2] = 206.0f * (1.0f - s);
+    if (unit->unk7E0 >= 60) {
+        Hu3DMotionTimeSet(unit->hookMdlId, 5.0f);
+        return 1;
+    }
+    else {
+        return 0;
+    }
+}
+
+s32 fn_1_A0E4(void *arg)
+{
+    M680_WORK *work = arg;
+    float t;
+    float angle;
+    float base;
+
+    work->unk5E7C++;
+    t = work->unk5E7C / 90.0f;
+    base = 30.0f * work->catchNum;
+    angle = base + 30.0f * t;
+    Hu3DModelRotSet(work->mdlId[37], 0.0f, -angle, 0.0f);
+    if (work->unk5E7C >= 90) {
+        HuAudFXPlay(0x916);
+        Hu3DModelAttrReset(work->unk5E6C[work->catchNum - 1], HU3D_MOTATTR_PAUSE);
+        return 1;
+    }
+    else {
+        return 0;
+    }
+}
+
+s32 fn_1_A234(void *arg)
+{
+    M680_WORK *work = arg;
+    float t;
+    float angle;
+    s32 i;
+
+    work->unk5E7C++;
+    t = work->unk5E7C / 240.0f;
+    angle = 180.0f + 210.0f * t;
+    Hu3DModelRotSet(work->mdlId[37], 0.0f, -angle, 0.0f);
+    if (work->unk5E7C >= 240) {
+        for (i = 0; i < 5; i++) {
+            Hu3DModelAttrSet(work->unk5E6C[i], HU3D_MOTATTR_PAUSE);
+            Hu3DModelAttrReset(work->unk5E6C[i], HU3D_MOTATTR_LOOP);
+            Hu3DMotionTimeSet(work->unk5E6C[i], 0.0f);
+        }
+        return 1;
+    }
+    else {
+        return 0;
+    }
+}
+
+void fn_1_A388(M680_UNK5DC4 *car)
+{
+    Hu3DModelAttrReset(car->mdlId[0], HU3D_ATTR_DISPOFF);
+    Hu3DModelAttrReset(car->mdlId[1], HU3D_ATTR_DISPOFF);
+    Hu3DModelAttrReset(car->mdlId[2], HU3D_ATTR_DISPOFF);
+    car->pos.x = 1000.0f;
+    car->pos.y = 0.0f;
+    car->pos.z = 1200.0f;
+    car->time = 0;
+    Hu3DModelPosSet(car->mdlId[0], car->pos.x, car->pos.y, car->pos.z);
+    Hu3DModelPosSet(car->mdlId[1], car->pos.x, car->pos.y, car->pos.z - 43.0f);
+    Hu3DModelPosSet(car->mdlId[2], car->pos.x, car->pos.y, 43.0f + car->pos.z);
+    car->seNo = HuAudFXPlayPan(0x90F, fn_1_AABC(car->pos.x));
+    fn_1_BE08(fn_1_A490, car);
+}
+
+s32 fn_1_A490(void *arg)
+{
+    M680_UNK5DC4 *car = arg;
+    float t;
+
+    car->time++;
+    t = car->time / 240.0f;
+    car->pos.x = -800.0f * t + 1000.0f * (1.0f - t);
+    Hu3DModelPosSet(car->mdlId[0], car->pos.x, car->pos.y, car->pos.z);
+    Hu3DModelPosSet(car->mdlId[1], car->pos.x, car->pos.y, car->pos.z - 43.0f);
+    Hu3DModelPosSet(car->mdlId[2], car->pos.x, car->pos.y, 43.0f + car->pos.z);
+    HuAudFXPanning(car->seNo, fn_1_AABC(car->pos.x));
+    if (car->time >= 240) {
+        Hu3DModelAttrSet(car->mdlId[0], HU3D_ATTR_DISPOFF);
+        Hu3DModelAttrSet(car->mdlId[1], HU3D_ATTR_DISPOFF);
+        Hu3DModelAttrSet(car->mdlId[2], HU3D_ATTR_DISPOFF);
+        return 1;
+    }
+    else {
+        return 0;
+    }
+}
+
+void fn_1_A5F4(M680_UNK5E28 *anim, s32 revF)
+{
+    anim->time = 0;
+    if (revF) {
+        fn_1_BE08(fn_1_A708, anim);
+    }
+    else {
+        fn_1_BE08(fn_1_A658, anim);
+    }
+}
+
+s32 fn_1_A658(void *arg)
+{
+    M680_UNK5E28 *anim = arg;
+    float t;
+
+    anim->time++;
+    t = anim->time / 10.0f;
+    Hu3DMotionTimeSet(anim->mdlId, 15.0f * t);
+    return anim->time >= 10;
+}
+
+s32 fn_1_A708(void *arg)
+{
+    M680_UNK5E28 *anim = arg;
+    M680_WORK *work;
+    float t;
+
+    work = lbl_1_bss_0->data;
+    anim->time++;
+    t = anim->time / 10.0f;
+    Hu3DMotionTimeSet(anim->mdlId, 15.0f * (1.0f - t));
+    if (anim->time >= 10) {
+        work->cell[10][7].flag = 0;
+        return 1;
+    }
+    else {
+        return 0;
+    }
+}
+
+void fn_1_A7E8(M680_WORK *work)
+{
+    s32 no;
+    HuVecF ofs[10] = {
+        { -40.0f, 230.0f, 100.0f },
+        { -40.0f, 230.0f, 100.0f },
+        { -58.0f, 230.0f, 100.0f },
+        { -58.0f, 230.0f, 100.0f },
+        { -76.0f, 230.0f, 100.0f },
+        { -76.0f, 230.0f, 100.0f },
+        { -94.0f, 230.0f, 100.0f },
+        { -94.0f, 230.0f, 100.0f },
+        { -112.0f, 230.0f, 100.0f },
+        { -112.0f, 230.0f, 100.0f },
+    };
+
+    if (work->npcCur->pos.x < -300.0) {
+        no = 0;
+        Hu3DModelRotSet(work->unk5E14, 0.0f, 15.0f, 0.0f);
+        if (work->npcCur->pos.z > 900.0f) {
+            no++;
+        }
+    }
+    else if (work->npcCur->pos.x < -100.0) {
+        Hu3DModelRotSet(work->unk5E14, 0.0f, 7.5f, 0.0f);
+        no = 2;
+        if (work->npcCur->pos.z > 900.0f) {
+            no++;
+        }
+    }
+    else if (work->npcCur->pos.x > 300.0) {
+        no = 8;
+        Hu3DModelRotSet(work->unk5E14, 0.0f, -15.0f, 0.0f);
+        if (work->npcCur->pos.z > 900.0f) {
+            no++;
+        }
+    }
+    else if (work->npcCur->pos.x > 100.0) {
+        no = 6;
+        Hu3DModelRotSet(work->unk5E14, 0.0f, -7.5f, 0.0f);
+        if (work->npcCur->pos.z > 900.0f) {
+            no++;
+        }
+    }
+    else {
+        no = 4;
+        Hu3DModelRotSet(work->unk5E14, 0.0f, 0.0f, 0.0f);
+        if (work->npcCur->pos.z > 900.0f) {
+            no++;
+        }
+    }
+    work->unk5E08.x = work->npcCur->pos.x + ofs[no].x;
+    work->unk5E08.y = work->npcCur->pos.y + ofs[no].y;
+    work->unk5E08.z = work->npcCur->pos.z + ofs[no].z;
+    Hu3DModelPosSetV(work->unk5E14, &work->unk5E08);
+}
+
+s32 fn_1_AABC(float x)
+{
+    float t;
+    s32 pan;
+
+    t = (687.5f + x) / 1375.0f;
+    if (t > 1.0f) {
+        t = 1.0f;
+    }
+    if (t < 0.0f) {
+        t = 0.0f;
+    }
+    pan = 32.0f + 64.0f * t;
+    return pan;
+}
+
+void fn_1_AB70(s32 num, M680_RANK *list)
+{
+    M680_RANK *base;
+    s32 i;
+    s32 n;
+    s32 j;
+    s32 k;
+    M680_RANK temp;
+
+    base = list - 1;
+    for (i = num / 2; i >= 1; i--) {
+        j = i;
+        temp = base[i];
+        for (k = j * 2; k <= num; k = j * 2) {
+            if (k < num && base[k].rank > base[k + 1].rank) {
+                k++;
+            }
+            if (temp.rank <= base[k].rank) {
+                break;
+            }
+            base[j] = base[k];
+            j = k;
+        }
+        base[j] = temp;
+    }
+    for (n = num; n > 1;) {
+        temp = base[n];
+        base[n] = base[1];
+        n--;
+        j = 1;
+        for (k = j * 2; k <= n; k = j * 2) {
+            if (k < n && base[k].rank > base[k + 1].rank) {
+                k++;
+            }
+            if (temp.rank <= base[k].rank) {
+                break;
+            }
+            base[j] = base[k];
+            j = k;
+        }
+        base[j] = temp;
+    }
+}
