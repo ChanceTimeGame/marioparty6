@@ -1308,6 +1308,85 @@ void fn_1_4204(void)
     }
 }
 
+void fn_1_5430(void)
+{
+    s32 i;
+    M647_PLAYER *player;
+    s16 time;
+    float vel;
+    float y;
+    HuVecF pos;
+
+    if (lbl_1_bss_174.unk28 == 0) {
+        for (i = 0; i < 4; i++) {
+            fn_1_2B84(i, 3);
+        }
+    }
+    if (++lbl_1_bss_174.unk28 >= 14) {
+        time = lbl_1_bss_174.unk28 - 14;
+        for (i = 0; i < 4; i++) {
+            player = &lbl_1_bss_54[i];
+            Hu3DModelPosGet(player->modelId, &pos);
+            vel = 6.6666665f;
+            pos.z -= vel;
+            y = 400.0f - ((time * vel - 100.0f) * (time * vel - 100.0f)) / 100.0f;
+            if (pos.y > y && y < 300.0f) {
+                Hu3DModelShadowReset(player->modelId);
+            }
+            pos.y = y;
+            if (time > 2 && player->unk2C < 180.0f) {
+                player->unk2C += 10.0f;
+            }
+            if (pos.z < -600.0f) {
+                pos.z = -600.0f;
+            }
+            Hu3DModelPosSetV(player->modelId, &pos);
+            Hu3DModelRotSet(player->modelId, 0.0f, player->unk2C, 0.0f);
+        }
+        if (time > 42) {
+            HuAudFXPlay(1994);
+            lbl_1_bss_174.unk28 = 0;
+            lbl_1_bss_174.unk1E = 2;
+            for (i = 0; i < 4; i++) {
+                pos.x = pos.z = 0.0f;
+                pos.y = -30.0f;
+                fn_1_2C2C(i, &pos);
+            }
+        }
+    }
+}
+
+void fn_1_57C0(void)
+{
+    M647_PLAYER *player;
+    s32 i;
+    OM_CAMERA_VIEW view;
+
+    if (lbl_1_bss_174.unk28++ == 0) {
+        view.center.x = -1360.0f;
+        view.center.y = 150.0f;
+        view.center.z = 535.0f;
+        view.rot.x = -16.0f;
+        view.rot.y = 22.0f;
+        view.rot.z = 0.0f;
+        view.zoom = 5230.0f;
+        fn_1_AF18(1);
+        omCameraViewMoveSimpleMulti(HU3D_CAM1, &view, 90);
+    } else if (omCameraViewCheck(HU3D_CAM1)) {
+        lbl_1_bss_174.unk28 = 0;
+        lbl_1_bss_174.unk1E = 3;
+        fn_1_AE58(0);
+        lbl_1_bss_174.unk1A = 0;
+        for (i = 0; i < 4; i++) {
+            player = &lbl_1_bss_54[i];
+            fn_1_2B84(i, 0);
+            if (player->unk3A == 0) {
+                player->unk46 = 1;
+            }
+        }
+    }
+}
+
 /* @@PART2@@ */
 void fn_1_6484(s16 lane) {}
 void fn_1_64A4(void) {}
