@@ -1144,6 +1144,170 @@ void fn_1_3B54(M647_PLAYER *player, HuVecF *pos)
     Hu3DModelRotSet(player->modelId, 0.0f, player->unk2C, 0.0f);
 }
 
+void fn_1_4204(void)
+{
+    M647_PLAYER *player;
+    s16 playerNo;
+    s16 lane;
+    OM_CAMERA_VIEW view;
+    HuVecF pos;
+    M647_PLAYERFUNC funcTbl[4] = { fn_1_8A40, fn_1_98CC, fn_1_7230, fn_1_7D68 };
+
+    if (lbl_1_bss_174.unk1A >= 4) {
+        lbl_1_bss_174.unk1E = 1;
+        lbl_1_bss_174.unk28 = 0;
+        return;
+    }
+    playerNo = lbl_1_bss_1A[lbl_1_bss_174.unk1A];
+    player = &lbl_1_bss_54[playerNo];
+    Hu3DModelPosGet(player->modelId, &pos);
+    switch (player->unk1E) {
+        case 0:
+            if (lbl_1_bss_174.unk1A != 0) {
+                fn_1_2B84(playerNo, 2);
+                lane = fn_1_3A44();
+                HuAudFXPlayPan(1992, 80);
+                Hu3DMotionSpeedSet(lbl_1_bss_174.unkA, 1.0f);
+                Hu3DMotionTimeSet(lbl_1_bss_174.unkA, 0.0f);
+                player->unk1E = 2;
+                player->unk38 = lane;
+                player->unk24 = lbl_1_data_150[3];
+            } else {
+                view.center.x = 800.0f;
+                view.center.y = 150.0f;
+                view.center.z = -1720.0f;
+                view.rot.x = -16.0f;
+                view.rot.y = view.rot.z = 0.0f;
+                view.zoom = 5230.0f;
+                omCameraViewMoveSimpleMulti(HU3D_CAM1, &view, 45);
+                player->unk1E = 1;
+            }
+            break;
+        case 1:
+            if (omCameraViewCheck(HU3D_CAM1)) {
+                fn_1_2B84(playerNo, 2);
+                lane = fn_1_3A44();
+                Hu3DMotionSpeedSet(lbl_1_bss_174.unkA, 1.0f);
+                Hu3DMotionTimeSet(lbl_1_bss_174.unkA, 0.0f);
+                HuAudFXPlay(1992);
+                player->unk38 = lane;
+                player->unk24 = lbl_1_data_150[3];
+                player->unk1E++;
+            }
+            break;
+        case 2:
+            if (player->unk20++ >= 15) {
+                player->unk1E = 3;
+                player->unk20 = 0;
+            }
+            break;
+        case 3:
+            pos.x -= 10.0f;
+            if (pos.x <= 100.0f + lbl_1_data_150[3] && player->unk3C == 0) {
+                view.center.x = 0.0f;
+                view.center.y = 150.0f;
+                view.center.z = -1720.0f;
+                view.rot.x = -16.0f;
+                view.rot.y = view.rot.z = 0.0f;
+                view.zoom = 5230.0f;
+                omCameraViewMoveSimpleMulti(HU3D_CAM1, &view, 45);
+                player->unk3C = 1;
+            }
+            if (pos.x <= player->unk24) {
+                pos.x = player->unk24;
+                player->unk1E = 4;
+                fn_1_185C();
+                if (lbl_1_bss_174.unk1A == 0) {
+                    fn_1_AE58(1);
+                    fn_1_AF18(0);
+                }
+                fn_1_2B84(playerNo, 0);
+            }
+            if (pos.x < 670.0f && pos.y > 200.0f) {
+                Hu3DModelShadowSet(player->modelId);
+                pos.y -= 10.0f;
+            }
+            player->unk28 = pos.x;
+            Hu3DModelPosSetV(player->modelId, &pos);
+            break;
+        case 4:
+            if (player->unk20++ > 10) {
+                player->unk20 = 0;
+                omVibrate(playerNo, 20, 7, 3);
+                player->unk1E = 5;
+                player->timer = MgTimerCreate(0);
+                MgTimerParamSet(player->timer, 1800, 0, 0);
+                MgTimerModeOnSet(player->timer, 1);
+                Hu3DModelAttrReset(lbl_1_bss_174.unk10[0], HU3D_ATTR_DISPOFF);
+                fn_1_1908();
+            }
+            break;
+        case 5:
+            if (omCameraViewCheck(HU3D_CAM1)) {
+                fn_1_3B54(player, &pos);
+                if (MgTimerDoneCheck(player->timer) == 1) {
+                    player->unk24 = lbl_1_data_150[player->unk38];
+                    player->unk1E = 6;
+                    pos.x = player->unk24;
+                    lbl_1_bss_22[player->unk38] = player->unk16;
+                    fn_1_64A4();
+                }
+                fn_1_1978(pos.x);
+            }
+            break;
+        case 6:
+            player->unk3A = 3 - player->unk38;
+            player->unk34 = funcTbl[player->unk3A];
+            if (pos.x == player->unk24) {
+                fn_1_2B84(playerNo, 1);
+                if (player->unk2C < 180.0f) {
+                    player->unk2C += 10.0f;
+                } else if (player->unk2C > 180.0f) {
+                    player->unk2C -= 10.0f;
+                } else if (pos.z > -400.0f) {
+                    pos.z -= 10.0f;
+                } else {
+                    pos.z = -400.0f;
+                    player->unk1E = 7;
+                }
+            } else if (pos.x > player->unk24) {
+                if (player->unk2C < 270.0f) {
+                    player->unk2C += 10.0f;
+                } else {
+                    pos.x -= 10.0f;
+                    if (pos.x < player->unk24) {
+                        pos.x = player->unk24;
+                    }
+                }
+            } else if (pos.x < player->unk24) {
+                if (player->unk2C > 90.0f) {
+                    player->unk2C -= 10.0f;
+                } else {
+                    pos.x += 10.0f;
+                    if (pos.x > player->unk24) {
+                        pos.x = player->unk24;
+                    }
+                }
+            }
+            Hu3DModelPosSetV(player->modelId, &pos);
+            Hu3DModelRotSet(player->modelId, 0.0f, player->unk2C, 0.0f);
+            fn_1_1978(pos.x);
+            break;
+        case 7:
+            if (player->unk2C > 0.0f) {
+                player->unk2C -= 10.0f;
+            } else {
+                player->unk2C = 0.0f;
+                player->unk1E = 8;
+                fn_1_2B84(playerNo, 0);
+                lbl_1_bss_174.unk1A++;
+            }
+            Hu3DModelRotSet(player->modelId, 0.0f, player->unk2C, 0.0f);
+            fn_1_1978(pos.x);
+            break;
+    }
+}
+
 /* @@PART2@@ */
 void fn_1_6484(s16 lane) {}
 void fn_1_64A4(void) {}
@@ -1167,7 +1331,8 @@ float fn_1_A790(void) { return 0; }
 float fn_1_A854(void) { return 0; }
 void fn_1_A8C4(void) {}
 void fn_1_AA64(void) {}
-void fn_1_AF18(s32 arg0) {}
+s32 fn_1_AE58(s16 arg0) { return 0; }
+s32 fn_1_AF18(s16 arg0) { return 0; }
 void fn_1_B108(void) {}
 void fn_1_B234(void) {}
 void fn_1_B38C(HuVecF *pos, s32 arg1) {}
