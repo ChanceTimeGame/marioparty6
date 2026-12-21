@@ -337,7 +337,7 @@ void fn_1_B50(void)
     fn_1_DA8();
     for (i = 0; i < 4; i++) {
         memset(&lbl_1_bss_54[i], 0, sizeof(M647_PLAYER));
-        lbl_1_bss_54[i].unk1C = -1;
+        lbl_1_bss_54[i].comDif = -1;
         lbl_1_bss_22[i] = -1;
     }
     lbl_1_bss_174.unk22 = GWMgTimeGet();
@@ -703,6 +703,161 @@ void fn_1_1FAC(void)
         CZoomM[0] = 1500.0f;
         lbl_1_bss_C += 0.5f;
     }
+}
+
+void fn_1_2094(void)
+{
+    HU3D_MODELID modelId;
+    HU3D_LIGHTID lightId;
+    HuVecF shadowPos;
+    HuVecF shadowTarget;
+    HuVecF shadowUp;
+
+    lightId = Hu3DGLightCreateV(&lbl_1_data_60, &lbl_1_data_6C, &lbl_1_data_78);
+    Hu3DGLightStaticSet(lightId, 1);
+    Hu3DGLightInfinitytSet(lightId);
+    Hu3DShadowCreate(30.0f, 20.0f, 13000.0f);
+    shadowPos.x = -500.0f;
+    shadowPos.y = 4000.0f;
+    shadowPos.z = 4000.0f;
+    shadowUp.y = 1.0f;
+    shadowUp.x = shadowUp.z = 0.0f;
+    shadowTarget.x = shadowTarget.y = shadowTarget.z = 0.0f;
+    Hu3DShadowPosSet(&shadowPos, &shadowUp, &shadowTarget);
+    modelId = Hu3DModelCreate((void *)HuDataSelHeapReadNum(lbl_1_data_88[lbl_1_bss_174.unk22], HU_MEMNUM_OVL, HEAP_MODEL));
+    Hu3DModelCameraSet(modelId, HU3D_CAM0 | HU3D_CAM1);
+    Hu3DModelPosSet(modelId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(modelId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelScaleSet(modelId, 1.0f, 1.0f, 1.0f);
+    Hu3DModelShadowMapSet(modelId);
+    Hu3DModelAttrSet(modelId, HU3D_MOTATTR_LOOP);
+    if (lbl_1_bss_174.unk22 == 0) {
+        Hu3DModelShadowMapTPLvlSet(modelId, 0.7f);
+    } else {
+        Hu3DModelShadowMapTPLvlSet(modelId, 0.5f);
+    }
+    lbl_1_bss_174.unk0 = modelId;
+    modelId = Hu3DModelCreateData(lbl_1_data_98[lbl_1_bss_174.unk22]);
+    Hu3DModelCameraSet(modelId, HU3D_CAM0 | HU3D_CAM1);
+    Hu3DModelPosSet(modelId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(modelId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelScaleSet(modelId, 1.0f, 1.0f, 1.0f);
+    Hu3DModelShadowMapSet(modelId);
+    lbl_1_bss_174.unk4 = modelId;
+    modelId = Hu3DModelCreateData(lbl_1_data_A0[lbl_1_bss_174.unk22]);
+    Hu3DModelCameraSet(modelId, HU3D_CAM0 | HU3D_CAM1);
+    Hu3DModelPosSet(modelId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(modelId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelScaleSet(modelId, 1.0f, 1.0f, 1.0f);
+    Hu3DMotionSpeedSet(modelId, 0.0f);
+    lbl_1_bss_174.unk8 = modelId;
+    modelId = Hu3DModelCreateData(lbl_1_data_A8[lbl_1_bss_174.unk22]);
+    Hu3DModelCameraSet(modelId, HU3D_CAM0 | HU3D_CAM1);
+    Hu3DModelPosSet(modelId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(modelId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelScaleSet(modelId, 1.0f, 1.0f, 1.0f);
+    Hu3DMotionSpeedSet(modelId, 0.0f);
+    lbl_1_bss_174.unkA = modelId;
+    modelId = Hu3DModelCreateData(lbl_1_data_B0[lbl_1_bss_174.unk22]);
+    Hu3DModelCameraSet(modelId, HU3D_CAM0 | HU3D_CAM1);
+    Hu3DModelPosSet(modelId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(modelId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelScaleSet(modelId, 1.0f, 1.0f, 1.0f);
+    lbl_1_bss_174.unk6 = modelId;
+    modelId = Hu3DModelCreateData(lbl_1_data_90[lbl_1_bss_174.unk22]);
+    Hu3DModelCameraSet(modelId, HU3D_CAM0 | HU3D_CAM1);
+    Hu3DModelPosSet(modelId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(modelId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelScaleSet(modelId, 1.0f, 1.0f, 1.0f);
+    Hu3DMotionSpeedSet(modelId, 0.0f);
+    lbl_1_bss_174.unk2 = modelId;
+    modelId = Hu3DModelCreateData(lbl_1_data_B8[lbl_1_bss_174.unk22]);
+    Hu3DModelCameraSet(modelId, HU3D_CAM0 | HU3D_CAM1);
+    Hu3DModelPosSet(modelId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(modelId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelScaleSet(modelId, 1.0f, 1.0f, 1.0f);
+    Hu3DModelShadowMapSet(modelId);
+    Hu3DModelAttrSet(modelId, HU3D_ATTR_DISPOFF);
+    lbl_1_bss_174.unkC = modelId;
+    modelId = Hu3DModelCreateData(DATANUM(DATA_m647, 14));
+    Hu3DModelCameraSet(modelId, 0);
+    Hu3DModelPosSet(modelId, 7000.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(modelId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelShadowMapSet(modelId);
+    Hu3DModelScaleSet(modelId, 1.0f, 1.0f, 1.0f);
+    lbl_1_bss_174.unkE = modelId;
+}
+
+void fn_1_28C8(void)
+{
+    s32 i;
+    s32 j;
+    HU3D_MODELID modelId;
+    s16 charNo;
+    HU3D_MOTIONID motId;
+    s16 padNo;
+
+    lbl_1_bss_18 = 0;
+    for (i = 0; i < 4; i++) {
+        lbl_1_bss_54[i].motNo = -1;
+        lbl_1_bss_54[i].playerNo = i;
+        lbl_1_bss_54[i].unk42 = 4;
+        charNo = GwPlayerConf[i].charNo;
+        padNo = GwPlayerConf[i].padNo;
+        modelId = CharModelCreate(charNo, 8);
+        Hu3DModelPosSetV(modelId, &lbl_1_data_7C);
+        Hu3DModelRotSet(modelId, 0.0f, 270.0f, 0.0f);
+        for (j = 0; j < 9; j++) {
+            motId = CharMotionCreate(charNo, lbl_1_data_D0[j][0]);
+            lbl_1_bss_54[i].motId[j] = motId;
+        }
+        CharMotionShiftSet(charNo, lbl_1_bss_54[i].motId[0], 1.0f, 0.0f, lbl_1_data_D0[0][1]);
+        lbl_1_bss_54[i].modelId = modelId;
+        lbl_1_bss_54[i].charNo = charNo;
+        lbl_1_bss_54[i].padNo = padNo;
+        lbl_1_bss_54[i].unk28 = lbl_1_data_7C.x;
+        lbl_1_bss_54[i].unk2C = 270.0f;
+        if (GwPlayerConf[i].type == 1) {
+            lbl_1_bss_54[i].comDif = GwPlayerConf[i].comDif;
+        }
+        Hu3DModelCameraSet(modelId, HU3D_CAM1);
+    }
+}
+
+s16 fn_1_2B30(s16 playerNo)
+{
+    return lbl_1_bss_54[playerNo].comDif;
+}
+
+s16 fn_1_2B4C(s16 playerNo)
+{
+    return lbl_1_bss_54[playerNo].padNo;
+}
+
+s16 fn_1_2B68(s16 playerNo)
+{
+    return lbl_1_bss_54[playerNo].charNo;
+}
+
+void fn_1_2B84(s16 playerNo, s16 motNo)
+{
+    M647_PLAYER *player = &lbl_1_bss_54[playerNo];
+
+    if (player->motNo != motNo) {
+        CharMotionShiftSet(player->charNo, player->motId[motNo], 0.0f, 8.0f, lbl_1_data_D0[motNo][1]);
+        player->motNo = motNo;
+    }
+}
+
+void fn_1_2C2C(s16 playerNo, HuVecF *ofs)
+{
+    HuVecF pos;
+
+    Hu3DModelPosGet(lbl_1_bss_54[playerNo].modelId, &pos);
+    pos.x += ofs->x;
+    pos.y += ofs->y;
+    pos.z += ofs->z;
+    Hu3DModelPosSetV(lbl_1_bss_54[playerNo].modelId, &pos);
 }
 
 /* @@PART2@@ */

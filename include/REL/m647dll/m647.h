@@ -59,14 +59,27 @@ typedef struct M647Camera_s {
 
 /* Player (size 0x48) */
 typedef struct M647Player_s {
-    u8 unk0[0x1C]; /* 0x00 */
-    s16 unk1C; /* 0x1C */
+    HU3D_MODELID modelId; /* 0x00 */
+    HU3D_MOTIONID motId[9]; /* 0x02 */
+    s16 playerNo; /* 0x14 */
+    s16 unk16; /* 0x16 */
+    s16 charNo; /* 0x18 */
+    s16 padNo; /* 0x1A */
+    s16 comDif; /* 0x1C */
     s16 unk1E; /* 0x1E */
-    u8 unk20[0x14]; /* 0x20 */
+    u8 unk20[8]; /* 0x20 */
+    float unk28; /* 0x28 */
+    float unk2C; /* 0x2C */
+    float unk30; /* 0x30 */
     M647_PLAYERFUNC unk34; /* 0x34 */
     s16 unk38; /* 0x38 */
     s16 unk3A; /* 0x3A */
-    u8 unk3C[0xC]; /* 0x3C */
+    s16 unk3C; /* 0x3C */
+    s16 motNo; /* 0x3E */
+    s16 unk40; /* 0x40 */
+    s16 unk42; /* 0x42 */
+    s16 unk44; /* 0x44 */
+    s16 unk46; /* 0x46 */
 } M647_PLAYER;
 
 extern OMOBJ *lbl_1_bss_0;
@@ -121,8 +134,8 @@ void fn_1_28C8(void);
 s16 fn_1_2B30(s16 playerNo);
 s16 fn_1_2B4C(s16 playerNo);
 s16 fn_1_2B68(s16 playerNo);
-void fn_1_2B84(s16 playerNo);
-void fn_1_2C2C(void);
+void fn_1_2B84(s16 playerNo, s16 motNo);
+void fn_1_2C2C(s16 playerNo, HuVecF *ofs);
 void fn_1_2CD0(void);
 void fn_1_32F4(void);
 void fn_1_341C(s16 playerNo);
