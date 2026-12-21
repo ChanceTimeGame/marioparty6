@@ -559,5 +559,125 @@ void fn_1_20B0(void)
     omCameraViewSet(&lbl_1_bss_8C8);
 }
 
+void fn_1_2188(void)
+{
+    switch (lbl_1_bss_8C0) {
+        case 148:
+            lbl_1_bss_8C8.center = (HuVecF) { 0.0f, 550.0f, 0.0f };
+            lbl_1_bss_8C8.rot = (HuVecF) { -15.0f, 0.0f, 0.0f };
+            lbl_1_bss_8C8.zoom = 2000.0f;
+            omCameraViewMove(&lbl_1_bss_8C8, 200, 3);
+            break;
+        case 538:
+            lbl_1_bss_8C8.center = (HuVecF) { 0.0f, 0.0f, 0.0f };
+            lbl_1_bss_8C8.rot = (HuVecF) { -40.0f, 0.0f, 0.0f };
+            lbl_1_bss_8C8.zoom = 2500.0f;
+            omCameraViewMove(&lbl_1_bss_8C8, 240, 3);
+            break;
+        case 950:
+            lbl_1_bss_8C8.center = (HuVecF) { 0.0f, 100.0f, 0.0f };
+            omCameraViewMove(&lbl_1_bss_8C8, 240, 3);
+            break;
+        case 1538:
+            lbl_1_bss_8C8.rot = (HuVecF) { -52.0f, -70.0f, 0.0f };
+            omCameraViewMove(&lbl_1_bss_8C8, 400, 3);
+            break;
+        case 2338:
+            lbl_1_bss_8C8.rot = (HuVecF) { -40.0f, 10.0f, 0.0f };
+            omCameraViewMove(&lbl_1_bss_8C8, 300, 3);
+            break;
+        case 2638:
+            lbl_1_bss_8C8.center = (HuVecF) { -496.5f, 300.0f, 112.5f };
+            lbl_1_bss_8C8.rot = (HuVecF) { -45.5f, -2.7f, 0.0f };
+            lbl_1_bss_8C8.zoom = 2545.5f;
+            omCameraViewMove(&lbl_1_bss_8C8, 200, 3);
+            break;
+        case 2938:
+            lbl_1_bss_8C8.center = (HuVecF) { 0.0f, 300.0f, 500.0f };
+            lbl_1_bss_8C8.rot = (HuVecF) { -30.0f, 0.0f, 0.0f };
+            omCameraViewMove(&lbl_1_bss_8C8, 200, 3);
+            break;
+        case 3100:
+            lbl_1_bss_8C8.center = (HuVecF) { 0.0f, 500.0f, -200.0f };
+            lbl_1_bss_8C8.rot = (HuVecF) { -30.0f, 0.0f, 0.0f };
+            lbl_1_bss_8C8.zoom = 2200.0f;
+            omCameraViewMove(&lbl_1_bss_8C8, 300, 3);
+            break;
+        case 3638:
+            lbl_1_bss_8C8.center = (HuVecF) { 635.0f, 200.0f, 17.5f };
+            lbl_1_bss_8C8.rot = (HuVecF) { -414.5f, -20.5f, 0.0f };
+            lbl_1_bss_8C8.zoom = 2772.0f;
+            omCameraViewMove(&lbl_1_bss_8C8, 400, 3);
+            break;
+        case 4638:
+            lbl_1_bss_8C8.center = (HuVecF) { 0.0f, 100.0f, 0.0f };
+            lbl_1_bss_8C8.rot = (HuVecF) { -40.0f, 0.0f, 0.0f };
+            lbl_1_bss_8C8.zoom = 3000.0f;
+            omCameraViewMove(&lbl_1_bss_8C8, 400, 3);
+            break;
+    }
+}
+
+void fn_1_2848(void)
+{
+    s32 i;
+    s32 j;
+    MGACTOR_PARAM param;
+    HuVecF otherPos;
+    HuVecF pos;
+    HuVecF dir;
+
+    param.height = 150.0f;
+    param.radius = 40.0f;
+    param.param = 0;
+    param.type = 0;
+    param.attr = 0;
+    param.narrowHook = NULL;
+    param.correctHookParam = 0;
+    param.correctHook = NULL;
+    for (i = 0; i < 4; i++) {
+        lbl_1_bss_C8[i].charNo = GwPlayerConf[i].charNo;
+        lbl_1_bss_C8[i].padNo = GwPlayerConf[i].padNo;
+        lbl_1_bss_18[i].comDif = GwPlayerConf[i].comDif;
+        lbl_1_bss_18[i].type = GwPlayerConf[i].type;
+        lbl_1_bss_18[i].unk08 = 0;
+        lbl_1_bss_18[i].unk0C = 0;
+        lbl_1_bss_18[i].unk10 = -1;
+        lbl_1_bss_18[i].unk14 = 0;
+        lbl_1_bss_C8[i].player = MgPlayerCreate(i, &param, 8, 1, 0x2F, NULL);
+        MgPlayerAttrSet(lbl_1_bss_C8[i].player, 1);
+        Hu3DModelObjPosGet(lbl_1_bss_85C[i][0], "fook00", &lbl_1_bss_C8[i].player->actor->pos);
+        lbl_1_bss_C8[i].player->actor->pos.y += 100.0f;
+        lbl_1_bss_C8[i].player->actor->rotY = 0.0f;
+        lbl_1_bss_C8[i].mdlId = lbl_1_bss_C8[i].player->actor->mdlId;
+        Hu3DModelCameraSet(lbl_1_bss_C8[i].mdlId, 1);
+        Hu3DModelShadowSet(lbl_1_bss_C8[i].mdlId);
+        Hu3DModelLayerSet(lbl_1_bss_C8[i].mdlId, 1);
+        CharEffectLayerSet(3);
+        for (j = 0; j < 7; j++) {
+            lbl_1_bss_C8[i].motId[j] = CharMotionCreate(lbl_1_bss_C8[i].charNo, lbl_1_data_28[j]);
+        }
+        CharMotionDataClose(lbl_1_bss_C8[i].charNo);
+        lbl_1_bss_C8[i].unk16 = 0;
+        lbl_1_bss_C8[i].unk1C = 0;
+        lbl_1_bss_C8[i].unk20 = 0;
+        lbl_1_bss_C8[i].unk5C = 0;
+        lbl_1_bss_C8[i].unk58 = Hu3DModelCreate(HuDataSelHeapReadNum(DATANUM(DATA_m664, 0x42), HU_MEMNUM_OVL, HEAP_DVD));
+        Hu3DModelCameraSet(lbl_1_bss_C8[i].unk58, 1);
+        Hu3DModelAttrSet(lbl_1_bss_C8[i].unk58, HU3D_ATTR_DISPOFF);
+        Hu3DModelScaleSet(lbl_1_bss_C8[i].unk58, 1.5f, 1.5f, 1.5f);
+        Hu3DModelLayerSet(lbl_1_bss_C8[i].unk58, 5);
+        lbl_1_bss_C8[i].unk5A = Hu3DJointMotion(lbl_1_bss_C8[i].unk58, HuDataSelHeapReadNum(DATANUM(DATA_m664, 0x43), HU_MEMNUM_OVL, HEAP_DVD));
+        MgPlayerVibrateCreate(lbl_1_bss_C8[i].player);
+    }
+    for (i = 0; i < 4; i++) {
+        pos = lbl_1_bss_C8[i].player->actor->pos;
+        otherPos = lbl_1_bss_C8[3 - i].player->actor->pos;
+        PSVECSubtract(&otherPos, &pos, &dir);
+        lbl_1_bss_C8[i].player->actor->rotY = 180.0 * (atan2(dir.x, dir.z) / M_PI);
+    }
+    MgActorExec();
+}
+
 /* @@PART2@@ */
 /* @@END@@ */
