@@ -7,7 +7,7 @@ extern const VoidFunc _ctors[];
 extern const VoidFunc _dtors[];
 
 /* .bss is laid out in reverse definition order */
-u8 lbl_1_bss_A1B8[0x50];
+M614_MARK lbl_1_bss_A1B8[5];
 s32 lbl_1_bss_A1A4[5];
 u8 lbl_1_bss_A104[0xA0];
 s32 lbl_1_bss_A100;
@@ -86,6 +86,8 @@ void fn_1_2DC(s32 *x, s32 *y, float max)
     }
 }
 
+const s32 lbl_1_rodata_30[4] = { 1, 2, 4, 8 };
+
 int _prolog(void)
 {
     const VoidFunc *ctors = _ctors;
@@ -125,10 +127,10 @@ void fn_1_5CC(void)
         }
         CenterM[i].x += 5.0 * (((HuPadBtn[0] & PAD_BUTTON_RIGHT) != 0) - ((HuPadBtn[0] & PAD_BUTTON_LEFT) != 0));
         zoomDown = 0;
-        if ((HuPadBtn[0] & PAD_BUTTON_X) && CZoomM[i] > 25.0f) {
+        if ((HuPadBtn[0] & PAD_BUTTON_Y) && CZoomM[i] > 25.0f) {
             zoomDown = 1;
         }
-        CZoomM[i] += 25.0 * (((HuPadBtn[0] & PAD_BUTTON_Y) != 0) - zoomDown);
+        CZoomM[i] += 25.0 * (((HuPadBtn[0] & PAD_BUTTON_X) != 0) - zoomDown);
         CZoomM[i] = (CZoomM[i] <= 0.0f) ? 25.0f : CZoomM[i];
         CRotM[i].x += lbl_1_bss_20;
         CRotM[i].y += lbl_1_bss_24;
@@ -191,16 +193,12 @@ void fn_1_F78(MGPLAYER *player)
 
 float fn_1_FE4(float a, float b, float max, float min)
 {
-    s32 cross;
     s32 dir;
     float d;
-    float step;
 
-    cross = (a >= 0.0f && b < 0.0f) || (a < 0.0f && b >= 0.0f);
-    dir = ((a < 0.0f) ? -1 : 1) * (cross ? -1 : 1);
+    dir = ((a < 0.0f) ? -1 : 1) * (((a >= 0.0f && b < 0.0f) || (a < 0.0f && b >= 0.0f)) ? -1 : 1);
     d = dir * (b - a);
-    step = (d < -min) ? -min : ((d < 0.0f) ? d : ((d > max) ? max : d));
-    return a + dir * step;
+    return a + dir * ((d < -min) ? -min : ((d < 0.0f) ? d : ((d > max) ? max : d)));
 }
 
 void fn_1_11AC(OMOBJ *obj)
@@ -218,6 +216,104 @@ float fn_1_53DC(float t, float accel, float flat, float decel)
 
 void fn_1_55A0(OMOBJ *obj)
 {
+    M614_WORK *work[4];
+    s32 i;
+    s32 j;
+    s32 col;
+    s32 row;
+    s32 mdlNo;
+    s32 inc;
+    s32 ofsX;
+    s32 ofsY;
+    float t;
+    float s;
+    float r;
+    float r2;
+    float w;
+    float wSub;
+    float h;
+    float hSub;
+    float u;
+    float dx;
+    float dz;
+    float tpLvl;
+    float len;
+    float dot;
+
+    for (i = 0; i < 4; i++) {
+        work[i] = lbl_1_bss_A0EC[i]->data;
+    }
+    lbl_1_bss_A0E4 = MgSeqModeGet();
+    lbl_1_bss_0[0] = MgSeqFrameNoGet();
+    lbl_1_data_C++;
+    lbl_1_data_C %= 0xF0000000;
+    lbl_1_bss_10 += (lbl_1_bss_10 < 65535);
+    for (i = 0; i < 4; i++) {
+        if (lbl_1_data_4 == -1 || lbl_1_data_4 == 5 || lbl_1_bss_14 == 0) {
+            CenterM[i].x = work[i]->pos.x;
+            CenterM[i].z = work[i]->pos.z;
+            CRotM[i].y = 180.0f + work[i]->rot.y;
+        }
+    }
+    if (lbl_1_bss_10 < 180) {
+        CRotM[0].x = (lbl_1_bss_10 < 120) ? (-50.0f + (lbl_1_bss_10 * 15) / 120.0f) : -35.0f;
+        CRotM[0].y = work[0]->rot.y;
+    } else if (lbl_1_bss_10 >= 180 && lbl_1_bss_10 <= 270) {
+        t = lbl_1_bss_10 - 180;
+        s = fn_1_53DC(t, 1.0f, 89.0f, 0.0f);
+        r = 1.0f - s;
+        CRotM[0].x = -35.0f * r + -19.0f * s;
+        CRotM[0].y = work[0]->rot.y + 180.0f * s;
+        CZoomM[0] = 750.0f * r + 1000.0f * s;
+        CenterM[0].y = 230.0f * r + 380.0f * s;
+    }
+    if (lbl_1_bss_10 > 210 && lbl_1_bss_10 <= 270) {
+        ofsX = 16;
+        ofsY = 40;
+        u = (lbl_1_bss_10 - 210) / 60.0f;
+        r2 = 1.0f - u;
+        w = 640.0f * r2 + u * (ofsX + 320);
+        wSub = u * (ofsX + 320);
+        h = 480.0f * r2 + u * (ofsY + 240);
+        hSub = u * (ofsY + 240);
+        for (i = 0; i < 4; i++) {
+            col = i % 2;
+            row = i / 2;
+            Hu3DCameraPerspectiveSet(lbl_1_rodata_30[i], 45.0f, 20.0f, 25000.0f, 1.2f * (w / h) / 1.3333334f);
+            Hu3DCameraViewportSet(lbl_1_rodata_30[i], (col == 0) ? 0.0f : 640.0f - wSub, (row == 0) ? 0.0f : 480.0f - hSub, (col == 0) ? w : wSub, (row == 0) ? h : hSub, 0.0f, 1.0f);
+            Hu3DCameraScissorSet(lbl_1_rodata_30[i], 2.0f + ((col == 0) ? 0.0f : 640.0f - 320.0f * u), 2.0f + ((row == 0) ? 0.0f : 480.0f - 240.0f * u), ((col == 0) ? 640.0f - 320.0f * u : 320.0f * u) - 4.0f, ((row == 0) ? 480.0f - 240.0f * u : 240.0f * u) - 4.0f);
+        }
+    }
+    if (lbl_1_bss_14 == 0) {
+        for (i = 0; i < 5; i++) {
+            lbl_1_bss_A1B8[i].time += (lbl_1_bss_A1B8[i].time > 0 && lbl_1_bss_A1B8[i].time < 65535);
+            for (j = 0; j < 4; j++) {
+                tpLvl = 1.0f;
+                mdlNo = i + 11 + j * 5;
+                if (lbl_1_bss_A1B8[i].time >= 60) {
+                    Hu3DModelAttrSet(obj->mdlId[mdlNo], HU3D_ATTR_DISPOFF);
+                }
+                if (lbl_1_bss_A1B8[i].time >= 0) {
+                    dz = lbl_1_bss_A1B8[i].z - work[j]->pos.z;
+                    dx = lbl_1_bss_A1B8[i].x - work[j]->pos.x;
+                    len = fn_1_0(dx, dz);
+                    len = (len == 0.0f) ? 1.0f : len;
+                    dot = (lbl_1_bss_A1B8[i].x - work[j]->pos.x) / len * sin(M_PI * work[j]->rot.y / 180.0) + (lbl_1_bss_A1B8[i].z - work[j]->pos.z) / len * cos(M_PI * work[j]->rot.y / 180.0);
+                    if (dot < -0.25f) {
+                        tpLvl *= (dot < -1.0f) ? 0.5f : 1.0f - 0.6f * (-dot - 0.25f) / 0.75f;
+                    }
+                    if (lbl_1_bss_A1B8[i].time >= 30) {
+                        Hu3DModelAttrReset(obj->mdlId[mdlNo], HU3D_ATTR_ZWRITE_OFF);
+                        Hu3DModelLayerSet(obj->mdlId[mdlNo], 4);
+                        tpLvl *= 1.0f - (lbl_1_bss_A1B8[i].time - 30) / 30.0f;
+                    } else if (lbl_1_bss_A1B8[i].time >= 1) {
+                        Hu3DModelAttrReset(obj->mdlId[mdlNo], HU3D_MOTATTR | HU3D_ATTR_ZWRITE_OFF);
+                    }
+                    Hu3DModelTPLvlSet(obj->mdlId[mdlNo], tpLvl);
+                }
+            }
+        }
+    }
 }
 
 /* @@PART2@@ */
