@@ -54,20 +54,18 @@ typedef struct M664Player_s {
     s32 unk5C; /* 0x5C */
 } M664_PLAYER;
 
-/* lbl_1_bss_248 (size 0xD8) */
+/* lbl_1_bss_248 (2 x 3 of size 0x48) */
 typedef struct M664Obj248_s {
     s16 unk00; /* 0x00 */
-    s32 unk04; /* 0x04 */
-    HuVecF unk08; /* 0x08 */
-    HuVecF unk14; /* 0x14 */
-    HuVecF unk20; /* 0x20 */
-    u8 unk2C[0xC]; /* 0x2C */
+    HuVecF pos; /* 0x04 */
+    HuVecF unk10; /* 0x10 */
+    HuVecF unk1C; /* 0x1C */
+    u8 unk28[0x10]; /* 0x28 */
     s32 unk38; /* 0x38 */
     s32 unk3C; /* 0x3C */
     s32 unk40; /* 0x40 */
     s16 unk44; /* 0x44 */
     s16 unk46; /* 0x46 */
-    u8 unk48[0x90]; /* 0x48 */
 } M664_OBJ248;
 
 /* lbl_1_bss_41C (size 0x38) */

@@ -68,7 +68,7 @@ HuVecF lbl_1_bss_40C;
 float lbl_1_bss_404[2];
 s32 lbl_1_bss_3FC[2];
 s32 lbl_1_bss_3F8;
-M664_OBJ248 lbl_1_bss_248[2];
+M664_OBJ248 lbl_1_bss_248[2][3];
 M664_PLAYER lbl_1_bss_C8[4];
 M664_COM lbl_1_bss_18[4];
 s32 lbl_1_bss_10[2];
@@ -769,6 +769,82 @@ void fn_1_2E08(void)
                     break;
             }
             lbl_1_bss_C8[i].unk24++;
+        }
+    }
+}
+
+void fn_1_3868(s32 playerNo)
+{
+    s32 i;
+    s32 j;
+    float dist;
+    HuVecF pos;
+    HuVecF objPos;
+    HuVecF dir;
+    HuVec2f ofs;
+
+    pos = lbl_1_bss_C8[playerNo].player->actor->pos;
+    pos.y += 75.0f;
+    if (lbl_1_bss_8C0 > 2500) {
+        for (i = 0; i < 2; i++) {
+            for (j = 0; j < 3; j++) {
+                if (lbl_1_bss_248[i][j].unk38 == 2) {
+                    objPos = lbl_1_bss_248[i][j].pos;
+                    PSVECSubtract(&objPos, &pos, &dir);
+                    dist = PSVECMag(&dir);
+                    if (dist < 88.0f && lbl_1_bss_C8[playerNo].unk1C == 0) {
+                        lbl_1_bss_C8[playerNo].unk1C = -1;
+                        lbl_1_bss_C8[playerNo].unk24 = 0;
+                        lbl_1_bss_248[i][j].unk40 = 2;
+                        ofs.x = frandmod(150) + 3000;
+                        ofs.y = frandmod(600);
+                        if (frandmod(2)) {
+                            ofs.y *= -1.0f;
+                        }
+                        lbl_1_bss_C8[playerNo].unk38.y = 0.0f;
+                        if (lbl_1_bss_464 == 0) {
+                            lbl_1_bss_C8[playerNo].unk38.x = pos.x + ofs.x;
+                            lbl_1_bss_C8[playerNo].unk38.z = pos.z + ofs.y;
+                        } else if (lbl_1_bss_464 == 1) {
+                            lbl_1_bss_C8[playerNo].unk38.x = pos.x + ofs.y;
+                            lbl_1_bss_C8[playerNo].unk38.z = pos.z + ofs.x;
+                        } else {
+                            lbl_1_bss_C8[playerNo].unk38.x = pos.x - ofs.x;
+                            lbl_1_bss_C8[playerNo].unk38.z = pos.z + ofs.y;
+                        }
+                        MgPlayerDespawn(lbl_1_bss_C8[playerNo].player);
+                        Hu3DModelAttrReset(lbl_1_bss_C8[playerNo].mdlId, HU3D_ATTR_DISPOFF);
+                        omVibrate(playerNo, 20, 20, 0);
+                        if (MgSeqModeGet() == 5) {
+                            lbl_1_bss_C8[playerNo].unk20 = lbl_1_bss_8BC;
+                            lbl_1_bss_8BC--;
+                        }
+                    }
+                }
+            }
+        }
+    } else if (lbl_1_bss_8C0 > 1700) {
+        for (i = 0; i < 5; i++) {
+            for (j = 0; j < 4; j++) {
+                if (lbl_1_bss_6F4[i][j] == 0) {
+                    Hu3DModelObjPosGet(lbl_1_bss_844[i], (j == 0) ? "nuts_hook0" : (j == 1) ? "nuts_hook1" : (j == 2) ? "nuts_hook2" : "nuts_hook3", &objPos);
+                    objPos.y -= lbl_1_bss_6A4[i][j];
+                    PSVECSubtract(&objPos, &pos, &dir);
+                    dist = PSVECMag(&dir);
+                    if (dist < 84.0f) {
+                        if (lbl_1_bss_C8[playerNo].unk1C == 0) {
+                            if (lbl_1_bss_C8[playerNo].player->stunType == 0) {
+                                lbl_1_bss_C8[playerNo].unk1C = 2;
+                                lbl_1_bss_C8[playerNo].unk24 = 0;
+                                lbl_1_bss_C8[playerNo].unk18 = lbl_1_bss_C8[playerNo].player->omObj->mtnId[0];
+                                lbl_1_bss_C8[playerNo].player->omObj->mtnId[0] = lbl_1_bss_C8[playerNo].motId[1];
+                            }
+                            omVibrate(playerNo, 20, 7, 3);
+                        }
+                        lbl_1_bss_6F4[i][j] = 1;
+                    }
+                }
+            }
         }
     }
 }
