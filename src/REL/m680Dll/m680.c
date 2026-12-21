@@ -76,7 +76,6 @@ s32 lbl_1_data_46C[15] = {
     DATANUM(DATA_m680, 0x28), DATANUM(DATA_m680, 0x29), DATANUM(DATA_m680, 0x2A),
 };
 
-char lbl_1_data_4A8[] = "hook_futa";
 
 #define M680_MODEL_GET(work, no, mdlId)                                                                                \
     if ((work)->mdlId[no] < 0) {                                                                                       \
@@ -361,7 +360,7 @@ void fn_1_42C(s16 mode, s16 frameNo)
             player = work->nodeHead->player;
             if (Hu3DMotionEndCheck(player->mdlId)) {
                 Hu3DModelHookObjReset(player->mdlId, CharModelItemHookGet(player->charNo, 4, 0));
-                Hu3DModelHookSet(work->npcCur->hookMdlId, lbl_1_data_4A8, work->npcCur->lidMdlId);
+                Hu3DModelHookSet(work->npcCur->hookMdlId, "hook_futa", work->npcCur->lidMdlId);
                 Hu3DModelAttrSet(work->npcCur->lidMdlId, HU3D_ATTR_DISPOFF);
                 if (work->npcCur->unk7D4 == 0) {
                     work->unk5E80 = 0;
@@ -1105,6 +1104,60 @@ void fn_1_1EEC(M680_WORK *work)
 
 void fn_1_33D0(M680_WORK *work)
 {
+    s32 i;
+    HU3D_MODELID mdlId;
+    s32 j;
+    HU3D_MOTIONID motId;
+    s16 motNo[8] = { 0, 1, 2, 3, 4, 5, 6, 7 };
+
+    work->unk5E76 = 10;
+    work->unk5E78 = 0;
+    for (i = 0; i < 10; i++) {
+        work->npc[i].pos.x = 0.0f;
+        work->npc[i].pos.y = 0.0f;
+        work->npc[i].pos.z = 0.0f;
+        work->npc[i].rot.x = 0.0f;
+        work->npc[i].rot.y = 0.0f;
+        work->npc[i].rot.z = 0.0f;
+        work->npc[i].rotY = 0.0f;
+        M680_MODEL_GET(work, i + 43, mdlId);
+        for (j = 0; j < 8; j++) {
+            if (work->motId[motNo[j]] < 0) {
+                motId = work->motId[motNo[j]] = Hu3DJointMotion(mdlId, HuDataSelHeapReadNum(lbl_1_data_46C[motNo[j]], HU_MEMNUM_OVL, HEAP_MODEL));
+            }
+            else {
+                motId = work->motId[motNo[j]];
+            }
+            work->npc[i].motId[j] = motId;
+        }
+        Hu3DMotionSet(mdlId, work->npc[i].motId[0]);
+        work->npc[i].mdlId = mdlId;
+        Hu3DModelAttrReset(mdlId, HU3D_MOTATTR_PAUSE);
+        Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
+        Hu3DModelLayerSet(mdlId, 3);
+        Hu3DModelPosSetV(mdlId, &work->npc[i].pos);
+        Hu3DModelRotSetV(mdlId, &work->npc[i].rot);
+        Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+        Hu3DModelShadowSet(mdlId);
+        fn_1_395C(&work->npc[i]);
+        M680_MODEL_GET(work, i + 24, mdlId);
+        work->npc[i].hookMdlId = mdlId;
+        Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
+        Hu3DModelLayerSet(mdlId, 3);
+        Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
+        Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+        Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+        Hu3DModelHookSet(work->npc[i].mdlId, "itemhook_R", mdlId);
+        M680_MODEL_GET(work, i + 14, mdlId);
+        work->npc[i].lidMdlId = mdlId;
+        Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
+        Hu3DModelLayerSet(mdlId, 3);
+        Hu3DModelPosSet(mdlId, 0.0f, 800.0f, 0.0f);
+        Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+        Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+        Hu3DModelHookSet(work->npc[i].hookMdlId, "hook_futa", mdlId);
+    }
+    fn_1_73EC(work);
 }
 
 void fn_1_390C(M680_WORK *work)

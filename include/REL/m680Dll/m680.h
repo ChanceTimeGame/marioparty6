@@ -58,7 +58,7 @@ typedef struct M680Npc_s {
     struct M680Npc_s *left; /* 0x008 */
     struct M680Npc_s *right; /* 0x00C */
     HuVecF pos; /* 0x010 */
-    HuVecF unk1C; /* 0x01C */
+    HuVecF rot; /* 0x01C */
     HuVecF moveStart; /* 0x028 */
     HuVecF moveEnd; /* 0x034 */
     s32 x; /* 0x040 */
