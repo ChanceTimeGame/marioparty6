@@ -85,7 +85,7 @@ typedef struct M664Obj41C_s {
     float unk34; /* 0x34 */
 } M664_OBJ41C;
 
-void fn_1_A0(void);
+void ObjectSetup(void);
 void fn_1_D8(s16 mode, s16 frameNo);
 void fn_1_27C(s16 mode, s16 frameNo);
 void fn_1_29C(s16 mode, s16 frameNo);

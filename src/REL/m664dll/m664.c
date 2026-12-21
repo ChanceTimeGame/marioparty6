@@ -105,7 +105,7 @@ int _prolog(void)
         (**ctors)();
         ctors++;
     }
-    fn_1_A0();
+    ObjectSetup();
     return 0;
 }
 
@@ -118,7 +118,7 @@ void _epilog(void)
     }
 }
 
-void fn_1_A0(void)
+void ObjectSetup(void)
 {
     lbl_1_bss_4 = MgActorObjectSetup();
     MgSeqCreate(&lbl_1_data_0);
