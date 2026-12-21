@@ -1,0 +1,165 @@
+#ifndef _REL_M647DLL_M647_H
+#define _REL_M647DLL_M647_H
+
+#include "game/audio.h"
+#include "game/charman.h"
+#include "game/data.h"
+#include "game/flag.h"
+#include "game/frand.h"
+#include "game/gamemes.h"
+#include "game/gamework.h"
+#include "game/hsfex.h"
+#include "game/hu3d.h"
+#include "game/memory.h"
+#include "game/mgscore.h"
+#include "game/mgtimer.h"
+#include "game/object.h"
+#include "game/pad.h"
+#include "game/process.h"
+#include "game/seqman.h"
+#include "game/sprite.h"
+#include "game/wipe.h"
+#include "dolphin.h"
+
+#include "datadir_enum.h"
+
+typedef void (*M647_PLAYERFUNC)(s16 playerNo);
+
+/* Game state (size 0x34) */
+typedef struct M647Game_s {
+    s16 unk0; /* 0x00 */
+    s16 unk2; /* 0x02 */
+    s16 unk4; /* 0x04 */
+    s16 unk6; /* 0x06 */
+    s16 unk8; /* 0x08 */
+    s16 unkA; /* 0x0A */
+    s16 unkC; /* 0x0C */
+    s16 unkE; /* 0x0E */
+    s16 unk10[4]; /* 0x10 */
+    s16 unk18; /* 0x18 */
+    s16 unk1A; /* 0x1A */
+    s16 unk1C; /* 0x1C */
+    s16 unk1E; /* 0x1E */
+    s16 unk20; /* 0x20 */
+    s16 unk22; /* 0x22 */
+    s16 unk24; /* 0x24 */
+    s16 unk26; /* 0x26 */
+    s16 unk28; /* 0x28 */
+    s16 unk2A; /* 0x2A */
+    s32 unk2C; /* 0x2C */
+    s32 unk30; /* 0x30 */
+} M647_GAME;
+
+/* Camera move (size 0x20) */
+typedef struct M647Camera_s {
+    OM_CAMERA_VIEW view; /* 0x00 */
+    s16 unk1C; /* 0x1C */
+    s16 unk1E; /* 0x1E */
+} M647_CAMERA;
+
+/* Player (size 0x48) */
+typedef struct M647Player_s {
+    u8 unk0[0x1C]; /* 0x00 */
+    s16 unk1C; /* 0x1C */
+    s16 unk1E; /* 0x1E */
+    u8 unk20[0x14]; /* 0x20 */
+    M647_PLAYERFUNC unk34; /* 0x34 */
+    s16 unk38; /* 0x38 */
+    s16 unk3A; /* 0x3A */
+    u8 unk3C[0xC]; /* 0x3C */
+} M647_PLAYER;
+
+extern OMOBJ *lbl_1_bss_0;
+extern OMOBJMAN *lbl_1_bss_4;
+extern ANIMDATA *lbl_1_bss_8;
+extern float lbl_1_bss_C;
+extern s32 lbl_1_bss_10;
+extern s16 lbl_1_bss_14[2];
+extern s16 lbl_1_bss_18;
+extern s16 lbl_1_bss_1A[4];
+extern s16 lbl_1_bss_22[5];
+extern float lbl_1_bss_2C[2];
+extern M647_CAMERA lbl_1_bss_34;
+extern M647_PLAYER lbl_1_bss_54[4];
+extern M647_GAME lbl_1_bss_174;
+extern s16 lbl_1_data_1E4[24][4];
+
+void ObjectSetup(void);
+void fn_1_F0(s16 mode, s16 frameNo);
+void fn_1_170(s16 mode, s16 frameNo);
+void fn_1_19C(s16 mode, s16 frameNo);
+void fn_1_1C0(s16 mode, s16 frameNo);
+void fn_1_218(s16 mode, s16 frameNo);
+void fn_1_2EC(s16 mode, s16 frameNo);
+void fn_1_368(s16 mode, s16 frameNo);
+void fn_1_3EC(s16 mode, s16 frameNo);
+void fn_1_420(s16 mode, s16 frameNo);
+void fn_1_440(s16 frameNo);
+void fn_1_73C(void);
+void fn_1_A74(OMOBJ *obj);
+void fn_1_A94(void);
+void fn_1_B04(void);
+void fn_1_B50(void);
+void fn_1_C4C(void);
+void fn_1_DA8(void);
+void fn_1_1018(OMOBJMAN *objman);
+float fn_1_12D8(void);
+void fn_1_14B0(void);
+void fn_1_15A4(s16 layerNo);
+void fn_1_15F4(void);
+void fn_1_17C4(s16 layerNo);
+void fn_1_1814(void);
+void fn_1_185C(void);
+void fn_1_1908(void);
+void fn_1_1978(float x);
+void fn_1_1C04(float x);
+void fn_1_1C9C(void);
+void fn_1_1EB8(void);
+void fn_1_1FAC(void);
+void fn_1_2094(void);
+void fn_1_28C8(void);
+s16 fn_1_2B30(s16 playerNo);
+s16 fn_1_2B4C(s16 playerNo);
+s16 fn_1_2B68(s16 playerNo);
+void fn_1_2B84(s16 playerNo);
+void fn_1_2C2C(void);
+void fn_1_2CD0(void);
+void fn_1_32F4(void);
+void fn_1_341C(s16 playerNo);
+s16 fn_1_3468(s16 playerNo);
+s16 fn_1_3484(s16 playerNo);
+void fn_1_34A0(void);
+void fn_1_353C(void);
+void fn_1_366C(void);
+void fn_1_370C(void);
+void fn_1_37C4(void);
+void fn_1_381C(void);
+void fn_1_3A44(void);
+void fn_1_3AB4(void);
+void fn_1_3B54(void);
+void fn_1_4204(void);
+void fn_1_5430(void);
+void fn_1_57C0(void);
+
+/* Part 2 */
+void fn_1_62FC(s16 arg0);
+void fn_1_6414(void);
+void fn_1_64C4(void);
+void fn_1_66BC(void);
+void fn_1_6A2C(void);
+void fn_1_7230(s16 playerNo);
+void fn_1_7D68(s16 playerNo);
+void fn_1_8A40(s16 playerNo);
+void fn_1_98CC(s16 playerNo);
+void fn_1_A534(void);
+s16 fn_1_A740(void);
+float fn_1_A790(void);
+float fn_1_A854(void);
+void fn_1_A8C4(void);
+void fn_1_AA64(void);
+void fn_1_AF18(s32 arg0);
+void fn_1_B108(void);
+void fn_1_B234(void);
+void fn_1_B38C(HuVecF *pos, s32 arg1);
+
+#endif
