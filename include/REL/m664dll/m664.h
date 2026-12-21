@@ -44,9 +44,7 @@ typedef struct M664Player_s {
     s32 unk20; /* 0x20 */
     s32 unk24; /* 0x24 */
     s32 unk28; /* 0x28 */
-    s32 unk2C; /* 0x2C */
-    float unk30; /* 0x30 */
-    float unk34; /* 0x34 */
+    HuVecF unk2C; /* 0x2C */
     HuVecF unk38; /* 0x38 */
     HuVecF unk44; /* 0x44 */
     float unk50; /* 0x50 */
@@ -109,7 +107,7 @@ void fn_1_20B0(void);
 void fn_1_2188(void);
 void fn_1_2848(void);
 void fn_1_2E08(void);
-void fn_1_3868(void);
+void fn_1_3868(s32 playerNo);
 void fn_1_3E74(void);
 void fn_1_4060(void);
 s32 fn_1_420C(s16 *mdlId);
