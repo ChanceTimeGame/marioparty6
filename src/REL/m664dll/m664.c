@@ -979,5 +979,68 @@ void fn_1_476C(void)
     Hu3DModelPosSetV(lbl_1_bss_86C, &lbl_1_bss_40C);
 }
 
+HuVecF lbl_1_data_80 = { -6000.0f, 0.0f, 22397.1191f };
+
+s32 fn_1_4848(s16 *mdlId)
+{
+    s32 i;
+    s32 num;
+    HuVecF pos;
+    HuVecF rot;
+
+    num = 0;
+    for (i = 0; i < 4; i++) {
+        lbl_1_bss_85C[i][0] = Hu3DModelCreateData(DATANUM(DATA_m664, 0x16));
+        Hu3DModelCameraSet(lbl_1_bss_85C[i][0], 1);
+        pos = lbl_1_bss_40C;
+        PSVECAdd(&pos, &lbl_1_data_80, &pos);
+        Hu3DModelPosSetV(lbl_1_bss_85C[i][0], &pos);
+        rot.x = rot.z = 0.0f;
+        rot.y = (i == 0) ? 0.0f : (i == 1) ? -90.0f : (i == 2) ? 90.0f : 180.0f;
+        Hu3DModelRotSetV(lbl_1_bss_85C[i][0], &rot);
+        Hu3DModelScaleSet(lbl_1_bss_85C[i][0], 10.0f, 10.0f, 10.0f);
+        Hu3DMotionSpeedSet(lbl_1_bss_85C[i][0], 0.0f);
+        Hu3DMotionCalc(lbl_1_bss_85C[i][0]);
+        lbl_1_bss_85C[i][1] = Hu3DModelCreateData(DATANUM(DATA_m664, 0x17));
+        Hu3DModelObjPosGet(lbl_1_bss_85C[i][0], "fook00", &pos);
+        Hu3DModelPosSetV(lbl_1_bss_85C[i][1], &pos);
+        *mdlId = lbl_1_bss_85C[i][1];
+        mdlId++;
+        num++;
+    }
+    lbl_1_bss_85A = Hu3DModelCreateData(DATANUM(DATA_m664, 0x18));
+    Hu3DModelCameraSet(lbl_1_bss_85A, 1);
+    pos = lbl_1_bss_40C;
+    PSVECAdd(&pos, &lbl_1_data_80, &pos);
+    Hu3DModelPosSetV(lbl_1_bss_85A, &pos);
+    Hu3DModelScaleSet(lbl_1_bss_85A, 10.0f, 10.0f, 10.0f);
+    lbl_1_bss_858 = Hu3DModelCreateData(DATA_m664 + ((lbl_1_bss_8E4 == 0) ? 25 : 26));
+    Hu3DModelCameraSet(lbl_1_bss_858, 1);
+    Hu3DModelPosSet(lbl_1_bss_858, 0.0f, 0.0f, 0.0f);
+    Hu3DModelScaleSet(lbl_1_bss_858, 10.0f, 10.0f, 10.0f);
+    Hu3DModelAttrSet(lbl_1_bss_858, HU3D_ATTR_DISPOFF);
+    Hu3DModelShadowMapSet(lbl_1_bss_858);
+    Hu3DModelAttrSet(lbl_1_bss_858, HU3D_MOTATTR_LOOP);
+    Hu3DMotionSpeedSet(lbl_1_bss_858, 0.2f);
+    return num;
+}
+
+void fn_1_4CC8(void)
+{
+    s32 i;
+    HuVecF pos;
+
+    for (i = 0; i < 4; i++) {
+        pos = lbl_1_bss_40C;
+        PSVECAdd(&pos, &lbl_1_data_80, &pos);
+        Hu3DModelPosSetV(lbl_1_bss_85C[i][0], &pos);
+        Hu3DModelObjPosGet(lbl_1_bss_85C[i][0], "fook00", &pos);
+        Hu3DModelPosSetV(lbl_1_bss_85C[i][1], &pos);
+    }
+    pos = lbl_1_bss_40C;
+    PSVECAdd(&pos, &lbl_1_data_80, &pos);
+    Hu3DModelPosSetV(lbl_1_bss_85A, &pos);
+}
+
 /* @@PART2@@ */
 /* @@END@@ */
