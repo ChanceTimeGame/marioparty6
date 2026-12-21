@@ -1042,5 +1042,91 @@ void fn_1_4CC8(void)
     Hu3DModelPosSetV(lbl_1_bss_85A, &pos);
 }
 
+void fn_1_4DD8(void)
+{
+    s32 i;
+    Mtx mtx;
+    HuVecF pos;
+    HuVecF rot;
+
+    for (i = 0; i < 16; i++) {
+        if (i < 2) {
+            lbl_1_bss_874[i] = Hu3DModelCreateData(DATA_m664 + 13 + i);
+            Hu3DModelPosSetV(lbl_1_bss_874[i], &lbl_1_bss_40C);
+        } else {
+            lbl_1_bss_874[i] = Hu3DModelCreateData(DATANUM(DATA_m664, 0xF));
+            Hu3DModelObjMtxGet(lbl_1_bss_874[1], (i == 2) ? "drfook00" : (i == 3) ? "drfook01" : (i == 4) ? "drfook02" : (i == 5) ? "drfook03" : (i == 6) ? "drfook04" : (i == 7) ? "drfook05" : (i == 8) ? "drfook06" : (i == 9) ? "drfook07" : (i == 10) ? "drfook08" : (i == 11) ? "drfook09" : (i == 12) ? "drfook10" : (i == 13) ? "drfook11" : (i == 14) ? "drfook12" : "drfook13", mtx);
+            Hu3DMtxTransGet(mtx, &pos);
+            Hu3DMtxRotGet(mtx, &rot);
+            rot.y += 180.0f;
+            Hu3DModelPosSetV(lbl_1_bss_874[i], &pos);
+            Hu3DModelRotSetV(lbl_1_bss_874[i], &rot);
+        }
+        Hu3DModelCameraSet(lbl_1_bss_874[i], 1);
+        Hu3DMotionSpeedSet(lbl_1_bss_874[i], 0.0f);
+        Hu3DMotionCalc(lbl_1_bss_874[i]);
+        Hu3DModelScaleSet(lbl_1_bss_874[i], 10.0f, 10.0f, 10.0f);
+        Hu3DModelLayerSet(lbl_1_bss_874[i], 4);
+    }
+}
+
+void fn_1_5108(void)
+{
+    s32 i;
+    HuVecF pos;
+
+    for (i = 0; i < 16; i++) {
+        if (i < 2) {
+            Hu3DModelPosSetV(lbl_1_bss_874[i], &lbl_1_bss_40C);
+        } else {
+            Hu3DModelObjPosGet(lbl_1_bss_874[1], (i == 2) ? "drfook00" : (i == 3) ? "drfook01" : (i == 4) ? "drfook02" : (i == 5) ? "drfook03" : (i == 6) ? "drfook04" : (i == 7) ? "drfook05" : (i == 8) ? "drfook06" : (i == 9) ? "drfook07" : (i == 10) ? "drfook08" : (i == 11) ? "drfook09" : (i == 12) ? "drfook10" : (i == 13) ? "drfook11" : (i == 14) ? "drfook12" : "drfook13", &pos);
+            Hu3DModelPosSetV(lbl_1_bss_874[i], &pos);
+        }
+    }
+    switch (lbl_1_bss_8C0) {
+        case 288:
+            Hu3DMotionSpeedSet(lbl_1_bss_874[0], 0.04f);
+            break;
+        case 585:
+            i = frandmod(2);
+            Hu3DMotionSpeedSet(i ? lbl_1_bss_874[2] : lbl_1_bss_874[9], 0.6f);
+            fn_1_B910(0x850, lbl_1_bss_874[(i == 0) ? 2 : 9], 1);
+            break;
+        case 630:
+            i = frandmod(2);
+            Hu3DMotionSpeedSet(i ? lbl_1_bss_874[3] : lbl_1_bss_874[10], 0.6f);
+            fn_1_B910(0x850, lbl_1_bss_874[(i == 0) ? 3 : 10], 1);
+            break;
+        case 670:
+            i = frandmod(2);
+            Hu3DMotionSpeedSet(i ? lbl_1_bss_874[4] : lbl_1_bss_874[11], 0.6f);
+            fn_1_B910(0x850, lbl_1_bss_874[(i == 0) ? 4 : 11], 1);
+            break;
+        case 720:
+            i = frandmod(2);
+            Hu3DMotionSpeedSet(i ? lbl_1_bss_874[5] : lbl_1_bss_874[12], 0.6f);
+            fn_1_B910(0x850, lbl_1_bss_874[(i == 0) ? 5 : 12], 1);
+            break;
+        case 765:
+            i = frandmod(2);
+            Hu3DMotionSpeedSet(i ? lbl_1_bss_874[6] : lbl_1_bss_874[13], 0.6f);
+            fn_1_B910(0x850, lbl_1_bss_874[(i == 0) ? 6 : 13], 1);
+            break;
+        case 830:
+            i = frandmod(2);
+            Hu3DMotionSpeedSet(i ? lbl_1_bss_874[7] : lbl_1_bss_874[14], 0.6f);
+            fn_1_B910(0x850, lbl_1_bss_874[(i == 0) ? 7 : 14], 1);
+            break;
+        case 890:
+            i = frandmod(2);
+            Hu3DMotionSpeedSet(i ? lbl_1_bss_874[8] : lbl_1_bss_874[15], 0.6f);
+            fn_1_B910(0x850, lbl_1_bss_874[(i == 0) ? 8 : 15], 1);
+            break;
+    }
+    if (lbl_1_bss_8C0 == 315) {
+        HuAudFXPlay(0x857);
+    }
+}
+
 /* @@PART2@@ */
 /* @@END@@ */

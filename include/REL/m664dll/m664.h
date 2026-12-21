@@ -8,6 +8,7 @@
 #include "game/frand.h"
 #include "game/gamework.h"
 #include "game/hu3d.h"
+#include "game/hsfex.h"
 #include "game/memory.h"
 #include "game/object.h"
 #include "game/pad.h"
