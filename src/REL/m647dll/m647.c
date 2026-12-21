@@ -1035,7 +1035,118 @@ s16 fn_1_3AB4(s16 start, s16 dir)
     return -1;
 }
 
+void fn_1_3B54(M647_PLAYER *player, HuVecF *pos)
+{
+    float target;
+    s16 lane;
+    s16 delayTbl[4] = { 45, 40, 40, 40 };
+    s16 rnd;
+
+    if (player->comDif == -1) {
+        if (pos->x == player->unk24 && lbl_1_bss_14[0] == 0) {
+            if (player->unk20 == 0 && pos->x == lbl_1_data_150[player->unk38]) {
+                fn_1_6484(player->unk38);
+            }
+            if (player->unk20 > 20) {
+                if (HuPadStkX[player->padNo] > 20) {
+                    lane = fn_1_3AB4(player->unk38, 1);
+                    if (lane != -1) {
+                        player->unk38 = lane;
+                        fn_1_64A4();
+                        player->unk20 = 0;
+                    }
+                } else if (HuPadStkX[player->padNo] < -20) {
+                    lane = fn_1_3AB4(player->unk38, -1);
+                    if (lane != -1) {
+                        player->unk38 = lane;
+                        fn_1_64A4();
+                        player->unk20 = 0;
+                    }
+                }
+                if (HuPadBtnDown[player->padNo] & PAD_BUTTON_A) {
+                    player->unk1E = 6;
+                    lbl_1_bss_22[player->unk38] = player->unk16;
+                    MgTimerKill(player->timer);
+                    player->unk20 = 0;
+                    fn_1_64A4();
+                    return;
+                }
+            }
+        }
+    } else {
+        if (pos->x == player->unk24 && lbl_1_bss_14[0] == 0) {
+            if (player->unk20 == 0 && pos->x == lbl_1_data_150[player->unk38]) {
+                fn_1_6484(player->unk38);
+            }
+            if (player->unk20 > delayTbl[player->comDif]) {
+                player->unk20 = 0;
+                if (player->unk38 != 0) {
+                    rnd = frandmod(player->unk38);
+                } else {
+                    rnd = 0;
+                }
+                if (rnd != 0) {
+                    lane = fn_1_3AB4(player->unk38, -1);
+                    if (lane != -1) {
+                        player->unk38 = lane;
+                        player->unk40++;
+                        fn_1_64A4();
+                    } else {
+                        player->unk1E = 6;
+                        lbl_1_bss_22[player->unk38] = player->unk16;
+                        player->unk24 = lbl_1_data_150[player->unk38];
+                        fn_1_64A4();
+                        MgTimerKill(player->timer);
+                        return;
+                    }
+                } else {
+                    player->unk1E = 6;
+                    lbl_1_bss_22[player->unk38] = player->unk16;
+                    player->unk24 = lbl_1_data_150[player->unk38];
+                    fn_1_64A4();
+                    MgTimerKill(player->timer);
+                    return;
+                }
+            }
+        }
+    }
+    if (pos->x == lbl_1_data_150[player->unk38]) {
+        player->unk20++;
+    }
+    target = lbl_1_data_150[player->unk38];
+    if (player->unk24 != target) {
+        fn_1_2B84(player->playerNo, 2);
+        player->unk24 = target;
+    }
+    if (pos->x < player->unk24) {
+        if (player->unk2C > 90.0f) {
+            player->unk2C -= 10.0f;
+        } else {
+            pos->x += 10.0f;
+            if (pos->x >= player->unk24) {
+                pos->x = player->unk24;
+                fn_1_2B84(player->playerNo, 0);
+            }
+        }
+    } else if (pos->x > player->unk24) {
+        if (player->unk2C < 270.0f) {
+            player->unk2C += 10.0f;
+        } else {
+            pos->x -= 10.0f;
+            if (pos->x <= player->unk24) {
+                pos->x = player->unk24;
+                fn_1_2B84(player->playerNo, 0);
+            }
+        }
+    }
+    player->unk28 = pos->x;
+    Hu3DModelPosSetV(player->modelId, pos);
+    Hu3DModelRotSet(player->modelId, 0.0f, player->unk2C, 0.0f);
+}
+
 /* @@PART2@@ */
+void fn_1_6484(s16 lane) {}
+void fn_1_64A4(void) {}
 HU3D_MODELID fn_1_8648(void) { return 0; }
 HU3D_MODELID fn_1_A518(s16 type) { return 0; }
 void fn_1_5978(void) {}

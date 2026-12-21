@@ -67,10 +67,12 @@ typedef struct M647Player_s {
     s16 padNo; /* 0x1A */
     s16 comDif; /* 0x1C */
     s16 unk1E; /* 0x1E */
-    u8 unk20[8]; /* 0x20 */
+    s16 unk20; /* 0x20 */
+    s16 unk22; /* 0x22 */
+    float unk24; /* 0x24 */
     float unk28; /* 0x28 */
     float unk2C; /* 0x2C */
-    float unk30; /* 0x30 */
+    MGTIMER *timer; /* 0x30 */
     M647_PLAYERFUNC unk34; /* 0x34 */
     s16 unk38; /* 0x38 */
     s16 unk3A; /* 0x3A */
@@ -149,12 +151,14 @@ void fn_1_37C4(s16 playerNo);
 void fn_1_381C(void);
 s16 fn_1_3A44(void);
 s16 fn_1_3AB4(s16 start, s16 dir);
-void fn_1_3B54(void);
+void fn_1_3B54(M647_PLAYER *player, HuVecF *pos);
 void fn_1_4204(void);
 void fn_1_5430(void);
 void fn_1_57C0(void);
 
 /* Part 2 */
+void fn_1_6484(s16 lane);
+void fn_1_64A4(void);
 HU3D_MODELID fn_1_8648(void);
 HU3D_MODELID fn_1_A518(s16 type);
 void fn_1_5978(void);
