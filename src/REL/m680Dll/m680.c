@@ -85,10 +85,19 @@ s32 lbl_1_data_46C[15] = {
         mdlId = Hu3DModelLink((work)->mdlId[no]);                                                                      \
     }
 
-#define M680_MOTION_SHIFT(mdlId, motId)                                                   \
-    if (Hu3DMotionIDGet(mdlId) != (motId) && Hu3DMotionShiftIDGet(mdlId) != (motId)) {   \
-        Hu3DMotionShiftSet(mdlId, motId, 0.0f, 5.0f, HU3D_MOTATTR_LOOP);                \
+#define M680_MOTION_SHIFT(mdlId, motId, attr)                                            \
+    if ((motId) != Hu3DMotionIDGet(mdlId) && (motId) != Hu3DMotionShiftIDGet(mdlId)) {   \
+        Hu3DMotionShiftSet(mdlId, motId, 0.0f, 5.0f, attr);                              \
     }
+
+#define M680_NPC_MOVESET(work, npc)                  \
+    (npc)->moveStart = (npc)->pos;                   \
+    (npc)->moveEnd = (work)->cell[(npc)->x][(npc)->y].pos;
+
+#define M680_NPC_LERP(npc, t)                                                                  \
+    (npc)->pos.x = (npc)->moveEnd.x * (t) + (npc)->moveStart.x * (1.0f - (t));                \
+    (npc)->pos.y = (npc)->moveEnd.y * (t) + (npc)->moveStart.y * (1.0f - (t));                \
+    (npc)->pos.z = (npc)->moveEnd.z * (t) + (npc)->moveStart.z * (1.0f - (t));
 
 /* @@PART1@@ */
 int _prolog(void)
@@ -1177,6 +1186,531 @@ void fn_1_395C(M680_NPC *npc)
 
 void fn_1_39D0(M680_NPC *npc)
 {
+    M680_WORK *work = lbl_1_bss_0->data;
+    s32 x;
+    s32 y;
+    float t;
+
+    switch (npc->mode) {
+        case 0:
+            break;
+        case 1:
+            work->unk5E28.flag = 0;
+            npc->count = 0;
+            npc->unk7BC = 5;
+            npc->mode++;
+        case 2:
+            x = npc->x;
+            y = npc->y;
+            if (fn_1_62FC(npc)) {
+                Hu3DMotionShiftSet(npc->mdlId, npc->motId[4], 0.0f, 5.0f, 0);
+                work->cell[npc->x][npc->y].flag = 1;
+                M680_NPC_MOVESET(work, npc);
+                npc->time = 0;
+                npc->mode = 40;
+                break;
+            }
+            work->cell[npc->x][npc->y].flag = 0;
+            fn_1_6B38(npc);
+            work->cell[npc->x][npc->y].flag = 1;
+            if (npc->x == x && npc->y == y) {
+                M680_MOTION_SHIFT(npc->mdlId, npc->motId[0], HU3D_MOTATTR_LOOP);
+            }
+            else {
+                M680_MOTION_SHIFT(npc->mdlId, npc->motId[2], HU3D_MOTATTR_LOOP);
+            }
+            M680_NPC_MOVESET(work, npc);
+            npc->time = 0;
+            npc->mode++;
+        case 3:
+            npc->time++;
+            t = npc->time / 12.0f;
+            M680_NPC_LERP(npc, t);
+            if (npc->time >= 12) {
+                npc->count++;
+                if (npc->count >= 20) {
+                    npc->mode++;
+                }
+                else if (npc->x == 9 && npc->y == 7 && npc->count < 12) {
+                    if (work->unk5E28.flag == 0 && work->cell[10][7].flag == 0 && work->cell[10][8].flag == 0) {
+                        work->cell[10][7].flag = 1;
+                        work->unk5E28.flag = 1;
+                        npc->mode = 20;
+                    }
+                    else {
+                        npc->mode = 2;
+                    }
+                }
+                else {
+                    npc->mode = 2;
+                }
+            }
+            break;
+        case 4:
+            if (npc->unk7BC >= 5) {
+                npc->pathNum = fn_1_7140(npc);
+            }
+            else {
+                npc->pathNum = fn_1_6DCC(npc);
+            }
+            if (npc->pathNum > 0) {
+                if (npc->pathNum == 1) {
+                    npc->mode = 9;
+                    break;
+                }
+                npc->unk7BC = 0;
+                npc->pathNo = 0;
+                npc->mode++;
+            }
+            else {
+                npc->mode = 7;
+                break;
+            }
+        case 5:
+            if (fn_1_70BC(npc) < 0) {
+                npc->mode = 7;
+                break;
+            }
+            work->cell[npc->x][npc->y].flag = 0;
+            npc->rotY = 90.0f * npc->path[npc->pathNo].dir;
+            npc->pathNo++;
+            npc->x = npc->path[npc->pathNo].x;
+            npc->y = npc->path[npc->pathNo].y;
+            work->cell[npc->x][npc->y].flag = 1;
+            M680_NPC_MOVESET(work, npc);
+            npc->time = 0;
+            npc->mode++;
+            M680_MOTION_SHIFT(npc->mdlId, npc->motId[2], HU3D_MOTATTR_LOOP);
+        case 6:
+            npc->time++;
+            t = npc->time / 12.0f;
+            M680_NPC_LERP(npc, t);
+            if (npc->time >= 12) {
+                if (npc->x == npc->homeX && npc->y == npc->homeY) {
+                    npc->mode = 9;
+                }
+                else if (work->unk5E78) {
+                    work->unk5E78 = 0;
+                    npc->mode = 4;
+                }
+                else if (npc->pathNo == npc->pathNum - 1) {
+                    npc->mode = 4;
+                }
+                else {
+                    npc->mode = 5;
+                }
+            }
+            break;
+        case 7:
+            M680_MOTION_SHIFT(npc->mdlId, npc->motId[0], HU3D_MOTATTR_LOOP);
+            npc->unk7BC++;
+            npc->time = 0;
+            npc->mode++;
+        case 8:
+            npc->time++;
+            if (npc->time >= 11) {
+                npc->mode = 4;
+            }
+            break;
+        case 9:
+            work->unk5E76++;
+            if (work->unk5E76 == 9) {
+                work->unk5E78 = 1;
+            }
+            npc->rotY = 0.0f;
+            npc->mode++;
+        case 10:
+            if (npc->rot.y > -1.0f && npc->rot.y < 1.0f) {
+                M680_MOTION_SHIFT(npc->mdlId, npc->motId[0], HU3D_MOTATTR_LOOP);
+                npc->mode = 0;
+            }
+            break;
+        case 20:
+            M680_MOTION_SHIFT(npc->mdlId, npc->motId[0], HU3D_MOTATTR_LOOP);
+            npc->time = 0;
+            npc->dir = 1;
+            npc->rotY = 90.0f * npc->dir;
+            fn_1_A5F4(&work->unk5E28, 0);
+            npc->time = 0;
+            npc->mode++;
+        case 21:
+            npc->time++;
+            if (npc->time >= 12) {
+                npc->count++;
+                npc->mode++;
+            }
+            break;
+        case 22:
+            work->cell[npc->x][npc->y].flag = 0;
+            npc->x = 10;
+            npc->y = 7;
+            npc->unk7BC = 0;
+            M680_MOTION_SHIFT(npc->mdlId, npc->motId[2], HU3D_MOTATTR_LOOP);
+            M680_NPC_MOVESET(work, npc);
+            npc->time = 0;
+            npc->mode++;
+        case 23:
+            npc->time++;
+            t = npc->time / 12.0f;
+            M680_NPC_LERP(npc, t);
+            if (npc->time >= 12) {
+                npc->count++;
+                npc->mode++;
+            }
+            break;
+        case 24:
+            npc->x = 11;
+            npc->y = 7;
+            npc->dir = 1;
+            M680_NPC_MOVESET(work, npc);
+            npc->time = 0;
+            npc->mode++;
+        case 25:
+            npc->time++;
+            t = npc->time / 12.0f;
+            M680_NPC_LERP(npc, t);
+            if (npc->time >= 12) {
+                npc->count++;
+                npc->mode++;
+            }
+            break;
+        case 26:
+            npc->x = 12;
+            npc->y = 7;
+            M680_NPC_MOVESET(work, npc);
+            fn_1_A5F4(&work->unk5E28, 1);
+            npc->time = 0;
+            npc->mode++;
+            break;
+        case 27:
+            npc->time++;
+            t = npc->time / 12.0f;
+            M680_NPC_LERP(npc, t);
+            if (npc->time >= 12) {
+                npc->count++;
+                npc->mode++;
+            }
+            break;
+        case 28:
+            M680_MOTION_SHIFT(npc->mdlId, npc->motId[0], HU3D_MOTATTR_LOOP);
+            npc->dir = 3;
+            npc->rotY = 270.0f;
+            npc->rot.y = npc->rotY;
+            npc->time = 0;
+            npc->mode++;
+        case 29:
+            npc->time++;
+            if (npc->time >= 12) {
+                npc->count++;
+                if (work->cell[10][7].flag == 0) {
+                    work->cell[10][7].flag = 1;
+                    npc->mode++;
+                }
+                else {
+                    npc->mode = 28;
+                }
+            }
+            break;
+        case 30:
+            npc->x = 10;
+            npc->y = 7;
+            M680_MOTION_SHIFT(npc->mdlId, npc->motId[2], HU3D_MOTATTR_LOOP);
+            M680_NPC_MOVESET(work, npc);
+            fn_1_A5F4(&work->unk5E28, 0);
+            npc->time = 0;
+            npc->mode++;
+        case 31:
+            npc->time++;
+            t = npc->time / 24.0f;
+            M680_NPC_LERP(npc, t);
+            if (npc->time >= 24) {
+                npc->count += 2;
+                npc->mode++;
+            }
+            break;
+        case 32:
+            if (work->cell[9][7].flag == 0 && work->cell[10][8].flag == 0) {
+                if ((s32)frandmod(2) == 0) {
+                    npc->x = 9;
+                    npc->y = 7;
+                    npc->dir = 3;
+                }
+                else {
+                    npc->x = 10;
+                    npc->y = 8;
+                    npc->dir = 0;
+                }
+            }
+            else if (work->cell[9][7].flag == 0) {
+                npc->x = 9;
+                npc->y = 7;
+                npc->dir = 3;
+            }
+            else if (work->cell[10][8].flag == 0) {
+                npc->x = 10;
+                npc->y = 8;
+                npc->dir = 0;
+            }
+            else {
+                npc->mode = 34;
+                break;
+            }
+            work->cell[npc->x][npc->y].flag = 1;
+            if (npc->x == 10 && npc->y == 7) {
+                M680_MOTION_SHIFT(npc->mdlId, npc->motId[0], HU3D_MOTATTR_LOOP);
+            }
+            else {
+                M680_MOTION_SHIFT(npc->mdlId, npc->motId[2], HU3D_MOTATTR_LOOP);
+            }
+            M680_NPC_MOVESET(work, npc);
+            npc->rotY = 90.0f * npc->dir;
+            npc->time = 0;
+            npc->mode++;
+        case 33:
+            npc->time++;
+            t = npc->time / 12.0f;
+            M680_NPC_LERP(npc, t);
+            if (npc->time >= 12) {
+                fn_1_A5F4(&work->unk5E28, 1);
+                npc->count++;
+                npc->mode = 2;
+            }
+            break;
+        case 34:
+            npc->time = 0;
+            npc->mode++;
+        case 35:
+            npc->time++;
+            if (npc->time >= 11) {
+                npc->count++;
+                npc->mode = 32;
+            }
+            break;
+        case 40:
+            npc->time++;
+            t = npc->time / 29.0f;
+            M680_NPC_LERP(npc, t);
+            if (npc->time >= 29) {
+                fn_1_646C(npc);
+                Hu3DModelAttrSet(npc->mdlId, HU3D_MOTATTR_PAUSE);
+                npc->time = 0;
+                npc->mode++;
+            }
+            break;
+        case 41:
+            npc->time++;
+            if (npc->time >= 24) {
+                Hu3DModelAttrReset(npc->mdlId, HU3D_MOTATTR_PAUSE);
+                npc->time = 0;
+                npc->mode++;
+            }
+            break;
+        case 42:
+            npc->time++;
+            if (npc->time >= 30) {
+                npc->count += 7;
+                npc->mode = 2;
+            }
+            break;
+        case 100:
+            npc->homeX = 7;
+            npc->homeY = 13;
+            work->cell[npc->x][npc->y].flag = 0;
+            npc->pathNum = fn_1_6DCC(npc);
+            npc->pathNo = 0;
+            npc->mode++;
+        case 101:
+            npc->rotY = 90.0f * npc->path[npc->pathNo].dir;
+            npc->pathNo++;
+            npc->x = npc->path[npc->pathNo].x;
+            npc->y = npc->path[npc->pathNo].y;
+            M680_NPC_MOVESET(work, npc);
+            npc->time = 0;
+            npc->mode++;
+            M680_MOTION_SHIFT(npc->mdlId, npc->motId[2], HU3D_MOTATTR_LOOP);
+        case 102:
+            npc->time++;
+            t = npc->time / 12.0f;
+            M680_NPC_LERP(npc, t);
+            if (npc->time >= 12) {
+                if (npc->x == npc->homeX && npc->y == npc->homeY) {
+                    npc->mode++;
+                }
+                else {
+                    npc->mode = 101;
+                }
+            }
+            break;
+        case 103:
+            npc->rotY = -90.0f;
+            npc->mode++;
+        case 104:
+            if (npc->rot.y > -91.0f && npc->rot.y < -89.0f) {
+                M680_MOTION_SHIFT(npc->mdlId, npc->motId[6], 0);
+                npc->mode = 0;
+            }
+            break;
+        case 200:
+            npc->mode++;
+        case 201:
+            if (npc->y < 12 && work->cell[npc->x][npc->y + 1].flag == 0) {
+                work->cell[npc->x][npc->y].flag = 0;
+                npc->y++;
+                work->cell[npc->x][npc->y].flag = 1;
+                M680_NPC_MOVESET(work, npc);
+                npc->rotY = 0.0f;
+                npc->time = 0;
+                npc->mode++;
+                M680_MOTION_SHIFT(npc->mdlId, npc->motId[2], HU3D_MOTATTR_LOOP);
+            }
+            else if (npc->x < 12 && work->cell[npc->x + 1][npc->y].flag == 0) {
+                work->cell[npc->x][npc->y].flag = 0;
+                npc->x++;
+                work->cell[npc->x][npc->y].flag = 1;
+                M680_NPC_MOVESET(work, npc);
+                npc->rotY = 90.0f;
+                npc->time = 0;
+                npc->mode++;
+                M680_MOTION_SHIFT(npc->mdlId, npc->motId[2], HU3D_MOTATTR_LOOP);
+            }
+            else {
+                npc->mode = 203;
+                break;
+            }
+        case 202:
+            npc->time++;
+            t = npc->time / 12.0f;
+            M680_NPC_LERP(npc, t);
+            if (npc->time >= 12) {
+                if (npc->x == 12 && npc->y == 12) {
+                    npc->mode = 205;
+                }
+                else {
+                    npc->mode = 201;
+                }
+            }
+            break;
+        case 203:
+            M680_MOTION_SHIFT(npc->mdlId, npc->motId[0], HU3D_MOTATTR_LOOP);
+            npc->time = 0;
+            npc->mode++;
+        case 204:
+            npc->time++;
+            if (npc->time >= 11) {
+                npc->mode = 201;
+            }
+            break;
+        case 205:
+            work->cell[npc->x][npc->y].flag = 0;
+            npc->mode = 0;
+            break;
+        case 300:
+            npc->x++;
+            M680_NPC_MOVESET(work, npc);
+            npc->rotY = 90.0f;
+            npc->time = 0;
+            npc->mode++;
+            M680_MOTION_SHIFT(npc->mdlId, npc->motId[2], HU3D_MOTATTR_LOOP);
+        case 301:
+            npc->time++;
+            t = npc->time / 12.0f;
+            M680_NPC_LERP(npc, t);
+            if (npc->time >= 12) {
+                if (npc->x == 12) {
+                    npc->mode = 0;
+                }
+                else {
+                    npc->mode = 300;
+                }
+            }
+            break;
+        case 400:
+            npc->pos.x = 570.37006f;
+            npc->pos.y = 225.41634f;
+            npc->pos.z = -852.6945f;
+            npc->moveStart = npc->pos;
+            npc->moveEnd.x = 570.37006f;
+            npc->moveEnd.y = 225.41634f;
+            npc->moveEnd.z = -286.39212f;
+            npc->rotY = 0.0f;
+            npc->rot.y = 0.0f;
+            npc->time = 0;
+            npc->mode++;
+        case 401:
+            npc->time++;
+            t = npc->time / 48.0f;
+            M680_NPC_LERP(npc, t);
+            if (npc->time >= 48) {
+                npc->mode++;
+            }
+            break;
+        case 402:
+            npc->moveStart = npc->pos;
+            npc->moveEnd.x = -548.4001f;
+            npc->moveEnd.y = 225.41634f;
+            npc->moveEnd.z = -286.39212f;
+            npc->rotY = -90.0f;
+            npc->time = 0;
+            npc->mode++;
+        case 403:
+            npc->time++;
+            t = npc->time / 96.0f;
+            M680_NPC_LERP(npc, t);
+            if (npc->time >= 96) {
+                Hu3DModelAttrSet(npc->mdlId, HU3D_ATTR_DISPOFF);
+                npc->mode++;
+            }
+            break;
+        case 404:
+            npc->mode = 0;
+            break;
+        case 500:
+            npc->pos.x = -548.4001f;
+            npc->pos.y = 0.0f;
+            npc->pos.z = -286.39212f;
+            npc->moveStart = npc->pos;
+            npc->moveEnd.x = -412.5f;
+            npc->moveEnd.y = 0.0f;
+            npc->moveEnd.z = -286.775f;
+            npc->rotY = 90.0f;
+            npc->rot.y = 90.0f;
+            Hu3DModelAttrReset(npc->mdlId, HU3D_ATTR_DISPOFF);
+            npc->time = 0;
+            npc->mode++;
+            break;
+        case 501:
+            npc->time++;
+            t = npc->time / 12.0f;
+            M680_NPC_LERP(npc, t);
+            if (npc->time >= 12) {
+                npc->mode++;
+            }
+            break;
+        case 502:
+            npc->moveStart = npc->pos;
+            npc->moveEnd.x = -412.5f;
+            npc->moveEnd.y = 0.0f;
+            npc->moveEnd.z = -46.27499f;
+            npc->time = 0;
+            npc->rotY = 0.0f;
+            npc->mode++;
+        case 503:
+            npc->time++;
+            t = npc->time / 12.0f;
+            M680_NPC_LERP(npc, t);
+            if (npc->time >= 12) {
+                npc->x = 3;
+                npc->y = 4;
+                npc->dir = 0;
+                npc->unk7BC = 0;
+                work->cell[npc->x][npc->y].flag = 1;
+                npc->mode = 4;
+            }
+            break;
+    }
+    fn_1_613C(npc);
+    Hu3DModelPosSetV(npc->mdlId, &npc->pos);
+    Hu3DModelRotSetV(npc->mdlId, &npc->rot);
 }
 
 /* @@PART2@@ */
