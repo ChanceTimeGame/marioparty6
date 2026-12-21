@@ -7,10 +7,16 @@ Sections:
 	.bss        type:bss align:8
 
 REL/m664dll/m664.c:
-	.text       start:0x00000000 end:0x0000BC34
-	.rodata     start:0x00000000 end:0x00000358
-	.data       start:0x00000000 end:0x0000016C
-	.bss        start:0x00000000 end:0x0000094E
+	.text       start:0x00000000 end:0x000003C0
+	.rodata     start:0x00000000 end:0x00000060
+	.data       start:0x00000000 end:0x00000028
+	.bss        start:0x00000000 end:0x00000008
+
+REL/m664dll/game.c:
+	.text       start:0x000003C0 end:0x0000BC34
+	.rodata     start:0x00000060 end:0x00000358
+	.data       start:0x00000028 end:0x0000016C
+	.bss        start:0x00000008 end:0x0000094E
 
 REL/runtime.c:
 	.text       start:0x0000BC34 end:0x0000C678
