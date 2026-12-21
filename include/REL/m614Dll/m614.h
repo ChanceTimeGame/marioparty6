@@ -5,6 +5,7 @@
 #include "game/actman.h"
 #include "game/charman.h"
 #include "game/data.h"
+#include "game/esprite.h"
 #include "game/flag.h"
 #include "game/gamemes.h"
 #include "game/gamework.h"
@@ -16,6 +17,7 @@
 #include "game/pad.h"
 #include "game/printfunc.h"
 #include "game/seqman.h"
+#include "game/sprite.h"
 #include "game/wipe.h"
 #include "string.h"
 #include "dolphin.h"
@@ -123,10 +125,7 @@ void fn_1_9D78(OMOBJ *obj);
 void ObjectSetup(void);
 void fn_1_A38C(s16 mode, s16 frameNo);
 void fn_1_A4D8(s16 mode, s16 frameNo);
-void fn_1_A574(OMOBJ *obj);
-void fn_1_ABF4(OMOBJ *obj);
-void fn_1_B78C(void);
-void fn_1_B7B0(void);
-void fn_1_B87C(void);
+void fn_1_A574(HU3D_MODEL *modelP, Mtx *mtx);
+void fn_1_ABF4(HU3D_MODEL *modelP, Mtx *mtx);
 
 #endif
