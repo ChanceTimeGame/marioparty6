@@ -130,7 +130,7 @@ void fn_1_9704(void);
 void fn_1_A428(void);
 void fn_1_A8F0(void);
 void fn_1_AC58(s32 playerNo);
-void fn_1_B8FC(M664_COM *com, s32 a, s32 b, s32 c, s32 d);
-s32 fn_1_B910(s32 seNo, s16 mdlId, s16 camNo);
+void fn_1_B8FC(M664_COM *com, s32 stkX, s32 stkY, s32 btnDown, s32 btn);
+s16 fn_1_B910(s16 seId, s16 mdlId, s16 camNo);
 
 #endif
