@@ -78,12 +78,20 @@ s32 lbl_1_data_46C[15] = {
 
 char lbl_1_data_4A8[] = "hook_futa";
 
-/* @@PART1@@ */
+#define M680_MODEL_GET(work, no, mdlId)                                                                                \
+    if ((work)->mdlId[no] < 0) {                                                                                       \
+        mdlId = (work)->mdlId[no] = Hu3DModelCreate(HuDataSelHeapReadNum(lbl_1_data_370[no], HU_MEMNUM_OVL, HEAP_MODEL)); \
+    }                                                                                                                  \
+    else {                                                                                                             \
+        mdlId = Hu3DModelLink((work)->mdlId[no]);                                                                      \
+    }
+
 #define M680_MOTION_SHIFT(mdlId, motId)                                                   \
     if (Hu3DMotionIDGet(mdlId) != (motId) && Hu3DMotionShiftIDGet(mdlId) != (motId)) {   \
         Hu3DMotionShiftSet(mdlId, motId, 0.0f, 5.0f, HU3D_MOTATTR_LOOP);                \
     }
 
+/* @@PART1@@ */
 int _prolog(void)
 {
     const VoidFunc *ctors = _ctors;
@@ -399,7 +407,7 @@ void fn_1_42C(s16 mode, s16 frameNo)
         case 70:
             HuAudFXPlay(0x913);
             fn_1_BE08(fn_1_9F18, work->npcCur);
-            for (node = work->nodeHead->next; node != NULL; node = node->next) {
+            for (node = work->nodeHead->next; node; node = node->next) {
                 player = node->player;
                 fn_1_BCBC(player);
             }
@@ -431,7 +439,7 @@ void fn_1_42C(s16 mode, s16 frameNo)
             work->npcCur->pos.x += 20.0f;
             work->npcCur->pos.z += 10.0f;
             if (work->time >= 15) {
-                for (node = work->nodeHead->next; node != NULL; node = node->next) {
+                for (node = work->nodeHead->next; node; node = node->next) {
                     player = node->player;
                     CharMotionShiftSet(player->charNo, player->motId[0], 0.0f, 15.0f, HU3D_MOTATTR_LOOP);
                 }
@@ -455,7 +463,7 @@ void fn_1_42C(s16 mode, s16 frameNo)
             break;
         case 80:
             num = 0;
-            for (node = work->nodeHead; node != NULL; node = node->next) {
+            for (node = work->nodeHead; node; node = node->next) {
                 num++;
             }
             work->playerNum = num;
@@ -846,12 +854,12 @@ void fn_1_1B0C(M680_WORK *work)
 
 void fn_1_1BF8(M680_WORK *work)
 {
+    HuVecF camUp;
+    HuVecF dir;
+    HuVecF side;
     HuVecF up = { 0.0f, 1.0f, 0.0f };
     HuVecF pos = { 0.0f, 2000.0f, 1000.0f };
     HuVecF target = { 0.0f, 0.0f, 1000.1f };
-    HuVecF dir;
-    HuVecF side;
-    HuVecF camUp;
 
     PSVECSubtract(&target, &pos, &dir);
     PSVECNormalize(&dir, &dir);
@@ -915,6 +923,184 @@ void fn_1_1EA4(OMOBJ *obj)
 
 void fn_1_1EEC(M680_WORK *work)
 {
+    HU3D_MODELID mdlId;
+    s32 i;
+    HSF_MATERIAL *material;
+    HSF_DATA *hsf;
+    s32 num;
+
+    M680_MODEL_GET(work, 42, mdlId);
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelLayerSet(mdlId, 0);
+    Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+    M680_MODEL_GET(work, 0, mdlId);
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelLayerSet(mdlId, 0);
+    Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+    M680_MODEL_GET(work, 1, mdlId);
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelLayerSet(mdlId, 0);
+    Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+    M680_MODEL_GET(work, 41, mdlId);
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelLayerSet(mdlId, 0);
+    Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+    Hu3DModelShadowMapSet(mdlId);
+    M680_MODEL_GET(work, 2, mdlId);
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelLayerSet(mdlId, 0);
+    Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+    Hu3DModelShadowMapSet(mdlId);
+    M680_MODEL_GET(work, 3, mdlId);
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelLayerSet(mdlId, 0);
+    Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelAttrSet(mdlId, HU3D_ATTR_DISPOFF);
+    M680_MODEL_GET(work, 4, mdlId);
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelLayerSet(mdlId, 0);
+    Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+    Hu3DModelShadowMapSet(mdlId);
+    M680_MODEL_GET(work, 5, mdlId);
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelLayerSet(mdlId, 0);
+    Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+    M680_MODEL_GET(work, 6, mdlId);
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelLayerSet(mdlId, 0);
+    Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelAttrSet(mdlId, HU3D_ATTR_DISPOFF);
+    Hu3DModelShadowMapSet(mdlId);
+    M680_MODEL_GET(work, 7, mdlId);
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelLayerSet(mdlId, 0);
+    Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+    M680_MODEL_GET(work, 8, mdlId);
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
+    Hu3DModelLayerSet(mdlId, 2);
+    Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+    M680_MODEL_GET(work, 9, mdlId);
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelLayerSet(mdlId, 2);
+    Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+    work->unk5E28.mdlId = mdlId;
+    work->unk5E28.flag = 0;
+    M680_MODEL_GET(work, 11, mdlId);
+    work->anim[2].mdlId = mdlId;
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelLayerSet(mdlId, 2);
+    Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+    M680_MODEL_GET(work, 10, mdlId);
+    work->anim[1].mdlId = mdlId;
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelLayerSet(mdlId, 2);
+    Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+    M680_MODEL_GET(work, 12, mdlId);
+    work->anim[0].mdlId = mdlId;
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelLayerSet(mdlId, 2);
+    Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+    M680_MODEL_GET(work, 13, mdlId);
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
+    Hu3DModelLayerSet(mdlId, 2);
+    Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+    M680_MODEL_GET(work, 62, mdlId);
+    work->unk5E14 = mdlId;
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
+    Hu3DModelLayerSet(mdlId, 6);
+    Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelAttrSet(mdlId, HU3D_ATTR_DISPOFF);
+    Hu3DModelScaleSet(mdlId, 0.6f, 0.6f, 0.6f);
+    hsf = Hu3DData[mdlId].hsf;
+    material = hsf->material;
+    num = hsf->materialNum;
+    for (i = 0; i < num; i++, material++) {
+        material->color[0] = 0xFF;
+        material->color[1] = 0xEF;
+        material->color[2] = 0xEF;
+    }
+    M680_MODEL_GET(work, 36, mdlId);
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelLayerSet(mdlId, 0);
+    Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+    M680_MODEL_GET(work, 37, mdlId);
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelLayerSet(mdlId, 0);
+    Hu3DModelPosSet(mdlId, 0.0f, 263.0781f, -772.693f);
+    Hu3DModelRotSet(mdlId, 0.0f, -30.0f, 0.0f);
+    Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+    for (i = 0; i < 5; i++) {
+        M680_MODEL_GET(work, 38, mdlId);
+        work->unk5E6C[i] = mdlId;
+        Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
+        Hu3DModelLayerSet(mdlId, 0);
+        Hu3DModelPosSet(mdlId, 230.0f - 115.0f * i, 0.0f, 0.0f);
+        Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+        Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+    }
+    M680_MODEL_GET(work, 59, mdlId);
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
+    Hu3DModelAttrReset(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelLayerSet(mdlId, 6);
+    Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+    M680_MODEL_GET(work, 61, mdlId);
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
+    Hu3DModelAttrReset(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelLayerSet(mdlId, 6);
+    Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+    M680_MODEL_GET(work, 60, mdlId);
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
+    Hu3DModelAttrReset(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelLayerSet(mdlId, 0);
+    Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+    for (i = 0; i < 3; i++) {
+        M680_MODEL_GET(work, 34, mdlId);
+        work->unk5E18.mdlId[i] = mdlId;
+        Hu3DModelAttrReset(mdlId, HU3D_MOTATTR_PAUSE);
+        Hu3DModelLayerSet(mdlId, 6);
+        Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
+        Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+        Hu3DModelAttrSet(mdlId, HU3D_ATTR_DISPOFF);
+    }
 }
 
 void fn_1_33D0(M680_WORK *work)
