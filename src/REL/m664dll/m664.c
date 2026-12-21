@@ -1,6 +1,10 @@
 /* @@HEAD@@ */
+/* Retail calls Hu3DGLightSpotSet(lightId, cutoff, spotFunc) through an old-style declaration */
+#define Hu3DGLightSpotSet Hu3DGLightSpotSet_proto
 #include "REL/m664dll/m664.h"
 #include "math.h"
+#undef Hu3DGLightSpotSet
+void Hu3DGLightSpotSet();
 
 typedef void (*VoidFunc)(void);
 extern const VoidFunc _ctors[];
@@ -11,12 +15,12 @@ s16 lbl_1_bss_94C;
 HuVecF lbl_1_bss_940;
 HuVecF lbl_1_bss_934;
 GXColor lbl_1_bss_930;
-HuVecF lbl_1_bss_924;
+s32 lbl_1_bss_924[3];
 s16 lbl_1_bss_920;
 HuVecF lbl_1_bss_914;
 HuVecF lbl_1_bss_908;
 GXColor lbl_1_bss_904;
-HuVecF lbl_1_bss_8F8;
+s32 lbl_1_bss_8F8[3];
 float lbl_1_bss_8F4;
 HuVecF lbl_1_bss_8E8;
 s32 lbl_1_bss_8E4;
@@ -429,6 +433,130 @@ s32 fn_1_B74(void)
         Hu3DModelPosSet(lbl_1_bss_C8[i].mdlId, -300.0f + 200.0f * i, 232.0f + lbl_1_bss_41C[0].unk04.y, 0.0f);
     }
     return result;
+}
+
+void fn_1_13DC(void)
+{
+    s32 i;
+
+    fn_1_640C();
+    for (i = 0; i < 4; i++) {
+        Hu3DModelPosSet(lbl_1_bss_C8[i].mdlId, -300.0f + 200.0f * i, 232.0f + lbl_1_bss_41C[0].unk04.y, 0.0f);
+    }
+    if (lbl_1_bss_C == -1) {
+        lbl_1_bss_C = HuAudJinglePlay(67);
+    }
+}
+
+void fn_1_14C4(void)
+{
+    s32 i;
+
+    fn_1_640C();
+    for (i = 0; i < 4; i++) {
+        Hu3DModelPosSet(lbl_1_bss_C8[i].mdlId, -300.0f + 200.0f * i, 232.0f + lbl_1_bss_41C[0].unk04.y, 0.0f);
+    }
+}
+
+void fn_1_1584(void)
+{
+    lbl_1_bss_8E8.x = lbl_1_rodata_6C[lbl_1_bss_8E4][0];
+    lbl_1_bss_8E8.y = lbl_1_rodata_6C[lbl_1_bss_8E4][1];
+    lbl_1_bss_8E8.z = lbl_1_rodata_6C[lbl_1_bss_8E4][2];
+    Hu3DAmbColorSet(lbl_1_rodata_6C[lbl_1_bss_8E4][0], lbl_1_rodata_6C[lbl_1_bss_8E4][1], lbl_1_rodata_6C[lbl_1_bss_8E4][2]);
+    Hu3DFogSet(500.0f, 30000.0f, 5, 0, 10);
+    lbl_1_bss_940 = (HuVecF) { 1000.0f, 1000.0f, 5000.0f };
+    lbl_1_bss_934 = (HuVecF) { -1.0f, -1.0f, -1.0f };
+    lbl_1_bss_930.r = lbl_1_rodata_60[lbl_1_bss_8E4][0];
+    lbl_1_bss_930.g = lbl_1_rodata_60[lbl_1_bss_8E4][1];
+    lbl_1_bss_930.b = lbl_1_rodata_60[lbl_1_bss_8E4][2];
+    lbl_1_bss_930.a = 255;
+    lbl_1_bss_94C = Hu3DGLightCreateV(&lbl_1_bss_940, &lbl_1_bss_934, &lbl_1_bss_930);
+    lbl_1_bss_924[0] = lbl_1_bss_930.r;
+    lbl_1_bss_924[1] = lbl_1_bss_930.g;
+    lbl_1_bss_924[2] = lbl_1_bss_930.b;
+    Hu3DGLightStaticSet(lbl_1_bss_94C, TRUE);
+    Hu3DGLightInfinitytSet(lbl_1_bss_94C);
+    lbl_1_bss_914 = (HuVecF) { 0.0f, 700.0f, 0.0f };
+    lbl_1_bss_908 = (HuVecF) { 0.0f, -1.0f, 0.0f };
+    lbl_1_bss_904.r = lbl_1_rodata_66[lbl_1_bss_8E4][0];
+    lbl_1_bss_904.g = lbl_1_rodata_66[lbl_1_bss_8E4][1];
+    lbl_1_bss_904.b = lbl_1_rodata_66[lbl_1_bss_8E4][2];
+    lbl_1_bss_904.a = 255;
+    lbl_1_bss_920 = Hu3DGLightCreateV(&lbl_1_bss_914, &lbl_1_bss_908, &lbl_1_bss_904);
+    lbl_1_bss_8F8[0] = lbl_1_bss_904.r;
+    lbl_1_bss_8F8[1] = lbl_1_bss_904.g;
+    lbl_1_bss_8F8[2] = lbl_1_bss_904.b;
+    Hu3DGLightStaticSet(lbl_1_bss_920, TRUE);
+    lbl_1_bss_8F4 = 120.0f;
+    Hu3DGLightSpotSet(lbl_1_bss_920, lbl_1_bss_8F4, GX_SP_COS);
+}
+
+void fn_1_1A70(void)
+{
+    s32 time = 150;
+
+    lbl_1_bss_924[0] += (255 - lbl_1_rodata_60[lbl_1_bss_8E4][0]) / time;
+    if (lbl_1_bss_924[0] > 255) {
+        lbl_1_bss_924[0] = 255;
+    }
+    lbl_1_bss_924[1] += (255 - lbl_1_rodata_60[lbl_1_bss_8E4][1]) / time;
+    if (lbl_1_bss_924[1] > 255) {
+        lbl_1_bss_924[1] = 255;
+    }
+    lbl_1_bss_924[2] += (255 - lbl_1_rodata_60[lbl_1_bss_8E4][2]) / time;
+    if (lbl_1_bss_924[2] > 255) {
+        lbl_1_bss_924[2] = 255;
+    }
+    lbl_1_bss_930.r = lbl_1_bss_924[0];
+    lbl_1_bss_930.g = lbl_1_bss_924[1];
+    lbl_1_bss_930.b = lbl_1_bss_924[2];
+    Hu3DGLightColorSet(lbl_1_bss_94C, lbl_1_bss_930.r, lbl_1_bss_930.g, lbl_1_bss_930.b, lbl_1_bss_930.a);
+    if (lbl_1_bss_8E4 == 0) {
+        lbl_1_bss_8F8[0] -= lbl_1_rodata_66[lbl_1_bss_8E4][0] / time;
+        if (lbl_1_bss_8F8[0] < 0) {
+            lbl_1_bss_8F8[0] = 0;
+        }
+        lbl_1_bss_8F8[1] -= lbl_1_rodata_66[lbl_1_bss_8E4][1] / time;
+        if (lbl_1_bss_8F8[1] < 0) {
+            lbl_1_bss_8F8[1] = 0;
+        }
+        lbl_1_bss_8F8[2] -= lbl_1_rodata_66[lbl_1_bss_8E4][2] / time;
+        if (lbl_1_bss_8F8[2] < 0) {
+            lbl_1_bss_8F8[2] = 0;
+        }
+        lbl_1_bss_904.r = lbl_1_bss_8F8[0];
+        lbl_1_bss_904.g = lbl_1_bss_8F8[1];
+        lbl_1_bss_904.b = lbl_1_bss_8F8[2];
+        Hu3DGLightColorSet(lbl_1_bss_920, lbl_1_bss_904.r, lbl_1_bss_904.g, lbl_1_bss_904.b, lbl_1_bss_904.a);
+    } else if (lbl_1_bss_914.y < 1000.0f) {
+        lbl_1_bss_914.y += 2.5f;
+        Hu3DGLightPosSetV(lbl_1_bss_920, &lbl_1_bss_914, &lbl_1_bss_908);
+    }
+    lbl_1_bss_8E8.x += (1.0f - lbl_1_rodata_6C[lbl_1_bss_8E4][0]) / time;
+    if (lbl_1_bss_8E8.x > 1.0f) {
+        lbl_1_bss_8E8.x = 1.0f;
+    }
+    lbl_1_bss_8E8.y += (1.0f - lbl_1_rodata_6C[lbl_1_bss_8E4][1]) / time;
+    if (lbl_1_bss_8E8.y > 1.0f) {
+        lbl_1_bss_8E8.y = 1.0f;
+    }
+    lbl_1_bss_8E8.z += (1.0f - lbl_1_rodata_6C[lbl_1_bss_8E4][2]) / time;
+    if (lbl_1_bss_8E8.z > 1.0f) {
+        lbl_1_bss_8E8.z = 1.0f;
+    }
+    Hu3DAmbColorSet(lbl_1_bss_8E8.x, lbl_1_bss_8E8.y, lbl_1_bss_8E8.z);
+    if (lbl_1_bss_8E4 == 0) {
+        Hu3DFogClear();
+    }
+}
+
+void fn_1_20B0(void)
+{
+    lbl_1_bss_8C8.center = (HuVecF) { 0.0f, 100.0f, 0.0f };
+    lbl_1_bss_8C8.rot = (HuVecF) { -40.0f, 0.0f, 0.0f };
+    lbl_1_bss_8C8.zoom = 2155.0f;
+    omCameraViewSet(&lbl_1_bss_8C8);
 }
 
 /* @@PART2@@ */
