@@ -19,6 +19,7 @@
 #include "game/seqman.h"
 #include "game/sprite.h"
 #include "game/wipe.h"
+#include "game/window.h"
 #include "dolphin.h"
 
 #include "datadir_enum.h"
@@ -183,6 +184,7 @@ s32 fn_1_AE58(s16 arg0);
 s32 fn_1_AF18(s16 arg0);
 void fn_1_B108(void);
 void fn_1_B234(void);
-void fn_1_B38C(HuVecF *pos, s32 arg1);
+void fn_1_B38C(HuVecF *pos, s32 count);
+void fn_1_B350(void);
 
 #endif
