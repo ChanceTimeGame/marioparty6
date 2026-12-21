@@ -973,6 +973,68 @@ void fn_1_37C4(s16 playerNo)
     Hu3DModelHookObjReset(modelId, "itemhook");
 }
 
+void fn_1_381C(void)
+{
+    M647_PLAYER *player;
+    s32 i;
+    s16 j;
+
+    for (i = 0, j = 0; i < 4; i++) {
+        player = &lbl_1_bss_54[i];
+        fn_1_37C4(i);
+        Hu3DModelRotSet(player->modelId, 0.0f, 0.0f, 0.0f);
+        Hu3DModelShadowSet(player->modelId);
+        if (player->unk42 < 3) {
+            Hu3DModelPosSetV(player->modelId, &lbl_1_data_160[player->unk42]);
+            GWMgCoinBonusSet(player->playerNo, player->unk42);
+        } else {
+            if (lbl_1_bss_18 <= 1) {
+                Hu3DModelPosSetV(player->modelId, &lbl_1_data_1B4[j]);
+                GWMgCoinBonusSet(player->playerNo, 1);
+            } else {
+                Hu3DModelPosSetV(player->modelId, &lbl_1_data_184[j]);
+                GWMgCoinBonusSet(player->playerNo, lbl_1_bss_18);
+            }
+            j++;
+        }
+        fn_1_2B84(i, 0);
+    }
+}
+
+s16 fn_1_3A44(void)
+{
+    s32 i;
+
+    for (i = 3; i >= 0; i--) {
+        if (lbl_1_bss_22[i] == -1) {
+            return i;
+        }
+    }
+    OSReport("no pipe\n");
+    while (TRUE) {
+    }
+}
+
+s16 fn_1_3AB4(s16 start, s16 dir)
+{
+    s32 i;
+
+    if (dir < 0) {
+        for (i = start - 1; i >= 0; i--) {
+            if (lbl_1_bss_22[i] == -1) {
+                return i;
+            }
+        }
+    } else {
+        for (i = start + 1; i < 4; i++) {
+            if (lbl_1_bss_22[i] == -1) {
+                return i;
+            }
+        }
+    }
+    return -1;
+}
+
 /* @@PART2@@ */
 HU3D_MODELID fn_1_8648(void) { return 0; }
 HU3D_MODELID fn_1_A518(s16 type) { return 0; }
