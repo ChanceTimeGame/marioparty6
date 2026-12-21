@@ -158,6 +158,8 @@ void fn_1_5430(void);
 void fn_1_57C0(void);
 
 /* Part 2 */
+void fn_1_6ED0(s16 no, float speed);
+void fn_1_AC40(s16 no);
 void fn_1_6484(s16 lane);
 void fn_1_64A4(void);
 HU3D_MODELID fn_1_8648(void);
