@@ -6,9 +6,12 @@ Sections:
 	.data       type:data align:8
 	.bss        type:bss align:8
 
-REL/m624DLL/tu_0000.cpp:
+REL/m624DLL/attacker.cpp:
 	.text       start:0x00000000 end:0x0000107C
 	.ctors      start:0x00000000 end:0x00000004
+	.rodata     start:0x00000000 end:0x00000098
+	.data       start:0x00000000 end:0x000000D0
+	.bss        start:0x00000000 end:0x00000020
 
 REL/m624DLL/tu_107C.cpp:
 	.text       start:0x0000107C end:0x00001C10
