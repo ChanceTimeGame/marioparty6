@@ -44,8 +44,6 @@ static inline float atan2f(float y, float x)
     return (float)atan2((double)y, (double)x);
 }
 
-extern const float lbl_1_rodata_84[4];
-extern const HuVecF lbl_1_rodata_94;
 
 /* .bss comes out in reverse definition order */
 M607_PLAYER *lbl_1_bss_4C[4];
@@ -55,10 +53,30 @@ s32 lbl_1_bss_10[4];
 s32 lbl_1_bss_C;
 s32 lbl_1_bss_8;
 
-extern unsigned int lbl_1_data_6C[4];
-extern unsigned int lbl_1_data_7C[5];
-extern unsigned int lbl_1_data_90[5];
-extern HuVecF lbl_1_data_104;
+unsigned int lbl_1_data_6C[4] = {
+    DATANUM(DATA_m607, 1),
+    DATANUM(DATA_m607, 2),
+    DATANUM(DATA_m607, 3),
+    DATANUM(DATA_m607, 4),
+};
+
+unsigned int lbl_1_data_7C[5] = {
+    DATANUM(DATA_m607, 15),
+    DATANUM(DATA_m607, 16),
+    DATANUM(DATA_m607, 17),
+    DATANUM(DATA_m607, 18),
+    DATANUM(DATA_m607, 19),
+};
+
+unsigned int lbl_1_data_90[5] = {
+    DATANUM(DATA_m607, 20),
+    DATANUM(DATA_m607, 21),
+    DATANUM(DATA_m607, 22),
+    DATANUM(DATA_m607, 23),
+    DATANUM(DATA_m607, 24),
+};
+
+HuVecF lbl_1_data_104 = { 0.0f, 0.0f, -300.0f };
 
 float fn_1_364(float x)
 {
@@ -121,6 +139,12 @@ void fn_1_828(HuVecF *out, HuVecF *in, float scale)
     VECScale(in, out, scale);
 }
 
+/* The boss's motion speeds */
+const float lbl_1_rodata_84[4] = { 1.0f, 2.2f, 1.0f, 1.0f };
+
+/* Where the crowd flies from */
+const HuVecF lbl_1_rodata_94 = { -898.0f, 167.0f, -656.0f };
+
 M607_NPC *fn_1_9FC(s32 no)
 {
     return lbl_1_bss_24[no];
@@ -136,34 +160,6 @@ M607_BOSS *fn_1_A2C(void)
     return lbl_1_bss_20;
 }
 
-/* Turns an angle toward another by a share of the difference */
-static inline float M607AngleChase(float from, float to, float rate)
-{
-    HuVecF toDir;
-    HuVecF fromDir;
-    float diff;
-    float cross;
-    float angle;
-
-    fn_1_410(&toDir, sin(to), 0.0f, cos(to));
-    fn_1_410(&fromDir, sin(from), 0.0f, cos(from));
-    diff = fn_1_364(fn_1_570(&toDir, &fromDir));
-    cross = toDir.x * fromDir.z - toDir.z * fromDir.x;
-    angle = from;
-    if (cross >= 0.0f) {
-        angle += diff * rate;
-    } else if (cross < 0.0f) {
-        angle -= diff * rate;
-    }
-    while (angle > 2.0 * M_PI) {
-        angle -= 2.0 * M_PI;
-    }
-    while (angle < -2.0 * M_PI) {
-        angle += 2.0 * M_PI;
-    }
-    return angle;
-}
-
 void fn_1_1D80(M607_PLAYER *player, s32 motNo, float shift, u32 attr)
 {
     if (player->motNo != motNo) {
@@ -172,7 +168,7 @@ void fn_1_1D80(M607_PLAYER *player, s32 motNo, float shift, u32 attr)
             Hu3DMotionOverlayReset(player->player->actor->mdlId);
             player->ovlF = FALSE;
         }
-        CharMotionShiftSet(player->charNo, player->player->omObj->mtnId[player->motNo], 0.0f, shift, attr);
+        CharMotionShiftSet(player->charNo, player->player->omObj->mtnId[motNo], 0.0f, shift, attr);
         if (player->npc && (motNo == 0 || motNo == 1 || motNo == 2)) {
             Hu3DMotionOverlaySet(player->player->actor->mdlId, player->player->omObj->mtnId[5]);
             Hu3DModelAttrSet(player->player->actor->mdlId, HU3D_MOTATTR_OVL_LOOP);
@@ -293,7 +289,6 @@ s32 fn_1_8580(M607_BOSS *boss, float radius, s32 *list)
     HuVecF pos;
     HuVecF playerPos;
     HuVecF dir;
-    float dist;
     s32 num = 0;
     s32 i;
 
@@ -301,9 +296,9 @@ s32 fn_1_8580(M607_BOSS *boss, float radius, s32 *list)
     for (i = 0; i < 4; i++) {
         MgActorPosGet(lbl_1_bss_4C[i]->player->actor, &playerPos);
         fn_1_610(&dir, &playerPos, &pos);
-        dist = fn_1_420(&dir);
-        if (dist <= 40.0f + radius) {
-            list[num++] = i;
+        if (fn_1_420(&dir) <= 40.0f + radius) {
+            list[num] = i;
+            num++;
         }
     }
     return num;
@@ -331,7 +326,8 @@ s32 fn_1_8774(M607_BOSS *boss, float radius, s32 *list)
         fn_1_610(&playerDir, &playerPos, &pos);
         fn_1_648(&playerDir, &playerDir);
         if (fn_1_570(&playerDir, &dir) > 0.75f) {
-            list[num++] = no;
+            list[num] = no;
+            num++;
         }
     }
     return num;
@@ -339,7 +335,30 @@ s32 fn_1_8774(M607_BOSS *boss, float radius, s32 *list)
 
 void fn_1_8C64(M607_BOSS *boss, float angle, float speed, float rate)
 {
-    boss->actor->rotY = 180.0f * M607AngleChase(M_PI * (boss->actor->rotY / 180.0f), angle, rate) / M_PI;
+    float now = M_PI * (boss->actor->rotY / 180.0f);
+    HuVecF dir;
+    HuVecF nowDir;
+    float diff;
+    float cross;
+    float next;
+
+    fn_1_410(&dir, sin(angle), 0.0f, cos(angle));
+    fn_1_410(&nowDir, sin(now), 0.0f, cos(now));
+    diff = fn_1_364(fn_1_570(&dir, &nowDir));
+    cross = dir.x * nowDir.z - dir.z * nowDir.x;
+    next = now;
+    if (cross >= 0.0f) {
+        next += diff * rate;
+    } else if (cross < 0.0f) {
+        next -= diff * rate;
+    }
+    while (next > 2.0 * M_PI) {
+        next -= 2.0 * M_PI;
+    }
+    while (next < -2.0 * M_PI) {
+        next += 2.0 * M_PI;
+    }
+    boss->actor->rotY = 180.0f * next / M_PI;
     fn_1_410(&boss->actor->vel, 0.0f, 0.0f, speed);
     Hu3DMotionSpeedSet(boss->obj->mdlId[0], lbl_1_rodata_84[boss->motNo]);
 }
@@ -471,6 +490,7 @@ void fn_1_9F24(OMOBJ *obj)
     HuVecF up;
     s32 list[4];
     float dist;
+    float angle;
 
     if (MgSeqModeGet() == MGSEQ_MODE_FINISH) {
         fn_1_35C(obj, fn_1_C004);
@@ -486,7 +506,8 @@ void fn_1_9F24(OMOBJ *obj)
     fn_1_828(&dir, &dir, -1.0f);
     fn_1_5D8(&moveDir, &moveDir, &dir);
     fn_1_648(&moveDir, &moveDir);
-    fn_1_8C64(boss, atan2f(moveDir.x, moveDir.z), 12.0f, 0.1f);
+    angle = atan2f(moveDir.x, moveDir.z);
+    fn_1_8C64(boss, angle, 12.0f, 0.1f);
     fn_1_8FC8(boss, &pos);
     if (fn_1_8774(boss, 200.0f, list) && rand8() % 20 == 0) {
         s32 type = rand8() % 3;
@@ -560,6 +581,7 @@ void fn_1_B248(OMOBJ *obj)
     HuVecF dir;
     s32 list[4];
     float dist;
+    float angle;
 
     if (MgSeqModeGet() == MGSEQ_MODE_FINISH) {
         fn_1_35C(obj, fn_1_C004);
@@ -568,7 +590,8 @@ void fn_1_B248(OMOBJ *obj)
     MgActorPosGet(boss->actor, &pos);
     fn_1_610(&dir, &center, &pos);
     dist = fn_1_648(&dir, &dir);
-    fn_1_8C64(boss, atan2f(dir.x, dir.z), 12.0f, 0.1f);
+    angle = atan2f(dir.x, dir.z);
+    fn_1_8C64(boss, angle, 12.0f, 0.1f);
     fn_1_8FC8(boss, &pos);
     if (fn_1_8774(boss, 200.0f, list) && rand8() % 20 == 0) {
         fn_1_35C(obj, fn_1_964C);
@@ -834,9 +857,10 @@ void fn_1_D83C(OMOBJ *obj)
 {
     M607_NPC *npc = obj->data;
     MGACTOR_PARAM param = { 0 };
+    s32 i;
     HU3D_PARTICLE *particle;
     HU3D_PARTICLE_DATA *data;
-    s32 i;
+    s32 j;
 
     npc->obj = omAddObjEx(lbl_1_bss_4, 40, 2, 5, -1, NULL);
     omSetStatBit(npc->obj, OM_STAT_MODELPAUSE);
@@ -849,7 +873,7 @@ void fn_1_D83C(OMOBJ *obj)
     Hu3DModelLayerSet(npc->obj->mdlId[1], 5);
     Hu3DModelPosSet(npc->obj->mdlId[1], 0.0f, 0.0f, 0.0f);
     data = particle->data;
-    for (i = 0; i < particle->maxCnt; i++, data++) {
+    for (j = 0; j < particle->maxCnt; j++, data++) {
         data->time = -1;
         data->scale = 0.0f;
     }
@@ -930,7 +954,7 @@ void fn_1_DE2C(OMOBJ *obj)
         Hu3DMotionSet(npc->obj->mdlId[0], npc->obj->mtnId[2]);
         maxTime = Hu3DMotionMaxTimeGet(npc->obj->mdlId[0]);
         time = maxTime * fabsf(npc->swing);
-        time = (time > maxTime) ? maxTime : ((time < 0.0f) ? 0.0f : time);
+        time = (time > maxTime) ? time : ((time < 0.0f) ? 0.0f : time);
         Hu3DMotionTimeSet(npc->obj->mdlId[0], time);
     } else {
         float maxTime;
@@ -939,7 +963,7 @@ void fn_1_DE2C(OMOBJ *obj)
         Hu3DMotionSet(npc->obj->mdlId[0], npc->obj->mtnId[3]);
         maxTime = Hu3DMotionMaxTimeGet(npc->obj->mdlId[0]);
         time = maxTime * fabsf(npc->swing);
-        time = (time > maxTime) ? maxTime : ((time < 0.0f) ? 0.0f : time);
+        time = (time > maxTime) ? time : ((time < 0.0f) ? 0.0f : time);
         Hu3DMotionTimeSet(npc->obj->mdlId[0], time);
     }
     MgActorPosGet(npc->actor, &pos);
@@ -1083,9 +1107,10 @@ void fn_1_EA48(OMOBJ *obj)
 {
     M607_FLYMAN *work = obj->data;
     M607_FLY *fly = work->fly;
+    s32 i;
     HU3D_PARTICLE *particle;
     HU3D_PARTICLE_DATA *data;
-    s32 i;
+    s32 j;
 
     fly->mdlId = Hu3DModelCreateData(DATANUM(DATA_m607, 13));
     fly->pos = lbl_1_rodata_94;
@@ -1095,7 +1120,7 @@ void fn_1_EA48(OMOBJ *obj)
     fly->pos = lbl_1_rodata_94;
     M607FlyInit(fly);
     fly++;
-    for (i = 2; i < M607_FLY_MAX; i++, fly++) {
+    for (i = 2; i < M607_FLY_MAX; i++) {
         if (i % 10 == 0) {
             fly->mdlId = Hu3DModelLink(work->fly[1].mdlId);
         } else {
@@ -1103,6 +1128,7 @@ void fn_1_EA48(OMOBJ *obj)
         }
         fly->pos = work->fly[0].pos;
         M607FlyInit(fly);
+        fly++;
     }
     work->effMdlId = Hu3DParticleCreate(HuSprAnimRead(HuDataReadNum(DATANUM(DATA_effect, 2), HU_MEMNUM_OVL)), 256);
     particle = Hu3DData[work->effMdlId].hookData;
@@ -1111,7 +1137,7 @@ void fn_1_EA48(OMOBJ *obj)
     Hu3DModelLayerSet(work->effMdlId, 3);
     Hu3DModelPosSet(work->effMdlId, 0.0f, 0.0f, 0.0f);
     data = particle->data;
-    for (i = 0; i < particle->maxCnt; i++, data++) {
+    for (j = 0; j < particle->maxCnt; j++, data++) {
         data->time = -1;
         data->scale = 0.0f;
     }
@@ -1122,7 +1148,6 @@ void fn_1_EA48(OMOBJ *obj)
 void fn_1_F08C(OMOBJ *obj)
 {
     M607_FLYMAN *work = obj->data;
-    s32 i;
 
     work->timer++;
     if (work->timer == 210) {
@@ -1146,6 +1171,8 @@ void fn_1_F08C(OMOBJ *obj)
         }
     }
     if (work->timer >= 215) {
+        s32 i;
+
         for (i = 0; i < 4; i++) {
             omVibrate(i, 30, 30, 0);
         }
