@@ -1,4 +1,4 @@
-/* The models and sprite animations, and the characters' face textures */
+/* The models, the sprite animations and the panel textures */
 #include "REL/optionDll/option.h"
 
 typedef struct OptionModel_s {
@@ -10,11 +10,11 @@ typedef struct OptionModel_s {
     u32 attr; //0x2C
     u32 motAttr; //0x30
     s16 cameraBit; //0x34
-} OPTION_MODEL; //size 0x38
+} OPT_MODEL; //size 0x38
 
-ANIMDATA *lbl_1_bss_BF8[OPTION_ANIM_MAX];
+ANIMDATA *lbl_1_bss_BF8[OPT_ANIM_MAX];
 
-OPTION_MODEL lbl_1_data_1AB0[26] = {
+OPT_MODEL lbl_1_data_1AB0[26] = {
     { DATANUM(DATA_option, 0), -1, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f }, 0, HU3D_MOTATTR_LOOP, 2 },
     { DATANUM(DATA_option, 1), -1, { 0.0f, 0.0f, -1000.0f }, { 0.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f }, 0, 0, 2 },
     { DATANUM(DATA_option, 3), -1, { 0.0f, 0.0f, 50.0f }, { 0.0f, 0.0f, 0.0f }, { 1.3f, 1.3f, 1.3f }, 0, 0, 2 },
@@ -43,7 +43,7 @@ OPTION_MODEL lbl_1_data_1AB0[26] = {
     { 0xFFFFFFFF, -1, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, 0, 0, 2 },
 };
 
-u32 lbl_1_data_2060[OPTION_ANIM_MAX] = {
+u32 lbl_1_data_2060[OPT_ANIM_MAX] = {
     DATANUM(DATA_option, 9),
     DATANUM(DATA_option, 10),
     DATANUM(DATA_option, 11),
@@ -108,7 +108,7 @@ u32 lbl_1_data_2060[OPTION_ANIM_MAX] = {
 
 void fn_1_F1D8(void)
 {
-    OPTION_MODEL *model;
+    OPT_MODEL *model;
     s16 i;
 
     for (model = lbl_1_data_1AB0, i = 0; model->dataNum != 0xFFFFFFFF; model++, i++) {
@@ -131,7 +131,7 @@ void fn_1_F394(void)
 {
     s16 i;
 
-    for (i = 0; i < OPTION_ANIM_MAX; i++) {
+    for (i = 0; i < OPT_ANIM_MAX; i++) {
         lbl_1_bss_BF8[i] = HuSprAnimDataRead(lbl_1_data_2060[i]);
     }
 }
@@ -140,16 +140,16 @@ void fn_1_F410(HU3D_MODELID modelId, s16 animNo1, s16 bank1, s16 animNo2, s16 ba
 {
     s16 i;
 
-    for (i = 0; i < OPTION_TEXANIM_MAX; i++) {
+    for (i = 0; i < OPT_PANEL_NUM; i++) {
         if (modelId == lbl_1_bss_5D6[i].modelId) {
             break;
         }
     }
-    if (i != OPTION_TEXANIM_MAX) {
-        Hu3DAnimAnimSet(lbl_1_bss_5D6[i].animId[0], lbl_1_bss_BF8[animNo1]);
-        Hu3DAnimBankSet(lbl_1_bss_5D6[i].animId[0], bank1);
-        Hu3DAnimAnimSet(lbl_1_bss_5D6[i].animId[1], lbl_1_bss_BF8[animNo2]);
-        Hu3DAnimBankSet(lbl_1_bss_5D6[i].animId[1], bank2);
+    if (i != OPT_PANEL_NUM) {
+        Hu3DAnimAnimSet(lbl_1_bss_5D6[i].animFront, lbl_1_bss_BF8[animNo1]);
+        Hu3DAnimBankSet(lbl_1_bss_5D6[i].animFront, bank1);
+        Hu3DAnimAnimSet(lbl_1_bss_5D6[i].animBack, lbl_1_bss_BF8[animNo2]);
+        Hu3DAnimBankSet(lbl_1_bss_5D6[i].animBack, bank2);
     }
 }
 
@@ -158,19 +158,19 @@ BOOL fn_1_F544(HU3D_MODELID modelId, s16 animNo1, s16 bank1, s16 animNo2, s16 ba
     HU3D_TEXANIM *texAnim;
     s16 i;
 
-    for (i = 0; i < OPTION_TEXANIM_MAX; i++) {
+    for (i = 0; i < OPT_PANEL_NUM; i++) {
         if (modelId == lbl_1_bss_5D6[i].modelId) {
             break;
         }
     }
-    if (i == OPTION_TEXANIM_MAX) {
+    if (i == OPT_PANEL_NUM) {
         return FALSE;
     }
-    texAnim = &Hu3DTexAnimData[lbl_1_bss_5D6[i].animId[0]];
+    texAnim = &Hu3DTexAnimData[lbl_1_bss_5D6[i].animFront];
     if (texAnim->anim != lbl_1_bss_BF8[animNo1] || texAnim->bank != bank1) {
         return FALSE;
     }
-    texAnim = &Hu3DTexAnimData[lbl_1_bss_5D6[i].animId[1]];
+    texAnim = &Hu3DTexAnimData[lbl_1_bss_5D6[i].animBack];
     if (texAnim->anim != lbl_1_bss_BF8[animNo2] || texAnim->bank != bank2) {
         return FALSE;
     }

@@ -1,6 +1,6 @@
 _prolog = .text:0x00000000; // type:function size:0x54 scope:global
 _epilog = .text:0x00000054; // type:function size:0x4C scope:global
-fn_1_A0 = .text:0x000000A0; // type:function size:0x764
+ObjectSetup = .text:0x000000A0; // type:function size:0x764
 fn_1_804 = .text:0x00000804; // type:function size:0x7D8
 fn_1_FDC = .text:0x00000FDC; // type:function size:0x68
 fn_1_1044 = .text:0x00001044; // type:function size:0x40
@@ -344,7 +344,7 @@ lbl_1_data_462 = .data:0x00000462; // type:object size:0x8 data:string
 lbl_1_data_46A = .data:0x0000046A; // type:object size:0x8 data:string
 lbl_1_data_472 = .data:0x00000472; // type:object size:0x7 data:string
 lbl_1_data_479 = .data:0x00000479; // type:object size:0x7 data:string
-lbl_1_data_480 = .data:0x00000480; // type:object size:0x1 data:string
+lbl_1_data_480 = .data:0x00000480; // type:object size:0x1
 lbl_1_data_481 = .data:0x00000481; // type:object size:0x5 data:string
 lbl_1_data_486 = .data:0x00000486; // type:object size:0x6
 lbl_1_data_48C = .data:0x0000048C; // type:object size:0x48

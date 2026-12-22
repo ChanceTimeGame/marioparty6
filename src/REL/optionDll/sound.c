@@ -2,15 +2,12 @@
 /* Retail keeps include/math.h out of this file: its .rodata has no sqrtf statics. */
 #define _MATH_H
 #include "REL/optionDll/option.h"
-#include "game/audio.h"
 
 #define M_PI 3.141592653589793
 double sin(double x);
 double cos(double x);
 
 #define SOUND_MESS(no) MESSNUM(MESS_OPTION_SOUND, no)
-#define OPTION_MESS(no) MESSNUM(MESS_OPTION_MESS, no)
-#define GUIDE_MESS(no) MESSNUM(MESS_SYS_GUIDE, no)
 
 #define SOUND_PAGE_MAX 30
 
@@ -19,17 +16,17 @@ typedef struct OptionSound_s {
     s32 grpNo; //0x04
     u32 mess; //0x08
     int no; //0x0C
-} OPTION_SOUND; //size 0x10
+} OPT_SOUND; //size 0x10
 
-OPTION_SOUND *lbl_1_bss_B78[SOUND_PAGE_MAX];
+OPT_SOUND *lbl_1_bss_B78[SOUND_PAGE_MAX];
 u32 lbl_1_bss_B00[SOUND_PAGE_MAX];
-OPTION_SOUND *lbl_1_bss_AFC;
+OPT_SOUND *lbl_1_bss_AFC;
 HUWINID lbl_1_bss_AE0[7][2];
 
 static void fn_1_E538(s16 top);
-static void fn_1_E688(OPTION_SOUND *sound);
+static void fn_1_E688(OPT_SOUND *sound);
 
-OPTION_SOUND lbl_1_data_510[8] = {
+OPT_SOUND lbl_1_data_510[8] = {
     { 0, -1, SOUND_MESS(28), 0 },
     { 0, -1, SOUND_MESS(29), 1 },
     { 0, -1, SOUND_MESS(30), 2 },
@@ -40,7 +37,7 @@ OPTION_SOUND lbl_1_data_510[8] = {
     { -1, 0, 0, 0 },
 };
 
-OPTION_SOUND lbl_1_data_590[14] = {
+OPT_SOUND lbl_1_data_590[14] = {
     { 0, -1, SOUND_MESS(36), 37 },
     { 0, -1, SOUND_MESS(51), 38 },
     { 0, -1, SOUND_MESS(35), 11 },
@@ -57,7 +54,7 @@ OPTION_SOUND lbl_1_data_590[14] = {
     { -1, 0, 0, 0 },
 };
 
-OPTION_SOUND lbl_1_data_670[13] = {
+OPT_SOUND lbl_1_data_670[13] = {
     { 0, -1, SOUND_MESS(38), 13 },
     { 0, -1, SOUND_MESS(45), 14 },
     { 0, -1, SOUND_MESS(39), 15 },
@@ -73,7 +70,7 @@ OPTION_SOUND lbl_1_data_670[13] = {
     { -1, 0, 0, 0 },
 };
 
-OPTION_SOUND lbl_1_data_740[7] = {
+OPT_SOUND lbl_1_data_740[7] = {
     { 0, -1, SOUND_MESS(60), 45 },
     { 0, -1, SOUND_MESS(61), 46 },
     { 0, -1, SOUND_MESS(62), 47 },
@@ -83,7 +80,7 @@ OPTION_SOUND lbl_1_data_740[7] = {
     { -1, 0, 0, 0 },
 };
 
-OPTION_SOUND lbl_1_data_7B0[14] = {
+OPT_SOUND lbl_1_data_7B0[14] = {
     { 0, -1, SOUND_MESS(66), 51 },
     { 0, -1, SOUND_MESS(67), 52 },
     { 0, -1, SOUND_MESS(68), 53 },
@@ -100,7 +97,7 @@ OPTION_SOUND lbl_1_data_7B0[14] = {
     { -1, 0, 0, 0 },
 };
 
-OPTION_SOUND lbl_1_data_890[14] = {
+OPT_SOUND lbl_1_data_890[14] = {
     { 0, -1, SOUND_MESS(79), 64 },
     { 0, -1, SOUND_MESS(80), 72 },
     { 0, -1, SOUND_MESS(81), 73 },
@@ -117,7 +114,7 @@ OPTION_SOUND lbl_1_data_890[14] = {
     { -1, 0, 0, 0 },
 };
 
-OPTION_SOUND lbl_1_data_970[11] = {
+OPT_SOUND lbl_1_data_970[11] = {
     { 0, -1, SOUND_MESS(92), 85 },
     { 0, -1, SOUND_MESS(93), 86 },
     { 0, -1, SOUND_MESS(94), 87 },
@@ -131,7 +128,7 @@ OPTION_SOUND lbl_1_data_970[11] = {
     { -1, 0, 0, 0 },
 };
 
-OPTION_SOUND lbl_1_data_A20[8] = {
+OPT_SOUND lbl_1_data_A20[8] = {
     { 0, -1, SOUND_MESS(97), 90 },
     { 0, -1, SOUND_MESS(105), 80 },
     { 0, -1, SOUND_MESS(104), 71 },
@@ -142,7 +139,7 @@ OPTION_SOUND lbl_1_data_A20[8] = {
     { -1, 0, 0, 0 },
 };
 
-OPTION_SOUND lbl_1_data_AA0[12] = {
+OPT_SOUND lbl_1_data_AA0[12] = {
     { 0, -1, SOUND_MESS(109), 95 },
     { 0, -1, SOUND_MESS(110), 96 },
     { 0, -1, SOUND_MESS(111), 97 },
@@ -157,7 +154,7 @@ OPTION_SOUND lbl_1_data_AA0[12] = {
     { -1, 0, 0, 0 },
 };
 
-OPTION_SOUND lbl_1_data_B60[5] = {
+OPT_SOUND lbl_1_data_B60[5] = {
     { 0, -1, SOUND_MESS(120), 107 },
     { 0, -1, SOUND_MESS(121), 108 },
     { 0, -1, SOUND_MESS(122), 109 },
@@ -165,7 +162,7 @@ OPTION_SOUND lbl_1_data_B60[5] = {
     { -1, 0, 0, 0 },
 };
 
-OPTION_SOUND lbl_1_data_BB0[5] = {
+OPT_SOUND lbl_1_data_BB0[5] = {
     { 0, -1, SOUND_MESS(124), 92 },
     { 0, -1, SOUND_MESS(125), 94 },
     { 0, -1, SOUND_MESS(126), 8 },
@@ -173,7 +170,7 @@ OPTION_SOUND lbl_1_data_BB0[5] = {
     { -1, 0, 0, 0 },
 };
 
-OPTION_SOUND lbl_1_data_C00[13] = {
+OPT_SOUND lbl_1_data_C00[13] = {
     { 1, -1, SOUND_MESS(142), 949 },
     { 1, -1, SOUND_MESS(143), 950 },
     { 1, -1, SOUND_MESS(144), 951 },
@@ -189,7 +186,7 @@ OPTION_SOUND lbl_1_data_C00[13] = {
     { -1, 0, 0, 0 },
 };
 
-OPTION_SOUND lbl_1_data_CD0[14] = {
+OPT_SOUND lbl_1_data_CD0[14] = {
     { 1, -1, SOUND_MESS(128), 573 },
     { 1, -1, SOUND_MESS(130), 575 },
     { 1, -1, SOUND_MESS(132), 577 },
@@ -206,7 +203,7 @@ OPTION_SOUND lbl_1_data_CD0[14] = {
     { -1, 0, 0, 0 },
 };
 
-OPTION_SOUND lbl_1_data_DB0[14] = {
+OPT_SOUND lbl_1_data_DB0[14] = {
     { 1, -1, SOUND_MESS(128), 549 },
     { 1, -1, SOUND_MESS(130), 551 },
     { 1, -1, SOUND_MESS(132), 553 },
@@ -223,7 +220,7 @@ OPTION_SOUND lbl_1_data_DB0[14] = {
     { -1, 0, 0, 0 },
 };
 
-OPTION_SOUND lbl_1_data_E90[14] = {
+OPT_SOUND lbl_1_data_E90[14] = {
     { 1, -1, SOUND_MESS(128), 693 },
     { 1, -1, SOUND_MESS(130), 695 },
     { 1, -1, SOUND_MESS(132), 697 },
@@ -240,7 +237,7 @@ OPTION_SOUND lbl_1_data_E90[14] = {
     { -1, 0, 0, 0 },
 };
 
-OPTION_SOUND lbl_1_data_F70[14] = {
+OPT_SOUND lbl_1_data_F70[14] = {
     { 1, -1, SOUND_MESS(128), 789 },
     { 1, -1, SOUND_MESS(130), 791 },
     { 1, -1, SOUND_MESS(132), 793 },
@@ -257,7 +254,7 @@ OPTION_SOUND lbl_1_data_F70[14] = {
     { -1, 0, 0, 0 },
 };
 
-OPTION_SOUND lbl_1_data_1050[14] = {
+OPT_SOUND lbl_1_data_1050[14] = {
     { 1, -1, SOUND_MESS(128), 741 },
     { 1, -1, SOUND_MESS(130), 743 },
     { 1, -1, SOUND_MESS(132), 745 },
@@ -274,7 +271,7 @@ OPTION_SOUND lbl_1_data_1050[14] = {
     { -1, 0, 0, 0 },
 };
 
-OPTION_SOUND lbl_1_data_1130[14] = {
+OPT_SOUND lbl_1_data_1130[14] = {
     { 1, -1, SOUND_MESS(128), 477 },
     { 1, -1, SOUND_MESS(130), 479 },
     { 1, -1, SOUND_MESS(132), 481 },
@@ -291,7 +288,7 @@ OPTION_SOUND lbl_1_data_1130[14] = {
     { -1, 0, 0, 0 },
 };
 
-OPTION_SOUND lbl_1_data_1210[14] = {
+OPT_SOUND lbl_1_data_1210[14] = {
     { 1, -1, SOUND_MESS(128), 765 },
     { 1, -1, SOUND_MESS(130), 767 },
     { 1, -1, SOUND_MESS(132), 769 },
@@ -308,7 +305,7 @@ OPTION_SOUND lbl_1_data_1210[14] = {
     { -1, 0, 0, 0 },
 };
 
-OPTION_SOUND lbl_1_data_12F0[14] = {
+OPT_SOUND lbl_1_data_12F0[14] = {
     { 1, -1, SOUND_MESS(128), 501 },
     { 1, -1, SOUND_MESS(130), 503 },
     { 1, -1, SOUND_MESS(132), 505 },
@@ -325,7 +322,7 @@ OPTION_SOUND lbl_1_data_12F0[14] = {
     { -1, 0, 0, 0 },
 };
 
-OPTION_SOUND lbl_1_data_13D0[14] = {
+OPT_SOUND lbl_1_data_13D0[14] = {
     { 1, -1, SOUND_MESS(128), 717 },
     { 1, -1, SOUND_MESS(130), 719 },
     { 1, -1, SOUND_MESS(132), 721 },
@@ -342,7 +339,7 @@ OPTION_SOUND lbl_1_data_13D0[14] = {
     { -1, 0, 0, 0 },
 };
 
-OPTION_SOUND lbl_1_data_14B0[14] = {
+OPT_SOUND lbl_1_data_14B0[14] = {
     { 1, -1, SOUND_MESS(128), 669 },
     { 1, -1, SOUND_MESS(130), 671 },
     { 1, -1, SOUND_MESS(132), 673 },
@@ -359,7 +356,7 @@ OPTION_SOUND lbl_1_data_14B0[14] = {
     { -1, 0, 0, 0 },
 };
 
-OPTION_SOUND lbl_1_data_1590[14] = {
+OPT_SOUND lbl_1_data_1590[14] = {
     { 1, -1, SOUND_MESS(128), 525 },
     { 1, -1, SOUND_MESS(130), 527 },
     { 1, -1, SOUND_MESS(132), 529 },
@@ -376,7 +373,7 @@ OPTION_SOUND lbl_1_data_1590[14] = {
     { -1, 0, 0, 0 },
 };
 
-OPTION_SOUND lbl_1_data_1670[9] = {
+OPT_SOUND lbl_1_data_1670[9] = {
     { 1, -1, SOUND_MESS(156), 971 },
     { 1, -1, SOUND_MESS(157), 972 },
     { 1, -1, SOUND_MESS(158), 973 },
@@ -388,7 +385,7 @@ OPTION_SOUND lbl_1_data_1670[9] = {
     { -1, 0, 0, 0 },
 };
 
-OPTION_SOUND lbl_1_data_1700[12] = {
+OPT_SOUND lbl_1_data_1700[12] = {
     { 1, -1, SOUND_MESS(164), 935 },
     { 1, -1, SOUND_MESS(165), 936 },
     { 1, -1, SOUND_MESS(166), 937 },
@@ -403,7 +400,7 @@ OPTION_SOUND lbl_1_data_1700[12] = {
     { -1, 0, 0, 0 },
 };
 
-OPTION_SOUND lbl_1_data_17C0[13] = {
+OPT_SOUND lbl_1_data_17C0[13] = {
     { 1, -1, SOUND_MESS(176), 999 },
     { 1, -1, SOUND_MESS(177), 1000 },
     { 1, -1, SOUND_MESS(178), 956 },
@@ -419,7 +416,7 @@ OPTION_SOUND lbl_1_data_17C0[13] = {
     { -1, 0, 0, 0 },
 };
 
-OPTION_SOUND lbl_1_data_1890[7] = {
+OPT_SOUND lbl_1_data_1890[7] = {
     { 1, -1, SOUND_MESS(188), 928 },
     { 1, -1, SOUND_MESS(189), 939 },
     { 1, -1, SOUND_MESS(190), 929 },
@@ -429,7 +426,7 @@ OPTION_SOUND lbl_1_data_1890[7] = {
     { -1, 0, 0, 0 },
 };
 
-OPTION_SOUND lbl_1_data_1900[5] = {
+OPT_SOUND lbl_1_data_1900[5] = {
     { 1, -1, SOUND_MESS(194), 25 },
     { 1, -1, SOUND_MESS(195), 26 },
     { 1, -1, SOUND_MESS(196), 27 },
@@ -437,7 +434,7 @@ OPTION_SOUND lbl_1_data_1900[5] = {
     { -1, 0, 0, 0 },
 };
 
-OPTION_SOUND *lbl_1_data_1950[29] = {
+OPT_SOUND *lbl_1_data_1950[29] = {
     lbl_1_data_510,
     lbl_1_data_590,
     lbl_1_data_670,
@@ -530,7 +527,7 @@ void fn_1_C484(void)
     s16 page;
     HUWINID titleWin;
     s16 dirY;
-    OPTION_SOUND *sound;
+    OPT_SOUND *sound;
     s16 dirX;
     s16 pageNum;
     s16 prevPage;
@@ -615,20 +612,20 @@ void fn_1_C484(void)
     lbl_1_bss_B00[i] = 0;
     pageNum = i;
     HuSprGrpPosSet(lbl_1_bss_5D4, 288.0f, 200.0f);
-    HuSprAttrReset(lbl_1_bss_5D4, OPTION_SPR_BOARD, HUSPR_ATTR_DISPOFF);
-    HuSprAttrReset(lbl_1_bss_5D4, OPTION_SPR_UP, HUSPR_ATTR_DISPOFF);
-    HuSprBankSet(lbl_1_bss_5D4, OPTION_SPR_UP, 5);
-    HuSprPosSet(lbl_1_bss_5D4, OPTION_SPR_UP, 0.0f, -90.0f);
-    HuSprAttrReset(lbl_1_bss_5D4, OPTION_SPR_DOWN, HUSPR_ATTR_DISPOFF);
-    HuSprBankSet(lbl_1_bss_5D4, OPTION_SPR_DOWN, 7);
-    HuSprPosSet(lbl_1_bss_5D4, OPTION_SPR_DOWN, 0.0f, 130.0f);
-    HuSprAttrReset(lbl_1_bss_5D4, OPTION_SPR_LEFT, HUSPR_ATTR_DISPOFF);
-    HuSprPosSet(lbl_1_bss_5D4, OPTION_SPR_LEFT, -205.0f, -110.0f);
-    HuSprAttrReset(lbl_1_bss_5D4, OPTION_SPR_RIGHT, HUSPR_ATTR_DISPOFF);
-    HuSprPosSet(lbl_1_bss_5D4, OPTION_SPR_RIGHT, 205.0f, -110.0f);
+    HuSprAttrReset(lbl_1_bss_5D4, OPT_SPR_BOARD, HUSPR_ATTR_DISPOFF);
+    HuSprAttrReset(lbl_1_bss_5D4, OPT_SPR_UP, HUSPR_ATTR_DISPOFF);
+    HuSprBankSet(lbl_1_bss_5D4, OPT_SPR_UP, 5);
+    HuSprPosSet(lbl_1_bss_5D4, OPT_SPR_UP, 0.0f, -90.0f);
+    HuSprAttrReset(lbl_1_bss_5D4, OPT_SPR_DOWN, HUSPR_ATTR_DISPOFF);
+    HuSprBankSet(lbl_1_bss_5D4, OPT_SPR_DOWN, 7);
+    HuSprPosSet(lbl_1_bss_5D4, OPT_SPR_DOWN, 0.0f, 130.0f);
+    HuSprAttrReset(lbl_1_bss_5D4, OPT_SPR_LEFT, HUSPR_ATTR_DISPOFF);
+    HuSprPosSet(lbl_1_bss_5D4, OPT_SPR_LEFT, -205.0f, -110.0f);
+    HuSprAttrReset(lbl_1_bss_5D4, OPT_SPR_RIGHT, HUSPR_ATTR_DISPOFF);
+    HuSprPosSet(lbl_1_bss_5D4, OPT_SPR_RIGHT, 205.0f, -110.0f);
     if (pageNum <= 1) {
-        HuSprColorSet(lbl_1_bss_5D4, OPTION_SPR_RIGHT, 128, 128, 128);
-        HuSprColorSet(lbl_1_bss_5D4, OPTION_SPR_LEFT, 128, 128, 128);
+        HuSprColorSet(lbl_1_bss_5D4, OPT_SPR_RIGHT, 128, 128, 128);
+        HuSprColorSet(lbl_1_bss_5D4, OPT_SPR_LEFT, 128, 128, 128);
     }
     titleWin = HuWinCreate(-10000.0f, 53.0f, 400, 40, 0);
     HuWinPriSet(titleWin, 10);
@@ -650,12 +647,12 @@ void fn_1_C484(void)
     for (sound = lbl_1_bss_AFC, num = 0; sound->type != -1; num++, sound++) {
     }
     OSReport("%d\n", num);
-    HuSprAttrSet(lbl_1_bss_5D4, OPTION_SPR_UP, HUSPR_ATTR_DISPOFF);
-    HuSprAttrSet(lbl_1_bss_5D4, OPTION_SPR_DOWN, HUSPR_ATTR_DISPOFF);
-    HuSprScaleSet(lbl_1_bss_5D4, OPTION_SPR_UP, 0.0f, 0.0f);
+    HuSprAttrSet(lbl_1_bss_5D4, OPT_SPR_UP, HUSPR_ATTR_DISPOFF);
+    HuSprAttrSet(lbl_1_bss_5D4, OPT_SPR_DOWN, HUSPR_ATTR_DISPOFF);
+    HuSprScaleSet(lbl_1_bss_5D4, OPT_SPR_UP, 0.0f, 0.0f);
     if (num > 14) {
-        HuSprAttrReset(lbl_1_bss_5D4, OPTION_SPR_DOWN, HUSPR_ATTR_DISPOFF);
-        HuSprScaleSet(lbl_1_bss_5D4, OPTION_SPR_DOWN, 1.0f, 1.0f);
+        HuSprAttrReset(lbl_1_bss_5D4, OPT_SPR_DOWN, HUSPR_ATTR_DISPOFF);
+        HuSprScaleSet(lbl_1_bss_5D4, OPT_SPR_DOWN, 1.0f, 1.0f);
     }
     fn_1_E538(0);
     HuAudSStreamAllFadeOut(500);
@@ -674,12 +671,12 @@ void fn_1_C484(void)
         HuPrcVSleep();
     }
     sel = 0;
-    HuSprAttrReset(lbl_1_bss_5D4, OPTION_SPR_CURSOR, HUSPR_ATTR_DISPOFF);
-    HuSprScaleSet(lbl_1_bss_5D4, OPTION_SPR_CURSOR, 8.7f, 1.0f);
-    HuSprPosSet(lbl_1_bss_5D4, OPTION_SPR_CURSOR, lbl_1_data_1A38[sel].x, lbl_1_data_1A38[sel].y);
+    HuSprAttrReset(lbl_1_bss_5D4, OPT_SPR_CURSOR, HUSPR_ATTR_DISPOFF);
+    HuSprScaleSet(lbl_1_bss_5D4, OPT_SPR_CURSOR, 8.7f, 1.0f);
+    HuSprPosSet(lbl_1_bss_5D4, OPT_SPR_CURSOR, lbl_1_data_1A38[sel].x, lbl_1_data_1A38[sel].y);
     HuWinDispOn(lbl_1_bss_6A0);
-    HuWinMesSet(lbl_1_bss_6A0, GUIDE_MESS(16));
-    HuWinMesSet(lbl_1_bss_6A2, OPTION_MESS(19));
+    HuWinMesSet(lbl_1_bss_6A0, OPT_GUIDE_MESS(16));
+    HuWinMesSet(lbl_1_bss_6A2, OPT_MESS(19));
     while (TRUE) {
         if (pageNum > 1) {
             if (HuPadBtnDown[0] & PAD_BUTTON_TRIGGER_L) {
@@ -692,9 +689,9 @@ void fn_1_C484(void)
         if (page != prevPage) {
             HuAudFXPlay(1207);
             if (page < prevPage) {
-                HuSprBankSet(lbl_1_bss_5D4, OPTION_SPR_LEFT, 1);
+                HuSprBankSet(lbl_1_bss_5D4, OPT_SPR_LEFT, 1);
             } else {
-                HuSprBankSet(lbl_1_bss_5D4, OPTION_SPR_RIGHT, 1);
+                HuSprBankSet(lbl_1_bss_5D4, OPT_SPR_RIGHT, 1);
             }
             if (page < 0) {
                 page = pageNum - 1;
@@ -703,32 +700,32 @@ void fn_1_C484(void)
                 page = 0;
             }
             lbl_1_bss_AFC = lbl_1_bss_B78[page];
-            HuSprAttrSet(lbl_1_bss_5D4, OPTION_SPR_CURSOR, HUSPR_ATTR_DISPOFF);
+            HuSprAttrSet(lbl_1_bss_5D4, OPT_SPR_CURSOR, HUSPR_ATTR_DISPOFF);
             for (i = 1; i <= 5; i++) {
                 t = 1.0 - (i / 5.0f);
-                HuSprScaleSet(lbl_1_bss_5D4, OPTION_SPR_UP, t, t);
-                HuSprScaleSet(lbl_1_bss_5D4, OPTION_SPR_DOWN, t, t);
+                HuSprScaleSet(lbl_1_bss_5D4, OPT_SPR_UP, t, t);
+                HuSprScaleSet(lbl_1_bss_5D4, OPT_SPR_DOWN, t, t);
                 HuPrcVSleep();
             }
             top = sel = 0;
             HuWinMesSet(titleWin, lbl_1_bss_B00[page]);
             fn_1_E538(top);
-            HuSprPosSet(lbl_1_bss_5D4, OPTION_SPR_CURSOR, lbl_1_data_1A38[sel].x, lbl_1_data_1A38[sel].y);
+            HuSprPosSet(lbl_1_bss_5D4, OPT_SPR_CURSOR, lbl_1_data_1A38[sel].x, lbl_1_data_1A38[sel].y);
             for (sound = lbl_1_bss_AFC, num = 0; sound->type != -1; num++, sound++) {
             }
-            HuSprAttrSet(lbl_1_bss_5D4, OPTION_SPR_UP, HUSPR_ATTR_DISPOFF);
-            HuSprAttrSet(lbl_1_bss_5D4, OPTION_SPR_DOWN, HUSPR_ATTR_DISPOFF);
+            HuSprAttrSet(lbl_1_bss_5D4, OPT_SPR_UP, HUSPR_ATTR_DISPOFF);
+            HuSprAttrSet(lbl_1_bss_5D4, OPT_SPR_DOWN, HUSPR_ATTR_DISPOFF);
             for (i = 1; i <= 5; i++) {
                 t = i / 5.0f;
                 if (num > 14) {
-                    HuSprAttrReset(lbl_1_bss_5D4, OPTION_SPR_DOWN, HUSPR_ATTR_DISPOFF);
-                    HuSprScaleSet(lbl_1_bss_5D4, OPTION_SPR_DOWN, t, t);
+                    HuSprAttrReset(lbl_1_bss_5D4, OPT_SPR_DOWN, HUSPR_ATTR_DISPOFF);
+                    HuSprScaleSet(lbl_1_bss_5D4, OPT_SPR_DOWN, t, t);
                 }
                 HuPrcVSleep();
             }
-            HuSprAttrReset(lbl_1_bss_5D4, OPTION_SPR_CURSOR, HUSPR_ATTR_DISPOFF);
-            HuSprBankSet(lbl_1_bss_5D4, OPTION_SPR_LEFT, 0);
-            HuSprBankSet(lbl_1_bss_5D4, OPTION_SPR_RIGHT, 0);
+            HuSprAttrReset(lbl_1_bss_5D4, OPT_SPR_CURSOR, HUSPR_ATTR_DISPOFF);
+            HuSprBankSet(lbl_1_bss_5D4, OPT_SPR_LEFT, 0);
+            HuSprBankSet(lbl_1_bss_5D4, OPT_SPR_RIGHT, 0);
             prevPage = page;
         }
         dirX = dirY = 0;
@@ -762,8 +759,8 @@ void fn_1_C484(void)
             HuAudFXPlay(0);
             sel += (dirY * 2) + dirX;
             if (dirY != 0) {
-                upScale = fn_1_F684(lbl_1_bss_5D4, OPTION_SPR_UP);
-                downScale = fn_1_F684(lbl_1_bss_5D4, OPTION_SPR_DOWN);
+                upScale = fn_1_F684(lbl_1_bss_5D4, OPT_SPR_UP);
+                downScale = fn_1_F684(lbl_1_bss_5D4, OPT_SPR_DOWN);
                 if (sel < 0) {
                     top--;
                     sel += 2;
@@ -773,11 +770,11 @@ void fn_1_C484(void)
                         } else {
                             scale = HuCos(90.0f * (i / 5.0f));
                         }
-                        HuSprScaleSet(lbl_1_bss_5D4, OPTION_SPR_UP, scale, scale);
+                        HuSprScaleSet(lbl_1_bss_5D4, OPT_SPR_UP, scale, scale);
                         if (top * 2 < num - 14 && downScale < 0.1f) {
                             scale = HuSin(90.0f * (i / 5.0f));
-                            HuSprScaleSet(lbl_1_bss_5D4, OPTION_SPR_DOWN, scale, scale);
-                            HuSprAttrReset(lbl_1_bss_5D4, OPTION_SPR_DOWN, HUSPR_ATTR_DISPOFF);
+                            HuSprScaleSet(lbl_1_bss_5D4, OPT_SPR_DOWN, scale, scale);
+                            HuSprAttrReset(lbl_1_bss_5D4, OPT_SPR_DOWN, HUSPR_ATTR_DISPOFF);
                         }
                         if (i == 3) {
                             fn_1_E538(top);
@@ -785,7 +782,7 @@ void fn_1_C484(void)
                         HuPrcVSleep();
                     }
                     if (top == 0) {
-                        HuSprAttrSet(lbl_1_bss_5D4, OPTION_SPR_UP, HUSPR_ATTR_DISPOFF);
+                        HuSprAttrSet(lbl_1_bss_5D4, OPT_SPR_UP, HUSPR_ATTR_DISPOFF);
                     }
                 } else if (sel >= 14) {
                     top++;
@@ -796,11 +793,11 @@ void fn_1_C484(void)
                         } else {
                             scale = HuCos(90.0f * (i / 5.0f));
                         }
-                        HuSprScaleSet(lbl_1_bss_5D4, OPTION_SPR_DOWN, scale, scale);
+                        HuSprScaleSet(lbl_1_bss_5D4, OPT_SPR_DOWN, scale, scale);
                         if (top != 0 && upScale < 0.1f) {
                             scale = HuSin(90.0f * (i / 5.0f));
-                            HuSprScaleSet(lbl_1_bss_5D4, OPTION_SPR_UP, scale, scale);
-                            HuSprAttrReset(lbl_1_bss_5D4, OPTION_SPR_UP, HUSPR_ATTR_DISPOFF);
+                            HuSprScaleSet(lbl_1_bss_5D4, OPT_SPR_UP, scale, scale);
+                            HuSprAttrReset(lbl_1_bss_5D4, OPT_SPR_UP, HUSPR_ATTR_DISPOFF);
                         }
                         if (i == 3) {
                             fn_1_E538(top);
@@ -808,16 +805,16 @@ void fn_1_C484(void)
                         HuPrcVSleep();
                     }
                     if (top * 2 >= num - 14) {
-                        HuSprAttrSet(lbl_1_bss_5D4, OPTION_SPR_DOWN, HUSPR_ATTR_DISPOFF);
+                        HuSprAttrSet(lbl_1_bss_5D4, OPT_SPR_DOWN, HUSPR_ATTR_DISPOFF);
                     }
                 } else {
                     for (i = 1; i <= 5; i++) {
                         t = i / 5.0f;
                         scale = 1.0 + (0.3f * HuSin(180.0f * t));
                         if (dirY < 0) {
-                            HuSprScaleSet(lbl_1_bss_5D4, OPTION_SPR_UP, scale, scale);
+                            HuSprScaleSet(lbl_1_bss_5D4, OPT_SPR_UP, scale, scale);
                         } else {
-                            HuSprScaleSet(lbl_1_bss_5D4, OPTION_SPR_DOWN, scale, scale);
+                            HuSprScaleSet(lbl_1_bss_5D4, OPT_SPR_DOWN, scale, scale);
                         }
                         if (i == 3) {
                             fn_1_E538(top);
@@ -826,7 +823,7 @@ void fn_1_C484(void)
                     }
                 }
             }
-            HuSprPosSet(lbl_1_bss_5D4, OPTION_SPR_CURSOR, lbl_1_data_1A38[sel].x, lbl_1_data_1A38[sel].y);
+            HuSprPosSet(lbl_1_bss_5D4, OPT_SPR_CURSOR, lbl_1_data_1A38[sel].x, lbl_1_data_1A38[sel].y);
         }
         if (HuPadBtnDown[0] & PAD_BUTTON_A) {
             fn_1_E688(&lbl_1_bss_AFC[sel + (top * 2)]);
@@ -859,19 +856,19 @@ void fn_1_C484(void)
             HuWinKill(lbl_1_bss_AE0[i][j]);
         }
     }
-    for (i = 0; i < OPTION_SPR_MAX; i++) {
+    for (i = 0; i < OPT_SPR_MAX; i++) {
         HuSprAttrSet(lbl_1_bss_5D4, i, HUSPR_ATTR_DISPOFF);
     }
     HuSprGrpScaleSet(lbl_1_bss_5D4, 1.0f, 1.0f);
-    HuSprColorSet(lbl_1_bss_5D4, OPTION_SPR_RIGHT, 255, 255, 255);
-    HuSprColorSet(lbl_1_bss_5D4, OPTION_SPR_LEFT, 255, 255, 255);
+    HuSprColorSet(lbl_1_bss_5D4, OPT_SPR_RIGHT, 255, 255, 255);
+    HuSprColorSet(lbl_1_bss_5D4, OPT_SPR_LEFT, 255, 255, 255);
     HuSprGrpPosSet(lbl_1_bss_5D4, 288.0f, 240.0f);
 }
 
 static void fn_1_E538(s16 top)
 {
     s16 rowNum;
-    OPTION_SOUND *sound;
+    OPT_SOUND *sound;
     s16 i;
     s16 j;
     s16 num;
@@ -891,7 +888,7 @@ static void fn_1_E538(s16 top)
     }
 }
 
-static void fn_1_E688(OPTION_SOUND *sound)
+static void fn_1_E688(OPT_SOUND *sound)
 {
     HuAudSStreamAllFadeOut(150);
     HuAudStreamFadeOut(10);

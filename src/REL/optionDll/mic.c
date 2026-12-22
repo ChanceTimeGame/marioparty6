@@ -2,14 +2,9 @@
 /* Retail keeps include/math.h out of this file: its .rodata has no sqrtf statics. */
 #define _MATH_H
 #include "REL/optionDll/option.h"
-#include "game/audio.h"
-#include "game/mic.h"
 
 #define M_PI 3.141592653589793
 double cos(double x);
-
-#define OPTION_MESS(no) MESSNUM(MESS_OPTION_MESS, no)
-#define GUIDE_MESS(no) MESSNUM(MESS_SYS_GUIDE, no)
 
 /* members of the sprite group lbl_1_bss_BF0 */
 #define MIC_SPR_MIC 0
@@ -80,14 +75,14 @@ void fn_1_EA6C(void)
         HuMCClose();
         HuMCMicSet(micF);
         HuWinDispOff(lbl_1_bss_6A0);
-        HuWinMesSet(lbl_1_bss_6A2, OPTION_MESS(67));
+        HuWinMesSet(lbl_1_bss_6A2, OPT_MESS(67));
         HuWinMesWait(lbl_1_bss_6A2);
         HuWinKeyWaitEntry(lbl_1_bss_6A2);
         HuWinMesWait(lbl_1_bss_6A2);
         return;
     }
     HuSprGrpPosSet(lbl_1_bss_5D4, 288.0f, 200.0f);
-    HuSprAttrReset(lbl_1_bss_5D4, OPTION_SPR_BOARD, HUSPR_ATTR_DISPOFF);
+    HuSprAttrReset(lbl_1_bss_5D4, OPT_SPR_BOARD, HUSPR_ATTR_DISPOFF);
     for (i = 0; i < MIC_SPR_MAX; i++) {
         HuSprAttrReset(lbl_1_bss_BF0, i, HUSPR_ATTR_DISPOFF);
     }
@@ -102,7 +97,7 @@ void fn_1_EA6C(void)
     HuWinBGTPLvlSet(titleWin, 0.0f);
     HuWinAttrSet(titleWin, HUWIN_ATTR_ALIGN_CENTER);
     HuWinMesSpeedSet(titleWin, 0);
-    HuWinMesSet(titleWin, OPTION_MESS(65));
+    HuWinMesSet(titleWin, OPT_MESS(65));
     HuAudFXPlay(1205);
     for (i = 1; i <= 10; i++) {
         t = i / 10.0f;
@@ -114,8 +109,8 @@ void fn_1_EA6C(void)
     }
     HuMCLevelInit();
     HuMCShiftsSet(0);
-    HuWinMesSet(lbl_1_bss_6A2, OPTION_MESS(66));
-    HuWinMesSet(lbl_1_bss_6A0, GUIDE_MESS(22));
+    HuWinMesSet(lbl_1_bss_6A2, OPT_MESS(66));
+    HuWinMesSet(lbl_1_bss_6A0, OPT_GUIDE_MESS(22));
     time = 0;
     while (TRUE) {
         HuPrcVSleep();
@@ -150,7 +145,7 @@ void fn_1_EA6C(void)
         HuPrcVSleep();
     }
     HuWinKill(titleWin);
-    for (i = 0; i < OPTION_SPR_MAX; i++) {
+    for (i = 0; i < OPT_SPR_MAX; i++) {
         HuSprAttrSet(lbl_1_bss_5D4, i, HUSPR_ATTR_DISPOFF);
     }
     for (i = 0; i < MIC_SPR_MAX; i++) {
