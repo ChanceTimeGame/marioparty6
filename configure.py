@@ -1573,7 +1573,7 @@ config.libs = [
             Object(Matching, "REL/m652DLL/minigame_core.cpp"),
             Object(Matching, "REL/m652DLL/model.cpp"),
             Object(Matching, "REL/m652DLL/mt19937.cpp"),
-            Object(NonMatching, "REL/m652DLL/tu_1B248.cpp"),
+            Object(Matching, "REL/m652DLL/p_info.cpp"),
             Object(Matching, "REL/m652DLL/random.cpp"),
             Object(Matching, "REL/m652DLL/scene_shadow.cpp"),
             Object(Matching, "REL/m652DLL/startup.cpp"),
