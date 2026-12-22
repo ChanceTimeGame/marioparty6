@@ -11,7 +11,6 @@ double cos(double x);
 double sin(double x);
 double acos(double x);
 double atan2(double y, double x);
-int rand8(void);
 
 #pragma cplusplus on
 extern inline float sqrtf(float x)
@@ -28,16 +27,6 @@ extern inline float sqrtf(float x)
     return x;
 }
 #pragma cplusplus reset
-
-extern inline double fabs(double x)
-{
-    return __fabs(x);
-}
-
-extern inline float fabsf(float x)
-{
-    return (float)fabs((double)x);
-}
 
 static inline float atan2f(float y, float x)
 {
@@ -142,7 +131,7 @@ void fn_1_828(HuVecF *out, HuVecF *in, float scale)
 /* The boss's motion speeds */
 const float lbl_1_rodata_84[4] = { 1.0f, 2.2f, 1.0f, 1.0f };
 
-/* Where the crowd flies from */
+/* Where the flock starts */
 const HuVecF lbl_1_rodata_94 = { -898.0f, 167.0f, -656.0f };
 
 M607_NPC *fn_1_9FC(s32 no)
@@ -179,7 +168,19 @@ void fn_1_1D80(M607_PLAYER *player, s32 motNo, float shift, u32 attr)
 
 /* @@PART1@@ */
 /* @@PART2@@ */
-/* A character of the crowd that flies across the stage (size 0x30) */
+int rand8(void);
+
+extern inline double fabs(double x)
+{
+    return __fabs(x);
+}
+
+extern inline float fabsf(float x)
+{
+    return (float)fabs((double)x);
+}
+
+/* One of the flock that flies across the stage at the start (size 0x30) */
 typedef struct M607Fly_s {
     HU3D_MODELID mdlId; /* 0x00 */
     HuVecF pos; /* 0x04 */
@@ -195,18 +196,18 @@ typedef struct M607Fly_s {
 
 #define M607_FLY_MAX 150
 
-/* The rising items' object (fn_1_EA48) (size 0x1C28) */
+/* The flock (fn_1_EA48) (size 0x1C28) */
 typedef struct M607FlyMan_s {
     M607_FLY fly[M607_FLY_MAX]; /* 0x0000 */
     s32 timer; /* 0x1C20 */
     HU3D_MODELID effMdlId; /* 0x1C24: particle */
 } M607_FLYMAN;
 
-/* The item object (fn_1_CEA8) (size 0xC10) */
+/* The falling things' object (fn_1_CEA8) (size 0xC10) */
 typedef struct M607NpcMan_s {
-    HuVecF pos[256]; /* 0x000: where an item may fall */
+    HuVecF pos[256]; /* 0x000: where one may fall */
     s32 posNum; /* 0xC00 */
-    s32 bigF[2]; /* 0xC04: a big item has been dropped */
+    s32 bigF[2]; /* 0xC04: the big one has been dropped */
     s32 unkC0C; /* 0xC0C */
 } M607_NPCMAN;
 
