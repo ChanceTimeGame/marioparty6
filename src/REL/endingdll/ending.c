@@ -239,7 +239,7 @@ void fn_1_C44(s16 winNo, u32 mess)
         HuWinExOpen(lbl_1_bss_1A48[winNo]);
         lbl_1_data_38 = winNo;
     }
-    HuWinAttrSet(lbl_1_bss_1A48[winNo], HUWIN_ATTR_UPAUSE);
+    HuWinAttrSet(lbl_1_bss_1A48[winNo], HUWIN_ATTR_ALIGN_CENTER);
     HuWinMesSet(lbl_1_bss_1A48[winNo], mess);
     if (lbl_1_data_0 != mess) {
         lbl_1_data_0 = -1;
@@ -426,6 +426,7 @@ void fn_1_193C(OMOBJ *obj)
 
 void fn_1_1B20(void)
 {
+    Mtx mtx;
     char *objTbl[ENDING_PLAYER_NUM] = {
         "test005-mario",
         "test005-luigi",
@@ -438,7 +439,6 @@ void fn_1_1B20(void)
         "test005-teresa",
         "test005-koopa"
     };
-    Mtx mtx;
     s16 i;
     for (i = 0; i < ENDING_PLAYER_NUM; i++) {
         Hu3DModelObjMtxGet(lbl_1_bss_4->mdlId[0], objTbl[i], mtx);
@@ -457,17 +457,33 @@ void fn_1_1C0C(s16 no, HU3D_MODELID mdlId, float maxTime)
     dir.z -= rot.z;
     dir.y = -HuAtan(dir.x, -dir.z);
     Hu3DModelRotGet(lbl_1_bss_8->mdlId[no], &rot);
-    while (rot.y < 0.0f) {
-        rot.y += 360.0f;
+    while (TRUE) {
+        if (rot.y < 0.0f) {
+            rot.y += 360.0f;
+        } else {
+            break;
+        }
     }
-    while (rot.y >= 360.0f) {
-        rot.y -= 360.0f;
+    while (TRUE) {
+        if (rot.y >= 360.0f) {
+            rot.y -= 360.0f;
+        } else {
+            break;
+        }
     }
-    while (dir.y < 0.0f) {
-        dir.y += 360.0f;
+    while (TRUE) {
+        if (dir.y < 0.0f) {
+            dir.y += 360.0f;
+        } else {
+            break;
+        }
     }
-    while (dir.y >= 360.0f) {
-        dir.y -= 360.0f;
+    while (TRUE) {
+        if (dir.y >= 360.0f) {
+            dir.y -= 360.0f;
+        } else {
+            break;
+        }
     }
     move->time = -(float)frandmod(20);
     move->maxTime = maxTime;
@@ -626,29 +642,34 @@ void fn_1_2AEC(OMOBJ *obj)
     ENDING_MOVE *move1 = &lbl_1_bss_1A5C[0];
     ENDING_MOVE *move2 = &lbl_1_bss_1A5C[1];
     HuVecF pos;
-    float t;
+    float t1;
+    float t2;
     if (move1->activeF == 1) {
-        t = fn_1_2A04(0.0f, 1.0f, move1->time, move1->maxTime);
-        fn_1_27FC(&pos, t, &move1->pos, &move1->ctrl, &move1->end);
+        t1 = fn_1_2A04(0.0f, 1.0f, move1->time, move1->maxTime);
+        pos.x = fn_1_27A0(move1->pos.x, move1->ctrl.x, move1->end.x, t1);
+        pos.y = fn_1_27A0(move1->pos.y, move1->ctrl.y, move1->end.y, t1);
+        pos.z = fn_1_27A0(move1->pos.z, move1->ctrl.z, move1->end.z, t1);
         Hu3DModelPosSetV(lbl_1_bss_C->mdlId[0], &pos);
         fn_1_12988(4, &pos, 1, 5);
         if ((move1->time += 1.0f) > move1->maxTime) {
             HuAudFXStop(lbl_1_bss_1D5C[2]);
             fn_1_12988(4, &pos, 0, 6);
             move1->activeF = 0;
-            fn_1_35F4(0, 0, 30.0f, HU3D_MOTATTR_LOOP);
+            Hu3DMotionShiftSet(lbl_1_bss_C->mdlId[0], lbl_1_bss_C->mtnId[0], 0.0f, 30.0f, HU3D_MOTATTR_LOOP);
         }
     }
     if (move2->activeF == 1) {
-        t = fn_1_2A04(0.0f, 1.0f, move2->time, move2->maxTime);
-        fn_1_27FC(&pos, t, &move2->pos, &move2->ctrl, &move2->end);
+        t2 = fn_1_2A04(0.0f, 1.0f, move2->time, move2->maxTime);
+        pos.x = fn_1_27A0(move2->pos.x, move2->ctrl.x, move2->end.x, t2);
+        pos.y = fn_1_27A0(move2->pos.y, move2->ctrl.y, move2->end.y, t2);
+        pos.z = fn_1_27A0(move2->pos.z, move2->ctrl.z, move2->end.z, t2);
         Hu3DModelPosSetV(lbl_1_bss_10->mdlId[0], &pos);
         fn_1_12988(5, &pos, 1, 6);
         if ((move2->time += 1.0f) > move2->maxTime) {
             HuAudFXStop(lbl_1_bss_1D5C[3]);
             fn_1_12988(5, &pos, 0, 6);
             move2->activeF = 0;
-            fn_1_35F4(1, 0, 30.0f, HU3D_MOTATTR_LOOP);
+            Hu3DMotionShiftSet(lbl_1_bss_10->mdlId[0], lbl_1_bss_10->mtnId[0], 0.0f, 30.0f, HU3D_MOTATTR_LOOP);
         }
     }
 }
@@ -960,37 +981,37 @@ void fn_1_4B20(OMOBJ *obj)
 void fn_1_4BC8(OMOBJ *obj)
 {
     HuWinDispOff(lbl_1_bss_1A48[4]);
-    if (WipeCheck()) {
-        return;
-    }
-    if (lbl_1_bss_24 == 1) {
-        obj->work[0]++;
-        if (obj->work[0] < 5) {
+    if (WipeCheck() == 0) {
+        if (lbl_1_bss_24 == 1) {
+            obj->work[0]++;
+            if (obj->work[0] < 5) {
+                return;
+            }
+        } else {
+            obj->work[0] = 0;
             return;
         }
-    } else {
-        obj->work[0] = 0;
-        return;
-    }
-    if (lbl_1_bss_2C == 0) {
-        HuWinPosSet(lbl_1_bss_1A48[4], 16.0f, 337.0f);
-    } else {
-        HuWinPosSet(lbl_1_bss_1A48[4], 16.0f, 400.0f);
-    }
-    HuWinDispOn(lbl_1_bss_1A48[4]);
-    HuWinAttrSet(lbl_1_bss_1A48[4], HUWIN_ATTR_UPAUSE);
-    HuWinMesSet(lbl_1_bss_1A48[4], 0x10005);
-    HuWinMesSpeedSet(lbl_1_bss_1A48[4], 0);
-    HuWinPriSet(lbl_1_bss_1A48[4], 0);
-    if (lbl_1_bss_2E != 0) {
-        return;
-    }
-    if (lbl_1_bss_24 == 1 && (HuPadBtnDown[0] & PAD_BUTTON_START)) {
-        lbl_1_bss_2E = 1;
-        lbl_1_bss_26 = 1;
-        HuAudSStreamFadeOut(lbl_1_bss_1DDC, 1000);
-        WipeCreate(WIPE_MODE_OUT, WIPE_TYPE_NORMAL, 60);
-        obj->objFunc = fn_1_4B20;
+        if (lbl_1_bss_2C == 0) {
+            HuWinPosSet(lbl_1_bss_1A48[4], 16.0f, 337.0f);
+        } else {
+            HuWinPosSet(lbl_1_bss_1A48[4], 16.0f, 400.0f);
+        }
+        HuWinDispOn(lbl_1_bss_1A48[4]);
+        HuWinAttrSet(lbl_1_bss_1A48[4], HUWIN_ATTR_ALIGN_CENTER);
+        HuWinMesSet(lbl_1_bss_1A48[4], 0x10005);
+        HuWinMesSpeedSet(lbl_1_bss_1A48[4], 0);
+        HuWinPriSet(lbl_1_bss_1A48[4], 0);
+        switch (lbl_1_bss_2E) {
+            case 0:
+                if (lbl_1_bss_24 == 1 && (HuPadBtnDown[0] & PAD_BUTTON_START)) {
+                    lbl_1_bss_2E = 1;
+                    lbl_1_bss_26 = 1;
+                    HuAudSStreamFadeOut(lbl_1_bss_1DDC, 1000);
+                    WipeCreate(WIPE_MODE_OUT, WIPE_TYPE_NORMAL, 60);
+                    obj->objFunc = fn_1_4B20;
+                }
+                break;
+        }
     }
 }
 
