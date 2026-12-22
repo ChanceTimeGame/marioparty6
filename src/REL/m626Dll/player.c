@@ -331,7 +331,7 @@ void fn_1_4EA8(OMOBJ *obj)
     M626_HITCAP *hit;
     M626_CHARSCALE *scale;
     s32 playerNo;
-    s32 hookId;
+    char *hook;
     s32 motId;
 
     player = HuMemDirectMallocNum(HEAP_HEAP, sizeof(M626_PLAYER), HU_MEMNUM_OVL);
@@ -361,8 +361,8 @@ void fn_1_4EA8(OMOBJ *obj)
     CharEffectLayerSet(5);
     work->itemId = fn_1_3C94(fn_1_830(9));
     Hu3DModelLayerSet(work->itemId, 5);
-    hookId = (s32)CharModelItemHookGet(charNo, 4, 0);
-    Hu3DModelHookSet(modelId, (char *)hookId, work->itemId);
+    hook = CharModelItemHookGet(charNo, 4, 0);
+    Hu3DModelHookSet(modelId, hook, work->itemId);
     work->itemF = 0;
     for (i = 0; i < 10; i++) {
         motId = CharMotionCreate(charNo, lbl_1_data_148[i]);
