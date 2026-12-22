@@ -1470,7 +1470,7 @@ config.libs = [
             Object(Matching, "REL/m648DLL/model.cpp"),
             Object(Matching, "REL/m648DLL/mt19937.cpp"),
             Object(Matching, "REL/m648DLL/random.cpp"),
-            Object(NonMatching, "REL/m648DLL/scene_shadow.cpp"),
+            Object(Matching, "REL/m648DLL/scene_shadow.cpp"),
             Object(Matching, "REL/m648DLL/startup.cpp"),
             Object(Matching, "REL/m648DLL/subthread.cpp"),
             Object(Matching, "REL/m648DLL/thread.cpp"),

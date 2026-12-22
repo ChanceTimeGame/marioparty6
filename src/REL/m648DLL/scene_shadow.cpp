@@ -67,7 +67,15 @@ void SetShadowDir(s16 camBit, Vec *dir, Vec *target, float width, float depth, f
     width = width / 2.0f;
     depth = depth / 2.0f;
     VECNormalize(dir, &vec);
-    GetShadowUp(dir, &up);
+    if (0.0f == dir->x && 0.0f == dir->z) {
+        up.x = 0.0f;
+        up.y = 0.0f;
+        up.z = 1.0f;
+    } else {
+        up.x = 0.0f;
+        up.y = 1.0f;
+        up.z = 0.0f;
+    }
     float dist = CalcShadowPos(&pos, &vec, target, width, angle);
     float nearZ = dist - depth;
     float farZ = dist + depth;
