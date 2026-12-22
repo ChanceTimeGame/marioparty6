@@ -56,7 +56,7 @@ extern OMOBJ *lbl_1_bss_4;
 extern OMOBJMAN *lbl_1_bss_0;
 
 /* .data */
-extern s32 lbl_1_data_0; /* message last seen by the window callback */
+extern u32 lbl_1_data_0; /* message last seen by the window callback */
 extern s16 lbl_1_data_38; /* open window, -1 for none */
 
 /* part 1 */
