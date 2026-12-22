@@ -619,7 +619,7 @@ s32 fn_1_B62C(u32 team, HuVecF *pos, float rotY, float range, float dist)
     return ret;
 }
 
-M626_OBJ *fn_1_B998(s32 no)
+M626_WORK *fn_1_B998(s32 no)
 {
     OMOBJ *obj;
     M626_WORK *work;
@@ -635,7 +635,7 @@ M626_OBJ *fn_1_B998(s32 no)
     if (work->mode == 0) {
         return NULL;
     }
-    return &work->obj;
+    return work;
 }
 
 s32 fn_1_BA10(void)
