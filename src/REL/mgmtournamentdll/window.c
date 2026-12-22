@@ -1,7 +1,16 @@
-/* Message window */
+/* Message window and its sound effects */
+/* Retail does not carry math.h's sqrtf statics in this file's .rodata:
+ * keep include/math.h out. */
+#define _MATH_H
 #include "REL/mgmtournamentdll/mgmtournament.h"
 #include "game/audio.h"
 #include "game/window.h"
+
+typedef struct MgtMesSe_s {
+    u32 mess;
+    s16 speed;
+    s32 seId;
+} MGT_MES_SE;
 
 typedef struct MgtWindow_s {
     HUWINID winId;
@@ -293,4 +302,49 @@ s16 fn_1_2BA0(void)
     HuWinExClose(lbl_1_bss_C8.winId);
     HuPrcSleep(10);
     return result;
+}
+
+MGT_MES_SE lbl_1_data_198[18] = {
+    { MGT_MES(0), 1, 0x3AE },
+    { MGT_MES(0), 2, -1 },
+    { MGT_MES(0), 3, 0x3B0 },
+    { MGT_MES(0), 4, 0x3AE },
+    { MGT_MES(1), 1, 0x3AE },
+    { MGT_MES(2), 1, 0x3B0 },
+    { MGT_MES(3), 1, 0x3AE },
+    { MGT_MES(4), 1, 0x3B0 },
+    { MGT_MES(5), 1, -1 },
+    { MGT_MES(6), 1, 0x3AE },
+    { MGT_MES(7), 1, 0x3AF },
+    { MGT_MES(8), 1, 0x3B0 },
+    { MGT_MES(9), 1, 0x3B0 },
+    { MGT_MES(10), 1, 0x3AE },
+    { MGT_MES(11), 1, 0x3B0 },
+    { MGT_MES(12), 1, 0x3AE },
+    { MGT_MES(13), 1, 0x3B0 },
+    { MGT_MES(14), 1, 0x3B0 },
+};
+s16 lbl_1_data_270 = 64;
+
+void fn_1_2D1C(HUWINID winId, u32 mess, s16 speed)
+{
+    s16 i;
+
+    for (i = 0; i < 18; i++) {
+        if (mess == lbl_1_data_198[i].mess && speed == lbl_1_data_198[i].speed && lbl_1_data_198[i].seId >= 0) {
+            HuAudFXPlayPan(lbl_1_data_198[i].seId, lbl_1_data_270);
+            fn_1_5728();
+        }
+    }
+}
+
+void fn_1_2DF8(s16 pan)
+{
+    if (pan < 32) {
+        pan = 32;
+    }
+    if (pan > 96) {
+        pan = 96;
+    }
+    lbl_1_data_270 = pan;
 }

@@ -87,10 +87,10 @@ s16 fn_1_2128(void);
 void fn_1_2728(s16 playerNo);
 void fn_1_2948(void);
 s16 fn_1_2BA0(void);
-
-/* stage.c */
 void fn_1_2D1C(HUWINID winId, u32 mess, s16 speed);
 void fn_1_2DF8(s16 pan);
+
+/* stage.c */
 void fn_1_2E28(void);
 void fn_1_31B8(void);
 void fn_1_3394(s16 no, s16 onF);

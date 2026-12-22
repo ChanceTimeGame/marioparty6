@@ -17,7 +17,7 @@ double atan2(double y, double x);
 /* frandmod is called unprototyped: game/frand.h stays out of this file */
 
 /* .bss is laid out in reverse definition order */
-OMOBJ *lbl_1_bss_114[5];
+OMOBJ *lbl_1_bss_114[4];
 HU3D_PARMANID lbl_1_bss_10C[4];
 s16 lbl_1_bss_10A;
 s16 lbl_1_bss_108;
