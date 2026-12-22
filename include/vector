@@ -770,7 +770,7 @@ public:
 	vector() {}
 	// m522 fire: CSun's `m_waves(0x400)` (the caller copies the static zero Wave() into a temporary).
 	explicit vector(size_type n) : base(n, value_type()) {}
-	vector(size_type n, const value_type& x) { this->__init(n, x); }
+	vector(size_type n, const value_type& x) : base(n, x) {}
 	vector(const vector& x) : base(x) {}
 	vector& operator=(const vector& x)
 	{
