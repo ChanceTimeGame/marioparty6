@@ -45,6 +45,11 @@ static inline float atan2f(float y, float x)
     return (float)atan2((double)y, (double)x);
 }
 
+static inline float tanf(float x)
+{
+    return (float)tan((double)x);
+}
+
 static inline float fmodf(float x, float m)
 {
     return (float)fmod((double)x, (double)m);
@@ -343,10 +348,10 @@ void fn_1_16B0(s32 *team)
 void fn_1_17A0(OMOBJ *obj)
 {
     M643_WORK *work;
-    s16 i;
+    s32 i;
     s16 no;
+    s16 lightNo;
     s16 night;
-    s32 j;
     s32 team[4];
 
     work = obj->data;
@@ -357,20 +362,17 @@ void fn_1_17A0(OMOBJ *obj)
     lbl_1_bss_148 = -1;
     lbl_1_bss_144 = 0;
     fn_1_16B0(team);
-    for (j = 0; j < M643_BLOCK_MAX; j++) {
-        lbl_1_bss_C[1][j] = 0;
-        lbl_1_bss_C[0][j] = 0;
+    for (i = 0; i < M643_BLOCK_MAX; i++) {
+        lbl_1_bss_C[0][i] = lbl_1_bss_C[1][i] = 0;
     }
     if (night == 0) {
         HuVecF dir = { -2000.0f, -500.0f, -3000.0f };
-        s16 lightNo;
         fn_1_4D0(&dir, &dir);
         lightNo = Hu3DGLightCreate(2000.0f, 500.0f, 3000.0f, dir.x, dir.y, dir.z, 192, 192, 192);
         Hu3DGLightStaticSet(lightNo, TRUE);
         Hu3DGLightInfinitytSet(lightNo);
     } else {
         HuVecF dir;
-        s16 lightNo;
         fn_1_298(&dir, 0.0f, -1000.0f, -3000.0f);
         fn_1_4D0(&dir, &dir);
         lightNo = Hu3DGLightCreate(0.0f, 1000.0f, 3000.0f, dir.x, dir.y, dir.z, 64, 64, 255);
@@ -408,12 +410,12 @@ void fn_1_17A0(OMOBJ *obj)
         no = (team[i] < 2) ? 0 : 1;
         if (team[i] % 2 == 0) {
             lbl_1_bss_174[no] = fn_1_16C(30, sizeof(M643_PLAYER), fn_1_4AEC);
-            lbl_1_bss_174[no]->no = i;
+            lbl_1_bss_174[no]->no = (s16)i;
             lbl_1_bss_174[no]->team = no;
             lbl_1_bss_15C[i] = lbl_1_bss_174[no];
         } else {
             lbl_1_bss_16C[no] = fn_1_16C(30, sizeof(M643_GUNNER), fn_1_83C8);
-            lbl_1_bss_16C[no]->no = i;
+            lbl_1_bss_16C[no]->no = (s16)i;
             lbl_1_bss_16C[no]->team = no;
             lbl_1_bss_15C[i] = lbl_1_bss_16C[no];
         }
@@ -430,6 +432,7 @@ void fn_1_1EB0(OMOBJ *obj)
         MgSeqModeChangeOff();
         work->timer = 0;
         fn_1_20C(obj, fn_1_1F10);
+        return;
     }
 }
 
@@ -444,6 +447,7 @@ void fn_1_1F10(OMOBJ *obj)
     if (work->timer >= 290) {
         MgSeqModeNext();
         fn_1_20C(obj, fn_1_1F98);
+        return;
     }
 }
 
@@ -460,6 +464,7 @@ void fn_1_1F98(OMOBJ *obj)
     }
     if (MgSeqModeGet() == 5) {
         fn_1_20C(obj, fn_1_2058);
+        return;
     }
 }
 
@@ -475,6 +480,7 @@ void fn_1_2058(OMOBJ *obj)
         }
         MgSeqModeSet(6);
         fn_1_20C(obj, fn_1_2168);
+        return;
     }
 }
 
@@ -516,6 +522,7 @@ void fn_1_2300(OMOBJ *obj)
     if (MgSeqModeGet() == 7) {
         MgSeqModeChangeOff();
         fn_1_20C(obj, fn_1_2354);
+        return;
     }
 }
 
@@ -527,6 +534,7 @@ void fn_1_2354(OMOBJ *obj)
         MgSeqModeNext();
         MgSeqModeChangeOn();
         fn_1_20C(obj, NULL);
+        return;
     }
 }
 
@@ -584,7 +592,7 @@ void fn_1_26F4(OMOBJ *obj)
 s32 fn_1_2708(M643_BLOCK *work, s16 blockNo)
 {
     u32 mask;
-    s32 isSet;
+    s32 isSet = 0;
 
     Hu3DModelAttrReset(work->mdlId[blockNo], HU3D_ATTR_DISPOFF);
     mask = MgActorColMapMaskGet(blockNo + 1);
@@ -592,8 +600,8 @@ s32 fn_1_2708(M643_BLOCK *work, s16 blockNo)
     mask |= lbl_1_rodata_110[work->no];
     MgActorColMapMaskSet(blockNo + 1, mask);
     lbl_1_bss_C[work->no][blockNo] = 1;
-    lbl_1_bss_154[work->no]->shake = 5;
-    omVibrate(lbl_1_bss_174[work->no]->no, 20, 7, 3);
+    fn_1_1694(work->no)->shake = 5;
+    omVibrate(fn_1_1640(work->no)->no, 20, 7, 3);
     return isSet;
 }
 
@@ -690,13 +698,12 @@ void fn_1_2E38(OMOBJ *obj)
     if (lbl_1_bss_148 != -1 && MgSeqModeGet() == 7) {
         WipeCreate(WIPE_MODE_OUT, 0, 60);
         work->timer = 0;
-        switch (lbl_1_bss_148) {
-            case 0:
-                fn_1_20C(obj, fn_1_2EF4);
-                break;
-            case 1:
-                fn_1_20C(obj, fn_1_2F5C);
-                break;
+        if (lbl_1_bss_148 == 0) {
+            fn_1_20C(obj, fn_1_2EF4);
+            return;
+        } else if (lbl_1_bss_148 == 1) {
+            fn_1_20C(obj, fn_1_2F5C);
+            return;
         }
     }
 }
@@ -709,6 +716,7 @@ void fn_1_2EF4(OMOBJ *obj)
     if (work->timer >= 60) {
         work->timer = 0;
         fn_1_20C(obj, fn_1_2FBC);
+        return;
     }
 }
 
@@ -719,18 +727,15 @@ void fn_1_2F5C(OMOBJ *obj)
     work->timer++;
     if (work->timer >= 60) {
         fn_1_20C(obj, fn_1_2FBC);
+        return;
     }
-}
-
-static inline float CameraDistGet(float height, float fov)
-{
-    float t = tan(fov * 0.5f);
-    return height / t;
 }
 
 void fn_1_2FBC(OMOBJ *obj)
 {
     M643_CAMERAMAN *work = obj->data;
+    float height;
+    float fov;
     float dist;
 
     Hu3DCameraPerspectiveSet(lbl_1_rodata_60[lbl_1_bss_148], 30.0f, 100.0f, 15000.0f, 1.2f);
@@ -738,7 +743,9 @@ void fn_1_2FBC(OMOBJ *obj)
     Hu3DCameraScissorSet(lbl_1_rodata_60[lbl_1_bss_148], 0, 0, 640, 480);
     Hu3DCameraViewportSet(lbl_1_rodata_60[(lbl_1_bss_148 + 1) % 2], 640.0f, 480.0f, 576.0f, 480.0f, 0.1f, 1.0f);
     Hu3DCameraScissorSet(lbl_1_rodata_60[(lbl_1_bss_148 + 1) % 2], 640, 480, 640, 480);
-    dist = CameraDistGet(450.0f, 0.5235988f);
+    height = 450.0f;
+    fov = 0.5235988f;
+    dist = height / tanf(0.5f * fov);
     Hu3DCameraPosSet(lbl_1_rodata_60[lbl_1_bss_148], lbl_1_data_B8.x, 300.0f + lbl_1_data_B8.y, lbl_1_data_B8.z + dist,
         0.0f, 1.0f, 0.0f,
         lbl_1_data_B8.x, 150.0f + lbl_1_data_B8.y, lbl_1_data_B8.z);
@@ -754,20 +761,25 @@ void fn_1_3300(OMOBJ *obj)
     if (work->timer++ >= 60) {
         lbl_1_bss_144++;
         fn_1_20C(obj, NULL);
+        return;
     }
 }
 
 void fn_1_3374(OMOBJ *obj)
 {
     M643_CAMERA *work = obj->data;
-    HuVecF target;
     HuVecF pos;
+    HuVecF target;
     HuVecF up;
+    float height;
+    float fov;
 
     Hu3DCameraPerspectiveSet(lbl_1_rodata_60[work->no], 30.0f, 100.0f, 20000.0f, lbl_1_rodata_E8[work->no][0]);
     Hu3DCameraViewportSet(lbl_1_rodata_60[work->no], lbl_1_rodata_68[work->no][0][0], lbl_1_rodata_68[work->no][0][1], lbl_1_rodata_68[work->no][0][2], lbl_1_rodata_68[work->no][0][3], 0.0f, 1.0f);
     Hu3DCameraScissorSet(lbl_1_rodata_60[work->no], lbl_1_rodata_A8[work->no][0][0], lbl_1_rodata_A8[work->no][0][1], lbl_1_rodata_A8[work->no][0][2], lbl_1_rodata_A8[work->no][0][3]);
-    work->dist = CameraDistGet(lbl_1_rodata_F8[work->no][0], 0.5235988f);
+    height = lbl_1_rodata_F8[work->no][0];
+    fov = 0.5235988f;
+    work->dist = height / tanf(0.5f * fov);
     fn_1_298(&target, lbl_1_data_AC.x, 550.0f, lbl_1_data_AC.z);
     target.x += 500.0f;
     pos = target;
@@ -785,6 +797,7 @@ void fn_1_3680(OMOBJ *obj)
     if (MgSeqModeGet() == 2) {
         work->timer = 0;
         fn_1_20C(obj, fn_1_36DC);
+        return;
     }
 }
 
@@ -795,9 +808,13 @@ void fn_1_36DC(OMOBJ *obj)
     HuVecF target;
     HuVecF up;
     HuVecF playerPos;
+    float height;
+    float fov;
 
-    work->dist = CameraDistGet(lbl_1_rodata_F8[work->no][0], 0.5235988f);
-    MgActorPosGet(lbl_1_bss_174[work->no]->player->actor, &playerPos);
+    height = lbl_1_rodata_F8[work->no][0];
+    fov = 0.5235988f;
+    work->dist = height / tanf(0.5f * fov);
+    MgActorPosGet(fn_1_1640(work->no)->player->actor, &playerPos);
     fn_1_298(&target, playerPos.x, 550.0f, playerPos.z);
     target.x += 500.0f;
     pos = target;
@@ -822,6 +839,7 @@ void fn_1_36DC(OMOBJ *obj)
     if (work->timer++ >= 230) {
         work->timer = 0;
         fn_1_20C(obj, fn_1_3A98);
+        return;
     }
 }
 
@@ -836,6 +854,7 @@ void fn_1_3A98(OMOBJ *obj)
     HuVecF playerPos;
     float rate;
     float height;
+    float fov;
 
     work->timer++;
     rate = work->timer / 60.0f;
@@ -855,8 +874,9 @@ void fn_1_3A98(OMOBJ *obj)
     scissor[3] = (1.0f - rate) * lbl_1_rodata_A8[work->no][0][3] + rate * lbl_1_rodata_A8[work->no][1][3];
     Hu3DCameraScissorSet(lbl_1_rodata_60[work->no], scissor[0], scissor[1], scissor[2], scissor[3]);
     height = (1.0f - rate) * lbl_1_rodata_F8[work->no][0] + rate * lbl_1_rodata_F8[work->no][1];
-    work->dist = CameraDistGet(height, 0.5235988f);
-    MgActorPosGet(lbl_1_bss_174[work->no]->player->actor, &playerPos);
+    fov = 0.5235988f;
+    work->dist = height / tanf(0.5f * fov);
+    MgActorPosGet(fn_1_1640(work->no)->player->actor, &playerPos);
     fn_1_298(&target, playerPos.x, 550.0f, playerPos.z);
     target.x += 500.0f;
     pos = target;
@@ -871,6 +891,7 @@ void fn_1_3A98(OMOBJ *obj)
     Hu3DCameraPosSetV(lbl_1_rodata_60[work->no], &pos, &up, &target);
     if (work->timer >= 60) {
         fn_1_20C(obj, fn_1_40FC);
+        return;
     }
 }
 
@@ -885,8 +906,8 @@ void fn_1_40FC(OMOBJ *obj)
     HuVecF up;
 
     fn_1_298(&up, 0.0f, 1.0f, 0.0f);
-    MgActorPosGet(lbl_1_bss_174[work->no]->player->actor, &playerPos);
-    gunnerPos = lbl_1_bss_16C[work->no]->pos;
+    MgActorPosGet(fn_1_1640(work->no)->player->actor, &playerPos);
+    gunnerPos = fn_1_165C(work->no)->pos;
     fn_1_460(&mid, &playerPos, &gunnerPos);
     fn_1_6B0(&mid, &mid, 0.5f);
     fn_1_298(&target, playerPos.x, 550.0f, playerPos.z);
@@ -911,6 +932,7 @@ void fn_1_40FC(OMOBJ *obj)
     }
     if (MgSeqModeGet() == 7) {
         fn_1_20C(obj, NULL);
+        return;
     }
 }
 
