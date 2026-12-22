@@ -40,6 +40,16 @@ static inline float fmodf(float x, float m)
 
 /* @@FILE object.c@@ */
 /* Scratch copies of part 1's object.c functions that retail inlines in part 2's. */
+OMOBJ *lbl_1_bss_4BC[128];
+OMOBJ *lbl_1_bss_4B8;
+OMOBJ *lbl_1_bss_4B4;
+s32 lbl_1_bss_4B0;
+s32 lbl_1_bss_4AC;
+s32 lbl_1_bss_3E0[51];
+s32 lbl_1_bss_378[26];
+OMOBJ *lbl_1_bss_310[26];
+HuVecF lbl_1_data_270[2] = { { 0.0f, 0.0f, 0.0f }, { 0.0f, 160.0f, -850.0f } };
+
 OMOBJ *fn_1_8EF8(s32 type, s32 index)
 {
     OMOBJ *obj;
@@ -1360,8 +1370,8 @@ void fn_1_E460(OMOBJ *obj)
 void fn_1_E4DC(OMOBJ *obj)
 {
     M674_DRAWWORK *work = obj->data;
-    s32 i;
     M674_DUST *dust;
+    s32 i;
     GXColor *color;
     s32 alpha;
 
@@ -2332,3 +2342,85 @@ void *fn_1_11444(s32 type, s32 index)
     }
     return NULL;
 }
+
+/* @@STUBS@@ part 1 functions called here, for scoring only */
+s32 fn_1_E18(s32 fileNo)
+{
+    return 0;
+}
+
+s32 fn_1_E20(void)
+{
+    return 0;
+}
+
+s32 fn_1_F3C(void)
+{
+    return 0;
+}
+
+s32 fn_1_36BC(HuVecF *pos)
+{
+    return 0;
+}
+
+s32 fn_1_4040(s32 seNo, HuVecF *pos)
+{
+    return 0;
+}
+
+s32 fn_1_4994(s32 dataNum)
+{
+    return 0;
+}
+
+float fn_1_4BAC(float start, float end, float t)
+{
+    return 0;
+}
+
+float fn_1_4CC8(float start, float end)
+{
+    return 0;
+}
+
+float fn_1_4D7C(HuVecF *a, HuVecF *b)
+{
+    return 0;
+}
+
+float fn_1_4E18(HuVecF *a, HuVecF *b)
+{
+    return 0;
+}
+
+void fn_1_4F84(HuVecF *a, HuVecF *b, float t, HuVecF *out)
+{
+}
+
+s32 fn_1_4FDC(HuVecF *a, HuVecF *b, float gravity, float height, HuVecF *vel)
+{
+    return 0;
+}
+
+void fn_1_67B0(M674_OBJ *work)
+{
+}
+
+void fn_1_67CC(M674_OBJ *work, s32 motNo, float speed)
+{
+}
+
+s32 fn_1_7660(M674_COLL *coll, M674_COLL *other)
+{
+    return 0;
+}
+
+void fn_1_8894(M674_OBJ *work)
+{
+}
+
+void fn_1_88C8(M674_OBJ *work, s16 modelId)
+{
+}
+
