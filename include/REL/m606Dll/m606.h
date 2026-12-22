@@ -13,7 +13,11 @@
 #include "game/init.h"
 #include "game/memory.h"
 #include "game/mgscore.h"
+/* Retail calls MgTimerDispOff unprototyped: its result is copied as an int (fn_1_B20C) */
+#define MgTimerDispOff MgTimerDispOff_proto
 #include "game/mgtimer.h"
+#undef MgTimerDispOff
+int MgTimerDispOff();
 #include "game/object.h"
 #include "game/pad.h"
 #include "game/printfunc.h"
@@ -36,7 +40,7 @@ typedef struct M606Work_s {
     s32 padNo; /* 0x10: -1 = computer */
     s32 dif; /* 0x14: computer difficulty */
     s32 lightId; /* 0x18: fn_1_3144 */
-    s32 unk1C; /* 0x1C */
+    s32 winLightId; /* 0x1C: light id of the winner model */
     s32 unk20; /* 0x20 */
     s32 unk24; /* 0x24: 3 = trans/scale no longer follow the actor */
     s32 unk28; /* 0x28 */
@@ -45,20 +49,20 @@ typedef struct M606Work_s {
     s32 unk34; /* 0x34 */
     s32 unk38; /* 0x38 */
     s32 hitTime; /* 0x3C: frames since the last hit, 0x7FFF at most */
-    s32 pattern; /* 0x40: row of lbl_1_rodata_40 last dealt */
-    s32 unk44; /* 0x44 */
+    s32 pattern; /* 0x40: section of the ring the player is in, 0-7 (row of lbl_1_rodata_40) */
+    s32 unk44; /* 0x44: laps */
     s32 unk48; /* 0x48 */
     s32 unk4C; /* 0x4C */
     s32 unk50; /* 0x50 */
     s32 unk54; /* 0x54 */
-    s32 unk58; /* 0x58 */
-    s32 unk5C; /* 0x5C */
+    float unk58; /* 0x58: x */
+    float unk5C; /* 0x5C: z */
     s32 unk60; /* 0x60 */
     s32 unk64; /* 0x64 */
     s32 unk68; /* 0x68 */
-    s32 unk6C; /* 0x6C: the pad is ignored in Decathlon while set */
+    s32 unk6C; /* 0x6C: Decathlon, 1 finished, 2 time up; the pad is ignored while set */
     s32 comOfs; /* 0x70: computer, random radius offset */
-    s32 comEnemy; /* 0x74: computer, the enemy it is chased by, -1 none */
+    s32 comEnemy; /* 0x74: the enemy of the section that hit the player, -1 none */
     s32 unk78; /* 0x78 */
     s32 unk7C; /* 0x7C */
     s32 comTime; /* 0x80 */
@@ -87,15 +91,15 @@ typedef struct M606Enemy_s {
     float dirZ; /* 0x30 */
     float t; /* 0x34: place on the line, 0 to 1 */
     float speed; /* 0x38 */
-    s32 unk3C; /* 0x3C */
-    float unk40; /* 0x40 */
-    float unk44; /* 0x44 */
+    s32 unk3C; /* 0x3C: 1 hit by a player (or the other enemy), 2 hit an enemy */
+    float unk40; /* 0x40: x of the hit direction */
+    float unk44; /* 0x44: z of the hit direction */
     s32 time; /* 0x48 */
     s32 state; /* 0x4C */
     s32 unk50; /* 0x50 */
     s32 unk54; /* 0x54 */
     s32 effectNo; /* 0x58: -1 none */
-    float unk5C; /* 0x5C: at most 1 */
+    float unk5C; /* 0x5C: below 1 while it jumps in */
 } M606_ENEMY;
 
 /* How to place an enemy (lbl_1_rodata_40[8][12], 0x18 bytes) */
