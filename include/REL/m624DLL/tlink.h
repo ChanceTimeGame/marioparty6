@@ -33,9 +33,9 @@ public:
     T *last() { return static_cast<T *>(CLinkNode::prev()); }
     CLinkNode *end() { return this; }
 
-    static void exec(TLinkList *list, ExecFunc func);
     /* for a func that may delete its item */
     static void execSafe(TLinkList *list, ExecFunc func);
+    static void exec(TLinkList *list, ExecFunc func);
 };
 
 template <class T>

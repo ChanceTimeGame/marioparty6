@@ -10,15 +10,9 @@ namespace m624 {
 TLinkList<CPlayerBase> CPlayerBase::list;
 int CPlayerBase::s_winnerNum;
 
-static inline Vec MakeVec(float x, float y, float z)
-{
-    Vec v = { x, y, z };
-    return v;
-}
-
 void CPlayerBase::CreateAll()
 {
-    static Vec s_pos[] = { { METER(-8.6), METER(5.25), METER(-12.5) }, { METER(-7.2), METER(5.25), METER(-12.5) } };
+    static Vec s_pos[] = { { Meter(-8.6), Meter(5.25), Meter(-12.5) }, { Meter(-7.2), Meter(5.25), Meter(-12.5) } };
     int table[2];
     const Vec *pos = s_pos;
     GetPlayerTable(table);
@@ -165,7 +159,7 @@ void CPlayerBase::setMotion(unsigned int motion, float start, float end, bool lo
     assert(motion < m_motion_id.size());
     if (m_motion != (int)motion || isMotionEnd()) {
         CharModelAttrSet(m_charNo, HU3D_MOTATTR_PAUSE);
-        CharMotionShiftSet(m_charNo, m_motion_id.at(motion), start, end, loop ? HU3D_MOTATTR_LOOP : 0);
+        CharMotionShiftSet(m_charNo, m_motion_id[motion], start, end, loop ? HU3D_MOTATTR_LOOP : 0);
         m_motion = motion;
     }
 }

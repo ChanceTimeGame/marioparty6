@@ -7,7 +7,6 @@
 
 namespace m624 {
 
-/* the areas of the two holes in the floor */
 static inline float Sqr(const float &x)
 {
     return x * x;
@@ -16,13 +15,29 @@ static inline float Sqr(const float &x)
 template <class T>
 static inline T Clamp(T x, T min, T max)
 {
-    return x < min ? min : (x > max ? max : x);
+    if (x < min) {
+        return min;
+    } else if (x > max) {
+        return max;
+    } else {
+        return x;
+    }
 }
 
 static inline Vec *Normalize(Vec *v)
 {
     PSVECNormalize(v, v);
     return v;
+}
+
+static inline void Scale(Vec *src, Vec *dst, float scale)
+{
+    PSVECScale(src, dst, scale);
+}
+
+static inline float Mag(Vec *v)
+{
+    return PSVECMag(v);
 }
 
 CPlayerRunner::CPlayerRunner(int no, const Vec *pos)
@@ -38,7 +53,8 @@ CPlayerRunner::CPlayerRunner(int no, const Vec *pos)
     MgPlayerAttrSet(m_mgPlayer, 1);
     MgPlayerDespawn(m_mgPlayer);
     createMotion();
-    Hu3DModelLayerSet(getModel(), 4);
+    HU3D_MODELID id = m_mgPlayer->actor->mdlId;
+    Hu3DModelLayerSet(id, 4);
     setVisible(false);
     m_vel.x = 0.0f;
     m_vel.y = 0.0f;
@@ -93,7 +109,7 @@ void CPlayerRunner::procEnter()
 {
     Vec pos = m_startPos;
     pos.z += 400.0f;
-    if (MgPlayerVecChase(m_mgPlayer, &pos, PerSec(METER(2.3)), 10.0f)) {
+    if (MgPlayerVecChase(m_mgPlayer, &pos, PerSec(Meter(2.3)), 10.0f)) {
         setProc(&CPlayerBase::main);
     }
 }
@@ -138,7 +154,7 @@ void CPlayerRunner::updateColMask()
     Vec pos;
     MgActorPosGet(m_mgPlayer->actor, &pos);
     int mask = 1;
-    if (pos.z > METER(-6.5)) {
+    if (pos.z > Meter(-6.5)) {
         mask |= 2;
     }
     MgActorColMaskSet(m_mgPlayer->actor, mask);
@@ -155,7 +171,7 @@ bool CPlayerRunner::checkFall()
         if (pos.y >= axis->y) {
             continue;
         }
-        if (sqrt(Sqr(pos.x - axis->x) + Sqr(pos.z - axis->z)) > 100) {
+        if (sqrt(Sqr(pos.x - axis->x) + Sqr(pos.z - axis->z)) > Meter(1)) {
             continue;
         }
         float y = axis->y - pos.y;
@@ -205,9 +221,7 @@ void CPlayerRunner::knock()
     PSVECSubtract(&m_fallPos, &center, &dir);
     float angle = Clamp<double>(atan2(dir.x, dir.z), DEG_TO_RAD(-40.0), DEG_TO_RAD(-10.0));
     SetVec(&dir, sin(angle), 1.0, cos(angle));
-    float speed = PerSec(4800);
-    PSVECNormalize(&dir, &dir);
-    PSVECScale(&dir, &m_vel, speed);
+    Scale(Normalize(&dir), &m_vel, PerSec(Meter(48)));
     m_rot.y = RAD_TO_DEG(M_PI + atan2(m_vel.x, m_vel.z));
     startFall();
     vibrate(1);
@@ -230,8 +244,7 @@ void CPlayerRunner::procFall()
     bool underF = m_pos.y < -2000.0f;
     Vec dir;
     SetVec(&dir, m_pos.x - m_fallPos.x, 0.0, m_pos.z - m_fallPos.z);
-    float dist = PSVECMag(&dir);
-    bool farF = dist > 3000.0f;
+    bool farF = Mag(&dir) > 3000.0f;
     if (underF || farF) {
         setVisible(false);
         CharModelVoiceFlagSet(m_charNo, FALSE);
@@ -268,7 +281,7 @@ void CPlayerRunner::procRespawn()
 void CPlayerRunner::procReturn()
 {
     float dist = 400.0f;
-    float speed = PerSec(METER(2.3));
+    float speed = PerSec(Meter(2.3));
     Vec pos = m_startPos;
     pos.z += dist;
     m_pos.z += speed;
@@ -307,8 +320,8 @@ void CPlayerRunner::procGoal()
         actor->colGroundAttr |= 2;
     }
     Vec goal;
-    SetVec(&goal, METER(8.0), m_startPos.y, m_startPos.z + 400.0f);
-    if (MgPlayerVecChase(m_mgPlayer, &goal, PerSec(METER(2.0)), 10.0f)) {
+    SetVec(&goal, Meter(8.0), m_startPos.y, m_startPos.z + Meter(4.0f));
+    if (MgPlayerVecChase(m_mgPlayer, &goal, PerSec(Meter(2.0)), 10.0f)) {
         startWait();
     }
 }
@@ -335,14 +348,13 @@ void CPlayerRunner::procWait()
 
 void CPlayerRunner::result()
 {
-    int motion = m_winF ? 1 : 2;
-    setMotion(motion, false);
+    setMotion(m_winF ? 1 : 2, false);
     setProc(&CPlayerBase::main);
 }
 
 void CPlayerRunner::draw()
 {
-    HU3D_MODELID id = getModel();
+    HU3D_MODELID id = m_mgPlayer->actor->mdlId;
     if (!m_fallF) {
         Vec oldPos = m_pos;
         MgActorPosGet(m_mgPlayer->actor, &m_pos);
@@ -353,15 +365,15 @@ void CPlayerRunner::draw()
         m_rot.z = 0.0f;
         m_motion = -1;
         if (m_scale >= 0.0f) {
-            Hu3DModelScaleSet(id, m_scale, m_scale, m_scale);
+            Hu3DModelScaleSet((int)id, m_scale, m_scale, m_scale);
         }
         SetVoicePan(1, m_charNo, &m_pos);
     } else {
         PSVECAdd(&m_vel, &m_pos, &m_pos);
         m_vel.y -= s_gravity;
-        Hu3DModelPosSetV(id, &m_pos);
+        Hu3DModelPosSetV((int)id, &m_pos);
         SetVoicePan(1, m_charNo, &m_pos);
-        Hu3DModelRotSetV(id, &m_rot);
+        Hu3DModelRotSetV((int)id, &m_rot);
     }
 }
 
@@ -388,7 +400,7 @@ bool CPlayerRunner::isGrounded()
     }
     u32 code = 0;
     MgActorColCodeGet(m_mgPlayer->actor, &code);
-    return (code & 0x407F) != 0;
+    return (bool)((code & 0x407F) != 0);
 }
 
 void CPlayerRunner::shadowOn()
@@ -414,11 +426,11 @@ void CPlayerRunner::updateShadow()
         return;
     }
     for (int i = 0; i < 3; i++) {
-        float z = METER(0.8 * (i - 1));
+        float z = Meter(0.8 * (i - 1));
         Vec top;
         Vec bottom;
         MGACTOR_COLMAP_POLY poly;
-        SetVec(&top, pos->x, pos->y + 3000.0f, pos->z + z);
+        SetVec(&top, pos->x, pos->y + Meter(30.0f), pos->z + z);
         SetVec(&bottom, pos->x, pos->y, pos->z + z);
         if (MgActorColMapPolyGet(&top, &bottom, 3, &poly)) {
             shadowOff();
@@ -462,8 +474,7 @@ void CPlayerRunner::updateColRot()
             float diff = angle.diff(m_colRot, rot);
             float rotY;
             MgActorRotYGet(m_mgPlayer->actor, &rotY);
-            rotY += diff;
-            MgActorRotYSet(m_mgPlayer->actor, rotY);
+            MgActorRotYSet(m_mgPlayer->actor, rotY += diff);
         }
         m_colObj = obj;
         m_colRot = angle.wrap(rot);
@@ -488,13 +499,7 @@ float CAngle::diff(float a, float b)
 {
     float d = wrap(b) - wrap(a);
     float dist = d < 0.0f ? -d : d;
-    float ret;
-    if (dist < m_range * 0.5f) {
-        ret = d;
-    } else {
-        ret = (m_range - dist) * (d < 0.0f ? 1 : -1);
-    }
-    return ret;
+    return dist < m_range / 2.0f ? d : (m_range - dist) * (d < 0.0f ? 1 : -1);
 }
 
 float CAngle::approach(float value, double rate)

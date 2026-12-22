@@ -16,10 +16,14 @@ T PerSec(T speed)
 }
 
 /* metres to centimetres, the unit of the game's space */
-#define METER(m) (100.0 * (m))
+template <class T>
+inline T Meter(T m)
+{
+    return 100 * m;
+}
 
 inline int TimeLimitInit() { return 30 * 60; }
-inline float GravityInit() { return METER(9.80665) / 3600.0; }
+inline float GravityInit() { return 100.0 * 9.80665 / (60.0 * 60.0); }
 
 static int s_timeLimit = TimeLimitInit();
 static float s_gravity = GravityInit(); /* per frame */

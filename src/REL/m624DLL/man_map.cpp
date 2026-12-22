@@ -44,9 +44,9 @@ CMapMan::CMapMan()
     assert(light_id >= 0);
     Vec dir;
     Vec pos;
-    Vec target = { 0.0f, 655.0f, -150.0f };
     GXColor color;
-    Hu3DGLightParamGet(light_id, &pos, &dir, &color);
+    Hu3DGLightParamGet((int)light_id, &pos, &dir, &color);
+    Vec target = { 0.0f, 655.0f, -150.0f };
     SetShadowDir(1, &dir, &target, 2000.0f, 1200.0f, 5.0f);
     Hu3DShadowTPLvlSet(0.3f);
     PlaySe(0x6FF);
@@ -85,11 +85,11 @@ void CMapMan::initGear()
 
 void CMapMan::initCol()
 {
-    HU3D_MODELID model[] = { m_colModel.id(), m_gearColModel.id() };
+    HU3D_MODELID model[] = { m_colModel, m_gearColModel };
     MgActorColMapInit(model, 2, 16);
     for (int i = 0; i < 2; i++) {
         MgActorColMapMaskSet(i, 1 << i);
-        Hu3DModelAttrSet(model[i], HU3D_ATTR_DISPOFF);
+        Hu3DModelAttrSet((int)model[i], HU3D_ATTR_DISPOFF);
     }
 }
 
@@ -118,15 +118,21 @@ void CMapMan::setSpeed(float speed)
 template <class T>
 static inline T Clamp(T x, T min, T max)
 {
-    return x < min ? min : (x > max ? max : x);
+    if (x < min) {
+        return min;
+    } else if (x > max) {
+        return max;
+    } else {
+        return x;
+    }
 }
 
 void CMapMan::speedUp()
 {
     if (m_speedUpF) {
         float sign = m_speed.get() < 0.0 ? -1.0 : 1.0;
-        float speed = Clamp<float>((1.0 + 0.03f) * m_speed.get(), -3.0f, 3.0f);
-        m_speed.set(speed, sign, SecToFrame(2));
+        float speed = (1.0 + 0.03f) * m_speed.get();
+        m_speed.set(Clamp(speed, -3.0f, 3.0f), sign, SecToFrame(2));
     }
 }
 
