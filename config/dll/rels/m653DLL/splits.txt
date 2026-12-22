@@ -5,3 +5,172 @@ Sections:
 	.rodata     type:rodata align:8
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/m653DLL/tu_0000.cpp:
+	.text       start:0x00000000 end:0x000061CC
+	.ctors      start:0x00000000 end:0x00000004
+
+REL/m653DLL/tu_61CC.cpp:
+	.text       start:0x000061CC end:0x00008BA4
+	.ctors      start:0x00000004 end:0x00000008
+
+REL/m653DLL/tu_8BA4.cpp:
+	.text       start:0x00008BA4 end:0x0000A900
+	.ctors      start:0x00000008 end:0x0000000C
+
+REL/m653DLL/tu_A900.cpp:
+	.text       start:0x0000A900 end:0x0000BD64
+	.ctors      start:0x0000000C end:0x00000010
+
+REL/m653DLL/player_table_1vs1.cpp:
+	.text       start:0x0000BD64 end:0x0000BE28
+	.data       start:0x00000308 end:0x00000338
+
+REL/m653DLL/sound3d.cpp:
+	.text       start:0x0000BE28 end:0x0000E204
+	.rodata     start:0x00000470 end:0x000004A8
+	.data       start:0x00000338 end:0x00000408
+
+REL/m653DLL/heap.cpp:
+	.text       start:0x0000E204 end:0x0000E384
+	.rodata     start:0x000004A8 end:0x000004E0
+	.data       start:0x00000408 end:0x00000428
+	.bss        start:0x000000C8 end:0x000000CC
+
+REL/ptmf.c:
+	.text       start:0x0000E384 end:0x0000E4CC
+	.rodata     start:0x000004E0 end:0x000004EC
+
+REL/m653DLL/new.cpp:
+	.text       start:0x0000E4CC end:0x0000E694
+	.rodata     start:0x000004F0 end:0x00000528
+	.data       start:0x00000428 end:0x00000450
+
+REL/m653DLL/camera.cpp:
+	.text       start:0x0000E694 end:0x0000EEA0
+	.rodata     start:0x00000528 end:0x00000598
+
+REL/m653DLL/camera_ut0.cpp:
+	.text       start:0x0000EEA0 end:0x00010298
+	.rodata     start:0x00000598 end:0x000005F8
+	.data       start:0x00000450 end:0x000004A8
+
+REL/m653DLL/camera_ut1.cpp:
+	.text       start:0x00010298 end:0x0001061C
+	.rodata     start:0x000005F8 end:0x00000640
+
+REL/m653DLL/ctrl_point.cpp:
+	.text       start:0x0001061C end:0x00010B58
+	.rodata     start:0x00000640 end:0x00000648
+	.data       start:0x000004A8 end:0x000004E0
+	.bss        start:0x000000D0 end:0x000000D8
+
+REL/m653DLL/chara.cpp:
+	.text       start:0x00010B58 end:0x00010CEC
+	.rodata     start:0x00000648 end:0x00000680
+
+REL/m653DLL/chara_motion.cpp:
+	.text       start:0x00010CEC end:0x00011C8C
+	.rodata     start:0x00000680 end:0x000006C0
+	.data       start:0x000004E0 end:0x000011E8
+
+REL/m653DLL/debug.cpp:
+	.text       start:0x00011C8C end:0x00011ED4
+	.rodata     start:0x000006C0 end:0x00000718
+
+REL/m653DLL/event.cpp:
+	.text       start:0x00011ED4 end:0x00017544
+	.rodata     start:0x00000718 end:0x00000778
+	.data       start:0x000011E8 end:0x000012C8
+	.bss        start:0x000000D8 end:0x000000DC
+
+REL/m653DLL/tu_17544.cpp:
+	.text       start:0x00017544 end:0x00018214
+
+REL/m653DLL/game_object.cpp:
+	.text       start:0x00018214 end:0x0001838C
+	.rodata     start:0x000007B0 end:0x000007F0
+	.data       start:0x00001310 end:0x00001338
+
+REL/m653DLL/game_object_man.cpp:
+	.text       start:0x0001838C end:0x0001A804
+	.rodata     start:0x000007F0 end:0x00000830
+	.data       start:0x00001338 end:0x000013C0
+
+REL/m653DLL/divide.cpp:
+	.text       start:0x0001A804 end:0x0001A8E8
+
+REL/m653DLL/free.cpp:
+	.text       start:0x0001A8E8 end:0x0001ABAC
+	.data       start:0x000013C0 end:0x000013E0
+
+REL/m653DLL/linknode.cpp:
+	.text       start:0x0001ABAC end:0x0001B588
+	.rodata     start:0x00000830 end:0x00000870
+
+REL/m653DLL/minigame_core.cpp:
+	.text       start:0x0001B588 end:0x0001C104
+	.ctors      start:0x00000010 end:0x00000014
+	.rodata     start:0x00000870 end:0x000008C8
+	.data       start:0x000013E0 end:0x00001418
+	.bss        start:0x000000E0 end:0x000000EC
+
+REL/m653DLL/model.cpp:
+	.text       start:0x0001C104 end:0x0001D594
+	.rodata     start:0x000008C8 end:0x000008D0
+	.data       start:0x00001418 end:0x00001438
+	.bss        start:0x000000F0 end:0x000000F2
+
+REL/m653DLL/mt19937.cpp:
+	.text       start:0x0001D594 end:0x0001E594
+	.rodata     start:0x000008D0 end:0x00000940
+
+REL/m653DLL/tu_1E594.cpp:
+	.text       start:0x0001E594 end:0x0001E958
+
+REL/m653DLL/p_chara.cpp:
+	.text       start:0x0001E958 end:0x0001EA18
+
+REL/m653DLL/p_info.cpp:
+	.text       start:0x0001EA18 end:0x0001FE88
+	.rodata     start:0x000009B0 end:0x000009C8
+	.data       start:0x00001438 end:0x000014C0
+
+REL/m653DLL/random.cpp:
+	.text       start:0x0001FE88 end:0x00020018
+	.ctors      start:0x00000014 end:0x00000018
+	.rodata     start:0x000009C8 end:0x00000A08
+	.bss        start:0x000000F8 end:0x00000AC0
+
+REL/runtime.c:
+	.text       start:0x00020018 end:0x00020A5C
+	.rodata     start:0x00000A08 end:0x00000A20
+
+REL/m653DLL/scene_shadow.cpp:
+	.text       start:0x00020A5C end:0x00022AD4
+	.rodata     start:0x00000A20 end:0x00000AA0
+	.data       start:0x000014C0 end:0x00001528
+	.bss        start:0x00000AC0 end:0x00000AC8
+
+REL/m653DLL/tu_22AD4.cpp:
+	.text       start:0x00022AD4 end:0x00022FFC
+
+REL/m653DLL/startup.cpp:
+	.text       start:0x00022FFC end:0x000230A4
+	.rodata     start:0x00000B08 end:0x00000B48
+
+REL/m653DLL/subthread.cpp:
+	.text       start:0x000230A4 end:0x00023390
+	.rodata     start:0x00000B48 end:0x00000B88
+	.data       start:0x00001528 end:0x00001588
+
+REL/m653DLL/thread.cpp:
+	.text       start:0x00023390 end:0x00023808
+	.rodata     start:0x00000B88 end:0x00000BD8
+	.data       start:0x00001588 end:0x00001634
+	.bss        start:0x00000AC8 end:0x00000AC9
+
+REL/m653DLL/timer.cpp:
+	.text       start:0x00023808 end:0x00023C54
+	.rodata     start:0x00000BD8 end:0x00000C15
+	.data       start:0x00001638 end:0x00001655

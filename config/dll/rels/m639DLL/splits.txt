@@ -5,3 +5,193 @@ Sections:
 	.rodata     type:rodata align:32
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/m639DLL/tu_0000.cpp:
+	.text       start:0x00000000 end:0x0000067C
+	.ctors      start:0x00000000 end:0x00000004
+
+REL/m639DLL/tu_067C.cpp:
+	.text       start:0x0000067C end:0x00001360
+	.ctors      start:0x00000004 end:0x00000008
+
+REL/m639DLL/tu_1360.cpp:
+	.text       start:0x00001360 end:0x00002B74
+	.ctors      start:0x00000008 end:0x0000000C
+
+REL/m639DLL/tu_2B74.cpp:
+	.text       start:0x00002B74 end:0x00002F20
+	.ctors      start:0x0000000C end:0x00000010
+
+REL/m639DLL/tu_2F20.cpp:
+	.text       start:0x00002F20 end:0x000038CC
+	.ctors      start:0x00000010 end:0x00000014
+
+REL/m639DLL/tu_38CC.cpp:
+	.text       start:0x000038CC end:0x00005640
+	.ctors      start:0x00000014 end:0x00000018
+
+REL/m639DLL/tu_5640.cpp:
+	.text       start:0x00005640 end:0x00005C80
+	.ctors      start:0x00000018 end:0x0000001C
+
+REL/m639DLL/tu_5C80.cpp:
+	.text       start:0x00005C80 end:0x0000BD8C
+	.ctors      start:0x0000001C end:0x00000020
+
+REL/m639DLL/tu_BD8C.cpp:
+	.text       start:0x0000BD8C end:0x0000C28C
+	.ctors      start:0x00000020 end:0x00000024
+
+REL/m639DLL/tu_C28C.cpp:
+	.text       start:0x0000C28C end:0x0000DE1C
+	.ctors      start:0x00000024 end:0x00000028
+
+REL/m639DLL/tu_DE1C.cpp:
+	.text       start:0x0000DE1C end:0x0000E9A0
+	.ctors      start:0x00000028 end:0x0000002C
+
+REL/m639DLL/tu_E9A0.cpp:
+	.text       start:0x0000E9A0 end:0x0000E9B0
+
+REL/m639DLL/sound3d.cpp:
+	.text       start:0x0000E9B0 end:0x00010D8C
+	.rodata     start:0x000005E0 end:0x00000618
+	.data       start:0x00000728 end:0x000007F8
+
+REL/m639DLL/heap.cpp:
+	.text       start:0x00010D8C end:0x00010F0C
+	.rodata     start:0x00000618 end:0x00000650
+	.data       start:0x000007F8 end:0x00000818
+	.bss        start:0x000000F0 end:0x000000F4
+
+REL/global_destructor_chain.c:
+	.text       start:0x00010F0C end:0x00010F94
+	.dtors      start:0x00000000 end:0x00000004
+	.bss        start:0x000000F8 end:0x000000FC
+
+REL/ptmf.c:
+	.text       start:0x00010F94 end:0x000110DC
+	.rodata     start:0x00000650 end:0x0000065C
+
+REL/m639DLL/new.cpp:
+	.text       start:0x000110DC end:0x000112A4
+	.rodata     start:0x00000660 end:0x00000698
+	.data       start:0x00000818 end:0x00000840
+
+REL/m639DLL/camera.cpp:
+	.text       start:0x000112A4 end:0x00011AB0
+	.rodata     start:0x00000698 end:0x00000708
+
+REL/m639DLL/camera_ut0.cpp:
+	.text       start:0x00011AB0 end:0x00013654
+	.rodata     start:0x00000708 end:0x00000768
+	.data       start:0x00000840 end:0x00000898
+
+REL/m639DLL/camera_ut1.cpp:
+	.text       start:0x00013654 end:0x000139D8
+	.rodata     start:0x00000768 end:0x000007B0
+
+REL/m639DLL/chara.cpp:
+	.text       start:0x000139D8 end:0x00013B6C
+	.rodata     start:0x000007B0 end:0x000007E8
+
+REL/m639DLL/chara_motion.cpp:
+	.text       start:0x00013B6C end:0x00014B0C
+	.rodata     start:0x000007E8 end:0x00000828
+	.data       start:0x00000898 end:0x000015A0
+
+REL/m639DLL/debug.cpp:
+	.text       start:0x00014B0C end:0x00014D54
+	.rodata     start:0x00000828 end:0x00000880
+
+REL/m639DLL/event.cpp:
+	.text       start:0x00014D54 end:0x0001A9EC
+	.rodata     start:0x00000880 end:0x000008E0
+	.data       start:0x000015A0 end:0x00001690
+	.bss        start:0x00000100 end:0x00000104
+
+REL/m639DLL/game_object.cpp:
+	.text       start:0x0001A9EC end:0x0001AB64
+	.rodata     start:0x000008E0 end:0x00000920
+	.data       start:0x00001690 end:0x000016B8
+
+REL/m639DLL/game_object2.cpp:
+	.text       start:0x0001AB64 end:0x0001AC94
+	.rodata     start:0x00000920 end:0x00000960
+	.data       start:0x000016B8 end:0x000016D0
+
+REL/m639DLL/game_object_man.cpp:
+	.text       start:0x0001AC94 end:0x0001D10C
+	.rodata     start:0x00000960 end:0x000009A0
+	.data       start:0x000016D0 end:0x00001758
+
+REL/m639DLL/divide.cpp:
+	.text       start:0x0001D10C end:0x0001D1F0
+
+REL/m639DLL/free.cpp:
+	.text       start:0x0001D1F0 end:0x0001D4B4
+	.data       start:0x00001758 end:0x00001778
+
+REL/m639DLL/linknode.cpp:
+	.text       start:0x0001D4B4 end:0x0001DE90
+	.rodata     start:0x000009A0 end:0x000009E0
+
+REL/m639DLL/gameobject.cpp:
+	.text       start:0x0001DE90 end:0x0001E1AC
+	.ctors      start:0x0000002C end:0x00000030
+	.bss        start:0x00000108 end:0x00000120
+
+REL/m639DLL/minigame_core.cpp:
+	.text       start:0x0001E1AC end:0x0001ED28
+	.ctors      start:0x00000030 end:0x00000034
+	.rodata     start:0x000009E0 end:0x00000A38
+	.data       start:0x00001778 end:0x000017B0
+	.bss        start:0x00000120 end:0x0000012C
+
+REL/m639DLL/model.cpp:
+	.text       start:0x0001ED28 end:0x000201B8
+	.rodata     start:0x00000A38 end:0x00000A40
+	.data       start:0x000017B0 end:0x000017D0
+	.bss        start:0x00000130 end:0x00000132
+
+REL/m639DLL/mt19937.cpp:
+	.text       start:0x000201B8 end:0x000211B8
+	.rodata     start:0x00000A40 end:0x00000AB0
+
+REL/m639DLL/p_chara.cpp:
+	.text       start:0x000211B8 end:0x00021278
+
+REL/m639DLL/p_info.cpp:
+	.text       start:0x00021278 end:0x000226E8
+	.rodata     start:0x00000AB0 end:0x00000AC8
+	.data       start:0x000017D0 end:0x00001858
+
+REL/m639DLL/random.cpp:
+	.text       start:0x000226E8 end:0x00022878
+	.ctors      start:0x00000034 end:0x00000038
+	.rodata     start:0x00000AC8 end:0x00000B08
+	.bss        start:0x00000138 end:0x00000B00
+
+REL/runtime.c:
+	.text       start:0x00022878 end:0x000232BC
+	.rodata     start:0x00000B08 end:0x00000B20
+
+REL/m639DLL/startup.cpp:
+	.text       start:0x000232BC end:0x00023364
+	.rodata     start:0x00000B20 end:0x00000B60
+
+REL/m639DLL/subthread.cpp:
+	.text       start:0x00023364 end:0x00023650
+	.rodata     start:0x00000B60 end:0x00000BA0
+	.data       start:0x00001858 end:0x000018B8
+
+REL/m639DLL/thread.cpp:
+	.text       start:0x00023650 end:0x00023AC8
+	.rodata     start:0x00000BA0 end:0x00000BF0
+	.data       start:0x000018B8 end:0x00001964
+	.bss        start:0x00000B00 end:0x00000B01
+
+REL/m639DLL/timer.cpp:
+	.text       start:0x00023AC8 end:0x00023F14
+	.rodata     start:0x00000BF0 end:0x00000C2D
+	.data       start:0x00001968 end:0x00001985
