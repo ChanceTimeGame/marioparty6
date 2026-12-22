@@ -963,10 +963,14 @@ void fn_1_BCE8(OMOBJ *obj)
         dir = newDir;
         fn_1_67C(&moveDir, &oldDir);
         if (fabsf(normal.x) > 0.0f) {
-            work->scaleX = 1.0f - 0.75f * fabsf(fn_1_5A4(&moveDir, &normal));
+            float power = fabsf(fn_1_5A4(&moveDir, &normal));
+
+            work->scaleX = 1.0f - 0.75f * power;
         }
         if (fabsf(normal.y) > 0.0f) {
-            work->scaleY = 1.0f - 0.75f * fabsf(fn_1_5A4(&moveDir, &normal));
+            float power = fabsf(fn_1_5A4(&moveDir, &normal));
+
+            work->scaleY = 1.0f - 0.75f * power;
         }
         Hu3D3Dto2D(&work->pos, 1, &pos2D);
         pan = 64.0f * (pos2D.x / 576.0f);
