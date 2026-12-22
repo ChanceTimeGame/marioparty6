@@ -1,3 +1,4 @@
+/* com.cpp -- what steers a player: a pad or the computer. The order of the includes is the order of .bss, reversed. */
 #include "REL/m673DLL/com.h"
 #include "REL/m673DLL/event.h"
 #include "REL/m673DLL/com_info.h"

@@ -1930,7 +1930,7 @@ config.libs = [
             Object(Matching, "REL/m673DLL/vec.cpp"),
             Object(Matching, "REL/m673DLL/com.cpp"),
             Object(Matching, "REL/m673DLL/flame.cpp"),
-            Object(NonMatching, "REL/m673DLL/world.cpp"),
+            Object(Matching, "REL/m673DLL/world.cpp"),
             Object(NonMatching, "REL/m673DLL/gamemaster.cpp"),
             Object(NonMatching, "REL/m673DLL/tu_75E0.cpp"),
             Object(NonMatching, "REL/m673DLL/tu_C09C.cpp"),

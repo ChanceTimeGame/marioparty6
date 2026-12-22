@@ -1,3 +1,4 @@
+/* vec.cpp -- IsZero, which the whole game shares */
 #include "REL/m673DLL/util.h"
 
 bool IsZero(const Vec &v)

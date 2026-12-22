@@ -116,7 +116,7 @@ private:
 /* a colour over the whole screen. Size 0x18 */
 class CDark : public CHookObj {
 public:
-    CDark(const GXColor &color);
+    CDark(GXColor color);
     virtual ~CDark();
     virtual void on_update();
     virtual void draw(Mtx *mtx);
