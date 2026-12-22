@@ -1368,6 +1368,9 @@ config.libs = [
     Rel(
         "m669DLL",
         objects={
+            Object(Matching, "REL/m669DLL/setup.c"),
+            Object(Matching, "REL/m669DLL/vecmath.c"),
+            Object(Matching, "REL/m669DLL/col.c"),
             Object(NonMatching, "REL/m669DLL/m669.c"),
         },
     ),
