@@ -203,12 +203,9 @@ void fn_1_527C(OMOBJ *obj)
     memset(player, 0, sizeof(M675_PLAYER));
     obj->stat |= 0x100;
     work = &player->obj;
-    playerNo = obj->work[0];
-    player->playerNo = playerNo;
-    charNo = GwPlayerConf[playerNo].charNo;
-    player->charNo = charNo;
-    no = obj->work[1];
-    work->camNo = no;
+    playerNo = player->playerNo = obj->work[0];
+    charNo = player->charNo = GwPlayerConf[playerNo].charNo;
+    no = work->camNo = obj->work[1];
     posNo = obj->work[2];
     work->unk48 = work->posNo = posNo;
     work->padF = 1;
@@ -671,11 +668,13 @@ s32 fn_1_66EC(M675_COL *col, M675_COL *other)
     OMOBJ *obj;
     M675_PLAYER *player;
     M675_OBJ *work;
+    M675_OBJ *self;
 
     if (other->unk10 == 0 && !other->hitF) {
         obj = col->obj;
         player = obj->data;
         work = &player->obj;
+        self = (M675_OBJ *)col;
         other->hitF = 1;
         if (other->type == 5) {
             work->hitF = 1;
