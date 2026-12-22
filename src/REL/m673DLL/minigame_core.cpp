@@ -44,7 +44,7 @@ void CMinigameCore::setup(int objMax, int prio)
     omAddObjEx(om, 0, 0, 0, -1, ObjUpdate);
 }
 
-/* the same with the actor object manager; both arguments are unused */
+/* the same with the actor object manager */
 void CMinigameCore::actorSetup()
 {
     HUPROCESS *om = MgActorObjectSetup();
