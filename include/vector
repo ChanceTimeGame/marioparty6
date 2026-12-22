@@ -838,6 +838,7 @@ public:
 	typedef typename base::pointer         pointer;
 	typedef typename base::iterator        iterator;
 	typedef typename base::const_iterator  const_iterator;
+	typedef std::reverse_iterator<iterator> reverse_iterator;
 
 	vector() {}
 	// m522 fire: CSun's `m_waves(0x400)` (the caller copies the static zero Wave() into a temporary).
@@ -857,6 +858,9 @@ public:
 	// m648 event (priority_queue)
 	bool empty() const { return this->size_ == 0; }
 	const_reference front() const { return *begin(); }
+	// m655 rope
+	reverse_iterator rbegin() { return reverse_iterator(end()); }
+	reverse_iterator rend() { return reverse_iterator(begin()); }
 	// m654 man_map and player: a range
 	template <class ForwardIterator>
 	vector(ForwardIterator first, ForwardIterator last)

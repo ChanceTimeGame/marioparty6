@@ -198,9 +198,9 @@ void CModel::getLight(char *name, Vec *pos, Vec *dir, GXColor *color) const
     Hu3DGLightParamGet((HU3D_LIGHTID)id, pos, dir, color);
 }
 
-void CModel::setLightInfo(bool dynamic)
+int CModel::setLightInfo(bool dynamic)
 {
-    Hu3DModelLightInfoSet(m_id, !dynamic);
+    return Hu3DModelLightInfoSet(m_id, !dynamic);
 }
 
 void CModel::setAmbColor(const Vec *color)

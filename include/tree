@@ -376,8 +376,11 @@ public:
 	size_type max_size() const { return numeric_limits<size_type>::max(); }
 
 	template <class K> iterator find(const K& x);
+	template <class K> iterator lower_bound(const K& x);
+	template <class K> iterator upper_bound(const K& x);
 	void erase(iterator position);
 	pair<iterator, bool> insert_unique(const value_type& x);
+	iterator insert_multi(const value_type& x);
 	// map::operator[]: the value at x, inserted with a default second when absent
 	template <class K> reference find_or_insert(const K& x);
 
@@ -424,6 +427,46 @@ __tree<T, Compare, Allocator>::find(const K& x)
 }
 
 template <class T, class Compare, class Allocator>
+template <class K>
+typename __tree<T, Compare, Allocator>::iterator
+__tree<T, Compare, Allocator>::lower_bound(const K& x)
+{
+	node_base* n = root();
+	node_base* y = end_node();
+	while (n != 0)
+	{
+		if (!comp()(((node*)n)->data_, x))
+		{
+			y = n;
+			n = n->left_;
+		}
+		else
+			n = n->right_;
+	}
+	return y;
+}
+
+template <class T, class Compare, class Allocator>
+template <class K>
+typename __tree<T, Compare, Allocator>::iterator
+__tree<T, Compare, Allocator>::upper_bound(const K& x)
+{
+	node_base* n = root();
+	node_base* y = end_node();
+	while (n != 0)
+	{
+		if (comp()(x, ((node*)n)->data_))
+		{
+			y = n;
+			n = n->left_;
+		}
+		else
+			n = n->right_;
+	}
+	return y;
+}
+
+template <class T, class Compare, class Allocator>
 void
 __tree<T, Compare, Allocator>::destroy(node_base* x)
 {
@@ -466,6 +509,33 @@ __tree<T, Compare, Allocator>::insert_unique(const value_type& x)
 		return pair<iterator, bool>(iterator(n), true);
 	}
 	return pair<iterator, bool>(iterator(j), false);
+}
+
+// Always inserts, after the elements that are equal to x.
+template <class T, class Compare, class Allocator>
+typename __tree<T, Compare, Allocator>::iterator
+__tree<T, Compare, Allocator>::insert_multi(const value_type& x)
+{
+	node_base* y = end_node();
+	node_base* n = root();
+	bool left = true;
+	bool leftmost = true;
+	while (n != 0)
+	{
+		y = n;
+		if (comp()(x, ((node*)n)->data_))
+		{
+			n = n->left_;
+			left = true;
+		}
+		else
+		{
+			n = n->right_;
+			left = false;
+			leftmost = false;
+		}
+	}
+	return insert_node_at(y, left, leftmost, x);
 }
 
 template <class T, class Compare, class Allocator>
