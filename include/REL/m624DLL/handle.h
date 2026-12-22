@@ -1,4 +1,5 @@
-/* handle.h -- CHandleMan (handle.cpp): objects behind 32-bit handles, an index and a serial number. Size 0xC. */
+/* handle.h -- CHandleMan (handle.cpp): a fixed pool of handles. A handle is (index << 12) | serial; the serial goes up
+ * at every insert, so a stale handle no longer matches its node. Size 0xC */
 #ifndef M624DLL_HANDLE_H
 #define M624DLL_HANDLE_H
 
@@ -6,28 +7,33 @@
 
 class CHandleMan {
 public:
+    enum { MAXCOUNT = 0x1000 };
+    union Handle {
+        u32 handle;
+        struct {
+            u32 index : 20;
+            u32 serial : 12;
+        } bits;
+    };
     struct Node {
         Node *next; /* 0x0 */
         Node *prev; /* 0x4 */
         void *ptr;  /* 0x8 */
-        union {
-            struct {
-                u32 index : 20;
-                u32 serial : 12;
-            } bits;
-            u32 handle;
-        }; /* 0xC */
+        Handle id;  /* 0xC */
     };
 
-    CHandleMan(unsigned int num);
+    CHandleMan(unsigned int n);
     ~CHandleMan();
-    u32 insertHandle(void *ptr);
-    void *removeHandle(u32 handle);
-    void *getHandlePtr(u32 handle); /* NULL when the object is gone */
+    int insertHandle(void *ptr); /* 0 when the pool is full */
+    void *removeHandle(int handle);
+    void *getHandlePtr(int handle); /* 0 for a stale handle */
+    int getHandleNum();
+    int getEndHandleNum();   /* the used nodes */
+    int getBeginHandleNum(); /* the free nodes */
 
-    Node *m_node; /* 0x0 node 0 heads the free ring */
-    Node *m_used; /* 0x4 the head of the used ring */
-    u32 m_num;    /* 0x8 */
+    Node *m_nodes; /* 0x0 node 0 is the free ring's sentinel */
+    Node *m_used;  /* 0x4 node n, the used ring's sentinel */
+    u32 m_count;   /* 0x8 */
 };
 
 #endif

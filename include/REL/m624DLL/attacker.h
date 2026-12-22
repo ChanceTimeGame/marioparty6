@@ -5,19 +5,19 @@
 
 #include "REL/m624DLL/lerp.h"
 #include "REL/m624DLL/model.h"
-#include "REL/m624DLL/model_obj.h"
+#include "REL/m624DLL/object.h"
 
 namespace m624 {
 
-class CAttacker : public CModelObj {
+class CAttacker : public CObject {
 public:
     typedef void (CAttacker::*ProcFunc)();
 
     CAttacker();
     void procNone();
     virtual ~CAttacker();
-    virtual void on_update();
-    virtual void on_start(); /* waits 2 to 10 seconds, then shakes */
+    virtual void update();
+    virtual void onStart(); /* waits 2 to 10 seconds, then shakes */
     void procWait();
     void procShake();
     void procLean();     /* the next three are not used */

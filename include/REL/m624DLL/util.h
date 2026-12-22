@@ -4,32 +4,15 @@
 
 #include "REL/m624DLL/game.h"
 
-/* minigame.h defines the same template: a file that needs both includes minigame.h first */
-#ifndef M624DLL_MINIGAME_H
-template <class T>
-T SecToFrame(T sec)
+/* metres to centimetres, the unit of the game's space */
+inline float MeterToUnit(double m)
 {
-    return 60 * sec;
-}
-#endif
-
-/* a speed per second to a speed per frame */
-template <class T>
-T SpeedToFrame(T speed)
-{
-    return 1.0 / 60.0 * speed;
+    return 100.0 * m;
 }
 
-/* the same for an acceleration */
-inline float AccelToFrame(double accel)
+inline int MeterToUnit(int m)
 {
-    return accel / 60.0 / 60.0;
-}
-
-/* a length: the unit is the centimetre */
-inline float Cm(float cm)
-{
-    return cm;
+    return 100 * m;
 }
 
 template <class T>
@@ -64,12 +47,28 @@ inline bool CountDown(int &timer)
     return end;
 }
 
-inline Vec &SetVec(Vec *v, double x, double y, double z)
+/* vector operations that return their result, to be used in an expression */
+inline Vec &VecNormalize(Vec *v)
 {
-    v->x = x;
-    v->y = y;
-    v->z = z;
+    PSVECNormalize(v, v);
     return *v;
+}
+
+inline Vec &VecScale(Vec *v, float scale)
+{
+    PSVECScale(v, v, scale);
+    return *v;
+}
+
+inline Vec &VecAdd(const Vec *a, const Vec *b, Vec *out)
+{
+    PSVECAdd(a, b, out);
+    return *out;
+}
+
+inline float VecMag(const Vec *v)
+{
+    return PSVECMag(v);
 }
 
 inline void MtxTrans(Mtx m, float x, float y, float z)

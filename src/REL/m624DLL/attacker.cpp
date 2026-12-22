@@ -1,27 +1,20 @@
 /* this file alone uses math.h itself (its sqrtf constants open .rodata); see game.h */
 #define M648DLL_MATH_H
 #include <math.h>
+#include "REL/m624DLL/frame.h"
 #include "REL/m624DLL/param.h"
 #include "REL/m624DLL/attacker.h"
 #include "REL/m624DLL/random.h"
 #include "REL/m624DLL/sound3d.h"
-#include "REL/m624DLL/stage.h"
+#include "REL/m624DLL/map.h"
 #include "REL/m624DLL/util.h"
 
 namespace m624 {
 
 static const GXColor s_lightColor = { 255, 255, 255, 255 };
 
-static Vec s_startPos = { Cm(0.0f), Cm(400.0f), Cm(-720.0f) };
+static Vec s_startPos = { MeterToUnit(0.0), MeterToUnit(4.0), MeterToUnit(-7.2) };
 static int s_shakeTime = SecToFrame(2);
-
-
-
-
-
-
-
-
 
 CAttacker::CAttacker()
     : m_proc(&CAttacker::procNone), m_model(0x530006U), m_pos(s_startPos), m_velY(0.0f), m_rot(0.0f), m_timer(0)
@@ -30,7 +23,7 @@ CAttacker::CAttacker()
     m_model.setLayer(4);
     m_model.setShadow();
     m_model.setScale(1.1f);
-    static Vec s_lightPos = { 0.0f, Cm(100.0f), Cm(-2000.0f) };
+    static Vec s_lightPos = { 0.0f, MeterToUnit(1.0), MeterToUnit(-20.0) };
     Vec dir = s_startPos;
     PSVECSubtract(&dir, &s_lightPos, &dir);
     m_light_id = Hu3DLLightCreateV(m_model.id(), &dir, &s_lightPos, (GXColor *)&s_lightColor);
@@ -45,7 +38,7 @@ CAttacker::~CAttacker()
     Hu3DLLightKill(m_model.id(), m_light_id);
 }
 
-void CAttacker::on_update()
+void CAttacker::update()
 {
     (this->*m_proc)();
     CountDown(m_timer);
@@ -53,7 +46,7 @@ void CAttacker::on_update()
     updateModel();
 }
 
-void CAttacker::on_start()
+void CAttacker::onStart()
 {
     setTimer(CRandom::frandom(SecToFrame(2), SecToFrame(10)));
     setProc(&CAttacker::procWait);
@@ -92,9 +85,9 @@ void CAttacker::procShake()
 void CAttacker::procLean()
 {
     updateLean();
-    if (m_rot.m_count > m_rot.m_n) {
-        CStage::getInstance()->shake();
-        CStage::getInstance()->lean();
+    if (m_rot.isDone()) {
+        CMapMan::getInstance()->quake();
+        CMapMan::getInstance()->reverse();
         setTimer(SecToFrame(0.5));
         setProc(&CAttacker::procLeanWait);
     }
@@ -111,8 +104,8 @@ void CAttacker::procLeanWait()
 void CAttacker::procLeanBack()
 {
     updateLean();
-    if (m_rot.m_count > m_rot.m_n) {
-        on_start();
+    if (m_rot.isDone()) {
+        onStart();
     }
 }
 
@@ -139,7 +132,7 @@ void CAttacker::updateLean()
 
 void CAttacker::jump()
 {
-    m_velY = SpeedToFrame(800);
+    m_velY = PerSec(800);
     setProc(&CAttacker::procJump);
 }
 
@@ -147,13 +140,13 @@ void CAttacker::procJump()
 {
     m_velY -= s_gravity;
     if (!(m_pos.y > s_startPos.y)) {
-        CStage::getInstance()->shake();
-        CStage::getInstance()->lean();
+        CMapMan::getInstance()->quake();
+        CMapMan::getInstance()->reverse();
         PlaySound3D(1, 0x3AB, &m_pos);
         m_pos.y = s_startPos.y;
         m_velY = 0.0f;
         setTimer(SecToFrame(0.5));
-        on_start();
+        onStart();
     }
 }
 

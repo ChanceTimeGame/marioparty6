@@ -1,11 +1,27 @@
-/* param.h -- the values several of the game's files share. Every file that includes this header has its own copy,
- * set up by its static initialiser. */
+/* param.h -- time and speed helpers, and two values that every file including this header has its own copy of.
+ * SecToFrame's body is in minigame.h; frame.h has it for the files that do not include minigame.h. */
 #ifndef M624DLL_PARAM_H
 #define M624DLL_PARAM_H
 
-#include "REL/m624DLL/util.h"
+#include "REL/m624DLL/game.h"
 
-static int s_timeLimit = SecToFrame(30);
-static float s_gravity = AccelToFrame(980.665); /* cm/s^2 */
+template <class T>
+T SecToFrame(T sec);
+
+/* a speed per second to one per frame */
+template <class T>
+T PerSec(T speed)
+{
+    return (1.0 / 60.0) * speed;
+}
+
+/* metres to centimetres, the unit of the game's space */
+#define METER(m) (100.0 * (m))
+
+inline int TimeLimitInit() { return 30 * 60; }
+inline float GravityInit() { return METER(9.80665) / 3600.0; }
+
+static int s_timeLimit = TimeLimitInit();
+static float s_gravity = GravityInit(); /* per frame */
 
 #endif
