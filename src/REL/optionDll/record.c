@@ -77,9 +77,9 @@ void fn_1_4738(void)
             if (digit > 9) {
                 digit = 9;
             }
-            HuSprAttrReset(lbl_1_bss_5D4, i * 3 + j + 19, HUSPR_ATTR_DISPOFF);
-            HuSprPosSet(lbl_1_bss_5D4, i * 3 + j + 19, 8.0f + (x - 24.0f) + j * 16, 45.0f + y);
-            HuSprBankSet(lbl_1_bss_5D4, i * 3 + j + 19, digit);
+            HuSprAttrReset(lbl_1_bss_5D4, 19 + i * 3 + j, HUSPR_ATTR_DISPOFF);
+            HuSprPosSet(lbl_1_bss_5D4, 19 + i * 3 + j, 8.0f + (x - 24.0f) + j * 16, 45.0f + y);
+            HuSprBankSet(lbl_1_bss_5D4, 19 + i * 3 + j, digit);
             num -= div * (num / div);
         }
     }
@@ -158,9 +158,9 @@ void fn_1_4738(void)
                         if (digit > 9) {
                             digit = 9;
                         }
-                        HuSprAttrReset(lbl_1_bss_5D4, i * 3 + j + 19, HUSPR_ATTR_DISPOFF);
-                        HuSprPosSet(lbl_1_bss_5D4, i * 3 + j + 19, 8.0f + (x - 24.0f) + j * 16, 45.0f + y);
-                        HuSprBankSet(lbl_1_bss_5D4, i * 3 + j + 19, digit);
+                        HuSprAttrReset(lbl_1_bss_5D4, 19 + i * 3 + j, HUSPR_ATTR_DISPOFF);
+                        HuSprPosSet(lbl_1_bss_5D4, 19 + i * 3 + j, 8.0f + (x - 24.0f) + j * 16, 45.0f + y);
+                        HuSprBankSet(lbl_1_bss_5D4, 19 + i * 3 + j, digit);
                         num -= div * (num / div);
                     }
                 }
@@ -185,9 +185,9 @@ void fn_1_4738(void)
                         if (digit > 9) {
                             digit = 9;
                         }
-                        HuSprAttrReset(lbl_1_bss_5D4, i * 4 + j + 19, HUSPR_ATTR_DISPOFF);
-                        HuSprPosSet(lbl_1_bss_5D4, i * 4 + j + 19, 8.0f + (x - 32.0f) + j * 16, 45.0f + y);
-                        HuSprBankSet(lbl_1_bss_5D4, i * 4 + j + 19, digit);
+                        HuSprAttrReset(lbl_1_bss_5D4, 19 + i * 4 + j, HUSPR_ATTR_DISPOFF);
+                        HuSprPosSet(lbl_1_bss_5D4, 19 + i * 4 + j, 8.0f + (x - 32.0f) + j * 16, 45.0f + y);
+                        HuSprBankSet(lbl_1_bss_5D4, 19 + i * 4 + j, digit);
                         num -= div * (num / div);
                     }
                 }
@@ -742,7 +742,7 @@ void fn_1_7A74(void)
         else if (HuPadDStkRep[0] & PAD_BUTTON_DOWN) {
             dirY = 5;
         }
-        if (no + (dirX + dirY) < 0 || no + (dirX + dirY) >= 10) {
+        if (dirX + dirY + no < 0 || dirX + dirY + no >= 10) {
             dirX = dirY = 0;
         }
         if (dirX != 0 || dirY != 0) {
@@ -750,7 +750,7 @@ void fn_1_7A74(void)
             rotY = 0.0f;
             Hu3DModelRotSet(lbl_1_bss_66E[no + 14], 0, 0, 0);
             HuSprScaleSet(lbl_1_bss_5D4, no + 8, 1, 1);
-            no = dirX + (dirY + no);
+            no = dirX + dirY + no;
             HuSprScaleSet(lbl_1_bss_5D4, no + 8, 1.2f, 1.2f);
             fn_1_85E4(no, 1);
         }
@@ -764,7 +764,7 @@ void fn_1_7A74(void)
                     HuSprAttrSet(lbl_1_bss_5D4, i + 8, HUSPR_ATTR_DISPOFF);
                     HuSprAttrSet(lbl_1_bss_5D4, i + 69, HUSPR_ATTR_DISPOFF);
                     for (j = 0; j < 5; j++) {
-                        HuSprAttrSet(lbl_1_bss_5D4, i * 5 + j + 19, HUSPR_ATTR_DISPOFF);
+                        HuSprAttrSet(lbl_1_bss_5D4, 19 + i * 5 + j, HUSPR_ATTR_DISPOFF);
                     }
                 }
                 for (j = 0; j < 10; j++) {
