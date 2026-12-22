@@ -20,6 +20,11 @@ class CHitObj {
 public:
     CHitObj() : m_unk0C(0), m_hit(HIT_NONE), m_type(HIT_NONE), m_activeF(false) {}
 
+    void setPos(const Vec &pos)
+    {
+        Vec *hitPos = &m_pos;
+        SetVec(hitPos, pos);
+    }
     int getType() const { return m_type; }
     int getHit() const { return m_hit; }
     bool isActive() { return m_activeF; }

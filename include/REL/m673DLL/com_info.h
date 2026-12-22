@@ -18,7 +18,7 @@ public:
     CComInfo();
     virtual ~CComInfo();
     virtual void on_update();
-    CPlayer *getPlayer(int no) const { return m_player.at(no); }
+    CPlayer *getPlayer(int no) { return m_player.at(no); }
     Vec getBossPos() const { return m_bossPos; }
     float getBossRot() const { return m_bossRotY; }
     int getBossState() const { return m_bossState; }

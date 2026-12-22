@@ -29,7 +29,7 @@ public:
     virtual ~CPlayer();
     virtual void on_update();
     void procIdle();
-    void procPunch();
+    void procIntro();
     void procPlay();
     void procFlyAway();
     void procFall();
@@ -37,7 +37,7 @@ public:
     void procEnd();
     void initMotion();
     void addMotion(int dataNum);
-    void setMotion(int no, bool loopF);
+    void setMotion(unsigned int no, bool loopF);
     void onStart(const CEvent *event);
     void onPlay(const CEvent *event);
     void onFinish(const CEvent *event);
@@ -45,7 +45,7 @@ public:
     void onLight(const CEvent *event);
     void onDark(const CEvent *event);
     void onQuake(const CEvent *event);
-    static void OnHit(MGPLAYER *player, MGPLAYER *other);
+    static int OnHit(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b);
     void addWallTime();
     void setProc(ProcFunc proc) { m_proc = proc; }
     void getPos(Vec *pos) const
