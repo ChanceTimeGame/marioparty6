@@ -1,6 +1,9 @@
+#define _MATH_H
 #include "REL/m618dll/m618.h"
 
-extern double sin(double x);
+#define M_PI 3.141592653589793
+
+double sin(double x);
 
 /* .bss comes out in reverse definition order */
 s32 lbl_1_bss_558;
@@ -730,7 +733,7 @@ void fn_1_44CC(s32 no)
         Hu3DModelAttrReset(lbl_1_bss_114[no].hookMdlId, HU3D_ATTR_DISPOFF);
         Hu3DModelPosGet(lbl_1_bss_114[no].player->actor->mdlId, &pos);
         lbl_1_bss_114[no].hookPos = pos;
-        lbl_1_bss_114[no].hookPos.y = 2000.0f + pos.y - 1200.0 * sin(3.141592653589793 * lbl_1_bss_114[no].hookAngle / 180.0);
+        lbl_1_bss_114[no].hookPos.y = 2000.0f + pos.y - 1200.0 * sin(M_PI * lbl_1_bss_114[no].hookAngle / 180.0);
         Hu3DModelPosSet(lbl_1_bss_114[no].hookMdlId, pos.x, lbl_1_bss_114[no].hookPos.y, pos.z);
         lbl_1_bss_114[no].hookAngle += 1.0f;
         if (lbl_1_bss_114[no].hookAngle >= 90.0f) {
