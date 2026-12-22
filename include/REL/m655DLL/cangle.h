@@ -77,8 +77,7 @@ T CAngle<T>::diff(T v)
 template <class T>
 T CAngle<T>::approach(T v, double rate)
 {
-    T d = diff(m_value, v);
-    return m_value = wrap((T)(m_value + rate * d));
+    return m_value = wrap((T)(m_value + rate * diff(v)));
 }
 
 template <class T>

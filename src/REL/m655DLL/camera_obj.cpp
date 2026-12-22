@@ -1,7 +1,7 @@
 #include "REL/m655DLL/camera_obj.h"
 #include "REL/m655DLL/camera_ut0.h"
 #include "REL/m655DLL/m655.h"
-#include "REL/m655DLL/stage.h"
+#include "REL/m655DLL/goal.h"
 
 namespace m655 {
 
@@ -137,7 +137,7 @@ bool CCameraObj::follow()
     m_target.x = m_pos.x;
     rotateCamera(SpeedToFrame(200.0), 0.0f);
     const bool changeF = fitView();
-    m_pos.y = Max(m_pos.y, CStage::getInstance()->getPoint().y + MeterToCm(1.0f));
+    m_pos.y = Max(m_pos.y, CGoal::getInstance()->getPoint().y + MeterToCm(1.0f));
     getView(&to);
     if (changeF) {
         m_frame = 0;

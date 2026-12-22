@@ -5,9 +5,9 @@
 #include "REL/m655DLL/player_table_1vs1.h"
 #include "REL/m655DLL/random.h"
 #include "REL/m655DLL/rope.h"
-#include "REL/m655DLL/shaft.h"
+#include "REL/m655DLL/haze.h"
 #include "REL/m655DLL/sound3d.h"
-#include "REL/m655DLL/stage.h"
+#include "REL/m655DLL/goal.h"
 
 #define RAD_TO_DEG(rad) (180.0 * ((rad) / M_PI))
 
@@ -157,7 +157,7 @@ void CPlayer::Push(CPlayer *a, CPlayer *b)
 {
     CSphere *sphereA = &a->m_sphere;
     CSphere *sphereB = &b->m_sphere;
-    if (PushSphere(sphereA, sphereB, 0.5f, 1.0f)) {
+    if (HitPushSphere(sphereA, sphereB, 0.5f, 1.0f)) {
         float speed = SpeedToFrame(100.0);
         if (sphereA->m_pos.z < sphereB->m_pos.z) {
             sphereA->m_pos.z -= speed;
@@ -167,15 +167,10 @@ void CPlayer::Push(CPlayer *a, CPlayer *b)
     }
 }
 
-static inline void SetW(CCtrlPoint &point, float w)
-{
-    point.w = w;
-}
-
 CPlayer::CPlayer(int playerNo, int no, const Vec *pos)
     : CPlayerChara(playerNo, 1), CGameObj(0), m_proc(&CPlayer::procIdle), m_no(no), m_height(0.8 * getHeight()),
       m_decideF(false), m_landF(false), m_sphere(*pos, 0.3 * getHeight()), m_rotY(0.0f, 360.0f, 0.0f),
-      m_rotX(0.0f, 360.0f, 0.0f), m_place(no == 0 ? 0 : 2), m_shadowPoint(0), m_camPoint(1),
+      m_rotX(0.0f, 360.0f, 0.0f), m_hold(0.0f, 0), m_place(no == 0 ? 0 : 2), m_shadowPoint(0), m_camPoint(1),
       m_com(isCom() ? (CCom *)new CComPlayer(this) : (CCom *)new CComHuman(this))
 {
     setLayer(3);
@@ -185,8 +180,8 @@ CPlayer::CPlayer(int playerNo, int no, const Vec *pos)
     updateModel();
     initMotion();
     set(0x930000);
-    SetW(m_shadowPoint, 0.5 * getHeight());
-    SetW(m_camPoint, m_height);
+    SetPointRadius(m_shadowPoint, 0.5 * getHeight());
+    SetPointRadius(m_camPoint, m_height);
 }
 
 CPlayer::~CPlayer() {}
@@ -249,14 +244,14 @@ void CPlayer::updateModel()
     SetVoicePan(1, getCharNo(), &m_sphere.m_pos);
     /* the way from the rope to the stage: the camera's point is the largest in the middle */
     float startZ = s_placePos[m_place].z;
-    float endZ = CStage::getInstance()->getPoint().z;
+    float endZ = CGoal::getInstance()->getPoint().z;
     float z = m_sphere.m_pos.z;
     float rate = Clamp((z - startZ) / (endZ - startZ), 0.0f, 1.0f);
     float t = rate < 0.2 ? Lerp(0.0, 0.5, rate / 0.2) : Lerp(0.5, 1.0, (rate - 0.2) / 0.8);
     float level = (1.0 - cos(M_PI * (2.0f * t))) / 2.0;
     float size = Lerp(m_height, MeterToCm(8.4f), level);
-    SetW(m_camPoint, Lerp(m_camPoint.getW(), size, 0.05));
-    CShaft::getInstance()->setLevel(level);
+    SetPointRadius(m_camPoint, Lerp(m_camPoint.getW(), size, 0.05));
+    CHaze::getInstance()->setLevel(level);
     m_shadowPoint.setPos(Vec(m_sphere.m_pos));
     m_camPoint.setPos(Vec(m_sphere.m_pos));
     m_shadowPoint.y += m_shadowPoint.getW();
@@ -347,13 +342,13 @@ static inline double FAbs(float x)
 /* takes the rope */
 void CPlayer::procTurn()
 {
-    holdRope(true, m_hold.update());
+    holdRope(true, UpdateLerp(m_hold));
     m_rotY.approach(0.0f, 0.2);
     if (FAbs(m_rotY.diff(0.0f)) > 1.0 || !isShiftEnd()) {
         return;
     }
     m_rotY.set(0.0f);
-    if (!m_hold.isRunning()) {
+    if (m_hold.m_count > m_hold.m_n) {
         setProc(&CPlayer::procWait);
     }
 }
@@ -392,11 +387,11 @@ void CPlayer::procSwing()
     if (oldPos.z < seZ && m_sphere.m_pos.z >= seZ) {
         PlaySound3D(1, 0x821, &m_sphere.m_pos);
     }
-    bool stageF = CStage::getInstance()->getPlace() == m_place;
+    bool stageF = (*CGoal::getInstance())[0] == m_place;
     if (stageF) {
-        CStage::getInstance()->setPosX(m_sphere.m_pos.x);
+        CGoal::getInstance()->setPosX(m_sphere.m_pos.x);
     }
-    float landZ = CStage::getInstance()->getPoint().z - MeterToCm(0.6);
+    float landZ = CGoal::getInstance()->getPoint().z - MeterToCm(0.6);
     Vec landPos;
     if (!getLandPos(&landPos)) {
         return;
@@ -419,8 +414,8 @@ void CPlayer::procLand()
     PSVECAdd(&m_vel, &m_sphere.m_pos, &m_sphere.m_pos);
     m_vel.y -= s_gravity;
     m_rotX.approach(0.0f, 0.05);
-    CStage::getInstance()->setPosX(m_sphere.m_pos.x);
-    float landY = CStage::getInstance()->getPoint().y;
+    CGoal::getInstance()->setPosX(m_sphere.m_pos.x);
+    float landY = CGoal::getInstance()->getPoint().y;
     if (m_sphere.m_pos.y > landY) {
         return;
     }
@@ -449,7 +444,7 @@ void CPlayer::procFall()
     PSVECAdd(&m_vel, &m_sphere.m_pos, &m_sphere.m_pos);
     m_vel.y -= s_gravity;
     m_rotX.approach(0.0f, 0.05);
-    float landY = CStage::getInstance()->getPoint().y;
+    float landY = CGoal::getInstance()->getPoint().y;
     float voiceY = landY + MeterToCm(0.0f);
     float hideY = landY - MeterToCm(5.0f);
     float endY = -1000.0f;
@@ -502,7 +497,7 @@ void CPlayer::setHookPos(const Vec *pos)
 
 void CPlayer::startLand()
 {
-    m_place = CStage::getInstance()->getPlace();
+    m_place = (*CGoal::getInstance())[0];
     SetVec(&m_vel, 0.0, 0.0, 0.0);
     shift(0x930004, SecToFrame(0.3), 0.0f, 0x40000010);
     setProc(&CPlayer::procLand);
@@ -552,12 +547,12 @@ void CPlayer::holdRope(bool fixF, float rate)
 
 bool CPlayer::getLandPos(Vec *pos)
 {
-    const float height = m_sphere.m_pos.y - CStage::getInstance()->getPoint().y;
+    const float height = m_sphere.m_pos.y - CGoal::getInstance()->getPoint().y;
     if (height < 0.0f) {
         return false;
     }
     float time = m_vel.y / s_gravity + sqrt(2.0 * height / s_gravity);
-    SetVec(pos, m_sphere.m_pos.x + time * m_vel.x, CStage::getInstance()->getPoint().y,
+    SetVec(pos, m_sphere.m_pos.x + time * m_vel.x, CGoal::getInstance()->getPoint().y,
         m_sphere.m_pos.z + time * m_vel.z);
     return true;
 }

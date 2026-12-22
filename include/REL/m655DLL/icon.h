@@ -1,3 +1,4 @@
+/* icon.h -- m655::CIcon (icon.cpp): the mark over a rope that a player is choosing. Size 0x44. */
 #ifndef M655DLL_ICON_H
 #define M655DLL_ICON_H
 
@@ -16,10 +17,13 @@ public:
     void show();
     void hide();
 
-    int m_14[3];
+private:
+    ANIMDATA *m_baseAnim; /* 0x14 the plate, by the player's number */
+    ANIMDATA *m_charAnim; /* 0x18 the face */
+    ANIMDATA *m_maskAnim; /* 0x1C */
     Vec m_pos;            /* 0x20 */
-    CLerp<float> m_scale; /* 0x2C */
-    int m_40;
+    CLerp<float> m_tpLvl; /* 0x2C */
+    int m_40;             /* 0x40 not read or written */
 };
 
 } // namespace m655

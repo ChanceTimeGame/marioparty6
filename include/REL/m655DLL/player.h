@@ -61,7 +61,6 @@ public:
     bool getLandPos(Vec *pos);            /* where a player that falls now lands */
     void result();
     void initMotion();
-    Vec getPos() const { return m_sphere.getPos(); }
     bool isProc(ProcFunc proc) { return m_proc == proc; }
     void setProc(ProcFunc proc) { m_proc = proc; }
 
