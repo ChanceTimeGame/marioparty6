@@ -22,7 +22,8 @@
 #define BINGO_REACH_MAX 12 /* 5 columns, 5 rows, 2 diagonals */
 #define BINGO_OPEN 0x80
 #define BINGO_SYMBOL 0x7F
-#define BINGO_CARD(playerNo, no) MgModeWork[(playerNo) * BINGO_SQUARE_MAX + (no) + 101]
+#define BINGO_CARD(playerNo, no) MgModeWork[101 + (playerNo) * BINGO_SQUARE_MAX + no]
+#define BINGO_CARD_XY(playerNo, x, y) MgModeWork[101 + (playerNo) * BINGO_SQUARE_MAX + (y) * BINGO_LINE_MAX + (x)]
 
 #define BINGO_MOTATTR_PAUSE_ALL \
     (HU3D_MOTATTR_PAUSE | HU3D_MOTATTR_SHIFT_PAUSE | HU3D_MOTATTR_SHAPE_PAUSE | HU3D_MOTATTR_OVL_PAUSE)
@@ -167,7 +168,7 @@ void fn_1_B2F8(void);
 s16 fn_1_CEF0(s16 playerNo); /* its character */
 s16 fn_1_CF30(s16 playerNo); /* its COM flag */
 s16 fn_1_CF74(s16 playerNo); /* its pad */
-s16 fn_1_C8B8(s16 playerNo, s16 no); /* its buttons on a card */
+u16 fn_1_C8B8(s16 playerNo, s16 no); /* its buttons on a card */
 
 /* guide.c */
 void fn_1_109E4(void);

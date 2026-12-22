@@ -3,7 +3,6 @@
 #include "REL/mgmbingodll/mgmbingo.h"
 #include "game/audio.h"
 #include "game/data.h"
-#include "game/frand.h"
 #include "game/gamework.h"
 #include "game/hsfformat.h"
 #include "game/memory.h"
@@ -13,14 +12,17 @@
 
 #include "datadir_enum.h"
 
+/* frandmod is called unprototyped (signed conversions) */
+int frandmod();
+
 /* lbl_1_bss_A30's models */
 #define CARD_MODEL_MAX 71
 #define CARD_MDL_STAGE 0
 #define CARD_MDL_HOOK(playerNo) ((playerNo) + 3)
 #define CARD_MDL_BACK(playerNo) ((playerNo) + 7)
 #define CARD_MDL_FRONT(playerNo) ((playerNo) + 11)
-#define CARD_MDL_OPEN(playerNo, no) ((playerNo) * 2 + (no) + 15)
-#define CARD_MDL_REACH(playerNo, no) ((playerNo) * 12 + (no) + 23)
+#define CARD_MDL_OPEN(playerNo, no) (15 + (playerNo) * 2 + no)
+#define CARD_MDL_REACH(playerNo, no) (23 + (playerNo) * 12 + no)
 
 /* .bss comes out in reverse definition order */
 HuVecF lbl_1_bss_A3C[4]; /* each card's center */
@@ -89,5 +91,1063 @@ HuVecF lbl_1_data_5A4[BINGO_LINE_MAX][BINGO_LINE_MAX] = {
 };
 
 /* @@PART1@@ */
+void fn_1_3B6C(void)
+{
+    OMOBJ *obj;
+    s32 i;
+    s32 j;
+    ANIMDATA *anim;
+    HU3D_ANIMID animId;
+    HuVecF pos;
+
+    for (i = 0; i < 4; i++) {
+        lbl_1_bss_A34[i] = 0;
+    }
+    lbl_1_bss_A30 = obj = omAddObj(lbl_1_bss_B00, 0x1000, CARD_MODEL_MAX, 0, fn_1_5F58);
+    obj->stat |= 0x100;
+    obj->work[0] = obj->work[1] = obj->work[2] = obj->work[3] = 0;
+    for (i = 0; i < CARD_MODEL_MAX; i++) {
+        obj->mdlId[i] = Hu3DModelCreateData(lbl_1_data_2A8[i]);
+        Hu3DModelCameraSet(obj->mdlId[i], HU3D_CAM0);
+        Hu3DModelLayerSet(obj->mdlId[i], 1);
+        for (j = 0; j < BINGO_REACH_MAX; j++) {
+            if (j + 23 == i) {
+                Hu3DModelLayerSet(obj->mdlId[i], 3);
+            }
+            if (j + 35 == i) {
+                Hu3DModelLayerSet(obj->mdlId[i], 4);
+            }
+            if (j + 47 == i) {
+                Hu3DModelLayerSet(obj->mdlId[i], 5);
+            }
+            if (j + 59 == i) {
+                Hu3DModelLayerSet(obj->mdlId[i], 6);
+            }
+        }
+        if (i != 7 && i != 8 && i != 9 && i != 10 && i != 11 && i != 12 && i != 13 && i != 14) {
+            Hu3DModelAttrSet(obj->mdlId[i], HU3D_MOTATTR_LOOP);
+        }
+    }
+    Hu3DModelAttrSet(obj->mdlId[0], BINGO_MOTATTR_PAUSE_ALL);
+    Hu3DMotionSpeedSet(obj->mdlId[1], 0.5f);
+    for (i = 0; i < 4; i++) {
+        Hu3DModelHookSet(obj->mdlId[0], lbl_1_data_440[i], obj->mdlId[CARD_MDL_HOOK(i)]);
+        Hu3DModelAttrSet(obj->mdlId[CARD_MDL_HOOK(i)], BINGO_MOTATTR_PAUSE_ALL);
+        Hu3DModelObjPosGet(obj->mdlId[0], lbl_1_data_400[i], &lbl_1_bss_A3C[i]);
+        Hu3DModelPosSetV(obj->mdlId[CARD_MDL_FRONT(i)], &lbl_1_bss_A3C[i]);
+        Hu3DModelPosSetV(obj->mdlId[CARD_MDL_BACK(i)], &lbl_1_bss_A3C[i]);
+        for (j = 0; j < 2; j++) {
+            Hu3DModelAttrSet(obj->mdlId[CARD_MDL_OPEN(i, j)], HU3D_ATTR_DISPOFF);
+        }
+        for (j = 0; j < BINGO_LINE_MAX; j++) {
+            pos.x = lbl_1_data_5A4[2][j].x + lbl_1_bss_A3C[i].x;
+            pos.y = lbl_1_data_5A4[2][j].y + lbl_1_bss_A3C[i].y;
+            pos.z = 6.0f + lbl_1_bss_A3C[i].z;
+            Hu3DModelPosSetV(obj->mdlId[CARD_MDL_REACH(i, j)], &pos);
+            Hu3DModelAttrSet(obj->mdlId[CARD_MDL_REACH(i, j)], HU3D_ATTR_DISPOFF);
+            Hu3DModelAttrSet(obj->mdlId[CARD_MDL_REACH(i, j)], BINGO_MOTATTR_PAUSE_ALL);
+        }
+        for (j = 0; j < BINGO_LINE_MAX; j++) {
+            pos.x = lbl_1_bss_A3C[i].x + lbl_1_data_5A4[j][2].x;
+            pos.y = lbl_1_bss_A3C[i].y + lbl_1_data_5A4[j][2].y;
+            pos.z = 6.0f + lbl_1_bss_A3C[i].z;
+            Hu3DModelPosSetV(obj->mdlId[CARD_MDL_REACH(i, j + 5)], &pos);
+            Hu3DModelAttrSet(obj->mdlId[CARD_MDL_REACH(i, j + 5)], HU3D_ATTR_DISPOFF);
+            Hu3DModelAttrSet(obj->mdlId[CARD_MDL_REACH(i, j + 5)], BINGO_MOTATTR_PAUSE_ALL);
+        }
+        pos = lbl_1_bss_A3C[i];
+        pos.z += 6.0f;
+        Hu3DModelPosSetV(obj->mdlId[CARD_MDL_REACH(i, 10)], &pos);
+        Hu3DModelPosSetV(obj->mdlId[CARD_MDL_REACH(i, 11)], &pos);
+        Hu3DModelRotSet(obj->mdlId[CARD_MDL_REACH(i, 11)], 0.0f, 0.0f, 270.0f);
+        Hu3DModelAttrSet(obj->mdlId[CARD_MDL_REACH(i, 10)], HU3D_ATTR_DISPOFF);
+        Hu3DModelAttrSet(obj->mdlId[CARD_MDL_REACH(i, 11)], HU3D_ATTR_DISPOFF);
+        Hu3DModelAttrSet(obj->mdlId[CARD_MDL_REACH(i, 10)], BINGO_MOTATTR_PAUSE_ALL);
+        Hu3DModelAttrSet(obj->mdlId[CARD_MDL_REACH(i, 11)], BINGO_MOTATTR_PAUSE_ALL);
+    }
+    anim = HuSprAnimDataRead(lbl_1_data_3C4[0]);
+    animId = Hu3DAnimCreate(anim, obj->mdlId[12], "ha_number01");
+    anim = HuSprAnimDataRead(lbl_1_data_3C4[1]);
+    animId = Hu3DAnimCreate(anim, obj->mdlId[13], "ha_number01");
+    anim = HuSprAnimDataRead(lbl_1_data_3C4[2]);
+    animId = Hu3DAnimCreate(anim, obj->mdlId[14], "ha_number01");
+    fn_1_6FE4();
+    fn_1_77F0(0, obj->mdlId[CARD_MDL_HOOK(0)], "suuji_dummy");
+    fn_1_77F0(1, obj->mdlId[CARD_MDL_HOOK(1)], "suuji_dummy");
+    fn_1_77F0(2, obj->mdlId[CARD_MDL_HOOK(2)], "suuji_dummy");
+    fn_1_77F0(3, obj->mdlId[CARD_MDL_HOOK(3)], "suuji_dummy");
+    fn_1_A3A0();
+    fn_1_B2F8();
+}
+
+/* Deals the cards unless they are kept, and lays out their symbols */
+void fn_1_4300(s16 keepF)
+{
+    s16 i;
+    s16 j;
+    OMOBJ *obj = lbl_1_bss_A30;
+    s16 useTbl[BINGO_SYMBOL_MAX];
+    s16 playerNo;
+    HSF_OBJECT *object;
+    s16 num;
+    s16 no;
+
+    if (keepF == 0) {
+        for (playerNo = 0; playerNo < 4; playerNo++) {
+            num = BINGO_SYMBOL_MAX;
+            for (j = 0; j < BINGO_SYMBOL_MAX; j++) {
+                useTbl[j] = TRUE;
+            }
+            for (j = 0; j < BINGO_SQUARE_MAX; j++) {
+                no = frandmod(num);
+                for (i = 0; i < BINGO_SYMBOL_MAX; i++) {
+                    if (useTbl[i] != 0) {
+                        no--;
+                        if (no < 0) {
+                            useTbl[i] = FALSE;
+                            break;
+                        }
+                    }
+                }
+                BINGO_CARD(playerNo, j) = i;
+                num--;
+            }
+            BINGO_CARD(playerNo, BINGO_SQUARE_CENTER) |= BINGO_OPEN;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < BINGO_SYMBOL_MAX; j++) {
+            lbl_1_bss_57E[i][j] = i * 90;
+            lbl_1_bss_48E[i][j] = 0;
+            lbl_1_bss_39E[i][j] = 45;
+        }
+    }
+    for (j = 0; j < 4; j++) {
+        for (i = 0; i < BINGO_SYMBOL_MAX; i++) {
+            lbl_1_bss_850[j][i] = Hu3DModelObjPtrGet(obj->mdlId[CARD_MDL_FRONT(j)], lbl_1_data_51C[i]);
+            lbl_1_bss_670[j][i] = Hu3DModelObjPtrGet(obj->mdlId[CARD_MDL_BACK(j)], lbl_1_data_51C[i]);
+        }
+    }
+    for (j = 0; j < 4; j++) {
+        object = Hu3DModelObjPtrGet(obj->mdlId[CARD_MDL_FRONT(j)], "f-ha_hoshi");
+        object->mesh.base.pos.z = -4.0f;
+        object = Hu3DModelObjPtrGet(obj->mdlId[CARD_MDL_BACK(j)], "f-ha_hoshi");
+        object->mesh.base.pos.z = 4.0f;
+        for (i = 0; i < BINGO_SYMBOL_MAX; i++) {
+            useTbl[i] = TRUE;
+        }
+        for (i = 0; i < BINGO_SQUARE_MAX; i++) {
+            useTbl[BINGO_CARD(j, i) & BINGO_SYMBOL] = FALSE;
+            lbl_1_bss_850[j][BINGO_CARD(j, i) & BINGO_SYMBOL]->mesh.base.pos.x = lbl_1_data_5A4[i / 5][i % 5].x;
+            lbl_1_bss_850[j][BINGO_CARD(j, i) & BINGO_SYMBOL]->mesh.base.pos.y = lbl_1_data_5A4[i / 5][i % 5].y;
+            lbl_1_bss_850[j][BINGO_CARD(j, i) & BINGO_SYMBOL]->mesh.base.pos.z = 2.0f + lbl_1_data_5A4[i / 5][i % 5].z;
+            if (BINGO_CARD(j, i) & BINGO_OPEN) {
+                lbl_1_bss_850[j][BINGO_CARD(j, i) & BINGO_SYMBOL]->mesh.base.pos.y = -1000.0f;
+                lbl_1_bss_57E[j][BINGO_CARD(j, i) & BINGO_SYMBOL] = 10000;
+                lbl_1_bss_39E[j][BINGO_CARD(j, i) & BINGO_SYMBOL] = 0;
+            }
+            lbl_1_bss_670[j][BINGO_CARD(j, i) & BINGO_SYMBOL]->mesh.base.pos.x = lbl_1_data_5A4[i / 5][i % 5].x;
+            lbl_1_bss_670[j][BINGO_CARD(j, i) & BINGO_SYMBOL]->mesh.base.pos.y = lbl_1_data_5A4[i / 5][i % 5].y;
+            lbl_1_bss_670[j][BINGO_CARD(j, i) & BINGO_SYMBOL]->mesh.base.pos.z = lbl_1_data_5A4[i / 5][i % 5].z;
+            if (i == BINGO_SQUARE_CENTER) {
+                lbl_1_bss_670[j][BINGO_CARD(j, i) & BINGO_SYMBOL]->mesh.base.pos.y = -1000.0f;
+            }
+        }
+        for (i = 0; i < BINGO_SYMBOL_MAX; i++) {
+            if (useTbl[i] != 0) {
+                lbl_1_bss_850[j][i]->mesh.base.pos.y = -1000.0f;
+                lbl_1_bss_670[j][i]->mesh.base.pos.y = -1000.0f;
+                lbl_1_bss_57E[j][i] = 10000;
+                lbl_1_bss_39E[j][i] = 0;
+            }
+        }
+    }
+    for (j = 0; j < 4; j++) {
+        for (i = 0; i < BINGO_REACH_MAX; i++) {
+            if (fn_1_8838(j, i) != 0) {
+                Hu3DModelAttrReset(obj->mdlId[CARD_MDL_REACH(j, i)], HU3D_ATTR_DISPOFF);
+                Hu3DModelAttrSet(obj->mdlId[CARD_MDL_REACH(j, i)], BINGO_MOTATTR_PAUSE_ALL);
+                Hu3DMotionTimeSet(obj->mdlId[CARD_MDL_REACH(j, i)], Hu3DMotionMaxTimeGet(obj->mdlId[CARD_MDL_REACH(j, i)]));
+            }
+        }
+    }
+}
+
+/* Starts the opening effect of a square: two a frame at most */
+void fn_1_4DF8(s16 playerNo, s16 x, s16 y)
+{
+    OMOBJ *obj = lbl_1_bss_A30;
+    s16 mdlNo;
+    HuVecF pos;
+
+    if (lbl_1_bss_A34[playerNo] < 2) {
+        pos = lbl_1_bss_A3C[playerNo];
+        pos.x += lbl_1_data_5A4[y][x].x;
+        pos.y += lbl_1_data_5A4[y][x].y;
+        pos.z += 6.0f;
+        mdlNo = CARD_MDL_OPEN(playerNo, lbl_1_bss_A34[playerNo]);
+        Hu3DModelPosSetV(obj->mdlId[mdlNo], &pos);
+        Hu3DModelAttrReset(obj->mdlId[mdlNo], HU3D_ATTR_DISPOFF);
+        Hu3DModelAttrReset(obj->mdlId[mdlNo], BINGO_MOTATTR_PAUSE_ALL);
+        Hu3DMotionTimeSet(obj->mdlId[mdlNo], 0.0f);
+        lbl_1_bss_A34[playerNo]++;
+    }
+}
+
+void fn_1_4FB4(s16 mode)
+{
+    s16 i;
+    HuVecF pos;
+
+    lbl_1_bss_A30->work[0] = mode;
+    if (mode < 0) {
+        lbl_1_bss_A30->work[0] = 0;
+    }
+    if (mode == 0) {
+        for (i = 0; i < 4; i++) {
+            Hu3DModelObjPosGet(lbl_1_bss_A30->mdlId[0], lbl_1_data_440[i], &pos);
+            pos.z -= 50.0f;
+            fn_1_AAC8(pos);
+        }
+    }
+}
+
+void fn_1_50B4(void)
+{
+    lbl_1_bss_A30->work[1] = 1;
+}
+
+void fn_1_50CC(void)
+{
+    lbl_1_bss_A30->work[1] = 0;
+}
+
+void fn_1_50E4(s16 playerNo, s16 no)
+{
+    BINGO_CARD(playerNo, no) |= BINGO_OPEN;
+    fn_1_4DF8(playerNo, no % 5, no / 5);
+}
+
+u8 fn_1_5358(s16 playerNo, s16 no)
+{
+    return BINGO_CARD(playerNo, no) & BINGO_OPEN;
+}
+
+void fn_1_5384(s16 playerNo, s16 no, HuVecF *pos)
+{
+    pos->x = lbl_1_bss_A3C[playerNo].x + lbl_1_data_5A4[no / 5][no % 5].x;
+    pos->y = lbl_1_bss_A3C[playerNo].y + lbl_1_data_5A4[no / 5][no % 5].y;
+    pos->z = lbl_1_bss_A3C[playerNo].z + lbl_1_data_5A4[no / 5][no % 5].z;
+}
+
+/* Opens a player's open symbols on the other three cards */
+void fn_1_54FC(s16 playerNo)
+{
+    s16 i;
+    s16 j;
+    s16 no = playerNo;
+
+    if (no < 0) {
+        no = 0;
+    }
+    if (no >= 4) {
+        no = 3;
+    }
+    for (j = 0; j < BINGO_SQUARE_MAX; j++) {
+        if (fn_1_5358(no, j) && j != BINGO_SQUARE_CENTER) {
+            for (i = 0; i < BINGO_SQUARE_MAX; i++) {
+                if (playerNo != 0 && BINGO_CARD(0, i) == (BINGO_CARD(no, j) & BINGO_SYMBOL)) {
+                    fn_1_50E4(0, i);
+                    if (fn_1_CF30(0) == 0) {
+                        omVibrate(0, 20, 4, 4);
+                    }
+                }
+                if (playerNo != 1 && BINGO_CARD(1, i) == (BINGO_CARD(no, j) & BINGO_SYMBOL)) {
+                    fn_1_50E4(1, i);
+                    if (fn_1_CF30(1) == 0) {
+                        omVibrate(1, 20, 4, 4);
+                    }
+                }
+                if (playerNo != 2 && BINGO_CARD(2, i) == (BINGO_CARD(no, j) & BINGO_SYMBOL)) {
+                    fn_1_50E4(2, i);
+                    if (fn_1_CF30(2) == 0) {
+                        omVibrate(2, 20, 4, 4);
+                    }
+                }
+                if (playerNo != 3 && BINGO_CARD(3, i) == (BINGO_CARD(no, j) & BINGO_SYMBOL)) {
+                    fn_1_50E4(3, i);
+                    if (fn_1_CF30(3) == 0) {
+                        omVibrate(3, 20, 4, 4);
+                    }
+                }
+            }
+        }
+    }
+    fn_1_799C(1);
+    HuPrcVSleep();
+    fn_1_799C(0);
+    HuPrcSleep(60);
+}
+
+void fn_1_5F58(OMOBJ *obj)
+{
+    s16 i;
+    s16 j;
+    s16 no;
+    float vel;
+    float maxTime;
+
+    if (obj->work[1] != 0) {
+        Hu3DModelAttrReset(obj->mdlId[0], BINGO_MOTATTR_PAUSE_ALL);
+    }
+    else {
+        maxTime = Hu3DMotionMaxTimeGet(obj->mdlId[0]);
+
+        if (Hu3DMotionTimeGet(obj->mdlId[0]) + Hu3DData[obj->mdlId[0]].motWork.speed >= maxTime) {
+            Hu3DModelAttrSet(obj->mdlId[0], BINGO_MOTATTR_PAUSE_ALL);
+        }
+    }
+    if (lbl_1_bss_F0 != 0) {
+        return;
+    }
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < BINGO_REACH_MAX; j++) {
+            no = CARD_MDL_REACH(i, j);
+            if (Hu3DModelAttrGet(obj->mdlId[no]) & HU3D_ATTR_DISPOFF) {
+                if (fn_1_8838(i, j) != 0) {
+                    Hu3DModelAttrReset(obj->mdlId[no], HU3D_ATTR_DISPOFF);
+                    Hu3DModelAttrReset(obj->mdlId[no], BINGO_MOTATTR_PAUSE_ALL);
+                    Hu3DMotionTimeSet(obj->mdlId[no], 0.0f);
+                    HuAudFXPlay(1265);
+                    if (fn_1_CF30(i) == 0) {
+                        omVibrate(i, 20, 20, 0);
+                    }
+                }
+            }
+            else {
+                maxTime = Hu3DMotionMaxTimeGet(obj->mdlId[no]);
+
+                if (Hu3DMotionTimeGet(obj->mdlId[no]) + Hu3DData[obj->mdlId[no]].motWork.speed >= maxTime) {
+                    Hu3DModelAttrReset(obj->mdlId[no], HU3D_ATTR_DISPOFF);
+                    Hu3DModelAttrSet(obj->mdlId[no], BINGO_MOTATTR_PAUSE_ALL);
+                    Hu3DMotionTimeSet(obj->mdlId[no], Hu3DMotionMaxTimeGet(obj->mdlId[no]));
+                }
+            }
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < BINGO_SQUARE_MAX; j++) {
+            if ((BINGO_CARD(i, j) & BINGO_OPEN) && lbl_1_bss_48E[i][BINGO_CARD(i, j) & BINGO_SYMBOL] <= 0) {
+                lbl_1_bss_48E[i][BINGO_CARD(i, j) & BINGO_SYMBOL] = 20;
+            }
+            if (!(BINGO_CARD(i, j) & BINGO_OPEN) && lbl_1_bss_48E[i][BINGO_CARD(i, j) & BINGO_SYMBOL] <= 0 && frandmod(1000) == 0) {
+                lbl_1_bss_48E[i][BINGO_CARD(i, j) & BINGO_SYMBOL] = 20;
+            }
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        if (obj->work[0] != 0) {
+            Hu3DModelAttrReset(obj->mdlId[CARD_MDL_HOOK(i)], BINGO_MOTATTR_PAUSE_ALL);
+        }
+        else if (Hu3DMotionShiftIDGet(obj->mdlId[CARD_MDL_HOOK(i)]) < 0) {
+            maxTime = Hu3DMotionMaxTimeGet(obj->mdlId[CARD_MDL_HOOK(i)]);
+
+            if (Hu3DMotionTimeGet(obj->mdlId[CARD_MDL_HOOK(i)]) + Hu3DData[obj->mdlId[CARD_MDL_HOOK(i)]].motWork.speed >= maxTime) {
+                Hu3DModelAttrSet(obj->mdlId[CARD_MDL_HOOK(i)], BINGO_MOTATTR_PAUSE_ALL);
+                Hu3DMotionTimeSet(obj->mdlId[CARD_MDL_HOOK(i)], 0.0f);
+            }
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < BINGO_SQUARE_MAX; j++) {
+            if (BINGO_CARD(i, j) & BINGO_OPEN) {
+                lbl_1_bss_39E[i][BINGO_CARD(i, j) & BINGO_SYMBOL]--;
+                if (lbl_1_bss_39E[i][BINGO_CARD(i, j) & BINGO_SYMBOL] <= 0) {
+                    lbl_1_bss_39E[i][BINGO_CARD(i, j) & BINGO_SYMBOL] = 0;
+                    lbl_1_bss_850[i][BINGO_CARD(i, j) & BINGO_SYMBOL]->mesh.base.pos.z = 50.0f;
+                    lbl_1_bss_57E[i][BINGO_CARD(i, j) & BINGO_SYMBOL] += 2;
+                    if (lbl_1_bss_57E[i][BINGO_CARD(i, j) & BINGO_SYMBOL] >= 2500) {
+                        lbl_1_bss_850[i][BINGO_CARD(i, j) & BINGO_SYMBOL]->mesh.base.pos.y = -1000.0f;
+                        lbl_1_bss_850[i][BINGO_CARD(i, j) & BINGO_SYMBOL]->mesh.base.scale.x = 0.0f;
+                        lbl_1_bss_850[i][BINGO_CARD(i, j) & BINGO_SYMBOL]->mesh.base.scale.y = 0.0f;
+                        lbl_1_bss_850[i][BINGO_CARD(i, j) & BINGO_SYMBOL]->mesh.base.scale.z = 0.0f;
+                        lbl_1_bss_57E[i][BINGO_CARD(i, j) & BINGO_SYMBOL] = 2500;
+                    }
+                    else {
+                        vel = 1.5f * HuSin(lbl_1_bss_57E[i][BINGO_CARD(i, j) & BINGO_SYMBOL] % 360);
+                        lbl_1_bss_850[i][BINGO_CARD(i, j) & BINGO_SYMBOL]->mesh.base.pos.x += vel;
+                        vel = 1.7f * HuSin(lbl_1_bss_57E[i][BINGO_CARD(i, j) & BINGO_SYMBOL] % 360);
+                        if (vel > 0.0f) {
+                            vel *= -1.0f;
+                        }
+                        lbl_1_bss_850[i][BINGO_CARD(i, j) & BINGO_SYMBOL]->mesh.base.pos.y += vel;
+                    }
+                }
+                lbl_1_bss_670[i][BINGO_CARD(i, j) & BINGO_SYMBOL]->mesh.base.scale.x = 1.0f;
+                lbl_1_bss_670[i][BINGO_CARD(i, j) & BINGO_SYMBOL]->mesh.base.scale.y = 1.0f;
+                lbl_1_bss_670[i][BINGO_CARD(i, j) & BINGO_SYMBOL]->mesh.base.scale.z = 1.0f;
+            }
+            else {
+                lbl_1_bss_670[i][BINGO_CARD(i, j) & BINGO_SYMBOL]->mesh.base.scale.x = 0.0f;
+                lbl_1_bss_670[i][BINGO_CARD(i, j) & BINGO_SYMBOL]->mesh.base.scale.y = 0.0f;
+                lbl_1_bss_670[i][BINGO_CARD(i, j) & BINGO_SYMBOL]->mesh.base.scale.z = 0.0f;
+            }
+            no = lbl_1_bss_48E[i][BINGO_CARD(i, j) & BINGO_SYMBOL] % 10;
+            no *= 2;
+            if (no > 10) {
+                if (no <= 20) {
+                    no = 10 - (no - 10);
+                }
+                else if (no <= 30) {
+                    no = (no - 20) * -1;
+                }
+                else {
+                    no = (10 - (no - 30)) * -1;
+                }
+            }
+            lbl_1_bss_850[i][BINGO_CARD(i, j) & BINGO_SYMBOL]->mesh.base.rot.z = no;
+            lbl_1_bss_48E[i][BINGO_CARD(i, j) & BINGO_SYMBOL]--;
+            if (lbl_1_bss_48E[i][BINGO_CARD(i, j) & BINGO_SYMBOL] <= 0) {
+                lbl_1_bss_48E[i][BINGO_CARD(i, j) & BINGO_SYMBOL] = 0;
+            }
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 2; j++) {
+            no = CARD_MDL_OPEN(i, j);
+            maxTime = Hu3DMotionMaxTimeGet(obj->mdlId[no]);
+            if (Hu3DMotionTimeGet(obj->mdlId[no]) + Hu3DData[obj->mdlId[no]].motWork.speed >= maxTime) {
+                Hu3DModelAttrSet(obj->mdlId[no], HU3D_ATTR_DISPOFF);
+            }
+        }
+        lbl_1_bss_A34[i] = 0;
+    }
+}
+
+void fn_1_6FE4(void)
+{
+    lbl_1_bss_39C = Hu3DModelCreateData(DATANUM(DATA_mgmbingo, 0x31));
+    Hu3DModelCameraSet(lbl_1_bss_39C, HU3D_CAM0);
+    Hu3DModelLayerSet(lbl_1_bss_39C, 2);
+    Hu3DModelAttrSet(lbl_1_bss_39C, HU3D_MOTATTR_LOOP);
+    Hu3DModelScaleSet(lbl_1_bss_39C, 0.25f, 0.25f, 0.25f);
+    Hu3DModelAttrSet(lbl_1_bss_39C, HU3D_ATTR_DISPOFF);
+}
+
+/* the cursor, from its square */
+HuVecF lbl_1_data_6F4 = { -25.0f, 25.0f, 14.0f };
+
+/* The player picks a square to open; R shows all the cards */
+void fn_1_70AC(s16 playerNo)
+{
+    s16 no = BINGO_SQUARE_CENTER;
+    s16 y;
+    s16 x;
+    s16 moveF;
+    s16 playF = TRUE;
+    u16 btn;
+    HuVecF pos;
+    HuVecF cursorPos;
+
+    while (playF) {
+        moveF = FALSE;
+        fn_1_5384(playerNo, no, &pos);
+        VECAdd(&pos, &lbl_1_data_6F4, &cursorPos);
+        Hu3DModelPosSetV(lbl_1_bss_39C, &cursorPos);
+        Hu3DModelAttrReset(lbl_1_bss_39C, HU3D_ATTR_DISPOFF);
+        HuPrcVSleep();
+        btn = fn_1_C8B8(playerNo, no);
+        if ((btn & PAD_BUTTON_A) && !fn_1_5358(playerNo, no)) {
+            playF = FALSE;
+            HuAudFXPlay(1268);
+        }
+        else if ((btn & PAD_BUTTON_A) && fn_1_5358(playerNo, no)) {
+            HuAudFXPlay(4);
+        }
+        else if (btn & PAD_TRIGGER_R) {
+            Hu3DModelAttrSet(lbl_1_bss_39C, HU3D_ATTR_DISPOFF);
+            fn_1_347C();
+            fn_1_108C(1, 30);
+            HuPrcSleep(30);
+            fn_1_30C8();
+            playF = TRUE;
+            while (playF) {
+                btn = fn_1_C8B8(playerNo, no);
+                if (btn & PAD_TRIGGER_R) {
+                    playF = FALSE;
+                }
+                HuPrcVSleep();
+            }
+            playF = TRUE;
+            fn_1_347C();
+            if (playerNo == 0) {
+                fn_1_108C(2, 30);
+            }
+            else if (playerNo == 1) {
+                fn_1_108C(3, 30);
+            }
+            else if (playerNo == 2) {
+                fn_1_108C(4, 30);
+            }
+            else {
+                fn_1_108C(5, 30);
+            }
+            HuPrcSleep(30);
+            Hu3DModelAttrReset(lbl_1_bss_39C, HU3D_ATTR_DISPOFF);
+            fn_1_3074();
+        }
+        else {
+            y = no / 5;
+            x = no % 5;
+            if (btn & PAD_BUTTON_LEFT) {
+                x--;
+                moveF = TRUE;
+            }
+            if (btn & PAD_BUTTON_RIGHT) {
+                x++;
+                moveF = TRUE;
+            }
+            if (btn & PAD_BUTTON_UP) {
+                y--;
+                moveF = TRUE;
+            }
+            if (btn & PAD_BUTTON_DOWN) {
+                y++;
+                moveF = TRUE;
+            }
+            if (y < 0) {
+                y += 5;
+            }
+            if (y >= 5) {
+                y -= 5;
+            }
+            if (x < 0) {
+                x += 5;
+            }
+            if (x >= 5) {
+                x -= 5;
+            }
+            no = x + y * 5;
+            if (moveF) {
+                HuAudFXPlay(1263);
+            }
+        }
+    }
+    Hu3DModelAttrSet(lbl_1_bss_39C, HU3D_ATTR_DISPOFF);
+    if (fn_1_CF30(playerNo) == 0) {
+        omVibrate(playerNo, 20, 4, 4);
+    }
+    fn_1_799C(1);
+    fn_1_50E4(playerNo, no);
+    HuPrcVSleep();
+    fn_1_799C(0);
+    HuPrcSleep(60);
+}
+
+/* A card's line counter, and a copy of the cards before this round */
+void fn_1_77F0(s16 playerNo, HU3D_MODELID modelId, char *bmpName)
+{
+    s16 i;
+
+    lbl_1_bss_388[playerNo] = HuSprAnimDataRead(DATANUM(DATA_mgmbingo, 0xF));
+    lbl_1_bss_37E[playerNo] = Hu3DAnimCreate(lbl_1_bss_388[playerNo], modelId, bmpName);
+    if (playerNo == 0) {
+        lbl_1_bss_398 = omAddObj(lbl_1_bss_B00, 0x1000, 0, 0, fn_1_79AC);
+        lbl_1_bss_398->stat |= 0x100;
+        lbl_1_bss_398->work[0] = lbl_1_bss_398->work[1] = lbl_1_bss_398->work[2] = lbl_1_bss_398->work[3] = 0;
+    }
+    for (i = 0; i < BINGO_SQUARE_MAX; i++) {
+        lbl_1_bss_2B6[playerNo][i] = BINGO_CARD(playerNo, i);
+    }
+}
+
+void fn_1_799C(s16 onF)
+{
+    lbl_1_bss_F2 = onF;
+}
+
+void fn_1_79AC(OMOBJ *obj)
+{
+    s16 i;
+
+    if (lbl_1_bss_F2 != 0) {
+        for (i = 0; i < 4; i++) {
+            MgModeWorkInt[i] = fn_1_7AD0(i);
+            if (MgModeWorkInt[i] < 0) {
+                MgModeWorkInt[i] = 0;
+            }
+            if (MgModeWorkInt[i] > 5) {
+                MgModeWorkInt[i] = 5;
+            }
+            Hu3DAnimBankSet(lbl_1_bss_37E[i], MgModeWorkInt[i]);
+        }
+    }
+}
+
+/* The number of complete lines on a card, up to 5 */
+s16 fn_1_7AD0(s16 playerNo)
+{
+    s16 no = playerNo;
+    s16 i;
+    s16 num = 0;
+
+    for (i = 0; i < BINGO_LINE_MAX; i++) {
+        if ((BINGO_CARD_XY(no, 0, i) & BINGO_OPEN)
+            && (BINGO_CARD_XY(no, 1, i) & BINGO_OPEN)
+            && (BINGO_CARD_XY(no, 2, i) & BINGO_OPEN)
+            && (BINGO_CARD_XY(no, 3, i) & BINGO_OPEN)
+            && (BINGO_CARD_XY(no, 4, i) & BINGO_OPEN)) {
+            num++;
+        }
+        if ((BINGO_CARD(no, i) & BINGO_OPEN)
+            && (BINGO_CARD(no, i + 5) & BINGO_OPEN)
+            && (BINGO_CARD(no, i + 10) & BINGO_OPEN)
+            && (BINGO_CARD(no, i + 15) & BINGO_OPEN)
+            && (BINGO_CARD(no, i + 20) & BINGO_OPEN)) {
+            num++;
+        }
+    }
+    if ((BINGO_CARD(no, 0) & BINGO_OPEN)
+        && (BINGO_CARD(no, 6) & BINGO_OPEN)
+        && (BINGO_CARD(no, 12) & BINGO_OPEN)
+        && (BINGO_CARD(no, 18) & BINGO_OPEN)
+        && (BINGO_CARD(no, 24) & BINGO_OPEN)) {
+        num++;
+    }
+    if ((BINGO_CARD(no, 4) & BINGO_OPEN)
+        && (BINGO_CARD(no, 8) & BINGO_OPEN)
+        && (BINGO_CARD(no, 12) & BINGO_OPEN)
+        && (BINGO_CARD(no, 16) & BINGO_OPEN)
+        && (BINGO_CARD(no, 20) & BINGO_OPEN)) {
+        num++;
+    }
+    if (num > 5) {
+        num = 5;
+    }
+    return num;
+}
+
+/* The same for the cards before this round */
+s16 fn_1_7E6C(s16 playerNo)
+{
+    s16 no = playerNo;
+    s16 i;
+    s16 num = 0;
+
+    for (i = 0; i < BINGO_LINE_MAX; i++) {
+        if ((lbl_1_bss_2B6[no][i * 5] & BINGO_OPEN)
+            && (lbl_1_bss_2B6[no][i * 5 + 1] & BINGO_OPEN)
+            && (lbl_1_bss_2B6[no][i * 5 + 2] & BINGO_OPEN)
+            && (lbl_1_bss_2B6[no][i * 5 + 3] & BINGO_OPEN)
+            && (lbl_1_bss_2B6[no][i * 5 + 4] & BINGO_OPEN)) {
+            num++;
+        }
+        if ((lbl_1_bss_2B6[no][i] & BINGO_OPEN)
+            && (lbl_1_bss_2B6[no][i + 5] & BINGO_OPEN)
+            && (lbl_1_bss_2B6[no][i + 10] & BINGO_OPEN)
+            && (lbl_1_bss_2B6[no][i + 15] & BINGO_OPEN)
+            && (lbl_1_bss_2B6[no][i + 20] & BINGO_OPEN)) {
+            num++;
+        }
+    }
+    if ((lbl_1_bss_2B6[no][0] & BINGO_OPEN)
+        && (lbl_1_bss_2B6[no][6] & BINGO_OPEN)
+        && (lbl_1_bss_2B6[no][12] & BINGO_OPEN)
+        && (lbl_1_bss_2B6[no][18] & BINGO_OPEN)
+        && (lbl_1_bss_2B6[no][24] & BINGO_OPEN)) {
+        num++;
+    }
+    if ((lbl_1_bss_2B6[no][4] & BINGO_OPEN)
+        && (lbl_1_bss_2B6[no][8] & BINGO_OPEN)
+        && (lbl_1_bss_2B6[no][12] & BINGO_OPEN)
+        && (lbl_1_bss_2B6[no][16] & BINGO_OPEN)
+        && (lbl_1_bss_2B6[no][20] & BINGO_OPEN)) {
+        num++;
+    }
+    if (num > 5) {
+        num = 5;
+    }
+    return num;
+}
+
+/* The most lines one more square would complete, up to 5 */
+s16 fn_1_8250(s16 playerNo)
+{
+    s16 i;
+    s16 openNum;
+    s16 j;
+    s16 no = playerNo;
+    s16 closeNo;
+    s16 max = 0;
+    u8 numTbl[BINGO_SQUARE_MAX];
+
+    memset(numTbl, 0, sizeof(numTbl));
+    for (i = 0; i < BINGO_LINE_MAX; i++) {
+        openNum = 0;
+        for (j = 0; j < BINGO_LINE_MAX; j++) {
+            if (BINGO_CARD_XY(no, j, i) & BINGO_OPEN) {
+                openNum++;
+            }
+            else {
+                closeNo = j;
+            }
+        }
+        if (openNum == 4) {
+            numTbl[closeNo + i * 5]++;
+        }
+        openNum = 0;
+        for (j = 0; j < BINGO_LINE_MAX; j++) {
+            if (BINGO_CARD_XY(no, i, j) & BINGO_OPEN) {
+                openNum++;
+            }
+            else {
+                closeNo = j;
+            }
+        }
+        if (openNum == 4) {
+            numTbl[i + closeNo * 5]++;
+        }
+    }
+    openNum = 0;
+    for (i = 0; i < BINGO_LINE_MAX; i++) {
+        if (BINGO_CARD_XY(no, i, i) & BINGO_OPEN) {
+            openNum++;
+        }
+        else {
+            closeNo = i;
+        }
+    }
+    if (openNum == 4) {
+        numTbl[closeNo + closeNo * 5]++;
+    }
+    openNum = 0;
+    for (i = 0; i < BINGO_LINE_MAX; i++) {
+        if (BINGO_CARD_XY(no, 4 - i, i) & BINGO_OPEN) {
+            openNum++;
+        }
+        else {
+            closeNo = i;
+        }
+    }
+    if (openNum == 4) {
+        numTbl[(4 - closeNo) + closeNo * 5]++;
+    }
+    for (max = 0, no = 0; no < BINGO_SQUARE_MAX; no++) {
+        if (max < numTbl[no]) {
+            max = numTbl[no];
+        }
+    }
+    if (max > 5) {
+        max = 5;
+    }
+    return max;
+}
+
+/* The same for the cards before this round */
+s16 fn_1_853C(s16 playerNo)
+{
+    s16 i;
+    s16 openNum;
+    s16 j;
+    s16 no = playerNo;
+    s16 closeNo;
+    s16 max = 0;
+    u8 numTbl[BINGO_SQUARE_MAX];
+
+    memset(numTbl, 0, sizeof(numTbl));
+    for (i = 0; i < BINGO_LINE_MAX; i++) {
+        openNum = 0;
+        for (j = 0; j < BINGO_LINE_MAX; j++) {
+            if (lbl_1_bss_2B6[no][j + i * 5] & BINGO_OPEN) {
+                openNum++;
+            }
+            else {
+                closeNo = j;
+            }
+        }
+        if (openNum == 4) {
+            numTbl[closeNo + i * 5]++;
+        }
+        openNum = 0;
+        for (j = 0; j < BINGO_LINE_MAX; j++) {
+            if (lbl_1_bss_2B6[no][i + j * 5] & BINGO_OPEN) {
+                openNum++;
+            }
+            else {
+                closeNo = j;
+            }
+        }
+        if (openNum == 4) {
+            numTbl[i + closeNo * 5]++;
+        }
+    }
+    openNum = 0;
+    for (i = 0; i < BINGO_LINE_MAX; i++) {
+        if (lbl_1_bss_2B6[no][i + i * 5] & BINGO_OPEN) {
+            openNum++;
+        }
+        else {
+            closeNo = i;
+        }
+    }
+    if (openNum == 4) {
+        numTbl[closeNo + closeNo * 5]++;
+    }
+    openNum = 0;
+    for (i = 0; i < BINGO_LINE_MAX; i++) {
+        if (lbl_1_bss_2B6[no][(4 - i) + i * 5] & BINGO_OPEN) {
+            openNum++;
+        }
+        else {
+            closeNo = i;
+        }
+    }
+    if (openNum == 4) {
+        numTbl[(4 - closeNo) + closeNo * 5]++;
+    }
+    for (max = 0, no = 0; no < BINGO_SQUARE_MAX; no++) {
+        if (max < numTbl[no]) {
+            max = numTbl[no];
+        }
+    }
+    if (max > 5) {
+        max = 5;
+    }
+    return max;
+}
+
+/* Whether a line is complete: 5 columns, 5 rows, 2 diagonals */
+s16 fn_1_8838(s16 playerNo, s16 lineNo)
+{
+    s16 result = FALSE;
+
+    if (lineNo < 5) {
+        if ((BINGO_CARD(playerNo, lineNo) & BINGO_OPEN)
+            && (BINGO_CARD(playerNo, lineNo + 5) & BINGO_OPEN)
+            && (BINGO_CARD(playerNo, lineNo + 10) & BINGO_OPEN)
+            && (BINGO_CARD(playerNo, lineNo + 15) & BINGO_OPEN)
+            && (BINGO_CARD(playerNo, lineNo + 20) & BINGO_OPEN)) {
+            result = TRUE;
+        }
+    }
+    else if (lineNo < 10) {
+        lineNo = (s16)(lineNo - 5);
+        if ((BINGO_CARD_XY(playerNo, 0, lineNo) & BINGO_OPEN)
+            && (BINGO_CARD_XY(playerNo, 1, lineNo) & BINGO_OPEN)
+            && (BINGO_CARD_XY(playerNo, 2, lineNo) & BINGO_OPEN)
+            && (BINGO_CARD_XY(playerNo, 3, lineNo) & BINGO_OPEN)
+            && (BINGO_CARD_XY(playerNo, 4, lineNo) & BINGO_OPEN)) {
+            result = TRUE;
+        }
+    }
+    else if (lineNo == 10) {
+        if ((BINGO_CARD(playerNo, 0) & BINGO_OPEN)
+            && (BINGO_CARD(playerNo, 6) & BINGO_OPEN)
+            && (BINGO_CARD(playerNo, 12) & BINGO_OPEN)
+            && (BINGO_CARD(playerNo, 18) & BINGO_OPEN)
+            && (BINGO_CARD(playerNo, 24) & BINGO_OPEN)) {
+            result = TRUE;
+        }
+    }
+    else if (lineNo == 11) {
+        if ((BINGO_CARD(playerNo, 4) & BINGO_OPEN)
+            && (BINGO_CARD(playerNo, 8) & BINGO_OPEN)
+            && (BINGO_CARD(playerNo, 12) & BINGO_OPEN)
+            && (BINGO_CARD(playerNo, 16) & BINGO_OPEN)
+            && (BINGO_CARD(playerNo, 20) & BINGO_OPEN)) {
+            result = TRUE;
+        }
+    }
+    return result;
+}
+
+/* Scores each closed square by the lines that have num squares open */
+void fn_1_8BDC(s16 playerNo, s16 num, s16 *point)
+{
+    s16 i;
+    s16 j;
+    s16 openNum;
+    s16 no = playerNo;
+    u8 closeF[BINGO_LINE_MAX];
+
+    memset(point, 0, BINGO_SQUARE_MAX * sizeof(s16));
+    for (i = 0; i < BINGO_LINE_MAX; i++) {
+        openNum = 0;
+        memset(closeF, 0, sizeof(closeF));
+        for (j = 0; j < BINGO_LINE_MAX; j++) {
+            if (BINGO_CARD_XY(no, j, i) & BINGO_OPEN) {
+                openNum++;
+            }
+            else {
+                closeF[j] = 1;
+            }
+        }
+        if (openNum == num) {
+            for (j = 0; j < BINGO_LINE_MAX; j++) {
+                if (closeF[j]) {
+                    point[j + i * 5]++;
+                }
+            }
+        }
+        openNum = 0;
+        memset(closeF, 0, sizeof(closeF));
+        for (j = 0; j < BINGO_LINE_MAX; j++) {
+            if (BINGO_CARD_XY(no, i, j) & BINGO_OPEN) {
+                openNum++;
+            }
+            else {
+                closeF[j] = 1;
+            }
+        }
+        if (openNum == num) {
+            for (j = 0; j < BINGO_LINE_MAX; j++) {
+                if (closeF[j]) {
+                    point[i + j * 5]++;
+                }
+            }
+        }
+    }
+    openNum = 0;
+    memset(closeF, 0, sizeof(closeF));
+    for (i = 0; i < BINGO_LINE_MAX; i++) {
+        if (BINGO_CARD_XY(no, i, i) & BINGO_OPEN) {
+            openNum++;
+        }
+        else {
+            closeF[i] = 1;
+        }
+    }
+    if (openNum == num) {
+        for (i = 0; i < BINGO_LINE_MAX; i++) {
+            if (closeF[i]) {
+                point[i + i * 5]++;
+            }
+        }
+    }
+    openNum = 0;
+    memset(closeF, 0, sizeof(closeF));
+    for (i = 0; i < BINGO_LINE_MAX; i++) {
+        if (BINGO_CARD_XY(no, 4 - i, i) & BINGO_OPEN) {
+            openNum++;
+        }
+        else {
+            closeF[i] = 1;
+        }
+    }
+    if (openNum == num) {
+        for (i = 0; i < BINGO_LINE_MAX; i++) {
+            if (closeF[i]) {
+                point[(4 - i) + i * 5]++;
+            }
+        }
+    }
+}
+
+/* The square with the most points, -1 if none has any */
+s16 fn_1_8FA8(s16 *point)
+{
+    s16 i;
+    s16 no = -1;
+    s16 max = 0;
+
+    for (i = 0; i < BINGO_SQUARE_MAX; i++) {
+        if (point[i] > max) {
+            max = point[i];
+            no = i;
+        }
+    }
+    return no;
+}
+
+/* Any square with points, -1 if none has any */
+s16 fn_1_901C(s16 *point)
+{
+    s16 i;
+    s16 num;
+    s16 no = -1;
+
+    for (i = 0, num = 0; i < BINGO_SQUARE_MAX; i++) {
+        if (point[i] > 0) {
+            num++;
+        }
+    }
+    if (num > 0) {
+        num = frandmod(num);
+        for (i = 0; i < BINGO_SQUARE_MAX; i++) {
+            if (point[i] > 0) {
+                num--;
+                if (num < 0) {
+                    no = i;
+                    break;
+                }
+            }
+        }
+    }
+    return no;
+}
+
+s32 lbl_1_data_700[5] = {
+    -1, -1, DATANUM(DATA_mgmbingo, 0x1C), DATANUM(DATA_mgmbingo, 0x1D), DATANUM(DATA_mgmbingo, 0x1E),
+};
+
+s32 lbl_1_data_714[14] = {
+    DATANUM(DATA_mgmbingo, 0x1F), DATANUM(DATA_mgmbingo, 0x20), DATANUM(DATA_mgmbingo, 0x21), DATANUM(DATA_mgmbingo, 0x22),
+    DATANUM(DATA_mgmbingo, 0x23), DATANUM(DATA_mgmbingo, 0x24), DATANUM(DATA_mgmbingo, 0x25), DATANUM(DATA_mgmbingo, 0x26),
+    DATANUM(DATA_mgmbingo, 0x27), DATANUM(DATA_mgmbingo, 0x28), DATANUM(DATA_mgmbingo, 0x29), DATANUM(DATA_mgmbingo, 0x28),
+    DATANUM(DATA_mgmbingo, 0x28), DATANUM(DATA_mgmbingo, 0x28),
+};
+
+/* the winners' faces in the balloon, by their number */
+HuVecF lbl_1_data_74C[5][4] = {
+    { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
+    { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
+    { { -32.0f, 0.0f, 0.0f }, { 32.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
+    { { -32.0f, -16.0f, 0.0f }, { 32.0f, -16.0f, 0.0f }, { 0.0f, 32.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
+    { { -24.0f, -24.0f, 0.0f }, { 24.0f, -24.0f, 0.0f }, { -24.0f, 24.0f, 0.0f }, { 24.0f, 24.0f, 0.0f } },
+};
+
+s16 lbl_1_data_83C[4] = { -1, -1, -1, -1 };
+
+/* The balloon that draws the lot between several winners */
+void fn_1_90F4(void)
+{
+    s16 i;
+    s16 no;
+    s16 num;
+
+    num = 0;
+    for (i = 0; i < 4; i++) {
+        if (MgModeScore[i] > 0) {
+            lbl_1_data_83C[i] = fn_1_CEF0(i);
+            num++;
+        }
+    }
+    lbl_1_bss_2B4 = num;
+    if (lbl_1_bss_2B4 == 2 || lbl_1_bss_2B4 == 3 || lbl_1_bss_2B4 == 4) {
+        lbl_1_bss_288 = HuSprGrpCreate(lbl_1_bss_2B4 + 2);
+        lbl_1_bss_28C[0] = HuSprAnimDataRead(lbl_1_data_700[lbl_1_bss_2B4]);
+        lbl_1_bss_274[0] = HuSprCreate(lbl_1_bss_28C[0], 10, 0);
+        HuSprGrpMemberSet(lbl_1_bss_288, 0, lbl_1_bss_274[0]);
+        HuSprPosSet(lbl_1_bss_288, 0, 0.0f, 0.0f);
+        HuSprScaleSet(lbl_1_bss_288, 0, 1.2f, 1.2f);
+        for (i = 0, no = 0; i < 4; i++) {
+            if (lbl_1_data_83C[i] >= 0) {
+                lbl_1_bss_28C[no + 2] = HuSprAnimDataRead(lbl_1_data_714[lbl_1_data_83C[i]]);
+                lbl_1_bss_274[no + 2] = HuSprCreate(lbl_1_bss_28C[no + 2], 9, 0);
+                HuSprGrpMemberSet(lbl_1_bss_288, no + 2, lbl_1_bss_274[no + 2]);
+                HuSprPosSet(lbl_1_bss_288, no + 2, lbl_1_data_74C[lbl_1_bss_2B4][no].x, lbl_1_data_74C[lbl_1_bss_2B4][no].y);
+                no++;
+            }
+        }
+        lbl_1_bss_28C[1] = HuSprAnimDataRead(DATANUM(DATA_mgmbingo, 0x1B));
+        lbl_1_bss_274[1] = HuSprCreate(lbl_1_bss_28C[1], 8, 0);
+        HuSprGrpMemberSet(lbl_1_bss_288, 1, lbl_1_bss_274[1]);
+        HuSprData[lbl_1_bss_274[1]].data->pat->centerY = 48;
+        HuSprZRotSet(lbl_1_bss_288, 1, 0.0f);
+        HuSprGrpScaleSet(lbl_1_bss_288, 0.0f, 0.0f);
+        HuSprGrpPosSet(lbl_1_bss_288, 288.0f, 138.4f);
+    }
+}
+
 /* @@PART2@@ */
 /* @@END@@ */
