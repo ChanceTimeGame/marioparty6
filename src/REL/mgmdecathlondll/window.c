@@ -300,7 +300,7 @@ s16 fn_1_28E8(void)
     fn_1_22C0();
     fn_1_220C();
     fn_1_2CF0(lbl_1_bss_18.winId, MgModePlayNum);
-    HuWinInsertMesSet(lbl_1_bss_18.winId, lbl_1_data_CD0[MgModePlayNum].mgData->nameMes, 5);
+    HuWinInsertMesSet(lbl_1_bss_18.winId, lbl_1_data_CD0[MgModePlayNum].data->nameMes, 5);
     HuWinMesSet(lbl_1_bss_18.winId, MESS(3));
     HuWinMesWait(lbl_1_bss_18.winId);
     mode = 1;
