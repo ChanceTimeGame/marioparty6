@@ -183,8 +183,8 @@ void fn_1_BD10(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx)
                 data->zRot = MTXDegToRad(360.0 * ((1.0 / 65536.0) * (float)(s32)(u16)frand()));
                 data->color = lbl_1_rodata_3E0[frand() & 7];
             case 1:
-                alpha = data->color.a - data->parManId;
-                if (alpha < 0) {
+                alpha = data->color.a;
+                if ((alpha -= data->parManId) < 0) {
                     data->time = -1;
                     data->scale = 0.0f;
                 } else {
@@ -843,9 +843,16 @@ BOOL fn_1_E6D0(s32 no, HuVecF *pos, HuVecF *out)
         model = &Hu3DData[modelId];
         work = model->hookData;
         rope = &work->rope[no];
-        return fn_1_CE14(rope, pos, out);
+        return fn_1_CE14(rope, pos, (HuVecF *)out);
     }
     return FALSE;
+}
+
+static inline void RopeLerpPos(HuVecF *out, HuVecF *start, HuVecF *end, double t)
+{
+    out->x = RopeLerp(start->x, end->x, t);
+    out->y = RopeLerp(start->y, end->y, t);
+    out->z = RopeLerp(start->z, end->z, t);
 }
 
 void fn_1_E8A8(s32 no, float rate)
@@ -873,9 +880,7 @@ void fn_1_E8A8(s32 no, float rate)
         for (i = 1; i < 31; i++) {
             node = &rope->node[i];
             t = i / 31.0;
-            pos.x = RopeLerp(start->pos.x, end->pos.x, t);
-            pos.y = RopeLerp(start->pos.y, end->pos.y, t);
-            pos.z = RopeLerp(start->pos.z, end->pos.z, t);
+            RopeLerpPos(&pos, (HuVecF *)start, (HuVecF *)end, t);
             fn_1_CCE8(node, &pos, 1.0f);
         }
     }
