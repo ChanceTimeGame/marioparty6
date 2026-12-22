@@ -1757,7 +1757,7 @@ config.libs = [
             Object(Matching, "REL/m653DLL/camera_obj.cpp"),
             Object(NonMatching, "REL/m653DLL/player.cpp"),
             Object(NonMatching, "REL/m653DLL/com.cpp"),
-            Object(NonMatching, "REL/m653DLL/cart.cpp"),
+            Object(Matching, "REL/m653DLL/cart.cpp"),
             Object(Matching, "REL/m653DLL/hit.cpp"),
             Object(Matching, "REL/m653DLL/dossun.cpp"),
             Object(NonMatching, "REL/m653DLL/tu_61CC.cpp"),

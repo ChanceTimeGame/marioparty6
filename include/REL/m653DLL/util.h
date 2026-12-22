@@ -31,4 +31,52 @@ inline bool CountDown(int &timer)
     return end;
 }
 
+template <class T>
+inline T Square(const T &x)
+{
+    return x * x;
+}
+
+inline float Abs(float x)
+{
+    if (x < 0.0f) {
+        return -x;
+    }
+    return x;
+}
+
+inline float VecMag(const Vec *v)
+{
+    return PSVECMag(v);
+}
+
+inline Vec &VecSet(Vec *v, float x, float y, float z)
+{
+    v->x = x;
+    v->y = y;
+    v->z = z;
+    return *v;
+}
+
+inline void VecScale(Vec *v, float scale)
+{
+    PSVECScale(v, v, scale);
+}
+
+inline void MtxTransApply(Mtx m, float x, float y, float z)
+{
+    PSMTXTransApply(m, m, x, y, z);
+}
+
+inline void MtxRotDeg(Mtx m, char axis, float deg)
+{
+    PSMTXRotRad(m, axis, MTXDegToRad(deg));
+}
+
+/* a at 0, b at 1 */
+inline float Lerp(float a, float b, double t)
+{
+    return (1.0 - t) * a + t * b;
+}
+
 #endif
