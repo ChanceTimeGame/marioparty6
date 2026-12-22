@@ -2179,8 +2179,7 @@ void fn_1_A6F0(OMOBJ *obj)
             if (data->time < 0) {
                 data->time = 0;
                 data->pos = pos;
-                cnt++;
-                if (cnt >= 2) {
+                if (++cnt >= 2) {
                     break;
                 }
             }
@@ -2204,8 +2203,7 @@ void fn_1_A6F0(OMOBJ *obj)
                 if (data->time < 0) {
                     data->time = 0;
                     data->pos = pos;
-                    cnt++;
-                    if (cnt >= 8) {
+                    if (++cnt >= 8) {
                         break;
                     }
                 }
@@ -2220,7 +2218,7 @@ void fn_1_A6F0(OMOBJ *obj)
         return;
     }
     if (work->time > work->maxTime) {
-        if (fn_1_2708(fn_1_1678(work->team), work->targetNo) == 0) {
+        if (!fn_1_2708(fn_1_1678(work->team), work->targetNo)) {
             HuVecF screen;
             float pan;
             Hu3DMotionSet(work->hitMdlId, work->hitMotId);
