@@ -138,8 +138,7 @@ void CKuribo::setMotion(int no, bool once)
 {
     CKuriboMan *man = CKuriboMan::getInstance();
     HU3D_MODELID id = m_model.id();
-    s16 &ref = man->m_mot_id[no];
-    s16 motion = ref;
+    s16 motion = man->m_mot_id[no];
     if (m_motion != no) {
         Hu3DModelAttrReset(id, HU3D_MOTATTR_PAUSE);
         Hu3DMotionShiftSet(id, motion, 0.0f, 8.0f, !once ? HU3D_MOTATTR_LOOP : 0);
@@ -149,7 +148,8 @@ void CKuribo::setMotion(int no, bool once)
 
 void CKuribo::nextMotion()
 {
-    if (CGameObject::GetUpdateMode() == 3) {
+    int mode = CGameObject::GetUpdateMode();
+    if (mode == 3) {
         setProc(&CKuribo::procEnd);
         return;
     }

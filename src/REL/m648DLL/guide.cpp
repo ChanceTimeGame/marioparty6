@@ -71,7 +71,7 @@ CGuide::CGuide(int no, int comDif)
     InitModel(m_buttonR.id(), false);
     GetStartPos(&m_pos, no);
     HU3D_MODELID id = m_model.id();
-    int motion = Hu3DJointMotion(id, HuDataSelHeapReadNum(0x6B0008, HU_MEMNUM_OVL, HEAP_MODEL));
+    HU3D_MOTIONID motion = Hu3DJointMotion(id, HuDataSelHeapReadNum(0x6B0008, HU_MEMNUM_OVL, HEAP_MODEL));
     Hu3DMotionSet(id, motion);
     setButton(7);
     startIdle();
@@ -216,8 +216,9 @@ void CGuide::procHide()
 
 void CGuide::startEnd()
 {
+    HU3D_MODELID id;
     m_ready = false;
-    HU3D_MODELID id = m_model.id();
+    id = m_model.id();
     Hu3DModelAttrReset(id, HU3D_MOTATTR_PAUSE);
     Hu3DModelAttrSet(id, HU3D_MOTATTR_REV);
     Hu3DMotionTimeSet(id, Hu3DMotionMaxTimeGet(id));
