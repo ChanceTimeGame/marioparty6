@@ -1403,6 +1403,7 @@ config.libs = [
         "endingdll",
         objects={
             Object(NonMatching, "REL/endingdll/ending.c"),
+            Object(Matching, "REL/endingdll/effect.c"),
         },
     ),
     Rel(
