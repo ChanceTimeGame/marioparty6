@@ -745,7 +745,7 @@ void fn_1_2FBC(OMOBJ *obj)
     Hu3DCameraScissorSet(lbl_1_rodata_60[(lbl_1_bss_148 + 1) % 2], 640, 480, 640, 480);
     height = 450.0f;
     fov = 0.5235988f;
-    dist = height / tanf(0.5f * fov);
+    dist = height / tanf(fov / 2.0f);
     Hu3DCameraPosSet(lbl_1_rodata_60[lbl_1_bss_148], lbl_1_data_B8.x, 300.0f + lbl_1_data_B8.y, lbl_1_data_B8.z + dist,
         0.0f, 1.0f, 0.0f,
         lbl_1_data_B8.x, 150.0f + lbl_1_data_B8.y, lbl_1_data_B8.z);
@@ -1016,10 +1016,10 @@ s32 fn_1_49B8(M643_PLAYER *work)
 {
     HuVecF pos;
     HuVecF dir;
-    u32 colMesh;
+    s32 colMesh;
 
     MgActorPosGet(work->player->actor, &pos);
-    if (MgActorColMeshGet(work->player->actor, &colMesh)) {
+    if (MgActorColMeshGet(work->player->actor, (u32 *)&colMesh)) {
         fn_1_498(&dir, &lbl_1_data_B8, &pos);
         if (colMesh == 0 && fn_1_3C8(&dir) < 62500.0f) {
             work->goalF = 1;
@@ -1036,7 +1036,6 @@ s32 fn_1_49B8(M643_PLAYER *work)
 void fn_1_4AEC(OMOBJ *obj)
 {
     M643_PLAYER *work = obj->data;
-    MGACTOR_PARAM param = { 0 };
 
     work->charNo = GwPlayerConf[work->no].charNo;
     work->fallF = 0;
@@ -1051,15 +1050,18 @@ void fn_1_4AEC(OMOBJ *obj)
     Hu3DModelLayerSet(work->shadowMdlId, 4);
     Hu3DModelAttrSet(work->shadowMdlId, 0x400000);
     Hu3DModelAttrReset(work->shadowMdlId, HU3D_ATTR_DISPOFF);
-    param.height = 150.0f;
-    param.radius = 40.0f;
-    param.param = work->no;
-    param.type = 0;
-    param.attr = 0;
-    param.correctHookParam = 0;
-    param.narrowHook = NULL;
-    param.correctHook = NULL;
-    work->player = MgPlayerCreate(work->no, &param, 4, lbl_1_rodata_60[work->team], MGPLAYER_ACTFLAG_WALK | MGPLAYER_ACTFLAG_JUMP, lbl_1_data_60);
+    {
+        MGACTOR_PARAM param = { 0 };
+        param.height = 150.0f;
+        param.radius = 40.0f;
+        param.param = work->no;
+        param.type = 0;
+        param.attr = 0;
+        param.correctHookParam = 0;
+        param.narrowHook = NULL;
+        param.correctHook = NULL;
+        work->player = MgPlayerCreate(work->no, &param, 4, lbl_1_rodata_60[work->team], MGPLAYER_ACTFLAG_WALK | MGPLAYER_ACTFLAG_JUMP, lbl_1_data_60);
+    }
     MgPlayerComStkOn(work->player);
     Hu3DModelCameraSet(work->player->actor->mdlId, lbl_1_rodata_60[work->team]);
     Hu3DModelLayerSet(work->player->actor->mdlId, 6);
@@ -1084,16 +1086,6 @@ void fn_1_4D8C(OMOBJ *obj)
     }
 }
 
-/* Upward speed of a jump that rises by height */
-static inline float JumpVelYGet(MGPLAYER *player, float height)
-{
-    if (player->actor->gravity != 0.0f) {
-        return player->actor->gravity
-            + player->actor->gravity * ((-1.0f + sqrtf(1.0f + 8.0f * (height / player->actor->gravity))) / 2.0f);
-    }
-    return 0.0f;
-}
-
 void fn_1_4EF8(OMOBJ *obj)
 {
     M643_PLAYER *work = obj->data;
@@ -1101,7 +1093,10 @@ void fn_1_4EF8(OMOBJ *obj)
     fn_1_4880(work);
     work->timer++;
     if (work->timer == 180) {
-        MgActorVelYSet(work->player->actor, JumpVelYGet(work->player, 30000.0f));
+        MgActorVelYSet(work->player->actor, (work->player->actor->gravity)
+            ? work->player->actor->gravity
+                + work->player->actor->gravity * ((-1.0f + sqrtf(1.0f + 8.0f * (30000.0f / work->player->actor->gravity))) / 2.0f)
+            : 0.0f);
     } else if (work->timer >= 180) {
         HuVecF pos = lbl_1_data_C4[lbl_1_bss_8][0];
         pos.z = 100.0f;
@@ -1173,15 +1168,10 @@ void fn_1_58DC(OMOBJ *obj)
     }
 }
 
-static inline BOOL PlayerAirCheck(MGPLAYER *player)
-{
-    return (MgPlayerModeAttrCheck(player, MGPLAYER_MODEATTR_AIR) != 0) ? TRUE : FALSE;
-}
-
 void fn_1_5D94(OMOBJ *obj)
 {
     M643_PLAYER *work = obj->data;
-    u32 colMesh;
+    s32 colMesh;
 
     if (MgSeqModeGet() == 6) {
         fn_1_20C(obj, fn_1_6750);
@@ -1197,8 +1187,14 @@ void fn_1_5D94(OMOBJ *obj)
         return;
     }
     if (!MgPlayerVecChase(work->player, &lbl_1_data_B8, 7.0f, 10.0f)) {
-        if (MgActorColMeshGet(work->player->actor, &colMesh) && !PlayerAirCheck(work->player)) {
-            MgActorVelYSet(work->player->actor, JumpVelYGet(work->player, 30000.0f));
+        if (MgActorColMeshGet(work->player->actor, (u32 *)&colMesh)) {
+            s32 airF = MgPlayerModeAttrCheck(work->player, MGPLAYER_MODEATTR_AIR) ? 1 : 0;
+            if (airF == 0) {
+                MgActorVelYSet(work->player->actor, (work->player->actor->gravity)
+                    ? work->player->actor->gravity
+                        + work->player->actor->gravity * ((-1.0f + sqrtf(1.0f + 8.0f * (30000.0f / work->player->actor->gravity))) / 2.0f)
+                    : 0.0f);
+            }
         }
     }
 }
@@ -1250,11 +1246,12 @@ void fn_1_64B4(OMOBJ *obj)
 void fn_1_6674(OMOBJ *obj)
 {
     M643_PLAYER *work = obj->data;
-    u32 colMesh;
+    s32 colMesh;
 
-    if (MgActorColMeshGet(work->player->actor, &colMesh)) {
+    if (MgActorColMeshGet(work->player->actor, (u32 *)&colMesh)) {
         if (GwPlayerConf[work->no].type != 0) {
-            work->unk36 = lbl_1_rodata_178[GwPlayerConf[work->no].comDif];
+            s16 comDif = GwPlayerConf[work->no].comDif;
+            work->unk36 = lbl_1_rodata_178[comDif];
             fn_1_20C(obj, fn_1_58DC);
             return;
         } else {
@@ -1345,7 +1342,8 @@ void fn_1_6CA0(M643_GUNNER *work, s16 *last, s16 *first)
 
 s32 fn_1_6DE0(M643_GUNNER *work, float radius)
 {
-    s16 blockNo = fn_1_1640(work->team)->blockNo;
+    M643_PLAYER *player = fn_1_1640(work->team);
+    s16 blockNo = player->blockNo;
     s32 i;
 
     for (i = M643_BLOCK_MAX - 1; i >= blockNo + 1; i--) {
