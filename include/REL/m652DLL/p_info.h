@@ -34,6 +34,8 @@ public:
     float getHeight();
     static void SetRumble(bool rumbleF);
 
+    int getNo() const { return m_playerNo; }
+
     int m_playerNo; /* 0x0 */
 };
 

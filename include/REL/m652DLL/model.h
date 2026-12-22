@@ -44,7 +44,7 @@ public:
     void setCamera(u16 camBit);
     bool setCameraInfo(u16 camBit);
     void getLight(char *name, Vec *pos, Vec *dir, GXColor *color) const;
-    void setLightInfo(bool dynamic);
+    int setLightInfo(bool dynamic); /* returns the number of lights */
     void setAmbColor(const Vec *color);
     void setHookData(void *data);
     Mtx *getMatrix();

@@ -90,11 +90,8 @@ template <class T>
 T CAngle<T>::diff(T a, T b)
 {
     T d = wrap(b) - wrap(a);
-    T ad = Abs(d);
-    if (ad < m_range / 2) {
-        return d;
-    }
-    return (m_range - ad) * (d < 0 ? 1 : -1);
+    T ad = d < 0 ? -d : d;
+    return ad < m_range / 2 ? d : (m_range - ad) * (d < 0 ? 1 : -1);
 }
 
 #endif
