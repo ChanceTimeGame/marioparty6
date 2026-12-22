@@ -24,9 +24,14 @@ static inline float fabsf(float x)
     return fabs(x);
 }
 
+static inline float absf(float x)
+{
+    return (float)fabs((double)x);
+}
+
 static inline float atan2f(float y, float x)
 {
-    return (float)atan2((double)y, (double)x);
+    return atan2(y, x);
 }
 
 static inline float tanf(float x)
@@ -372,14 +377,14 @@ void fn_1_A010(OMOBJ *obj)
 {
     M615_STAGE *work = obj->data;
     s32 i;
-    s32 j;
     s32 hitNo;
-    s32 hitNum;
     s32 lightNo;
+    s32 hitNum;
+    s32 k;
 
     work->obj = omAddObjEx(lbl_1_bss_4, 0x7FDA, 3, 0, OM_GRP_NONE, NULL);
-    for (i = 0; i < 3; i++) {
-        work->obj->mdlId[i] = Hu3DModelCreateData(lbl_1_data_28[(GWMgTimeGet() == 0) ? 0 : 1][i]);
+    for (k = 0; k < 3; k++) {
+        work->obj->mdlId[k] = Hu3DModelCreateData(lbl_1_data_28[(GWMgTimeGet() == 0) ? 0 : 1][k]);
     }
     Hu3DModelLayerSet(work->obj->mdlId[0], 1);
     lightNo = Hu3DModelLightInfoSet(work->obj->mdlId[0], TRUE);
@@ -396,7 +401,9 @@ void fn_1_A010(OMOBJ *obj)
         hitNum = fn_1_9D18(colObj[0]) + fn_1_9D18(colObj[2]);
         fn_1_9140(&lbl_1_bss_48, hitNum);
         for (i = 0; i < 3; i++) {
-            if (colObj[i] != NULL) {
+            if (colObj[i]) {
+                s32 j;
+
                 for (j = 0; j < fn_1_9D18(colObj[i]); j++) {
                     fn_1_9E04(lbl_1_bss_48, colObj[i], j, hitNo);
                     hitNo++;
@@ -525,8 +532,8 @@ void fn_1_ABF4(OMOBJ *obj)
 
     for (i = 0; i < M615_BALL_MAX; i++) {
         M615_BALL *ball = fn_1_9518(i);
-        M615_SPHERE sphere;
         HuVecF dir;
+        M615_SPHERE sphere;
 
         sphere.pos = ball->pos;
         sphere.radius = 100.0f;
@@ -618,7 +625,6 @@ void fn_1_B094(HU3D_MODEL *modelP, HU3D_PARTICLE *particleP, Mtx mtx)
 {
     HU3D_PARTICLE_DATA *data = particleP->data;
     s32 i;
-    s32 alpha;
 
     for (i = 0; i < particleP->maxCnt; i++, data++) {
         if (data->time == 0) {
@@ -640,7 +646,8 @@ void fn_1_B094(HU3D_MODEL *modelP, HU3D_PARTICLE *particleP, Mtx mtx)
             data->scale = 64.0 + rand8() % 64;
         }
         if (data->time == 1) {
-            alpha = data->color.a - 1;
+            s32 alpha = data->color.a - 1;
+
             data->pos.y += data->vel.y;
             data->vel.y -= 0.1f;
             data->parManId++;
@@ -817,11 +824,13 @@ void fn_1_B71C(OMOBJ *obj)
 void fn_1_BCE8(OMOBJ *obj)
 {
     M615_BALL *work = obj->data;
+    M615_CAPSULE capsule;
+    M615_CAPSULE playerCapsule;
+    M615_CAPSULE wallCapsule;
     HuVecF dir;
     HuVecF oldDir;
     HuVecF newDir;
-    M615_CAPSULE capsule;
-    M615_CAPSULE wallCapsule;
+    s32 j;
     M615_HIT *hit;
     float scaleX;
     float scaleY;
@@ -848,7 +857,6 @@ void fn_1_BCE8(OMOBJ *obj)
         M615_PLAYER *player = fn_1_9500(i);
 
         if (player->activeF != 0) {
-            M615_CAPSULE playerCapsule;
             HuVecF move;
 
             fn_1_644(&move, &player->pos, &player->oldPos);
@@ -889,7 +897,6 @@ void fn_1_BCE8(OMOBJ *obj)
                         HU3D_MODELID mdlId;
                         HU3D_PARTICLE *particle;
                         HU3D_PARTICLE_DATA *data;
-                        s32 j;
 
                         lbl_1_bss_1C[i]++;
                         if (lbl_1_bss_1C[i] > 99) {
@@ -939,7 +946,7 @@ void fn_1_BCE8(OMOBJ *obj)
     wallCapsule.seg.dir = dir;
     wallCapsule.radius = 100.0f;
     hit = fn_1_9238(lbl_1_bss_48, &wallCapsule);
-    if (hit != NULL) {
+    if (hit) {
         HuVecF moveDir;
         HuVecF normal;
         HuVecF pos2D;
@@ -1074,15 +1081,10 @@ void fn_1_CBD0(OMOBJ *obj)
 {
     M615_CAMERA *work = obj->data;
     HuVecF center;
-    HuVecF dir;
     s32 num = 0;
     s32 i;
     float minX;
     float maxX;
-    float width;
-    float fov;
-    float dist;
-    float curDist;
 
     for (i = 0; i < 4; i++) {
         if (lbl_1_bss_C[i] == 1) {
@@ -1117,45 +1119,57 @@ void fn_1_CBD0(OMOBJ *obj)
         lbl_1_bss_8++;
         fn_1_390(obj, NULL);
         return;
-    }
-    minX -= 80.0f;
-    maxX += 80.0f;
-    if (fabs(maxX - minX) < 800.0) {
-        float add = 800.0 - fabs(maxX - minX);
-        minX -= 0.5f * add;
-        maxX += 0.5f * add;
-    }
-    if (minX < -850.0f) {
-        float add = fabs(-850.0f - minX);
-        minX += add;
-        maxX += add;
-    }
-    if (maxX > 850.0f) {
-        float add = fabs(850.0f - maxX);
-        minX -= add;
-        maxX -= add;
-    }
-    center.x = 0.5f * (minX + maxX);
-    center.y = 75.0f;
-    center.z = 0.0f;
-    width = 0.5 * fabs(maxX - minX);
-    fov = 0.5235988f;
-    dist = (0.75f * width) / tanf(0.5f * fov);
-    center.y = 0.5f * width;
-    work->target.x += (center.x - work->target.x) / 15.0f;
-    work->target.y += (center.y - work->target.y) / 15.0f;
-    fn_1_644(&dir, &work->target, &work->pos);
-    curDist = fn_1_67C(&dir, &dir);
-    fn_1_444(&dir, 0.0f, 0.0f, -1.0f);
-    curDist += (dist - curDist) / 15.0f;
-    work->pos = work->target;
-    fn_1_85C(&dir, &dir, -curDist);
-    fn_1_60C(&work->pos, &work->pos, &dir);
-    Hu3DCameraPosSetV(1, &work->pos, &work->up, &work->target);
-    if ((float)fabs(dist - curDist) < 10.0f) {
-        lbl_1_bss_8++;
-        fn_1_390(obj, NULL);
-        return;
+    } else {
+        HuVecF dir;
+        float curDist;
+        float width;
+        float widen;
+        float moveR;
+        float moveL;
+        float dist;
+        float fov;
+        float height;
+
+        minX -= 80.0f;
+        maxX += 80.0f;
+        if (fabs(maxX - minX) < 800.0) {
+            widen = 800.0 - fabs(maxX - minX);
+            minX -= 0.5f * widen;
+            maxX += 0.5f * widen;
+        }
+        if (minX < -850.0f) {
+            moveR = fabs(-850.0f - minX);
+            minX += moveR;
+            maxX += moveR;
+        }
+        if (maxX > 850.0f) {
+            moveL = fabs(850.0f - maxX);
+            minX -= moveL;
+            maxX -= moveL;
+        }
+        center.x = 0.5f * (minX + maxX);
+        center.y = 75.0f;
+        center.z = 0.0f;
+        width = 0.5 * fabs(maxX - minX);
+        fov = 0.5235988f;
+        height = 0.75f * width;
+        dist = height / tanf(0.5f * fov);
+        center.y = 0.5f * width;
+        work->target.x += (center.x - work->target.x) / 15.0f;
+        work->target.y += (center.y - work->target.y) / 15.0f;
+        fn_1_644(&dir, &work->target, &work->pos);
+        curDist = fn_1_67C(&dir, &dir);
+        fn_1_444(&dir, 0.0f, 0.0f, -1.0f);
+        curDist += (dist - curDist) / 15.0f;
+        work->pos = work->target;
+        fn_1_85C(&dir, &dir, -curDist);
+        fn_1_60C(&work->pos, &work->pos, &dir);
+        Hu3DCameraPosSetV(1, &work->pos, &work->up, &work->target);
+        if (absf(dist - curDist) < 10.0f) {
+            lbl_1_bss_8++;
+            fn_1_390(obj, NULL);
+            return;
+        }
     }
 }
 
@@ -1439,7 +1453,7 @@ void fn_1_E358(OMOBJ *obj)
         return;
     }
     fn_1_D864(work);
-    if (work->hitOnF == NULL) {
+    if (!work->hitOnF) {
         MgPlayerVibAttrCheck(work->player, MGPLAYER_VIBATTR_HEADJUMP);
     }
     if (!MgPlayerModeAttrCheck(work->player, MGPLAYER_MODEATTR_AIR)) {
@@ -1487,8 +1501,8 @@ void fn_1_E8EC(OMOBJ *obj)
     float rot = M_PI * work->player->actor->rotY / 180.0;
     HuVecF targetDir;
     HuVecF dir;
-    float angle;
     float cross;
+    float angle;
     float newRot;
 
     fn_1_444(&targetDir, sin(target), 0.0f, cos(target));
@@ -1510,7 +1524,7 @@ void fn_1_E8EC(OMOBJ *obj)
     work->player->actor->rotY = 180.0f * newRot / M_PI;
     fn_1_444(&work->player->actor->vel, 0.0f, 0.0f, 0.0f);
     fn_1_444(&work->player->actor->velWorld, 0.0f, 0.0f, 0.0f);
-    if ((float)fabs(newRot - rot) <= 0.01f) {
+    if (absf(newRot - rot) <= 0.01f) {
         work->player->actor->rotY = 0.0f;
         fn_1_D7E8(work, 0, 4.0f, HU3D_MOTATTR_LOOP);
         fn_1_390(obj, NULL);
@@ -1525,8 +1539,8 @@ void fn_1_EC50(OMOBJ *obj)
     float rot = M_PI * work->player->actor->rotY / 180.0;
     HuVecF targetDir;
     HuVecF dir;
-    float angle;
     float cross;
+    float angle;
     float newRot;
 
     fn_1_444(&targetDir, sin(target), 0.0f, cos(target));
@@ -1548,7 +1562,7 @@ void fn_1_EC50(OMOBJ *obj)
     work->player->actor->rotY = 180.0f * newRot / M_PI;
     fn_1_444(&work->player->actor->vel, 0.0f, 0.0f, 0.0f);
     fn_1_444(&work->player->actor->velWorld, 0.0f, 0.0f, 0.0f);
-    if ((float)fabs(newRot - rot) <= 0.01f) {
+    if (absf(newRot - rot) <= 0.01f) {
         work->player->actor->rotY = 0.0f;
         lbl_1_bss_8++;
         fn_1_D7E8(work, 0, 4.0f, HU3D_MOTATTR_LOOP);
@@ -1784,7 +1798,7 @@ s32 fn_1_F938(M615_PLAYER *work, s32 *stkX)
                 }
             }
         }
-        if (target != NULL) {
+        if (target) {
             HuVecF targetPos;
             float power;
 
@@ -1814,7 +1828,7 @@ s32 fn_1_F938(M615_PLAYER *work, s32 *stkX)
             ball = fn_1_9518(i);
             ballPos = ball->pos;
             ballPos.x += ofs;
-            ballPos.y += (float)fabs(ofs);
+            ballPos.y += absf(ofs);
             fn_1_644(&diff, &ballPos, &pos);
             if (fn_1_454(&diff) < minDist) {
                 ballNo = i;
@@ -1825,7 +1839,7 @@ s32 fn_1_F938(M615_PLAYER *work, s32 *stkX)
         fn_1_444(&ballDir, sin(ball->angle), cos(ball->angle), 0.0f);
         ballPos = ball->pos;
         ballPos.x += ofs;
-        ballPos.y += (float)fabs(ofs);
+        ballPos.y += absf(ofs);
         fn_1_67C(&ballDir, &ballDir);
         fn_1_644(&diff, &ballPos, &pos);
         dist = fn_1_67C(&diff, &diff);
@@ -1857,8 +1871,8 @@ s32 fn_1_F938(M615_PLAYER *work, s32 *stkX)
                 HuVecF playerPos;
                 HuVecF diff;
                 HuVecF move;
-                float dist;
                 float dot;
+                float dist;
 
                 MgActorPosGet(player->player->actor, &playerPos);
                 fn_1_644(&move, &player->pos, &player->oldPos);
@@ -1890,7 +1904,7 @@ s32 fn_1_F938(M615_PLAYER *work, s32 *stkX)
 
         ballPos = ball->pos;
         ballPos.x += ofs;
-        ballPos.y += (float)fabs(ofs);
+        ballPos.y += absf(ofs);
         fn_1_444(&ballDir, sin(ball->angle), cos(ball->angle), 0.0f);
         fn_1_85C(&ballDir, &ballDir, 120.0f * ball->speed);
         fn_1_60C(&ballPos, &ballPos, &ballDir);
@@ -1900,7 +1914,7 @@ s32 fn_1_F938(M615_PLAYER *work, s32 *stkX)
             ball = fn_1_9518(i);
             ballPos = ball->pos;
             ballPos.x += ofs;
-            ballPos.y += (float)fabs(ofs);
+            ballPos.y += absf(ofs);
             fn_1_444(&ballDir, sin(ball->angle), cos(ball->angle), 0.0f);
             fn_1_85C(&ballDir, &ballDir, 60.0f * ball->speed);
             fn_1_60C(&ballPos, &ballPos, &ballDir);
@@ -1912,7 +1926,7 @@ s32 fn_1_F938(M615_PLAYER *work, s32 *stkX)
         }
         ballPos = fn_1_9518(ballNo)->pos;
         ballPos.x += ofs;
-        ballPos.y += (float)fabs(ofs);
+        ballPos.y += absf(ofs);
         power = fabsf(ballPos.x - pos.x);
         if (power > 10.0f) {
             power = 10.0f;
