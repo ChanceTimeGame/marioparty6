@@ -7,7 +7,7 @@ by hand.
 *bytes*: size of the original function. Functions at 0% either have no C yet or have C whose
 shape differs from the original (functions merged or split, wrong inlining).
 
-**Summary:** 12,408 functions short of 100%: 71 at 95% or better, 102 at 80-95%, 48 below 80%, 12,187 at 0%; in 363 units.
+**Summary:** 12,780 functions short of 100%: 71 at 95% or better, 117 at 80-95%, 51 below 80%, 12,541 at 0%; in 378 units.
 
 ## Started, not matching yet
 
@@ -96,6 +96,9 @@ order or one wrong type.
 | 94.87% | `SetPostFunc__11CGameObjManFiPFv_v` | `m653DLL/REL/m653DLL/game_object_man` | 312 |
 | 94.87% | `SetPostFunc__11CGameObjManFiPFv_v` | `m654DLL/REL/m654DLL/game_object_man` | 312 |
 | 94.87% | `SetPostFunc__11CGameObjManFiPFv_v` | `m655DLL/REL/m655DLL/game_object_man` | 312 |
+| 94.87% | `SetPostFunc__11CGameObjManFiPFv_v` | `m671DLL/REL/m671DLL/game_object_man` | 312 |
+| 94.87% | `SetPostFunc__11CGameObjManFiPFv_v` | `m672DLL/REL/m672DLL/game_object_man` | 312 |
+| 94.87% | `SetPostFunc__11CGameObjManFiPFv_v` | `m673DLL/REL/m673DLL/game_object_man` | 312 |
 | 94.87% | `SetPostFunc__11CGameObjManFiPFv_v` | `m681DLL/REL/m681DLL/game_object_man` | 312 |
 | 94.87% | `SetPreFunc__11CGameObjManFiPFv_v` | `m603DLL/REL/m603DLL/game_object_man` | 312 |
 | 94.87% | `SetPreFunc__11CGameObjManFiPFv_v` | `m624DLL/REL/m624DLL/game_object_man` | 312 |
@@ -105,6 +108,9 @@ order or one wrong type.
 | 94.87% | `SetPreFunc__11CGameObjManFiPFv_v` | `m653DLL/REL/m653DLL/game_object_man` | 312 |
 | 94.87% | `SetPreFunc__11CGameObjManFiPFv_v` | `m654DLL/REL/m654DLL/game_object_man` | 312 |
 | 94.87% | `SetPreFunc__11CGameObjManFiPFv_v` | `m655DLL/REL/m655DLL/game_object_man` | 312 |
+| 94.87% | `SetPreFunc__11CGameObjManFiPFv_v` | `m671DLL/REL/m671DLL/game_object_man` | 312 |
+| 94.87% | `SetPreFunc__11CGameObjManFiPFv_v` | `m672DLL/REL/m672DLL/game_object_man` | 312 |
+| 94.87% | `SetPreFunc__11CGameObjManFiPFv_v` | `m673DLL/REL/m673DLL/game_object_man` | 312 |
 | 94.87% | `SetPreFunc__11CGameObjManFiPFv_v` | `m681DLL/REL/m681DLL/game_object_man` | 312 |
 | 94.72% | `fn_1_471C` | `w02Dll/REL/w02Dll/w02` | 2,196 |
 | 94.67% | `insert__Q210Metrowerks38__cdeque_imp<Ul,Q23std13allocator<Ul>>FQ310Metrowerks38__cdeque_imp<Ul,Q23std13allocator<Ul>>13__iterator<0>UlRCUl` | `m639DLL/REL/m639DLL/player` | 4,052 |
@@ -129,6 +135,9 @@ order or one wrong type.
 | 91.97% | `destroy__Q23std549__tree<Q23std108pair<Ci,Q23std91set<P14CEventListener,Q23std23less<P14CEventListener>,Q23std28allocator<P14CEventListener>>>,Q33std259map<i,Q23std91set<P14CEventListener,Q23std23less<P14CEventListener>,Q23std28allocator<P14CEventListener>>,Q23std7less<i>,Q23std128allocator<Q23std108pair<Ci,Q23std91set<P14CEventListener,Q23std23less<P14CEventListener>,Q23std28allocator<P14CEventListener>>>>>15__value_compare,Q23std128allocator<Q23std108pair<Ci,Q23std91set<P14CEventListener,Q23std23less<P14CEventListener>,Q23std28allocator<P14CEventListener>>>>>FPQ33std19__red_black_tree<1>9node_base` | `m653DLL/REL/m653DLL/event` | 1,992 |
 | 91.97% | `destroy__Q23std549__tree<Q23std108pair<Ci,Q23std91set<P14CEventListener,Q23std23less<P14CEventListener>,Q23std28allocator<P14CEventListener>>>,Q33std259map<i,Q23std91set<P14CEventListener,Q23std23less<P14CEventListener>,Q23std28allocator<P14CEventListener>>,Q23std7less<i>,Q23std128allocator<Q23std108pair<Ci,Q23std91set<P14CEventListener,Q23std23less<P14CEventListener>,Q23std28allocator<P14CEventListener>>>>>15__value_compare,Q23std128allocator<Q23std108pair<Ci,Q23std91set<P14CEventListener,Q23std23less<P14CEventListener>,Q23std28allocator<P14CEventListener>>>>>FPQ33std19__red_black_tree<1>9node_base` | `m654DLL/REL/m654DLL/event` | 1,992 |
 | 91.97% | `destroy__Q23std549__tree<Q23std108pair<Ci,Q23std91set<P14CEventListener,Q23std23less<P14CEventListener>,Q23std28allocator<P14CEventListener>>>,Q33std259map<i,Q23std91set<P14CEventListener,Q23std23less<P14CEventListener>,Q23std28allocator<P14CEventListener>>,Q23std7less<i>,Q23std128allocator<Q23std108pair<Ci,Q23std91set<P14CEventListener,Q23std23less<P14CEventListener>,Q23std28allocator<P14CEventListener>>>>>15__value_compare,Q23std128allocator<Q23std108pair<Ci,Q23std91set<P14CEventListener,Q23std23less<P14CEventListener>,Q23std28allocator<P14CEventListener>>>>>FPQ33std19__red_black_tree<1>9node_base` | `m655DLL/REL/m655DLL/event` | 1,992 |
+| 91.97% | `destroy__Q23std549__tree<Q23std108pair<Ci,Q23std91set<P14CEventListener,Q23std23less<P14CEventListener>,Q23std28allocator<P14CEventListener>>>,Q33std259map<i,Q23std91set<P14CEventListener,Q23std23less<P14CEventListener>,Q23std28allocator<P14CEventListener>>,Q23std7less<i>,Q23std128allocator<Q23std108pair<Ci,Q23std91set<P14CEventListener,Q23std23less<P14CEventListener>,Q23std28allocator<P14CEventListener>>>>>15__value_compare,Q23std128allocator<Q23std108pair<Ci,Q23std91set<P14CEventListener,Q23std23less<P14CEventListener>,Q23std28allocator<P14CEventListener>>>>>FPQ33std19__red_black_tree<1>9node_base` | `m671DLL/REL/m671DLL/event` | 1,992 |
+| 91.97% | `destroy__Q23std549__tree<Q23std108pair<Ci,Q23std91set<P14CEventListener,Q23std23less<P14CEventListener>,Q23std28allocator<P14CEventListener>>>,Q33std259map<i,Q23std91set<P14CEventListener,Q23std23less<P14CEventListener>,Q23std28allocator<P14CEventListener>>,Q23std7less<i>,Q23std128allocator<Q23std108pair<Ci,Q23std91set<P14CEventListener,Q23std23less<P14CEventListener>,Q23std28allocator<P14CEventListener>>>>>15__value_compare,Q23std128allocator<Q23std108pair<Ci,Q23std91set<P14CEventListener,Q23std23less<P14CEventListener>,Q23std28allocator<P14CEventListener>>>>>FPQ33std19__red_black_tree<1>9node_base` | `m672DLL/REL/m672DLL/event` | 1,992 |
+| 91.97% | `destroy__Q23std549__tree<Q23std108pair<Ci,Q23std91set<P14CEventListener,Q23std23less<P14CEventListener>,Q23std28allocator<P14CEventListener>>>,Q33std259map<i,Q23std91set<P14CEventListener,Q23std23less<P14CEventListener>,Q23std28allocator<P14CEventListener>>,Q23std7less<i>,Q23std128allocator<Q23std108pair<Ci,Q23std91set<P14CEventListener,Q23std23less<P14CEventListener>,Q23std28allocator<P14CEventListener>>>>>15__value_compare,Q23std128allocator<Q23std108pair<Ci,Q23std91set<P14CEventListener,Q23std23less<P14CEventListener>,Q23std28allocator<P14CEventListener>>>>>FPQ33std19__red_black_tree<1>9node_base` | `m673DLL/REL/m673DLL/event` | 1,992 |
 | 91.97% | `destroy__Q23std549__tree<Q23std108pair<Ci,Q23std91set<P14CEventListener,Q23std23less<P14CEventListener>,Q23std28allocator<P14CEventListener>>>,Q33std259map<i,Q23std91set<P14CEventListener,Q23std23less<P14CEventListener>,Q23std28allocator<P14CEventListener>>,Q23std7less<i>,Q23std128allocator<Q23std108pair<Ci,Q23std91set<P14CEventListener,Q23std23less<P14CEventListener>,Q23std28allocator<P14CEventListener>>>>>15__value_compare,Q23std128allocator<Q23std108pair<Ci,Q23std91set<P14CEventListener,Q23std23less<P14CEventListener>,Q23std28allocator<P14CEventListener>>>>>FPQ33std19__red_black_tree<1>9node_base` | `m681DLL/REL/m681DLL/event` | 1,992 |
 | 91.86% | `MdPartyTeamWinOpen` | `mdpartydll/REL/mdpartydll/mdparty` | 884 |
 | 91.78% | `MetalEffectCreate` | `main/board/player` | 1,216 |
@@ -155,6 +164,9 @@ order or one wrong type.
 | 86.81% | `updateList__11CGameObjManFRQ23std33pair<Ci,P21CLinkListT<8CGameObj>>` | `m653DLL/REL/m653DLL/game_object_man` | 364 |
 | 86.81% | `updateList__11CGameObjManFRQ23std33pair<Ci,P21CLinkListT<8CGameObj>>` | `m654DLL/REL/m654DLL/game_object_man` | 364 |
 | 86.81% | `updateList__11CGameObjManFRQ23std33pair<Ci,P21CLinkListT<8CGameObj>>` | `m655DLL/REL/m655DLL/game_object_man` | 364 |
+| 86.81% | `updateList__11CGameObjManFRQ23std33pair<Ci,P21CLinkListT<8CGameObj>>` | `m671DLL/REL/m671DLL/game_object_man` | 364 |
+| 86.81% | `updateList__11CGameObjManFRQ23std33pair<Ci,P21CLinkListT<8CGameObj>>` | `m672DLL/REL/m672DLL/game_object_man` | 364 |
+| 86.81% | `updateList__11CGameObjManFRQ23std33pair<Ci,P21CLinkListT<8CGameObj>>` | `m673DLL/REL/m673DLL/game_object_man` | 364 |
 | 86.81% | `updateList__11CGameObjManFRQ23std33pair<Ci,P21CLinkListT<8CGameObj>>` | `m681DLL/REL/m681DLL/game_object_man` | 364 |
 | 86.58% | `MasuFind` | `main/board/masu` | 1,580 |
 | 86.30% | `CapEffTrailOMExec` | `main/board/capsule` | 1,748 |
@@ -188,6 +200,9 @@ order or one wrong type.
 | 80.77% | `Update__13CEventManagerFv` | `m653DLL/REL/m653DLL/event` | 208 |
 | 80.77% | `Update__13CEventManagerFv` | `m654DLL/REL/m654DLL/event` | 208 |
 | 80.77% | `Update__13CEventManagerFv` | `m655DLL/REL/m655DLL/event` | 208 |
+| 80.77% | `Update__13CEventManagerFv` | `m671DLL/REL/m671DLL/event` | 208 |
+| 80.77% | `Update__13CEventManagerFv` | `m672DLL/REL/m672DLL/event` | 208 |
+| 80.77% | `Update__13CEventManagerFv` | `m673DLL/REL/m673DLL/event` | 208 |
 | 80.77% | `Update__13CEventManagerFv` | `m681DLL/REL/m681DLL/event` | 208 |
 | 79.50% | `fn_1_48DC` | `m646Dll/REL/m646Dll/coll` | 1,268 |
 | 79.46% | `GetBiriQEffectRadius` | `main/board/player` | 1,032 |
@@ -236,6 +251,9 @@ order or one wrong type.
 | 12.16% | `balance_erase__Q23std19__red_black_tree<1>FPQ33std19__red_black_tree<1>9node_basePQ33std19__red_black_tree<1>9node_base` | `m653DLL/REL/m653DLL/event` | 3,552 |
 | 12.16% | `balance_erase__Q23std19__red_black_tree<1>FPQ33std19__red_black_tree<1>9node_basePQ33std19__red_black_tree<1>9node_base` | `m654DLL/REL/m654DLL/event` | 3,552 |
 | 12.16% | `balance_erase__Q23std19__red_black_tree<1>FPQ33std19__red_black_tree<1>9node_basePQ33std19__red_black_tree<1>9node_base` | `m655DLL/REL/m655DLL/event` | 3,552 |
+| 12.16% | `balance_erase__Q23std19__red_black_tree<1>FPQ33std19__red_black_tree<1>9node_basePQ33std19__red_black_tree<1>9node_base` | `m671DLL/REL/m671DLL/event` | 3,552 |
+| 12.16% | `balance_erase__Q23std19__red_black_tree<1>FPQ33std19__red_black_tree<1>9node_basePQ33std19__red_black_tree<1>9node_base` | `m672DLL/REL/m672DLL/event` | 3,552 |
+| 12.16% | `balance_erase__Q23std19__red_black_tree<1>FPQ33std19__red_black_tree<1>9node_basePQ33std19__red_black_tree<1>9node_base` | `m673DLL/REL/m673DLL/event` | 3,552 |
 | 12.16% | `balance_erase__Q23std19__red_black_tree<1>FPQ33std19__red_black_tree<1>9node_basePQ33std19__red_black_tree<1>9node_base` | `m681DLL/REL/m681DLL/event` | 3,552 |
 
 ## By unit
@@ -301,6 +319,9 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m653DLL/REL/m653DLL/event` | (no source yet) | 3 | 78 | 5,752 |
 | `m654DLL/REL/m654DLL/event` | (no source yet) | 3 | 82 | 5,752 |
 | `m655DLL/REL/m655DLL/event` | (no source yet) | 3 | 81 | 5,752 |
+| `m671DLL/REL/m671DLL/event` | (no source yet) | 3 | 81 | 5,752 |
+| `m672DLL/REL/m672DLL/event` | (no source yet) | 3 | 81 | 5,752 |
+| `m673DLL/REL/m673DLL/event` | (no source yet) | 3 | 81 | 5,752 |
 | `m681DLL/REL/m681DLL/event` | (no source yet) | 3 | 82 | 5,752 |
 | `main/gssdk_lib/asrpho/common/blocks/pitchdp` | (no source yet) | 11 | 11 | 5,568 |
 | `main/dolphin/card/CARDBios` | (no source yet) | 27 | 27 | 5,496 |
@@ -404,6 +425,9 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m668DLL/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m669DLL/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m670dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m671DLL/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m672DLL/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m673DLL/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m674Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m675Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m676Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
@@ -516,6 +540,9 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m654DLL/REL/m654DLL/game_object_man` | (no source yet) | 3 | 42 | 988 |
 | `m655DLL/REL/m655DLL/game_object_man` | (no source yet) | 3 | 42 | 988 |
 | `m667dll/REL/m667dll/m667` | (no source yet) | 3 | 114 | 988 |
+| `m671DLL/REL/m671DLL/game_object_man` | (no source yet) | 3 | 42 | 988 |
+| `m672DLL/REL/m672DLL/game_object_man` | (no source yet) | 3 | 42 | 988 |
+| `m673DLL/REL/m673DLL/game_object_man` | (no source yet) | 3 | 42 | 988 |
 | `m681DLL/REL/m681DLL/game_object_man` | (no source yet) | 3 | 42 | 988 |
 | `main/gssdk_lib/asrpho/common/blocks/flfxblks/statio` | (no source yet) | 4 | 4 | 956 |
 | `main/gssdk_lib/asrpho/common/blocks/delaybl` | (no source yet) | 4 | 4 | 940 |
@@ -574,6 +601,9 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m653DLL/REL/ptmf` | (no source yet) | 7 | 7 | 328 |
 | `m654DLL/REL/ptmf` | (no source yet) | 7 | 7 | 328 |
 | `m655DLL/REL/ptmf` | (no source yet) | 7 | 7 | 328 |
+| `m671DLL/REL/ptmf` | (no source yet) | 7 | 7 | 328 |
+| `m672DLL/REL/ptmf` | (no source yet) | 7 | 7 | 328 |
+| `m673DLL/REL/ptmf` | (no source yet) | 7 | 7 | 328 |
 | `m681DLL/REL/ptmf` | (no source yet) | 7 | 7 | 328 |
 | `main/dolphin/os/OSSemaphore` | (no source yet) | 3 | 3 | 296 |
 | `main/dolphin/base/PPCArch` | (no source yet) | 23 | 23 | 288 |
@@ -596,6 +626,9 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m652DLL/REL/global_destructor_chain` | (no source yet) | 2 | 2 | 136 |
 | `m654DLL/REL/global_destructor_chain` | (no source yet) | 2 | 2 | 136 |
 | `m655DLL/REL/global_destructor_chain` | (no source yet) | 2 | 2 | 136 |
+| `m671DLL/REL/global_destructor_chain` | (no source yet) | 2 | 2 | 136 |
+| `m672DLL/REL/global_destructor_chain` | (no source yet) | 2 | 2 | 136 |
+| `m673DLL/REL/global_destructor_chain` | (no source yet) | 2 | 2 | 136 |
 | `main/dolphin/os/OSSync` | (no source yet) | 3 | 3 | 136 |
 | `main/dolphin/os/OSReboot` | (no source yet) | 2 | 2 | 132 |
 | `m662dll/REL/m662dll/game` | (no source yet) | 2 | 12 | 124 |
