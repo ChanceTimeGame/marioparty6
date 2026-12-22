@@ -257,10 +257,8 @@ void CPlayer::updateModel()
     float size = Lerp(m_height, MeterToCm(8.4f), level);
     SetW(m_camPoint, Lerp(m_camPoint.getW(), size, 0.05));
     CShaft::getInstance()->setLevel(level);
-    const Vec &shadowPos = m_sphere.getPos();
-    m_shadowPoint.setPos(shadowPos);
-    const Vec &camPos = m_sphere.getPos();
-    m_camPoint.setPos(camPos);
+    m_shadowPoint.setPos(Vec(m_sphere.m_pos));
+    m_camPoint.setPos(Vec(m_sphere.m_pos));
     m_shadowPoint.y += m_shadowPoint.getW();
     m_camPoint.y += m_camPoint.getW();
 }
@@ -313,11 +311,6 @@ static inline float Atan2(float y, float x)
     return atan2(y, x);
 }
 
-static inline double Distance(const Vec &a, const Vec &b)
-{
-    return sqrt(PSVECSquareDistance(&a, &b));
-}
-
 /* to the rope */
 void CPlayer::procWalk()
 {
@@ -331,7 +324,8 @@ void CPlayer::procWalk()
         const Vec &step = Scale(dir, move / len);
         PSVECAdd(&step, &m_sphere.m_pos, &m_sphere.m_pos);
         double range = 28.0 * speed;
-        if (Distance(goal, m_sphere.m_pos) <= range) {
+        double rest = sqrt(PSVECSquareDistance(&goal, &m_sphere.m_pos));
+        if (rest <= range) {
             SendEvent(m_place + 1, 0, 0.0f);
         }
         return;
