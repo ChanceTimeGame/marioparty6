@@ -1331,6 +1331,9 @@ config.libs = [
         "mgmtournamentdll",
         objects={
             Object(NonMatching, "REL/mgmtournamentdll/mgmtournament.c"),
+            Object(NonMatching, "REL/mgmtournamentdll/player.c"),
+            Object(Matching, "REL/mgmtournamentdll/main.c"),
+            Object(Matching, "REL/mgmtournamentdll/vec.c"),
         },
     ),
     Rel(
