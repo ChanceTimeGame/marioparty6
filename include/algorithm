@@ -406,6 +406,15 @@ void sort(RandomAccessIterator first, RandomAccessIterator last)
 	}
 }
 
+// find_if (m652 chara_motion.cpp).
+template <class InputIterator, class Predicate>
+inline InputIterator find_if(InputIterator first, InputIterator last, Predicate pred)
+{
+	while (first != last && !pred(*first))
+		++first;
+	return first;
+}
+
 template <class InputIterator, class Function>
 inline Function for_each(InputIterator first, InputIterator last, Function f)
 {

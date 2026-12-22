@@ -79,8 +79,9 @@ REL/m654DLL/new.cpp:
 	.rodata     start:0x000005A8 end:0x000005E0
 	.data       start:0x000007C0 end:0x000007E8
 
-REL/m654DLL/tu_C550.cpp:
+REL/m654DLL/com_pad.cpp:
 	.text       start:0x0000C550 end:0x0000CB08
+	.rodata     start:0x000005E0 end:0x00000638
 
 REL/m654DLL/camera.cpp:
 	.text       start:0x0000CB08 end:0x0000D314
@@ -101,8 +102,10 @@ REL/m654DLL/ctrl_point.cpp:
 	.data       start:0x00000840 end:0x00000878
 	.bss        start:0x000000F0 end:0x000000F8
 
-REL/m654DLL/tu_EFCC.cpp:
+REL/m654DLL/chara_motion.cpp:
 	.text       start:0x0000EFCC end:0x0000FF6C
+	.rodata     start:0x00000758 end:0x00000798
+	.data       start:0x00000878 end:0x00001580
 
 REL/m654DLL/debug.cpp:
 	.text       start:0x0000FF6C end:0x000101B4
@@ -157,8 +160,10 @@ REL/m654DLL/mt19937.cpp:
 	.text       start:0x0001B4E8 end:0x0001C4E8
 	.rodata     start:0x00000970 end:0x000009E0
 
-REL/m654DLL/tu_1C4E8.cpp:
+REL/m654DLL/p_info.cpp:
 	.text       start:0x0001C4E8 end:0x0001D404
+	.rodata     start:0x000009E0 end:0x000009F8
+	.data       start:0x00001798 end:0x00001820
 
 REL/m654DLL/random.cpp:
 	.text       start:0x0001D404 end:0x0001D594

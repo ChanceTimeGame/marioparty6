@@ -187,11 +187,14 @@ public:
 	const_reference at(size_type n) const;
 	void reserve(size_type n);
 	iterator erase(iterator position);
-	void __init(size_type n, const value_type& x);
+	// __init for the vectors kept as unsigned long: retail emits it after insert (m654 switch_panel, score), and
+	// __init before insert (vector<s16>, p_info), so they are two declarations.
+	void __fill_init(size_type n, const F& x);
 	void insert(iterator position, size_type n, const value_type& x);
 	void resize(size_type n) { resize(n, value_type()); }
 	void resize(size_type n, const value_type& x);
 	iterator erase(iterator first, iterator last);
+	void __init(size_type n, const F& x);
 	// m648 scene_shadow: vector<int>'s assignment, and vector<CCtrlPoint*>'s insert of a range
 	template <class ForwardIterator>
 	void __assign(ForwardIterator first, ForwardIterator last, forward_iterator_tag);
@@ -222,7 +225,7 @@ public:	// implementation detail; __vector_pod works on a temporary base object
    __fill_n over the new block (no per-element size_ increment, unlike the primary template). */
 template <class T, class Allocator>
 void
-__vector_scalar<T, Allocator>::__init(size_type n, const value_type& x)
+__vector_scalar<T, Allocator>::__init(size_type n, const F& x)
 {
 	if (n > 0)
 	{
@@ -230,7 +233,21 @@ __vector_scalar<T, Allocator>::__init(size_type n, const value_type& x)
 			__msl_error("vector length error\n");
 		data_.first() = alloc().allocate(n);
 		cap_.first() = size_ = n;
-		__fill_n((S*)data_.first(), n, (const S&)x);
+		__fill_n((F*)data_.first(), n, x);
+	}
+}
+
+template <class T, class Allocator>
+void
+__vector_scalar<T, Allocator>::__fill_init(size_type n, const F& x)
+{
+	if (n > 0)
+	{
+		if (n > max_size())
+			__msl_error("vector length error\n");
+		data_.first() = alloc().allocate(n);
+		cap_.first() = size_ = n;
+		__fill_n((F*)data_.first(), n, x);
 	}
 }
 
@@ -742,7 +759,7 @@ public:                                                                         
     typedef typename base::size_type       size_type;                                                 \
                                                                                                       \
     __vector_pod() {}                                                                                 \
-    __vector_pod(size_type n, const value_type& x) { __init(n, x); }                                  \
+    __vector_pod(size_type n, const value_type& x) { __init(n, (const typename base::F&)x); }          \
                                                                                                       \
     /* a call to the out-of-line, range-checked at(): m501 player, m648 kuribo; the extra move after  \
        the call is operator[]'s return. m532 man_referee B7A8: the same for a const member. */        \
@@ -789,7 +806,7 @@ public:
 	vector() {}
 	// m522 fire: CSun's `m_waves(0x400)` (the caller copies the static zero Wave() into a temporary).
 	explicit vector(size_type n) : base(n, value_type()) {}
-	vector(size_type n, const value_type& x) { this->__init(n, x); }
+	vector(size_type n, const value_type& x) : base(n, x) {}
 	vector(const vector& x) : base(x) {}
 	vector& operator=(const vector& x)
 	{
@@ -865,7 +882,7 @@ public:                                                                         
     typedef type const&                         const_reference;                                      \
                                                                                                       \
     __vector_pod() {}                                                                                 \
-    __vector_pod(size_type n, const unsigned long& x) { base::__init(n, x); }                         \
+    __vector_pod(size_type n, const unsigned long& x) { base::__fill_init(n, x); }                         \
     iterator begin() { return (iterator)base::begin(); }                                              \
     iterator end() { return (iterator)base::end(); }                                                  \
     const_iterator begin() const { return (const_iterator)base::begin(); }                            \
