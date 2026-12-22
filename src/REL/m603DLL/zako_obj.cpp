@@ -469,6 +469,7 @@ void CZako::drawHit(Mtx *mtx)
             GXColor4u8(255, 0, 0, alpha);
         }
     }
+    GXEnd();
 }
 
 void CZako::drawShadow(Mtx *mtx)

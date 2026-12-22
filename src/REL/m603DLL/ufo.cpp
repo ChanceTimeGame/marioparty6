@@ -415,6 +415,7 @@ void CUfo::drawHit(Mtx *mtx)
         GXPosition3f32(scale * s_ringIn[i].x, scale * s_ringIn[i].y, 0.0f);
         GXColor4u8(255, green, 0, alpha);
     }
+    GXEnd();
 }
 
 } // namespace m603
