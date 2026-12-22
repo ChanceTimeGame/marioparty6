@@ -180,20 +180,6 @@ void fn_1_408(void)
     }
 }
 
-void fn_1_EF0(void)
-{
-    u32 motFile[8] = { DATANUM(DATA_mariomot, 0x00), DATANUM(DATA_mariomot, 0x02), DATANUM(DATA_mariomot, 0x06), DATANUM(DATA_mariomot, 0x07),
-        DATANUM(DATA_mariomot, 0x24), DATANUM(DATA_mariomot, 0x25), DATANUM(DATA_mariomot, 0x20), DATANUM(DATA_mariomot, 0x36) };
-    s16 i;
-    s16 j;
-
-    for (i = 0; i < 2; i++) {
-        for (j = 0; j < 8; j++) {
-            lbl_1_bss_688[i].motId[j] = CharMotionCreate(lbl_1_bss_4F0[i].charNo, motFile[j]);
-        }
-    }
-}
-
 void fn_1_754(void)
 {
     s32 i;
@@ -243,6 +229,20 @@ void fn_1_D14(void)
         if (lbl_1_bss_4F0[i].unk58 == 0 || lbl_1_bss_4F0[i].unk58 == 2) {
             Hu3DModelPosSet(lbl_1_bss_750[i].mdlId, lbl_1_bss_4F0[i].pos.x, lbl_1_bss_4F0[i].pos.y, lbl_1_bss_4F0[i].pos.z);
             Hu3DModelRotSet(lbl_1_bss_750[i].mdlId, lbl_1_bss_4F0[i].rot.x, lbl_1_bss_4F0[i].rot.y, lbl_1_bss_4F0[i].rot.z);
+        }
+    }
+}
+
+void fn_1_EF0(void)
+{
+    u32 motFile[8] = { DATANUM(DATA_mariomot, 0x00), DATANUM(DATA_mariomot, 0x02), DATANUM(DATA_mariomot, 0x06), DATANUM(DATA_mariomot, 0x07),
+        DATANUM(DATA_mariomot, 0x24), DATANUM(DATA_mariomot, 0x25), DATANUM(DATA_mariomot, 0x20), DATANUM(DATA_mariomot, 0x36) };
+    s16 i;
+    s16 j;
+
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 8; j++) {
+            lbl_1_bss_688[i].motId[j] = CharMotionCreate(lbl_1_bss_4F0[i].charNo, motFile[j]);
         }
     }
 }
