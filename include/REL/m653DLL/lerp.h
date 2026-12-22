@@ -1,5 +1,6 @@
 /* lerp.h -- CLerp<T>: a value that moves in a straight line to its goal over a number of frames. Size 0x14.
- * Its update is a free function template here: retail emits it after SecToFrame. */
+ * Its update is a free function template here. The compiler emits a file's free templates in the reverse order of their
+ * definitions, so where this header comes among a file's includes counts. */
 #ifndef M653DLL_LERP_H
 #define M653DLL_LERP_H
 
