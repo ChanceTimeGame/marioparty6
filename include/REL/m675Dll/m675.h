@@ -145,7 +145,7 @@ struct M675Col_s {
     s32 no; /* 0x0C */
     s32 unk10; /* 0x10 */
     OMOBJ *obj; /* 0x14 */
-    s32 unk18; /* 0x18 */
+    OMOBJ *skipObj; /* 0x18: hits nothing of this object */
     OMOBJ_FUNC func; /* 0x1C: moves the models after a hit */
     M675_COLHOOK hook; /* 0x20 */
     HuVecF *pos; /* 0x24 */
@@ -216,9 +216,16 @@ typedef struct M675Obj_s {
     float nextMotSpeed; /* 0xA4 */
     s32 mode; /* 0xA8 */
     s32 time; /* 0xAC */
-    u8 unkB0[8]; /* 0xB0 */
+    float timer; /* 0xB0 */
+    float targetRotY; /* 0xB4 */
     HuVecF targetPos; /* 0xB8 */
-    u8 unkC4[0x1C]; /* 0xC4 */
+    s32 subMode; /* 0xC4 */
+    s32 subTime; /* 0xC8 */
+    s32 seTime; /* 0xCC */
+    s32 unkD0; /* 0xD0 */
+    s32 actMode; /* 0xD4 */
+    s32 actTime; /* 0xD8 */
+    s32 unkDC; /* 0xDC */
     s32 unkE0; /* 0xE0 */
     s32 comF; /* 0xE4 */
     s32 comDif; /* 0xE8 */
@@ -235,7 +242,10 @@ typedef struct M675Obj_s {
     s32 stunMode; /* 0x114 */
     s32 unk118; /* 0x118 */
     float unk11C; /* 0x11C */
-    u8 unk120[0x1C]; /* 0x120 */
+    u8 unk120[8]; /* 0x120 */
+    s32 rideF; /* 0x128: moves with the ship */
+    HuVecF ofs; /* 0x12C */
+    float walkDist; /* 0x138 */
     M675_SHADOW shadow; /* 0x13C */
     M675_PLAYERPARAM param; /* 0x148 */
 } M675_OBJ;
@@ -293,13 +303,26 @@ typedef struct M675ObjDef_s {
 /* A thrown object (fn_1_D3DC, fn_1_D550) (size 0xB8) */
 typedef struct M675Ball_s {
     s32 type; /* 0x00 */
-    s32 mode; /* 0x04 */
-    s32 activeF; /* 0x08 */
-    u8 unkC[0x10]; /* 0x0C */
-    s32 no; /* 0x1C */
+    s32 fallF; /* 0x04: falls, not taken yet */
+    s32 mode; /* 0x08: 0 free */
+    float time; /* 0x0C */
+    s32 unk10; /* 0x10 */
+    s32 count; /* 0x14 */
+    s32 modelId; /* 0x18 */
+    s32 no; /* 0x1C: player */
     HuVecF pos; /* 0x20 */
-    u8 unk2C[0x8C]; /* 0x2C */
+    HuVecF rot; /* 0x2C */
+    HuVecF vel; /* 0x38 */
+    HuVecF rotVel; /* 0x44 */
+    float scale; /* 0x50 */
+    float ofsY; /* 0x54 */
+    float height; /* 0x58 */
+    HuVecF start; /* 0x5C */
+    HuVecF target; /* 0x68 */
+    M675_COL col; /* 0x74 */
 } M675_BALL;
+
+typedef void (*M675_BALLFUNC)(M675_BALL *ball);
 
 /* An object's work (fn_1_7684) (size 0x2C0) */
 typedef struct M675Work_s {
@@ -328,7 +351,8 @@ typedef struct M675Work_s {
     s32 unk294; /* 0x294 */
     float unk298; /* 0x298 */
     s32 unk29C; /* 0x29C */
-    u8 unk2A0[0x20]; /* 0x2A0 */
+    u8 unk2A0[0x14]; /* 0x2A0 */
+    HuVecF shadowPos; /* 0x2B4 */
 } M675_WORK;
 
 /* The object group's work (fn_1_7554) (size 0x8) */
@@ -336,6 +360,73 @@ typedef struct M675ObjMan_s {
     s32 unk0; /* 0x00 */
     s32 unk4; /* 0x04 */
 } M675_OBJMAN;
+
+/* The particle colour (draw.c) (size 0x4) */
+typedef struct M675DrawWork_s {
+    GXColor color; /* 0x00 */
+} M675_DRAWWORK;
+
+/* The shadows' work (fn_1_DE14) (size 0x64) */
+typedef struct M675ShadowWork_s {
+    M675_SHADOW *shadow[5]; /* 0x00 */
+    float sinTbl[10]; /* 0x14 */
+    float cosTbl[10]; /* 0x3C */
+} M675_SHADOWWORK;
+
+/* A player's score display (size 0x1C) */
+typedef struct M675ScoreEntry_s {
+    s32 value; /* 0x00 */
+    float x; /* 0x04 */
+    float y; /* 0x08 */
+    s16 boxId; /* 0x0C */
+    s16 grpId; /* 0x0E */
+    MGSCORE *score; /* 0x10 */
+    s32 mode; /* 0x14 */
+    float scale; /* 0x18 */
+} M675_SCOREENTRY;
+
+/* The score object's work (fn_1_E9A8) (size 0x74) */
+typedef struct M675ScoreWork_s {
+    s32 mode; /* 0x00 */
+    M675_SCOREENTRY entry[4]; /* 0x04 */
+} M675_SCOREWORK;
+
+/* The field's border in the hit list (fn_1_10200): unk10 10 is a raised ring with an
+   inner and an outer ellipse, 11 an ellipse to stay inside or outside of */
+typedef struct M675Field_s {
+    u32 flag; /* 0x00 */
+    u32 mask; /* 0x04 */
+    u32 type; /* 0x08 */
+    s32 no; /* 0x0C */
+    s32 unk10; /* 0x10 */
+    OMOBJ *obj; /* 0x14 */
+    OMOBJ *skipObj; /* 0x18 */
+    OMOBJ_FUNC func; /* 0x1C */
+    HuVecF pos; /* 0x20 */
+    union {
+        struct {
+            float ofsY; /* 0x2C */
+            float height; /* 0x30 */
+            float inX; /* 0x34 */
+            float inZ; /* 0x38 */
+            float outX; /* 0x3C */
+            float outZ; /* 0x40 */
+        } ring;
+        struct {
+            float x; /* 0x2C */
+            float z; /* 0x30 */
+            s32 insideF; /* 0x34 */
+        } wall;
+    };
+} M675_FIELD;
+
+/* The hit object's work (fn_1_F118) (size 0x180) */
+typedef struct M675HitWork_s {
+    s32 mode; /* 0x00 */
+    s32 time; /* 0x04 */
+    M675_COL *col[84]; /* 0x08 */
+    M675_FIELD *field[10]; /* 0x158 */
+} M675_HITWORK;
 
 /* m675.c */
 extern s32 lbl_1_bss_0;
@@ -576,27 +667,83 @@ void fn_1_8CBC(OMOBJ *obj);
 void fn_1_8FE0(OMOBJ *obj);
 void fn_1_92A0(OMOBJ *obj);
 
-/* Part 2 */
+void fn_1_9AF0(OMOBJ *obj, s32 dataNum, s32 type, float ofsY, float height);
+void fn_1_9C3C(s32 playerNo, HuVecF *out);
 void fn_1_9CAC(OMOBJ *obj);
 void fn_1_9E18(OMOBJ *obj);
 void fn_1_9F84(OMOBJ *obj);
+void fn_1_A0F0(OMOBJ *obj);
+void fn_1_A274(M675_BALL *ball);
+void fn_1_A448(M675_BALL *ball);
+void fn_1_A5B4(M675_BALL *ball);
+void fn_1_A8EC(M675_BALL *ball);
+void fn_1_AA48(M675_BALL *ball);
+void fn_1_ACB0(M675_BALL *ball);
+void fn_1_AD98(M675_BALL *ball);
 void fn_1_ADDC(OMOBJ *obj);
+void fn_1_AF38(OMOBJ *obj);
+void fn_1_B114(OMOBJ *obj);
+s32 fn_1_B330(M675_OBJ *work);
+s32 fn_1_BA58(M675_OBJ *work);
+s32 fn_1_BBDC(M675_OBJ *work);
+s32 fn_1_BD84(M675_OBJ *work);
+s32 fn_1_BE60(M675_OBJ *work);
+s32 fn_1_C0B8(M675_OBJ *work);
+s32 fn_1_C29C(M675_OBJ *work);
+s32 fn_1_C7E0(M675_OBJ *work, float rate);
+s32 fn_1_C94C(M675_OBJ *work, float speed);
+s32 fn_1_CDF4(M675_OBJ *work, float gravity, float height, s32 wait, s32 turnF);
+void fn_1_D148(OMOBJ *obj);
+void fn_1_D278(OMOBJ *obj);
 s32 fn_1_D3BC(void);
 s32 fn_1_D3CC(void);
 void fn_1_D3DC(s32 type, s32 no, HuVecF *pos);
 void fn_1_D494(s32 no, s32 unk);
 HuVecF *fn_1_D550(s32 type, s32 no);
+
+/* draw.c */
 void fn_1_D638(OMOBJMAN *objman);
+void fn_1_D6F0(void);
+void fn_1_D6F4(OMOBJ *obj);
+void fn_1_D704(OMOBJ *obj);
+void fn_1_D708(OMOBJ *obj);
+void fn_1_D840(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx);
+void fn_1_D9A4(OMOBJ *obj);
+void fn_1_DAC4(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx);
+void fn_1_DCD8(OMOBJ *obj);
+void fn_1_DE14(HU3D_MODEL *model, Mtx *mtx);
 void fn_1_E0F0(HuVecF *pos);
+void fn_1_E434(HuVecF *pos, HuVecF *vel);
+void fn_1_E4F8(HuVecF *pos, float radius, s32 num);
 void fn_1_E918(M675_SHADOW *shadow);
+
+/* score.c */
 void fn_1_E9A8(OMOBJMAN *objman);
 void fn_1_EA30(void);
+void fn_1_EA34(OMOBJ *obj);
+void fn_1_EA70(OMOBJ *obj);
+void fn_1_EA98(OMOBJ *obj);
+void fn_1_ED00(OMOBJ *obj);
+void fn_1_EEFC(M675_SCOREENTRY *entry);
+void fn_1_EF88(s32 playerNo, s32 value);
 void fn_1_F004(void);
 s32 fn_1_F058(s32 playerNo);
 void fn_1_F0B0(s32 playerNo, float *x, float *y);
+s32 fn_1_F110(void);
+
+/* hit.c */
 void fn_1_F118(OMOBJMAN *objman);
+void fn_1_F1A0(void);
+void fn_1_F1A4(OMOBJ *obj);
+void fn_1_F1B4(OMOBJ *obj);
+void fn_1_F268(OMOBJ *obj);
+s32 fn_1_F4FC(M675_COL *col, M675_COL *other);
+s32 fn_1_F8AC(M675_COL *col, M675_FIELD *field);
+s32 fn_1_FE84(M675_COL *col, M675_FIELD *field);
 s32 fn_1_10170(M675_COL *col);
-s32 fn_1_10200(M675_COL *col);
+s32 fn_1_10200(M675_FIELD *field);
 void fn_1_10290(s32 no);
+void *fn_1_10310(s32 no);
+M675_FIELD *fn_1_1039C(u32 type, s32 no);
 
 #endif
