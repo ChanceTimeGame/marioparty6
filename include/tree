@@ -579,7 +579,8 @@ __tree<T, Compare, Allocator>::find_or_insert(const K& x)
 	return j->data_;
 }
 
-// Erase by key: a function template of its own in retail (m648 14E30 is emitted ahead of the member templates).
+// Erase by key: a function template of its own in retail (m648 14E30, behind set::erase; map::erase is a
+// member that does the same, m648 1A688).
 template <class Tree, class K>
 typename Tree::size_type
 __erase_key(Tree& t, const K& x)

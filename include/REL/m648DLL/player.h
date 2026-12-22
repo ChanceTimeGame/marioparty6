@@ -20,7 +20,7 @@ public:
     static void GetStartPos(Vec *pos, int no);
     static void Close();
     static void InitModel(HU3D_MODELID id, bool disp);
-    CPlayer(int no);
+    CPlayer(int no, int type, bool day); /* only no is used */
     ~CPlayer();
     static int GetBestTime();
     static void GetAllPos(Vec *pos);

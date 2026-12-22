@@ -26,7 +26,7 @@ public:
     static void GetObjs(int id, std::vector<CGameObj *> &out);
 
 private:
-    typedef std::map<int, CLinkList *> ListMap;
+    typedef std::map<int, CLinkListT<CGameObj> *> ListMap;
     typedef std::map<int, UpdateFunc> FuncMap;
 
     void updateList(ListMap::value_type &v);

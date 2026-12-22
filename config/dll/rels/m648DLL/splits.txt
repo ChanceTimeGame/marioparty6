@@ -6,29 +6,50 @@ Sections:
 	.data       type:data align:8
 	.bss        type:bss align:8
 
-REL/m648DLL/tu_0000.cpp:
-	.text       start:0x00000000 end:0x000011C8
+REL/m648DLL/target.cpp:
+	.text       start:0x00000000 end:0x0000123C
 	.ctors      start:0x00000000 end:0x00000004
+	.rodata     start:0x00000000 end:0x00000080
+	.data       start:0x00000000 end:0x00000070
+	.bss        start:0x00000000 end:0x00000038
 
-REL/m648DLL/tu_11C8.cpp:
-	.text       start:0x000011C8 end:0x00003614
+REL/m648DLL/butterfly.cpp:
+	.text       start:0x0000123C end:0x000036C4
 	.ctors      start:0x00000004 end:0x00000008
+	.rodata     start:0x00000080 end:0x00000130
+	.data       start:0x00000070 end:0x000000C8
+	.bss        start:0x00000038 end:0x00000090
 
-REL/m648DLL/tu_3614.cpp:
-	.text       start:0x00003614 end:0x000041F0
+REL/m648DLL/angle.cpp:
+	.text       start:0x000036C4 end:0x000038E0
+	.rodata     start:0x00000130 end:0x00000148
+
+REL/m648DLL/gamemaster.cpp:
+	.text       start:0x000038E0 end:0x00004200
 	.ctors      start:0x00000008 end:0x0000000C
+	.rodata     start:0x00000148 end:0x00000170
+	.data       start:0x000000C8 end:0x00000108
+	.bss        start:0x00000090 end:0x000000A8
 
-REL/m648DLL/tu_41F0.cpp:
-	.text       start:0x000041F0 end:0x00005A34
+REL/m648DLL/button.cpp:
+	.text       start:0x00004200 end:0x00005A8C
 	.ctors      start:0x0000000C end:0x00000010
+	.rodata     start:0x00000170 end:0x00000190
+	.data       start:0x00000108 end:0x00000170
+	.bss        start:0x000000A8 end:0x000000C8
 
-REL/m648DLL/tu_5A34.cpp:
-	.text       start:0x00005A34 end:0x00008608
+REL/m648DLL/kuribo.cpp:
+	.text       start:0x00005A8C end:0x00008660
 	.ctors      start:0x00000010 end:0x00000014
+	.rodata     start:0x00000190 end:0x000001F0
+	.data       start:0x00000170 end:0x00000378
+	.bss        start:0x000000C8 end:0x00000278
 
-REL/m648DLL/tu_8608.cpp:
-	.text       start:0x00008608 end:0x00008740
+REL/m648DLL/objectsetup.cpp:
+	.text       start:0x00008660 end:0x00008740
 	.ctors      start:0x00000014 end:0x00000018
+	.rodata     start:0x000001F0 end:0x00000200
+	.bss        start:0x00000278 end:0x00000288
 
 REL/m648DLL/camera_obj.cpp:
 	.text       start:0x00008740 end:0x00008FA4
@@ -120,12 +141,12 @@ REL/m648DLL/game_object.cpp:
 	.text       start:0x0001935C end:0x000194D4
 	.rodata     start:0x000006D8 end:0x00000718
 	.data       start:0x00000860 end:0x00000888
+	.bss        start:0x00000628 end:0x00000630
 
 REL/m648DLL/game_object_man.cpp:
 	.text       start:0x000194D4 end:0x0001B94C
 	.rodata     start:0x00000718 end:0x00000758
 	.data       start:0x00000888 end:0x00000910
-	.bss        start:0x00000628 end:0x00000630
 
 REL/m648DLL/divide.cpp:
 	.text       start:0x0001B94C end:0x0001BA30

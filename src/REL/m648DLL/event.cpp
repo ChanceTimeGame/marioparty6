@@ -1,4 +1,4 @@
-/* event.cpp -- the event broadcaster: listeners register for a channel; an event goes to all listeners of its
+/* event.cpp -- the event p: listeners register for a channel; an event goes to all listeners of its
  * channel at once, or waits in a queue ordered by time. The assert sits on line 234. */
 #include "REL/m648DLL/event.h"
 
@@ -63,10 +63,10 @@ inline void CEventBroadcaster::update()
 /* once a frame: advances the clock and sends the events that are due */
 void CEventManager::Update()
 {
-    CEventBroadcaster *broadcaster = CEventBroadcaster::getInstance();
+    CEventBroadcaster *p = CEventBroadcaster::getInstance();
 
-    if (broadcaster) {
-        broadcaster->update();
+    if (p) {
+        p->update();
     }
 }
 
@@ -95,13 +95,13 @@ static int CallListener(CEventListener *listener, const CEvent &event)
 /* sends event after delay seconds, or now when delay is not positive */
 void SendEvent(const CEvent &event, float delay)
 {
-    CEventBroadcaster *broadcaster = CEventBroadcaster::getInstance();
+    CEventBroadcaster *p = CEventBroadcaster::getInstance();
 
-    if (broadcaster) {
+    if (p) {
         if (delay > 0.0f) {
-            broadcaster->m_queue.push(CTimedEvent(event, broadcaster->m_time + delay));
+            p->m_queue.push(CTimedEvent(event, p->m_time + delay));
         } else {
-            broadcaster->dispatch(event);
+            p->dispatch(event);
         }
     }
 }
@@ -112,20 +112,20 @@ CEventListener::CEventListener()
 
 CEventListener::~CEventListener()
 {
-    CEventBroadcaster *broadcaster = CEventBroadcaster::getInstance();
+    CEventBroadcaster *p = CEventBroadcaster::getInstance();
 
-    if (broadcaster) {
-        broadcaster->removeListener(this);
+    if (p) {
+        p->removeListener(this);
     }
 }
 
 void CEventListener::listen(int ch)
 {
-    CEventBroadcaster *broadcaster = CEventBroadcaster::getInstance();
+    CEventBroadcaster *p = CEventBroadcaster::getInstance();
 
 #line 234
-    assert(broadcaster != NULL);
-    broadcaster->addListener(ch, this);
+    assert(p != NULL);
+    p->addListener(ch, this);
 }
 
 void SendEvent(int ch, int type, void *data, float delay)

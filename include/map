@@ -69,7 +69,7 @@ public:
 	size_type size() const { return tree_.size(); }
 
 	mapped_type& operator[](const key_type& x) { return tree_.find_or_insert(x).second; }
-	size_type erase(const key_type& x) { return __erase_key(tree_, x); }
+	size_type erase(const key_type& x);
 
 	pair<iterator, bool> insert(const value_type& x) { return tree_.insert_unique(x); }
 	iterator find(const key_type& x) const { return iterator(((map*)this)->tree_.find(x)); }
@@ -79,6 +79,17 @@ public:
 		return tree_.find(x);
 	}
 };
+
+template <class Key, class T, class Compare, class Allocator>
+typename map<Key, T, Compare, Allocator>::size_type
+map<Key, T, Compare, Allocator>::erase(const key_type& x)
+{
+	iterator i = find(x);
+	if (i == end())
+		return 0;
+	tree_.erase(i);
+	return 1;
+}
 
 } // namespace std
 

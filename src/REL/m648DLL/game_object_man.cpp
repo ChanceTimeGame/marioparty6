@@ -5,7 +5,7 @@
 
 static const char rcsid[] = "$Id: game_object_man.cpp,v 1.21 2004/09/09 12:24:38 saf Exp $";
 
-static void ExecList(CLinkList *list, void (*func)(CGameObj *obj));
+static void ExecList(CLinkListT<CGameObj> *list, void (*func)(CGameObj *obj));
 
 CGameObjMan::CGameObjMan()
 {
@@ -14,7 +14,7 @@ CGameObjMan::CGameObjMan()
 CGameObjMan::~CGameObjMan()
 {
     for (ListMap::iterator it = m_list.begin(), end = m_list.end(); it != end; ++it) {
-        CLinkList *list = it->second;
+        CLinkListT<CGameObj> *list = it->second;
 
         while (!list->isEmpty()) {
             delete list->last<CGameObj>();
@@ -28,10 +28,10 @@ void CGameObjMan::add(CGameObj *obj)
     ListMap::iterator it = m_list.find(obj->getId());
 
     if (it == m_list.end()) {
-        it = m_list.insert(ListMap::value_type(obj->getId(), new CLinkList)).first;
+        it = m_list.insert(ListMap::value_type(obj->getId(), new CLinkListT<CGameObj>)).first;
     }
-    CLinkList *list = it->second;
-    obj->insertBack(list);
+    CLinkListT<CGameObj> *list = it->second;
+    obj->insertBack((CLinkList *)list);
 }
 
 static void UpdateObj(CGameObj *obj)
@@ -88,6 +88,15 @@ void CGameObjMan::SetPostFunc(int id, UpdateFunc func)
     }
 }
 
+static inline int CountList(CLinkListT<CGameObj> *list)
+{
+    int count = 0;
+    for (CGameObj *obj = list->begin<CGameObj>(); obj != list->end(); obj = obj->next()) {
+        count++;
+    }
+    return count;
+}
+
 int CGameObjMan::Count(int id)
 {
     CGameObjMan *man = getInstance();
@@ -96,12 +105,7 @@ int CGameObjMan::Count(int id)
     if (it == man->m_list.end()) {
         return 0;
     }
-    CLinkList *list = it->second;
-    int count = 0;
-    for (CGameObj *obj = list->begin<CGameObj>(); obj != list->end(); obj = obj->next()) {
-        count++;
-    }
-    return count;
+    return CountList(it->second);
 }
 
 void CGameObjMan::GetObjs(int id, std::vector<CGameObj *> &out)
@@ -112,7 +116,7 @@ void CGameObjMan::GetObjs(int id, std::vector<CGameObj *> &out)
     ListMap::iterator it = man->m_list.find(id);
 
     if (it != man->m_list.end()) {
-        CLinkList *list = it->second;
+        CLinkListT<CGameObj> *list = it->second;
         for (CGameObj *obj = list->begin<CGameObj>(), *end = (CGameObj *)list->end(); obj != end;
             obj = obj->next()) {
             out.push_back(obj);
@@ -121,17 +125,17 @@ void CGameObjMan::GetObjs(int id, std::vector<CGameObj *> &out)
 }
 
 /* calls func for every object of list; func may delete its object or add others */
-static void ExecList(CLinkList *list, void (*func)(CGameObj *obj))
+static void ExecList(CLinkListT<CGameObj> *list, void (*func)(CGameObj *obj))
 {
     if (!list->isEmpty()) {
-        CLinkList work;
+        CLinkListT<CGameObj> work;
 
-        list->copyLink(&work);
+        list->copyLink((CLinkList *)&work);
         while (!work.isEmpty()) {
             CGameObj *obj = work.begin<CGameObj>();
 
             obj->unlink();
-            obj->insertBack(list);
+            obj->insertBack((CLinkList *)list);
             func(obj);
         }
     }
