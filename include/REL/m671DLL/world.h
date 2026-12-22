@@ -22,6 +22,7 @@ public:
         createSteam();
         createOther();
     }
+    ANIMDATA *getAnim(int no) { return m_anim.at(no); }
     HU3D_LIGHTID getLight() { return m_light; }
 
 private:

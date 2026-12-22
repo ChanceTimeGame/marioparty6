@@ -1859,9 +1859,10 @@ config.libs = [
     Rel(
         "m671DLL",
         objects={
-            Object(NonMatching, "REL/m671DLL/tu_0000.cpp"),
-            Object(NonMatching, "REL/m671DLL/tu_12A8.cpp"),
-            Object(NonMatching, "REL/m671DLL/tu_49C0.cpp"),
+            Object(Matching, "REL/m671DLL/hit_obj.cpp"),
+            Object(Matching, "REL/m671DLL/com.cpp"),
+            Object(Matching, "REL/m671DLL/effect.cpp"),
+            Object(Matching, "REL/m671DLL/ball.cpp"),
             Object(NonMatching, "REL/m671DLL/world.cpp"),
             Object(NonMatching, "REL/m671DLL/gamemaster.cpp"),
             Object(NonMatching, "REL/m671DLL/field.cpp"),
