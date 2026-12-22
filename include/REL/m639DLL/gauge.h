@@ -12,6 +12,26 @@
 
 namespace m639 {
 
+class CTeamGauge;
+
+/* Size 0x3C */
+class CGauge : public CGameObject, public CSingleton<CGauge> {
+public:
+    enum { NUMBEROF_TEAM = 2, NUMBEROF_ANIM = 22 };
+
+    CGauge();
+    virtual ~CGauge();
+    virtual void on_new_mode(int mode);
+    virtual void on_update();
+    static void Draw(HUSPRITE *sprite);
+    void draw();
+
+    bool m_playF;                                    /* 0x10 */
+    CLerp<float> m_tpLvl;                            /* 0x14 */
+    std::vector<ANIMDATA *> m_anim;                  /* 0x28 */
+    std::auto_ptr<CTeamGauge> m_team[NUMBEROF_TEAM]; /* 0x34 */
+};
+
 /* Size 0xF8 */
 class CTeamGauge {
 public:
@@ -30,24 +50,6 @@ public:
     CSprite m_face1;                                                /* 0x54 */
     std::auto_ptr<CSprite> m_cell[NUMBEROF_PLAYER][NUMBEROF_CELL]; /* 0x78 from the two ends to the middle */
     std::auto_ptr<CSprite> m_spark[NUMBEROF_PLAYER];                /* 0xF0 on the cell that has just changed */
-};
-
-/* Size 0x3C */
-class CGauge : public CGameObject, public CSingleton<CGauge> {
-public:
-    enum { NUMBEROF_TEAM = 2, NUMBEROF_ANIM = 22 };
-
-    CGauge();
-    virtual ~CGauge();
-    virtual void on_new_mode(int mode);
-    virtual void on_update();
-    static void Draw(HUSPRITE *sprite);
-    void draw();
-
-    bool m_playF;                                    /* 0x10 */
-    CLerp<float> m_tpLvl;                            /* 0x14 */
-    std::vector<ANIMDATA *> m_anim;                  /* 0x28 */
-    std::auto_ptr<CTeamGauge> m_team[NUMBEROF_TEAM]; /* 0x34 */
 };
 
 } // namespace m639
