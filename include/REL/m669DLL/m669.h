@@ -147,7 +147,7 @@ typedef struct M669Solo_s {
     s16 grpNo; /* 0x04: 0 */
     MGPLAYER *player; /* 0x08 */
     s16 cmdNo; /* 0x0C: order given to the balls, -1 none */
-    s16 unkE; /* 0x0E */
+    s16 timer; /* 0x0E */
     s16 motNo; /* 0x10 */
 } M669_SOLO;
 
@@ -180,11 +180,44 @@ typedef struct M669Ball_s {
     s16 unk86; /* 0x86 */
 } M669_BALL;
 
-/* Defined by part 2 (fn_1_11134) (size 0x34) */
+/* The order in which the shooters attack (fn_1_10C24) (size 0x10) */
+typedef struct M669MarkMan_s {
+    s16 order[M669_GROUP_MAX]; /* 0x00 */
+    s16 no; /* 0x06 */
+    s32 timer; /* 0x08 */
+    s32 unkC; /* 0x0C */
+} M669_MARKMAN;
+
+struct M669Shot_s;
+
+/* A shooter outside the arena (fn_1_11134) (size 0x34) */
 typedef struct M669Mark_s {
     s16 no; /* 0x00 */
-    u8 unk2[0x32]; /* 0x02 */
+    HU3D_MODELID mdlId; /* 0x02 */
+    HU3D_MOTIONID motId[6]; /* 0x04 */
+    HuVecF pos; /* 0x10 */
+    s16 attackF; /* 0x1C */
+    s16 motNo; /* 0x1E */
+    s32 timer; /* 0x20 */
+    HuVecF move; /* 0x24 */
+    struct M669Shot_s *shot; /* 0x30 */
 } M669_MARK;
+
+/* What a shooter shoots (fn_1_130C8) (size 0x5C) */
+typedef struct M669Shot_s {
+    M669_MARK *mark; /* 0x00 */
+    HU3D_MODELID mdlId; /* 0x04 */
+    s16 state; /* 0x06: 0 idle, 1 shot */
+    HuVecF pos; /* 0x08 */
+    HuVecF oldPos; /* 0x14 */
+    HuVecF goal; /* 0x20 */
+    HuVecF vel; /* 0x2C */
+    HuVecF accel; /* 0x38 */
+    HuVecF move; /* 0x44 */
+    s32 timer; /* 0x50 */
+    s32 hitF; /* 0x54 */
+    s32 insideF; /* 0x58 */
+} M669_SHOT;
 
 /* setup.c (0x0-0x250) */
 void ObjectSetup(void);
@@ -308,8 +341,11 @@ void fn_1_B960(OMOBJ *obj);
 void fn_1_BD8C(OMOBJ *obj);
 void fn_1_C040(OMOBJ *obj);
 void fn_1_C2A8(OMOBJ *obj);
+void fn_1_C59C(OMOBJ *obj);
 void fn_1_C844(OMOBJ *obj);
+void fn_1_CBB4(OMOBJ *obj);
 void fn_1_D010(OMOBJ *obj);
+void fn_1_D2EC(OMOBJ *obj);
 void fn_1_D830(OMOBJ *obj);
 void fn_1_DA54(OMOBJ *obj);
 void fn_1_DC78(OMOBJ *obj);
@@ -317,9 +353,47 @@ void fn_1_DE9C(OMOBJ *obj);
 void fn_1_E0C0(OMOBJ *obj);
 void fn_1_E474(OMOBJ *obj);
 void fn_1_E648(OMOBJ *obj);
+void fn_1_E968(HUMC_RESPONSE *resp);
+void fn_1_E9C4(M669_SOLO *work, s16 motNo, float shift, u32 attr);
 void fn_1_EA4C(OMOBJ *obj);
+void fn_1_EC3C(OMOBJ *obj);
+void fn_1_EE80(OMOBJ *obj);
+void fn_1_EF10(OMOBJ *obj);
+void fn_1_EFB0(OMOBJ *obj);
+void fn_1_FAFC(OMOBJ *obj);
+void fn_1_1097C(OMOBJ *obj);
+void fn_1_10A74(OMOBJ *obj);
+void fn_1_10AB8(OMOBJ *obj);
 void fn_1_10C24(OMOBJ *obj);
-void fn_1_13BA0(M669_PLAYER *player);
+void fn_1_10D48(OMOBJ *obj);
+void fn_1_10DE8(OMOBJ *obj);
+void fn_1_10E64(M669_MARK *work, s16 motNo, float shift, u32 attr);
+float fn_1_10EE4(M669_MARK *work, float rotY, float div);
+void fn_1_11134(OMOBJ *obj);
+void fn_1_11368(OMOBJ *obj);
+void fn_1_113EC(OMOBJ *obj);
+void fn_1_116C0(OMOBJ *obj);
+void fn_1_1173C(OMOBJ *obj);
+void fn_1_117D0(OMOBJ *obj);
+void fn_1_11C04(OMOBJ *obj);
+void fn_1_11C64(OMOBJ *obj);
+void fn_1_11D04(OMOBJ *obj);
+void fn_1_12138(OMOBJ *obj);
+void fn_1_12198(OMOBJ *obj);
+void fn_1_12238(OMOBJ *obj);
+void fn_1_1268C(OMOBJ *obj);
+void fn_1_126EC(OMOBJ *obj);
+void fn_1_127A0(OMOBJ *obj);
+void fn_1_12B8C(OMOBJ *obj);
+void fn_1_12C58(OMOBJ *obj);
+void fn_1_12CA8(OMOBJ *obj);
+void fn_1_12FD0(OMOBJ *obj);
+void fn_1_130C8(OMOBJ *obj);
+void fn_1_1316C(OMOBJ *obj);
+void fn_1_133B0(OMOBJ *obj);
+void fn_1_137A0(OMOBJ *obj);
+void fn_1_1384C(M669_PLAYER *work, float rotY, float rate, float speed);
+BOOL fn_1_13BA0(M669_PLAYER *work);
 
 extern OMOBJMAN *lbl_1_bss_0;
 

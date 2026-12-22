@@ -5,8 +5,6 @@
 
 #include "datadir_enum.h"
 
-/* @@HEAD@@ */
-
 #ifndef M_PI
 #define M_PI 3.141592653589793
 #endif
@@ -15,6 +13,9 @@ double cos(double x);
 double sin(double x);
 double atan2(double y, double x);
 int rand8(void);
+/* No header declares these two */
+void HuMCListenerCreate(HUMC_CONTEXTID ctxId, HUMC_CONTEXT_CALLBACK cb, u8 padNo);
+void HuMCListenerKill(void);
 
 #pragma cplusplus on
 extern inline float sqrtf(float x)
@@ -202,7 +203,6 @@ HuVecF lbl_1_data_15C = { 0.0f, 264.77008f, 121.68128f };
 
 s16 lbl_1_data_168 = -1; /* winning group */
 
-/* @@PART1@@ */
 M669_BALLMAN *fn_1_4F88(void)
 {
     return lbl_1_bss_CC;
@@ -1663,6 +1663,1451 @@ void fn_1_BD8C(OMOBJ *obj)
     fn_1_248(obj, fn_1_C040);
 }
 
-/* @@PART2@@ */
-/* lbl_1_data_17E (s16, -1) follows fn_1_50D8's string in .data: define it here, with its first user */
-/* @@END@@ */
+/* Rests until the time is up */
+void fn_1_C040(OMOBJ *obj)
+{
+    M669_BALL *work = obj->data;
+
+    fn_1_8A70(work);
+    M669_BALL_ORDER_CHECK(obj, work)
+    work->timer++;
+    if (work->timer >= work->maxTime) {
+        fn_1_248(obj, fn_1_AAAC);
+        return;
+    }
+}
+
+/* Starts a walk */
+void fn_1_C2A8(OMOBJ *obj)
+{
+    M669_BALL *work = obj->data;
+
+    fn_1_8A70(work);
+    M669_BALL_ORDER_CHECK(obj, work)
+    fn_1_8ED8(work, 2);
+    work->maxTime = 60.0f * (2.0f * frandf());
+    work->timer = 0;
+    work->speed = 2.0f + 3.0f * frandf();
+    Hu3DMotionSpeedSet(work->mdlId, work->speed / 3.0f);
+    fn_1_248(obj, fn_1_C59C);
+}
+
+/* Walks */
+void fn_1_C59C(OMOBJ *obj)
+{
+    M669_BALL *work = obj->data;
+
+    fn_1_8A70(work);
+    M669_BALL_ORDER_CHECK(obj, work)
+    work->walkVel.x += work->speed * sin(work->rotY);
+    work->walkVel.z += work->speed * cos(work->rotY);
+    work->timer++;
+    if (work->timer >= work->maxTime) {
+        fn_1_248(obj, fn_1_AAAC);
+        return;
+    }
+}
+
+/* Picks a direction: inwards while the timer is over 1320, outwards after */
+void fn_1_C844(OMOBJ *obj)
+{
+    M669_BALL *work = obj->data;
+    HuVecF center = { 0.0f, 0.0f, 0.0f };
+    HuVecF dir;
+
+    fn_1_8A70(work);
+    M669_BALL_ORDER_CHECK(obj, work)
+    fn_1_8ED8(work, 0);
+    if (MgSeqTimerValueGet() > 1320U) {
+        fn_1_51C(&dir, &center, &work->pos);
+    } else {
+        fn_1_51C(&dir, &work->pos, &center);
+    }
+    fn_1_554(&dir, &dir);
+    work->goalRotY = atan2f(dir.x, dir.z) + M_PI * (frandf() - 0.5f);
+    Hu3DMotionSpeedSet(work->mdlId, 1.0f);
+    fn_1_248(obj, fn_1_CBB4);
+}
+
+/* Turns to it */
+void fn_1_CBB4(OMOBJ *obj)
+{
+    M669_BALL *work = obj->data;
+    float left;
+
+    fn_1_8A70(work);
+    M669_BALL_ORDER_CHECK(obj, work)
+    left = fn_1_8F3C(work, work->goalRotY, 20.0f);
+    if (left <= 0.1f) {
+        fn_1_248(obj, fn_1_AAAC);
+        return;
+    }
+}
+
+/* The same without the order, for a ball that is following one */
+#define M669_BALL_STATE_CHECK(obj, ball) \
+    if ((ball)->state == M669_BALL_OUT) { \
+        fn_1_248((obj), fn_1_B1C0); \
+        return; \
+    } \
+    if ((ball)->state == M669_BALL_HIT) { \
+        fn_1_248((obj), fn_1_AD6C); \
+        return; \
+    } \
+    if (MgSeqModeGet() == 8) { \
+        fn_1_248((obj), fn_1_E648); \
+        return; \
+    }
+
+/* Order 5: gathers in the middle */
+void fn_1_D010(OMOBJ *obj)
+{
+    M669_BALL *work = obj->data;
+    HuVecF center = { 0.0f, 0.0f, 0.0f };
+    HuVecF dir;
+
+    fn_1_8A70(work);
+    M669_BALL_STATE_CHECK(obj, work)
+    fn_1_8ED8(work, 2);
+    fn_1_51C(&dir, &center, &work->pos);
+    fn_1_554(&dir, &dir);
+    work->goalRotY = atan2f(dir.x, dir.z) + M_PI * (frandf() - 0.5f);
+    work->maxTime = 60;
+    work->timer = 0;
+    work->speed = 2.0f * (2.0f + 4.0f * frandf());
+    Hu3DMotionSpeedSet(work->mdlId, work->speed / 3.0f);
+    fn_1_248(obj, fn_1_D2EC);
+}
+
+/* Walks to the middle, away from the closest player */
+void fn_1_D2EC(OMOBJ *obj)
+{
+    M669_BALL *work = obj->data;
+    HuVecF dir = { 0.0f, 0.0f, 0.0f };
+
+    fn_1_8A70(work);
+    M669_BALL_STATE_CHECK(obj, work)
+    {
+        HuVecF center = { 0.0f, 0.0f, 0.0f };
+        HuVecF centerDir;
+        HuVecF nearDir;
+        HuVecF nearPos;
+        float min = 3.4028235e38f;
+        s32 i;
+
+        for (i = 0; i < M669_GROUP_MAX; i++) {
+            M669_PLAYER *player = fn_1_4FC0(i);
+            HuVecF diff;
+            HuVecF pos;
+            float len;
+
+            MgActorPosGet(player->player->actor, &pos);
+            fn_1_51C(&diff, &work->pos, &pos);
+            len = fn_1_44C(&diff);
+            if (len < min) {
+                min = len;
+                nearDir = diff;
+                nearPos = pos;
+            }
+        }
+        fn_1_554(&nearDir, &nearDir);
+        fn_1_51C(&centerDir, &center, &nearPos);
+        fn_1_554(&centerDir, &centerDir);
+        fn_1_4E4(&dir, &centerDir, &nearDir);
+        fn_1_554(&dir, &dir);
+        fn_1_8F3C(work, atan2f(dir.x, dir.z), 20.0f);
+    }
+    work->walkVel.x += work->speed * sin(work->rotY);
+    work->walkVel.z += work->speed * cos(work->rotY);
+    work->timer++;
+    if (work->timer >= work->maxTime) {
+        fn_1_248(obj, fn_1_AAAC);
+        return;
+    }
+}
+
+/* Orders 0 to 3: walks one way */
+void fn_1_D830(OMOBJ *obj)
+{
+    M669_BALL *work = obj->data;
+
+    fn_1_8A70(work);
+    M669_BALL_STATE_CHECK(obj, work)
+    fn_1_8ED8(work, 2);
+    work->maxTime = 60;
+    work->timer = 0;
+    work->speed = 2.0f * (2.0f + 4.0f * frandf());
+    work->goalRotY = 3.1415927f;
+    Hu3DMotionSpeedSet(work->mdlId, work->speed / 3.0f);
+    fn_1_248(obj, fn_1_E0C0);
+}
+
+void fn_1_DA54(OMOBJ *obj)
+{
+    M669_BALL *work = obj->data;
+
+    fn_1_8A70(work);
+    M669_BALL_STATE_CHECK(obj, work)
+    fn_1_8ED8(work, 2);
+    work->maxTime = 60;
+    work->timer = 0;
+    work->speed = 2.0f * (2.0f + 4.0f * frandf());
+    work->goalRotY = 0.0f;
+    Hu3DMotionSpeedSet(work->mdlId, work->speed / 3.0f);
+    fn_1_248(obj, fn_1_E0C0);
+}
+
+void fn_1_DC78(OMOBJ *obj)
+{
+    M669_BALL *work = obj->data;
+
+    fn_1_8A70(work);
+    M669_BALL_STATE_CHECK(obj, work)
+    fn_1_8ED8(work, 2);
+    work->maxTime = 60;
+    work->timer = 0;
+    work->speed = 2.0f * (2.0f + 4.0f * frandf());
+    work->goalRotY = -1.5707964f;
+    Hu3DMotionSpeedSet(work->mdlId, work->speed / 3.0f);
+    fn_1_248(obj, fn_1_E0C0);
+}
+
+void fn_1_DE9C(OMOBJ *obj)
+{
+    M669_BALL *work = obj->data;
+
+    fn_1_8A70(work);
+    M669_BALL_STATE_CHECK(obj, work)
+    fn_1_8ED8(work, 2);
+    work->maxTime = 60;
+    work->timer = 0;
+    work->speed = 2.0f * (2.0f + 4.0f * frandf());
+    work->goalRotY = 1.5707964f;
+    Hu3DMotionSpeedSet(work->mdlId, work->speed / 3.0f);
+    fn_1_248(obj, fn_1_E0C0);
+}
+
+/* Walks the ordered way */
+void fn_1_E0C0(OMOBJ *obj)
+{
+    M669_BALL *work = obj->data;
+
+    fn_1_8A70(work);
+    M669_BALL_STATE_CHECK(obj, work)
+    fn_1_8F3C(work, work->goalRotY, 10.0f);
+    work->walkVel.x += work->speed * sin(work->rotY);
+    work->walkVel.z += work->speed * cos(work->rotY);
+    work->timer++;
+    if (work->timer >= work->maxTime) {
+        fn_1_248(obj, fn_1_AAAC);
+        return;
+    }
+}
+
+/* Order 4: stops */
+void fn_1_E474(OMOBJ *obj)
+{
+    M669_BALL *work = obj->data;
+
+    fn_1_8A70(work);
+    M669_BALL_STATE_CHECK(obj, work)
+    fn_1_8ED8(work, 1);
+    work->maxTime = 60;
+    work->timer = 0;
+    Hu3DMotionSpeedSet(work->mdlId, 1.0f);
+    fn_1_248(obj, fn_1_C040);
+}
+
+/* The end: turns to the front */
+void fn_1_E648(OMOBJ *obj)
+{
+    M669_BALL *work = obj->data;
+
+    fn_1_8A70(work);
+    fn_1_8ED8(work, 0);
+    Hu3DMotionSpeedSet(work->mdlId, 1.0f);
+    fn_1_8F3C(work, 0.0f, 30.0f);
+}
+
+u16 lbl_1_data_17E = 0xFFFF; /* the word heard, 0xFFFF none */
+
+/* The microphone's answer */
+void fn_1_E968(HUMC_RESPONSE *resp)
+{
+    if (resp->result != 0 || resp->nbrWords == 0) {
+        return;
+    }
+    if (resp->conf < 3000) {
+        lbl_1_data_17E = 0xFFFF;
+        return;
+    }
+    lbl_1_data_17E = *resp->itemP;
+}
+
+void fn_1_E9C4(M669_SOLO *work, s16 motNo, float shift, u32 attr)
+{
+    if (work->motNo != motNo) {
+        work->motNo = motNo;
+        CharMotionShiftSet(work->charNo, work->player->omObj->mtnId[work->motNo], 0.0f, shift, attr);
+    }
+}
+
+/* The single player */
+void fn_1_EA4C(OMOBJ *obj)
+{
+    M669_SOLO *work = obj->data;
+
+    work->charNo = GwPlayerConf[work->no].charNo;
+    {
+        MGACTOR_PARAM param = { 0 };
+
+        param.height = 150.0f;
+        param.radius = 40.0f;
+        param.param = work->no;
+        param.type = 0;
+        param.attr = 0;
+        param.correctHookParam = 0;
+        param.narrowHook = NULL;
+        param.correctHook = NULL;
+        work->player = MgPlayerCreate(work->no, &param, 2, HU3D_CAM0,
+            MGPLAYER_ACTFLAG_WALK | MGPLAYER_ACTFLAG_PUNCH | MGPLAYER_ACTFLAG_STUN, lbl_1_data_80);
+    }
+    MgActorGravitySet(work->player->actor, 0.0f);
+    MgPlayerComStkOn(work->player);
+    MgPlayerVibrateCreate(work->player);
+    MgActorColAttrSet(work->player->actor, 6);
+    {
+        HuVecF pos = { 0.0f, 300.0f, -680.0f };
+
+        MgActorPosSetRaw(work->player->actor, &pos);
+    }
+    work->cmdNo = -1;
+    work->motNo = -1;
+    fn_1_E9C4(work, 0, 0.0f, HU3D_MOTATTR_LOOP);
+    work->timer = 0;
+    fn_1_248(obj, fn_1_EC3C);
+}
+
+void fn_1_EC3C(OMOBJ *obj)
+{
+    M669_SOLO *work = obj->data;
+
+    work->timer++;
+    if (work->timer == 20) {
+        fn_1_E9C4(work, 12, 4.0f, 0);
+        fn_1_88A0();
+        fn_1_248(obj, fn_1_EE80);
+        return;
+    }
+}
+
+void fn_1_EE80(OMOBJ *obj)
+{
+    M669_SOLO *work = obj->data;
+
+    if (MgSeqModeGet() == 5) {
+        HuMCListenerCreate(lbl_1_bss_8, fn_1_E968, GwPlayerConf[work->no].padNo);
+        work->motNo = -1;
+        fn_1_248(obj, fn_1_EF10);
+        return;
+    }
+}
+
+void fn_1_EF10(OMOBJ *obj)
+{
+    M669_SOLO *work = obj->data;
+
+    if (MgSeqModeGet() == 6) {
+        MgPlayerComStkOn(work->player);
+        fn_1_248(obj, fn_1_10A74);
+        return;
+    }
+    if (GwPlayerConf[work->no].type != 0) {
+        fn_1_248(obj, fn_1_FAFC);
+        return;
+    }
+    fn_1_248(obj, fn_1_EFB0);
+}
+
+/* A person gives the orders */
+void fn_1_EFB0(OMOBJ *obj)
+{
+    M669_SOLO *work = obj->data;
+
+    if (MgSeqModeGet() == 6) {
+        MgPlayerComStkOn(work->player);
+        fn_1_248(obj, fn_1_10A74);
+        return;
+    }
+    if (lbl_1_data_17E == 0) {
+        work->cmdNo = 0;
+        fn_1_E9C4(work, 13, 4.0f, 0);
+        fn_1_88A0();
+    } else if (lbl_1_data_17E == 1) {
+        work->cmdNo = 1;
+        fn_1_E9C4(work, 13, 4.0f, 0);
+        fn_1_88A0();
+    } else if (lbl_1_data_17E == 2) {
+        work->cmdNo = 3;
+        fn_1_E9C4(work, 13, 4.0f, 0);
+        fn_1_88A0();
+    } else if (lbl_1_data_17E == 3) {
+        work->cmdNo = 2;
+        fn_1_E9C4(work, 13, 4.0f, 0);
+        fn_1_88A0();
+    } else if (lbl_1_data_17E == 4) {
+        work->cmdNo = 5;
+        fn_1_E9C4(work, 13, 4.0f, 0);
+        fn_1_88A0();
+    } else if (lbl_1_data_17E == 5) {
+        work->cmdNo = 6;
+        fn_1_E9C4(work, 13, 4.0f, 0);
+    }
+    if (work->cmdNo != -1) {
+        lbl_1_data_17E = 0xFFFF;
+        work->timer = 60;
+        fn_1_248(obj, fn_1_1097C);
+        return;
+    }
+}
+
+/* The computer gives the orders */
+void fn_1_FAFC(OMOBJ *obj)
+{
+    M669_SOLO *work = obj->data;
+    float rate[4] = { 0.125f, 0.32f, 0.7f, 2.8f };
+    s16 comDif = (s32)GwPlayerConf[work->no].comDif;
+
+    if (MgSeqModeGet() == 6) {
+        MgPlayerComStkOn(work->player);
+        fn_1_248(obj, fn_1_10A74);
+        return;
+    }
+    if (60.0f * frandf() <= rate[comDif]) {
+        M669_SPHERE playerSphere[M669_GROUP_MAX];
+        M669_SPHERE sphere;
+        s32 i;
+
+        sphere.pos = fn_1_4F88()->center;
+        sphere.radius = 300.0f;
+        for (i = 0; i < M669_GROUP_MAX; i++) {
+            MgActorPosGet(fn_1_4FC0(i)->player->actor, &playerSphere[i].pos);
+            playerSphere[i].radius = 100.0f;
+        }
+        if (fn_1_4FB0()->punchNum > 0 && fn_1_4FB0()->punchNum % 10 == 0) {
+            work->cmdNo = 6;
+            fn_1_E9C4(work, 13, 4.0f, 0);
+        } else if (fn_1_4F88()->rangeNum[0] + fn_1_4F88()->rangeNum[1] <= 10
+            && (fn_1_2C24(&sphere, &playerSphere[0]) <= 0.0f || fn_1_2C24(&sphere, &playerSphere[1]) <= 0.0f
+                || fn_1_2C24(&sphere, &playerSphere[2]) <= 0.0f)) {
+            work->cmdNo = 5;
+            fn_1_E9C4(work, 13, 4.0f, 0);
+            fn_1_88A0();
+        } else {
+            s16 maxX = fn_1_4F88()->sideZNum[0] > fn_1_4F88()->sideZNum[1] ? fn_1_4F88()->sideZNum[0] : fn_1_4F88()->sideZNum[1];
+            s16 maxZ = fn_1_4F88()->sideXNum[0] > fn_1_4F88()->sideXNum[1] ? fn_1_4F88()->sideXNum[0] : fn_1_4F88()->sideXNum[1];
+
+            if (maxX > maxZ) {
+                if (fn_1_4F88()->sideZNum[0] > fn_1_4F88()->sideZNum[1]) {
+                    work->cmdNo = 1;
+                    fn_1_E9C4(work, 13, 4.0f, 0);
+                    fn_1_88A0();
+                } else {
+                    work->cmdNo = 0;
+                    fn_1_E9C4(work, 13, 4.0f, 0);
+                    fn_1_88A0();
+                }
+            } else {
+                if (fn_1_4F88()->sideXNum[0] > fn_1_4F88()->sideXNum[1]) {
+                    work->cmdNo = 3;
+                    fn_1_E9C4(work, 13, 4.0f, 0);
+                    fn_1_88A0();
+                } else {
+                    work->cmdNo = 2;
+                    fn_1_E9C4(work, 13, 4.0f, 0);
+                    fn_1_88A0();
+                }
+            }
+        }
+    }
+    if (work->cmdNo != -1) {
+        work->timer = 60;
+        fn_1_248(obj, fn_1_1097C);
+        return;
+    }
+}
+
+void fn_1_1097C(OMOBJ *obj)
+{
+    M669_SOLO *work = obj->data;
+
+    if (MgSeqModeGet() == 6) {
+        MgPlayerComStkOn(work->player);
+        fn_1_248(obj, fn_1_10A74);
+        return;
+    }
+    work->timer--;
+    if (work->timer <= 0) {
+        fn_1_E9C4(work, 0, 10.0f, HU3D_MOTATTR_LOOP);
+        work->cmdNo = -1;
+        lbl_1_data_17E = 0xFFFF;
+        fn_1_248(obj, fn_1_EF10);
+        return;
+    }
+}
+
+void fn_1_10A74(OMOBJ *obj)
+{
+    M669_SOLO *work = obj->data;
+
+    HuMCListenerKill();
+    fn_1_248(obj, fn_1_10AB8);
+}
+
+void fn_1_10AB8(OMOBJ *obj)
+{
+    M669_SOLO *work = obj->data;
+
+    work->cmdNo = -1;
+    fn_1_E9C4(work, 0, 4.0f, HU3D_MOTATTR_LOOP);
+    if (MgSeqModeGet() == 8) {
+        if (lbl_1_data_168 == work->grpNo) {
+            fn_1_E9C4(work, 14, 4.0f, 0);
+        } else {
+            fn_1_E9C4(work, 15, 4.0f, 0);
+        }
+        fn_1_248(obj, NULL);
+        return;
+    }
+}
+
+/* The shooters: a random order */
+void fn_1_10C24(OMOBJ *obj)
+{
+    M669_MARKMAN *work = obj->data;
+    s32 i;
+
+    for (i = 0; i < M669_GROUP_MAX; i++) {
+        lbl_1_bss_1C[i] = fn_1_1A8(10, sizeof(M669_MARK), fn_1_11134);
+        lbl_1_bss_1C[i]->no = i;
+    }
+    for (i = 0; i < M669_GROUP_MAX; i++) {
+        work->order[i] = i;
+    }
+    for (i = 0; i < M669_GROUP_MAX; i++) {
+        s8 no = rand8() % 3;
+        s16 temp = work->order[i];
+
+        work->order[i] = work->order[no];
+        work->order[no] = temp;
+    }
+    work->no = 0;
+    fn_1_248(obj, fn_1_10D48);
+}
+
+/* Order 6: the next shooter attacks */
+void fn_1_10D48(OMOBJ *obj)
+{
+    M669_MARKMAN *work = obj->data;
+
+    if (fn_1_4FD8()->cmdNo == 6) {
+        fn_1_4FE8(work->order[work->no])->attackF = 1;
+        work->no++;
+        work->timer = 60;
+        fn_1_248(obj, fn_1_10DE8);
+        return;
+    }
+}
+
+void fn_1_10DE8(OMOBJ *obj)
+{
+    M669_MARKMAN *work = obj->data;
+
+    work->timer--;
+    if (work->timer <= 0) {
+        if (work->no == M669_GROUP_MAX) {
+            fn_1_248(obj, NULL);
+            return;
+        }
+        fn_1_248(obj, fn_1_10D48);
+        return;
+    }
+}
+
+void fn_1_10E64(M669_MARK *work, s16 motNo, float shift, u32 attr)
+{
+    if (work->motNo != motNo) {
+        work->motNo = motNo;
+        Hu3DMotionShiftSet(work->mdlId, work->motId[work->motNo], 0.0f, shift, attr);
+    }
+}
+
+/* Turns a shooter towards an angle, returns the step */
+float fn_1_10EE4(M669_MARK *work, float rotY, float div)
+{
+    HuVecF rot;
+    HuVecF goalDir;
+    HuVecF dir;
+    float oldRotY;
+    float newRotY;
+    float angle;
+    float cross;
+
+    Hu3DModelRotGet(work->mdlId, &rot);
+    oldRotY = M_PI * (rot.y / 180.0f);
+    fn_1_31C(&goalDir, sin(rotY), 0.0f, cos(rotY));
+    fn_1_31C(&dir, sin(oldRotY), 0.0f, cos(oldRotY));
+    angle = fn_1_298(fn_1_47C(&goalDir, &dir));
+    cross = goalDir.x * dir.z - goalDir.z * dir.x;
+    newRotY = oldRotY;
+    if (cross >= 0.0f) {
+        newRotY += angle / div;
+    } else if (cross < 0.0f) {
+        newRotY -= angle / div;
+    }
+    while (newRotY > 2.0 * M_PI) {
+        newRotY -= 2.0 * M_PI;
+    }
+    while (newRotY < -2.0 * M_PI) {
+        newRotY += 2.0 * M_PI;
+    }
+    rot.y = 180.0f * newRotY / M_PI;
+    Hu3DModelRotSetV(work->mdlId, &rot);
+    return fabsf(newRotY - oldRotY);
+}
+
+/* Turns a shooter towards a direction, returns the step */
+static inline float M669MarkDirTurn(M669_MARK *work, HuVecF *goal, float div)
+{
+    HuVecF rot;
+    HuVecF goalDir;
+    HuVecF dir;
+    float diff;
+    float z = goal->z;
+    float x = goal->x;
+    float angle;
+    float cross;
+    float rotY = atan2(x, z);
+    float oldRotY;
+    float newRotY;
+
+    Hu3DModelRotGet(work->mdlId, &rot);
+    oldRotY = M_PI * (rot.y / 180.0f);
+    fn_1_31C(&goalDir, sin(rotY), 0.0f, cos(rotY));
+    fn_1_31C(&dir, sin(oldRotY), 0.0f, cos(oldRotY));
+    angle = fn_1_298(fn_1_47C(&goalDir, &dir));
+    cross = goalDir.x * dir.z - goalDir.z * dir.x;
+    newRotY = oldRotY;
+    if (cross >= 0.0f) {
+        newRotY += angle / div;
+    } else if (cross < 0.0f) {
+        newRotY -= angle / div;
+    }
+    while (newRotY > 2.0 * M_PI) {
+        newRotY -= 2.0 * M_PI;
+    }
+    while (newRotY < -2.0 * M_PI) {
+        newRotY += 2.0 * M_PI;
+    }
+    rot.y = 180.0f * newRotY / M_PI;
+    Hu3DModelRotSetV(work->mdlId, &rot);
+    diff = fabsf(newRotY - oldRotY);
+    return diff;
+}
+
+/* A shooter */
+void fn_1_11134(OMOBJ *obj)
+{
+    M669_MARK *work = obj->data;
+    s32 i;
+
+    work->attackF = 0;
+    work->mdlId = Hu3DModelCreateData(DATANUM(DATA_m669, 0x00));
+    for (i = 0; i < 6; i++) {
+        work->motId[i] = Hu3DJointMotionData(work->mdlId, lbl_1_data_68[i]);
+    }
+    work->motNo = 0;
+    Hu3DMotionSet(work->mdlId, work->motId[work->motNo]);
+    Hu3DModelAttrSet(work->mdlId, HU3D_MOTATTR_LOOP);
+    work->pos = lbl_1_data_CC[work->no];
+    Hu3DModelPosSetV(work->mdlId, &work->pos);
+    {
+        HuVecF center = { 0.0f, 0.0f, 0.0f };
+        HuVecF dir;
+
+        fn_1_51C(&dir, &center, &lbl_1_data_CC[work->no]);
+        Hu3DModelRotSet(work->mdlId, 0.0f, 180.0f * atan2f(dir.x, dir.z) / M_PI, 0.0f);
+    }
+    if (work->no == 0) {
+        Hu3DModelShadowSet(work->mdlId);
+    }
+    work->shot = fn_1_1A8(10, sizeof(M669_SHOT), fn_1_130C8);
+    work->shot->mark = work;
+    fn_1_248(obj, fn_1_11368);
+}
+
+void fn_1_11368(OMOBJ *obj)
+{
+    M669_MARK *work = obj->data;
+
+    if (MgSeqModeGet() == 6) {
+        fn_1_248(obj, fn_1_12C58);
+        return;
+    }
+    if (work->attackF == 1 && work->shot->state == 0) {
+        fn_1_248(obj, fn_1_113EC);
+        return;
+    }
+}
+
+/* Shoots at the closest player */
+void fn_1_113EC(OMOBJ *obj)
+{
+    M669_MARK *work = obj->data;
+    HuVecF nearPos;
+    float min = 3.4028235e38f;
+    s32 i;
+
+    for (i = 0; i < M669_GROUP_MAX; i++) {
+        M669_PLAYER *player = fn_1_4FC0(i);
+
+        if (player->stunF != 1) {
+            HuVecF pos;
+            HuVecF diff;
+            float len;
+
+            MgActorPosGet(player->player->actor, &pos);
+            fn_1_51C(&diff, &pos, &work->pos);
+            len = fn_1_44C(&diff);
+            if (len < min) {
+                min = len;
+                nearPos = pos;
+            }
+        }
+    }
+    {
+        HuVecF dir;
+
+        fn_1_51C(&dir, &nearPos, &work->pos);
+        Hu3DModelRotSet(work->mdlId, 0.0f, 180.0f * atan2f(dir.x, dir.z) / M_PI, 0.0f);
+    }
+    fn_1_10E64(work, 5, 4.0f, 0);
+    work->timer = 0;
+    {
+        HuVecF scr;
+        float pan;
+
+        Hu3D3Dto2D(&work->pos, HU3D_CAM0, &scr);
+        pan = 64.0f * (scr.x / 576.0f);
+        pan = pan < 0.0f ? 0.0f : (pan > 64.0f ? 64.0f : pan);
+        pan += 32.0f;
+        HuAudFXPlayPan(2192, pan);
+    }
+    fn_1_248(obj, fn_1_116C0);
+}
+
+void fn_1_116C0(OMOBJ *obj)
+{
+    M669_MARK *work = obj->data;
+
+    work->timer++;
+    if (work->timer == 10) {
+        work->shot->state = 1;
+        return;
+    }
+    if (work->timer >= 120) {
+        fn_1_248(obj, fn_1_1173C);
+        return;
+    }
+}
+
+void fn_1_1173C(OMOBJ *obj)
+{
+    M669_MARK *work = obj->data;
+
+    if (work->no == 0) {
+        fn_1_248(obj, fn_1_12238);
+        return;
+    }
+    if (work->no == 1) {
+        fn_1_248(obj, fn_1_117D0);
+        return;
+    }
+    if (work->no == 2) {
+        fn_1_248(obj, fn_1_11D04);
+        return;
+    }
+}
+
+void fn_1_117D0(OMOBJ *obj)
+{
+    M669_MARK *work = obj->data;
+    HuVecF center = { 0.0f, 0.0f, 0.0f };
+    HuVecF dir;
+
+    fn_1_10E64(work, 1, 4.0f, HU3D_MOTATTR_LOOP);
+    fn_1_51C(&dir, &work->pos, &center);
+    dir.y = 0.0f;
+    fn_1_554(&dir, &dir);
+    if (M669MarkDirTurn(work, &dir, 20.0f) < 0.01f) {
+        fn_1_734(&dir, &dir, 5.0f);
+        fn_1_31C(&work->move, dir.x, 20.0f, dir.z);
+        work->timer = 0;
+        fn_1_10E64(work, 4, 4.0f, 0);
+        fn_1_248(obj, fn_1_11C04);
+        return;
+    }
+}
+
+void fn_1_11C04(OMOBJ *obj)
+{
+    M669_MARK *work = obj->data;
+
+    work->timer++;
+    if (work->timer > 15) {
+        fn_1_248(obj, fn_1_11C64);
+        return;
+    }
+}
+
+void fn_1_11C64(OMOBJ *obj)
+{
+    M669_MARK *work = obj->data;
+
+    fn_1_4E4(&work->pos, &work->pos, &work->move);
+    work->move.y -= 0.3f;
+    Hu3DModelPosSetV(work->mdlId, &work->pos);
+    if (work->move.y <= 0.0f) {
+        Hu3DModelAttrSet(work->mdlId, HU3D_ATTR_DISPOFF);
+        fn_1_248(obj, NULL);
+        return;
+    }
+}
+
+void fn_1_11D04(OMOBJ *obj)
+{
+    M669_MARK *work = obj->data;
+    HuVecF center = { 0.0f, 0.0f, 0.0f };
+    HuVecF dir;
+
+    fn_1_10E64(work, 1, 4.0f, HU3D_MOTATTR_LOOP);
+    fn_1_51C(&dir, &work->pos, &center);
+    dir.y = 0.0f;
+    fn_1_554(&dir, &dir);
+    if (M669MarkDirTurn(work, &dir, 20.0f) < 0.01f) {
+        fn_1_734(&dir, &dir, 10.0f);
+        fn_1_31C(&work->move, dir.x, 10.0f, dir.z);
+        work->timer = 0;
+        fn_1_10E64(work, 4, 4.0f, 0);
+        fn_1_248(obj, fn_1_12138);
+        return;
+    }
+}
+
+void fn_1_12138(OMOBJ *obj)
+{
+    M669_MARK *work = obj->data;
+
+    work->timer++;
+    if (work->timer > 15) {
+        fn_1_248(obj, fn_1_12198);
+        return;
+    }
+}
+
+void fn_1_12198(OMOBJ *obj)
+{
+    M669_MARK *work = obj->data;
+
+    fn_1_4E4(&work->pos, &work->pos, &work->move);
+    work->move.y -= 0.3f;
+    Hu3DModelPosSetV(work->mdlId, &work->pos);
+    if (work->move.y <= 0.0f) {
+        Hu3DModelAttrSet(work->mdlId, HU3D_ATTR_DISPOFF);
+        fn_1_248(obj, NULL);
+        return;
+    }
+}
+
+void fn_1_12238(OMOBJ *obj)
+{
+    M669_MARK *work = obj->data;
+    HuVecF center = { 0.0f, 0.0f, 0.0f };
+    HuVecF up = { 0.0f, 1.0f, 0.0f };
+    HuVecF diff;
+    HuVecF dir;
+
+    fn_1_10E64(work, 1, 4.0f, HU3D_MOTATTR_LOOP);
+    fn_1_51C(&diff, &center, &work->pos);
+    fn_1_4AC(&dir, &diff, &up);
+    if (M669MarkDirTurn(work, &dir, 20.0f) < 0.01f) {
+        fn_1_554(&dir, &dir);
+        fn_1_734(&dir, &dir, 4.0f);
+        fn_1_31C(&work->move, dir.x, 3.0f, dir.z);
+        work->timer = 0;
+        fn_1_10E64(work, 4, 4.0f, 0);
+        fn_1_248(obj, fn_1_1268C);
+        return;
+    }
+}
+
+void fn_1_1268C(OMOBJ *obj)
+{
+    M669_MARK *work = obj->data;
+
+    work->timer++;
+    if (work->timer > 15) {
+        fn_1_248(obj, fn_1_126EC);
+        return;
+    }
+}
+
+void fn_1_126EC(OMOBJ *obj)
+{
+    M669_MARK *work = obj->data;
+
+    fn_1_4E4(&work->pos, &work->pos, &work->move);
+    work->move.y -= 0.3f;
+    Hu3DModelPosSetV(work->mdlId, &work->pos);
+    if (work->pos.y <= 0.0f) {
+        work->pos.y = 0.0f;
+        Hu3DModelPosSetV(work->mdlId, &work->pos);
+        fn_1_248(obj, fn_1_127A0);
+        return;
+    }
+}
+
+void fn_1_127A0(OMOBJ *obj)
+{
+    M669_MARK *work = obj->data;
+    HuVecF center = { 0.0f, 0.0f, 0.0f };
+    HuVecF dir;
+
+    fn_1_10E64(work, 1, 4.0f, HU3D_MOTATTR_LOOP);
+    fn_1_51C(&dir, &work->pos, &center);
+    dir.y = 0.0f;
+    fn_1_554(&dir, &dir);
+    if (M669MarkDirTurn(work, &dir, 20.0f) < 0.01f) {
+        fn_1_734(&dir, &dir, 5.0f);
+        fn_1_31C(&work->move, dir.x, 0.0f, dir.z);
+        work->timer = 0;
+        fn_1_248(obj, fn_1_12B8C);
+        return;
+    }
+}
+
+void fn_1_12B8C(OMOBJ *obj)
+{
+    M669_MARK *work = obj->data;
+
+    fn_1_10E64(work, 1, 4.0f, HU3D_MOTATTR_LOOP);
+    fn_1_4E4(&work->pos, &work->pos, &work->move);
+    Hu3DModelPosSetV(work->mdlId, &work->pos);
+    if (work->timer++ > 120) {
+        Hu3DModelAttrSet(work->mdlId, HU3D_ATTR_DISPOFF);
+        fn_1_248(obj, NULL);
+        return;
+    }
+}
+
+void fn_1_12C58(OMOBJ *obj)
+{
+    M669_MARK *work = obj->data;
+
+    if (MgSeqModeGet() == 7) {
+        fn_1_248(obj, fn_1_12CA8);
+        return;
+    }
+}
+
+void fn_1_12CA8(OMOBJ *obj)
+{
+    M669_MARK *work = obj->data;
+    HuVecF rot;
+    HuVecF goalDir;
+    HuVecF dir;
+    float oldRotY;
+    float newRotY;
+    float angle;
+    float cross;
+
+    fn_1_10E64(work, 1, 4.0f, 0);
+    Hu3DModelRotGet(work->mdlId, &rot);
+    oldRotY = M_PI * (rot.y / 180.0f);
+    fn_1_31C(&goalDir, sin(0.0), 0.0f, cos(0.0));
+    fn_1_31C(&dir, sin(oldRotY), 0.0f, cos(oldRotY));
+    angle = fn_1_298(fn_1_47C(&goalDir, &dir));
+    cross = goalDir.x * dir.z - goalDir.z * dir.x;
+    newRotY = oldRotY;
+    if (cross >= 0.0f) {
+        newRotY += angle / 20.0f;
+    } else if (cross < 0.0f) {
+        newRotY -= angle / 20.0f;
+    }
+    while (newRotY > 2.0 * M_PI) {
+        newRotY -= 2.0 * M_PI;
+    }
+    while (newRotY < -2.0 * M_PI) {
+        newRotY += 2.0 * M_PI;
+    }
+    rot.y = 180.0f * newRotY / M_PI;
+    Hu3DModelRotSetV(work->mdlId, &rot);
+    if (fabsf(newRotY - oldRotY) <= 0.01f) {
+        fn_1_10E64(work, 0, 4.0f, 0);
+        fn_1_248(obj, fn_1_12FD0);
+        return;
+    }
+}
+
+void fn_1_12FD0(OMOBJ *obj)
+{
+    M669_MARK *work = obj->data;
+
+    if (MgSeqModeGet() == 8) {
+        if (lbl_1_data_168 == 0) {
+            fn_1_10E64(work, 2, 4.0f, 0);
+        } else {
+            fn_1_10E64(work, 3, 4.0f, 0);
+        }
+        fn_1_248(obj, NULL);
+        return;
+    }
+}
+
+/* A shooter's shot */
+void fn_1_130C8(OMOBJ *obj)
+{
+    M669_SHOT *work = obj->data;
+
+    work->state = 0;
+    work->pos = work->mark->pos;
+    work->mdlId = Hu3DModelCreateData(DATANUM(DATA_m669, 0x0D));
+    Hu3DModelPosSetV(work->mdlId, &work->pos);
+    Hu3DModelAttrSet(work->mdlId, HU3D_ATTR_DISPOFF);
+    Hu3DModelShadowSet(work->mdlId);
+    fn_1_248(obj, fn_1_1316C);
+}
+
+void fn_1_1316C(OMOBJ *obj)
+{
+    M669_SHOT *work = obj->data;
+
+    if (work->state == 1) {
+        HuVecF nearPos;
+        HuVecF dir;
+        float min = 3.4028235e38f;
+        float len;
+        s32 i;
+
+        for (i = 0; i < M669_GROUP_MAX; i++) {
+            M669_PLAYER *player = fn_1_4FC0(i);
+
+            if (player->stunF != 1) {
+                HuVecF pos;
+                HuVecF diff;
+                float dist;
+
+                MgActorPosGet(player->player->actor, &pos);
+                fn_1_51C(&diff, &pos, &work->mark->pos);
+                dist = fn_1_44C(&diff);
+                if (dist < min) {
+                    min = dist;
+                    nearPos = pos;
+                }
+            }
+        }
+        work->pos = work->oldPos = work->mark->pos;
+        work->goal = nearPos;
+        work->goal.y += 40.0f;
+        fn_1_51C(&dir, &work->goal, &work->mark->pos);
+        len = fn_1_554(&dir, &dir);
+        work->accel = dir;
+        fn_1_734(&work->accel, &work->accel, 40.0f);
+        fn_1_31C(&work->vel, 0.0f, 0.0f, 0.0f);
+        fn_1_31C(&work->move, 0.0f, 0.0f, 0.0f);
+        Hu3DModelAttrReset(work->mdlId, HU3D_ATTR_DISPOFF);
+        Hu3DModelPosSetV(work->mdlId, &work->pos);
+        work->hitF = 0;
+        work->insideF = 0;
+        fn_1_248(obj, fn_1_133B0);
+        return;
+    }
+}
+
+/* The shot flies */
+void fn_1_133B0(OMOBJ *obj)
+{
+    M669_SHOT *work = obj->data;
+    HuVecF gravity = { 0.0f, 0.0f, 0.0f };
+    HuVecF center = { 0.0f, 0.0f, 0.0f };
+
+    fn_1_4E4(&work->vel, &work->vel, &work->accel);
+    fn_1_4E4(&work->vel, &work->vel, &gravity);
+    work->move = work->vel;
+    work->accel.x = work->accel.y = work->accel.z = 0.0f;
+    if (work->hitF == 0) {
+        HuVecF zero = { 0.0f, 0.0f, 0.0f };
+        M669_SPHERE sphere;
+        float min = 1.0f;
+        M669_PLAYER *hitPlayer = NULL;
+        s32 i;
+
+        sphere.pos = work->pos;
+        sphere.radius = 30.0f;
+        for (i = 0; i < M669_GROUP_MAX; i++) {
+            M669_PLAYER *player = fn_1_4FC0(i);
+
+            if (player->stunF == 0) {
+                M669_SPHERE playerSphere;
+                HuVecF hitPos;
+                HuVecF pos;
+                float time;
+
+                MgActorPosGet(player->player->actor, &pos);
+                playerSphere.pos = pos;
+                playerSphere.radius = 40.0f;
+                if (fn_1_286C(&sphere, &work->move, &playerSphere, &zero, 1.0f, &time, &hitPos)) {
+                    if (time <= min) {
+                        min = time;
+                        hitPlayer = player;
+                    }
+                }
+            }
+        }
+        if (hitPlayer) {
+            hitPlayer->stunF = 1;
+            hitPlayer->vel = work->move;
+            fn_1_31C(&work->vel, 0.0f, work->vel.y, 0.0f);
+            fn_1_554(&work->move, &work->move);
+            fn_1_734(&work->move, &work->move, min);
+            work->hitF = 1;
+        }
+    }
+    work->oldPos = work->pos;
+    fn_1_4E4(&work->pos, &work->pos, &work->move);
+    if (work->insideF == 0) {
+        HuVecF diff;
+
+        fn_1_51C(&diff, &work->pos, &center);
+        if (fn_1_32C(&diff) < 770.0f) {
+            work->insideF = 1;
+        }
+    }
+    if (work->insideF != 0) {
+        HuVecF diff;
+        M669_SPHERE shotSphere;
+        M669_SPHERE stageSphere;
+        float len;
+
+        stageSphere.pos = center;
+        stageSphere.radius = 800.0f;
+        shotSphere.pos = work->pos;
+        shotSphere.radius = 30.0f;
+        fn_1_51C(&diff, &stageSphere.pos, &shotSphere.pos);
+        len = fn_1_554(&diff, &diff);
+        if (len > stageSphere.radius - shotSphere.radius) {
+            fn_1_734(&diff, &diff, len - (stageSphere.radius - shotSphere.radius));
+            fn_1_4E4(&work->pos, &work->pos, &diff);
+        }
+    }
+    Hu3DModelPosSetV(work->mdlId, &work->pos);
+    if (work->pos.y < 0.0f) {
+        work->pos.y = 0.0f;
+        Hu3DModelPosSetV(work->mdlId, &work->pos);
+        work->timer = 0;
+        fn_1_248(obj, fn_1_137A0);
+        return;
+    }
+}
+
+/* The shot blinks out */
+void fn_1_137A0(OMOBJ *obj)
+{
+    M669_SHOT *work = obj->data;
+
+    work->timer++;
+    if (work->timer > 30 && (work->timer & 1) != 0) {
+        Hu3DModelAttrSet(work->mdlId, HU3D_ATTR_DISPOFF);
+    } else {
+        Hu3DModelAttrReset(work->mdlId, HU3D_ATTR_DISPOFF);
+    }
+    if (work->timer >= 90) {
+        Hu3DModelAttrSet(work->mdlId, HU3D_ATTR_DISPOFF);
+        work->state = 0;
+        fn_1_248(obj, fn_1_1316C);
+        return;
+    }
+}
+
+/* Walks a computer player towards an angle, away from the other two */
+void fn_1_1384C(M669_PLAYER *work, float rotY, float rate, float speed)
+{
+    HuVecF goalDir;
+    HuVecF dir;
+    M669_SPHERE sphere;
+    float oldRotY;
+    float newRotY;
+    float angle;
+    float cross;
+    s32 i;
+
+    if (work->player->mode == MGPLAYER_MODE_PUNCH) {
+        return;
+    }
+    oldRotY = M_PI * (work->player->actor->rotY / 180.0f);
+    fn_1_31C(&goalDir, sin(rotY), 0.0f, cos(rotY));
+    MgActorPosGet(work->player->actor, &sphere.pos);
+    sphere.radius = 80.0f;
+    for (i = 0; i < M669_GROUP_MAX; i++) {
+        M669_PLAYER *player = fn_1_4FC0(i);
+
+        if (work != player) {
+            M669_SPHERE playerSphere;
+
+            MgActorPosGet(player->player->actor, &playerSphere.pos);
+            playerSphere.radius = 80.0f;
+            if (fn_1_2C24(&sphere, &playerSphere) <= 0.0f) {
+                HuVecF diff;
+
+                fn_1_51C(&diff, &sphere.pos, &playerSphere.pos);
+                fn_1_554(&diff, &diff);
+                fn_1_4E4(&goalDir, &goalDir, &diff);
+                fn_1_554(&goalDir, &goalDir);
+            }
+        }
+    }
+    fn_1_31C(&dir, sin(oldRotY), 0.0f, cos(oldRotY));
+    angle = fn_1_298(fn_1_47C(&goalDir, &dir));
+    cross = goalDir.x * dir.z - goalDir.z * dir.x;
+    newRotY = oldRotY;
+    if (cross >= 0.0f) {
+        newRotY += angle * rate;
+    } else if (cross < 0.0f) {
+        newRotY -= angle * rate;
+    }
+    while (newRotY > 2.0 * M_PI) {
+        newRotY -= 2.0 * M_PI;
+    }
+    while (newRotY < -2.0 * M_PI) {
+        newRotY += 2.0 * M_PI;
+    }
+    work->player->actor->rotY = 180.0f * newRotY / M_PI;
+    fn_1_31C(&work->player->actor->vel, 0.0f, 0.0f, speed);
+}
+
+/* A computer player's step */
+BOOL fn_1_13BA0(M669_PLAYER *work)
+{
+    M669_BOX box;
+    M669_BOX ballBox;
+    float div[4] = { 50.0f, 40.0f, 20.0f, 5.0f };
+    float punchRate[4] = { 6.25f, 25.0f, 56.25f, 100.0f };
+    HuVecF center = { 0.0f, 0.0f, 0.0f };
+    s16 comDif = (s32)GwPlayerConf[work->no].comDif;
+    M669_BALLMAN *ballMan = fn_1_4F88();
+    M669_GROUPMAN *groupMan = fn_1_4FB0();
+    HuVecF pos;
+    s32 i;
+
+    MgActorPosGet(work->player->actor, &pos);
+    box.min = box.max = pos;
+    box.min.x -= 300.0f;
+    box.min.y -= 300.0f;
+    box.min.z -= 300.0f;
+    box.max.x += 300.0f;
+    box.max.y += 300.0f;
+    box.max.z += 300.0f;
+    if (ballMan->rangeNum[0] < ballMan->rangeNum[1]) {
+        float max = -1.0f;
+        M669_BALL *goal = NULL;
+        HuVecF outDir;
+
+        fn_1_51C(&outDir, &pos, &center);
+        fn_1_554(&outDir, &outDir);
+        for (i = 0; i < M669_BALL_MAX; i++) {
+            M669_BALL *ball = fn_1_4F98(i);
+
+            if (ball->state != M669_BALL_OUT && ball->state != M669_BALL_GONE) {
+                HuVecF ballDir;
+                float len;
+                float dot;
+
+                fn_1_51C(&ballDir, &ball->pos, &pos);
+                len = fn_1_554(&ballDir, &ballDir);
+                dot = fn_1_47C(&outDir, &ballDir);
+                if (max < dot && dot >= 0.75f && len < 200.0f) {
+                    max = dot;
+                    goal = ball;
+                }
+            }
+        }
+        if (goal) {
+            float speed = 7.0f;
+            HuVecF goalDir;
+            HuVecF dir;
+            HuVecF centerDir;
+            float len;
+            float rotY;
+
+            fn_1_51C(&goalDir, &goal->pos, &pos);
+            len = fn_1_554(&goalDir, &goalDir);
+            if (len - 40.0f - 50.0f < speed) {
+                speed = len - 40.0f - 50.0f;
+            }
+            if (speed < 2.0f) {
+                speed = 2.0f;
+            }
+            rotY = M_PI * (work->player->actor->rotY / 180.0f);
+            fn_1_31C(&dir, sin(rotY), 0.0f, cos(rotY));
+            fn_1_554(&dir, &dir);
+            fn_1_51C(&centerDir, &pos, &center);
+            fn_1_554(&centerDir, &centerDir);
+            if (fn_1_47C(&dir, &centerDir) >= 0.0f) {
+                if (len < 110.0f && fn_1_47C(&dir, &goalDir) >= 0.9f) {
+                    if (100.0f * frandf() < punchRate[comDif]) {
+                        MgPlayerModeSet(work->player, MGPLAYER_MODE_PUNCH);
+                    }
+                    speed = 1.0f;
+                }
+                fn_1_1384C(work, atan2f(goalDir.x, goalDir.z), 1.0f / div[comDif], speed);
+            } else {
+                speed = 7.0f;
+            }
+            /* Retail: the step above is taken twice */
+            fn_1_1384C(work, atan2f(goalDir.x, goalDir.z), 1.0f / div[comDif], speed);
+            return TRUE;
+        }
+    }
+    {
+        M669_BALL *goal = NULL;
+        float min = 3.4028235e38f;
+
+        for (i = 0; i < M669_BALL_MAX; i++) {
+            M669_BALL *ball = fn_1_4F98(i);
+
+            if (ball->state != M669_BALL_OUT && ball->state != M669_BALL_GONE) {
+                HuVecF diff;
+                M669_SPHERE sphere;
+
+                sphere.pos = ball->pos;
+                sphere.radius = 50.0f;
+                fn_1_2504(&ballBox, &sphere);
+                if (fn_1_27FC(&box, &ballBox)) {
+                    float len;
+
+                    fn_1_51C(&diff, &ball->pos, &pos);
+                    len = fn_1_44C(&diff);
+                    if (len < min) {
+                        min = len;
+                        goal = ball;
+                    }
+                }
+            }
+        }
+        if (goal) {
+            float minSpeed[4] = { 2.0f, 3.0f, 4.0f, 5.0f };
+            float speed = 7.0f;
+            HuVecF goalDir;
+            HuVecF dir;
+            HuVecF centerDir;
+            float len;
+            float centerLen;
+            float rotY;
+
+            fn_1_51C(&centerDir, &pos, &center);
+            centerLen = fn_1_554(&centerDir, &centerDir);
+            fn_1_51C(&goalDir, &goal->pos, &pos);
+            len = fn_1_554(&goalDir, &goalDir);
+            if (len - 40.0f - 50.0f < speed) {
+                speed = len - 40.0f - 50.0f;
+            }
+            if (speed < minSpeed[comDif]) {
+                speed = minSpeed[comDif];
+            }
+            rotY = M_PI * (work->player->actor->rotY / 180.0f);
+            fn_1_31C(&dir, sin(rotY), 0.0f, cos(rotY));
+            if (fn_1_47C(&dir, &centerDir) >= 0.0f) {
+                if (len < 110.0f && fn_1_47C(&dir, &goalDir) >= 0.9f) {
+                    if (100.0f * frandf() < punchRate[comDif]) {
+                        MgPlayerModeSet(work->player, MGPLAYER_MODE_PUNCH);
+                    }
+                    speed = 1.0f;
+                }
+                fn_1_1384C(work, atan2f(goalDir.x, goalDir.z), 1.0f / div[comDif], speed);
+            } else if ((comDif == 3 || comDif == 2) && len <= 120.0f) {
+                HuVecF up = { 0.0f, 1.0f, 0.0f };
+                HuVecF down = { 0.0f, -1.0f, 0.0f };
+                HuVecF sideDir;
+
+                if (centerDir.x * goalDir.z - centerDir.z * goalDir.x > 0.0f) {
+                    fn_1_4AC(&sideDir, &goalDir, &up);
+                } else {
+                    fn_1_4AC(&sideDir, &goalDir, &down);
+                }
+                fn_1_1384C(work, atan2f(sideDir.x, sideDir.z), 0.2f, 6.0f);
+            } else {
+                if (len < 110.0f && fn_1_47C(&dir, &goalDir) >= 0.9f) {
+                    MgPlayerModeSet(work->player, MGPLAYER_MODE_PUNCH);
+                }
+                fn_1_1384C(work, atan2f(goalDir.x, goalDir.z), 1.0f / div[comDif], 7.0f);
+            }
+            return TRUE;
+        }
+    }
+    if (ballMan->rangeNum[0] < ballMan->rangeNum[1]) {
+        s16 max = 0;
+        s16 zoneNo = -1;
+
+        for (i = 0; i < M669_ZONE_MAX; i++) {
+            s32 num = ballMan->zoneNum[i];
+
+            if (groupMan->nearNo[i] == work->idx || num > 3) {
+                if (num > max || (num == max && (rand8() & 1))) {
+                    max = num;
+                    zoneNo = i;
+                }
+            }
+        }
+        if (zoneNo != -1) {
+            HuVecF diff;
+
+            fn_1_51C(&diff, &lbl_1_rodata_90[zoneNo], &pos);
+            fn_1_1384C(work, atan2f(diff.x, diff.z), 1.0f / (2.0f * div[comDif]), 7.0f);
+            return TRUE;
+        }
+    }
+    {
+        float min = 3.4028235e38f;
+        M669_BALL *goal = NULL;
+
+        for (i = 0; i < M669_BALL_MAX; i++) {
+            M669_BALL *ball = fn_1_4F98(i);
+
+            if (ball->state != M669_BALL_OUT && ball->state != M669_BALL_GONE) {
+                HuVecF diff;
+                float len;
+
+                fn_1_51C(&diff, &ball->pos, &pos);
+                len = fn_1_44C(&diff);
+                if (len < min || (len == min && (rand8() & 1))) {
+                    min = len;
+                    goal = ball;
+                }
+            }
+        }
+        if (goal) {
+            HuVecF diff;
+
+            fn_1_51C(&diff, &goal->pos, &pos);
+            fn_1_1384C(work, atan2f(diff.x, diff.z), 1.0f / (2.0f * div[comDif]), 7.0f);
+            return TRUE;
+        }
+    }
+    {
+        HuVecF diff;
+
+        fn_1_51C(&diff, &center, &pos);
+        fn_1_1384C(work, atan2f(diff.x, diff.z), 1.0f / (2.0f * div[comDif]), 7.0f);
+    }
+    return TRUE;
+}
