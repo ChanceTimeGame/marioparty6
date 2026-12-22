@@ -160,7 +160,7 @@ typedef BOOL (*M626_HITHOOK)(M626_HIT *hit, M626_HIT *other);
 
 /* A capsule of the hit list (fn_1_10598); a player's and an object's work start with one (size 0x68) */
 typedef struct M626HitCap_s {
-    s32 type; /* 0x00: 1 active */
+    u32 type; /* 0x00: 1 active, 2 passes the fixed list */
     u32 mask; /* 0x04 */
     u32 kind; /* 0x08 */
     s32 no; /* 0x0C */
@@ -171,17 +171,33 @@ typedef struct M626HitCap_s {
     M626_HITHOOK hitHook; /* 0x20 */
     HuVecF *pos; /* 0x24 */
     HuVecF *vel; /* 0x28 */
-    HuVecF vec2C; /* 0x2C */
-    HuVecF vec38; /* 0x38 */
+    HuVecF center; /* 0x2C: the middle of the ends (fn_1_F190) */
+    HuVecF oldPos; /* 0x38 */
     Mtx *mtx; /* 0x44: turns the ends */
     HuVecF end[2]; /* 0x48 */
     float radius; /* 0x60 */
     float weight; /* 0x64: 0 is not pushed */
 } M626_HITCAP;
 
+/* An ellipse (attr 10) of the fixed hit list (fn_1_E994) (size 0x38) */
+typedef struct M626HitOval_s {
+    u32 type; /* 0x00 */
+    u32 mask; /* 0x04 */
+    u32 kind; /* 0x08 */
+    s32 no; /* 0x0C */
+    s32 attr; /* 0x10 */
+    OMOBJ *obj; /* 0x14 */
+    OMOBJ *skipObj; /* 0x18 */
+    OMOBJ_FUNC hook; /* 0x1C */
+    HuVecF pos; /* 0x20 */
+    float radiusX; /* 0x2C */
+    float radiusZ; /* 0x30 */
+    s32 insideF; /* 0x34: stay inside, else outside */
+} M626_HITOVAL;
+
 /* A box (attr 11) of the fixed hit list (fn_1_EC80) (size 0x38) */
 typedef struct M626HitBox_s {
-    s32 type; /* 0x00 */
+    u32 type; /* 0x00 */
     u32 mask; /* 0x04 */
     u32 kind; /* 0x08 */
     s32 no; /* 0x0C */
@@ -210,7 +226,7 @@ typedef struct M626HitSeg_s {
 
 /* A model's edges (attr 12) in the fixed hit list (fn_1_10A1C) (size 0x44) */
 typedef struct M626HitMesh_s {
-    s32 type; /* 0x00 */
+    u32 type; /* 0x00 */
     u32 mask; /* 0x04 */
     u32 kind; /* 0x08 */
     s32 no; /* 0x0C */
@@ -218,19 +234,20 @@ typedef struct M626HitMesh_s {
     OMOBJ *obj; /* 0x14 */
     OMOBJ *skipObj; /* 0x18 */
     OMOBJ_FUNC hook; /* 0x1C */
-    s32 edgeNum; /* 0x20 */
-    M626_HITSEG *seg; /* 0x24 */
-    M626_HITSEG *oldSeg; /* 0x28 */
-    M626_HITEDGE *edge; /* 0x2C */
-    s32 objNum; /* 0x30 */
-    HSF_TRANSFORM **xf; /* 0x34 */
-    Mtx *mtx; /* 0x38 */
-    M626_HITSEG *hitSeg; /* 0x3C: last hit */
-    s32 unk40; /* 0x40 */
+    M626_HITHOOK hitHook; /* 0x20 */
+    s32 edgeNum; /* 0x24 */
+    M626_HITSEG *seg; /* 0x28 */
+    M626_HITSEG *oldSeg; /* 0x2C */
+    M626_HITEDGE *edge; /* 0x30 */
+    s32 objNum; /* 0x34 */
+    HSF_TRANSFORM **xf; /* 0x38 */
+    Mtx *mtx; /* 0x3C */
+    M626_HITSEG *hitSeg; /* 0x40: last hit */
 } M626_HITMESH;
 
 union M626Hit_u {
     M626_HITCAP cap;
+    M626_HITOVAL oval;
     M626_HITBOX box;
     M626_HITMESH mesh;
 };
@@ -392,6 +409,48 @@ typedef struct M626Work_s {
 typedef struct M626ObjMan_s {
     s32 unk0; /* 0x00 */
 } M626_OBJMAN;
+
+/* The draw object's work (fn_1_BA34) (size 0x4) */
+typedef struct M626DrawWork_s {
+    GXColor color; /* 0x00 */
+} M626_DRAWWORK;
+
+/* The shadows' work (fn_1_CB70) (size 0xC8) */
+typedef struct M626ShadowWork_s {
+    M626_SHADOW *shadow[30]; /* 0x00 */
+    float sinTbl[10]; /* 0x78 */
+    float cosTbl[10]; /* 0xA0 */
+} M626_SHADOWWORK;
+
+/* A mark on the ground (fn_1_E114) (size 0x1C) */
+typedef struct M626Mark_s {
+    s32 mode; /* 0x00: 0 free, 2 grows, 3 shrinks */
+    float radius; /* 0x04 */
+    float alpha; /* 0x08 */
+    u32 color; /* 0x0C */
+    HuVecF pos; /* 0x10 */
+} M626_MARK;
+
+/* The marks' work (fn_1_C5D0) (size 0x4650) */
+typedef struct M626MarkWork_s {
+    M626_MARK mark[640]; /* 0x0000 */
+    float sinTbl[10]; /* 0x4600 */
+    float cosTbl[10]; /* 0x4628 */
+} M626_MARKWORK;
+
+/* A falling star (fn_1_CF84) (size 0x20) */
+typedef struct M626Star_s {
+    s32 mode; /* 0x00 */
+    s32 time; /* 0x04 */
+    HuVecF pos; /* 0x08 */
+    HuVecF vel; /* 0x14 */
+} M626_STAR;
+
+/* The stars' work (fn_1_CF84) (size 0x4004) */
+typedef struct M626StarWork_s {
+    M626_STAR star[512]; /* 0x0000 */
+    float rot; /* 0x4000 */
+} M626_STARWORK;
 
 /* The hit object's work (fn_1_E268) (size 0xC0) */
 typedef struct M626HitWork_s {
@@ -628,17 +687,52 @@ void fn_1_B494(OMOBJ *obj);
 
 /* draw.c */
 void fn_1_BA34(OMOBJMAN *objman);
-void fn_1_DD48(s32 num, HuVecF *pos, float size);
+void fn_1_BADC(void);
+void fn_1_BAE0(OMOBJ *obj);
+void fn_1_BB3C(OMOBJ *obj);
+void fn_1_BB74(OMOBJ *obj);
+void fn_1_BC80(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx);
+void fn_1_BE74(OMOBJ *obj);
+void fn_1_BF80(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx);
+void fn_1_C0FC(OMOBJ *obj);
+void fn_1_C278(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx);
+void fn_1_C5D0(OMOBJ *obj);
+void fn_1_C70C(OMOBJ *obj);
+void fn_1_C8B0(HU3D_MODEL *model, Mtx *mtx);
+void fn_1_CB70(OMOBJ *obj);
+void fn_1_CCAC(HU3D_MODEL *model, Mtx *mtx);
+void fn_1_CF84(OMOBJ *obj);
+void fn_1_D1D8(OMOBJ *obj);
+void fn_1_D7AC(HU3D_MODEL *model, Mtx *mtx);
+void fn_1_DBC0(HuVecF *pos, HuVecF *vel);
+void fn_1_DC84(HuVecF *pos, HuVecF *vel);
+void fn_1_DD48(s32 num, float radius, HuVecF *pos);
 void fn_1_E068(HuVecF *pos);
-void fn_1_E114(HuVecF *pos, float size);
+void fn_1_E114(HuVecF *pos, float radius);
 void fn_1_E1D8(M626_SHADOW *shadow);
 
 /* hit.c */
 void fn_1_E268(OMOBJMAN *objman);
 void fn_1_E2F0(void);
+void fn_1_E2F4(OMOBJ *obj);
+void fn_1_E304(OMOBJ *obj);
+BOOL fn_1_E56C(M626_HITCAP *col, M626_HITCAP *other);
+BOOL fn_1_E994(M626_HITCAP *col, M626_HITOVAL *field);
+BOOL fn_1_EC80(M626_HITCAP *col, M626_HITBOX *field);
+BOOL fn_1_ED80(M626_HITCAP *col, M626_HITMESH *mesh);
+void fn_1_F190(M626_HITCAP *col);
+BOOL fn_1_F264(HuVecF *start, HuVecF *end, HuVecF *otherStart, HuVecF *otherEnd, HuVecF *out, HuVecF *otherOut);
+void fn_1_F598(HuVecF *start, HuVecF *dir, HuVecF *pos, s32 lineF, HuVecF *out, float *t);
+void fn_1_F73C(HuVecF *start, HuVecF *end, HuVecF *dir, HuVecF *otherStart, HuVecF *otherEnd, HuVecF *otherDir, HuVecF *out, HuVecF *otherOut);
+void fn_1_FC4C(HuVecF *start, HuVecF *dir, HuVecF *otherStart, HuVecF *otherDir, float t, float otherT, HuVecF *out, HuVecF *otherOut);
 s32 fn_1_10598(M626_HIT *hit);
 s32 fn_1_10610(M626_HIT *hit);
+void fn_1_10688(s32 no);
+M626_HIT *fn_1_106EC(s32 no);
+void fn_1_1075C(M626_HITMESH *mesh, HSF_OBJECT *objs, s32 num);
 void fn_1_10A1C(M626_HITMESH *mesh, s16 modelId);
+void fn_1_10A74(M626_HITMESH *mesh, HSF_OBJECT *obj);
 void fn_1_10AA8(M626_HITMESH *mesh);
+BOOL fn_1_10EA0(M626_HITMESH *mesh, HuVecF *pos);
 
 #endif
