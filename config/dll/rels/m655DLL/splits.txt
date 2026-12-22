@@ -148,8 +148,10 @@ REL/m655DLL/event.cpp:
 	.data       start:0x000015E8 end:0x000016C8
 	.bss        start:0x00000110 end:0x00000114
 
-REL/m655DLL/tu_19D80.cpp:
+REL/m655DLL/event_hm.cpp:
 	.text       start:0x00019D80 end:0x0001AA50
+	.rodata     start:0x000009A8 end:0x000009E0
+	.data       start:0x000016C8 end:0x00001710
 
 REL/m655DLL/game_object.cpp:
 	.text       start:0x0001AA50 end:0x0001ABC8
@@ -227,8 +229,9 @@ REL/m655DLL/scene_shadow.cpp:
 	.data       start:0x00001958 end:0x000019C0
 	.bss        start:0x00000B10 end:0x00000B18
 
-REL/m655DLL/tu_25F2C.cpp:
+REL/m655DLL/sphere.cpp:
 	.text       start:0x00025F2C end:0x00026454
+	.rodata     start:0x00000CA0 end:0x00000D08
 
 REL/m655DLL/startup.cpp:
 	.text       start:0x00026454 end:0x000264FC
