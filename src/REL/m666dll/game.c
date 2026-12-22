@@ -206,7 +206,7 @@ M666_PLACE lbl_1_data_728[9] = {
     { { -680.0f, -100.0f, 300.0f }, -90.0f, 3 },
     { { -680.0f, -100.0f, -300.0f }, -90.0f, 3 },
 };
-s16 lbl_1_data_7DC[11] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 100 };
+u16 lbl_1_data_7DC[11] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 100 };
 
 /* @@PART1@@ */
 void fn_1_8BC(void)
@@ -503,7 +503,7 @@ void fn_1_194C(s16 playerNo)
     param.radius = 40.0f;
     param.type = 0;
     param.attr = 0;
-    param.narrowHook = fn_1_4378;
+    param.narrowHook = (COL_NARROW_HOOK)fn_1_4378;
     param.correctHookParam = 0;
     param.correctHook = NULL;
     for (i = 0, no = 0; i < 4; i++) {
@@ -1011,15 +1011,16 @@ void fn_1_40F8(s16 no, s16 type)
             Hu3DMotionClusterSpeedSet(lbl_1_bss_8[no].unk0A, 0, 2.0f);
             Hu3DModelClusterAttrSet(lbl_1_bss_8[no].unk0A, 0, HU3D_CLUSTER_ATTR_LOOP);
             Hu3DModelRotSet(lbl_1_bss_8[no].unk0A, 0.0f, HuAtan(pos.x, pos.z), 0.0f);
-            pos.x = pos.z = 2000.0f;
+            pos.x = 2000.0f;
+            pos.z = 2000.0f;
             MgActorPosSetRaw(actor, &pos);
             Hu3DModelPosSetV(actor->mdlId, &pos);
         }
     }
 }
 
-/* the players' narrow hook; retail returns no value */
-int fn_1_4378(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b)
+/* the players' narrow hook: it returns no value, though the hook type is int */
+void fn_1_4378(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b)
 {
     HuVecF pos;
     HuVecF pos2;
@@ -1041,7 +1042,7 @@ int fn_1_4378(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b)
             }
             MgActorPosGet(lbl_1_bss_8[no].player->actor, &pos);
             idx = b->paramB - 52;
-            MgActorPosGet(lbl_1_bss_604[idx / 8][idx % 8].unk04, &pos2);
+            MgActorPosGet(lbl_1_bss_604[idx / 8][idx % 8].blastActor, &pos2);
             fn_1_40F8(no, 3);
             dir.x = pos.x - pos2.x;
             dir.y = 0.0f;
@@ -1088,7 +1089,7 @@ int fn_1_4378(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b)
 
 void fn_1_4A40(void)
 {
-    s32 playerNo;
+    s16 playerNo;
     s32 i;
 
     playerNo = 0;
@@ -1176,7 +1177,7 @@ void fn_1_4F24(void)
     s32 j;
     s16 mdlId;
     s16 grpId;
-    s16 sprId;
+    s16 motId;
 
     for (i = 0; i < 10; i++) {
         anim[i] = HuSprAnimDataRead(sprFile[i]);
@@ -1187,7 +1188,8 @@ void fn_1_4F24(void)
         Hu3DModelShadowSet(mdlId);
         Hu3DModelRotSet(mdlId, 0.0f, lbl_1_data_1CC[i], 0.0f);
         for (j = 0; j < 7; j++) {
-            lbl_1_bss_D84[i].motId[j] = Hu3DJointMotionData(mdlId, lbl_1_data_1D8[j].dataNum);
+            motId = Hu3DJointMotionData(mdlId, lbl_1_data_1D8[j].dataNum);
+            lbl_1_bss_D84[i].motId[j] = motId;
         }
         Hu3DMotionSet(mdlId, lbl_1_bss_D84[i].motId[0]);
         Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
@@ -1198,8 +1200,7 @@ void fn_1_4F24(void)
         grpId = HuSprGrpCreate(10);
         lbl_1_bss_D84[i].unk10 = grpId;
         for (j = 0; j < 10; j++) {
-            sprId = HuSprCreate(anim[j], 10000, 0);
-            HuSprGrpMemberSet(grpId, j, sprId);
+            HuSprGrpMemberSet(grpId, j, HuSprCreate(anim[j], 10000, 0));
             HuSprAttrSet(grpId, j, HUSPR_ATTR_DISPOFF);
         }
     }
@@ -1307,14 +1308,15 @@ void fn_1_5654(s16 word)
                 lbl_1_bss_DC[word - 1].unk02 = 1;
                 lbl_1_bss_DC[word - 1].unk08 = HuAudFXPlay(0x881);
                 lbl_1_bss_DC[word - 1].unk04 = no;
-            }
-            for (i = 0; i < 3; i++) {
-                if (lbl_1_bss_D84[i].unk12 == 0) {
-                    lbl_1_bss_D84[i].unk12 = 6;
-                    lbl_1_bss_D84[i].unk1A = 60;
-                    HuSprAttrReset(lbl_1_bss_D84[i].unk10, 9, HUSPR_ATTR_DISPOFF);
-                    Hu3DMotionShiftSet(lbl_1_bss_D84[i].mdlId, lbl_1_bss_D84[i].motId[6], 0.0f, 8.0f, HU3D_MOTATTR_LOOP);
-                    HuAudFXPlay(0x885);
+            } else {
+                for (i = 0; i < 3; i++) {
+                    if (lbl_1_bss_D84[i].unk12 == 0) {
+                        lbl_1_bss_D84[i].unk12 = 6;
+                        lbl_1_bss_D84[i].unk1A = 60;
+                        HuSprAttrReset(lbl_1_bss_D84[i].unk10, 9, HUSPR_ATTR_DISPOFF);
+                        Hu3DMotionShiftSet(lbl_1_bss_D84[i].mdlId, lbl_1_bss_D84[i].motId[6], 0.0f, 8.0f, HU3D_MOTATTR_LOOP);
+                        HuAudFXPlay(0x885);
+                    }
                 }
             }
         }
@@ -1337,15 +1339,13 @@ void fn_1_5A78(void)
     s32 j;
     HuVecF pos;
     HuVecF pos2;
-    float dist;
 
     for (i = 0; i < 3; i++) {
         Hu3DModelPosGet(lbl_1_bss_D84[i].mdlId, &pos);
         for (j = 0; j < 3; j++) {
             if (i != j) {
                 Hu3DModelPosGet(lbl_1_bss_D84[j].mdlId, &pos2);
-                dist = sqrtf(VECSquareDistance(&pos, &pos2));
-                if (dist > 100.0f) {
+                if (sqrtf(VECSquareDistance(&pos, &pos2)) > 100.0f) {
                     continue;
                 }
                 if (lbl_1_bss_D84[j].unk12 == 3) {
@@ -1420,7 +1420,7 @@ void fn_1_5A78(void)
     }
 }
 
-void fn_1_6030(s16 no)
+void fn_1_6030(int no)
 {
     M666_OBJD84 *obj = &lbl_1_bss_D84[no];
     s16 side = lbl_1_data_728[obj->unk14].side;

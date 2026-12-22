@@ -7,7 +7,7 @@ extern const VoidFunc _dtors[];
 
 /* .bss comes out in reverse definition order */
 OMOBJMAN *lbl_1_bss_4;
-s16 lbl_1_bss_2;
+u16 lbl_1_bss_2;
 s16 lbl_1_bss_0;
 
 MGSEQ_PARAM lbl_1_data_0 = {

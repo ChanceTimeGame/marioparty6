@@ -123,7 +123,7 @@ typedef struct M666Group_s {
 /* An enemy (lbl_1_bss_604) */
 typedef struct M666Enemy_s {
     MGACTOR *actor; /* 0x00 */
-    MGACTOR *unk04; /* 0x04 */
+    MGACTOR *blastActor; /* 0x04 */
     s16 mdlId; /* 0x08 */
     s16 unk0A; /* 0x0A */
     s16 motId[4]; /* 0x0C */
@@ -177,7 +177,7 @@ typedef struct M666ObjE3C_s {
 
 /* m666.c */
 extern s16 lbl_1_bss_0;
-extern s16 lbl_1_bss_2;
+extern u16 lbl_1_bss_2;
 extern OMOBJMAN *lbl_1_bss_4;
 
 /* game.c */
@@ -192,7 +192,7 @@ extern M666_WORK lbl_1_bss_DF0;
 extern float lbl_1_bss_E14[9];
 extern s16 lbl_1_bss_E38;
 extern M666_OBJE3C lbl_1_bss_E3C[3];
-extern MGPLAYER *lbl_1_bss_E90;
+extern s32 lbl_1_bss_E90;
 extern HuVecF lbl_1_bss_E94;
 extern s16 lbl_1_bss_EA0[9];
 
@@ -212,13 +212,13 @@ extern float lbl_1_data_1CC[3];
 extern M666_FILE lbl_1_data_1D8[7];
 extern HuVecF lbl_1_data_210[9];
 extern float lbl_1_data_27C[9];
-extern M666_ENEMYDEF lbl_1_data_2A0[6][8];
+extern M666_ENEMYDEF lbl_1_data_2A0[48];
 extern M666_FILE lbl_1_data_660[4];
 extern M666_FILE lbl_1_data_680[6];
 extern unsigned int lbl_1_data_6B0[16];
 extern s32 lbl_1_data_6F0[14];
 extern M666_PLACE lbl_1_data_728[9];
-extern s16 lbl_1_data_7DC[11];
+extern u16 lbl_1_data_7DC[11];
 
 void ObjectSetup(void);
 void fn_1_D8(s16 mode, s16 frameNo);
@@ -254,7 +254,7 @@ void fn_1_2388(s16 no, s16 dir);
 void fn_1_2458(s16 no);
 void fn_1_3C9C(void);
 void fn_1_40F8(s16 no, s16 type);
-int fn_1_4378(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b);
+void fn_1_4378(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b);
 void fn_1_4A40(void);
 u16 fn_1_4C60(void);
 void fn_1_4D20(void);
@@ -266,7 +266,7 @@ s16 fn_1_535C(s16 placeNo);
 void fn_1_5580(s16 word);
 void fn_1_5654(s16 word);
 void fn_1_5A78(void);
-void fn_1_6030(s16 no);
+void fn_1_6030(int no);
 
 /* part 2 */
 void fn_1_7CA0(void);
