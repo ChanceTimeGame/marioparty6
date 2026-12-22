@@ -25,10 +25,10 @@ void CInput::update()
     get(&m_data);
 }
 
-CInputPad::CInputPad(CPlayer *player)
+CInputPad::CInputPad(CPlayer *player) : CPlayerRef(player)
 {
-    m_player = player;
-    m_padNo = GwPlayerConf[m_player->getNo()].padNo;
+    int no = m_player->getNo();
+    m_padNo = GwPlayerConf[no].padNo;
 }
 
 CInput::~CInput() {}
@@ -45,9 +45,8 @@ void CInputPad::get(Data *data)
     data->btn = HuPadBtnDown[padNo];
 }
 
-CInputDay::CInputDay(CPlayer *player, int level)
+CInputDay::CInputDay(CPlayer *player, int level) : CPlayerRef(player)
 {
-    m_player = player;
     m_row = -1;
     m_state = 0;
     m_x = 0.0f;
@@ -187,10 +186,11 @@ void CInputDay::get(Data *data)
                 m_waitF++;
             }
             m_time += 1.0 / 60.0;
-            if (m_time >= m_wait) {
-                m_state = 0;
-                m_row = now;
+            if (m_time < m_wait) {
+                break;
             }
+            m_state = 0;
+            m_row = now;
             break;
     }
     if (m_player->m_state == 5) {
@@ -198,9 +198,8 @@ void CInputDay::get(Data *data)
     }
 }
 
-CInputNight::CInputNight(CPlayer *player, int level)
+CInputNight::CInputNight(CPlayer *player, int level) : CPlayerRef(player)
 {
-    m_player = player;
     m_row = -1;
     m_state = 0;
     m_x = 0.0f;
@@ -279,7 +278,7 @@ void CInputNight::get(Data *data)
                 m_state = 1;
             }
         } else {
-            m_state = !m_state;
+            m_state == 0; /* retail: a comparison, not an assignment */
         }
         m_count++;
         m_nextRow = next;

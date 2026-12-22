@@ -19,7 +19,7 @@ public:
     int getCharNo() { return m_charNo; }
     int getScore() { return m_score; }
     bool isIdle() { return m_turn <= 0; }
-    bool isClimb() { return m_unk60 != 0.0f; }
+    bool isClimb() { return (0.0f == m_unk60) ? false : true; }
 
     ProcFunc m_proc; /* 0x08 */
     int m_no;        /* 0x14 */

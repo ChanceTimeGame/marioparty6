@@ -16,6 +16,13 @@ void HuSprTexLoad(ANIMDATA *anim, s16 bmpNo, s16 texMapId, GXTexWrapMode wrapS, 
 
 namespace m604 {
 
+static inline void SetVec(Vec *v, float x, float y, float z)
+{
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
+
 static const s16 s_cameraBit[4] = { 1, 2, 4, 8 };
 
 void CConfetti::Hook(HU3D_MODEL *modelP, HU3D_PARTICLE *particleP, Mtx mtx)
@@ -232,13 +239,9 @@ void CTrail::initPoint()
 {
     Vec *p = m_point;
     for (int i = 0; i < NUM_POINT; i++, p++) {
-        p->x = 0.0f;
-        p->y = 0.0f;
-        p->z = 0.0f;
+        SetVec(p, 0.0f, 0.0f, 0.0f);
         for (int j = 0; j < 2; j++) {
-            m_edge[i][j].x = 0.0f;
-            m_edge[i][j].y = 0.0f;
-            m_edge[i][j].z = 0.0f;
+            SetVec(&m_edge[i][j], 0.0f, 0.0f, 0.0f);
         }
     }
 }
@@ -275,9 +278,7 @@ void CTrail::calcEdge()
         side.y = -dir.x;
         side.z = 0.0f;
         if ((0.0f == side.x && 0.0f == side.y) || i == NUM_POINT - 1) {
-            side.x = 0.0f;
-            side.y = 1.0f;
-            side.z = 0.0f;
+            SetVec(&side, 0.0f, 1.0f, 0.0f);
         }
         PSVECNormalize(&side, &side);
         left = right = side;
@@ -461,11 +462,11 @@ void CFirework::updateParticle(Mtx mtx)
         switch (data->time) {
             case 0:
                 data->color.a += 16;
-                if (data->color.a >= 235) {
-                    data->color.a = 255;
-                    data->time++;
+                if (data->color.a < 235) {
+                    break;
                 }
-                break;
+                data->color.a = 255;
+                data->time++;
             case 1:
                 data->color.a -= data->parManId;
                 if (data->color.a <= 20) {
@@ -524,9 +525,10 @@ void CFireworkMgr::on_update()
     }
     m_timer++;
     m_time += 1.0 / 60.0;
-    if (m_time >= 5.0f) {
-        delete this;
+    if (m_time < 5.0f) {
+        return;
     }
+    delete this;
 }
 
 void CSky::Hook(HU3D_MODEL *modelP, Mtx *mtx)
@@ -604,7 +606,7 @@ void CSky::draw(Mtx *mtx)
     GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
     GXSetCullMode(GX_CULL_NONE);
-    s16 mgTime = m_mgTime;
+    int mgTime = m_mgTime;
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     GXPosition3f32(-2500.0f, 10000.0f, 0.0f);
     GXColor4u8(s_skyTop[mgTime].r, s_skyTop[mgTime].g, s_skyTop[mgTime].b, 255);

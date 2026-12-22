@@ -293,8 +293,7 @@ void CGameMaster::setResult()
     CLinkNode *end = players->end();
     for (; player != end; player = player->next()) {
         if (m_winner != -1) {
-            int score = player->getScore();
-            if (m_best == score) {
+            if (m_best == player->getScore()) {
                 player->setResult(true);
             } else {
                 player->setResult(false);

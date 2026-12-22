@@ -71,14 +71,10 @@ static const Flare s_flare[CEffRing::NUM_FLARE] = {
 
 void CEffRing::draw(Mtx *mtx)
 {
+    HU3D_CAMERA *camera = &Hu3DCamera[Hu3DCameraNo];
     Mtx id;
     Vec dir;
-    Vec eye;
-    Vec viewDir;
-    Vec p;
-
-    HU3D_CAMERA *camera = &Hu3DCamera[Hu3DCameraNo];
-    eye = camera->pos;
+    Vec eye = camera->pos;
     s_sunPos.y = 4200.0f + 0.8f * eye.y;
     s_sunPos.x = eye.x - 100.0f;
     eye.x += 500.0f;
@@ -86,6 +82,7 @@ void CEffRing::draw(Mtx *mtx)
     PSVECNormalize(&dir, &dir);
     PSMTXIdentity(id);
     GXLoadPosMtxImm(id, GX_PNMTX0);
+    Vec viewDir;
     PSMTXMultVecSR(*mtx, &dir, &viewDir);
     float k = viewDir.z;
     if (k < 0.0f) {
@@ -111,6 +108,7 @@ void CEffRing::draw(Mtx *mtx)
     GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_ONE, GX_LO_NOOP);
     GXSetAlphaUpdate(GX_TRUE);
     float len = 120.0f * s_flare[0].pos;
+    Vec p;
     p.x = viewDir.x * len;
     p.y = viewDir.y * len;
     p.z = -100.0f;
