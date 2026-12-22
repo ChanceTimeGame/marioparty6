@@ -1556,7 +1556,7 @@ config.libs = [
             Object(Matching, "REL/m652DLL/sound3d.cpp"),
             Object(Matching, "REL/m652DLL/heap.cpp"),
             Object(Matching, "REL/m652DLL/new.cpp"),
-            Object(NonMatching, "REL/m652DLL/tu_AAC8.cpp"),
+            Object(Matching, "REL/m652DLL/com_pad.cpp"),
             Object(Matching, "REL/m652DLL/camera.cpp"),
             Object(Matching, "REL/m652DLL/camera_ut0.cpp"),
             Object(Matching, "REL/m652DLL/camera_ut1.cpp"),
