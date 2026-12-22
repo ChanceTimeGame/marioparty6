@@ -1,0 +1,214 @@
+/*  <list> -- reconstruction of the Metrowerks MSL C++ doubly linked list, from Mario Party 6's m639 spark.cpp
+ *  (CodeWarrior GC 1.3.2, -O0,p -inline auto, no exceptions).
+ *
+ *  Object (12 bytes): +0 size_   compressed_pair<size_type, allocator_type>
+ *                     +4 end_    compressed_pair<node_base, node_allocator_type>: the sentinel, linked to itself
+ *  Node:              +0 prev_, +4 next_, +8 data_
+ *  Three levels, as in <vector>: list, __list_pod, __list_imp. Retail shows one `this != 0` test per level.
+ */
+#ifndef _LIST
+#define _LIST
+
+#include <mslconfig>
+#include <memory>
+#include <iterator>
+
+namespace std {
+
+template <class T, class Allocator>
+class __list_imp
+{
+public:
+	typedef T                                   value_type;
+	typedef Allocator                           allocator_type;
+	typedef typename Allocator::size_type       size_type;
+	typedef typename Allocator::difference_type difference_type;
+	typedef typename Allocator::reference       reference;
+	typedef typename Allocator::const_reference const_reference;
+	typedef typename Allocator::pointer         pointer;
+	typedef typename Allocator::const_pointer   const_pointer;
+
+	struct node_base
+	{
+		node_base* prev_;
+		node_base* next_;
+	};
+
+	struct node
+		: public node_base
+	{
+		value_type data_;
+	};
+
+	typedef allocator<node> node_allocator_type;
+
+	class iterator
+	{
+	public:
+		typedef typename __list_imp::value_type      value_type;
+		typedef typename __list_imp::difference_type difference_type;
+		typedef typename __list_imp::pointer         pointer;
+		typedef typename __list_imp::reference       reference;
+		typedef bidirectional_iterator_tag           iterator_category;
+
+		iterator() {}
+		iterator(node_base* n) : node_(n) {}
+		iterator(const iterator& x) : node_(x.node_) {}
+		reference operator*() const { return ((node*)node_)->data_; }
+		pointer operator->() const { return &((node*)node_)->data_; }
+		iterator& operator++() { node_ = node_->next_; return *this; }
+		iterator& operator--() { node_ = node_->prev_; return *this; }
+		bool operator==(const iterator& y) const { return node_ == y.node_; }
+		bool operator!=(const iterator& y) const { return node_ != y.node_; }
+	private:
+		node_base* node_;
+		friend class __list_imp;
+	};
+
+	__list_imp();
+	~__list_imp() { erase(begin(), end()); }
+
+	iterator begin() { return iterator(end_node()->next_); }
+	iterator end() { return iterator(end_node()); }
+	size_type size() const { return size_.first(); }
+	bool empty() const { return size_.first() == 0; }
+	void clear() { erase(begin(), end()); }
+
+	void push_back(const value_type& x) { insert(end(), x); }
+	iterator insert(iterator position, const value_type& x);
+	iterator erase(iterator position);
+	iterator erase(iterator first, iterator last);
+
+private:
+	// The capacity of a node's block, always 1: an empty class, so that it takes no room beside the pointer.
+	struct __node_capacity
+	{
+		operator size_type() const { return 1; }
+	};
+	class __node_block
+		: private __node_capacity
+	{
+	public:
+		__node_block(node* p, const __node_capacity& n) : __node_capacity(n), first_(p) {}
+		node*& first() { return first_; }
+		__node_capacity& second() { return *this; }
+	private:
+		node* first_;
+	};
+
+	struct __node_data
+	{
+		__node_data(const __node_block& b, node_allocator_type& a) : alloc_(a), block_(b) {}
+
+		node_allocator_type& alloc_;
+		__node_block         block_;
+	};
+
+	// Owns a node until it is linked into the list.
+	class __node_holder
+	{
+	public:
+		__node_holder(node* p, node_allocator_type& a, __node_capacity n)
+			: data_(__node_block(p, n), a) {}
+		~__node_holder()
+		{
+			if (get())
+				data_.alloc_.deallocate(get(), capacity());
+		}
+		node* get() { return data_.block_.first(); }
+		node* release() { node* p = get(); data_.block_.first() = 0; return p; }
+	private:
+		__node_capacity& capacity() { return data_.block_.second(); }
+
+		__node_data data_;
+	};
+
+	Metrowerks::compressed_pair<size_type, allocator_type>      size_;
+	Metrowerks::compressed_pair<node_base, node_allocator_type> end_;
+
+	node_base* end_node() { return &end_.first(); }
+	allocator_type&      value_alloc() { return size_.second(); }
+	node_allocator_type& node_alloc() { return end_.second(); }
+
+	static void __link(node_base* position, node_base* n)
+	{
+		position->prev_->next_ = n;
+		n->prev_ = position->prev_;
+		position->prev_ = n;
+		n->next_ = position;
+	}
+	static void __unlink(node_base* first, node_base* last)
+	{
+		first->prev_->next_ = last->next_;
+		last->next_->prev_ = first->prev_;
+	}
+};
+
+template <class T, class Allocator>
+__list_imp<T, Allocator>::__list_imp()
+	: size_(0)
+{
+	node_base* e = end_node();
+	e->prev_ = e->next_ = e;
+}
+
+template <class T, class Allocator>
+typename __list_imp<T, Allocator>::iterator
+__list_imp<T, Allocator>::insert(iterator position, const value_type& x)
+{
+	__node_holder hold(node_alloc().allocate(1), node_alloc(), __node_capacity());
+	value_alloc().construct(&hold.get()->data_, x);
+	node* n = hold.release();
+	__link(position.node_, n);
+	++size_.first();
+	return n;
+}
+
+template <class T, class Allocator>
+typename __list_imp<T, Allocator>::iterator
+__list_imp<T, Allocator>::erase(iterator position)
+{
+	node* n = (node*)position.node_;
+	++position;
+	__unlink(n, n);
+	value_alloc().destroy(&n->data_);
+	node_alloc().deallocate(n, 1);
+	--size_.first();
+	return position;
+}
+
+template <class T, class Allocator>
+typename __list_imp<T, Allocator>::iterator
+__list_imp<T, Allocator>::erase(iterator first, iterator last)
+{
+	if (first == last)
+		return last;
+	__unlink(first.node_, last.node_->prev_);
+	while (first != last)
+	{
+		value_alloc().destroy(&*first);
+		node* n = (node*)first.node_;
+		++first;
+		node_alloc().deallocate(n, 1);
+		--size_.first();
+	}
+	return last;
+}
+
+template <class T, class Allocator>
+class __list_pod
+	: public __list_imp<T, Allocator>
+{
+};
+
+template <class T, class Allocator = allocator<T> >
+class list
+	: public __list_pod<T, Allocator>
+{
+public:
+	list() {}
+};
+
+} // namespace std
+
+#endif
