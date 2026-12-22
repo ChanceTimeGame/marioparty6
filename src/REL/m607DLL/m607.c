@@ -180,37 +180,6 @@ extern inline float fabsf(float x)
     return (float)fabs((double)x);
 }
 
-/* One of the flock that flies across the stage at the start (size 0x30) */
-typedef struct M607Fly_s {
-    HU3D_MODELID mdlId; /* 0x00 */
-    HuVecF pos; /* 0x04 */
-    float unk10; /* 0x10 */
-    float velY; /* 0x14 */
-    float unk18; /* 0x18 */
-    float phase; /* 0x1C */
-    float speed; /* 0x20 */
-    float radius; /* 0x24 */
-    float rotX; /* 0x28 */
-    s32 timer; /* 0x2C */
-} M607_FLY;
-
-#define M607_FLY_MAX 150
-
-/* The flock (fn_1_EA48) (size 0x1C28) */
-typedef struct M607FlyMan_s {
-    M607_FLY fly[M607_FLY_MAX]; /* 0x0000 */
-    s32 timer; /* 0x1C20 */
-    HU3D_MODELID effMdlId; /* 0x1C24: particle */
-} M607_FLYMAN;
-
-/* The falling things' object (fn_1_CEA8) (size 0xC10) */
-typedef struct M607NpcMan_s {
-    HuVecF pos[256]; /* 0x000: where one may fall */
-    s32 posNum; /* 0xC00 */
-    s32 bigF[2]; /* 0xC04: the big one has been dropped */
-    s32 unkC0C; /* 0xC0C */
-} M607_NPCMAN;
-
 void fn_1_8324(OMOBJ *obj);
 void fn_1_93D8(OMOBJ *obj);
 void fn_1_9590(OMOBJ *obj);
