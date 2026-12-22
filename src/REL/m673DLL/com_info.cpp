@@ -1,5 +1,5 @@
-/* board.cpp -- what the computer players know. The file name is ours: retail has no Id string here. */
-#include "REL/m673DLL/board.h"
+/* com_info.cpp -- what the computer players know. The file name is ours: retail has no Id string here. */
+#include "REL/m673DLL/com_info.h"
 #include "REL/m673DLL/boss.h"
 #include "REL/m673DLL/dark.h"
 #include "REL/m673DLL/game_object_man.h"
@@ -7,18 +7,18 @@
 
 namespace m673 {
 
-CBoard::CBoard() : CGameObj(5)
+CComInfo::CComInfo() : CGameObj(5)
 {
     initPlayer();
     initLight();
     initBoss();
 }
 
-CBoard::~CBoard()
+CComInfo::~CComInfo()
 {
 }
 
-void CBoard::initPlayer()
+void CComInfo::initPlayer()
 {
     std::vector<CGameObj *> list;
     CGameObjMan::GetObjs(1, list);
@@ -30,7 +30,7 @@ void CBoard::initPlayer()
     }
 }
 
-void CBoard::initLight()
+void CComInfo::initLight()
 {
     std::vector<CGameObj *> list;
     CGameObjMan::GetObjs(3, list);
@@ -42,7 +42,7 @@ void CBoard::initLight()
     }
 }
 
-void CBoard::initBoss()
+void CComInfo::initBoss()
 {
     m_bossPos.x = 0.0f;
     m_bossPos.y = 0.0f;
@@ -51,13 +51,13 @@ void CBoard::initBoss()
     m_bossState = -1;
 }
 
-void CBoard::on_update()
+void CComInfo::on_update()
 {
     updatePlayer();
     updateBoss();
 }
 
-void CBoard::updatePlayer()
+void CComInfo::updatePlayer()
 {
     std::vector<CGameObj *> list;
     CGameObjMan::GetObjs(1, list);
@@ -68,7 +68,7 @@ void CBoard::updatePlayer()
     }
 }
 
-void CBoard::updateBoss()
+void CComInfo::updateBoss()
 {
     std::vector<CGameObj *> list;
     CGameObjMan::GetObjs(2, list);

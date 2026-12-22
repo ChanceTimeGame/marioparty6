@@ -1,7 +1,7 @@
-/* board.h -- m673::CBoard (board.cpp): what the computer players know: where the players, the lights and the boss are.
+/* com_info.h -- m673::CComInfo (com_info.cpp): what the computer players know: where the players, the lights and the boss are.
  * Size 0x70. */
-#ifndef M673DLL_BOARD_H
-#define M673DLL_BOARD_H
+#ifndef M673DLL_COM_INFO_H
+#define M673DLL_COM_INFO_H
 
 #include "REL/m673DLL/game_object.h"
 #include "REL/m673DLL/singleton.h"
@@ -11,15 +11,19 @@ namespace m673 {
 
 class CPlayer;
 
-class CBoard : public CGameObj, public CSingleton<CBoard> {
+class CComInfo : public CGameObj, public CSingleton<CComInfo> {
 public:
     enum { PLAYER_NUM = 4 };
 
-    CBoard();
-    virtual ~CBoard();
+    CComInfo();
+    virtual ~CComInfo();
     virtual void on_update();
-    CPlayer *getPlayer(int no) { return m_player.at(no); }
+    CPlayer *getPlayer(int no) const { return m_player.at(no); }
+    Vec getBossPos() const { return m_bossPos; }
+    float getBossRot() const { return m_bossRotY; }
+    int getBossState() const { return m_bossState; }
 
+private:
     std::vector<CPlayer *> m_player; /* 0x10 */
     Vec m_playerPos[PLAYER_NUM];     /* 0x1C */
     bool m_aliveF[PLAYER_NUM];       /* 0x4C */
@@ -28,7 +32,6 @@ public:
     float m_bossRotY;                /* 0x68 */
     int m_bossState;                 /* 0x6C -1 before the first update */
 
-private:
     void initPlayer();
     void initLight();
     void initBoss();

@@ -48,9 +48,10 @@ public:
     void setProc(ProcFunc proc) { m_proc = proc; }
     void setAct(ProcFunc act) { m_act = act; }
     float getRotY() const { return m_rotY; }
+    bool isEnd() const { return m_endF; }
     int getState() const { return m_state; }
 
-    CHitCircle m_hit;                 /* 0x024 */
+    CHitSphere m_hit;                 /* 0x024 */
     Vec m_dir;                        /* 0x04C */
     float m_rotY;                     /* 0x058 degrees */
     Vec m_goal;                       /* 0x05C */
@@ -59,7 +60,7 @@ public:
     Vec m_lightPos;                   /* 0x070 */
     float m_lightOfs;                 /* 0x07C */
     float m_lightLevel;               /* 0x080 */
-    bool m_introF;                    /* 0x084 */
+    bool m_endF;                      /* 0x084 the show is over */
     float m_fallSpeed;                /* 0x088 */
     int m_introCount;                 /* 0x08C */
     int m_riseCount;                  /* 0x090 */

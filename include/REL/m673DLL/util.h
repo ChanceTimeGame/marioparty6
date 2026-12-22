@@ -9,7 +9,7 @@ template <class T>
 T SecToFrame(T sec);
 
 /* minigame.h defines the same template: a file that needs both includes minigame.h first, or defines
- * M673DLL_MINIGAME_AFTER when its constants come after m673.h's */
+ * M673DLL_MINIGAME_AFTER when its constants come after the game's header's */
 #if !defined(M673DLL_MINIGAME_H) && !defined(M673DLL_MINIGAME_AFTER)
 template <class T>
 T SecToFrame(T sec)
@@ -75,6 +75,14 @@ inline Vec &SetVec(Vec *v, double x, double y, double z)
     return *v;
 }
 
+inline Vec &SetVec(Vec *v, const Vec &src)
+{
+    v->x = src.x;
+    v->y = src.y;
+    v->z = src.z;
+    return *v;
+}
+
 inline float Length(const Vec &v)
 {
     return PSVECMag(&v);
@@ -103,5 +111,12 @@ inline Vec &Scale(Vec &v, float s)
     PSVECScale(&v, &v, s);
     return v;
 }
+
+inline void Add(Vec *a, const Vec &b)
+{
+    PSVECAdd(&b, a, a);
+}
+
+bool IsZero(const Vec &v); /* vec.cpp */
 
 #endif

@@ -1928,7 +1928,7 @@ config.libs = [
         objects={
             Object(NonMatching, "REL/m673DLL/tu_0000.cpp"),
             Object(NonMatching, "REL/m673DLL/tu_09B4.cpp"),
-            Object(Matching, "REL/m673DLL/board.cpp"),
+            Object(Matching, "REL/m673DLL/com_info.cpp"),
             Object(Matching, "REL/m673DLL/marker.cpp"),
             Object(NonMatching, "REL/m673DLL/boss.cpp"),
             Object(Matching, "REL/m673DLL/light.cpp"),
@@ -1936,7 +1936,7 @@ config.libs = [
             Object(NonMatching, "REL/m673DLL/camera_obj.cpp"),
             Object(NonMatching, "REL/m673DLL/dark.cpp"),
             Object(NonMatching, "REL/m673DLL/player.cpp"),
-            Object(NonMatching, "REL/m673DLL/effect.cpp"),
+            Object(Matching, "REL/m673DLL/dust.cpp"),
             Object(Matching, "REL/m673DLL/sound3d.cpp"),
             Object(Matching, "REL/m673DLL/heap.cpp"),
             Object(Matching, "REL/m673DLL/new.cpp"),

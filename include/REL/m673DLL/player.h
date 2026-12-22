@@ -25,7 +25,7 @@ class CPlayer : public CGameObj {
 public:
     typedef void (CPlayer::*ProcFunc)();
 
-    CPlayer(int no, const Vec *pos);
+    CPlayer(int playerNo, const Vec &pos);
     virtual ~CPlayer();
     virtual void on_update();
     void procIdle();
@@ -45,8 +45,8 @@ public:
     void onLight(const CEvent *event);
     void onDark(const CEvent *event);
     void onQuake(const CEvent *event);
-    static void OnPunch(MGPLAYER *player, MGPLAYER *other);
-    void addPunch();
+    static void OnHit(MGPLAYER *player, MGPLAYER *other);
+    void addWallTime();
     void setProc(ProcFunc proc) { m_proc = proc; }
     void getPos(Vec *pos) const
     {
@@ -54,21 +54,26 @@ public:
         pos->y = m_hit.m_pos.y;
         pos->z = m_hit.m_pos.z;
     }
+    int getPlayerNo() const { return m_playerNo; }
+    bool isEnd() const { return m_endF; }
+    MGPLAYER *getPlayer() const { return m_player; }
+    int getWallTime() const { return m_wallTime; }
+    void resetWallTime() { m_wallTime = 0; }
     const bool isAlive() const { return m_aliveF; }
 
     s16 m_model;                    /* 0x10 */
     s16 m_charNo;                   /* 0x12 */
-    int m_no;                       /* 0x14 */
+    int m_playerNo;                 /* 0x14 */
     bool m_endF;                    /* 0x18 the end of what it does last */
     MGPLAYER *m_player;             /* 0x1C */
-    std::auto_ptr<CCom> m_com;      /* 0x20 */
-    CHitCircle m_hit;               /* 0x24 */
+    std::auto_ptr<CInput> m_input;  /* 0x20 */
+    CHitSphere m_hit;               /* 0x24 */
     float m_rotY;                   /* 0x4C */
     bool m_aliveF;                  /* 0x50 */
     std::auto_ptr<CLight> m_light;  /* 0x54 */
     Vec m_lightPos;                 /* 0x58 */
     u16 m_count;                    /* 0x64 frames */
-    int m_punchNum;                 /* 0x68 */
+    int m_wallTime;                 /* 0x68 */
     CPlayerStart m_start;           /* 0x6C */
     CEventHM m_event;               /* 0x80 */
     CEventHM m_sceneEvent;          /* 0x88 */
@@ -78,7 +83,7 @@ public:
     std::vector<s16> m_motion;      /* 0xA8 */
 };
 
-CCom *CreateCom(CPlayer *player, int no);
+CInput *CreateInput(CPlayer *player, int playerNo);
 
 } // namespace m673
 
