@@ -20,6 +20,17 @@ CCharger::CCharger() : CGameObj(3)
 
 CCharger::~CCharger() {}
 
+
+
+
+
+
+
+
+
+
+
+
 float CCharger::getCharge(int id)
 {
     assert((id >= 0) && (id < 4));
@@ -45,7 +56,6 @@ void CCharger::on_event(const CEvent *event)
     if (event->type != EVENT_CHARGE || event->data == NULL) {
         return;
     }
-
     int ch = event->ch - 1;
     assert((ch >= 0) && (ch < 4));
     m_charge[ch] += *(float *)event->data;

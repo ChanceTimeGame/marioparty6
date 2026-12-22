@@ -24,6 +24,36 @@ CMap::CMap()
     new CGate(0x620004, 1);
     CreateMachines(m_machineModel);
     new CCharger;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     int lights = Hu3DModelLightInfoSet(m_machineModel, TRUE);
     assert(lights > 0);
     Hu3DZClearLayerSet(1);
@@ -31,13 +61,18 @@ CMap::CMap()
 
 CMap::~CMap() {}
 
+
+
+
+
+
 Vec *CMap::getLightDir(Vec *dir)
 {
     s16 light_id = Hu3DModelLightIdGet(m_machineModel, "inf_light1");
     assert(light_id >= 0);
     Vec pos;
     GXColor color;
-    Hu3DGLightParamGet(light_id, &pos, dir, &color);
+    Hu3DGLightParamGet((int)light_id, &pos, dir, &color);
     return dir;
 }
 

@@ -15,6 +15,32 @@
 
 namespace m639 {
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* Size 0x44 */
 struct CGameWork {
     CGameWork() : m_timer(0), m_countWait(s_maxTime - s_countTime)
@@ -116,8 +142,7 @@ void CGameMaster::thread_exec(int param)
 
 bool CGameMaster::checkEnd()
 {
-    int &countWait = m_work->m_countWait;
-    bool timeUp = countWait <= 0 && m_work->m_timer.checkDone();
+    bool timeUp = IsCountEnd(m_work->m_countWait) && m_work->m_timer.checkDone();
     bool full = CCharger::getInstance()->isTeamFull(0) || CCharger::getInstance()->isTeamFull(1);
     return timeUp || full;
 }

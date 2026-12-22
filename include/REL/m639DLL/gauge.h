@@ -43,7 +43,6 @@ public:
     virtual void on_update();
     static void Draw(HUSPRITE *sprite);
     void draw();
-    ANIMDATA *getAnim(int no) { return m_anim[no]; }
 
     bool m_playF;                                    /* 0x10 */
     CLerp<float> m_tpLvl;                            /* 0x14 */

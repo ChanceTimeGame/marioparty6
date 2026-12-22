@@ -22,9 +22,9 @@ CGauge::CGauge() : m_playF(false), m_tpLvl(0.0f)
     for (int i = 0; i < NUMBEROF_ANIM; i++) {
         m_anim.push_back(HuSprAnimRead(HuDataSelHeapReadNum(s_animNum[i], HU_MEMNUM_OVL, HEAP_MODEL)));
     }
-    HUSPR_GROUPID grp = HuSprGrpCreate(1);
-    HUSPRID spr = HuSprFuncCreate(Draw, 101);
-    HuSprGrpMemberSet(grp, 0, spr);
+    s16 grp = HuSprGrpCreate(1);
+    s16 spr = HuSprFuncCreate(Draw, 101);
+    HuSprGrpMemberSet((int)grp, 0, (int)spr);
     for (int i = 0; i < NUMBEROF_TEAM; i++) {
         m_team[i].reset(new CTeamGauge(i));
     }
@@ -75,11 +75,11 @@ void CGauge::draw()
 
 CTeamGauge::CTeamGauge(int team)
     : m_team(team), m_player0(team * 2), m_player1(team * 2 + 1),
-      m_frame(CGauge::getInstance()->getAnim(ANIM_FRAME + team), false),
-      m_face0(CGauge::getInstance()->getAnim(CPlayer::GetCharNo(m_player0) + ANIM_FACE),
-          CGauge::getInstance()->getAnim(ANIM_FACE_MASK), false),
-      m_face1(CGauge::getInstance()->getAnim(CPlayer::GetCharNo(m_player1) + ANIM_FACE),
-          CGauge::getInstance()->getAnim(ANIM_FACE_MASK), false)
+      m_frame(CGauge::getInstance()->m_anim[ANIM_FRAME + team], false),
+      m_face0(CGauge::getInstance()->m_anim[CPlayer::GetCharNo(m_player0) + ANIM_FACE],
+          CGauge::getInstance()->m_anim[ANIM_FACE_MASK], false),
+      m_face1(CGauge::getInstance()->m_anim[CPlayer::GetCharNo(m_player1) + ANIM_FACE],
+          CGauge::getInstance()->m_anim[ANIM_FACE_MASK], false)
 {
     m_frame.m_x = team == 0 ? 17.0f + m_frame.m_centerX : 623.0f - m_frame.m_centerX;
     m_frame.m_y = 40.0f + m_frame.m_centerY;
@@ -95,8 +95,8 @@ CTeamGauge::CTeamGauge(int team)
     for (int i = 0; i < NUMBEROF_CELL; i++) {
         int anim0 = m_player0 + ANIM_CELL;
         int anim1 = m_player1 + ANIM_CELL;
-        m_cell[0][i].reset(new CSprite(CGauge::getInstance()->getAnim(anim0), true));
-        m_cell[1][i].reset(new CSprite(CGauge::getInstance()->getAnim(anim1), true));
+        m_cell[0][i].reset(new CSprite(CGauge::getInstance()->m_anim[anim0], true));
+        m_cell[1][i].reset(new CSprite(CGauge::getInstance()->m_anim[anim1], true));
         float x = -63.0f + 9.0f * i;
         m_cell[0][i]->m_x = m_frame.m_x + x;
         m_cell[0][i]->m_y = m_frame.m_y;
@@ -106,7 +106,7 @@ CTeamGauge::CTeamGauge(int team)
         m_cell[1][i]->m_tpLvl = 0.0f;
     }
     for (int i = 0; i < NUMBEROF_PLAYER; i++) {
-        m_spark[i].reset(new CSprite(CGauge::getInstance()->getAnim(ANIM_SPARK), true));
+        m_spark[i].reset(new CSprite(CGauge::getInstance()->m_anim[ANIM_SPARK], true));
         m_spark[i]->m_tpLvl = 0.0f;
     }
 }

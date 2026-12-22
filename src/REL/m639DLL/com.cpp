@@ -33,8 +33,7 @@ void CComPlayer::on_update()
     float rate = 1.0 + CRandom::frandom(-0.4f, 0.3f);
     float step = rate * (M_PI * speed / SecToFrame(1));
     float prev = m_angle;
-    m_angle += step;
-    if (m_angle > 2 * M_PI) {
+    if ((m_angle += step) > 2 * M_PI) {
         m_angle -= 2 * M_PI;
     }
     if (prev < (float)(M_PI / 2) && m_angle >= (float)(M_PI / 2)) {

@@ -75,7 +75,8 @@ void CCameraObj::procIdle()
 /* not called */
 void CCameraObj::startWinnerZoom()
 {
-    switch (CJudge::getInstance()->getWinner()) {
+    int winner = CJudge::getInstance()->getWinner();
+    switch (winner) {
         case 0:
             m_view = VIEW_WINNER0;
             break;
@@ -83,7 +84,7 @@ void CCameraObj::startWinnerZoom()
             m_view = VIEW_WINNER1;
             break;
         default:
-            m_execFlags &= ~(1 << 4);
+            m_execFlags &= ~(1 << 3);
             return;
     }
     m_frame = 0;
@@ -99,7 +100,7 @@ void CCameraObj::procWinnerZoom()
     m_camera.lerpView(from, to, t);
     m_camera.setPos(1);
     if (m_frame >= time) {
-        m_execFlags &= ~(1 << 4);
+        m_execFlags &= ~(1 << 3);
         setProc(&CCameraObj::procIdle);
     }
 }

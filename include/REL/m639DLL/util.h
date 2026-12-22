@@ -51,6 +51,20 @@ inline float Length(const Vec &v)
     return PSVECMag(&v);
 }
 
+/* out = a - b */
+inline Vec &Subtract(const Vec &a, const Vec &b, Vec &out)
+{
+    PSVECSubtract(&a, &b, &out);
+    return out;
+}
+
+/* also sets out to a - b */
+inline float Distance(const Vec &a, const Vec &b, Vec &out)
+{
+    PSVECSubtract(&a, &b, &out);
+    return Length(out);
+}
+
 inline Vec &Scale(Vec &v, float s)
 {
     PSVECScale(&v, &v, s);
@@ -65,6 +79,11 @@ inline bool CountDown(int &timer)
         end = true;
     }
     return end;
+}
+
+inline bool IsCountEnd(const int &timer)
+{
+    return timer <= 0;
 }
 
 #endif

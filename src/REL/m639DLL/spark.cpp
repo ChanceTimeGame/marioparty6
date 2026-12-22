@@ -19,9 +19,9 @@ CSparkLine::CSparkLine(const Vec &pos, const Vec &move) : m_startMove(move), m_l
     m_pos[1].x = m_pos[0].x;
     m_pos[1].y = m_pos[0].y;
     m_pos[1].z = m_pos[0].z;
-    m_pos[1].x -= CRandom::frandom(-1.0f, 0.0f) * 20.0;
-    m_pos[1].y -= CRandom::frandom(0.0f, 1.0f) * 10.0;
-    m_pos[1].z -= CRandom::frandom(0.0f, 1.0f) * 20.0;
+    m_pos[1].x -= CRandom::frandom(-1.0f, 0.0f) * MeterToCm(0.2);
+    m_pos[1].y -= CRandom::frandom(0.0f, 1.0f) * MeterToCm(0.1);
+    m_pos[1].z -= CRandom::frandom(0.0f, 1.0f) * MeterToCm(0.2);
     m_move[0].x = move.x;
     m_move[0].y = move.y;
     m_move[0].z = move.z;
@@ -32,8 +32,7 @@ CSparkLine::CSparkLine(const Vec &pos, const Vec &move) : m_startMove(move), m_l
     m_move[1].y *= 1.0 + CRandom::frandom(-0.2f, 0.2f);
     m_move[1].z *= 1.0 + CRandom::frandom(-0.2f, 0.2f);
     Vec dir;
-    PSVECSubtract(&m_pos[0], &m_pos[1], &dir);
-    m_length = Length(dir);
+    m_length = Distance(m_pos[0], m_pos[1], dir);
 }
 
 CSpark::CSpark(const Vec &pos, const Vec &move) : CHookObj(5)
@@ -63,19 +62,17 @@ bool CSparkLine::update()
         pos.y -= s_gravity;
     }
     Vec dir;
-    PSVECSubtract(&m_pos[1], &m_pos[0], &dir);
-    float length = Length(dir);
+    float length = Distance(m_pos[1], m_pos[0], dir);
     if (length > m_length) {
-        float scale = (length - m_length) * 0.5f / length;
+        float scale = (length - m_length) / 2.0f / length;
         PSVECScale(&dir, &dir, scale);
         PSVECAdd(&m_pos[0], &dir, &m_pos[0]);
         PSVECSubtract(&m_pos[1], &dir, &m_pos[1]);
     }
     for (int i = 0; i < 2; i++) {
-        PSVECSubtract(&m_pos[i], &old[i], &m_move[i]);
-        Scale(m_move[i], 0.99f);
+        Scale(Subtract(m_pos[i], old[i], m_move[i]), 0.99f);
     }
-    m_life -= (Length(m_move[0]) + Length(m_move[1])) * 0.5f;
+    m_life -= (Length(m_move[0]) + Length(m_move[1])) / 2.0f;
     return m_life > 0.0f;
 }
 
