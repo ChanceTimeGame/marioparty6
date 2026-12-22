@@ -83,11 +83,15 @@ struct M607Npc_s {
     MGACTOR *actor; /* 0x04 */
     s32 no; /* 0x08: 0 and 1 are worth three points */
     s32 state; /* 0x0C: 1 and 2 can be picked up, 3 carried, 4 touched */
-    u8 unk10[0x1C]; /* 0x10 */
+    s32 timer; /* 0x10 */
+    float swing; /* 0x14: -1 to 1 */
+    float swingTo; /* 0x18 */
+    float rotSpeed; /* 0x1C */
+    HuVecF pos; /* 0x20: where it starts to fall */
     M607_PLAYER *player; /* 0x2C: carrier */
-    s32 unk30; /* 0x30 */
-    void *data; /* 0x34 */
-    s32 unk38; /* 0x38 */
+    s32 bigF; /* 0x30: number 0 or 1 */
+    void *data; /* 0x34: particle animation */
+    s16 seNo; /* 0x38: emitter sound of a big one */
 }; /* size 0x3C */
 
 /* The character that things are brought to (fn_1_90E0) (size 0x4C) */
@@ -95,12 +99,47 @@ struct M607Boss_s {
     OMOBJ *obj; /* 0x00 */
     MGACTOR *actor; /* 0x04 */
     s32 motNo; /* 0x08 */
-    u8 unkC[0x30]; /* 0x0C */
+    s32 timer; /* 0x0C */
+    s32 side; /* 0x10: 1 or -1, the way round the stage */
+    u8 unk14[0x18]; /* 0x14 */
+    float angle; /* 0x2C: radians */
+    HuVecF dir; /* 0x30 */
     s32 state; /* 0x3C: 0 free, 1 receiving */
     M607_PLAYER *player; /* 0x40 */
     OMOBJ *npcObj; /* 0x44 */
     M607_NPC *npc; /* 0x48 */
 }; /* size 0x4C */
+
+/* One of the flock that flies across the stage at the start (size 0x30) */
+typedef struct M607Fly_s {
+    HU3D_MODELID mdlId; /* 0x00 */
+    HuVecF pos; /* 0x04 */
+    float unk10; /* 0x10 */
+    float velY; /* 0x14 */
+    float unk18; /* 0x18 */
+    float phase; /* 0x1C */
+    float speed; /* 0x20 */
+    float radius; /* 0x24 */
+    float rotX; /* 0x28 */
+    s32 timer; /* 0x2C */
+} M607_FLY;
+
+#define M607_FLY_MAX 150
+
+/* The flock (fn_1_EA48) (size 0x1C28) */
+typedef struct M607FlyMan_s {
+    M607_FLY fly[M607_FLY_MAX]; /* 0x0000 */
+    s32 timer; /* 0x1C20 */
+    HU3D_MODELID effMdlId; /* 0x1C24: particle */
+} M607_FLYMAN;
+
+/* The falling things' object (fn_1_CEA8) (size 0xC10) */
+typedef struct M607NpcMan_s {
+    HuVecF pos[256]; /* 0x000: where one may fall */
+    s32 posNum; /* 0xC00 */
+    s32 bigF[2]; /* 0xC04: the big one has been dropped */
+    s32 unkC0C; /* 0xC0C */
+} M607_NPCMAN;
 
 /* setup.c (0x0-0x364) */
 void ObjectSetup(void);
@@ -177,13 +216,33 @@ BOOL fn_1_84C8(void);
 void fn_1_84E4(M607_BOSS *boss, s32 motNo, float shift, u32 attr);
 int fn_1_8564(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b);
 void fn_1_90E0(OMOBJ *obj);
+void fn_1_93D8(OMOBJ *obj);
+void fn_1_9590(OMOBJ *obj);
+void fn_1_964C(OMOBJ *obj);
+void fn_1_9F24(OMOBJ *obj);
+void fn_1_AD60(OMOBJ *obj);
+void fn_1_B248(OMOBJ *obj);
+void fn_1_B998(OMOBJ *obj);
+void fn_1_C004(OMOBJ *obj);
+void fn_1_C0A8(OMOBJ *obj);
+void fn_1_CACC(OMOBJ *obj);
 void fn_1_CEA8(OMOBJ *obj);
+void fn_1_D16C(OMOBJ *obj);
+void fn_1_D1C4(OMOBJ *obj);
+void fn_1_D464(OMOBJ *obj);
 void fn_1_D468(s32 npcNo, s32 playerNo);
 void fn_1_D4C4(s32 npcNo);
 void fn_1_D59C(s32 npcNo);
 s32 fn_1_D630(s32 npcNo);
 void fn_1_D83C(OMOBJ *obj);
+void fn_1_DCCC(OMOBJ *obj);
+void fn_1_DE2C(OMOBJ *obj);
+void fn_1_E34C(OMOBJ *obj);
+void fn_1_E4D0(OMOBJ *obj);
+void fn_1_E544(OMOBJ *obj);
 void fn_1_EA48(OMOBJ *obj);
+void fn_1_F08C(OMOBJ *obj);
+void fn_1_F1D4(OMOBJ *obj);
 
 extern OMOBJMAN *lbl_1_bss_4;
 
