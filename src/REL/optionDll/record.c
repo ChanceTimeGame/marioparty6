@@ -742,7 +742,7 @@ void fn_1_7A74(void)
         else if (HuPadDStkRep[0] & PAD_BUTTON_DOWN) {
             dirY = 5;
         }
-        if (dirX + dirY + no < 0 || dirX + dirY + no >= 10) {
+        if (no + dirX + dirY < 0 || no + dirX + dirY >= 10) {
             dirX = dirY = 0;
         }
         if (dirX != 0 || dirY != 0) {
@@ -750,7 +750,7 @@ void fn_1_7A74(void)
             rotY = 0.0f;
             Hu3DModelRotSet(lbl_1_bss_66E[no + 14], 0, 0, 0);
             HuSprScaleSet(lbl_1_bss_5D4, no + 8, 1, 1);
-            no = dirX + dirY + no;
+            no += dirX + dirY;
             HuSprScaleSet(lbl_1_bss_5D4, no + 8, 1.2f, 1.2f);
             fn_1_85E4(no, 1);
         }

@@ -2,8 +2,8 @@
 #define _REL_OPTIONDLL_OPTION_H
 
 /* The options screen. Retail files, in link order:
-   option.c (the menu), record.c (the records), sound.c (the sound test), mictest.c (the
-   microphone test) and load.c (models, sprites and the panel textures). */
+   option.c (the menu), record.c (the records), sound.c (the sound test), mic.c (the
+   microphone test) and model.c (models, sprites and the panel textures). */
 
 #include "dolphin.h"
 #include "game/animdata.h"
@@ -127,11 +127,11 @@ void fn_1_C3FC(s16 no);
 /* sound.c */
 void fn_1_C484(void);
 
-/* mictest.c */
+/* mic.c */
 void fn_1_E6F8(void);
 void fn_1_EA6C(void);
 
-/* load.c */
+/* model.c */
 extern ANIMDATA *lbl_1_bss_BF8[OPT_ANIM_MAX];
 
 void fn_1_F1D8(void);
