@@ -1,6 +1,6 @@
 /* thread.h -- CThread (thread.cpp): an OSThread with its stack. Size 0x31C. */
-#ifndef M648DLL_THREAD_H
-#define M648DLL_THREAD_H
+#ifndef M624DLL_THREAD_H
+#define M624DLL_THREAD_H
 
 #include "REL/m624DLL/game.h"
 

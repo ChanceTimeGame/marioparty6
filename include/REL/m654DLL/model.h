@@ -1,6 +1,6 @@
 /* model.h -- CModel (model.cpp): a Hu3D model with helpers. Size 2, no virtuals. */
-#ifndef M648DLL_MODEL_H
-#define M648DLL_MODEL_H
+#ifndef M654DLL_MODEL_H
+#define M654DLL_MODEL_H
 
 #include "REL/m654DLL/game.h"
 
@@ -44,7 +44,7 @@ public:
     void setCamera(u16 camBit);
     bool setCameraInfo(u16 camBit);
     void getLight(char *name, Vec *pos, Vec *dir, GXColor *color) const;
-    void setLightInfo(bool dynamic);
+    int setLightInfo(bool dynamic); /* returns the number of lights */
     void setAmbColor(const Vec *color);
     void setHookData(void *data);
     Mtx *getMatrix();

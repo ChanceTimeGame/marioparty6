@@ -1,17 +1,17 @@
 /* ctrl_point.h -- CCtrlPoint (ctrl_point.cpp): a weighted control point of a curve. Every point is on one global
  * singly linked list; collect() gathers those of a curve number. Size 0x1C. */
-#ifndef M648DLL_CTRL_POINT_H
-#define M648DLL_CTRL_POINT_H
+#ifndef M654DLL_CTRL_POINT_H
+#define M654DLL_CTRL_POINT_H
 
 #include "REL/m654DLL/game.h"
 #include <vector>
 
 class CCtrlPoint {
 public:
-    CCtrlPoint(int id);
+    CCtrlPoint(int id = 0);
     CCtrlPoint(const CCtrlPoint &p);
     CCtrlPoint(const Quaternion &pos, int id);
-    CCtrlPoint(const Vec &pos, int id);
+    CCtrlPoint(const Vec &pos, int id = 0);
     CCtrlPoint &operator=(const CCtrlPoint &p);
     void setPos(const Quaternion &pos);
     void setPos(const Vec &pos);

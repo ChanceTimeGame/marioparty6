@@ -1,6 +1,6 @@
 /* model.h -- CModel (model.cpp): a Hu3D model with helpers. Size 2, no virtuals. */
-#ifndef M648DLL_MODEL_H
-#define M648DLL_MODEL_H
+#ifndef M624DLL_MODEL_H
+#define M624DLL_MODEL_H
 
 #include "REL/m624DLL/game.h"
 

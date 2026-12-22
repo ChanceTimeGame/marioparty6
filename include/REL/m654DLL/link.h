@@ -1,7 +1,7 @@
 /* link.h -- CLinkNode and CLinkList (linknode.cpp): intrusive circular doubly linked lists; a list is its own
  * sentinel. */
-#ifndef M648DLL_LINK_H
-#define M648DLL_LINK_H
+#ifndef M654DLL_LINK_H
+#define M654DLL_LINK_H
 
 #include "REL/m654DLL/game.h"
 

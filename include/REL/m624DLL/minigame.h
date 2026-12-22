@@ -1,7 +1,7 @@
 /* minigame.h -- CMinigameCore (minigame_core.cpp): the minigame's root object, created by ObjectSetup. It owns the
  * omObj that drives everything, the winner list, the start/finish/winner messages and the exit. Size 0x1C. */
-#ifndef M648DLL_MINIGAME_H
-#define M648DLL_MINIGAME_H
+#ifndef M624DLL_MINIGAME_H
+#define M624DLL_MINIGAME_H
 
 #include "REL/m624DLL/game.h"
 #include "REL/m624DLL/singleton.h"
@@ -26,7 +26,7 @@ public:
     virtual void on_close() = 0;          /* 0x14 */
 
     void setup(int objMax, int prio);
-    void actorSetup(int objMax, int prio);
+    void actorSetup();
     static void ObjUpdate(OMOBJ *obj);
     void update();
     static void MgExit(OMOBJ *obj);

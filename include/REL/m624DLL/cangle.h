@@ -21,6 +21,7 @@ class CAngle {
 public:
     /* this order decides the order the instances come out in */
     CAngle(T a, T b, T v);
+    T diff(T a, T b); /* the shortest signed difference b - a */
     void set(T v);
     T approach(T v, double rate); /* moves m_value toward v by rate times the difference */
     T wrap(T v);
@@ -80,6 +81,14 @@ T CAngle<T>::wrap(T v)
         return m_min + (T)fmod(v - m_max, m_range);
     }
     return v;
+}
+
+template <class T>
+T CAngle<T>::diff(T a, T b)
+{
+    T d = wrap(b) - wrap(a);
+    T ad = d < 0 ? -d : d;
+    return ad < m_range / 2 ? d : (m_range - ad) * (d < 0 ? 1 : -1);
 }
 
 #endif

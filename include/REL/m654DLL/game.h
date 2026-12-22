@@ -1,14 +1,14 @@
 /* game.h -- the one place the C game and SDK headers enter the C++ framework and m654's C++ files.
  * Everything declared here has C linkage. */
-#ifndef M648DLL_GAME_H
-#define M648DLL_GAME_H
+#ifndef M654DLL_GAME_H
+#define M654DLL_GAME_H
 
 #include <stddef.h>
 
 /* math.h's sqrtf puts two static doubles (0.5 and 3.0) first in the .rodata of every C++ file that includes it.
- * Only gamemaster.cpp has them in retail: it defines M648DLL_MATH_H before including this header. The other files
+ * Only gamemaster.cpp has them in retail: it defines M654DLL_MATH_H before including this header. The other files
  * see these declarations instead. */
-#ifndef M648DLL_MATH_H
+#ifndef M654DLL_MATH_H
 #define _MATH_H
 #define M_PI 3.141592653589793
 

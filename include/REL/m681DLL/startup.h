@@ -1,6 +1,6 @@
 /* startup.h -- startup.cpp: _prolog, _epilog and a hook CMinigameCore calls when it is created. */
-#ifndef M648DLL_STARTUP_H
-#define M648DLL_STARTUP_H
+#ifndef M681DLL_STARTUP_H
+#define M681DLL_STARTUP_H
 
 void startup();
 

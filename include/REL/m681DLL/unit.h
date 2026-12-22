@@ -10,7 +10,7 @@
 #ifdef M681DLL_MINIGAME_LATER
 template <class T>
 T SecToFrame(T sec);
-#elif !defined(M648DLL_MINIGAME_H)
+#elif !defined(M681DLL_MINIGAME_H)
 template <class T>
 T SecToFrame(T sec)
 {

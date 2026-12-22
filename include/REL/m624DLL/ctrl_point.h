@@ -1,7 +1,7 @@
 /* ctrl_point.h -- CCtrlPoint (ctrl_point.cpp): a weighted control point of a curve. Every point is on one global
  * singly linked list; collect() gathers those of a curve number. Size 0x1C. */
-#ifndef M648DLL_CTRL_POINT_H
-#define M648DLL_CTRL_POINT_H
+#ifndef M624DLL_CTRL_POINT_H
+#define M624DLL_CTRL_POINT_H
 
 #include "REL/m624DLL/game.h"
 #include <vector>
