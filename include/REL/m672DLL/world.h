@@ -22,7 +22,7 @@ public:
         unused1();
         unused2();
     }
-    s16 getLightId() const { return m_lightId; }
+    const s16 getLightId() const { return m_lightId; }
     ANIMDATA *getAnim(int no) { return m_anim.at(no); }
 
 private:

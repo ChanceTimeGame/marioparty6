@@ -6,12 +6,6 @@
 extern "C" void HuSprTexLoad(ANIMDATA *anim, s16 bmpNo, s16 texMapId, GXTexWrapMode wrapS, GXTexWrapMode wrapT,
     GXTexFilter filter);
 
-static inline Vec &Scale(Vec &v, float scale)
-{
-    PSVECScale(&v, &v, scale);
-    return v;
-}
-
 namespace m672 {
 
 static bool IsZero(Vec v);

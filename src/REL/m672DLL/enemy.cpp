@@ -33,7 +33,8 @@ CEnemy::CEnemy(unsigned int dataNum, const Vec *pos, float rotY)
     Hu3DLLightInfinitytSet(id, m_light);
     Vec amb = { 0.7f, 0.7f, 0.7f };
     setAmbColor(&amb);
-    Hu3DModelLightBitReset(id, CWorld::getInstance()->getLightId());
+    CWorld *world = CWorld::getInstance();
+    Hu3DModelLightBitReset(id, world->getLightId());
 }
 
 CEnemy::~CEnemy()

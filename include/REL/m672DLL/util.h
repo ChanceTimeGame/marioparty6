@@ -53,6 +53,12 @@ inline HU3D_MODELID ModelId(const CModel *model)
     return model->id();
 }
 
+inline Vec &Scale(Vec &v, float s)
+{
+    PSVECScale(&v, &v, s);
+    return v;
+}
+
 inline float Length(const Vec &v)
 {
     return PSVECMag(&v);
