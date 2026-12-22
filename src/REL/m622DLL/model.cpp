@@ -55,7 +55,7 @@ CModel::CModel(int charNo, int type) : CModelHandle(CharModelCreate(charNo, GetC
     initAttr();
 }
 
-CModel::CModel(const CModel &src) : CModelHandle(Hu3DModelLink(src.m_id))
+CModel::CModel(const CModel &src) : CModelHandle(Hu3DModelLink(src))
 {
     initAttr();
 }
@@ -217,15 +217,16 @@ Mtx *CModel::getMatrix() { return &Hu3DData[m_id].mtx; }
 
 void CModel::setMatrix(Mtx m) { Mtx *mtx = getMatrix(); MTXCopy(m, *mtx); }
 
+
+
+
+
+
+
+
 HSF_OBJECT *CModel::getObjPtr(char *name) const
 {
     HSF_OBJECT *p = Hu3DModelObjPtrGet(m_id, name);
-
-
-
-
-
-
     assert(p != NULL);
     return p;
 }

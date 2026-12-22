@@ -6,24 +6,46 @@ Sections:
 	.data       type:data align:8
 	.bss        type:bss align:8
 
-REL/m622DLL/tu_0000.cpp:
-	.text       start:0x00000000 end:0x000004EC
+REL/m622DLL/gamemaster.cpp:
+	.text       start:0x00000000 end:0x00000518
 	.ctors      start:0x00000000 end:0x00000004
+	.rodata     start:0x00000000 end:0x00000030
+	.data       start:0x00000000 end:0x00000030
+	.bss        start:0x00000000 end:0x00000028
 
-REL/m622DLL/tu_04EC.cpp:
-	.text       start:0x000004EC end:0x000053C4
+REL/m622DLL/belt.cpp:
+	.text       start:0x00000518 end:0x000055D4
 	.ctors      start:0x00000004 end:0x00000008
+	.rodata     start:0x00000030 end:0x00000188
+	.data       start:0x00000030 end:0x00000108
+	.bss        start:0x00000028 end:0x000000B8
 
-REL/m622DLL/tu_53C4.cpp:
-	.text       start:0x000053C4 end:0x000056B4
+REL/m622DLL/objectsetup.cpp:
+	.text       start:0x000055D4 end:0x000056B4
 	.ctors      start:0x00000008 end:0x0000000C
+	.rodata     start:0x00000188 end:0x000001A0
+	.bss        start:0x000000B8 end:0x000000C8
 
-REL/m622DLL/tu_56B4.cpp:
-	.text       start:0x000056B4 end:0x00008AA4
+REL/m622DLL/camera_obj.cpp:
+	.text       start:0x000056B4 end:0x000061F8
+	.rodata     start:0x000001A0 end:0x00000258
+	.data       start:0x00000108 end:0x00000170
+
+REL/m622DLL/effect.cpp:
+	.text       start:0x000061F8 end:0x000063DC
+	.data       start:0x00000170 end:0x000001A0
+
+REL/m622DLL/stage.cpp:
+	.text       start:0x000063DC end:0x00006748
+	.rodata     start:0x00000258 end:0x00000260
+	.data       start:0x000001A0 end:0x000001D0
+
+REL/m622DLL/player.cpp:
+	.text       start:0x00006748 end:0x00008AFC
 	.ctors      start:0x0000000C end:0x00000010
-
-REL/m622DLL/tu_8AA4.cpp:
-	.text       start:0x00008AA4 end:0x00008AFC
+	.rodata     start:0x00000260 end:0x000002E8
+	.data       start:0x000001D0 end:0x00000318
+	.bss        start:0x000000C8 end:0x000000F0
 
 REL/m622DLL/score.cpp:
 	.text       start:0x00008AFC end:0x00009220

@@ -10,6 +10,8 @@ public:
     CModelHandle(HU3D_MODELID id = -1) : m_id(id) {}
     ~CModelHandle() { reset(-1); }
     HU3D_MODELID reset(HU3D_MODELID id);
+    HU3D_MODELID id() const { return m_id; }
+    operator HU3D_MODELID() const { return m_id; }
 
     HU3D_MODELID m_id; /* 0x0 */
 };
@@ -17,7 +19,6 @@ public:
 class CModel : public CModelHandle {
 public:
     CModel() {}
-    HU3D_MODELID id() const { return m_id; }
     void initAttr();
     CModel(void *data);
     CModel(unsigned int dataNum);
