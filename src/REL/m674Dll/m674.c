@@ -693,7 +693,7 @@ s32 fn_1_C2E8(M674_OBJ *base)
             base->mode++;
             base->time = 0;
             base->moveMode = 0;
-            base->target = work->pointtPos;
+            base->target = work->startPos;
         case 3:
             if (!fn_1_D5DC(base, 1.0896277f, 700.0f, 18)) {
                 break;
@@ -773,7 +773,7 @@ s32 fn_1_C61C(M674_OBJ *base)
                 break;
             }
             base->mode = 4;
-            base->pos = work->pointtPos;
+            base->pos = work->startPos;
             base->vel.x = 0.0f;
             base->vel.y = 0.0f;
             base->vel.z = 0.0f;
