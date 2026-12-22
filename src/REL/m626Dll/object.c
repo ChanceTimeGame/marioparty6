@@ -281,17 +281,7 @@ void fn_1_A17C(OMOBJ *obj, s32 num)
 
 BOOL fn_1_A218(M626_HIT *hit, M626_HIT *other)
 {
-    OMOBJ *obj = hit->cap.obj;
-    M626_WORK *work = obj->data;
-    M626_OBJ *base = &work->obj;
-    s32 modelId = obj->mdlId[0];
-
-    work->mode = 0;
-    base->hit.cap.type &= ~1;
-    work->shadow.dispF = 0;
-    Hu3DModelAttrSet(modelId, HU3D_ATTR_DISPOFF);
-    fn_1_DD48(20, 30.0f, &base->pos);
-    fn_1_3340(1802, &base->pos);
+    fn_1_A17C(hit->cap.obj, 20);
     return TRUE;
 }
 
@@ -529,7 +519,9 @@ void fn_1_B288(OMOBJ *obj)
 
     if (base->hitF) {
         fn_1_90FC(obj, 6);
-    } else if (base->nextMotNo != -1) {
+        return;
+    }
+    if (base->nextMotNo != -1) {
         fn_1_90FC(obj, base->nextMotNo);
         Hu3DMotionSpeedSet(obj->mdlId[0], base->nextMotSpeed);
     }
@@ -582,8 +574,8 @@ s32 fn_1_B62C(u32 team, HuVecF *pos, float rotY, float range, float dist)
     s32 i;
     OMOBJ *obj;
     M626_WORK *work;
-    s32 ret = -1;
     float min = 100000.0f;
+    s32 ret = -1;
     float dx;
     float dy;
     float dz;
