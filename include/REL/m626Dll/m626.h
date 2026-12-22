@@ -312,7 +312,7 @@ struct M626Obj_s {
 typedef struct M626Player_s {
     M626_OBJ obj; /* 0x000 */
     s32 playerNo; /* 0x224 */
-    s32 charNo; /* 0x228 */
+    u32 charNo; /* 0x228 */
     s32 mode; /* 0x22C */
     s32 unk230; /* 0x230 */
     s32 time; /* 0x234: frame counter (fn_1_5FA4) */
@@ -446,7 +446,7 @@ extern M626_PLAYERPARAM lbl_1_data_364;
 extern HuVecF lbl_1_data_3C0[2];
 extern HuVecF lbl_1_data_3F4;
 extern M626_COMPARAM lbl_1_data_400[6];
-extern float lbl_1_data_460[4];
+extern HuVecF lbl_1_data_460;
 
 /* object.c */
 extern s32 lbl_1_bss_308;
@@ -582,17 +582,17 @@ void fn_1_6D28(M626_OBJ *work);
 BOOL fn_1_7050(M626_HIT *hit, M626_HIT *other);
 void fn_1_71AC(M626_OBJ *work);
 void fn_1_723C(M626_OBJ *work, M626_COMFUNC func);
-void fn_1_7264(M626_OBJ *work);
+s32 fn_1_7264(M626_OBJ *work, HuVecF *pos, float rotY, float mag);
 void fn_1_7648(M626_OBJ *work);
 void fn_1_7708(M626_OBJ *work);
 void fn_1_7808(M626_OBJ *work);
 void fn_1_78DC(M626_OBJ *work);
 s32 fn_1_797C(M626_OBJ *work);
 s32 fn_1_7C44(M626_OBJ *work);
-void fn_1_7F30(M626_OBJ *work, float x);
+s32 fn_1_7F30(M626_OBJ *work, float x);
 void fn_1_8570(M626_OBJ *work);
 void fn_1_85A4(M626_OBJ *work, s32 modelId);
-void fn_1_879C(void);
+M626_OBJ *fn_1_879C(u32 team, M626_OBJ *work, HuVecF *pos, float angle, float range, float dist, s32 flag);
 s32 fn_1_8ADC(u32 team);
 s32 fn_1_8B58(s32 playerNo);
 s32 fn_1_8B90(s32 playerNo);
@@ -625,6 +625,9 @@ void fn_1_9E18(OMOBJ *obj);
 void fn_1_A2AC(OMOBJ *obj);
 void fn_1_A398(OMOBJ *obj);
 void fn_1_B494(OMOBJ *obj);
+void fn_1_B55C(u32 team, HuVecF *pos, HuVecF *vel, OMOBJ *obj);
+s32 fn_1_B62C(u32 team, HuVecF *pos, float angle, float range, float dist);
+M626_WORK *fn_1_B998(s32 no);
 
 /* draw.c */
 void fn_1_BA34(OMOBJMAN *objman);
