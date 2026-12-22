@@ -1,20 +1,14 @@
-/* event.h -- CEventListener, CEventBroadcaster and CEventManager (event.cpp): events sent to the listeners of a
+/* event.h -- CEventBroadcaster and CEventManager (event.cpp): events sent to the listeners of a
  * channel, at once or after a delay. */
 #ifndef M672DLL_EVENT_H
 #define M672DLL_EVENT_H
 
+#include "REL/m672DLL/event_listener.h"
 #include "REL/m672DLL/game.h"
 #include "REL/m672DLL/singleton.h"
 #include <map>
 #include <queue>
 #include <set>
-
-/* size 0xC */
-struct CEvent {
-    int ch;     /* 0x0 the channel */
-    int type;   /* 0x4 */
-    void *data; /* 0x8 */
-};
 
 /* an event waiting for its time; size 0x10 */
 struct CTimedEvent : public CEvent {
@@ -23,19 +17,6 @@ struct CTimedEvent : public CEvent {
     bool operator>(const CTimedEvent &event) const { return time > event.time; }
 
     float time; /* 0xC in seconds of the broadcaster's clock */
-};
-
-class CEventReceiver {
-public:
-    virtual ~CEventReceiver() {}
-    virtual void on_event(const CEvent *event) = 0;
-};
-
-class CEventListener : public CEventReceiver {
-public:
-    CEventListener();
-    virtual ~CEventListener(); /* leaves every channel */
-    void listen(int ch);
 };
 
 float FrameToSec(float frame);

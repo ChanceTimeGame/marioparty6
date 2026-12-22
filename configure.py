@@ -1899,7 +1899,7 @@ config.libs = [
         "m672DLL",
         objects={
             Object(Matching, "REL/m672DLL/hit.cpp"),
-            Object(NonMatching, "REL/m672DLL/com.cpp"),
+            Object(Matching, "REL/m672DLL/com.cpp"),
             Object(Matching, "REL/m672DLL/effect.cpp"),
             Object(Matching, "REL/m672DLL/world.cpp"),
             Object(Matching, "REL/m672DLL/gamemaster.cpp"),

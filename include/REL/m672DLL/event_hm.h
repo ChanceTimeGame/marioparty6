@@ -2,7 +2,7 @@
 #ifndef M672DLL_EVENT_HM_H
 #define M672DLL_EVENT_HM_H
 
-#include "REL/m672DLL/event.h"
+#include "REL/m672DLL/event_listener.h"
 #include <map>
 #include <memory>
 
