@@ -34,12 +34,29 @@ public:
     CLinkNode *end() { return this; }
 
     static void exec(TLinkList *list, ExecFunc func);
+    /* for a func that may delete its item: moves the items to a local list, then back one at a time */
+    static void execSafe(TLinkList *list, ExecFunc func);
 };
 
 template <class T>
 void TLinkList<T>::exec(TLinkList *list, ExecFunc func)
 {
     ExecLink(list->begin(), list->end(), func);
+}
+
+template <class T>
+void TLinkList<T>::execSafe(TLinkList *list, ExecFunc func)
+{
+    if (!list->isEmpty()) {
+        TLinkList tmp;
+        list->copyLink((CLinkList *)&tmp);
+        while (!tmp.isEmpty()) {
+            T *item = tmp.begin();
+            item->unlink();
+            item->insertBack(list);
+            func(item);
+        }
+    }
 }
 
 #endif
