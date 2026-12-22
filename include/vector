@@ -30,6 +30,9 @@
 
 namespace std {
 
+// Weak members are emitted in the order of the templates' first declarations, and in each class in reverse
+// order of declaration (m648 camera_ut0: __vector_pod's insert and reserve before __vector_base's clear).
+template <class T, class Allocator> class __vector_pod;
 template <class T, class Allocator, bool IsPOD> class __vector_base;
 
 //  __vector_base<T, A, false> -- storage for non-trivial element types
@@ -146,10 +149,14 @@ public:
 
 	iterator begin() { return data_.first(); }
 	iterator end() { return data_.first() + size_; }
+	const_iterator begin() const { return data_.first(); }
+	const_iterator end() const { return data_.first() + size_; }
 	size_type size() const { return size_; }
 	size_type capacity() const { return cap_.first(); }
 	size_type max_size() const { return alloc().max_size(); }
 	void clear() { size_ = 0; }
+	reference __ref(size_type n) { return data_.first()[n]; }
+	const_reference __ref(size_type n) const { return data_.first()[n]; }
 
 	void swap(__vector_base& x)
 	{
@@ -204,9 +211,9 @@ public:
 	__vector_pod(const __vector_pod& x) : base(x.alloc())
 		{__init(x.begin(), x.end(), typename iterator_traits<typename base::const_iterator>::iterator_category());}
 
-	void insert(iterator position, size_type n, const value_type& x);
 	reference at(size_type n);
 	void reserve(size_type n);
+	void insert(iterator position, size_type n, const value_type& x);
 	iterator erase(iterator position);
 	// m522 fire (vector<Wave>(n), vector<Vec>::assign(n, x), Flare's implicit copy/assignment):
 	void __init(size_type n, const value_type& x);
@@ -433,7 +440,7 @@ template <class T, class Allocator>
 void
 __vector_pod<T, Allocator>::reserve(size_type n)
 {
-	if (n > cap_.first())
+	if (n > capacity())
 	{
 		if (n > max_size())
 			__msl_error("vector::reserve length error\n");
@@ -523,16 +530,14 @@ __vector_pod<type, Allocator>::insert(iterator position, size_type n, const valu
         if (size_ + n <= capacity())                                                                  \
         {                                                                                             \
             const S* xp;                                                                              \
-            iterator old_end = end();\
+            iterator old_end = end();                                                                 \
             size_type n_move = static_cast<size_type>(old_end - position);                            \
             xp = (const S*)&x;                                                                        \
             if ((const S*)old_end - (n_move - n) <= xp && xp < (const S*)old_end)                     \
                 xp += n;                                                                              \
             if (n_move)                                                                               \
                 copy_backward((S*)position, (S*)old_end, (S*)(old_end + n));                          \
-            size_type i = n;                                                                          \
-            for (F* p = (F*)position; i > 0; ++p, --i)                                                \
-                *p = *(const F*)xp;                                                                   \
+            __fill_n((F*)position, n, (const F&)*xp);                                                 \
             size_ += n;                                                                               \
         }                                                                                             \
         else                                                                                          \
@@ -549,9 +554,7 @@ __vector_pod<type, Allocator>::insert(iterator position, size_type n, const valu
                     new_cap = ms;                                                                     \
             }                                                                                         \
             data_.first() = alloc().allocate(new_cap);                                                \
-            size_type i = n;                                                                          \
-            for (F* p = (F*)(data_.first() + before); i > 0; ++p, --i)                                \
-                *p = (const F&)x;                                                                     \
+            __fill_n((F*)(data_.first() + before), n, (const F&)x);                                   \
             if (old_data)                                                                             \
             {                                                                                         \
                 copy((S*)old_data, (S*)(old_data + before), (S*)data_.first());                       \
@@ -686,11 +689,9 @@ public:
 		return *this;
 	}
 
-	// Retail m501 shows operator[] as a call to the out-of-line, range-checked at()
-	// (player.cpp: `bl at` then `mr rN,r3`, the extra move being operator[]'s return).
-	reference operator[](size_type n) { return at(n); }
-	// m532 man_referee B7A8: a const member's lookup is the same call, to at() const.
-	const_reference operator[](size_type n) const { return at(n); }
+	// unchecked (m648 camera_ut0's vector<Vec>); a call to the out-of-line, range-checked at() is written at().
+	reference operator[](size_type n) { return this->data_.first()[n]; }
+	const_reference operator[](size_type n) const { return this->data_.first()[n]; }
 	// push_back always goes through insert (no in-place fast path in retail).
 	void push_back(const value_type& x) { insert(end(), 1, x); }
 	// m648 event (priority_queue)
@@ -712,16 +713,21 @@ public:                                                                         
     typedef type                                value_type;                                           \
     typedef unsigned long                       size_type;                                            \
     typedef type*                               iterator;                                             \
+    typedef type const*                         const_iterator;                                       \
     typedef type&                               reference;                                            \
+    typedef type const&                         const_reference;                                      \
                                                                                                       \
     vector() {}                                                                                       \
                                                                                                       \
     iterator begin() { return (iterator)base::begin(); }                                              \
     iterator end() { return (iterator)base::end(); }                                                  \
+    const_iterator begin() const { return (const_iterator)base::begin(); }                            \
+    const_iterator end() const { return (const_iterator)base::end(); }                                \
     size_type size() const { return base::size(); }                                                   \
     void clear() { base::clear(); }                                                                   \
     void reserve(size_type n) { base::reserve(n); }                                                   \
-    reference operator[](size_type n) { return (reference)base::at(n); }                              \
+    reference operator[](size_type n) { return (reference)base::__ref(n); }                            \
+    const_reference operator[](size_type n) const { return (const_reference)base::__ref(n); }          \
     void push_back(const value_type& x) { base::insert(base::end(), 1, (const unsigned long&)x); }    \
 };
 

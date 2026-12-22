@@ -1455,7 +1455,7 @@ config.libs = [
             Object(Matching, "REL/m648DLL/heapsize.cpp"),
             Object(Matching, "REL/m648DLL/new.cpp"),
             Object(Matching, "REL/m648DLL/camera.cpp"),
-            Object(NonMatching, "REL/m648DLL/camera_ut0.cpp"),
+            Object(Matching, "REL/m648DLL/camera_ut0.cpp"),
             Object(Matching, "REL/m648DLL/camera_ut1.cpp"),
             Object(Matching, "REL/m648DLL/ctrl_point.cpp"),
             Object(Matching, "REL/m648DLL/debug.cpp"),
