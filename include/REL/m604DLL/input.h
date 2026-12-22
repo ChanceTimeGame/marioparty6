@@ -33,16 +33,6 @@ public:
     CPlayer *m_player;
 };
 
-/* Size 0x20 */
-class CInputPad : public CInput, public CPlayerRef /* 0x18 */ {
-public:
-    CInputPad(CPlayer *player);
-    virtual ~CInputPad();
-    virtual void get(Data *data);
-
-    int m_padNo;       /* 0x1C */
-};
-
 /* the race up the course. Size 0x3C */
 class CInputDay : public CInput, public CPlayerRef /* 0x18 */ {
 public:
@@ -78,6 +68,16 @@ public:
     int m_startState;  /* 0x3C */
     int m_nextRow;     /* 0x40 */
     u32 m_count;       /* 0x44 */
+};
+
+/* Size 0x20 */
+class CInputPad : public CInput, public CPlayerRef /* 0x18 */ {
+public:
+    CInputPad(CPlayer *player);
+    virtual ~CInputPad() {}
+    virtual void get(Data *data);
+
+    int m_padNo;       /* 0x1C */
 };
 
 } // namespace m604

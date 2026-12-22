@@ -394,6 +394,4 @@ void CInputNight::get(Data *data)
     }
 }
 
-CInputPad::~CInputPad() {}
-
 } // namespace m604
