@@ -7,7 +7,7 @@ by hand.
 *bytes*: size of the original function. Functions at 0% either have no C yet or have C whose
 shape differs from the original (functions merged or split, wrong inlining).
 
-**Summary:** 10,841 functions short of 100%: 68 at 95% or better, 52 at 80-95%, 37 below 80%, 10,684 at 0%; in 306 units.
+**Summary:** 11,170 functions short of 100%: 69 at 95% or better, 53 at 80-95%, 37 below 80%, 11,011 at 0%; in 311 units.
 
 ## Started, not matching yet
 
@@ -42,6 +42,7 @@ order or one wrong type.
 | 98.59% | `MgRouletteExec` | `main/board/mgcall` | 3,412 |
 | 98.54% | `MdPartyHostWalkIn` | `mdpartydll/REL/mdpartydll/mdparty` | 824 |
 | 98.49% | `fn_1_3618` | `w04Dll/REL/w04Dll/w04` | 3,444 |
+| 98.49% | `fn_1_5F58` | `mgmbingodll/REL/mgmbingodll/card` | 4,236 |
 | 98.48% | `fn_1_F4` | `w03Dll/REL/w03Dll/w03` | 5,788 |
 | 98.41% | `fn_1_83EC` | `m647dll/REL/m647dll/stage` | 248 |
 | 98.33% | `MdPartyMainSeq` | `mdpartydll/REL/mdpartydll/mdparty` | 2,396 |
@@ -133,6 +134,7 @@ order or one wrong type.
 | 84.14% | `MdPartyPlayerJumpUpdate` | `mdpartydll/REL/mdpartydll/mdparty` | 1,412 |
 | 83.33% | `fn_1_8BCC` | `m662dll/REL/m662dll/game` | 60 |
 | 82.95% | `fn_1_5900` | `w03Dll/REL/w03Dll/w03` | 10,324 |
+| 82.17% | `fn_1_D434` | `endingdll/REL/endingdll/ending` | 2,236 |
 | 81.90% | `fn_1_17C0` | `m632dll/REL/m632dll/m632` | 2,984 |
 | 81.88% | `mbMathDistScale` | `main/board/math` | 596 |
 | 81.19% | `fn_1_51FC` | `m649Dll/REL/m649Dll/player` | 872 |
@@ -250,6 +252,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `main/gssdk_lib/asrpho/common/blocks/flblocks/gender` | (no source yet) | 12 | 12 | 4,264 |
 | `resultDll/REL/resultDll/effect` | (no source yet) | 3 | 12 | 4,248 |
 | `main/board/opening` | (no source yet) | 1 | 22 | 4,244 |
+| `mgmbingodll/REL/mgmbingodll/card` | (no source yet) | 1 | 35 | 4,236 |
 | `m640dll/REL/m640dll/object` | (no source yet) | 1 | 29 | 4,204 |
 | `main/dolphin/gx/GXTexture` | (no source yet) | 20 | 20 | 4,196 |
 | `main/gssdk_lib/asrpho/common/tos/mqueue` | (no source yet) | 16 | 16 | 4,140 |
@@ -270,6 +273,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `main/board/effect` | (no source yet) | 2 | 35 | 3,136 |
 | `main/gssdk_lib/asrpho/common/blocks/flblocks/acne` | (no source yet) | 8 | 8 | 3,108 |
 | `bootDll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `endingdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `fileseldll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `instDll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m601Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
@@ -330,12 +334,14 @@ Every unit with a function short of 100%, largest remaining code first.
 | `mdpresultdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mdseldll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `meschkdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `mgmbingodll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mgmdecathlondll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mgmfreedll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mgmrenshodll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mgmtournamentdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `miraclebookdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `openingDll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `optionDll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `resultDll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `s01Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `s02Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
@@ -371,6 +377,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `main/gssdk_lib/asrpho/common/blocks/fft_maye` | (no source yet) | 2 | 2 | 2,288 |
 | `main/dolphin/dvd/dvdfs` | (no source yet) | 11 | 11 | 2,268 |
 | `main/gssdk_lib/asrpho/common/blocks/flblocks/mel` | (no source yet) | 5 | 5 | 2,244 |
+| `endingdll/REL/endingdll/ending` | (no source yet) | 1 | 91 | 2,236 |
 | `main/dolphin/dsp/dsp_task` | (no source yet) | 5 | 5 | 2,180 |
 | `main/gssdk_lib/asrpho/common/blocks/flfxblks/voicing` | (no source yet) | 6 | 6 | 2,168 |
 | `main/dolphin/os/OSContext` | (no source yet) | 13 | 13 | 2,160 |
