@@ -1330,7 +1330,14 @@ config.libs = [
     Rel(
         "mgmtournamentdll",
         objects={
+            Object(NonMatching, "REL/mgmtournamentdll/movie.c"),
+            Object(NonMatching, "REL/mgmtournamentdll/camera.c"),
+            Object(NonMatching, "REL/mgmtournamentdll/window.c"),
+            Object(NonMatching, "REL/mgmtournamentdll/stage.c"),
+            Object(NonMatching, "REL/mgmtournamentdll/host.c"),
+            Object(NonMatching, "REL/mgmtournamentdll/player.c"),
             Object(NonMatching, "REL/mgmtournamentdll/mgmtournament.c"),
+            Object(NonMatching, "REL/mgmtournamentdll/util.c"),
         },
     ),
     Rel(
