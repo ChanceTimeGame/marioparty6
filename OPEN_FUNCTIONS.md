@@ -7,7 +7,7 @@ by hand.
 *bytes*: size of the original function. Functions at 0% either have no C yet or have C whose
 shape differs from the original (functions merged or split, wrong inlining).
 
-**Summary:** 9,967 functions short of 100%: 67 at 95% or better, 52 at 80-95%, 36 below 80%, 9,812 at 0%; in 297 units.
+**Summary:** 10,403 functions short of 100%: 67 at 95% or better, 52 at 80-95%, 36 below 80%, 10,248 at 0%; in 301 units.
 
 ## Started, not matching yet
 
@@ -274,6 +274,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m608dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m612dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m614Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m615DLL/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m616dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m618dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m619Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
@@ -295,6 +296,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m642dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m643DLL/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m644dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m645DLL/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m646Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m647dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m649Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
@@ -323,6 +325,8 @@ Every unit with a function short of 100%, largest remaining code first.
 | `mdseldll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `meschkdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mgmfreedll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `mgmrenshodll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `mgmtournamentdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `miraclebookdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `openingDll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `resultDll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
