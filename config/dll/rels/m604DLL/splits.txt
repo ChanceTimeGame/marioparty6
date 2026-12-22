@@ -37,6 +37,8 @@ REL/m604DLL/patapata.cpp:
 REL/m604DLL/player.cpp:
 	.text       start:0x0000E4F8 end:0x00014A38
 	.ctors      start:0x00000008 end:0x0000000C
+	.rodata     start:0x00000730 end:0x000008E0
+	.data       start:0x000005D0 end:0x00000838
 
 REL/m604DLL/score.cpp:
 	.text       start:0x00014A38 end:0x00015128

@@ -45,6 +45,32 @@ float GetYaw(const Vec *dir)
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 CPlayer::CPlayer(int no)
     : m_no(no), m_unk24(-1), m_motion(-1), m_turning(1), m_charNo(GwPlayerConf[no].charNo), m_turnState(0), m_unk50(0.0f),
       m_unk54(0), m_unk58(0.0f), m_unk5C(false), m_unk60(0.0f), m_unk64(0), m_unk6C(0), m_mot_id(),
