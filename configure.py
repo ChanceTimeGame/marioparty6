@@ -1803,7 +1803,7 @@ config.libs = [
             Object(Matching, "REL/m655DLL/camera_obj.cpp"),
             Object(NonMatching, "REL/m655DLL/man_map.cpp"),
             Object(NonMatching, "REL/m655DLL/player.cpp"),
-            Object(NonMatching, "REL/m655DLL/rope.cpp"),
+            Object(Matching, "REL/m655DLL/rope.cpp"),
             Object(Matching, "REL/m655DLL/player_table_1vs1.cpp"),
             Object(Matching, "REL/m655DLL/sound3d.cpp"),
             Object(Matching, "REL/m655DLL/heap.cpp"),

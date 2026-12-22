@@ -10,8 +10,6 @@ namespace m655 {
 
 /* a point of a rope. Size 0x24 */
 struct CRopeNode {
-    CRopeNode() {}
-    CRopeNode(const Vec &p) { set(&p); }
     void set(const Vec *p); /* at rest */
     void update();          /* moves by the speed and the gravity */
     void settle();          /* the speed from the way the point has made */
@@ -42,7 +40,7 @@ public:
     void initGX(Mtx *mtx);
     void setTev();
     void setShadowTev();
-    static void MakeRing(Vec *ring, const Vec *eye, const CRopeNode *node, float radius, int num);
+    static void MakeRing(const Vec *p, Vec *ring, const Vec *eye, float radius, int num);
     void drawRope(Mtx *mtx);
 
     CModel m_model;                /* 0x10 */
