@@ -1730,6 +1730,7 @@ config.libs = [
             Object(Matching, "REL/m603DLL/ufo.cpp"),
             Object(Matching, "REL/m603DLL/rider.cpp"),
             Object(Matching, "REL/m603DLL/heap.cpp"),
+            Object(Matching, "REL/m603DLL/heapsize.cpp"),
             Object(Matching, "REL/m603DLL/new.cpp"),
             Object(Matching, "REL/m603DLL/camera.cpp"),
             Object(Matching, "REL/m603DLL/camera_ut0.cpp"),

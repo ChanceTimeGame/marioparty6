@@ -96,6 +96,9 @@ REL/ptmf.c:
 	.text       start:0x0000E2C4 end:0x0000E40C
 	.rodata     start:0x000006C0 end:0x000006CC
 
+REL/m603DLL/heapsize.cpp:
+	.rodata     start:0x000006D0 end:0x000006D8
+
 REL/m603DLL/new.cpp:
 	.text       start:0x0000E40C end:0x0000E5D4
 	.rodata     start:0x000006D8 end:0x00000710
