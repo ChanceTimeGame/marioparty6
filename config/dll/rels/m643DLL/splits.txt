@@ -6,11 +6,21 @@ Sections:
 	.data       type:data align:8
 	.bss        type:bss align:8
 
+REL/m643DLL/setup.c:
+	.text       start:0x00000000 end:0x00000214
+	.rodata     start:0x00000000 end:0x00000010
+	.data       start:0x00000000 end:0x00000028
+	.bss        start:0x00000000 end:0x00000008
+
+REL/m643DLL/vecmath.c:
+	.text       start:0x00000214 end:0x00001640
+	.rodata     start:0x00000010 end:0x00000060
+
 REL/m643DLL/m643.c:
-	.text       start:0x00000000 end:0x0000CDD0
-	.rodata     start:0x00000000 end:0x00000478
-	.data       start:0x00000000 end:0x00000872
-	.bss        start:0x00000000 end:0x0000017C
+	.text       start:0x00001640 end:0x0000CDD0
+	.rodata     start:0x00000060 end:0x00000478
+	.data       start:0x00000028 end:0x00000872
+	.bss        start:0x00000008 end:0x0000017C
 
 REL/runtime.c:
 	.text       start:0x0000CDD0 end:0x0000D814
