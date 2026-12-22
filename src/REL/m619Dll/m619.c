@@ -790,7 +790,7 @@ void fn_1_1F60(M619_GESSO *gesso, M619_WORK *work)
     gesso->unk574 = 0;
     gesso->scale = 1.0f;
     gesso->type[0] = frandmod(3);
-    gesso->type[1] = (gesso->type[0] + ((s32)frandmod(2) + 1)) % 3;
+    gesso->type[1] = (gesso->type[0] + (s32)frandmod(2) + 1) % 3;
     fn_1_9EEC(&gesso->splash, 1);
     fn_1_D9EC(&gesso->effect[0], NULL, NULL);
     fn_1_D9EC(&gesso->effect[1], NULL, NULL);
