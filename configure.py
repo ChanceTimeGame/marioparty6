@@ -1380,8 +1380,8 @@ config.libs = [
     Rel(
         "mgmdecathlondll",
         objects={
-            Object(NonMatching, "REL/mgmdecathlondll/camera.c"),
-            Object(NonMatching, "REL/mgmdecathlondll/window.c"),
+            Object(Matching, "REL/mgmdecathlondll/camera.c"),
+            Object(Matching, "REL/mgmdecathlondll/window.c"),
             Object(NonMatching, "REL/mgmdecathlondll/stage.c"),
             Object(NonMatching, "REL/mgmdecathlondll/guide.c"),
             Object(NonMatching, "REL/mgmdecathlondll/player.c"),
