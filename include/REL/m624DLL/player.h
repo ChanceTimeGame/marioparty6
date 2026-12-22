@@ -1,5 +1,5 @@
 /* player.h -- m624::CPlayerBase (player.cpp), one of the four players on a list; m624::CPlayerRunner
- * (player_runner.cpp), a runner of the 1-vs-1 game; m624::CAngle, a number that wraps in a range. */
+ * (player_runner.cpp), a runner of the 1-vs-1 game. */
 #ifndef M624DLL_PLAYER_H
 #define M624DLL_PLAYER_H
 
@@ -125,21 +125,6 @@ public:
     std::auto_ptr<CInput> m_input;  /* 0x98 */
     bool m_touchF;                  /* 0x9C touched the other runner */
     Vec m_touchPos;                 /* 0xA0 */
-};
-
-/* a number that wraps in the range from m_min to m_max */
-class CAngle {
-public:
-    float diff(float a, float b); /* the shortest way from a to b */
-    float approach(float value, double rate);
-    float wrap(float value);
-    CAngle(float a, float b, float value);
-    float diff(float value);
-
-    float m_min;   /* 0x0 */
-    float m_max;   /* 0x4 */
-    float m_range; /* 0x8 */
-    float m_value; /* 0xC */
 };
 
 /* player_table_1vs1.cpp: the player number of each group */

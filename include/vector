@@ -185,7 +185,7 @@ public:
 	void resize(size_type n) { resize(n, value_type()); }
 	void resize(size_type n, const value_type& x);
 	iterator erase(iterator first, iterator last);
-	void __init(size_type n, const value_type& x);
+	void __init(size_type n, const F& x);
 	// m648 scene_shadow: vector<int>'s assignment, and vector<CCtrlPoint*>'s insert of a range
 	template <class ForwardIterator>
 	void __assign(ForwardIterator first, ForwardIterator last, forward_iterator_tag);
@@ -216,7 +216,7 @@ public:	// implementation detail; __vector_pod works on a temporary base object
    __fill_n over the new block (no per-element size_ increment, unlike the primary template). */
 template <class T, class Allocator>
 void
-__vector_scalar<T, Allocator>::__init(size_type n, const value_type& x)
+__vector_scalar<T, Allocator>::__init(size_type n, const F& x)
 {
 	if (n > 0)
 	{
@@ -224,7 +224,7 @@ __vector_scalar<T, Allocator>::__init(size_type n, const value_type& x)
 			__msl_error("vector length error\n");
 		data_.first() = alloc().allocate(n);
 		cap_.first() = size_ = n;
-		__fill_n((S*)data_.first(), n, (const S&)x);
+		__fill_n((F*)data_.first(), n, x);
 	}
 }
 
@@ -727,7 +727,7 @@ public:                                                                         
     typedef typename base::size_type       size_type;                                                 \
                                                                                                       \
     __vector_pod() {}                                                                                 \
-    __vector_pod(size_type n, const value_type& x) { __init(n, x); }                                  \
+    __vector_pod(size_type n, const value_type& x) { __init(n, (const typename base::F&)x); }          \
                                                                                                       \
     /* a call to the out-of-line, range-checked at(): m501 player, m648 kuribo; the extra move after  \
        the call is operator[]'s return. m532 man_referee B7A8: the same for a const member. */        \
@@ -770,7 +770,7 @@ public:
 	vector() {}
 	// m522 fire: CSun's `m_waves(0x400)` (the caller copies the static zero Wave() into a temporary).
 	explicit vector(size_type n) : base(n, value_type()) {}
-	vector(size_type n, const value_type& x) { this->__init(n, x); }
+	vector(size_type n, const value_type& x) : base(n, x) {}
 	vector(const vector& x) : base(x) {}
 	vector& operator=(const vector& x)
 	{
@@ -785,6 +785,7 @@ public:
 	// m648 event (priority_queue)
 	bool empty() const { return this->size_ == 0; }
 	const_reference front() const { return *begin(); }
+	reference back() { return *(this->data_.first() + this->size_ - 1); }
 	void pop_back() { this->alloc().destroy(this->data_.first() + --this->size_); }
 };
 

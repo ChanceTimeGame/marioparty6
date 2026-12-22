@@ -2,6 +2,7 @@
 #include "REL/m624DLL/minigame.h"
 #include "REL/m624DLL/player.h"
 #include "REL/m624DLL/angle.h"
+#include "REL/m624DLL/cangle.h"
 #include "REL/m624DLL/map.h"
 #include "REL/m624DLL/sound3d.h"
 
@@ -342,7 +343,7 @@ void CPlayerRunner::procWait()
     float angle = RAD_TO_DEG(atan2(cameraPos.x - pos->x, cameraPos.z - pos->z));
     float rotY;
     MgActorRotYGet(m_mgPlayer->actor, &rotY);
-    CAngle rot(0.0f, 360.0f, rotY);
+    CAngle<float> rot(0.0f, 360.0f, rotY);
     MgActorRotYSet(m_mgPlayer->actor, rot.approach(angle, 0.2));
 }
 
@@ -469,7 +470,7 @@ void CPlayerRunner::updateColRot()
     HSF_OBJECT *obj = m_mgPlayer->actor->colObj;
     if (obj && obj == m_colObj) {
         float rot = obj->mesh.curr.rot.y;
-        CAngle angle(0.0f, 360.0f, 0.0f);
+        CAngle<float> angle(0.0f, 360.0f, 0.0f);
         if (m_colRot >= 0.0f) {
             float diff = angle.diff(m_colRot, rot);
             float rotY;
@@ -493,54 +494,6 @@ void CPlayerRunner::createMotion()
 #line 611
     assert(m_motion_id.size() == NUMBEROF_MOTION);
     CharMotionDataClose(m_charNo);
-}
-
-float CAngle::diff(float a, float b)
-{
-    float d = wrap(b) - wrap(a);
-    float dist = d < 0.0f ? -d : d;
-    return dist < m_range / 2.0f ? d : (m_range - dist) * (d < 0.0f ? 1 : -1);
-}
-
-float CAngle::approach(float value, double rate)
-{
-    return m_value = wrap(m_value + rate * diff(value));
-}
-
-float CAngle::wrap(float value)
-{
-    if (value < m_min) {
-        return m_max - (float)fmod(m_min - value, m_range);
-    }
-    if (value >= m_max) {
-        return m_min + (float)fmod(value - m_max, m_range);
-    }
-    return value;
-}
-
-template <class T>
-static inline T Min(T a, T b)
-{
-    return a < b ? a : b;
-}
-
-template <class T>
-static inline T Max(T a, T b)
-{
-    return a > b ? a : b;
-}
-
-CAngle::CAngle(float a, float b, float value)
-{
-    m_min = Min(a, b);
-    m_max = Max(a, b);
-    m_range = m_max - m_min;
-    m_value = wrap(value);
-}
-
-float CAngle::diff(float value)
-{
-    return diff(m_value, value);
 }
 
 } // namespace m624
