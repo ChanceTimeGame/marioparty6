@@ -85,8 +85,10 @@ REL/m652DLL/ctrl_point.cpp:
 	.data       start:0x00000718 end:0x00000750
 	.bss        start:0x000000D0 end:0x000000D8
 
-REL/m652DLL/tu_DD2C.cpp:
+REL/m652DLL/chara_motion.cpp:
 	.text       start:0x0000DD2C end:0x0000ECCC
+	.rodata     start:0x00000660 end:0x000006A0
+	.data       start:0x00000750 end:0x00001458
 
 REL/m652DLL/debug.cpp:
 	.text       start:0x0000ECCC end:0x0000EF14

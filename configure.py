@@ -1561,7 +1561,7 @@ config.libs = [
             Object(Matching, "REL/m652DLL/camera_ut0.cpp"),
             Object(Matching, "REL/m652DLL/camera_ut1.cpp"),
             Object(Matching, "REL/m652DLL/ctrl_point.cpp"),
-            Object(NonMatching, "REL/m652DLL/tu_DD2C.cpp"),
+            Object(Matching, "REL/m652DLL/chara_motion.cpp"),
             Object(Matching, "REL/m652DLL/debug.cpp"),
             Object(NonMatching, "REL/m652DLL/event.cpp"),
             Object(Matching, "REL/m652DLL/game_object.cpp"),

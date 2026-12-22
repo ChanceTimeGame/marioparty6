@@ -785,6 +785,7 @@ public:
 	// m648 event (priority_queue)
 	bool empty() const { return this->size_ == 0; }
 	const_reference front() const { return *begin(); }
+	reference back() { return *(this->data_.first() + this->size_ - 1); }
 	void pop_back() { this->alloc().destroy(this->data_.first() + --this->size_); }
 };
 
