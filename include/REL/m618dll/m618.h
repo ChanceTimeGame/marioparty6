@@ -34,12 +34,10 @@ typedef struct M618Player_s {
     float hookAngle; /* 0x30 */
     s32 returnF; /* 0x34 */
     HuVecF returnPos; /* 0x38 */
-    s32 unk44; /* 0x44 */
-    s32 unk48; /* 0x48 */
+    s32 comJump; /* 0x44, 1 jump, 2 to 4 jump and stop over 4st_lift00 to 02 */
+    s32 comJumpTime; /* 0x48 */
     s32 unk4C; /* 0x4C */
-    s32 unk50; /* 0x50 */
-    s32 unk54; /* 0x54 */
-    s32 unk58; /* 0x58 */
+    HuVecF comLiftPos; /* 0x50, 1st_lift01 in the last frame */
     s32 floor; /* 0x5C */
     s32 fallTime; /* 0x60 */
     float fallY; /* 0x64 */
@@ -48,13 +46,13 @@ typedef struct M618Player_s {
 /* A player's COM state (lbl_1_bss_84) */
 typedef struct M618Com_s {
     s32 comDif; /* 0x00 */
-    s32 unk04; /* 0x04 */
-    s32 unk08; /* 0x08 */
-    s32 unk0C; /* 0x0C */
-    s32 unk10; /* 0x10 */
-    s32 unk14; /* 0x14 */
-    s32 unk18; /* 0x18 */
-    s32 unk1C; /* 0x1C */
+    s32 comInRange; /* 0x04 */
+    s32 comPassNum; /* 0x08, times the lift went by */
+    s32 comPassMax; /* 0x0C */
+    s32 stkX; /* 0x10 */
+    s32 stkY; /* 0x14 */
+    s32 btnDown; /* 0x18 */
+    s32 btn; /* 0x1C */
     s32 stk; /* 0x20 */
 } M618_COM; /* size 0x24 */
 
@@ -120,5 +118,6 @@ void fn_1_6704(s32 no);
 void fn_1_6C0C(void);
 void fn_1_796C(s32 no);
 void fn_1_8180(s32 no);
+void fn_1_C450(M618_COM *com, s32 stkX, s32 stkY, s32 btnDown, s32 btn);
 
 #endif
