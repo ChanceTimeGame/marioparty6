@@ -8,10 +8,10 @@
 
 class CCtrlPoint {
 public:
-    CCtrlPoint(int id);
+    CCtrlPoint(int id = 0);
     CCtrlPoint(const CCtrlPoint &p);
     CCtrlPoint(const Quaternion &pos, int id);
-    CCtrlPoint(const Vec &pos, int id);
+    CCtrlPoint(const Vec &pos, int id = 0);
     CCtrlPoint &operator=(const CCtrlPoint &p);
     void setPos(const Quaternion &pos);
     void setPos(const Vec &pos);

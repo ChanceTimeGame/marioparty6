@@ -30,6 +30,9 @@
 
 namespace std {
 
+// tag of the constructors of a range (m654): an empty aggregate, so that the value is a byte of .bss
+struct __false_type {};
+
 // Weak members are emitted in the order of the templates' first declarations, and in each class in reverse
 // order of declaration (m648 camera_ut0: insert and reserve of the unsigned long vector, insert and reserve of
 // vector<Vec>, then its clear and destructor).
@@ -62,7 +65,6 @@ public:
 	// m522 fire: the implicit copy/assignment of an element holding a vector (Flare) reads the source's range.
 	const_iterator begin() const { return data_.first(); }
 	const_iterator end() const { return data_.first() + size_; }
-	reference back() { return *(data_.first() + size_ - 1); }
 	size_type size() const { return size_; }
 	size_type capacity() const { return cap_.first(); }
 	size_type max_size() const { return alloc().max_size(); }
@@ -164,6 +166,12 @@ public:
 	void clear() { size_ = 0; }
 	reference __ref(size_type n) { return data_.first()[n]; }
 	const_reference __ref(size_type n) const { return data_.first()[n]; }
+	reference __back() { return *(data_.first() + size_ - 1); }
+	// as F: the cast back to T is one more level of the generated code (m654 switch_panel's vector<s16>)
+	typename __vector_store<T>::fill& __fill_ref(size_type n)
+		{ return (typename __vector_store<T>::fill&)data_.first()[n]; }
+	typename __vector_store<T>::fill& __fill_back()
+		{ return (typename __vector_store<T>::fill&)*(data_.first() + size_ - 1); }
 
 	void swap(__vector_scalar& x)
 	{
@@ -182,11 +190,14 @@ public:
 	const_reference at(size_type n) const;
 	void reserve(size_type n);
 	iterator erase(iterator position);
+	// __init for the vectors kept as unsigned long: retail emits it after insert (m654 switch_panel, score), and
+	// __init before insert (vector<s16>, p_info), so they are two declarations.
+	void __fill_init(size_type n, const F& x);
 	void insert(iterator position, size_type n, const value_type& x);
 	void resize(size_type n) { resize(n, value_type()); }
 	void resize(size_type n, const value_type& x);
 	iterator erase(iterator first, iterator last);
-	void __init(size_type n, const value_type& x);
+	void __init(size_type n, const F& x);
 	// m648 scene_shadow: vector<int>'s assignment, and vector<CCtrlPoint*>'s insert of a range
 	template <class ForwardIterator>
 	void __assign(ForwardIterator first, ForwardIterator last, forward_iterator_tag);
@@ -217,7 +228,7 @@ public:	// implementation detail; __vector_pod works on a temporary base object
    __fill_n over the new block (no per-element size_ increment, unlike the primary template). */
 template <class T, class Allocator>
 void
-__vector_scalar<T, Allocator>::__init(size_type n, const value_type& x)
+__vector_scalar<T, Allocator>::__init(size_type n, const F& x)
 {
 	if (n > 0)
 	{
@@ -225,7 +236,21 @@ __vector_scalar<T, Allocator>::__init(size_type n, const value_type& x)
 			__msl_error("vector length error\n");
 		data_.first() = alloc().allocate(n);
 		cap_.first() = size_ = n;
-		__fill_n((S*)data_.first(), n, (const S&)x);
+		__fill_n((F*)data_.first(), n, x);
+	}
+}
+
+template <class T, class Allocator>
+void
+__vector_scalar<T, Allocator>::__fill_init(size_type n, const F& x)
+{
+	if (n > 0)
+	{
+		if (n > max_size())
+			__msl_error("vector length error\n");
+		data_.first() = alloc().allocate(n);
+		cap_.first() = size_ = n;
+		__fill_n((F*)data_.first(), n, x);
 	}
 }
 
@@ -464,7 +489,18 @@ public:
 	reference at(size_type n);
 	void reserve(size_type n);
 	void insert(iterator position, size_type n, const value_type& x);
+	// m654 switch_panel (vector<Vec>): the index of position is kept over the insertion
+	iterator insert(iterator position, const value_type& x)
+	{
+		size_type n = static_cast<size_type>(position - begin());
+		insert(position, 1, x);
+		return data_.first() + n;
+	}
+	reference back() { return *(data_.first() + size_ - 1); }
+	void pop_back() { alloc().destroy(data_.first() + --size_); }
 	iterator erase(iterator position);
+	iterator erase(iterator first, iterator last);
+	void resize(size_type n);
 	// m522 fire (vector<Wave>(n), vector<Vec>::assign(n, x), Flare's implicit copy/assignment):
 	void __init(size_type n, const value_type& x);
 	void assign(size_type n, const value_type& x);
@@ -560,6 +596,33 @@ __vector_pod<T, Allocator>::erase(iterator position)
 		copy(position + 1, e, position);
 	alloc().destroy(data_.first() + --size_);
 	return position;
+}
+
+// m654 man_map (vector<CCtrlPoint>)
+template <class T, class Allocator>
+typename __vector_pod<T, Allocator>::iterator
+__vector_pod<T, Allocator>::erase(iterator first, iterator last)
+{
+	if (first == last)
+		return first;
+	iterator e = end();
+	size_type n_move = static_cast<size_type>(e - last);
+	if (n_move)
+		copy(last, e, first);
+	for (iterator i = first + n_move; i < e; ++i)
+		alloc().destroy(i);
+	size_ -= last - first;
+	return first;
+}
+
+template <class T, class Allocator>
+void
+__vector_pod<T, Allocator>::resize(size_type n)
+{
+	if (n > size())
+		insert(end(), n - size(), value_type());
+	else if (n < size())
+		erase(begin() + n, end());
 }
 
 // m522 fire 26A8 (vector<Wave>(0x400), the base already zeroed by the inline constructor).
@@ -728,12 +791,16 @@ public:                                                                         
     typedef typename base::size_type       size_type;                                                 \
                                                                                                       \
     __vector_pod() {}                                                                                 \
-    __vector_pod(size_type n, const value_type& x) { __init(n, x); }                                  \
+    __vector_pod(size_type n, const value_type& x) { __init(n, (const typename base::F&)x); }          \
                                                                                                       \
     /* a call to the out-of-line, range-checked at(): m501 player, m648 kuribo; the extra move after  \
        the call is operator[]'s return. m532 man_referee B7A8: the same for a const member. */        \
     typename base::reference operator[](size_type n) { return at(n); }                                \
     typename base::const_reference operator[](size_type n) const { return at(n); }                    \
+    /* unchecked: m654 switch_panel's vector<s16>, whose destructor also has back and pop_back */     \
+    typename base::reference __elem(size_type n) { return (typename base::reference)__fill_ref(n); }  \
+    typename base::reference back() { return (typename base::reference)__fill_back(); }               \
+    void pop_back() { --size_; }                                                                      \
 };
 
 _MSL_VECTOR_POD(bool)
@@ -786,7 +853,13 @@ public:
 	// m648 event (priority_queue)
 	bool empty() const { return this->size_ == 0; }
 	const_reference front() const { return *begin(); }
-	void pop_back() { this->alloc().destroy(this->data_.first() + --this->size_); }
+	// m654 man_map and player: a range
+	template <class ForwardIterator>
+	vector(ForwardIterator first, ForwardIterator last)
+		{this->__init_range(first, last, __false_type());}
+	template <class ForwardIterator>
+	void __init_range(ForwardIterator first, ForwardIterator last, __false_type)
+		{this->__init(first, last, typename iterator_traits<ForwardIterator>::iterator_category());}
 };
 
 // Reads the elements of a vector<T*>, vector<int> or vector<float> as unsigned long.
@@ -847,11 +920,14 @@ public:                                                                         
     typedef type&                               reference;                                            \
     typedef type const&                         const_reference;                                      \
                                                                                                       \
+    __vector_pod() {}                                                                                 \
+    __vector_pod(size_type n, const unsigned long& x) { base::__fill_init(n, x); }                         \
     iterator begin() { return (iterator)base::begin(); }                                              \
     iterator end() { return (iterator)base::end(); }                                                  \
     const_iterator begin() const { return (const_iterator)base::begin(); }                            \
     const_iterator end() const { return (const_iterator)base::end(); }                                \
     size_type size() const { return base::size(); }                                                   \
+    bool empty() const { return base::size_ == 0; }                                                   \
     void clear() { base::clear(); }                                                                   \
     void reserve(size_type n) { base::reserve(n); }                                                   \
     reference at(size_type n) { return (reference)base::at(n); }                                      \
@@ -859,6 +935,12 @@ public:                                                                         
     reference operator[](size_type n) { return (reference)base::__ref(n); }                           \
     const_reference operator[](size_type n) const { return (const_reference)base::__ref(n); }         \
     void push_back(const value_type& x) { base::insert(base::end(), 1, (const unsigned long&)x); }    \
+    reference back() { return (reference)base::__back(); }                                            \
+    void pop_back() { --base::size_; }                                                                \
+    void insert(iterator position, size_type n, const value_type& x)                                  \
+    {                                                                                                 \
+        base::insert((base::iterator)position, n, (const unsigned long&)x);                           \
+    }                                                                                                 \
     template <class InputIterator>                                                                    \
     void insert(iterator position, InputIterator first, InputIterator last)                           \
     {                                                                                                 \
@@ -881,8 +963,11 @@ template <params>                                                               
 class vector<type, Allocator>                                                                         \
     : public __vector_pod<type, Allocator>                                                            \
 {                                                                                                     \
+    typedef __vector_pod<type, Allocator> base;                                                       \
 public:                                                                                               \
     vector() {}                                                                                       \
+    /* m654: retail keeps the zero of vector<T*>(2) and vector<int>(21) in .data */                   \
+    explicit vector(unsigned long n) : base(n, 0) {}                                                  \
 };
 
 #define _MSL_COMMA ,

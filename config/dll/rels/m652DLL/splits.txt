@@ -62,8 +62,9 @@ REL/m652DLL/new.cpp:
 	.rodata     start:0x000004B0 end:0x000004E8
 	.data       start:0x00000698 end:0x000006C0
 
-REL/m652DLL/tu_AAC8.cpp:
+REL/m652DLL/com_pad.cpp:
 	.text       start:0x0000AAC8 end:0x0000B0BC
+	.rodata     start:0x000004E8 end:0x00000540
 
 REL/m652DLL/camera.cpp:
 	.text       start:0x0000B0BC end:0x0000B8C8
@@ -84,8 +85,10 @@ REL/m652DLL/ctrl_point.cpp:
 	.data       start:0x00000718 end:0x00000750
 	.bss        start:0x000000D0 end:0x000000D8
 
-REL/m652DLL/tu_DD2C.cpp:
+REL/m652DLL/chara_motion.cpp:
 	.text       start:0x0000DD2C end:0x0000ECCC
+	.rodata     start:0x00000660 end:0x000006A0
+	.data       start:0x00000750 end:0x00001458
 
 REL/m652DLL/debug.cpp:
 	.text       start:0x0000ECCC end:0x0000EF14
@@ -140,8 +143,10 @@ REL/m652DLL/mt19937.cpp:
 	.text       start:0x0001A248 end:0x0001B248
 	.rodata     start:0x00000878 end:0x000008E8
 
-REL/m652DLL/tu_1B248.cpp:
+REL/m652DLL/p_info.cpp:
 	.text       start:0x0001B248 end:0x0001C6B8
+	.rodata     start:0x000008E8 end:0x00000900
+	.data       start:0x00001670 end:0x000016F8
 
 REL/m652DLL/random.cpp:
 	.text       start:0x0001C6B8 end:0x0001C848

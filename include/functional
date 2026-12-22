@@ -113,13 +113,17 @@ inline __binder2nd_const_ref<Operation> __bind2nd_const_ref(const Operation& op,
 
 // binder1st, binder2nd (they copy the bound value), pointer_to_binary_function and mem_fun1_t: m648 event.cpp
 // and game_object_man.cpp.
+// The argument of the binders: a function may take a reference already (m652 chara_motion.cpp).
+template <class T> struct __binder_arg { typedef const T& type; };
+template <class T> struct __binder_arg<T&> { typedef T& type; };
+
 template <class Operation>
 class binder1st
 	: public unary_function<typename Operation::second_argument_type, typename Operation::result_type>
 {
 public:
-	binder1st(const Operation& x, typename Operation::first_argument_type y) : op(x), value(y) {}
-	typename Operation::result_type operator()(typename Operation::second_argument_type x) const { return op(value, x); }
+	binder1st(const Operation& x, const typename Operation::first_argument_type y) : op(x), value(y) {}
+	typename Operation::result_type operator()(typename __binder_arg<typename Operation::second_argument_type>::type x) const { return op(value, x); }
 protected:
 	Operation op;
 	typename Operation::first_argument_type value;
@@ -130,10 +134,6 @@ inline binder1st<Operation> bind1st(const Operation& op, const T& x)
 {
 	return binder1st<Operation>(op, x);
 }
-
-// a function that takes its first argument by reference is bound as it is (m681 model_motion.cpp)
-template <class T> struct __binder_arg { typedef const T& type; };
-template <class T> struct __binder_arg<T&> { typedef T& type; };
 
 template <class Operation>
 class binder2nd

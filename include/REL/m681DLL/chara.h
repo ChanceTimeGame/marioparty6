@@ -1,4 +1,4 @@
-/* chara.h -- CChara (tu_D9DC.cpp): a character's model and motions. Size 0x18. The names are guesses. */
+/* chara.h -- CChara (chara.cpp): a character's model and motions. Size 0x18. */
 #ifndef M681DLL_CHARA_H
 #define M681DLL_CHARA_H
 
@@ -10,6 +10,8 @@ public:
     CChara(int charNo, int type);
     ~CChara();
     void setMotTime(float time);
+    float getMotTime();
+    float getMotMaxTime();
 };
 
 #endif

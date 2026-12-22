@@ -406,6 +406,15 @@ void sort(RandomAccessIterator first, RandomAccessIterator last)
 	}
 }
 
+// find_if (m652 chara_motion.cpp).
+template <class InputIterator, class Predicate>
+inline InputIterator find_if(InputIterator first, InputIterator last, Predicate pred)
+{
+	while (first != last && !pred(*first))
+		++first;
+	return first;
+}
+
 template <class InputIterator, class Function>
 inline Function for_each(InputIterator first, InputIterator last, Function f)
 {
@@ -414,12 +423,16 @@ inline Function for_each(InputIterator first, InputIterator last, Function f)
 	return f;
 }
 
-template <class InputIterator, class Predicate>
-inline InputIterator find_if(InputIterator first, InputIterator last, Predicate pred)
+// random_shuffle with a generator (m654 switch_panel)
+template <class RandomAccessIterator, class RandomNumberGenerator>
+inline void random_shuffle(RandomAccessIterator first, RandomAccessIterator last, RandomNumberGenerator& rand)
 {
-	while (first != last && !pred(*first))
-		++first;
-	return first;
+	int n = last - first;
+	if (n > 1)
+	{
+		for (--last; first < last; ++first, --n)
+			swap(*first, *(first + rand(n)));
+	}
 }
 
 // The heap functions, reconstructed from m648 event.cpp's std::priority_queue.
