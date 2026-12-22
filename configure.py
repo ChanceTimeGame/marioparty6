@@ -1318,7 +1318,10 @@ config.libs = [
     Rel(
         "m645DLL",
         objects={
-            Object(NonMatching, "REL/m645DLL/m645.c"),
+            Object(Matching, "REL/m645DLL/setup.c"),
+            Object(Matching, "REL/m645DLL/vecmath.c"),
+            Object(Matching, "REL/m645DLL/col.c"),
+            Object(Matching, "REL/m645DLL/m645.c", extra_cflags=["-char signed"]),
         },
     ),
     Rel(
