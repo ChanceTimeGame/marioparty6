@@ -124,6 +124,10 @@ static inline void GXColor1u32(const u32 v) {
   GXWGFifo.u32 = v;
 }
 
+static inline void GXColor1u16(const u16 v) {
+  GXWGFifo.u16 = v;
+}
+
 static inline void GXColor3u8(const u8 r, const u8 g, const u8 b) {
   GXWGFifo.u8 = r;
   GXWGFifo.u8 = g;
