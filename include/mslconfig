@@ -1,0 +1,28 @@
+/* mslconfig -- minimal stand-in for Metrowerks MSL C++ <mslconfig>, no exceptions. */
+#ifndef _MSLCONFIG
+#define _MSLCONFIG
+
+#define _MSL_NO_EXCEPTIONS
+
+extern "C" {
+typedef struct _FILE {
+	unsigned char data[0x50];
+} FILE;
+
+extern FILE __files[4];
+
+int fprintf(FILE* file, const char* format, ...);
+void abort(void);
+void* memcpy(void* dst, const void* src, unsigned long n);
+void* memmove(void* dst, const void* src, unsigned long n);
+}
+
+#define stderr (&__files[2])
+
+inline void __msl_error(const char* str)
+{
+	fprintf(stderr, str);
+	abort();
+}
+
+#endif
