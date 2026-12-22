@@ -86,12 +86,6 @@ void CCameraObj::startWinnerZoom(CPlayer *player)
     setProc(&CCameraObj::procWinner);
 }
 
-template <class T>
-inline T Abs(T x)
-{
-    return x < 0 ? -x : x;
-}
-
 void CCameraObj::on_new_mode(int mode)
 {
     switch (mode) {
@@ -99,7 +93,8 @@ void CCameraObj::on_new_mode(int mode)
             startMotion();
             Vec pos, dir;
             GetPosDir(&pos, &dir);
-            HuAudFXListnerSet(&pos, &dir, 1500.0f + Abs(pos.z), 1000.0f);
+            float z = pos.z;
+            HuAudFXListnerSet(&pos, &dir, 1500.0f + (z < 0.0f ? -z : z), 1000.0f);
             m_listenerF = true;
             setProc(&CCameraObj::procIntro);
             break;

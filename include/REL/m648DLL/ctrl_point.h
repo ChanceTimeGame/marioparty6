@@ -27,6 +27,7 @@ public:
     void enable();
     void deactivate();
     void activate();
+    float getW() const { return w; }
 
     float x;            /* 0x00 */
     float y;            /* 0x04 */
