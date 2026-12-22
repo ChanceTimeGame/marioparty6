@@ -55,7 +55,7 @@ public:
         pos->z = m_hit.m_pos.z;
     }
     int getPlayerNo() const { return m_playerNo; }
-    bool isEnd() const { return m_endF; }
+    const bool isEnd() const { return m_endF; }
     MGPLAYER *getPlayer() const { return m_player; }
     int getWallTime() const { return m_wallTime; }
     void resetWallTime() { m_wallTime = 0; }
