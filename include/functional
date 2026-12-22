@@ -193,7 +193,7 @@ class mem_fun1_t
 {
 public:
 	explicit mem_fun1_t(S (T::*p)(A)) : ptr_(p) {}
-	S operator()(T* p, A x) const { return (p->*ptr_)(x); }
+	S operator()(T* p, typename __binder_arg<A>::type x) const { return (p->*ptr_)(x); }
 private:
 	S (T::*ptr_)(A);
 };

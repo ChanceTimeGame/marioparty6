@@ -1,0 +1,235 @@
+/*  <list> -- reconstruction of the Metrowerks MSL C++ list used by Mario Party 6's C++ minigame overlays
+ *  (m655 haze, m639 spark), no exceptions.
+ *
+ *  list<T, A> : __list_pod<T, A> : __list_imp<T, A>, three levels of `this != 0` in an inlined destructor.
+ *  Object layout (12 bytes): +0 size (compressed with the empty allocator), +4 the sentinel: prev, next.
+ */
+#ifndef _LIST
+#define _LIST
+
+#include <mslconfig>
+#include <memory>
+#include <iterator>
+
+namespace Metrowerks {
+
+// deletes a block; an empty aggregate: its value is a byte of .bss
+struct __delete_block {
+	template <class T>
+	void operator()(T* p) const { ::operator delete(p); }
+};
+
+// a pointer and its empty deleter
+template <class T, class D>
+class __ptr_deleter : private D
+{
+public:
+	__ptr_deleter(T* p, const D& d) : D(d), p_(p) {}
+	T*& first() { return p_; }
+	D& second() { return *this; }
+
+private:
+	T* p_;
+};
+
+template <class T, class Allocator, class D>
+class __alloc_ptr_base
+{
+protected:
+	__alloc_ptr_base(Allocator& a, const __ptr_deleter<T, D>& p) : alloc_(a), ptr_(p) {}
+	__ptr_deleter<T, D>& ptr() { return ptr_; }
+
+	Allocator& alloc_;
+	__ptr_deleter<T, D> ptr_;
+};
+
+// owns one block of an allocator until release()
+template <class T, class Allocator, class D>
+class alloc_ptr : private __alloc_ptr_base<T, Allocator, D>
+{
+public:
+	alloc_ptr(T* p, Allocator& a, D d = D()) : __alloc_ptr_base<T, Allocator, D>(a, __ptr_deleter<T, D>(p, d)) {}
+	~alloc_ptr();
+	static void __free(T* p, D& d) { d(p); }
+
+	T* get() { return ptr().first(); }
+	T* operator->() { return get(); }
+	T* release()
+	{
+		T* p = get();
+		ptr().first() = 0;
+		return p;
+	}
+};
+
+template <class T, class Allocator, class D>
+inline alloc_ptr<T, Allocator, D>::~alloc_ptr()
+{
+	if (get() != 0)
+	{
+		__free(get(), ptr_.second());
+	}
+}
+
+} // namespace Metrowerks
+
+namespace std {
+
+template <class T, class Allocator>
+class __list_imp
+{
+public:
+	typedef T                                   value_type;
+	typedef Allocator                           allocator_type;
+	typedef typename Allocator::size_type       size_type;
+	typedef typename Allocator::difference_type difference_type;
+	typedef typename Allocator::reference       reference;
+	typedef typename Allocator::const_reference const_reference;
+	typedef typename Allocator::pointer         pointer;
+	typedef typename Allocator::const_pointer   const_pointer;
+
+protected:
+	struct node;
+
+	struct node_base
+	{
+		node* prev_;
+		node* next_;
+	};
+
+	struct node : public node_base
+	{
+		value_type data_;
+	};
+
+	typedef allocator<node> node_alloc_type;
+
+public:
+	class iterator
+	{
+	public:
+		typedef bidirectional_iterator_tag iterator_category;
+		typedef T                          value_type;
+		typedef long                       difference_type;
+		typedef T*                         pointer;
+		typedef T&                         reference;
+
+		iterator() {}
+		iterator(const iterator& i) : ptr_(i.ptr_) {}
+		reference operator*() const { return ptr_->data_; }
+		pointer operator->() const { return &ptr_->data_; }
+		iterator& operator++() { ptr_ = ptr_->next_; return *this; }
+		iterator& operator--() { ptr_ = ptr_->prev_; return *this; }
+		friend bool operator==(const iterator& x, const iterator& y) { return x.ptr_ == y.ptr_; }
+		friend bool operator!=(const iterator& x, const iterator& y) { return x.ptr_ != y.ptr_; }
+
+	private:
+		explicit iterator(node* p) : ptr_(p) {}
+
+		node* ptr_;
+
+		friend class __list_imp;
+	};
+
+	__list_imp();
+	~__list_imp() { erase(begin(), end()); }
+
+	iterator begin() { return iterator(tail().next_); }
+	iterator end() { return iterator((node*)&tail()); }
+	size_type size() const { return size_.first(); }
+	bool empty() const { return size_.first() == 0; }
+
+	void push_back(const value_type& x) { insert(end(), x); }
+	void clear() { erase(begin(), end()); }
+	iterator insert(iterator position, const value_type& x);
+	iterator erase(iterator position);
+	iterator erase(iterator first, iterator last);
+
+protected:
+	static void __link(node* position, node* n)
+	{
+		position->prev_->next_ = n;
+		n->prev_ = position->prev_;
+		position->prev_ = n;
+		n->next_ = position;
+	}
+
+	static void __unlink(node* first, node* last)
+	{
+		first->prev_->next_ = last->next_;
+		last->next_->prev_ = first->prev_;
+	}
+
+	size_type& sz() { return size_.first(); }
+	allocator_type& alloc() { return size_.second(); }
+	node_base& tail() { return tail_.first(); }
+	node_alloc_type& node_alloc() { return tail_.second(); }
+
+	Metrowerks::compressed_pair<size_type, allocator_type> size_;
+	Metrowerks::compressed_pair<node_base, node_alloc_type> tail_;
+};
+
+template <class T, class Allocator>
+__list_imp<T, Allocator>::__list_imp() : size_(0)
+{
+	node_base& t = tail();
+	t.prev_ = t.next_ = (node*)&t;
+}
+
+template <class T, class Allocator>
+typename __list_imp<T, Allocator>::iterator
+__list_imp<T, Allocator>::insert(iterator position, const value_type& x)
+{
+	Metrowerks::alloc_ptr<node, node_alloc_type, Metrowerks::__delete_block > hold(node_alloc().allocate(1), node_alloc());
+	alloc().construct(&hold->data_, x);
+	node* n = hold.release();
+	__link(position.ptr_, n);
+	++sz();
+	return iterator(n);
+}
+
+template <class T, class Allocator>
+typename __list_imp<T, Allocator>::iterator
+__list_imp<T, Allocator>::erase(iterator position)
+{
+	node* n = position.ptr_;
+	++position;
+	n->prev_->next_ = n->next_;
+	n->next_->prev_ = n->prev_;
+	alloc().destroy(&n->data_);
+	node_alloc().deallocate(n, 1);
+	--sz();
+	return position;
+}
+
+template <class T, class Allocator>
+typename __list_imp<T, Allocator>::iterator
+__list_imp<T, Allocator>::erase(iterator first, iterator last)
+{
+	if (first == last)
+		return last;
+	__unlink(first.ptr_, last.ptr_->prev_);
+	while (first != last)
+	{
+		alloc().destroy(&*first);
+		node* n = first.ptr_;
+		++first;
+		node_alloc().deallocate(n, 1);
+		--sz();
+	}
+	return last;
+}
+
+template <class T, class Allocator>
+class __list_pod : public __list_imp<T, Allocator>
+{
+};
+
+template <class T, class Allocator = allocator<T> >
+class list : public __list_pod<T, Allocator>
+{
+};
+
+} // namespace std
+
+#endif

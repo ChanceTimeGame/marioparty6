@@ -6,40 +6,80 @@ Sections:
 	.data       type:data align:8
 	.bss        type:bss align:8
 
-REL/m603DLL/tu_0000.cpp:
-	.text       start:0x00000000 end:0x00000AB0
+REL/m603DLL/angle.cpp:
+	.text       start:0x00000000 end:0x0000021C
+	.rodata     start:0x00000000 end:0x00000018
+
+REL/m603DLL/gamemaster.cpp:
+	.text       start:0x0000021C end:0x00000ADC
 	.ctors      start:0x00000000 end:0x00000004
+	.rodata     start:0x00000018 end:0x00000050
+	.data       start:0x00000000 end:0x00000048
+	.bss        start:0x00000000 end:0x0000002C
 
-REL/m603DLL/tu_0AB0.cpp:
-	.text       start:0x00000AB0 end:0x00000BBC
+REL/m603DLL/objectsetup.cpp:
+	.text       start:0x00000ADC end:0x00000BBC
 	.ctors      start:0x00000004 end:0x00000008
+	.rodata     start:0x00000050 end:0x00000060
+	.bss        start:0x00000030 end:0x0000003C
 
-REL/m603DLL/tu_0BBC.cpp:
-	.text       start:0x00000BBC end:0x00005290
+REL/m603DLL/camera_obj.cpp:
+	.text       start:0x00000BBC end:0x00003548
+	.rodata     start:0x00000060 end:0x00000194
+	.data       start:0x00000048 end:0x00000100
+	.bss        start:0x00000040 end:0x00000054
+
+REL/m603DLL/shutter.cpp:
+	.text       start:0x00003548 end:0x00005340
 	.ctors      start:0x00000008 end:0x0000000C
+	.rodata     start:0x00000198 end:0x00000210
+	.data       start:0x00000100 end:0x000001F4
+	.bss        start:0x00000058 end:0x0000008D
 
-REL/m603DLL/tu_5290.cpp:
-	.text       start:0x00005290 end:0x000080B4
+REL/m603DLL/stage.cpp:
+	.text       start:0x00005340 end:0x00005994
+	.rodata     start:0x00000210 end:0x00000244
+	.data       start:0x000001F8 end:0x00000224
+
+REL/m603DLL/player.cpp:
+	.text       start:0x00005994 end:0x0000810C
 	.ctors      start:0x0000000C end:0x00000010
+	.rodata     start:0x00000248 end:0x00000310
+	.data       start:0x00000228 end:0x00000328
+	.bss        start:0x00000090 end:0x000000B4
 
-REL/m603DLL/tu_80B4.cpp:
-	.text       start:0x000080B4 end:0x00009170
+REL/m603DLL/score.cpp:
+	.text       start:0x0000810C end:0x00008C08
+	.rodata     start:0x00000310 end:0x00000398
+	.data       start:0x00000328 end:0x000003A0
+
+REL/m603DLL/zako.cpp:
+	.text       start:0x00008C08 end:0x00009170
 	.ctors      start:0x00000010 end:0x00000014
+	.rodata     start:0x00000398 end:0x000003F0
+	.data       start:0x000003A0 end:0x00000450
+	.bss        start:0x000000B8 end:0x000000C8
 
-REL/m603DLL/tu_9170.cpp:
-	.text       start:0x00009170 end:0x0000B4C8
+REL/m603DLL/zako_obj.cpp:
+	.text       start:0x00009170 end:0x0000B520
 	.ctors      start:0x00000014 end:0x00000018
+	.rodata     start:0x000003F0 end:0x00000598
+	.data       start:0x00000450 end:0x00000950
+	.bss        start:0x000000C8 end:0x00000590
 
-REL/m603DLL/tu_B4C8.cpp:
-	.text       start:0x0000B4C8 end:0x0000D3EC
+REL/m603DLL/ufo.cpp:
+	.text       start:0x0000B520 end:0x0000D444
 	.ctors      start:0x00000018 end:0x0000001C
+	.rodata     start:0x00000598 end:0x00000668
+	.data       start:0x00000950 end:0x00000A60
+	.bss        start:0x00000590 end:0x00000A58
 
-REL/m603DLL/tu_D3EC.cpp:
-	.text       start:0x0000D3EC end:0x0000E064
+REL/m603DLL/rider.cpp:
+	.text       start:0x0000D444 end:0x0000E0BC
 	.ctors      start:0x0000001C end:0x00000020
-
-REL/m603DLL/tu_E064.cpp:
-	.text       start:0x0000E064 end:0x0000E0BC
+	.rodata     start:0x00000668 end:0x00000688
+	.data       start:0x00000A60 end:0x00000A88
+	.bss        start:0x00000A58 end:0x00000A78
 
 REL/m603DLL/heap.cpp:
 	.text       start:0x0000E0BC end:0x0000E23C
@@ -55,6 +95,9 @@ REL/global_destructor_chain.c:
 REL/ptmf.c:
 	.text       start:0x0000E2C4 end:0x0000E40C
 	.rodata     start:0x000006C0 end:0x000006CC
+
+REL/m603DLL/heapsize.cpp:
+	.rodata     start:0x000006D0 end:0x000006D8
 
 REL/m603DLL/new.cpp:
 	.text       start:0x0000E40C end:0x0000E5D4
