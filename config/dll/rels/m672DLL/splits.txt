@@ -6,25 +6,84 @@ Sections:
 	.data       type:data align:8
 	.bss        type:bss align:8
 
-REL/m672DLL/tu_0000.cpp:
-	.text       start:0x00000000 end:0x000005B4
+REL/m672DLL/hit.cpp:
+	.text       start:0x00000000 end:0x00000758
 	.ctors      start:0x00000000 end:0x00000004
+	.data       start:0x00000000 end:0x00000050
+	.bss        start:0x00000000 end:0x00000018
 
-REL/m672DLL/tu_05B4.cpp:
-	.text       start:0x000005B4 end:0x00008024
+REL/m672DLL/com.cpp:
+	.text       start:0x00000758 end:0x0000140C
+	.rodata     start:0x00000000 end:0x000000D8
+	.data       start:0x00000050 end:0x000000A8
+
+REL/m672DLL/effect.cpp:
+	.text       start:0x0000140C end:0x0000672C
+	.rodata     start:0x000000D8 end:0x000001E0
+	.data       start:0x000000A8 end:0x00000150
+	.bss        start:0x00000018 end:0x00000020
+
+REL/m672DLL/world.cpp:
+	.text       start:0x0000672C end:0x00007538
+	.rodata     start:0x000001E0 end:0x000002D8
+	.data       start:0x00000150 end:0x000001C0
+	.bss        start:0x00000020 end:0x00000030
+
+REL/m672DLL/gamemaster.cpp:
+	.text       start:0x00007538 end:0x0000803C
 	.ctors      start:0x00000004 end:0x00000008
+	.rodata     start:0x000002D8 end:0x00000310
+	.data       start:0x000001C0 end:0x00000208
+	.bss        start:0x00000030 end:0x00000040
 
-REL/m672DLL/tu_8024.cpp:
-	.text       start:0x00008024 end:0x0000A348
+REL/m672DLL/statue.cpp:
+	.text       start:0x0000803C end:0x00008B50
+	.rodata     start:0x00000310 end:0x000003A8
+	.data       start:0x00000208 end:0x00000260
+
+REL/m672DLL/referee.cpp:
+	.text       start:0x00008B50 end:0x00008CC8
+	.data       start:0x00000260 end:0x00000288
+
+REL/m672DLL/shadow.cpp:
+	.text       start:0x00008CC8 end:0x00009314
+	.rodata     start:0x000003A8 end:0x000003C8
+	.data       start:0x00000288 end:0x00000298
+
+REL/m672DLL/enemy.cpp:
+	.text       start:0x00009314 end:0x0000A270
+	.rodata     start:0x000003C8 end:0x00000428
+	.data       start:0x00000298 end:0x00000360
+
+REL/m672DLL/objectsetup.cpp:
+	.text       start:0x0000A270 end:0x0000A348
 	.ctors      start:0x00000008 end:0x0000000C
+	.rodata     start:0x00000428 end:0x00000440
+	.bss        start:0x00000040 end:0x00000050
 
-REL/m672DLL/tu_A348.cpp:
-	.text       start:0x0000A348 end:0x0000FC10
+REL/m672DLL/camera_obj.cpp:
+	.text       start:0x0000A348 end:0x0000AC4C
+	.rodata     start:0x00000440 end:0x000004A0
+	.data       start:0x00000360 end:0x000003B0
+
+REL/m672DLL/gate.cpp:
+	.text       start:0x0000AC4C end:0x0000BD40
+	.rodata     start:0x000004A0 end:0x00000548
+	.data       start:0x000003B0 end:0x00000480
+
+REL/m672DLL/player.cpp:
+	.text       start:0x0000BD40 end:0x0000FC10
 	.ctors      start:0x0000000C end:0x00000010
+	.rodata     start:0x00000548 end:0x00000668
+	.data       start:0x00000480 end:0x00000600
+	.bss        start:0x00000050 end:0x00000060
 
-REL/m672DLL/tu_FC10.cpp:
+REL/m672DLL/dust.cpp:
 	.text       start:0x0000FC10 end:0x000100E4
 	.ctors      start:0x00000010 end:0x00000014
+	.rodata     start:0x00000668 end:0x000006B0
+	.data       start:0x00000600 end:0x00000618
+	.bss        start:0x00000060 end:0x00000068
 
 REL/m672DLL/sound3d.cpp:
 	.text       start:0x000100E4 end:0x000124C0
