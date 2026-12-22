@@ -63,7 +63,7 @@ void ObjectSetup(void)
     MgSeqCreate(&lbl_1_data_0);
     MgSeqModeDelaySet(2, 1000);
     MgSeqModeDelaySet(7, 1000);
-    MgSeqModeDelaySet(2, -5536);
+    MgSeqModeDelaySet(2, 60000);
 }
 
 void fn_1_124(s16 mode, s16 frameNo)

@@ -378,7 +378,7 @@ s16 fn_1_5094(s16 no, s16 parManId, HuVecF pos, HuVecF vel, float scale, s16 tim
 void fn_1_5294(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx);
 void fn_1_54C8(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx);
 void fn_1_56E8(HU3D_MODEL *model, Mtx *mtx);
-void fn_1_584C(M663_PLAYER *player, s16 type);
+/* fn_1_584C (void) is called unprototyped by game.c (fn_1_6CB8): not declared here */
 void fn_1_5D14(void);
 void fn_1_5E58(void);
 void fn_1_5EBC(void);

@@ -35,7 +35,6 @@ extern inline double sqrt(double x)
 /* .bss */
 s16 lbl_1_bss_15A8;
 
-/* @@PART1@@ */
 s32 fn_1_6804(void)
 {
     s16 result;
@@ -326,7 +325,6 @@ void fn_1_6CB8(void)
     }
 }
 
-/* @@PART2@@ (from fn_1_7EFC) */
 void fn_1_7EFC(void)
 {
     s16 result = 0;
