@@ -53,6 +53,7 @@ public:
 
 		iterator() {}
 		iterator(node_base* n) : node_(n) {}
+		iterator(const iterator& x) : node_(x.node_) {}
 		reference operator*() const { return ((node*)node_)->data_; }
 		pointer operator->() const { return &((node*)node_)->data_; }
 		iterator& operator++() { node_ = node_->next_; return *this; }
@@ -65,10 +66,10 @@ public:
 	};
 
 	__list_imp();
-	~__list_imp() { clear(); }
+	~__list_imp() { erase(begin(), end()); }
 
-	iterator begin() { return end_node()->next_; }
-	iterator end() { return end_node(); }
+	iterator begin() { return iterator(end_node()->next_); }
+	iterator end() { return iterator(end_node()); }
 	size_type size() const { return size_.first(); }
 	bool empty() const { return size_.first() == 0; }
 	void clear() { erase(begin(), end()); }
@@ -79,21 +80,47 @@ public:
 	iterator erase(iterator first, iterator last);
 
 private:
-	// frees a node whose element was not constructed
+	// The capacity of a node's block, always 1: an empty class, so that it takes no room beside the pointer.
+	struct __node_capacity
+	{
+		operator size_type() const { return 1; }
+	};
+	class __node_block
+		: private __node_capacity
+	{
+	public:
+		__node_block(node* p, const __node_capacity& n) : __node_capacity(n), first_(p) {}
+		node*& first() { return first_; }
+		__node_capacity& second() { return *this; }
+	private:
+		node* first_;
+	};
+
+	struct __node_data
+	{
+		__node_data(const __node_block& b, node_allocator_type& a) : alloc_(a), block_(b) {}
+
+		node_allocator_type& alloc_;
+		__node_block         block_;
+	};
+
+	// Owns a node until it is linked into the list.
 	class __node_holder
 	{
 	public:
-		__node_holder(node_allocator_type& a, node* p) : alloc_(a), ptr_(p) {}
+		__node_holder(node* p, node_allocator_type& a, __node_capacity n)
+			: data_(__node_block(p, n), a) {}
 		~__node_holder()
 		{
-			if (ptr_.first())
-				ptr_.second().deallocate(ptr_.first(), 1);
+			if (get())
+				data_.alloc_.deallocate(get(), capacity());
 		}
-		node* operator->() const { return ptr_.first(); }
-		node* release() { node* p = ptr_.first(); ptr_.first() = 0; return p; }
+		node* get() { return data_.block_.first(); }
+		node* release() { node* p = get(); data_.block_.first() = 0; return p; }
 	private:
-		node_allocator_type& alloc_;
-		Metrowerks::compressed_pair<node*, node_allocator_type> ptr_;
+		__node_capacity& capacity() { return data_.block_.second(); }
+
+		__node_data data_;
 	};
 
 	Metrowerks::compressed_pair<size_type, allocator_type>      size_;
@@ -129,8 +156,8 @@ template <class T, class Allocator>
 typename __list_imp<T, Allocator>::iterator
 __list_imp<T, Allocator>::insert(iterator position, const value_type& x)
 {
-	__node_holder hold(node_alloc(), node_alloc().allocate(1));
-	value_alloc().construct(&hold->data_, x);
+	__node_holder hold(node_alloc().allocate(1), node_alloc(), __node_capacity());
+	value_alloc().construct(&hold.get()->data_, x);
 	node* n = hold.release();
 	__link(position.node_, n);
 	++size_.first();
