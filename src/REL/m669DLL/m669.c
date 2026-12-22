@@ -359,7 +359,7 @@ void fn_1_C844(OMOBJ *obj)
             return;
     }
     fn_1_8ED8(work, 0);
-    if (MgSeqTimerValueGet() > 1320) {
+    if (MgSeqTimerValueGet() > 1320U) {
         fn_1_51C(&dir, &center, &work->pos);
     } else {
         fn_1_51C(&dir, &work->pos, &center);
@@ -373,6 +373,7 @@ void fn_1_C844(OMOBJ *obj)
 void fn_1_CBB4(OMOBJ *obj)
 {
     M669_KID *work = obj->data;
+    float left;
 
     fn_1_8A70(work);
     if (work->state == 2) {
@@ -407,7 +408,8 @@ void fn_1_CBB4(OMOBJ *obj)
             fn_1_248(obj, fn_1_D010);
             return;
     }
-    if (fn_1_8F3C(work, work->goalRotY, 20.0f) <= 0.1f) {
+    left = fn_1_8F3C(work, work->goalRotY, 20.0f);
+    if (left <= 0.1f) {
         fn_1_248(obj, fn_1_AAAC);
         return;
     }
@@ -809,7 +811,7 @@ void fn_1_FAFC(OMOBJ *obj)
 {
     M669_SOLO *work = obj->data;
     float rate[4] = { 0.125f, 0.32f, 0.7f, 2.8f };
-    s16 comDif = GwPlayerConf[work->no].comDif;
+    s16 comDif = (s32)GwPlayerConf[work->no].comDif;
 
     if (MgSeqModeGet() == 6) {
         MgPlayerComStkOn(work->player);
@@ -879,7 +881,8 @@ void fn_1_1097C(OMOBJ *obj)
         fn_1_248(obj, fn_1_10A74);
         return;
     }
-    if (--work->timer <= 0) {
+    work->timer--;
+    if (work->timer <= 0) {
         fn_1_E9C4(work, 0, 10.0f, HU3D_MOTATTR_LOOP);
         work->order = -1;
         lbl_1_data_17E = 0xFFFF;
@@ -1006,6 +1009,45 @@ float fn_1_10EE4(M669_THWOMP *work, float rotY, float div)
     return fabsf(newRotY - oldRotY);
 }
 
+/* Turns a thwomp towards a direction, returns the step */
+static inline float M669ThwompDirTurn(M669_THWOMP *work, HuVecF *goal, float div)
+{
+    HuVecF rot;
+    HuVecF goalDir;
+    HuVecF dir;
+    float diff;
+    float z = goal->z;
+    float x = goal->x;
+    float angle;
+    float cross;
+    float rotY = atan2(x, z);
+    float oldRotY;
+    float newRotY;
+
+    Hu3DModelRotGet(work->mdlId, &rot);
+    oldRotY = M_PI * (rot.y / 180.0f);
+    fn_1_31C(&goalDir, sin(rotY), 0.0f, cos(rotY));
+    fn_1_31C(&dir, sin(oldRotY), 0.0f, cos(oldRotY));
+    angle = fn_1_298(fn_1_47C(&goalDir, &dir));
+    cross = goalDir.x * dir.z - goalDir.z * dir.x;
+    newRotY = oldRotY;
+    if (cross >= 0.0f) {
+        newRotY += angle / div;
+    } else if (cross < 0.0f) {
+        newRotY -= angle / div;
+    }
+    while (newRotY > 2.0 * M_PI) {
+        newRotY -= 2.0 * M_PI;
+    }
+    while (newRotY < -2.0 * M_PI) {
+        newRotY += 2.0 * M_PI;
+    }
+    rot.y = 180.0f * newRotY / M_PI;
+    Hu3DModelRotSetV(work->mdlId, &rot);
+    diff = fabsf(newRotY - oldRotY);
+    return diff;
+}
+
 void fn_1_11134(OMOBJ *obj)
 {
     M669_THWOMP *work = obj->data;
@@ -1054,7 +1096,6 @@ void fn_1_113EC(OMOBJ *obj)
 {
     M669_THWOMP *work = obj->data;
     HuVecF nearPos;
-    HuVecF dir;
     float min = 3.4028235e38f;
     s32 i;
 
@@ -1075,8 +1116,12 @@ void fn_1_113EC(OMOBJ *obj)
             }
         }
     }
-    fn_1_51C(&dir, &nearPos, &work->pos);
-    Hu3DModelRotSet(work->mdlId, 0.0f, 180.0f * atan2f(dir.x, dir.z) / M_PI, 0.0f);
+    {
+        HuVecF dir;
+
+        fn_1_51C(&dir, &nearPos, &work->pos);
+        Hu3DModelRotSet(work->mdlId, 0.0f, 180.0f * atan2f(dir.x, dir.z) / M_PI, 0.0f);
+    }
     fn_1_10E64(work, 5, 4.0f, 0);
     work->timer = 0;
     {
@@ -1130,16 +1175,12 @@ void fn_1_117D0(OMOBJ *obj)
     M669_THWOMP *work = obj->data;
     HuVecF center = { 0.0f, 0.0f, 0.0f };
     HuVecF dir;
-    float rotY;
-    float left;
 
     fn_1_10E64(work, 1, 4.0f, HU3D_MOTATTR_LOOP);
     fn_1_51C(&dir, &work->pos, &center);
     dir.y = 0.0f;
     fn_1_554(&dir, &dir);
-    rotY = atan2f(dir.x, dir.z);
-    left = fn_1_10EE4(work, rotY, 20.0f);
-    if (left < 0.01f) {
+    if (M669ThwompDirTurn(work, &dir, 20.0f) < 0.01f) {
         fn_1_734(&dir, &dir, 5.0f);
         fn_1_31C(&work->move, dir.x, 20.0f, dir.z);
         work->timer = 0;
@@ -1179,16 +1220,12 @@ void fn_1_11D04(OMOBJ *obj)
     M669_THWOMP *work = obj->data;
     HuVecF center = { 0.0f, 0.0f, 0.0f };
     HuVecF dir;
-    float rotY;
-    float left;
 
     fn_1_10E64(work, 1, 4.0f, HU3D_MOTATTR_LOOP);
     fn_1_51C(&dir, &work->pos, &center);
     dir.y = 0.0f;
     fn_1_554(&dir, &dir);
-    rotY = atan2f(dir.x, dir.z);
-    left = fn_1_10EE4(work, rotY, 20.0f);
-    if (left < 0.01f) {
+    if (M669ThwompDirTurn(work, &dir, 20.0f) < 0.01f) {
         fn_1_734(&dir, &dir, 10.0f);
         fn_1_31C(&work->move, dir.x, 10.0f, dir.z);
         work->timer = 0;
@@ -1230,15 +1267,11 @@ void fn_1_12238(OMOBJ *obj)
     HuVecF up = { 0.0f, 1.0f, 0.0f };
     HuVecF diff;
     HuVecF dir;
-    float rotY;
-    float left;
 
     fn_1_10E64(work, 1, 4.0f, HU3D_MOTATTR_LOOP);
     fn_1_51C(&diff, &center, &work->pos);
     fn_1_4AC(&dir, &diff, &up);
-    rotY = atan2f(dir.x, dir.z);
-    left = fn_1_10EE4(work, rotY, 20.0f);
-    if (left < 0.01f) {
+    if (M669ThwompDirTurn(work, &dir, 20.0f) < 0.01f) {
         fn_1_554(&dir, &dir);
         fn_1_734(&dir, &dir, 4.0f);
         fn_1_31C(&work->move, dir.x, 3.0f, dir.z);
@@ -1280,16 +1313,12 @@ void fn_1_127A0(OMOBJ *obj)
     M669_THWOMP *work = obj->data;
     HuVecF center = { 0.0f, 0.0f, 0.0f };
     HuVecF dir;
-    float rotY;
-    float left;
 
     fn_1_10E64(work, 1, 4.0f, HU3D_MOTATTR_LOOP);
     fn_1_51C(&dir, &work->pos, &center);
     dir.y = 0.0f;
     fn_1_554(&dir, &dir);
-    rotY = atan2f(dir.x, dir.z);
-    left = fn_1_10EE4(work, rotY, 20.0f);
-    if (left < 0.01f) {
+    if (M669ThwompDirTurn(work, &dir, 20.0f) < 0.01f) {
         fn_1_734(&dir, &dir, 5.0f);
         fn_1_31C(&work->move, dir.x, 0.0f, dir.z);
         work->timer = 0;
@@ -1305,8 +1334,7 @@ void fn_1_12B8C(OMOBJ *obj)
     fn_1_10E64(work, 1, 4.0f, HU3D_MOTATTR_LOOP);
     fn_1_4E4(&work->pos, &work->pos, &work->move);
     Hu3DModelPosSetV(work->mdlId, &work->pos);
-    work->timer++;
-    if (work->timer > 120) {
+    if (work->timer++ > 120) {
         Hu3DModelAttrSet(work->mdlId, HU3D_ATTR_DISPOFF);
         fn_1_248(obj, NULL);
         return;
@@ -1326,9 +1354,36 @@ void fn_1_12C58(OMOBJ *obj)
 void fn_1_12CA8(OMOBJ *obj)
 {
     M669_THWOMP *work = obj->data;
+    HuVecF rot;
+    HuVecF goalDir;
+    HuVecF dir;
+    float oldRotY;
+    float newRotY;
+    float angle;
+    float cross;
 
     fn_1_10E64(work, 1, 4.0f, 0);
-    if (fn_1_10EE4(work, 0.0f, 20.0f) <= 0.01f) {
+    Hu3DModelRotGet(work->mdlId, &rot);
+    oldRotY = M_PI * (rot.y / 180.0f);
+    fn_1_31C(&goalDir, sin(0.0), 0.0f, cos(0.0));
+    fn_1_31C(&dir, sin(oldRotY), 0.0f, cos(oldRotY));
+    angle = fn_1_298(fn_1_47C(&goalDir, &dir));
+    cross = goalDir.x * dir.z - goalDir.z * dir.x;
+    newRotY = oldRotY;
+    if (cross >= 0.0f) {
+        newRotY += angle / 20.0f;
+    } else if (cross < 0.0f) {
+        newRotY -= angle / 20.0f;
+    }
+    while (newRotY > 2.0 * M_PI) {
+        newRotY -= 2.0 * M_PI;
+    }
+    while (newRotY < -2.0 * M_PI) {
+        newRotY += 2.0 * M_PI;
+    }
+    rot.y = 180.0f * newRotY / M_PI;
+    Hu3DModelRotSetV(work->mdlId, &rot);
+    if (fabsf(newRotY - oldRotY) <= 0.01f) {
         fn_1_10E64(work, 0, 4.0f, 0);
         fn_1_248(obj, fn_1_12FD0);
         return;
@@ -1440,7 +1495,7 @@ void fn_1_133B0(OMOBJ *obj)
                 MgActorPosGet(player->player->actor, &pos);
                 playerSphere.pos = pos;
                 playerSphere.radius = 40.0f;
-                if (fn_1_286C(&sphere, &work->move, &playerSphere, &zero, &time, &hitPos, 1.0f)) {
+                if (fn_1_286C(&sphere, &work->move, &playerSphere, &zero, 1.0f, &time, &hitPos)) {
                     if (time <= min) {
                         min = time;
                         hitPlayer = player;
@@ -1448,7 +1503,7 @@ void fn_1_133B0(OMOBJ *obj)
                 }
             }
         }
-        if (hitPlayer != NULL) {
+        if (hitPlayer) {
             hitPlayer->hitF = 1;
             hitPlayer->vel = work->move;
             fn_1_31C(&work->vel, 0.0f, work->vel.y, 0.0f);
@@ -1571,13 +1626,14 @@ void fn_1_1384C(M669_PLAYER *work, float rotY, float rate, float speed)
 /* A computer player's step */
 BOOL fn_1_13BA0(M669_PLAYER *work)
 {
+    M669_BOX box;
+    M669_BOX kidBox;
     float div[4] = { 50.0f, 40.0f, 20.0f, 5.0f };
     float punchRate[4] = { 6.25f, 25.0f, 56.25f, 100.0f };
     HuVecF center = { 0.0f, 0.0f, 0.0f };
-    s16 comDif = GwPlayerConf[work->no].comDif;
+    s16 comDif = (s32)GwPlayerConf[work->no].comDif;
     M669_CROWD *crowd = fn_1_4F88();
     M669_AREA *area = fn_1_4FB0();
-    M669_BOX box;
     HuVecF pos;
     s32 i;
 
@@ -1613,7 +1669,7 @@ BOOL fn_1_13BA0(M669_PLAYER *work)
                 }
             }
         }
-        if (goal != NULL) {
+        if (goal) {
             float speed = 7.0f;
             HuVecF goalDir;
             HuVecF dir;
@@ -1644,8 +1700,9 @@ BOOL fn_1_13BA0(M669_PLAYER *work)
                 fn_1_1384C(work, atan2f(goalDir.x, goalDir.z), 1.0f / div[comDif], speed);
             } else {
                 speed = 7.0f;
-                fn_1_1384C(work, atan2f(goalDir.x, goalDir.z), 1.0f / div[comDif], speed);
             }
+            /* Retail: the step above is taken twice */
+            fn_1_1384C(work, atan2f(goalDir.x, goalDir.z), 1.0f / div[comDif], speed);
             return TRUE;
         }
     }
@@ -1657,14 +1714,13 @@ BOOL fn_1_13BA0(M669_PLAYER *work)
             M669_KID *kid = fn_1_4F98(i);
 
             if (kid->state != 2 && kid->state != 3) {
-                M669_BOX kidBox;
+                HuVecF diff;
                 M669_SPHERE sphere;
 
                 sphere.pos = kid->pos;
                 sphere.radius = 50.0f;
                 fn_1_2504(&kidBox, &sphere);
                 if (fn_1_27FC(&box, &kidBox)) {
-                    HuVecF diff;
                     float len;
 
                     fn_1_51C(&diff, &kid->pos, &pos);
@@ -1676,7 +1732,7 @@ BOOL fn_1_13BA0(M669_PLAYER *work)
                 }
             }
         }
-        if (goal != NULL) {
+        if (goal) {
             float minSpeed[4] = { 2.0f, 3.0f, 4.0f, 5.0f };
             float speed = 7.0f;
             HuVecF goalDir;
@@ -1767,7 +1823,7 @@ BOOL fn_1_13BA0(M669_PLAYER *work)
                 }
             }
         }
-        if (goal != NULL) {
+        if (goal) {
             HuVecF diff;
 
             fn_1_51C(&diff, &goal->pos, &pos);
@@ -1848,7 +1904,7 @@ BOOL fn_1_27FC(M669_BOX *a, M669_BOX *b)
     return 0;
 }
 
-BOOL fn_1_286C(M669_SPHERE *a, HuVecF *moveA, M669_SPHERE *b, HuVecF *moveB, float *time, HuVecF *hitPos, float max)
+BOOL fn_1_286C(M669_SPHERE *a, HuVecF *moveA, M669_SPHERE *b, HuVecF *moveB, float max, float *time, HuVecF *hitPos)
 {
     return 0;
 }

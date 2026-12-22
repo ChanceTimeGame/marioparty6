@@ -164,7 +164,7 @@ float fn_1_554(HuVecF *out, HuVecF *in);
 void fn_1_734(HuVecF *out, HuVecF *in, float scale);
 void fn_1_2504(M669_BOX *box, M669_SPHERE *sphere);
 BOOL fn_1_27FC(M669_BOX *a, M669_BOX *b);
-BOOL fn_1_286C(M669_SPHERE *a, HuVecF *moveA, M669_SPHERE *b, HuVecF *moveB, float *time, HuVecF *hitPos, float max);
+BOOL fn_1_286C(M669_SPHERE *a, HuVecF *moveA, M669_SPHERE *b, HuVecF *moveB, float max, float *time, HuVecF *hitPos);
 float fn_1_2C24(M669_SPHERE *a, M669_SPHERE *b);
 M669_CROWD *fn_1_4F88(void);
 M669_KID *fn_1_4F98(s32 no);
