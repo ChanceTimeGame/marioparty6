@@ -6,29 +6,46 @@ Sections:
 	.data       type:data align:8
 	.bss        type:bss align:8
 
-REL/m654DLL/tu_0000.cpp:
-	.text       start:0x00000000 end:0x00000B80
+REL/m654DLL/input.cpp:
+	.text       start:0x00000000 end:0x00000BB4
 	.ctors      start:0x00000000 end:0x00000004
+	.rodata     start:0x00000000 end:0x00000058
+	.data       start:0x00000000 end:0x00000070
+	.bss        start:0x00000000 end:0x0000000C
 
-REL/m654DLL/tu_0B80.cpp:
-	.text       start:0x00000B80 end:0x000011F4
+REL/m654DLL/gamemaster.cpp:
+	.text       start:0x00000BB4 end:0x00001218
 	.ctors      start:0x00000004 end:0x00000008
+	.rodata     start:0x00000058 end:0x00000078
+	.data       start:0x00000070 end:0x000000A0
+	.bss        start:0x00000010 end:0x00000038
 
-REL/m654DLL/tu_11F4.cpp:
-	.text       start:0x000011F4 end:0x000012F0
+REL/m654DLL/objectsetup.cpp:
+	.text       start:0x00001218 end:0x000012F0
 	.ctors      start:0x00000008 end:0x0000000C
+	.rodata     start:0x00000078 end:0x00000090
+	.bss        start:0x00000038 end:0x00000048
 
-REL/m654DLL/tu_12F0.cpp:
-	.text       start:0x000012F0 end:0x00001C44
+REL/m654DLL/camera_obj.cpp:
+	.text       start:0x000012F0 end:0x00001C54
 	.ctors      start:0x0000000C end:0x00000010
+	.rodata     start:0x00000090 end:0x00000140
+	.data       start:0x000000A0 end:0x00000118
+	.bss        start:0x00000048 end:0x00000050
 
-REL/m654DLL/tu_1C44.cpp:
-	.text       start:0x00001C44 end:0x00003274
+REL/m654DLL/man_map.cpp:
+	.text       start:0x00001C54 end:0x00003274
 	.ctors      start:0x00000010 end:0x00000014
+	.rodata     start:0x00000140 end:0x000001B8
+	.data       start:0x00000118 end:0x00000220
+	.bss        start:0x00000050 end:0x00000060
 
-REL/m654DLL/tu_3274.cpp:
+REL/m654DLL/player.cpp:
 	.text       start:0x00003274 end:0x00006290
 	.ctors      start:0x00000014 end:0x00000018
+	.rodata     start:0x000001B8 end:0x000002D8
+	.data       start:0x00000220 end:0x000003F8
+	.bss        start:0x00000060 end:0x00000098
 
 REL/m654DLL/score.cpp:
 	.text       start:0x00006290 end:0x000080E0

@@ -104,8 +104,7 @@ CScoreMan::~CScoreMan() {}
 
 CScore *CScoreMan::Create(int no, int charNo, int x)
 {
-    /* fakematch: without the cast retail's copy of the pointer on the stack is missing */
-    if (!(void *)getInstancePtr()) {
+    if (getInstancePtr() == NULL) {
         new CScoreMan;
     }
     float px = x < 0 ? 80.0f : 496.0f;

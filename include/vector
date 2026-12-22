@@ -30,6 +30,9 @@
 
 namespace std {
 
+// tag of the constructors of a range (m654): an empty aggregate, so that the value is a byte of .bss
+struct __false_type {};
+
 // Weak members are emitted in the order of the templates' first declarations, and in each class in reverse
 // order of declaration (m648 camera_ut0: insert and reserve of the unsigned long vector, insert and reserve of
 // vector<Vec>, then its clear and destructor).
@@ -496,6 +499,8 @@ public:
 	reference back() { return *(data_.first() + size_ - 1); }
 	void pop_back() { alloc().destroy(data_.first() + --size_); }
 	iterator erase(iterator position);
+	iterator erase(iterator first, iterator last);
+	void resize(size_type n);
 	// m522 fire (vector<Wave>(n), vector<Vec>::assign(n, x), Flare's implicit copy/assignment):
 	void __init(size_type n, const value_type& x);
 	void assign(size_type n, const value_type& x);
@@ -591,6 +596,33 @@ __vector_pod<T, Allocator>::erase(iterator position)
 		copy(position + 1, e, position);
 	alloc().destroy(data_.first() + --size_);
 	return position;
+}
+
+// m654 man_map (vector<CCtrlPoint>)
+template <class T, class Allocator>
+typename __vector_pod<T, Allocator>::iterator
+__vector_pod<T, Allocator>::erase(iterator first, iterator last)
+{
+	if (first == last)
+		return first;
+	iterator e = end();
+	size_type n_move = static_cast<size_type>(e - last);
+	if (n_move)
+		copy(last, e, first);
+	for (iterator i = first + n_move; i < e; ++i)
+		alloc().destroy(i);
+	size_ -= last - first;
+	return first;
+}
+
+template <class T, class Allocator>
+void
+__vector_pod<T, Allocator>::resize(size_type n)
+{
+	if (n > size())
+		insert(end(), n - size(), value_type());
+	else if (n < size())
+		erase(begin() + n, end());
 }
 
 // m522 fire 26A8 (vector<Wave>(0x400), the base already zeroed by the inline constructor).
@@ -821,6 +853,13 @@ public:
 	// m648 event (priority_queue)
 	bool empty() const { return this->size_ == 0; }
 	const_reference front() const { return *begin(); }
+	// m654 man_map and player: a range
+	template <class ForwardIterator>
+	vector(ForwardIterator first, ForwardIterator last)
+		{this->__init_range(first, last, __false_type());}
+	template <class ForwardIterator>
+	void __init_range(ForwardIterator first, ForwardIterator last, __false_type)
+		{this->__init(first, last, typename iterator_traits<ForwardIterator>::iterator_category());}
 };
 
 // Reads the elements of a vector<T*>, vector<int> or vector<float> as unsigned long.
