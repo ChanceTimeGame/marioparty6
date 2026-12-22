@@ -14,14 +14,37 @@ REL/m604DLL/tu_77A0.cpp:
 	.text       start:0x000077A0 end:0x000078AC
 	.ctors      start:0x00000004 end:0x00000008
 
-REL/m604DLL/tu_78AC.cpp:
-	.text       start:0x000078AC end:0x00014A38
+REL/m604DLL/camera_obj.cpp:
+	.text       start:0x000078AC end:0x000089B0
+	.rodata     start:0x00000350 end:0x00000420
+	.data       start:0x000002E0 end:0x00000358
+
+REL/m604DLL/stage.cpp:
+	.text       start:0x000089B0 end:0x00009D78
+	.rodata     start:0x00000420 end:0x000005E8
+	.data       start:0x00000358 end:0x00000390
+
+REL/m604DLL/misc.cpp:
+	.text       start:0x00009D78 end:0x0000AC58
+	.rodata     start:0x000005E8 end:0x00000620
+	.data       start:0x00000390 end:0x000003D0
+
+REL/m604DLL/patapata.cpp:
+	.text       start:0x0000AC58 end:0x0000E4F8
+	.rodata     start:0x00000620 end:0x00000730
+	.data       start:0x000003D0 end:0x000005D0
+
+REL/m604DLL/player.cpp:
+	.text       start:0x0000E4F8 end:0x00014A38
 	.ctors      start:0x00000008 end:0x0000000C
+	.rodata     start:0x00000730 end:0x000008E0
+	.data       start:0x000005D0 end:0x000007F0
+	.bss        start:0x00000050 end:0x0000005C
 
 REL/m604DLL/score.cpp:
 	.text       start:0x00014A38 end:0x00015128
 	.rodata     start:0x000008E0 end:0x00000918
-	.data       start:0x00000838 end:0x000008C8
+	.data       start:0x000007F0 end:0x000008C8
 
 REL/m604DLL/splash.cpp:
 	.text       start:0x00015128 end:0x00015CC8

@@ -1,5 +1,6 @@
 /* score.cpp -- CScore: the four players' score boxes. The file name is ours: retail has no Id string here. */
 #include "REL/m604DLL/score.h"
+#include "REL/m604DLL/player.h"
 extern "C" {
 #include "game/esprite.h"
 }
