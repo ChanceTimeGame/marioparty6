@@ -7,6 +7,7 @@
 
 namespace m604 {
 
+static const s16 s_camBit[4] = { 1, 2, 4, 8 }; /* unused */
 static const unsigned int s_stageModel[2] = { 0x3F001B, 0x3F0004 };
 static const unsigned int s_groundModel[2] = { 0x3F001C, 0x3F0005 };
 static const unsigned int s_gateModel[2] = { 0x3F002F, 0x3F0018 };
