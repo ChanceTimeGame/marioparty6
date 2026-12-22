@@ -204,13 +204,13 @@ void fn_1_108A0(HU3D_MODEL *model, Mtx *mtx)
 
 /* unused: the code below repeats the values */
 static const struct {
-    HuVecF pos;
+    HuVec2f pos;
     GXTexFmt fmt;
     u16 w;
     u16 h;
     float size;
-} waterParam = { { 0.0f, 0.0f, 0.0f }, GX_TF_RGB565, 320, 240, 1200.0f };
-static const u8 discColor[2 * 2] ATTRIBUTE_ALIGN(32) = { 0x02, 0xF9, 0x0D, 0x20 };
+} waterParam = { { 0.0f, 0.0f }, GX_TF_RGB565, 320, 240, 1200.0f };
+static const u8 discColor[2 * 2] ATTRIBUTE_ALIGN(32) = { 0x05, 0xD9, 0x02, 0x55 };
 static const GXColor waterColor = { 0x06, 0x06, 0x06, 0x12 };
 /* unused */
 static const u8 discColor2[2 * 2] ATTRIBUTE_ALIGN(32) = { 0x00, 0x0B, 0x03, 0x61 };

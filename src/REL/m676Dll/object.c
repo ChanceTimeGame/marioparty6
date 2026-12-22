@@ -626,7 +626,7 @@ void fn_1_AB10(OMOBJ *obj)
                 row = num[j]++;
                 left = j + row * 5;
                 row = num[j + 1]++;
-                right = j + (row * 5 + 1);
+                right = j + row * 5 + 1;
                 cross = &lbl_1_bss_5EC[left];
                 cross->side = 1;
                 cross->link = right;
