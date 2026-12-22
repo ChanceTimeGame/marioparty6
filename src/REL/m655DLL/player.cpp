@@ -31,6 +31,7 @@ static std::vector<CPlayer *> sm_players;
 static int s_landNum;
 static int s_readyNum;
 static bool s_usedF[CRope::NUMBEROF_ROPE]; /* the ropes that the players stand at */
+static int s_unused; /* never read; it keeps the .bss layout */
 
 void CPlayer::Create()
 {
