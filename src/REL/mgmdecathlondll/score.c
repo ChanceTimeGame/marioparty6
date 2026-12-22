@@ -6,6 +6,14 @@
 #include "game/audio.h"
 #include "string.h"
 
+/* called unprototyped */
+void fn_1_9AAC();
+
+static inline s32 MgScoreGet(s16 playerNo)
+{
+    return GwPlayer[playerNo].mgScore;
+}
+
 s16 lbl_1_bss_BC; /* state of the count-up and of the rank change */
 OMOBJ *lbl_1_bss_B8;
 
@@ -296,7 +304,8 @@ void fn_1_C6C8(OMOBJ *obj)
                     fn_1_DAEC(i);
                 }
                 if (obj->work[0] % 20 == 0) {
-                    num = 3 - obj->work[0] / 20;
+                    num = obj->work[0] / 20;
+                    num = 3 - num;
                     for (i = 0; i < 4; i++) {
                         if (num == board[i].pos && board[i].pos != board[i].nextPos) {
                             fn_1_DB94(i);
@@ -396,7 +405,8 @@ void fn_1_C6C8(OMOBJ *obj)
             }
             if (obj->work[0] < 60 && changeNum != 0) {
                 if (obj->work[0] % 15 == 0) {
-                    num = 3 - obj->work[0] / 15;
+                    num = obj->work[0] / 15;
+                    num = 3 - num;
                     for (i = 0; i < 4; i++) {
                         if (num == board[i].pos) {
                             fn_1_D788(i);
@@ -474,7 +484,7 @@ void fn_1_D788(s16 playerNo)
     s16 digit[5];
     s16 i;
     s16 j;
-    s32 value;
+    s16 value;
     MGD_BOARD *board = lbl_1_bss_B8->data;
 
     value = MgModeScore[playerNo];
@@ -483,7 +493,8 @@ void fn_1_D788(s16 playerNo)
         if (value <= 0) {
             digit[4 - i] = -1;
         } else {
-            value = (value - digit[4 - i]) / 10;
+            value -= digit[4 - i];
+            value /= 10;
         }
     }
     if (digit[4] < 0) {
@@ -504,7 +515,8 @@ void fn_1_D788(s16 playerNo)
         if (value <= 0) {
             digit[3 - i] = -1;
         } else {
-            value = (value - digit[3 - i]) / 10;
+            value -= digit[3 - i];
+            value /= 10;
         }
     }
     if (digit[3] < 0) {
@@ -789,13 +801,14 @@ s32 fn_1_E23C(s16 mgNo, s16 playerNo)
     s32 score;
     s32 mgScore;
     float range;
+    float ofs;
     float ratio;
 
     if (mgNo >= 10) {
         return 0;
     }
-    mgScore = GwPlayer[playerNo].mgScore;
-    score = 0;
+    mgScore = MgScoreGet(playerNo);
+    i = score = 0;
     for (i = 0; i < 11 && lbl_1_data_744[mgNo][i].validF; i++) {
         if (mgScore <= 0) {
             score = 0;
@@ -806,11 +819,14 @@ s32 fn_1_E23C(s16 mgNo, s16 playerNo)
         } else if (lbl_1_data_744[mgNo][i].value <= mgScore && mgScore <= lbl_1_data_744[mgNo][i + 1].value
             && lbl_1_data_744[mgNo][i + 1].validF) {
             range = lbl_1_data_744[mgNo][i + 1].value - lbl_1_data_744[mgNo][i].value;
+            ofs = mgScore - lbl_1_data_744[mgNo][i].value;
             ratio = 0.0f;
             if (range != 0.0f) {
-                ratio = (mgScore - lbl_1_data_744[mgNo][i].value) / range;
+                ratio = ofs / range;
             }
-            score = (lbl_1_data_744[mgNo][i + 1].score - lbl_1_data_744[mgNo][i].score) * ratio + lbl_1_data_744[mgNo][i].score;
+            range = lbl_1_data_744[mgNo][i + 1].score - lbl_1_data_744[mgNo][i].score;
+            range *= ratio;
+            score = range + lbl_1_data_744[mgNo][i].score;
         }
     }
     return score;
@@ -822,7 +838,7 @@ void fn_1_E64C(s16 mgNo, s16 playerNo)
     s32 mgScore;
 
     GwMgDecaScore[playerNo].mgScore[mgNo] = MgModeWorkInt[playerNo];
-    mgScore = GwPlayer[playerNo].mgScore;
+    mgScore = MgScoreGet(playerNo);
     if (GwPlayerConf[playerNo].type == 0) {
         if ((mgNo == 2 || mgNo == 7) && MgModeWorkInt[mgNo + 4] > mgScore && mgScore > 0) {
             MgModeWorkInt[mgNo + 4] = mgScore;
@@ -854,7 +870,10 @@ void fn_1_E870(s16 playerNo)
     s16 i;
 
     score = GwMgDecaScore[playerNo];
-    for (i = 0; i < 10 && score.charNo >= 0; i++) {
+    for (i = 0; i < 10; i++) {
+        if (score.charNo < 0) {
+            break;
+        }
         if (GwCommon.decaScore[i].charNo < 0 || GwCommon.decaScore[i].finalScore <= score.finalScore) {
             temp = GwCommon.decaScore[i];
             GwCommon.decaScore[i] = score;

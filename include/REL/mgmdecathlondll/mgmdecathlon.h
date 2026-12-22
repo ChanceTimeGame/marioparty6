@@ -149,7 +149,7 @@ s16 fn_1_97BC(s16 playerNo); /* its pad */
 void fn_1_97F0(void);
 void fn_1_98F4(void);
 void fn_1_9A5C(s16 playerNo, s16 winF);
-void fn_1_9AAC(s16 playerNo, s16 winF);
+/* fn_1_9AAC(s16 playerNo, s16 winF): score.c calls it unprototyped */
 void fn_1_9AFC(void);
 void fn_1_9CD0(void);
 void fn_1_9DA0(void);
