@@ -57,24 +57,34 @@ typedef struct M643Camera_s {
     s32 shake; /* 0x0C */
 } M643_CAMERA;
 
-/* The running player of a team (fn_1_4AEC) (size 0x3C) */
+/* The object that brings a fallen runner back (fn_1_B130, part 2) (size 0x68) */
+typedef struct M643Carrier_s {
+    s16 team; /* 0x00 */
+    u8 pad2[0x4];
+    s16 active; /* 0x06 */
+    u8 pad8[0xC];
+    struct M643Player_s *player; /* 0x14 */
+    u8 pad18[0x50];
+} M643_CARRIER;
+
+/* The runner of a team (fn_1_4AEC) (size 0x3C) */
 typedef struct M643Player_s {
     s16 no; /* 0x00 */
     s16 charNo; /* 0x02 */
     s16 team; /* 0x04 */
     MGPLAYER *player; /* 0x08 */
-    s32 unkC; /* 0x0C */
-    s32 unk10; /* 0x10 */
-    s32 unk14; /* 0x14 */
-    s32 unk18; /* 0x18 */
-    s32 unk1C; /* 0x1C */
-    s32 unk20; /* 0x20 */
-    s32 unk24; /* 0x24 */
-    s32 unk28; /* 0x28 */
-    s32 unk2C; /* 0x2C */
-    s32 unk30; /* 0x30 */
-    s32 unk34; /* 0x34 */
-    s32 unk38; /* 0x38 */
+    s16 fallF; /* 0x0C: fell, waiting for the carrier */
+    s16 blockNo; /* 0x0E: last block stood on */
+    float rotY; /* 0x10 */
+    HuVecF pos; /* 0x14 */
+    s32 timer; /* 0x20 */
+    M643_CARRIER *carrier; /* 0x24 */
+    HU3D_MODELID shadowMdlId; /* 0x28 */
+    s32 fallSeF; /* 0x2C */
+    s32 goalF; /* 0x30 */
+    s16 unk34; /* 0x34 */
+    s16 unk36; /* 0x36 */
+    s16 unk38; /* 0x38 */
 } M643_PLAYER;
 
 /* The gunner of a team (fn_1_83C8, part 2) (size 0xAC) */
@@ -82,10 +92,13 @@ typedef struct M643Gunner_s {
     s16 no; /* 0x00 */
     s16 charNo; /* 0x02 */
     s16 team; /* 0x04 */
-    MGPLAYER *player; /* 0x08 */
-    u8 padC[0x34];
+    u8 pad6[0x16];
+    OMOBJ *obj; /* 0x1C: the character */
+    u8 pad20[0x20];
     HuVecF pos; /* 0x40 */
-    u8 pad4C[0x60];
+    u8 pad4C[0x48];
+    s16 motNo; /* 0x94 */
+    u8 pad96[0x16];
 } M643_GUNNER;
 
 /* setup.c (0x0-0x214) */
@@ -152,8 +165,29 @@ void fn_1_36DC(OMOBJ *obj);
 void fn_1_3A98(OMOBJ *obj);
 void fn_1_40FC(OMOBJ *obj);
 void fn_1_44B0(OMOBJ *obj);
+s32 fn_1_44C4(M643_PLAYER *work, float radius);
+s32 fn_1_4664(M643_PLAYER *work);
+void fn_1_4880(M643_PLAYER *work);
+s32 fn_1_49B8(M643_PLAYER *work);
 void fn_1_4AEC(OMOBJ *obj);
+void fn_1_4D8C(OMOBJ *obj);
+void fn_1_4EF8(OMOBJ *obj);
+void fn_1_5298(OMOBJ *obj);
+void fn_1_5438(OMOBJ *obj);
+void fn_1_58DC(OMOBJ *obj);
+void fn_1_5D94(OMOBJ *obj);
+void fn_1_6450(OMOBJ *obj);
+void fn_1_64B4(OMOBJ *obj);
+void fn_1_6674(OMOBJ *obj);
+void fn_1_6750(OMOBJ *obj);
+void fn_1_696C(OMOBJ *obj);
+void fn_1_6B98(OMOBJ *obj);
+void fn_1_6CA0(M643_GUNNER *work, s16 *last, s16 *first);
+s32 fn_1_6DE0(M643_GUNNER *work, float radius);
+void fn_1_6FA8(M643_GUNNER *work, s16 motNo, float shift, u32 attr);
 void fn_1_83C8(OMOBJ *obj);
+void fn_1_B130(OMOBJ *obj);
+BOOL fn_1_BCB0(M643_PLAYER *work);
 
 /* Data */
 extern OMOBJMAN *lbl_1_bss_0;

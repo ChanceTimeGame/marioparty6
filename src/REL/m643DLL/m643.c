@@ -472,11 +472,11 @@ void fn_1_2058(OMOBJ *obj)
 {
     M643_WORK *work = obj->data;
 
-    if (lbl_1_bss_174[0]->unk30 != 0 || lbl_1_bss_174[1]->unk30 != 0) {
-        if (lbl_1_bss_174[0]->unk30 != 0 && lbl_1_bss_174[1]->unk30 != 0) {
+    if (lbl_1_bss_174[0]->goalF != 0 || lbl_1_bss_174[1]->goalF != 0) {
+        if (lbl_1_bss_174[0]->goalF != 0 && lbl_1_bss_174[1]->goalF != 0) {
             lbl_1_bss_148 = rand8() % 2;
         } else {
-            lbl_1_bss_148 = (lbl_1_bss_174[0]->unk30 != 0) ? 0 : 1;
+            lbl_1_bss_148 = (lbl_1_bss_174[0]->goalF != 0) ? 0 : 1;
         }
         MgSeqModeSet(6);
         fn_1_20C(obj, fn_1_2168);
@@ -939,6 +939,442 @@ void fn_1_40FC(OMOBJ *obj)
 void fn_1_44B0(OMOBJ *obj)
 {
     M643_CAMERA *work = obj->data;
+}
+
+s32 fn_1_44C4(M643_PLAYER *work, float radius)
+{
+    s32 i;
+
+    for (i = M643_BLOCK_MAX - 1; i >= work->blockNo + 1; i--) {
+        if (lbl_1_bss_C[work->team][i] != 0) {
+            HuVecF from = lbl_1_data_C4[lbl_1_bss_8][work->blockNo];
+            HuVecF to = lbl_1_data_C4[lbl_1_bss_8][i];
+            HuVecF dir;
+            fn_1_498(&dir, &to, &from);
+            if (dir.y < 0.0f) {
+                dir.x *= 0.8f;
+                dir.y *= 0.6f;
+            }
+            if (dir.y > 0.0f) {
+                dir.y *= 1.25f;
+            }
+            if (fn_1_2A8(&dir) <= radius) {
+                return i;
+            }
+        }
+    }
+    return 0;
+}
+
+s32 fn_1_4664(M643_PLAYER *work)
+{
+    if (work->pos.y < -100.0f && work->fallSeF == 0 && work->fallF == 0) {
+        HuVecF screen;
+        float pan;
+        Hu3D3Dto2D(&work->pos, lbl_1_rodata_60[work->team], &screen);
+        pan = screen.x / 576.0f;
+        pan *= 127.0f;
+        pan = (pan < 0.0f) ? 0.0f : ((pan > 127.0f) ? 127.0f : pan);
+        HuAudFXPlayPan((work->team == 0) ? 1957 : 1958, pan);
+        work->fallSeF = 1;
+    }
+    if (work->pos.y < -1000.0f) {
+        work->fallF = 1;
+        MgPlayerDespawn(work->player);
+        work->rotY = 0.0f;
+        Hu3DMotionSet(work->player->actor->mdlId, work->player->omObj->mtnId[7]);
+        CharMotionShiftSet(work->charNo, work->player->omObj->mtnId[7], 0.0f, 4.0f, HU3D_MOTATTR_LOOP);
+        work->unk38 = 0;
+        work->unk34 = 0;
+        work->fallSeF = 0;
+        return 1;
+    }
+    return 0;
+}
+
+void fn_1_4880(M643_PLAYER *work)
+{
+    HuVecF pos;
+    float scale;
+
+    MgActorPosGet(work->player->actor, &work->pos);
+    work->pos.z = 100.0f;
+    MgActorPosSetRaw(work->player->actor, &work->pos);
+    scale = 1.0f - (work->pos.y - 200.0f) / 800.0f;
+    pos = work->pos;
+    pos.y = 200.0f;
+    Hu3DModelPosSetV(work->shadowMdlId, &pos);
+    Hu3DModelScaleSet(work->shadowMdlId, scale, 1.0f, scale);
+    if (pos.x < -1910.0f || pos.x > 1900.0f) {
+        Hu3DModelAttrReset(work->shadowMdlId, HU3D_ATTR_DISPOFF);
+    } else {
+        Hu3DModelAttrSet(work->shadowMdlId, HU3D_ATTR_DISPOFF);
+    }
+}
+
+s32 fn_1_49B8(M643_PLAYER *work)
+{
+    HuVecF pos;
+    HuVecF dir;
+    u32 colMesh;
+
+    MgActorPosGet(work->player->actor, &pos);
+    if (MgActorColMeshGet(work->player->actor, &colMesh)) {
+        fn_1_498(&dir, &lbl_1_data_B8, &pos);
+        if (colMesh == 0 && fn_1_3C8(&dir) < 62500.0f) {
+            work->goalF = 1;
+            return 1;
+        }
+        if (MgPlayerModeAttrCheck(work->player, MGPLAYER_MODEATTR_AIR) == 0 && work->player->actor->velY <= 0.0f
+            && pos.y > lbl_1_data_C4[lbl_1_bss_8][colMesh - 1].y && colMesh > 0) {
+            work->blockNo = colMesh - 1;
+        }
+    }
+    return 0;
+}
+
+void fn_1_4AEC(OMOBJ *obj)
+{
+    M643_PLAYER *work = obj->data;
+    MGACTOR_PARAM param = { 0 };
+
+    work->charNo = GwPlayerConf[work->no].charNo;
+    work->fallF = 0;
+    work->blockNo = 0;
+    work->unk34 = 0;
+    work->unk38 = 0;
+    work->unk36 = 0;
+    work->fallSeF = 0;
+    work->goalF = 0;
+    work->shadowMdlId = Hu3DModelCreateData(DATANUM(DATA_m643, 0x0F));
+    Hu3DModelCameraSet(work->shadowMdlId, lbl_1_rodata_60[work->team]);
+    Hu3DModelLayerSet(work->shadowMdlId, 4);
+    Hu3DModelAttrSet(work->shadowMdlId, 0x400000);
+    Hu3DModelAttrReset(work->shadowMdlId, HU3D_ATTR_DISPOFF);
+    param.height = 150.0f;
+    param.radius = 40.0f;
+    param.param = work->no;
+    param.type = 0;
+    param.attr = 0;
+    param.correctHookParam = 0;
+    param.narrowHook = NULL;
+    param.correctHook = NULL;
+    work->player = MgPlayerCreate(work->no, &param, 4, lbl_1_rodata_60[work->team], MGPLAYER_ACTFLAG_WALK | MGPLAYER_ACTFLAG_JUMP, lbl_1_data_60);
+    MgPlayerComStkOn(work->player);
+    Hu3DModelCameraSet(work->player->actor->mdlId, lbl_1_rodata_60[work->team]);
+    Hu3DModelLayerSet(work->player->actor->mdlId, 6);
+    MgActorColMaskSet(work->player->actor, lbl_1_rodata_110[work->team]);
+    work->pos = lbl_1_data_AC;
+    MgActorPosSet(work->player->actor, &work->pos);
+    work->carrier = fn_1_16C(40, sizeof(M643_CARRIER), fn_1_B130);
+    work->carrier->team = work->team;
+    work->carrier->player = work;
+    fn_1_20C(obj, fn_1_4D8C);
+}
+
+void fn_1_4D8C(OMOBJ *obj)
+{
+    M643_PLAYER *work = obj->data;
+
+    fn_1_4880(work);
+    if (MgSeqModeGet() == 2) {
+        work->timer = 0;
+        fn_1_20C(obj, fn_1_4EF8);
+        return;
+    }
+}
+
+/* Upward speed of a jump that rises by height */
+static inline float JumpVelYGet(MGPLAYER *player, float height)
+{
+    if (player->actor->gravity != 0.0f) {
+        return player->actor->gravity
+            + player->actor->gravity * ((-1.0f + sqrtf(1.0f + 8.0f * (height / player->actor->gravity))) / 2.0f);
+    }
+    return 0.0f;
+}
+
+void fn_1_4EF8(OMOBJ *obj)
+{
+    M643_PLAYER *work = obj->data;
+
+    fn_1_4880(work);
+    work->timer++;
+    if (work->timer == 180) {
+        MgActorVelYSet(work->player->actor, JumpVelYGet(work->player, 30000.0f));
+    } else if (work->timer >= 180) {
+        HuVecF pos = lbl_1_data_C4[lbl_1_bss_8][0];
+        pos.z = 100.0f;
+        if (MgPlayerVecChase(work->player, &pos, 5.0f, 10.0f)) {
+            fn_1_20C(obj, fn_1_5298);
+            return;
+        }
+    }
+}
+
+void fn_1_5298(OMOBJ *obj)
+{
+    M643_PLAYER *work = obj->data;
+
+    fn_1_4880(work);
+    if (MgSeqModeGet() == 5) {
+        if (GwPlayerConf[work->no].type != 0) {
+            fn_1_20C(obj, fn_1_58DC);
+            return;
+        } else {
+            MgPlayerComStkOff(work->player);
+            fn_1_20C(obj, fn_1_5438);
+            return;
+        }
+    }
+}
+
+void fn_1_5438(OMOBJ *obj)
+{
+    M643_PLAYER *work = obj->data;
+
+    if (MgSeqModeGet() == 6) {
+        MgPlayerComStkOn(work->player);
+        fn_1_20C(obj, fn_1_6750);
+        return;
+    }
+    fn_1_4880(work);
+    if (fn_1_4664(work)) {
+        fn_1_20C(obj, fn_1_6450);
+        return;
+    }
+    if (fn_1_49B8(work)) {
+        MgPlayerComStkOn(work->player);
+        fn_1_20C(obj, fn_1_6750);
+        return;
+    }
+}
+
+void fn_1_58DC(OMOBJ *obj)
+{
+    M643_PLAYER *work = obj->data;
+
+    if (MgSeqModeGet() == 6) {
+        fn_1_20C(obj, fn_1_6750);
+        return;
+    }
+    fn_1_4880(work);
+    if (fn_1_4664(work)) {
+        fn_1_20C(obj, fn_1_6450);
+        return;
+    }
+    if (fn_1_49B8(work)) {
+        fn_1_20C(obj, fn_1_6750);
+        return;
+    }
+    if (fn_1_BCB0(work)) {
+        fn_1_20C(obj, fn_1_5D94);
+        return;
+    }
+}
+
+static inline BOOL PlayerAirCheck(MGPLAYER *player)
+{
+    return (MgPlayerModeAttrCheck(player, MGPLAYER_MODEATTR_AIR) != 0) ? TRUE : FALSE;
+}
+
+void fn_1_5D94(OMOBJ *obj)
+{
+    M643_PLAYER *work = obj->data;
+    u32 colMesh;
+
+    if (MgSeqModeGet() == 6) {
+        fn_1_20C(obj, fn_1_6750);
+        return;
+    }
+    fn_1_4880(work);
+    if (fn_1_4664(work)) {
+        fn_1_20C(obj, fn_1_6450);
+        return;
+    }
+    if (fn_1_49B8(work)) {
+        fn_1_20C(obj, fn_1_6750);
+        return;
+    }
+    if (!MgPlayerVecChase(work->player, &lbl_1_data_B8, 7.0f, 10.0f)) {
+        if (MgActorColMeshGet(work->player->actor, &colMesh) && !PlayerAirCheck(work->player)) {
+            MgActorVelYSet(work->player->actor, JumpVelYGet(work->player, 30000.0f));
+        }
+    }
+}
+
+void fn_1_6450(OMOBJ *obj)
+{
+    M643_PLAYER *work = obj->data;
+
+    if (work->carrier->active == 0) {
+        work->carrier->active = 1;
+        fn_1_20C(obj, fn_1_64B4);
+        return;
+    }
+}
+
+void fn_1_64B4(OMOBJ *obj)
+{
+    M643_PLAYER *work = obj->data;
+
+    work->rotY += 0.08726646259971647;
+    Hu3DModelPosSetV(work->player->actor->mdlId, &work->pos);
+    Hu3DModelRotSet(work->player->actor->mdlId, 0.0f, 180.0f * work->rotY / M_PI, 0.0f);
+    if (work->fallF == 0) {
+        if (MgSeqModeGet() == 6) {
+            MgPlayerComStkOn(work->player);
+            fn_1_20C(obj, fn_1_6750);
+            return;
+        }
+        if (MgSeqModeGet() == 7) {
+            MgPlayerComStkOn(work->player);
+            work->timer = 0;
+            fn_1_20C(obj, fn_1_696C);
+            return;
+        }
+        if (MgSeqModeGet() == 8) {
+            MgPlayerComStkOn(work->player);
+            fn_1_20C(obj, fn_1_6B98);
+            return;
+        }
+        MgPlayerSpawn(work->player, &work->pos);
+        MgPlayerComStkOn(work->player);
+        work->player->actor->rotY = 90.0f;
+        Hu3DModelRotSet(work->player->actor->mdlId, 0.0f, 90.0f, 0.0f);
+        fn_1_20C(obj, fn_1_6674);
+        return;
+    }
+}
+
+void fn_1_6674(OMOBJ *obj)
+{
+    M643_PLAYER *work = obj->data;
+    u32 colMesh;
+
+    if (MgActorColMeshGet(work->player->actor, &colMesh)) {
+        if (GwPlayerConf[work->no].type != 0) {
+            work->unk36 = lbl_1_rodata_178[GwPlayerConf[work->no].comDif];
+            fn_1_20C(obj, fn_1_58DC);
+            return;
+        } else {
+            MgPlayerComStkOff(work->player);
+            fn_1_20C(obj, fn_1_5438);
+            return;
+        }
+    }
+}
+
+void fn_1_6750(OMOBJ *obj)
+{
+    M643_PLAYER *work = obj->data;
+    HuVecF goal = lbl_1_data_B8;
+
+    goal.z = 100.0f;
+    if (lbl_1_bss_148 != -1 && lbl_1_bss_148 != work->team) {
+        fn_1_20C(obj, NULL);
+        return;
+    }
+    fn_1_4880(work);
+    if (lbl_1_bss_148 == work->team) {
+        MgPlayerVecChase(work->player, &goal, 7.0f, 10.0f);
+    }
+    if (MgSeqModeGet() == 7) {
+        work->timer = 0;
+        fn_1_20C(obj, fn_1_696C);
+        return;
+    }
+}
+
+void fn_1_696C(OMOBJ *obj)
+{
+    M643_PLAYER *work = obj->data;
+
+    fn_1_4880(work);
+    if (work->timer++ >= 60 || MgSeqModeGet() == 8) {
+        if (lbl_1_bss_148 == work->team) {
+            work->pos = lbl_1_data_B8;
+            work->pos.x -= 100.0f;
+            Hu3DModelPosSetV(work->player->actor->mdlId, &work->pos);
+            MgActorPosSetRaw(work->player->actor, &work->pos);
+            MgActorRotYSet(work->player->actor, 0.0f);
+            Hu3DModelShadowSet(work->player->actor->mdlId);
+            Hu3DModelAttrSet(work->shadowMdlId, HU3D_ATTR_DISPOFF);
+        }
+        fn_1_20C(obj, fn_1_6B98);
+        return;
+    }
+}
+
+void fn_1_6B98(OMOBJ *obj)
+{
+    M643_PLAYER *work = obj->data;
+
+    MgActorPosGet(work->player->actor, &work->pos);
+    work->pos.z = 100.0f;
+    MgActorPosSetRaw(work->player->actor, &work->pos);
+    if (MgSeqModeGet() == 8) {
+        if (lbl_1_bss_148 == work->team) {
+            CharMotionShiftSet(work->charNo, work->player->omObj->mtnId[5], 0.0f, 4.0f, 0);
+        } else {
+            CharMotionShiftSet(work->charNo, work->player->omObj->mtnId[6], 0.0f, 4.0f, 0);
+        }
+        fn_1_20C(obj, NULL);
+        return;
+    }
+}
+
+void fn_1_6CA0(M643_GUNNER *work, s16 *last, s16 *first)
+{
+    HuVecF pos;
+    HuVecF target;
+    HuVecF up;
+
+    Hu3DCameraPosGet(lbl_1_rodata_60[work->team], &pos, &up, &target);
+    for (*first = 0; *first < M643_BLOCK_MAX - 1; (*first)++) {
+        if (lbl_1_data_C4[lbl_1_bss_8][*first].x > 300.0f + pos.x) {
+            break;
+        }
+    }
+    for (*last = M643_BLOCK_MAX - 1; *last > 0; (*last)--) {
+        if (lbl_1_data_C4[lbl_1_bss_8][*last].x < pos.x - 1000.0f) {
+            break;
+        }
+    }
+}
+
+s32 fn_1_6DE0(M643_GUNNER *work, float radius)
+{
+    s16 blockNo = fn_1_1640(work->team)->blockNo;
+    s32 i;
+
+    for (i = M643_BLOCK_MAX - 1; i >= blockNo + 1; i--) {
+        if (lbl_1_bss_C[work->team][i] == 0) {
+            HuVecF from = lbl_1_data_C4[lbl_1_bss_8][blockNo];
+            HuVecF to = lbl_1_data_C4[lbl_1_bss_8][i];
+            HuVecF dir;
+            fn_1_498(&dir, &to, &from);
+            if (dir.y < 0.0f) {
+                dir.x *= 0.8f;
+                dir.y *= 0.6f;
+            }
+            if (dir.y > 0.0f) {
+                dir.y *= 1.25f;
+            }
+            if (fn_1_2A8(&dir) <= radius) {
+                return i;
+            }
+        }
+    }
+    return 0;
+}
+
+void fn_1_6FA8(M643_GUNNER *work, s16 motNo, float shift, u32 attr)
+{
+    if (motNo != work->motNo) {
+        work->motNo = motNo;
+        CharMotionShiftSet(work->charNo, work->obj->mtnId[work->motNo], 0.0f, shift, attr);
+    }
 }
 
 /* @@PART2@@ */
