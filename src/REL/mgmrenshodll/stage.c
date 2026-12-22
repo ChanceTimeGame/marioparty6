@@ -83,9 +83,9 @@ void fn_1_2F9C(void)
     for (i = 0; i < RENSHO_STAGE_MODEL_MAX; i++) {
         lbl_1_bss_CE[i] = 0;
     }
-    obj = lbl_1_bss_FC = omAddObjEx(lbl_1_bss_158, 0x1000, RENSHO_STAGE_MODEL_MAX, 0, -1, fn_1_4F1C);
+    lbl_1_bss_FC = obj = omAddObjEx(lbl_1_bss_158, 0x1000, RENSHO_STAGE_MODEL_MAX, 0, -1, fn_1_4F1C);
     obj->work[0] = obj->work[1] = obj->work[2] = obj->work[3] = 0;
-    omSetStatBit(obj, OM_STAT_MODELPAUSE);
+    obj->stat |= OM_STAT_MODELPAUSE;
     for (i = 0; i < RENSHO_STAGE_MODEL_MAX; i++) {
         obj->mdlId[i] = HU3D_MODELID_NONE;
     }
@@ -568,7 +568,7 @@ void fn_1_4DB0(void)
     Hu3DMotionTimeSet(lbl_1_bss_FC->mdlId[21], 301.0f);
 }
 
-BOOL fn_1_4E00(void)
+s16 fn_1_4E00(void)
 {
     if (lbl_1_bss_CE[21] >= 2) {
         return TRUE;
@@ -583,7 +583,7 @@ void fn_1_4E24(void)
 }
 
 /* TRUE when no model's motion runs */
-BOOL fn_1_4E58(void)
+s16 fn_1_4E58(void)
 {
     s16 i;
 
@@ -612,8 +612,6 @@ void fn_1_4F0C(float ofsZ)
 void fn_1_4F1C(OMOBJ *obj)
 {
     float time;
-    float rate;
-    float base;
     s16 playerNo;
 
     if (obj->mdlId[6] >= 0) {
@@ -789,7 +787,7 @@ void fn_1_4F1C(OMOBJ *obj)
                     fn_1_4DB0();
                 }
                 time = Hu3DMotionTimeGet(obj->mdlId[18]);
-                if (time >= 100.0f && time < 101.0f) {
+                if (100.0f <= time && time < 101.0f) {
                     playerNo = fn_1_A00C();
                     if (fn_1_A05C(playerNo) == 0) {
                         omVibrate(playerNo, 20, 20, 0);
@@ -835,7 +833,7 @@ void fn_1_4F1C(OMOBJ *obj)
                 lbl_1_bss_CE[22] = 2;
             }
             time = Hu3DMotionTimeGet(obj->mdlId[22]);
-            if (time >= 80.0f && time < 275.0f) {
+            if (80.0f <= time && time < 275.0f) {
                 playerNo = fn_1_A00C();
                 if (fn_1_A05C(playerNo) == 0) {
                     omVibrate(playerNo, 20, 4, 4);
@@ -924,18 +922,18 @@ void fn_1_4F1C(OMOBJ *obj)
     }
     lbl_1_bss_100 = 0.0f;
     if (MgModePlayNum == 30) {
-        base = fn_1_4A2C() - 3000.0f;
-        rate = (fn_1_4ADC() - base) / 3000.0f;
-        lbl_1_bss_104.r = 160.0f * rate;
-        lbl_1_bss_104.g = 64.0f * rate;
+        time = fn_1_4ADC() - (fn_1_4A2C() - 3000.0f);
+        time /= 3000.0f;
+        lbl_1_bss_104.r = 160.0f * time;
+        lbl_1_bss_104.g = 64.0f * time;
         lbl_1_bss_104.b = 0;
     }
     if (MgModePlayNum == 39) {
-        base = fn_1_4A2C() - 3000.0f;
-        rate = (fn_1_4ADC() - base) / 3000.0f;
-        lbl_1_bss_104.r = 160.0f + 90.0f * rate;
-        lbl_1_bss_104.g = 64.0f + 186.0f * rate;
-        lbl_1_bss_104.b = 250.0f * rate;
+        time = fn_1_4ADC() - (fn_1_4A2C() - 3000.0f);
+        time /= 3000.0f;
+        lbl_1_bss_104.r = 160 + (int)(90.0f * time);
+        lbl_1_bss_104.g = 64 + (int)(186.0f * time);
+        lbl_1_bss_104.b = 250.0f * time;
     }
     if (MgModePlayNum == 40) {
         lbl_1_bss_104.onF = FALSE;

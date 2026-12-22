@@ -62,8 +62,7 @@ void fn_1_1250(HUWINID winId, s16 insertNo)
 {
     char mes[2] = "";
 
-    mes[1] = 0;
-    mes[0] = 0;
+    mes[0] = mes[1] = 0;
     HuWinInsertMesSet(winId, (u32)mes, insertNo);
 }
 

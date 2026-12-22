@@ -9,8 +9,8 @@
 #include "game/animdata.h"
 #include "game/mgdata.h"
 
-/* Minigame Mode's Decathlon-style endurance run ("rensho", win streak): retail files
-   screen.c, camera.c, window.c, stage.c, host.c and mgmrensho.c */
+/* Minigame Mode's win streak run ("rensho"): retail files
+   movie.c, camera.c, window.c, stage.c, guide.c, player.c and main.c */
 
 #define RENSHO_STAGE_MODEL_MAX 23
 
@@ -31,7 +31,7 @@ typedef struct RenshoFog_s {
     u8 b; //0x0E
 } RENSHO_FOG; //size 0x10
 
-/* screen.c: the monitor showing a minigame's picture or movie */
+/* movie.c: the monitor showing a minigame's picture or movie */
 extern s16 lbl_1_bss_0;
 extern u8 lbl_1_bss_2[128];
 extern ANIMDATA *lbl_1_bss_84;
@@ -108,14 +108,14 @@ void fn_1_4D24(void);
 void fn_1_4D58(void);
 void fn_1_4D8C(void);
 void fn_1_4DB0(void);
-BOOL fn_1_4E00(void);
+s16 fn_1_4E00(void);
 void fn_1_4E24(void);
-BOOL fn_1_4E58(void);
+s16 fn_1_4E58(void);
 void fn_1_4EB0(void);
 void fn_1_4F0C(float ofsZ);
 void fn_1_4F1C(OMOBJ *obj);
 
-/* host.c */
+/* guide.c */
 extern OMOBJ *lbl_1_bss_124;
 extern s16 lbl_1_bss_128;
 extern HuVecF lbl_1_bss_12C;
@@ -126,7 +126,7 @@ void fn_1_78FC(void);
 void fn_1_7D7C(void);
 void fn_1_7E84(OMOBJ *obj);
 
-/* mgmrensho.c (part 2) */
+/* main.c, player.c (part 2) */
 extern OMOBJMAN *lbl_1_bss_158;
 s16 fn_1_A00C(void); /* the playing player */
 s16 fn_1_A01C(s16 playerNo); /* its character */

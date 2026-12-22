@@ -29,7 +29,7 @@ void fn_1_78FC(void)
     lbl_1_bss_124->work[3] = 1;
     lbl_1_bss_138 = 1;
     lbl_1_bss_128 = 0;
-    omSetStatBit(lbl_1_bss_124, OM_STAT_MODELPAUSE);
+    lbl_1_bss_124->stat |= OM_STAT_MODELPAUSE;
     lbl_1_bss_124->mdlId[0] = Hu3DModelCreate(HuDataSelHeapReadNum(DATANUM(DATA_mgmrensho, 0x1A), HU_MEMNUM_OVL, HEAP_MODEL));
     Hu3DModelCameraSet(lbl_1_bss_124->mdlId[0], HU3D_CAM0);
     Hu3DModelLayerSet(lbl_1_bss_124->mdlId[0], 3);
