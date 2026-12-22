@@ -52,7 +52,6 @@ typedef struct M645Rect_s {
 } M645_RECT;
 
 #define M645_PANEL_MAX 25
-#define M645_PANEL_ROW 5
 #define M645_LADDER_ROW 5
 #define M645_PLAYER_MOT_MAX 14
 

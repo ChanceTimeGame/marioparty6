@@ -1,4 +1,3 @@
-/* @@HEAD@@ */
 /* Retail keeps include/math.h out of this file: its .rodata has no sqrtf statics. */
 #define _MATH_H
 #include "REL/m645DLL/m645.h"
@@ -267,7 +266,6 @@ char *lbl_1_data_574[4][M645_LADDER_ROW] = {
     { " !", "! ", " !", "  ", "--" },
 };
 
-/* @@PART1@@ */
 M645_NODE *fn_1_2970(s32 no)
 {
     return &lbl_1_bss_C[no];
@@ -1716,7 +1714,6 @@ void fn_1_8738(OMOBJ *obj)
     fn_1_204(obj, fn_1_8F98);
 }
 
-/* @@PART2@@ */
 void fn_1_BAB0(OMOBJ *obj);
 void fn_1_BD94(OMOBJ *obj);
 void fn_1_C140(OMOBJ *obj);
@@ -2748,4 +2745,3 @@ s32 fn_1_FC04(M645_PLAYER *player)
     return action;
 }
 
-/* @@END@@ */
