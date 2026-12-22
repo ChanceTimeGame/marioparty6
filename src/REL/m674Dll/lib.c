@@ -61,6 +61,11 @@ static inline float fmodf(float x, float m)
     return (float)fmod((double)x, (double)m);
 }
 
+static inline float tanf(float x)
+{
+    return (float)tan((double)x);
+}
+
 #include "datadir_enum.h"
 
 OMOBJ *lbl_1_bss_2D8;
@@ -369,8 +374,6 @@ void fn_1_1DC4(OMOBJ *obj, s32 bit, u32 no)
 {
     M674_CAMWORK *work;
     M674_CAMERA *cam;
-    float xz;
-    float len;
     HuVecF dir;
 
     work = obj->data;
@@ -379,12 +382,10 @@ void fn_1_1DC4(OMOBJ *obj, s32 bit, u32 no)
     dir.x = cam->pos.x - cam->target.x;
     dir.y = cam->pos.y - cam->target.y;
     dir.z = cam->pos.z - cam->target.z;
-    xz = dir.x * dir.x + dir.z * dir.z;
-    CRotM[no].x = 180.0 * (atan2(-dir.y, sqrtf(xz)) / M_PI);
+    CRotM[no].x = 180.0 * (atan2(-dir.y, sqrtf(dir.x * dir.x + dir.z * dir.z)) / M_PI);
     CRotM[no].y = 180.0 * (atan2(dir.x, dir.z) / M_PI);
     CRotM[no].z = 0.0f;
-    len = dir.z * dir.z + (dir.x * dir.x + dir.y * dir.y);
-    CZoomM[no] = sqrtf(len);
+    CZoomM[no] = sqrtf(dir.z * dir.z + (dir.x * dir.x + dir.y * dir.y));
     cam->view.center = CenterM[no];
     cam->view.rot = CRotM[no];
     cam->view.zoom = CZoomM[no];
@@ -395,14 +396,12 @@ void fn_1_21A8(u32 bits, HuVecF *dir, HuVecF *target, float fov, float dist)
     static const HuVecF upTbl[2] = { { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 1.0f } };
     const HuVecF *up = upTbl;
     float angle;
-    float tanV;
     float camDist;
     HuVecF pos;
     HuVecF dirN;
 
     angle = (M_PI * (fov / 2.0f)) / 180.0;
-    tanV = tan(angle);
-    camDist = dist / tanV;
+    camDist = dist / tanf(angle);
     PSVECNormalize(dir, &dirN);
     PSVECScale(&dirN, &pos, camDist);
     PSVECSubtract(target, &pos, &pos);

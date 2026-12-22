@@ -246,12 +246,18 @@ void fn_1_8A0(s16 mode, s16 frameNo)
 {
     s32 i;
     s32 winF;
+    s16 coin;
+    s32 bonus;
 
     if (!fn_1_A68(mode, frameNo) && frameNo == 0) {
         winF = FALSE;
         for (i = 0; i < 4; i++) {
             if (lbl_1_bss_14[i] >= 0) {
-                GWMgCoinBonusSet(i, GwPlayer[i].mgCoinBonus + fn_1_100F8(i));
+                bonus = GwPlayer[i].mgCoinBonus;
+                coin = bonus + fn_1_100F8(i);
+                if (!_CheckFlag(FLAG_MG_PRACTICE)) {
+                    GwPlayer[i].mgCoinBonus = coin;
+                }
             }
         }
         for (i = 0; i < 4; i++) {

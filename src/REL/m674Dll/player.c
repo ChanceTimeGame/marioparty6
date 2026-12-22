@@ -176,6 +176,8 @@ void fn_1_56D4(OMOBJ *obj)
 {
     M674_PLAYER *player;
     M674_OBJ *work;
+    M674_COLL *coll;
+    M674_PLAYERPARAM *param;
     s32 playerNo;
     s32 charNo;
     s32 no;
@@ -183,20 +185,15 @@ void fn_1_56D4(OMOBJ *obj)
     s32 modelId;
     s32 i;
     s32 motId;
-    M674_PLAYERPARAM *param;
-    M674_COLL *coll;
 
     player = HuMemDirectMallocNum(HEAP_HEAP, sizeof(M674_PLAYER), HU_MEMNUM_OVL);
     obj->data = player;
     memset(player, 0, sizeof(M674_PLAYER));
     obj->stat |= 0x100;
     work = &player->obj;
-    playerNo = obj->work[0];
-    player->playerNo = playerNo;
-    charNo = GwPlayerConf[playerNo].charNo;
-    player->charNo = charNo;
-    no = obj->work[1];
-    work->camNo = no;
+    playerNo = player->playerNo = obj->work[0];
+    charNo = player->charNo = GwPlayerConf[playerNo].charNo;
+    no = work->camNo = obj->work[1];
     posNo = obj->work[2];
     work->unk48 = work->posNo = posNo;
     work->padF = 1;
@@ -595,9 +592,9 @@ void fn_1_6AE0(M674_OBJ *work)
 {
     M674_PLAYERPARAM *param = &work->param;
     float mag = work->stkMag * work->speedScale;
+    float speed;
     float walkSpeed;
     float runSpeed;
-    float speed;
     s32 idleMot;
     s32 walkMot;
     s32 runMot;
@@ -718,73 +715,73 @@ void fn_1_6DC0(M674_OBJ *work)
             work->bounceF = 0;
             fn_1_67CC(work, param->jumpMot, 1.0f);
         }
-        return;
-    }
-    if (stopF) {
-        if (work->pos.y > 0.0f) {
-            work->vel.y += param->gravity;
+    } else {
+        if (stopF) {
+            if (work->pos.y > 0.0f) {
+                work->vel.y += param->gravity;
+                work->vel.x *= 0.98;
+                work->vel.z *= 0.98;
+            }
+        } else {
+            target = fn_1_DC2C(&work->pos, 0.0f, 180.0f, 180.0f);
+            if (target != NULL && work->vel.y < 0.0 && fn_1_4E18(&work->pos, &target->pos) > 30.0) {
+                work->pos.x += (work->pos.x < target->pos.x) ? 8.0 : -8.0;
+                work->pos.z += (work->pos.z < target->pos.z) ? 8.0 : -8.0;
+            }
+            x = speed * sin(M_PI * work->rot.y / 180.0);
+            z = speed * cos(M_PI * work->rot.y / 180.0);
+            mag = work->stkMag;
+            work->vel.x += mag * (x - work->vel.x);
+            work->vel.z += mag * (z - work->vel.z);
             work->vel.x *= 0.98;
             work->vel.z *= 0.98;
-        }
-    } else {
-        target = fn_1_DC2C(&work->pos, 0.0f, 180.0f, 180.0f);
-        if (target != NULL && work->vel.y < 0.0 && fn_1_4E18(&work->pos, &target->pos) > 30.0) {
-            work->pos.x += (work->pos.x < target->pos.x) ? 8.0 : -8.0;
-            work->pos.z += (work->pos.z < target->pos.z) ? 8.0 : -8.0;
-        }
-        x = speed * sin(M_PI * work->rot.y / 180.0);
-        z = speed * cos(M_PI * work->rot.y / 180.0);
-        mag = work->stkMag;
-        work->vel.x += mag * (x - work->vel.x);
-        work->vel.z += mag * (z - work->vel.z);
-        work->vel.x *= 0.98;
-        work->vel.z *= 0.98;
-        if (work->pos.y > groundY) {
-            if ((work->btn & 0x100) && work->vel.y >= 0.0f && !work->bounceF) {
-                work->vel.y += 0.55 * param->gravity;
-            } else {
-                work->vel.y += param->gravity;
+            if (work->pos.y > groundY) {
+                if ((work->btn & 0x100) && work->vel.y >= 0.0f && !work->bounceF) {
+                    work->vel.y += 0.55 * param->gravity;
+                } else {
+                    work->vel.y += param->gravity;
+                }
             }
         }
-    }
-    if (work->vel.y < 0.0f && (work->pos.y <= groundY || floor != NULL)) {
-        if (work->pos.y <= groundY) {
-            work->pos.y = groundY;
-            work->downF = 1;
-            work->floatAmp = fabs(3.0 * work->vel.y);
-            work->floatAngle = -30.0f;
-            work->coll.hitFunc = NULL;
-            work->coll.radius = 30.0f;
-            work->coll.attr |= 4;
-            pos = work->pos;
-            pos.y = -20.0f;
-            fn_1_F9A4(&pos, 50.0f, 0.5f, 0.05f, 0xD0);
-            pos = work->pos;
-            pos.y = 50.0f;
-            for (i = 0; i < 8; i++) {
-                fn_1_F660(&pos);
-            }
-            if (!work->padF) {
-                M674_PLAYER *player = (M674_PLAYER *)work;
-
-                omVibrate(player->playerNo, 20, 20, 0);
-            }
-            fn_1_4040(0x8AD, &work->pos);
-        } else {
-            work->downF = 0;
-            if (0.0f != work->speedScale) {
-                fn_1_67CC(work, param->landMot, 1.0f);
-                work->shiftF = 1;
-            }
-            if (!work->padF) {
+        if (work->vel.y < 0.0f && (work->pos.y <= groundY || floor != NULL)) {
+            if (work->pos.y <= groundY) {
+                work->pos.y = groundY;
+                work->downF = 1;
+                work->floatAmp = fabs(3.0 * work->vel.y);
+                work->floatAngle = -30.0f;
+                work->coll.hitFunc = NULL;
+                work->coll.radius = 30.0f;
+                work->coll.attr |= 4;
                 pos = work->pos;
-                pos.y += 10.0;
-                CharEffectDustCreate(-1, param->dustSize, &pos);
+                pos.y = -20.0f;
+                fn_1_F9A4(&pos, 50.0f, 0.5f, 0.05f, 0xD0);
+                pos = work->pos;
+                pos.y = 50.0f;
+                for (i = 0; i < 8; i++) {
+                    fn_1_F660(&pos);
+                }
+                if (!work->padF) {
+                    M674_PLAYER *player = (M674_PLAYER *)work;
+
+                    omVibrate(player->playerNo, 20, 20, 0);
+                }
+                fn_1_4040(0x8AD, &work->pos);
+            } else {
+                work->downF = 0;
+                if (0.0f != work->speedScale) {
+                    fn_1_67CC(work, param->landMot, 1.0f);
+                    work->shiftF = 1;
+                }
+                if (!work->padF) {
+                    pos = work->pos;
+                    pos.y += 10.0;
+                    CharEffectDustCreate(-1, param->dustSize, &pos);
+                }
             }
+            work->vel.x = work->vel.y = work->vel.z = 0.0f;
+            work->jumpF = 0;
+            work->bounceF = 0;
         }
-        work->vel.x = work->vel.y = work->vel.z = 0.0f;
-        work->jumpF = 0;
-        work->bounceF = 0;
     }
 }
 
@@ -929,6 +926,7 @@ void fn_1_7E28(M674_OBJ *work)
     HuVecF dest;
     float angle;
     float dist;
+    float limit;
 
     if (fn_1_8778(work)) {
         return;
@@ -967,7 +965,12 @@ void fn_1_7E28(M674_OBJ *work)
             work->stkAngle = fn_1_4D7C(&work->pos, &dest);
             work->stkMag = 0.8f;
             dist = fn_1_4E18(&work->pos, &dest);
-            if (dist > ((lbl_1_bss_2E0 == 0) ? 80.0f : 400.0f)) {
+            if (lbl_1_bss_2E0 == 0) {
+                limit = 80.0f;
+            } else {
+                limit = 400.0f;
+            }
+            if (dist > limit) {
                 break;
             }
             work->comStep++;
@@ -987,10 +990,10 @@ void fn_1_83C0(M674_OBJ *work)
 {
     M674_COMPARAM *com = &lbl_1_data_240[work->comDif];
     M674_OBJ *target;
-    float rate;
     float angle;
-    float range;
     float dist;
+    float rate;
+    float range;
 
     if (fn_1_8778(work)) {
         return;
@@ -1099,11 +1102,12 @@ void fn_1_88C8(M674_OBJ *work, s32 modelId)
 /* The number of players still on the boards */
 s32 fn_1_8A44(void)
 {
-    s32 num = 0;
     s32 i;
     OMOBJ *obj;
     M674_OBJ *work;
+    s32 num;
 
+    num = 0;
     for (i = 0; i < 4; i++) {
         obj = lbl_1_bss_2FC[i];
         if (obj != NULL) {
