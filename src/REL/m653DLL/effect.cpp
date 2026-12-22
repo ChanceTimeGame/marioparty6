@@ -144,8 +144,8 @@ void CSmoke::setLevel(float level)
 
 CHitEffect::CHitEffect(ANIMDATA *anim, const Vec *pos) : CGameObj(16), m_particle(Hook, anim, PARTICLE_NUM)
 {
-    m_particle.setPos(pos);
-    m_particle.setLayer(1);
+    ((CModel &)m_particle).setPos(pos);
+    ((CModel &)m_particle).setLayer(1);
     m_particle.setScale(0.0f);
     m_particle.setTPLvl(0.0f);
 }
@@ -202,8 +202,8 @@ void CHitEffect::Hook(HU3D_MODEL *modelP, HU3D_PARTICLE *particle, Mtx mtx)
 
 CDustEffect::CDustEffect(ANIMDATA *anim, const Vec *pos) : CGameObj(16), m_particle(Hook, anim, PARTICLE_NUM)
 {
-    m_particle.setPos(pos);
-    m_particle.setLayer(1);
+    ((CModel &)m_particle).setPos(pos);
+    ((CModel &)m_particle).setLayer(1);
     m_particle.setScale(0.0f);
     m_particle.setTPLvl(0.0f);
     Hu3DParticleColSet(m_particle.id(), 240, 230, 130);

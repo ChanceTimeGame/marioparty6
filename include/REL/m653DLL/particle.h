@@ -4,7 +4,7 @@
 
 #include "REL/m653DLL/model.h"
 
-class CParticle : public CModel {
+class CParticle : public CModelHandle {
 public:
     CParticle(HU3D_PARTICLE_HOOK hook, ANIMDATA *anim, int max);
     ~CParticle();
@@ -12,6 +12,7 @@ public:
     HU3D_PARTICLE_DATA *begin();
     HU3D_PARTICLE_DATA *end();
     static void Hook(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx);
+    CModel &model() { return *(CModel *)this; } /* for CModel's functions */
     void setScale(float scale);
     void setTPLvl(float tpLvl);
 
