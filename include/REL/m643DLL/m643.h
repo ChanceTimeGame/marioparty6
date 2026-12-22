@@ -84,7 +84,7 @@ typedef struct M643Player_s {
     s16 charNo; /* 0x02 */
     s16 team; /* 0x04 */
     MGPLAYER *player; /* 0x08 */
-    s16 fallF; /* 0x0C: fell, waiting for the carrier */
+    u16 fallF; /* 0x0C: fell, waiting for the carrier */
     s16 blockNo; /* 0x0E: last block stood on */
     float rotY; /* 0x10 */
     HuVecF pos; /* 0x14 */
