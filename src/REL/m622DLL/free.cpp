@@ -1,51 +1,26 @@
-/* free.cpp -- CFreeList: the first-fit heap behind operator new. The assert sits on line 22.
- * m_freeNum counts insertions and merges only: findFree takes a block out without counting it. */
+/* free.cpp -- CFreeList: the first-fit heap behind operator new. The assert sits on line 22. m_freeNum counts
+ * insertions and merges only: findFree takes a block out without counting it. */
 #include "REL/m622DLL/new.h"
 #include "REL/m622DLL/assert.h"
 
-void *CFreeList::split(Block *block, int size)
-{
-    if (!block) {
-        return 0;
-    }
-    int rest = block->size - size;
-    if (rest < (int)sizeof(Block)) {
-        block->size = -block->size;
-        return block + 1;
-    }
-    Block *remain = (Block *)((u8 *)block + size);
-    remain->next = block->next;
-    remain->prev = block;
-    block->next->prev = remain;
-    block->next = remain;
-    block->size = -size;
-    remain->size = rest;
-    remain->freeNext = m_free;
-    m_free = remain;
-    m_freeNum++;
-    return block + 1;
-}
-
-/* puts the list object at the start of its own memory */
-CFreeList *CFreeList::create(void *buf, int size)
-{
-    CFreeList *list = (CFreeList *)buf;
-    size -= sizeof(CFreeList);
-    list->init(list + 1, size);
-    return list;
-}
-
-static inline CFreeList::Block *getBlock(void *p)
-{
-    CFreeList::Block *block = (CFreeList::Block *)p - 1;
-    assert(block->size <= 0 || !"bad ptr");
-    return block;
-}
+static inline CFreeList::Block *getBlock(void *p) { return (CFreeList::Block *)p - 1; }
 
 void CFreeList::free(void *p)
 {
     if (p) {
         Block *block = getBlock(p);
+        if (block->size > 0) {
+
+
+
+
+
+
+
+
+
+            assert(!"bad ptr");
+        }
         int size = block->size;
         block->size = -size;
         block->freeNext = m_free;
@@ -81,22 +56,24 @@ void CFreeList::removeFree(Block *block)
 
 void CFreeList::init(void *buf, int size)
 {
-    Block *block;
-    (u32 &)block = ((u32 &)buf + 0x1F) & ~0x1F;
-    size = (size - ((u32 &)block - (u32 &)buf)) & ~0x1F;
-    m_free = block;
+    BlockPtr start, block;
+
+    start.ptr = (Block *)buf;
+    block.addr = (start.addr + 0x1F) & ~0x1F;
+    size -= block.addr - start.addr;
+    size &= ~0x1F;
+    m_free = block.ptr;
     m_freeNum = 1;
-    m_first = block;
-    block->next = block;
-    block->prev = block;
-    block->size = size;
-    block->freeNext = 0;
+    m_first = block.ptr;
+    block.ptr->next = block.ptr;
+    block.ptr->prev = block.ptr;
+    block.ptr->size = size;
+    block.ptr->freeNext = 0;
 }
 
 static inline int getBlockSize(int size)
 {
-    size = ((size + 0x1F) & ~0x1F) + sizeof(CFreeList::Block);
-    return size;
+    return ((size + 0x1F) & ~0x1F) + sizeof(CFreeList::Block);
 }
 
 void *CFreeList::alloc(int size)

@@ -48,5 +48,6 @@ void CDebugCamera::update(CCamera *camera, int camBit)
 
 void CDebugCamera::setCamera(CCamera *camera)
 {
-    *static_cast<CCamera *>(this) = *camera;
+    CCamera *self = this;
+    *self = *camera;
 }

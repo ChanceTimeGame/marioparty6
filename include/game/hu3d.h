@@ -618,6 +618,7 @@ void Hu3DModelShadowDispOff(HU3D_MODELID modelId);
 void Hu3DModelShadowMapSet(HU3D_MODELID modelId);
 void Hu3DModelShadowMapObjSet(HU3D_MODELID modelId, char *objName);
 void Hu3DModelShadowMapObjReset(HU3D_MODELID modelId, char *objName);
+void Hu3DModelShadowMapReset(HU3D_MODELID modelId);
 void Hu3DModelShadowMapTPLvlSet(HU3D_MODELID modelId, float tpLvl);
 void Hu3DModelShadowMapObjTPLvlSet(HU3D_MODELID modelId, char *objName, float tpLvl);
 void Hu3DModelAmbSet(HU3D_MODELID modelId, float ambR, float ambG, float ambB);
