@@ -186,6 +186,12 @@ public:
 	void resize(size_type n, const value_type& x);
 	iterator erase(iterator first, iterator last);
 	void __init(size_type n, const value_type& x);
+	// m648 scene_shadow: vector<int>'s assignment, and vector<CCtrlPoint*>'s insert of a range
+	template <class ForwardIterator>
+	void __assign(ForwardIterator first, ForwardIterator last, forward_iterator_tag);
+	__vector_scalar& operator=(const __vector_scalar& x);
+	template <class ForwardIterator>
+	void __insert(iterator position, ForwardIterator first, ForwardIterator last, forward_iterator_tag);
 
 public:	// implementation detail; __vector_pod works on a temporary base object
 	class __ptr
@@ -345,6 +351,87 @@ __vector_scalar<T, Allocator>::erase(iterator first, iterator last)
 		copy((S*)last, (S*)e, (S*)first);
 	size_ -= last - first;
 	return first;
+}
+
+template <class T, class Allocator>
+template <class ForwardIterator>
+void
+__vector_scalar<T, Allocator>::__assign(ForwardIterator first, ForwardIterator last, forward_iterator_tag)
+{
+	size_type n = static_cast<size_type>(distance(first, last));
+	if (n > capacity())
+	{
+		if (n > max_size())
+			__msl_error("vector::assign length error\n");
+		clear();
+		if (data_.first())
+		{
+			alloc().deallocate(data_.first(), cap_.first());
+			data_.first() = 0;
+			cap() = 0;
+		}
+		data_.first() = alloc().allocate(n);
+		cap() = n;
+	}
+	copy(first, last, data_.first());
+	size_ = n;
+}
+
+template <class T, class Allocator>
+__vector_scalar<T, Allocator>&
+__vector_scalar<T, Allocator>::operator=(const __vector_scalar& x)
+{
+	if (this != &x)
+		__assign(x.begin(), x.end(), typename iterator_traits<const_iterator>::iterator_category());
+	return *this;
+}
+
+template <class T, class Allocator>
+template <class ForwardIterator>
+void
+__vector_scalar<T, Allocator>::__insert(iterator position, ForwardIterator first, ForwardIterator last,
+	forward_iterator_tag)
+{
+	size_type n = static_cast<size_type>(distance(first, last));
+	if (n > 0)
+	{
+		size_type ms = max_size();
+		if (n > ms || size_ > ms - n)
+			__msl_error("vector::insert length error\n");
+		if (size_ + n <= capacity())
+		{
+			iterator old_end = end();
+			size_type n_move = static_cast<size_type>(old_end - position);
+			if (n_move)
+				copy_backward((S*)position, (S*)old_end, (S*)(old_end + n));
+			__copy_forward(first, last, position);
+			size_ += n;
+		}
+		else
+		{
+			size_type before = static_cast<size_type>(position - begin());
+			pointer old_data = data_.first();
+			size_type new_size = size_ + n;
+			size_type new_cap = cap_.first() ? cap_.first() : 1;
+			while (new_size > new_cap)
+			{
+				if (new_cap < ms / 2)
+					new_cap *= 2;
+				else
+					new_cap = ms;
+			}
+			data_.first() = alloc().allocate(new_cap);
+			if (old_data)
+			{
+				copy((S*)old_data, (S*)(old_data + before), (S*)data_.first());
+				copy((S*)(old_data + before), (S*)(old_data + size_), (S*)(data_.first() + before + n));
+				alloc().deallocate(old_data, cap_.first());
+			}
+			__copy_forward(first, last, data_.first() + before);
+			size_ = new_size;
+			cap_.first() = new_cap;
+		}
+	}
 }
 
 //  __vector_pod<T, A> -- primary template: non-trivial element types
@@ -696,9 +783,49 @@ public:
 	void pop_back() { this->alloc().destroy(this->data_.first() + --this->size_); }
 };
 
+// Reads the elements of a vector<T*>, vector<int> or vector<float> as unsigned long.
+struct __ul_cast
+{
+};
+
+template <class T>
+inline unsigned long __to_ul(const T& x, __ul_cast)
+{
+	return (const unsigned long&)x;
+}
+
+// insert(position, first, last)'s dispatch; empty aggregates, whose temporaries are the .bss bytes of scene_shadow
+// (three for each vector type, see <iterator>).
+struct __range_tag
+{
+};
+
+template <class Iterator>
+class __ul_iterator
+{
+public:
+	typedef long                       difference_type;
+	typedef unsigned long              value_type;
+	typedef const unsigned long*       pointer;
+	typedef unsigned long              reference;
+	typedef random_access_iterator_tag iterator_category;
+
+	__ul_iterator(const Iterator& i) : i_(i) {}
+	unsigned long operator*() const { return __to_ul(*i_, __ul_cast()); }
+	__ul_iterator& operator++() { ++i_; return *this; }
+	difference_type operator-(const __ul_iterator& x) const { return i_ - x.i_; }
+	bool operator==(const __ul_iterator& x) const { return i_ == x.i_; }
+	bool operator!=(const __ul_iterator& x) const { return !(*this == x); }
+private:
+	Iterator  i_;
+	__ul_cast cast_;
+};
+
 // The vectors of pointers, int and float keep their elements as unsigned long: m648's vector<CCtrlPoint*>,
 // vector<int> and vector<float> have their own two upper destructors, but share the lowest one (fn_1_10E94) and
 // one insert (fn_1_11DB8).
+template <class I>
+inline I __conv(I i, __ul_cast) { return i; }
 #define _MSL_VECTOR_UL(params, type)                                                                  \
 template <params>                                                                                     \
 class __vector_pod<type, Allocator>                                                                   \
@@ -725,6 +852,22 @@ public:                                                                         
     reference operator[](size_type n) { return (reference)base::__ref(n); }                           \
     const_reference operator[](size_type n) const { return (const_reference)base::__ref(n); }         \
     void push_back(const value_type& x) { base::insert(base::end(), 1, (const unsigned long&)x); }    \
+    template <class InputIterator>                                                                    \
+    void insert(iterator position, InputIterator first, InputIterator last)                           \
+    {                                                                                                 \
+        __insert_range(position, first, last, __range_tag());                                         \
+    }                                                                                                 \
+    template <class InputIterator>                                                                    \
+    void __insert_range(iterator position, InputIterator first, InputIterator last, __range_tag)      \
+    {                                                                                                 \
+        __insert_cast((base::iterator)position, first, last, __ul_cast(), __ul_cast());               \
+    }                                                                                                 \
+    template <class InputIterator>                                                                    \
+    void __insert_cast(base::iterator position, InputIterator first, InputIterator last, __ul_cast, __ul_cast)\
+    {                                                                                                 \
+        base::__insert(position, __ul_iterator<InputIterator>(first), __ul_iterator<InputIterator>(last),\
+            forward_iterator_tag());                                                                  \
+    }                                                                                                 \
 };                                                                                                    \
                                                                                                       \
 template <params>                                                                                     \

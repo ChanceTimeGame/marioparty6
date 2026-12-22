@@ -32,6 +32,15 @@ inline short* __copy(short* first, short* last, short* result)
 	return result + n;
 }
 
+// m648 scene_shadow (the vectors' insert of a range)
+template <class InputIterator, class OutputIterator>
+inline OutputIterator __copy_forward(InputIterator first, InputIterator last, OutputIterator result)
+{
+	for (; first != last; ++first, ++result)
+		*result = *first;
+	return result;
+}
+
 template <class InputIterator, class OutputIterator>
 inline OutputIterator copy(InputIterator first, InputIterator last, OutputIterator result)
 {
