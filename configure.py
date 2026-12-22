@@ -1893,8 +1893,11 @@ config.libs = [
     Rel(
         "m672DLL",
         objects={
-            Object(NonMatching, "REL/m672DLL/tu_0000.cpp"),
-            Object(NonMatching, "REL/m672DLL/tu_05B4.cpp"),
+            Object(Matching, "REL/m672DLL/hit.cpp"),
+            Object(Matching, "REL/m672DLL/com.cpp"),
+            Object(Matching, "REL/m672DLL/effect.cpp"),
+            Object(Matching, "REL/m672DLL/world.cpp"),
+            Object(Matching, "REL/m672DLL/gamemaster.cpp"),
             Object(NonMatching, "REL/m672DLL/statue.cpp"),
             Object(NonMatching, "REL/m672DLL/referee.cpp"),
             Object(NonMatching, "REL/m672DLL/shadow.cpp"),
