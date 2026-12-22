@@ -50,7 +50,7 @@ void fn_1_4E4(HuVecF *out, HuVecF *a, HuVecF *b)
     VECAdd(a, b, out);
 }
 
-void fn_1_51C(HuVecF *out, HuVecF *a, HuVecF *b)
+void fn_1_51C(HuVecF *out, const HuVecF *a, const HuVecF *b)
 {
     VECSubtract(a, b, out);
 }
