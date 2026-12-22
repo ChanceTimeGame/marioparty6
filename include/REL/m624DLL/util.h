@@ -5,7 +5,7 @@
 #include "REL/m624DLL/game.h"
 
 /* metres to centimetres, the unit of the game's space */
-inline float MeterToUnit(double m)
+inline double MeterToUnit(double m)
 {
     return 100.0 * m;
 }
@@ -19,12 +19,6 @@ template <class T>
 inline T Square(const T &x)
 {
     return x * x;
-}
-
-template <class T>
-inline T Clamp(T x, T min, T max)
-{
-    return x < min ? min : x > max ? max : x;
 }
 
 template <class T>
