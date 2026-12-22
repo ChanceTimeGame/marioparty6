@@ -85,7 +85,7 @@ void SetShadowDir(s16 camBit, Vec *dir, Vec *target, float width, float depth, f
     Hu3DShadowMultiTPLvlSet(0.4f, camBit);
 }
 
-CSceneShadow::CSceneShadow(s16 camBit, const Vec *dir, float fov, int no) : CSceneObject(no), m_camBit(camBit), m_activeF(1), m_dir(Normalize(dir, &m_dir))
+CSceneShadow::CSceneShadow(s16 camBit, const Vec *dir, float fov, int no) : CGameObj(no), m_camBit(camBit), m_activeF(1), m_dir(Normalize(dir, &m_dir))
 {
     CCameraFrame &frame = m_frame;
     frame.left = frame.right = frame.top = frame.bottom = 8;
@@ -214,7 +214,7 @@ void CSceneShadow::addIds(std::vector<int> &ids, s16 camBit)
     }
 }
 
-void CSceneShadow::update()
+void CSceneShadow::on_update()
 {
     if (m_camBit == 0) {
         return;

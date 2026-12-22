@@ -1,16 +1,22 @@
-/* game_object.h -- the updated objects' base class (game_object.cpp). Size 0x10 */
+/* game_object.h -- CGameObj (game_object.cpp): an object that registers with CGameObjMan under an id at
+ * construction. Not CGameObject of gameobject.cpp. */
 #ifndef M648DLL_GAME_OBJECT_H
 #define M648DLL_GAME_OBJECT_H
 
 #include "REL/m648DLL/link.h"
 
-class CSceneObject : public CLinkNode {
+/* size 0x10 */
+class CGameObj : public CLinkItem {
 public:
-    CSceneObject(int no);
-    virtual ~CSceneObject();
-    virtual void update() = 0;
+    CGameObj(int id);
+    virtual ~CGameObj();           /* 0x08 */
+    virtual void on_update() = 0; /* 0x0C */
 
-    int m_no; /* 0x0C */
+    int getId() { return m_id; }
+    CGameObj *next() { return static_cast<CGameObj *>(CLinkNode::next()); }
+
+private:
+    int m_id; /* 0x0C */
 };
 
 #endif

@@ -11,13 +11,13 @@ float GetShadowPos(Vec *pos, const Vec *dir, const Vec *target, float width, flo
 void SetShadowDir(s16 camBit, Vec *dir, Vec *target, float width, float depth, float fov);
 
 /* Size 0x1BC */
-class CSceneShadow : public CSceneObject {
+class CSceneShadow : public CGameObj {
 public:
     enum { NUMBEROF_CAMERA = 16 };
 
     CSceneShadow(s16 camBit, const Vec *dir, float fov, int no);
     virtual ~CSceneShadow();
-    virtual void update();
+    virtual void on_update();
 
     void activate();
     void deactivate();
