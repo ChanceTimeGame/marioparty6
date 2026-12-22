@@ -18,8 +18,24 @@ REL/m604DLL/tu_78AC.cpp:
 	.text       start:0x000078AC end:0x00014A38
 	.ctors      start:0x00000008 end:0x0000000C
 
-REL/m604DLL/tu_14A38.cpp:
-	.text       start:0x00014A38 end:0x000167A0
+REL/m604DLL/score.cpp:
+	.text       start:0x00014A38 end:0x00015128
+	.rodata     start:0x000008E0 end:0x00000918
+	.data       start:0x00000838 end:0x000008C8
+
+REL/m604DLL/splash.cpp:
+	.text       start:0x00015128 end:0x00015CC8
+	.rodata     start:0x00000918 end:0x000009A8
+	.data       start:0x000008C8 end:0x000008E0
+
+REL/m604DLL/audio.cpp:
+	.text       start:0x00015CC8 end:0x0001654C
+	.rodata     start:0x000009A8 end:0x000009F0
+
+REL/m604DLL/effect.cpp:
+	.text       start:0x0001654C end:0x000167A0
+	.rodata     start:0x000009F0 end:0x000009F8
+	.data       start:0x000008E0 end:0x00000910
 
 REL/m604DLL/heap.cpp:
 	.text       start:0x000167A0 end:0x00016920
