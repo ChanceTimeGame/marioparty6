@@ -1,4 +1,3 @@
-/* @@HEAD@@ */
 #include "REL/endingdll/ending.h"
 #include "REL/endingdll/effect.h"
 #include "game/armem.h"
@@ -51,7 +50,6 @@ OMOBJMAN *lbl_1_bss_0;
 
 u32 lbl_1_data_0 = -1;
 
-/* @@PART1@@ */
 s32 fn_1_0(s32 seId)
 {
     if (lbl_1_bss_26 == 0) {
@@ -1244,7 +1242,6 @@ void fn_1_702C(void)
     HuPrcSleep(5);
 }
 
-/* @@PART2@@ */
 void fn_1_8CFC(void)
 {
     fn_1_AC8();
@@ -1801,4 +1798,3 @@ void fn_1_DD14(void)
     }
 }
 
-/* @@END@@ */
