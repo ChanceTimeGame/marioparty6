@@ -680,10 +680,24 @@ void fn_1_9974(OMOBJ *obj);
 void fn_1_9A80(OMOBJ *obj);
 void fn_1_9A84(OMOBJ *obj);
 void fn_1_9BA0(OMOBJ *obj);
+void fn_1_9CD4(void);
+void fn_1_9D24(OMOBJ *obj);
+void fn_1_9DB8(OMOBJ *obj);
 void fn_1_9E18(OMOBJ *obj);
+void fn_1_9FF8(OMOBJ *obj);
+void fn_1_A17C(OMOBJ *obj, s32 num);
+BOOL fn_1_A218(M626_HIT *hit, M626_HIT *other);
 void fn_1_A2AC(OMOBJ *obj);
+void fn_1_A318(OMOBJ *obj);
 void fn_1_A398(OMOBJ *obj);
+void fn_1_A680(OMOBJ *obj);
+s32 fn_1_A87C(OMOBJ *obj);
+void fn_1_B288(OMOBJ *obj);
 void fn_1_B494(OMOBJ *obj);
+void fn_1_B55C(u32 team, HuVecF *pos, HuVecF *vel, OMOBJ *skipObj);
+s32 fn_1_B62C(u32 team, HuVecF *pos, float rotY, float range, float dist);
+M626_OBJ *fn_1_B998(s32 no);
+s32 fn_1_BA10(void);
 
 /* draw.c */
 void fn_1_BA34(OMOBJMAN *objman);
