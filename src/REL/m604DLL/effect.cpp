@@ -23,6 +23,11 @@ static inline void SetVec(Vec *v, float x, float y, float z)
     v->z = z;
 }
 
+static inline void ScaleVec(Vec *v, float scale)
+{
+    PSVECScale(v, v, scale);
+}
+
 static const s16 s_cameraBit[4] = { 1, 2, 4, 8 };
 
 void CConfetti::Hook(HU3D_MODEL *modelP, HU3D_PARTICLE *particleP, Mtx mtx)
@@ -282,8 +287,8 @@ void CTrail::calcEdge()
         }
         PSVECNormalize(&side, &side);
         left = right = side;
-        PSVECScale(&left, &left, 1800 * (1.0f / 60));
-        PSVECScale(&right, &right, -1800 * (1.0f / 60));
+        ScaleVec(&left, 1800 * (1.0f / 60));
+        ScaleVec(&right, -1800 * (1.0f / 60));
         PSVECAdd(&left, &p0, &left);
         PSVECAdd(&right, &p0, &right);
         m_edge[i][0] = m_edge[j][0] = left;
