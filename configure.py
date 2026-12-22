@@ -1240,10 +1240,13 @@ config.libs = [
     Rel(
         "m622DLL",
         objects={
-            Object(NonMatching, "REL/m622DLL/tu_0000.cpp"),
-            Object(NonMatching, "REL/m622DLL/tu_04EC.cpp"),
-            Object(NonMatching, "REL/m622DLL/tu_53C4.cpp"),
-            Object(NonMatching, "REL/m622DLL/tu_56B4.cpp"),
+            Object(NonMatching, "REL/m622DLL/gamemaster.cpp"),
+            Object(NonMatching, "REL/m622DLL/belt.cpp"),
+            Object(NonMatching, "REL/m622DLL/objectsetup.cpp"),
+            Object(NonMatching, "REL/m622DLL/camera_obj.cpp"),
+            Object(NonMatching, "REL/m622DLL/effect.cpp"),
+            Object(NonMatching, "REL/m622DLL/stage.cpp"),
+            Object(NonMatching, "REL/m622DLL/player.cpp"),
             Object(NonMatching, "REL/m622DLL/tu_8AA4.cpp"),
             Object(NonMatching, "REL/m622DLL/tu_C57C.cpp"),
             Object(NonMatching, "REL/m622DLL/tu_E60C.cpp"),
