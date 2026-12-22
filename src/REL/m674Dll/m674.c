@@ -1,3 +1,4 @@
+/* @@HEAD@@ */
 #define _MATH_H
 #include "REL/m674Dll/m674.h"
 #include "string.h"
@@ -134,7 +135,8 @@ void fn_1_9324(OMOBJ *obj)
     work->motCnt++;
 }
 
-/* The wandering fish: a random target every 3 to 5 seconds, swims for the last 180 frames of a cycle. */
+/* @@PART2@@ */
+/* Wanders: a random target every 3 to 5 seconds, moves in the last 180 frames of each move cycle. */
 void fn_1_A400(OMOBJ *obj)
 {
     M674_WORK *work = obj->data;
@@ -169,15 +171,15 @@ void fn_1_A400(OMOBJ *obj)
 
 void fn_1_A730(M674_WORK *work, s32 dataNo, s32 num)
 {
-    s32 size = num * sizeof(M674_STAR);
-    M674_STAR *star = HuMemDirectMallocNum(HEAP_HEAP, size, HU_MEMNUM_OVL);
+    s32 size = num * sizeof(M674_POINT);
+    M674_POINT *point = HuMemDirectMallocNum(HEAP_HEAP, size, HU_MEMNUM_OVL);
     s32 i;
 
-    memset(star, 0, size);
-    work->star = star;
-    for (i = 0; i < num; i++, star++) {
-        star->mdlId = fn_1_4994(fn_1_E18(dataNo));
-        Hu3DModelAttrSet(star->mdlId, HU3D_ATTR_DISPOFF);
+    memset(point, 0, size);
+    work->point = point;
+    for (i = 0; i < num; i++, point++) {
+        point->mdlId = fn_1_4994(fn_1_E18(dataNo));
+        Hu3DModelAttrSet(point->mdlId, HU3D_ATTR_DISPOFF);
     }
 }
 
@@ -206,128 +208,128 @@ HuVecF lbl_1_data_5D4 = { -45.0f, 245.0f, 25.0f };
 void fn_1_A8FC(OMOBJ *obj)
 {
     M674_WORK *work = obj->data;
-    M674_STAR *star = work->star;
+    M674_POINT *point = work->point;
     s32 i;
     HuVecF pos;
 
-    for (i = 0; i < 32; i++, star++) {
-        switch (star->mode) {
+    for (i = 0; i < 32; i++, point++) {
+        switch (point->mode) {
             case 0:
                 break;
             case 1:
-                star->mode = 4;
-                star->timer = 10;
-                star->scale = 0.8f;
-                star->rot.x = 0.0f;
-                star->rot.y = 0.0f;
-                star->rot.z = 0.0f;
-                star->rotSpeed = 0.0f;
-                Hu3DModelAttrReset(star->mdlId, HU3D_ATTR_DISPOFF);
-                fn_1_4040(0x8AF, &star->pos);
+                point->mode = 4;
+                point->timer = 10;
+                point->scale = 0.8f;
+                point->rot.x = 0.0f;
+                point->rot.y = 0.0f;
+                point->rot.z = 0.0f;
+                point->rotSpeed = 0.0f;
+                Hu3DModelAttrReset(point->mdlId, HU3D_ATTR_DISPOFF);
+                fn_1_4040(0x8AF, &point->pos);
                 break;
             case 2:
-                star->mode = 6;
-                star->scale = 0.8f;
-                star->rot.x = 0.0f;
-                star->rot.y = 0.0f;
-                star->rot.z = 0.0f;
-                star->rotSpeed = 5.0f;
-                Hu3DModelAttrReset(star->mdlId, HU3D_ATTR_DISPOFF);
-                fn_1_4040(0x8AF, &star->pos);
+                point->mode = 6;
+                point->scale = 0.8f;
+                point->rot.x = 0.0f;
+                point->rot.y = 0.0f;
+                point->rot.z = 0.0f;
+                point->rotSpeed = 5.0f;
+                Hu3DModelAttrReset(point->mdlId, HU3D_ATTR_DISPOFF);
+                fn_1_4040(0x8AF, &point->pos);
                 break;
             case 3:
-                star->mode = 8;
-                star->timer = 15;
-                star->scale = 1.0f;
-                star->rot.x = 0.0f;
-                star->rot.y = 0.0f;
-                star->rot.z = 0.0f;
-                star->rotSpeed = 0.0f;
-                Hu3DModelAttrReset(star->mdlId, HU3D_ATTR_DISPOFF);
+                point->mode = 8;
+                point->timer = 15;
+                point->scale = 1.0f;
+                point->rot.x = 0.0f;
+                point->rot.y = 0.0f;
+                point->rot.z = 0.0f;
+                point->rotSpeed = 0.0f;
+                Hu3DModelAttrReset(point->mdlId, HU3D_ATTR_DISPOFF);
                 break;
             case 4:
-                if (star->timer <= 5) {
-                    star->scale += 0.05;
+                if (point->timer <= 5) {
+                    point->scale += 0.05;
                 }
-                star->pos.y += 18.0;
-                if (--star->timer > 0) {
+                point->pos.y += 18.0;
+                if (--point->timer > 0) {
                     break;
                 }
-                star->mode++;
-                star->timer = 12;
+                point->mode++;
+                point->timer = 12;
             case 5:
-                if (star->timer < 8) {
-                    if ((star->scale -= 0.08) < 0.8) {
-                        star->scale = 0.8f;
+                if (point->timer < 8) {
+                    if ((point->scale -= 0.08) < 0.8) {
+                        point->scale = 0.8f;
                     }
                 }
-                if (--star->timer > 0) {
+                if (--point->timer > 0) {
                     break;
                 }
             case 6:
-                star->mode = 7;
-                star->t = 0.0f;
-                star->scale = 0.8f;
-                star->rotSpeed = 6.0f;
-                star->start = star->pos;
-                fn_1_A7CC(star->playerNo, &star->end);
+                point->mode = 7;
+                point->t = 0.0f;
+                point->scale = 0.8f;
+                point->rotSpeed = 6.0f;
+                point->start = point->pos;
+                fn_1_A7CC(point->playerNo, &point->end);
             case 7:
-                star->t += 0.02;
-                fn_1_4F84(&star->start, &star->end, star->t, &star->pos);
-                if (star->t < 1.0) {
+                point->t += 0.02;
+                fn_1_4F84(&point->start, &point->end, point->t, &point->pos);
+                if (point->t < 1.0) {
                     break;
                 }
-                star->mode = 0;
-                fn_1_10028(star->playerNo, 1);
-                Hu3DModelAttrSet(star->mdlId, HU3D_ATTR_DISPOFF);
+                point->mode = 0;
+                fn_1_10028(point->playerNo, 1);
+                Hu3DModelAttrSet(point->mdlId, HU3D_ATTR_DISPOFF);
                 break;
             case 8:
-                if (star->timer <= 5) {
-                    star->scale += 0.05;
+                if (point->timer <= 5) {
+                    point->scale += 0.05;
                 }
-                star->pos.y += 15.0;
-                if (--star->timer > 0) {
+                point->pos.y += 15.0;
+                if (--point->timer > 0) {
                     break;
                 }
-                star->mode++;
-                star->timer = 15;
+                point->mode++;
+                point->timer = 15;
             case 9:
-                if (star->timer < 10) {
-                    if ((star->scale -= 0.05) < 1.0) {
-                        star->scale = 1.0f;
+                if (point->timer < 10) {
+                    if ((point->scale -= 0.05) < 1.0) {
+                        point->scale = 1.0f;
                     }
                 }
-                if (--star->timer > 0) {
+                if (--point->timer > 0) {
                     break;
                 }
-                star->mode++;
-                star->scale = 1.0f;
+                point->mode++;
+                point->scale = 1.0f;
                 PSVECAdd(&lbl_1_data_270[1], &lbl_1_data_5D4, &pos);
-                star->timer = fn_1_4FDC(&star->pos, &pos, 0.5448139f, 1600.0f, &star->start);
+                point->timer = fn_1_4FDC(&point->pos, &pos, 0.5448139f, 1600.0f, &point->start);
             case 10:
-                if ((star->rot.y += 3.0) > 180.0) {
-                    star->rot.y = 180.0f;
+                if ((point->rot.y += 3.0) > 180.0) {
+                    point->rot.y = 180.0f;
                 }
-                if ((star->rot.z -= 3.0) < -190.0) {
-                    star->rot.z = -190.0f;
+                if ((point->rot.z -= 3.0) < -190.0) {
+                    point->rot.z = -190.0f;
                 }
-                star->start.y -= 0.5448138888888889;
-                PSVECAdd(&star->pos, &star->start, &star->pos);
-                if (star->timer <= 16) {
+                point->start.y -= 0.5448138888888889;
+                PSVECAdd(&point->pos, &point->start, &point->pos);
+                if (point->timer <= 16) {
                     lbl_1_bss_4B0 = 1;
                 }
-                if (--star->timer > 0) {
+                if (--point->timer > 0) {
                     break;
                 }
-                star->mode = 0;
-                Hu3DModelAttrSet(star->mdlId, HU3D_ATTR_DISPOFF);
+                point->mode = 0;
+                Hu3DModelAttrSet(point->mdlId, HU3D_ATTR_DISPOFF);
                 break;
         }
-        if (star->mode != 0) {
-            star->rot.y += star->rotSpeed;
-            Hu3DModelPosSetV(star->mdlId, &star->pos);
-            Hu3DModelRotSetV(star->mdlId, &star->rot);
-            Hu3DModelScaleSet(star->mdlId, star->scale, star->scale, star->scale);
+        if (point->mode != 0) {
+            point->rot.y += point->rotSpeed;
+            Hu3DModelPosSetV(point->mdlId, &point->pos);
+            Hu3DModelRotSetV(point->mdlId, &point->rot);
+            Hu3DModelScaleSet(point->mdlId, point->scale, point->scale, point->scale);
         }
     }
 }
@@ -344,63 +346,63 @@ void fn_1_AF30(OMOBJ *obj)
 void fn_1_AFE0(OMOBJ *obj)
 {
     M674_WORK *work = obj->data;
-    M674_STAR *star = work->star;
+    M674_POINT *point = work->point;
     s32 i;
     HuVecF pos;
 
-    for (i = 0; i < 4; i++, star++) {
-        switch (star->mode) {
+    for (i = 0; i < 4; i++, point++) {
+        switch (point->mode) {
             case 0:
                 break;
             case 1:
-                star->mode++;
-                star->timer = 10;
-                star->scale = 1.0f;
-                Hu3DModelAttrReset(star->mdlId, HU3D_ATTR_DISPOFF);
+                point->mode++;
+                point->timer = 10;
+                point->scale = 1.0f;
+                Hu3DModelAttrReset(point->mdlId, HU3D_ATTR_DISPOFF);
             case 2:
-                if (star->timer <= 5) {
-                    star->scale += 0.05;
+                if (point->timer <= 5) {
+                    point->scale += 0.05;
                 }
-                star->pos.y += 18.0;
-                if (--star->timer > 0) {
+                point->pos.y += 18.0;
+                if (--point->timer > 0) {
                     break;
                 }
-                star->mode++;
-                star->timer = 15;
+                point->mode++;
+                point->timer = 15;
             case 3:
-                if (star->timer < 10) {
-                    if ((star->scale -= 0.05) < 1.0) {
-                        star->scale = 1.0f;
+                if (point->timer < 10) {
+                    if ((point->scale -= 0.05) < 1.0) {
+                        point->scale = 1.0f;
                     }
                 }
-                if (--star->timer > 0) {
+                if (--point->timer > 0) {
                     break;
                 }
-                star->mode++;
-                star->t = 0.0f;
-                star->timer = 5;
-                Hu3DModelAttrSet(star->mdlId, HU3D_ATTR_DISPOFF);
+                point->mode++;
+                point->t = 0.0f;
+                point->timer = 5;
+                Hu3DModelAttrSet(point->mdlId, HU3D_ATTR_DISPOFF);
             case 4:
-                if ((star->t -= 1.0) >= 0.0) {
+                if ((point->t -= 1.0) >= 0.0) {
                     break;
                 }
-                star->t = 9.0f;
-                pos = star->pos;
+                point->t = 9.0f;
+                pos = point->pos;
                 pos.y += 30.0;
-                fn_1_DB50(2, star->playerNo, &pos);
-                if (--star->timer <= 0) {
-                    star->mode = 0;
+                fn_1_DB50(2, point->playerNo, &pos);
+                if (--point->timer <= 0) {
+                    point->mode = 0;
                 }
                 break;
         }
-        if (star->mode != 0) {
-            Hu3DModelPosSetV(star->mdlId, &star->pos);
-            Hu3DModelScaleSet(star->mdlId, star->scale, star->scale, star->scale);
+        if (point->mode != 0) {
+            Hu3DModelPosSetV(point->mdlId, &point->pos);
+            Hu3DModelScaleSet(point->mdlId, point->scale, point->scale, point->scale);
         }
     }
 }
 
-/* What each balloon holds: 9 one star, 1 a coin (15 of them), 5 a bag (4), 0 nothing. */
+/* What each target object releases when hit (fn_1_B6A4): 9 the first one, 1 one point (15), 5 five points (4), 0 nothing. */
 void fn_1_B27C(void)
 {
     s32 no = 0;
@@ -691,7 +693,7 @@ s32 fn_1_C2E8(M674_OBJ *base)
             base->mode++;
             base->time = 0;
             base->moveMode = 0;
-            base->target = work->startPos;
+            base->target = work->pointtPos;
         case 3:
             if (!fn_1_D5DC(base, 1.0896277f, 700.0f, 18)) {
                 break;
@@ -771,7 +773,7 @@ s32 fn_1_C61C(M674_OBJ *base)
                 break;
             }
             base->mode = 4;
-            base->pos = work->startPos;
+            base->pos = work->pointtPos;
             base->vel.x = 0.0f;
             base->vel.y = 0.0f;
             base->vel.z = 0.0f;
@@ -1119,12 +1121,12 @@ s32 fn_1_DB40(void)
     return lbl_1_bss_4AC;
 }
 
-/* Lets a star out of a balloon: 0 one star, 1 a bag, 2 a star of the bag, 3 the big star. */
+/* Starts a released model: 0 one point, 1 the emitter of five points, 2 one of those points, 3 the one thrown to lbl_1_data_270[1]. */
 void fn_1_DB50(s32 type, s32 playerNo, HuVecF *pos)
 {
     OMOBJ *obj;
     M674_WORK *work;
-    M674_STAR *star;
+    M674_POINT *point;
     s32 i;
     s32 num;
 
@@ -1136,28 +1138,28 @@ void fn_1_DB50(s32 type, s32 playerNo, HuVecF *pos)
         num = 4;
     }
     work = obj->data;
-    star = work->star;
-    for (i = 0; i < num; i++, star++) {
-        if (star->mode == 0) {
+    point = work->point;
+    for (i = 0; i < num; i++, point++) {
+        if (point->mode == 0) {
             switch (type) {
                 case 2:
-                    star->mode = 2;
+                    point->mode = 2;
                     break;
                 case 3:
-                    star->mode = 3;
+                    point->mode = 3;
                     break;
                 default:
-                    star->mode = 1;
+                    point->mode = 1;
                     break;
             }
-            star->playerNo = playerNo;
-            star->pos = *pos;
+            point->playerNo = playerNo;
+            point->pos = *pos;
             break;
         }
     }
 }
 
-/* The nearest balloon left within range degrees of rotY and dist; NULL if none. */
+/* The nearest target object left within range degrees of rotY and dist; NULL if none. */
 M674_OBJ *fn_1_DC2C(HuVecF *pos, float rotY, float range, float dist)
 {
     M674_OBJ *base;
@@ -1209,7 +1211,7 @@ M674_OBJ *fn_1_DC2C(HuVecF *pos, float rotY, float range, float dist)
     return ret;
 }
 
-/* The number of balloons left. */
+/* The number of target objects left. */
 s32 fn_1_DF88(void)
 {
     s32 i;
@@ -1239,7 +1241,7 @@ s32 fn_1_DF88(void)
 HuVecF lbl_1_data_668 = { 0.0f, 0.0f, 0.0f };
 float lbl_1_data_674 = 280.0f;
 
-/* The number of balloons left outside the centre. */
+/* The number of target objects left at least lbl_1_data_674 from the centre. */
 s32 fn_1_E014(void)
 {
     s32 i;
@@ -1447,6 +1449,14 @@ void fn_1_E56C(HU3D_MODEL *model, Mtx *mtx)
     }
 }
 
+/* unused: the code below repeats the values */
+static const struct {
+    HuVecF pos;
+    GXTexFmt fmt;
+    u16 w;
+    u16 h;
+    float size;
+} waterParam = { { 0.0f, 0.0f, 0.0f }, GX_TF_RGB565, 320, 240, 600.0f };
 static const u8 discColor[2 * 2] ATTRIBUTE_ALIGN(32) = { 0x02, 0xF9, 0x0D, 0x20 };
 static const GXColor waterColor = { 0x10, 0x10, 0x10, 0x16 };
 /* unused */
@@ -1798,7 +1808,7 @@ void fn_1_FB10(OMOBJ *obj)
 void fn_1_FB38(OMOBJ *obj)
 {
     M674_SCOREWORK *work = obj->data;
-    ANIMDATA *animStar;
+    ANIMDATA *animIcon;
     ANIMDATA *animNum;
     s32 i;
     M674_SCOREENTRY *entry;
@@ -1807,7 +1817,7 @@ void fn_1_FB38(OMOBJ *obj)
     s32 j;
     MGSCORE *score;
 
-    animStar = HuSprAnimRead(HuDataSelHeapReadNum(fn_1_E18(13), HU_MEMNUM_OVL, HEAP_MODEL));
+    animIcon = HuSprAnimRead(HuDataSelHeapReadNum(fn_1_E18(13), HU_MEMNUM_OVL, HEAP_MODEL));
     animNum = HuSprAnimRead(HuDataSelHeapReadNum(DATANUM(DATA_mgconst, 0x30), HU_MEMNUM_OVL, HEAP_MODEL));
     for (i = 0; i < 4; i++) {
         entry = &work->entry[i];
@@ -1825,7 +1835,7 @@ void fn_1_FB38(OMOBJ *obj)
         entry->scale = 1.0f;
         grpId = HuSprGrpCreate(2);
         entry->grpId = grpId;
-        HuSprGrpMemberSet(grpId, 0, HuSprCreate(animStar, 50, 0));
+        HuSprGrpMemberSet(grpId, 0, HuSprCreate(animIcon, 50, 0));
         HuSprPosSet(grpId, 0, -9.0f, 0.0f);
         HuSprGrpMemberSet(grpId, 1, HuSprCreate(animNum, 50, 0));
         HuSprPosSet(grpId, 1, 6.0f, 0.0f);
@@ -2338,6 +2348,8 @@ void *fn_1_11444(u32 type, s32 index)
     }
     return NULL;
 }
+
+/* @@END@@ */
 
 /* @@STUBS@@ part 1 functions called here, for scoring only */
 s32 fn_1_E18(s32 fileNo)

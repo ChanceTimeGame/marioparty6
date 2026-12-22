@@ -163,8 +163,8 @@ typedef struct M674ObjDef_s {
     OMOBJ_FUNC func; /* 0x28 */
 } M674_OBJDEF;
 
-/* A star flying to a score box (size 0x4C) */
-typedef struct M674Star_s {
+/* A released model flying to its player's score box (size 0x4C) */
+typedef struct M674Point_s {
     s32 mode; /* 0x00 */
     float t; /* 0x04 */
     float rotSpeed; /* 0x08 */
@@ -176,7 +176,7 @@ typedef struct M674Star_s {
     HuVecF rot; /* 0x28 */
     HuVecF start; /* 0x34: the velocity in modes 10 on */
     HuVecF end; /* 0x40 */
-} M674_STAR;
+} M674_POINT;
 
 /* An object's work (fn_1_8BE4) (size 0x2A8) */
 typedef struct M674Work_s {
@@ -193,7 +193,7 @@ typedef struct M674Work_s {
     u8 unk1FC[0xC]; /* 0x1FC */
     HuVecF angle; /* 0x208 */
     u8 unk214[0x8C]; /* 0x214 */
-    M674_STAR *star; /* 0x2A0 */
+    M674_POINT *point; /* 0x2A0 */
     s32 mdlId; /* 0x2A4 */
 } M674_WORK;
 
