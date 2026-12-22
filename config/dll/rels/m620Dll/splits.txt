@@ -31,10 +31,21 @@ REL/m620Dll/object.c:
 	.bss        start:0x00000338 end:0x00000650
 
 REL/m620Dll/effect.c:
-	.text       start:0x0000B7D4 end:0x000101A8
-	.rodata     start:0x00000390 end:0x00000578
-	.data       start:0x000006D0 end:0x00000710
-	.bss        start:0x00000650 end:0x00000664
+	.text       start:0x0000B7D4 end:0x0000ECB4
+	.rodata     start:0x00000390 end:0x00000530
+	.data       start:0x000006D0 end:0x000006E0
+	.bss        start:0x00000650 end:0x00000658
+
+REL/m620Dll/score.c:
+	.text       start:0x0000ECB4 end:0x0000F0F4
+	.rodata     start:0x00000530 end:0x00000540
+	.data       start:0x000006E0 end:0x00000710
+	.bss        start:0x00000658 end:0x00000660
+
+REL/m620Dll/hit.c:
+	.text       start:0x0000F0F4 end:0x000101A8
+	.rodata     start:0x00000540 end:0x00000578
+	.bss        start:0x00000660 end:0x00000664
 
 REL/runtime.c:
 	.text       start:0x000101A8 end:0x00010BEC
