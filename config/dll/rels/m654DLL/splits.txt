@@ -27,23 +27,32 @@ REL/m654DLL/tu_1C44.cpp:
 	.ctors      start:0x00000010 end:0x00000014
 
 REL/m654DLL/tu_3274.cpp:
-	.text       start:0x00003274 end:0x000060CC
+	.text       start:0x00003274 end:0x00006290
 	.ctors      start:0x00000014 end:0x00000018
 
-REL/m654DLL/tu_60CC.cpp:
-	.text       start:0x000060CC end:0x000080E0
+REL/m654DLL/score.cpp:
+	.text       start:0x00006290 end:0x000080E0
 	.ctors      start:0x00000018 end:0x0000001C
+	.rodata     start:0x000002D8 end:0x00000350
+	.data       start:0x000003F8 end:0x00000490
+	.bss        start:0x00000098 end:0x000000A8
 
-REL/m654DLL/tu_80E0.cpp:
+REL/m654DLL/icon.cpp:
 	.text       start:0x000080E0 end:0x000085D8
 	.ctors      start:0x0000001C end:0x00000020
+	.rodata     start:0x00000350 end:0x000003B8
+	.bss        start:0x000000A8 end:0x000000C0
 
-REL/m654DLL/tu_85D8.cpp:
-	.text       start:0x000085D8 end:0x000099E4
+REL/m654DLL/switch_panel.cpp:
+	.text       start:0x000085D8 end:0x00009B98
 	.ctors      start:0x00000020 end:0x00000024
+	.rodata     start:0x000003B8 end:0x00000528
+	.data       start:0x00000490 end:0x000006A0
+	.bss        start:0x000000C0 end:0x000000E0
 
-REL/m654DLL/tu_99E4.cpp:
-	.text       start:0x000099E4 end:0x00009C5C
+REL/m654DLL/player_table_1vs1.cpp:
+	.text       start:0x00009B98 end:0x00009C5C
+	.data       start:0x000006A0 end:0x000006D0
 
 REL/m654DLL/sound3d.cpp:
 	.text       start:0x00009C5C end:0x0000C038
