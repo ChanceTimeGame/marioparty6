@@ -51,7 +51,7 @@ static const unsigned int s_itemData[15] = {
     0x6B0012, 0x6B0015, 0x6B0014, 0x6B0015, 0x6B0015, 0x6B0015, 0x6B0015,
 };
 
-CPlayer::CPlayer(int no)
+CPlayer::CPlayer(int no, int type, bool day)
     : m_finishF(false),
       m_model(GwPlayerConf[no].charNo, 2),
       m_itemModel(s_itemData[no]),
@@ -405,7 +405,7 @@ void CPlayer::procHit()
             setProc(&CPlayer::procFinish);
         } else {
             initCom();
-            m_buttonObj->next();
+            m_buttonObj->setNext();
             setProc(&CPlayer::procPlay);
         }
     }

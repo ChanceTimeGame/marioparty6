@@ -458,6 +458,9 @@ public:
 	__vector_pod(const __vector_pod& x) : base(x.alloc())
 		{__init(x.begin(), x.end(), typename iterator_traits<typename base::const_iterator>::iterator_category());}
 
+	// unchecked: m648 camera_ut0's vector<Vec>
+	reference operator[](size_type n) { return data_.first()[n]; }
+	const_reference operator[](size_type n) const { return data_.first()[n]; }
 	reference at(size_type n);
 	void reserve(size_type n);
 	void insert(iterator position, size_type n, const value_type& x);
@@ -726,6 +729,11 @@ public:                                                                         
                                                                                                       \
     __vector_pod() {}                                                                                 \
     __vector_pod(size_type n, const value_type& x) { __init(n, x); }                                  \
+                                                                                                      \
+    /* a call to the out-of-line, range-checked at(): m501 player, m648 kuribo; the extra move after  \
+       the call is operator[]'s return. m532 man_referee B7A8: the same for a const member. */        \
+    typename base::reference operator[](size_type n) { return at(n); }                                \
+    typename base::const_reference operator[](size_type n) const { return at(n); }                    \
 };
 
 _MSL_VECTOR_POD(bool)
@@ -772,9 +780,7 @@ public:
 		return *this;
 	}
 
-	// unchecked (m648 camera_ut0's vector<Vec>); a call to the out-of-line, range-checked at() is written at().
-	reference operator[](size_type n) { return this->data_.first()[n]; }
-	const_reference operator[](size_type n) const { return this->data_.first()[n]; }
+	// operator[]: __vector_pod
 	// push_back always goes through insert (no in-place fast path in retail).
 	void push_back(const value_type& x) { insert(end(), 1, x); }
 	// m648 event (priority_queue)

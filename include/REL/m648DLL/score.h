@@ -20,6 +20,7 @@ public:
     void stop();
     bool isDone();
     int getValue();
+    void setRecord(int record) { MgTimerRecordSet(m_timer, record); }
     virtual void on_new_mode(int mode);
 
     MGTIMER *m_timer; /* 0x10 */
