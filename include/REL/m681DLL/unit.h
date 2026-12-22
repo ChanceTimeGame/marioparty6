@@ -1,0 +1,40 @@
+/* unit.h -- times in frames and the gravity. */
+#ifndef M681DLL_UNIT_H
+#define M681DLL_UNIT_H
+
+/* minigame.h defines SecToFrame too: a file that needs both includes minigame.h first */
+#ifndef M648DLL_MINIGAME_H
+template <class T>
+T SecToFrame(T sec)
+{
+    return 60 * sec;
+}
+#endif
+
+template <class T>
+T MinToFrame(T min)
+{
+    return SecToFrame(60 * min);
+}
+
+/* a speed or an acceleration given in seconds, for one frame */
+inline float PerFrame2(float a)
+{
+    return a / (60.0f * 60.0f);
+}
+
+/* one step of a counter of frames; true when it reaches 0 */
+inline bool CountDown(int &count)
+{
+    bool end = false;
+    if (count > 0 && --count == 0) {
+        end = true;
+    }
+    return end;
+}
+
+/* every file that includes this header has its own copy; nothing reads them */
+static int s_hour = MinToFrame(60);
+static float s_gravity = PerFrame2(980.665f);
+
+#endif
