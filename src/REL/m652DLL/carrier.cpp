@@ -39,7 +39,7 @@ void CCarrier::on_update()
 
 void CCarrier::on_event(const CEvent *event)
 {
-    if (event->type == 0 && !m_player->m_goalF) {
+    if (event->type == 0 && !m_player->m_finishF) {
         const Vec &pos = m_player->m_pos;
         float z = s_goal[1].z + MeterToCm(3.0f); /* not used */
         m_pos = m_start = pos;

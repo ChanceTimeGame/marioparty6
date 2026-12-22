@@ -850,6 +850,9 @@ public:                                                                         
     typedef type&                               reference;                                            \
     typedef type const&                         const_reference;                                      \
                                                                                                       \
+    __vector_pod() {}                                                                                 \
+    __vector_pod(size_type n, const value_type& x) { __init_fill(n, x); }                             \
+                                                                                                      \
     iterator begin() { return (iterator)base::begin(); }                                              \
     iterator end() { return (iterator)base::end(); }                                                  \
     const_iterator begin() const { return (const_iterator)base::begin(); }                            \
@@ -887,6 +890,7 @@ class vector<type, Allocator>                                                   
 {                                                                                                     \
 public:                                                                                               \
     vector() {}                                                                                       \
+    explicit vector(unsigned long n, type const& x) : __vector_pod<type, Allocator>(n, x) {}          \
     /* vector(n, x) with two ints takes the iterators' constructor, which finds that they are none    \
        (m652 camera_obj: the tag is a byte of .bss) */                                                \
     template <class InputIterator>                                                                    \
