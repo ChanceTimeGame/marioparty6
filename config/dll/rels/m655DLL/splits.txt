@@ -30,21 +30,33 @@ REL/m655DLL/tu_64DC.cpp:
 	.text       start:0x000064DC end:0x000065BC
 	.ctors      start:0x00000014 end:0x00000018
 
-REL/m655DLL/tu_65BC.cpp:
-	.text       start:0x000065BC end:0x00007448
+REL/m655DLL/camera_obj.cpp:
+	.text       start:0x000065BC end:0x00007458
 	.ctors      start:0x00000018 end:0x0000001C
+	.rodata     start:0x00000340 end:0x00000420
+	.data       start:0x00000378 end:0x00000430
+	.bss        start:0x00000088 end:0x00000098
 
-REL/m655DLL/tu_7448.cpp:
-	.text       start:0x00007448 end:0x00007798
+REL/m655DLL/man_map.cpp:
+	.text       start:0x00007458 end:0x00007798
 	.ctors      start:0x0000001C end:0x00000020
+	.rodata     start:0x00000420 end:0x00000458
+	.data       start:0x00000430 end:0x00000458
+	.bss        start:0x00000098 end:0x000000A0
 
-REL/m655DLL/tu_7798.cpp:
-	.text       start:0x00007798 end:0x0000AB88
+REL/m655DLL/player.cpp:
+	.text       start:0x00007798 end:0x0000ACC8
 	.ctors      start:0x00000020 end:0x00000024
+	.rodata     start:0x00000458 end:0x000005A8
+	.data       start:0x00000458 end:0x00000650
+	.bss        start:0x000000A0 end:0x000000E0
 
-REL/m655DLL/tu_AB88.cpp:
-	.text       start:0x0000AB88 end:0x0000D954
+REL/m655DLL/rope.cpp:
+	.text       start:0x0000ACC8 end:0x0000D954
 	.ctors      start:0x00000024 end:0x00000028
+	.rodata     start:0x000005A8 end:0x000006A0
+	.data       start:0x00000650 end:0x00000708
+	.bss        start:0x000000E0 end:0x000000F8
 
 REL/m655DLL/player_table_1vs1.cpp:
 	.text       start:0x0000D954 end:0x0000DA18
