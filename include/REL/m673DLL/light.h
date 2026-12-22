@@ -16,7 +16,7 @@ public:
     void setShow(bool showF);
     void setSize(float size) { m_size = size; }
     void setLevel(float level) { m_level = level; }
-    void setColor(GXColor color) { m_color = color; }
+    void setColor(const GXColor &color) { m_color = color; }
 
 private:
     const Vec *m_pos;     /* 0x14 the owner's */
