@@ -1,7 +1,7 @@
 /* text 0xD544-0xE378, .rodata 0x1F0-0x228, .data 0x848-0x898, .bss 0x128-0x130: ObjectSetup and the main process */
 #define _MATH_H
 #include "humath.h"
-#include "REL/mgmtournamentdll/player.h"
+#include "REL/mgmtournamentdll/mgmtournament.h"
 #include "game/audio.h"
 #include "game/flag.h"
 #include "game/gamework.h"
@@ -22,11 +22,11 @@ extern const VoidFunc _dtors[];
 OMOBJMAN *lbl_1_bss_12C;
 s16 lbl_1_bss_128;
 
-int lbl_1_data_848 = -1;
-int lbl_1_data_84C = -1;
-int lbl_1_data_850 = -1;
-int lbl_1_data_854 = -1;
-int lbl_1_data_858 = -1;
+s32 lbl_1_data_848 = -1;
+s32 lbl_1_data_84C = -1;
+s32 lbl_1_data_850 = -1;
+s32 lbl_1_data_854 = -1;
+s32 lbl_1_data_858 = -1;
 
 void ObjectSetup(void)
 {

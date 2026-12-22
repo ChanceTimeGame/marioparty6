@@ -1,7 +1,7 @@
 /* text 0xE378-0xE590, .rodata 0x228-0x250: vector helpers */
 #define _MATH_H
 #include "humath.h"
-#include "REL/mgmtournamentdll/player.h"
+#include "REL/mgmtournamentdll/mgmtournament.h"
 
 /* frandmod is called unprototyped (signed conversions) */
 int frandmod();
