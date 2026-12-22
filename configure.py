@@ -1585,12 +1585,12 @@ config.libs = [
     Rel(
         "m654DLL",
         objects={
-            Object(NonMatching, "REL/m654DLL/tu_0000.cpp"),
-            Object(NonMatching, "REL/m654DLL/tu_0B80.cpp"),
-            Object(NonMatching, "REL/m654DLL/tu_11F4.cpp"),
-            Object(NonMatching, "REL/m654DLL/tu_12F0.cpp"),
-            Object(NonMatching, "REL/m654DLL/tu_1C44.cpp"),
-            Object(NonMatching, "REL/m654DLL/tu_3274.cpp"),
+            Object(NonMatching, "REL/m654DLL/input.cpp"),
+            Object(Matching, "REL/m654DLL/gamemaster.cpp"),
+            Object(Matching, "REL/m654DLL/objectsetup.cpp"),
+            Object(Matching, "REL/m654DLL/camera_obj.cpp"),
+            Object(NonMatching, "REL/m654DLL/man_map.cpp"),
+            Object(NonMatching, "REL/m654DLL/player.cpp"),
             Object(NonMatching, "REL/m654DLL/tu_60CC.cpp"),
             Object(NonMatching, "REL/m654DLL/tu_80E0.cpp"),
             Object(NonMatching, "REL/m654DLL/tu_85D8.cpp"),
