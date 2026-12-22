@@ -80,6 +80,13 @@ inline float Length(const Vec &v)
     return PSVECMag(&v);
 }
 
+/* out is the way from b to a; returns its length */
+inline float Distance(const Vec &a, const Vec &b, Vec &out)
+{
+    PSVECSubtract(&a, &b, &out);
+    return Length(out);
+}
+
 inline float Dot(const Vec &a, const Vec &b)
 {
     return PSVECDotProduct(&a, &b);

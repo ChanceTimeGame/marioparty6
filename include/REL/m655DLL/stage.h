@@ -9,7 +9,14 @@
 
 namespace m655 {
 
-class CStage : public CSingleton<CStage>, public CEventListener {
+class CPlaceList {
+public:
+    const int &getPlace() const { return m_place[0]; }
+
+    std::vector<int> m_place; /* 0x00 */
+};
+
+class CStage : public CSingleton<CStage>, public CPlaceList, public CEventListener {
 public:
     CStage();
     virtual ~CStage();
@@ -17,7 +24,6 @@ public:
     void setPosX(float x);
     const CCtrlPoint &getPoint();
 
-    std::vector<int> m_place; /* 0x00 */
     CModel m_model;           /* 0x14 */
     CCtrlPoint m_point;       /* 0x18 */
 };

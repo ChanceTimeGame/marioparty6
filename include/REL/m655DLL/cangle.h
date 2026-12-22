@@ -29,10 +29,10 @@ public:
     CAngle(T a, T b, T v);
     T diff(T a, T b); /* the shortest signed difference b - a */
     void set(T v);
+    void add(T v);
     T diff(T v);         /* the shortest signed difference v - m_value */
     T approach(T v, double rate); /* moves m_value toward v by rate times the difference */
     T wrap(T v);
-    void add(T v);
     T get();
 
     T m_min;   /* 0x0 */
