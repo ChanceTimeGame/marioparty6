@@ -11,20 +11,59 @@ REL/m673DLL/tu_0000.cpp:
 	.ctors      start:0x00000000 end:0x00000004
 
 REL/m673DLL/tu_09B4.cpp:
-	.text       start:0x000009B4 end:0x000075E0
+	.text       start:0x000009B4 end:0x000075F0
 	.ctors      start:0x00000004 end:0x00000008
 
-REL/m673DLL/tu_75E0.cpp:
-	.text       start:0x000075E0 end:0x0000C09C
+REL/m673DLL/board.cpp:
+	.text       start:0x000075F0 end:0x000084D4
+	.rodata     start:0x00000320 end:0x00000328
+	.data       start:0x00000260 end:0x000002C0
+
+REL/m673DLL/marker.cpp:
+	.text       start:0x000084D4 end:0x00008B80
+	.rodata     start:0x00000328 end:0x00000348
+	.data       start:0x000002C0 end:0x000002D0
+
+REL/m673DLL/boss.cpp:
+	.text       start:0x00008B80 end:0x0000B850
+	.rodata     start:0x00000348 end:0x000004F8
+	.data       start:0x000002D0 end:0x000004C0
+	.bss        start:0x00000058 end:0x00000088
+
+REL/m673DLL/light.cpp:
+	.text       start:0x0000B850 end:0x0000BFC4
+	.rodata     start:0x000004F8 end:0x00000518
+	.data       start:0x000004C0 end:0x000004F0
+
+REL/m673DLL/objectsetup.cpp:
+	.text       start:0x0000BFC4 end:0x0000C09C
 	.ctors      start:0x00000008 end:0x0000000C
+	.rodata     start:0x00000518 end:0x00000530
+	.bss        start:0x00000088 end:0x00000094
 
-REL/m673DLL/tu_C09C.cpp:
-	.text       start:0x0000C09C end:0x000113E0
+REL/m673DLL/camera_obj.cpp:
+	.text       start:0x0000C09C end:0x0000C9B8
+	.rodata     start:0x00000530 end:0x00000590
+	.data       start:0x000004F0 end:0x00000540
+
+REL/m673DLL/dark.cpp:
+	.text       start:0x0000C9B8 end:0x0000EE2C
+	.rodata     start:0x00000590 end:0x000005F8
+	.data       start:0x00000540 end:0x00000778
+
+REL/m673DLL/player.cpp:
+	.text       start:0x0000EE2C end:0x000113E0
 	.ctors      start:0x0000000C end:0x00000010
+	.rodata     start:0x000005F8 end:0x000006F8
+	.data       start:0x00000778 end:0x000008D8
+	.bss        start:0x00000098 end:0x000000A4
 
-REL/m673DLL/tu_113E0.cpp:
+REL/m673DLL/effect.cpp:
 	.text       start:0x000113E0 end:0x0001189C
 	.ctors      start:0x00000010 end:0x00000014
+	.rodata     start:0x000006F8 end:0x00000738
+	.data       start:0x000008D8 end:0x000008F0
+	.bss        start:0x000000A8 end:0x000000AC
 
 REL/m673DLL/sound3d.cpp:
 	.text       start:0x0001189C end:0x00013C78
