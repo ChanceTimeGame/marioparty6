@@ -18,6 +18,11 @@ void CCamera::rotateCamera(float a, float b)
     VECSubtract(&m_pos, &z, &m_target);
 }
 
+static inline float Square(const float &x)
+{
+    return x * x;
+}
+
 /* turns the camera about its own x axis until its pitch is deg degrees */
 void CCamera::setPitch(float deg)
 {
@@ -26,7 +31,7 @@ void CCamera::setPitch(float deg)
 
     getLookAtVec(&x, &y, &z);
     deg = MTXDegToRad(deg);
-    deg -= atan2(-z.y, sqrt(z.x * z.x + z.z * z.z));
+    deg -= atan2(-z.y, sqrt(Square(z.x) + Square(z.z)));
     MTXRotAxisRad(m, &x, deg);
     MTXMultVecSR(m, &z, &z);
     MTXMultVecSR(m, &y, &m_up);

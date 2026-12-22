@@ -93,8 +93,8 @@ static CLinkNode *MergeList(CLinkCompareFunc cmp, CLinkNode *a, CLinkNode *b);
 /* sorts a NULL-terminated m_next chain (m_prev is not maintained); returns the new head */
 static CLinkNode *MergeSort(CLinkCompareFunc cmp, CLinkNode *head)
 {
-    CLinkNode *b;
     CLinkNode *a;
+    CLinkNode *b;
 
     if (head == NULL) {
         return NULL;
@@ -104,6 +104,7 @@ static CLinkNode *MergeSort(CLinkCompareFunc cmp, CLinkNode *head)
     }
     a = head;
     b = SplitList(a);
+    (void)a; /* fakematch: a needs one more use to be allocated before head */
     a = MergeSort(cmp, a);
     b = MergeSort(cmp, b);
     return MergeList(cmp, a, b);

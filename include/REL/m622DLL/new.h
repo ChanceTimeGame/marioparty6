@@ -20,6 +20,10 @@ public:
         int size;        /* 0x0C */
         u32 pad[4];      /* 0x10 */
     };
+    union BlockPtr {
+        Block *ptr;
+        u32 addr;
+    };
 
     void *split(Block *block, int size);
     static CFreeList *create(void *buf, int size);

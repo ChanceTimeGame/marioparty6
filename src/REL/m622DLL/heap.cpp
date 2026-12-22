@@ -10,39 +10,36 @@ extern const int g_heapsize;
 CFreeList *g_memman;
 
 /* the word a new heap is filled with */
-static int s_fill = 0;
+static int s_fill[1] = { 0 };
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-static int *allocHeap(int size)
+template <class T>
+inline void fill(T *first, T *last, const T &value)
 {
-    int *buf = (int *)HuMemDirectMallocNum(HEAP_MODEL, size, HU_MEMNUM_OVL);
-    assert(buf != NULL);
-    int *p = buf;
-    while (p != buf + size / 4) {
-        *p++ = s_fill;
+    for (; first != last; ++first) {
+        *first = value;
     }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void *allocHeap(int size)
+{
+    void *buf = HuMemDirectMallocNum(HEAP_MODEL, size, HU_MEMNUM_OVL);
+    assert(buf != NULL);
+    fill((int *)buf, (int *)buf + size / 4, s_fill[0]);
     return buf;
 }
 
@@ -50,6 +47,7 @@ void createHeap()
 {
     if (!g_memman) {
         int size = g_heapsize;
-        g_memman = CFreeList::create(allocHeap(size), size);
+        void *buf = allocHeap(size);
+        g_memman = CFreeList::create(buf, size);
     }
 }
