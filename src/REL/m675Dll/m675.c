@@ -121,9 +121,9 @@ void fn_1_7B58(OMOBJ *obj, s32 motNo)
 {
     M675_WORK *work = obj->data;
     M675_OBJ *base = &work->obj;
-    s32 modelId;
-    s32 motId;
     M675_MOTDEF *mot;
+    s32 motId;
+    s32 modelId;
 
     if (base->motNo != motNo && motNo < 9) {
         motId = obj->mtnId[motNo];
@@ -186,15 +186,17 @@ void fn_1_8394(s32 frame, HuVecF *pos, HuVecF *rot)
 {
     OMOBJ *obj = lbl_1_bss_330;
     M675_WORK *work = obj->data;
-    M675_PATHPOS *path = work->path;
+    HuVecF *path = work->data;
     s32 modelId = obj->mdlId[0];
-    s32 no = (s32)Hu3DMotionTimeGet(modelId) + frame;
+    s32 no = Hu3DMotionTimeGet(modelId);
 
+    no += frame;
     if (no >= work->unk1DC) {
         no -= work->unk1DC - 1;
     }
     if (no < 0) {
-        no = work->unk1DC + no - 1;
+        no = work->unk1DC + no;
+        no--;
     }
     if (no >= work->unk1DC) {
         no = work->unk1DC - 1;
@@ -206,10 +208,10 @@ void fn_1_8394(s32 frame, HuVecF *pos, HuVecF *rot)
         no = 0;
     }
     if (pos != NULL) {
-        *pos = path[no].pos;
+        *pos = path[no * 2];
     }
     if (rot != NULL) {
-        *rot = path[no].rot;
+        *rot = path[no * 2 + 1];
     }
 }
 
@@ -1368,11 +1370,11 @@ void fn_1_D704(OMOBJ *obj)
 void fn_1_D708(OMOBJ *obj)
 {
     M675_DRAWWORK *work = obj->data;
-    ANIMDATA *anim;
+    HU3D_PARTICLE_DATA *data;
     s16 modelId;
     HU3D_PARTICLE *particle;
-    HU3D_PARTICLE_DATA *data;
     s32 i;
+    ANIMDATA *anim;
 
     work->color = lbl_1_data_858[0];
     anim = HuSprAnimRead(HuDataSelHeapReadNum(fn_1_A38(17), HU_MEMNUM_OVL, HEAP_MODEL));
@@ -1449,7 +1451,7 @@ void fn_1_DAC4(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx)
         switch (data->time) {
             case 0:
                 data->time++;
-                data->scale = 10.0 + 10.0 * ((1.0 / 65536.0) * (float)(u16)frand());
+                data->scale = 10.0 + 10.0 * ((1.0 / 65536.0) * (float)(s32)(u16)frand());
                 data->zRot = 0.0f;
                 data->color.a = 180;
             case 1:
@@ -1505,6 +1507,8 @@ void fn_1_DE14(HU3D_MODEL *model, Mtx *mtx)
     s32 j;
     float x;
     float z;
+    float endX;
+    float endZ;
 
     GXSetCullMode(GX_CULL_NONE);
     GXSetZMode(GX_TRUE, GX_LESS, GX_FALSE);
@@ -1536,9 +1540,9 @@ void fn_1_DE14(HU3D_MODEL *model, Mtx *mtx)
                 GXPosition3f32(x, 0.0f, z);
                 GXColor1u32(0x18);
             }
-            z = cosTbl[0] * radius;
-            x = sinTbl[0] * radius;
-            GXPosition3f32(x, 0.0f, z);
+            endZ = cosTbl[0] * radius;
+            endX = sinTbl[0] * radius;
+            GXPosition3f32(endX, 0.0f, endZ);
             GXColor1u32(0x30);
             GXEnd();
         }
@@ -1562,13 +1566,13 @@ void fn_1_E0F0(HuVecF *pos)
             x = 50.0 * ((1.0 / 32768.0) * (float)((u16)frand() - 0x8000));
             z = 50.0 * ((1.0 / 32768.0) * (float)((u16)frand() - 0x8000));
             data->pos.x = pos->x + x;
-            data->pos.y = pos->y + 20.0 * ((1.0 / 65536.0) * (float)(u16)frand());
+            data->pos.y = pos->y + 20.0 * ((1.0 / 65536.0) * (float)(s32)(u16)frand());
             data->pos.z = pos->z + z;
             data->accel.x = 0.05 * x;
-            data->accel.y = 3.0 + 0.2 * ((1.0 / 65536.0) * (float)(u16)frand());
+            data->accel.y = 3.0 + 0.2 * ((1.0 / 65536.0) * (float)(s32)(u16)frand());
             data->accel.z = 0.05 * z;
-            data->scale = 20.0 + 10.0 * ((1.0 / 65536.0) * (float)(u16)frand());
-            data->zRot = 360.0 * ((1.0 / 65536.0) * (float)(u16)frand());
+            data->scale = 20.0 + 10.0 * ((1.0 / 65536.0) * (float)(s32)(u16)frand());
+            data->zRot = 360.0 * ((1.0 / 65536.0) * (float)(s32)(u16)frand());
             data->color = work->color;
             break;
         }
@@ -1596,21 +1600,21 @@ void fn_1_E434(HuVecF *pos, HuVecF *vel)
 void fn_1_E4F8(HuVecF *pos, float radius, s32 num)
 {
     s32 i;
-    float angle;
     float x;
     float z;
+    float angle;
     HuVecF effPos;
     HuVecF effVel;
 
     for (i = 0; i < num; i++) {
-        angle = 360.0 * ((1.0 / 65536.0) * (float)(u16)frand());
+        angle = 360.0 * ((1.0 / 65536.0) * (float)(s32)(u16)frand());
         x = sin(M_PI * angle / 180.0);
         z = cos(M_PI * angle / 180.0);
         effPos.x = pos->x + x * radius + 10.0 * ((1.0 / 32768.0) * (float)((u16)frand() - 0x8000));
-        effPos.y = 3.0 + (pos->y + 3.0 * ((1.0 / 65536.0) * (float)(u16)frand()));
+        effPos.y = 3.0 + (pos->y + 3.0 * ((1.0 / 65536.0) * (float)(s32)(u16)frand()));
         effPos.z = pos->z + z * radius + 10.0 * ((1.0 / 32768.0) * (float)((u16)frand() - 0x8000));
         effVel.x = 2.0 * x + (1.0 / 32768.0) * (float)((u16)frand() - 0x8000);
-        effVel.y = 0.3 + 0.3 * ((1.0 / 65536.0) * (float)(u16)frand());
+        effVel.y = 0.3 + 0.3 * ((1.0 / 65536.0) * (float)(s32)(u16)frand());
         effVel.z = 2.0 * z + (1.0 / 32768.0) * (float)((u16)frand() - 0x8000);
         fn_1_E434(&effPos, &effVel);
     }
@@ -1678,9 +1682,9 @@ void fn_1_EA98(OMOBJ *obj)
     ANIMDATA *anim;
     ANIMDATA *numAnim;
     s16 boxId;
-    MGSCORE *score;
     s16 grpId;
     s32 j;
+    MGSCORE *score;
 
     anim = HuSprAnimRead(HuDataSelHeapReadNum(fn_1_A38(16), HU_MEMNUM_OVL, HEAP_MODEL));
     numAnim = HuSprAnimRead(HuDataSelHeapReadNum(DATANUM(DATA_mgconst, 0x30), HU_MEMNUM_OVL, HEAP_MODEL));
@@ -1819,8 +1823,8 @@ void fn_1_F004(void)
 
 s32 fn_1_F058(s32 playerNo)
 {
-    M675_SCOREWORK *work;
     s32 value = 0;
+    M675_SCOREWORK *work;
 
     if (lbl_1_bss_540 != NULL) {
         work = lbl_1_bss_540->data;
@@ -2167,9 +2171,9 @@ M675_FIELD *fn_1_1039C(u32 type, s32 no)
 {
     OMOBJ *obj;
     M675_HITWORK *work;
+    M675_FIELD *base;
     s32 i;
     M675_FIELD *field;
-    M675_FIELD *base;
 
     if (lbl_1_bss_548 != NULL) {
         obj = lbl_1_bss_548;
