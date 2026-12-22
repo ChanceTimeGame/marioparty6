@@ -30,38 +30,151 @@ REL/m648DLL/tu_8608.cpp:
 	.text       start:0x00008608 end:0x00008740
 	.ctors      start:0x00000014 end:0x00000018
 
-REL/m648DLL/tu_8740.cpp:
-	.text       start:0x00008740 end:0x0000A9A8
+REL/m648DLL/camera_obj.cpp:
+	.text       start:0x00008740 end:0x00008FA4
+	.rodata     start:0x00000200 end:0x00000258
+	.data       start:0x00000378 end:0x000003F0
+
+REL/m648DLL/effect.cpp:
+	.text       start:0x00008FA4 end:0x0000AA58
 	.ctors      start:0x00000018 end:0x0000001C
+	.rodata     start:0x00000258 end:0x000002F0
+	.data       start:0x000003F0 end:0x00000428
+	.bss        start:0x00000288 end:0x000005E0
 
-REL/m648DLL/tu_A9A8.cpp:
-	.text       start:0x0000A9A8 end:0x0000D000
+REL/m648DLL/stage.cpp:
+	.text       start:0x0000AA58 end:0x0000AE34
+	.rodata     start:0x000002F0 end:0x00000328
+	.data       start:0x00000428 end:0x00000458
+
+REL/m648DLL/player.cpp:
+	.text       start:0x0000AE34 end:0x0000D058
 	.ctors      start:0x0000001C end:0x00000020
+	.rodata     start:0x00000328 end:0x00000408
+	.data       start:0x00000458 end:0x00000588
+	.bss        start:0x000005E0 end:0x00000604
 
-REL/m648DLL/tu_D000.cpp:
-	.text       start:0x0000D000 end:0x00010038
+REL/m648DLL/score.cpp:
+	.text       start:0x0000D058 end:0x0000DADC
+	.rodata     start:0x00000408 end:0x00000440
+	.data       start:0x00000588 end:0x000005C8
+
+REL/m648DLL/sound3d.cpp:
+	.text       start:0x0000DADC end:0x0000FEB8
+	.rodata     start:0x00000440 end:0x00000478
+	.data       start:0x000005C8 end:0x00000698
+
+REL/m648DLL/heap.cpp:
+	.text       start:0x0000FEB8 end:0x00010038
+	.rodata     start:0x00000478 end:0x000004B0
+	.data       start:0x00000698 end:0x000006B8
+	.bss        start:0x00000608 end:0x0000060C
 
 REL/global_destructor_chain.c:
 	.text       start:0x00010038 end:0x000100C0
 	.dtors      start:0x00000000 end:0x00000004
+	.bss        start:0x00000610 end:0x00000614
 
 REL/ptmf.c:
 	.text       start:0x000100C0 end:0x00010208
+	.rodata     start:0x000004B0 end:0x000004BC
 
-REL/m648DLL/tu_10208.cpp:
-	.text       start:0x00010208 end:0x0001C994
+REL/m648DLL/heapsize.cpp:
+	.rodata     start:0x000004C0 end:0x000004C8
+
+REL/m648DLL/new.cpp:
+	.text       start:0x00010208 end:0x000103D0
+	.rodata     start:0x000004C8 end:0x00000500
+	.data       start:0x000006B8 end:0x000006E0
+
+REL/m648DLL/camera.cpp:
+	.text       start:0x000103D0 end:0x00010BDC
+	.rodata     start:0x00000500 end:0x00000570
+
+REL/m648DLL/camera_ut0.cpp:
+	.text       start:0x00010BDC end:0x00012BBC
+	.rodata     start:0x00000570 end:0x000005D0
+	.data       start:0x000006E0 end:0x00000738
+
+REL/m648DLL/camera_ut1.cpp:
+	.text       start:0x00012BBC end:0x00012F40
+	.rodata     start:0x000005D0 end:0x00000618
+
+REL/m648DLL/tu_12F40.cpp:
+	.text       start:0x00012F40 end:0x0001347C
+
+REL/m648DLL/debug.cpp:
+	.text       start:0x0001347C end:0x000136C4
+	.rodata     start:0x00000620 end:0x00000678
+
+REL/m648DLL/tu_136C4.cpp:
+	.text       start:0x000136C4 end:0x0001B94C
+
+REL/m648DLL/divide.cpp:
+	.text       start:0x0001B94C end:0x0001BA30
+
+REL/m648DLL/free.cpp:
+	.text       start:0x0001BA30 end:0x0001BCF4
+	.data       start:0x00000910 end:0x00000930
+
+REL/m648DLL/linknode.cpp:
+	.text       start:0x0001BCF4 end:0x0001C6D0
+	.rodata     start:0x00000758 end:0x00000798
+
+REL/m648DLL/gameobject.cpp:
+	.text       start:0x0001C6D0 end:0x0001C9EC
 	.ctors      start:0x00000020 end:0x00000024
+	.bss        start:0x00000630 end:0x00000648
 
-REL/m648DLL/tu_1C994.cpp:
-	.text       start:0x0001C994 end:0x0001D568
+REL/m648DLL/minigame_core.cpp:
+	.text       start:0x0001C9EC end:0x0001D568
 	.ctors      start:0x00000024 end:0x00000028
+	.rodata     start:0x00000798 end:0x000007F0
+	.data       start:0x00000930 end:0x00000968
+	.bss        start:0x00000648 end:0x00000654
 
-REL/m648DLL/tu_1D568.cpp:
-	.text       start:0x0001D568 end:0x0001FB88
+REL/m648DLL/model.cpp:
+	.text       start:0x0001D568 end:0x0001E9F8
+	.rodata     start:0x000007F0 end:0x000007F8
+	.data       start:0x00000968 end:0x00000988
+	.bss        start:0x00000658 end:0x0000065A
+
+REL/m648DLL/mt19937.cpp:
+	.text       start:0x0001E9F8 end:0x0001F9F8
+	.rodata     start:0x000007F8 end:0x00000868
+
+REL/m648DLL/random.cpp:
+	.text       start:0x0001F9F8 end:0x0001FB88
 	.ctors      start:0x00000028 end:0x0000002C
+	.rodata     start:0x00000868 end:0x000008A8
+	.bss        start:0x00000660 end:0x00001028
 
 REL/runtime.c:
 	.text       start:0x0001FB88 end:0x000205CC
+	.rodata     start:0x000008A8 end:0x000008C0
 
-REL/m648DLL/tu_205CC.cpp:
-	.text       start:0x000205CC end:0x0002329C
+REL/m648DLL/scene_shadow.cpp:
+	.text       start:0x000205CC end:0x00022644
+	.rodata     start:0x000008C0 end:0x00000940
+	.data       start:0x00000988 end:0x000009F0
+	.bss        start:0x00001028 end:0x00001030
+
+REL/m648DLL/startup.cpp:
+	.text       start:0x00022644 end:0x000226EC
+	.rodata     start:0x00000940 end:0x00000980
+
+REL/m648DLL/subthread.cpp:
+	.text       start:0x000226EC end:0x000229D8
+	.rodata     start:0x00000980 end:0x000009C0
+	.data       start:0x000009F0 end:0x00000A50
+
+REL/m648DLL/thread.cpp:
+	.text       start:0x000229D8 end:0x00022E50
+	.rodata     start:0x000009C0 end:0x00000A10
+	.data       start:0x00000A50 end:0x00000B00
+	.bss        start:0x00001030 end:0x00001031
+
+REL/m648DLL/timer.cpp:
+	.text       start:0x00022E50 end:0x0002329C
+	.rodata     start:0x00000A10 end:0x00000A4D
+	.data       start:0x00000B00 end:0x00000B1D
