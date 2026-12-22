@@ -397,6 +397,133 @@ void sort(RandomAccessIterator first, RandomAccessIterator last)
 	}
 }
 
+template <class InputIterator, class Function>
+inline Function for_each(InputIterator first, InputIterator last, Function f)
+{
+	for (; first != last; ++first)
+		f(*first);
+	return f;
+}
+
+// The heap functions, reconstructed from m648 event.cpp's std::priority_queue.
+
+template <class RandomAccessIterator, class Compare>
+void push_heap(RandomAccessIterator first, RandomAccessIterator last, Compare comp)
+{
+	int n = last - first;
+	if (n >= 2)
+	{
+		--n;
+		int parent = (n - 1) / 2;
+		RandomAccessIterator p = first + parent;
+		RandomAccessIterator i = first + n;
+		if (comp(*p, *i))
+		{
+			typename iterator_traits<RandomAccessIterator>::value_type x(*i);
+			do
+			{
+				*i = *p;
+				i = p;
+				if (i == first)
+					break;
+				--parent;
+				parent /= 2;
+				p = first + parent;
+			} while (comp(*p, x));
+			*i = x;
+		}
+	}
+}
+
+template <class RandomAccessIterator, class T, class Compare>
+void __adjust_heap(RandomAccessIterator first, int n, int hole, const T& x, Compare comp);
+
+template <class RandomAccessIterator, class Compare>
+void pop_heap(RandomAccessIterator first, RandomAccessIterator last, Compare comp)
+{
+	int n = last - first;
+	if (n >= 2)
+	{
+		--last;
+		if (n == 2)
+			swap(*first, *last);
+		else
+		{
+			--n;
+			typename iterator_traits<RandomAccessIterator>::value_type x(*last);
+			*last = *first;
+			__adjust_heap(first, n, 0, x, comp);
+		}
+	}
+}
+
+template <class RandomAccessIterator, class Compare>
+void make_heap(RandomAccessIterator first, RandomAccessIterator last, Compare comp)
+{
+	int n = last - first;
+	if (n >= 2)
+	{
+		int i = (n - 2) / 2;
+		RandomAccessIterator p = first + i;
+		int right = 2 * (i + 1);
+		RandomAccessIterator r = first + right;
+		RandomAccessIterator l = r - 1;
+		int child = right;
+		RandomAccessIterator c = r;
+		if (right == n || comp(*r, *l))
+		{
+			--child;
+			c = l;
+		}
+		while (true)
+		{
+			if (comp(*p, *c))
+			{
+				typename iterator_traits<RandomAccessIterator>::value_type x(*p);
+				*p = *c;
+				__adjust_heap(first, n, child, x, comp);
+			}
+			if (i-- == 0)
+				break;
+			--p;
+			right -= 2;
+			r -= 2;
+			l -= 2;
+			child = right;
+			c = r;
+			if (comp(*r, *l))
+			{
+				--child;
+				c = l;
+			}
+		}
+	}
+}
+
+// Sifts x down from the hole to its place among the first n elements.
+template <class RandomAccessIterator, class T, class Compare>
+void __adjust_heap(RandomAccessIterator first, int n, int hole, const T& x, Compare comp)
+{
+	RandomAccessIterator p = first + hole;
+	int child = 2 * (hole + 1);
+	while (child <= n)
+	{
+		RandomAccessIterator c = first + child;
+		if (child == n || comp(*c, *(c - 1)))
+		{
+			--child;
+			--c;
+		}
+		if (!comp(x, *c))
+			break;
+		*p = *c;
+		p = c;
+		++child;
+		child *= 2;
+	}
+	*p = x;
+}
+
 } // namespace std
 
 #endif
