@@ -1862,7 +1862,7 @@ config.libs = [
             Object(Matching, "REL/m671DLL/hit_obj.cpp"),
             Object(Matching, "REL/m671DLL/com.cpp"),
             Object(Matching, "REL/m671DLL/effect.cpp"),
-            Object(NonMatching, "REL/m671DLL/ball.cpp"),
+            Object(Matching, "REL/m671DLL/ball.cpp"),
             Object(NonMatching, "REL/m671DLL/tu_6B8C.cpp"),
             Object(NonMatching, "REL/m671DLL/tu_823C.cpp"),
             Object(NonMatching, "REL/m671DLL/tu_B3A8.cpp"),
