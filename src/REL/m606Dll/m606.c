@@ -1,4 +1,3 @@
-/* @@HEAD@@ */
 #include "REL/m606Dll/m606.h"
 #include "math.h"
 
@@ -76,7 +75,6 @@ s32 lbl_1_data_104[4] = { 0 };
 s32 lbl_1_data_114[8] = { -1 };
 s32 lbl_1_data_134[8] = { 0 };
 
-/* @@PART1@@ */
 float fn_1_0(float x, float y)
 {
     return sqrtf(x * x + y * y);
@@ -1044,7 +1042,6 @@ void fn_1_6DBC(s32 no, s32 step, float *x, float *z)
     *z = pz * cos(M_PI * (-no * 45) / 180.0) + px * sin(M_PI * (-no * 45) / 180.0);
 }
 
-/* @@PART2@@ */
 #define M606_SE_PUSH(no) \
     if (lbl_1_bss_A118[no].num < 3) { \
         lbl_1_bss_A118[no].num++; \
@@ -2294,4 +2291,3 @@ void fn_1_10078(s16 mode, s16 frameNo)
     HuAudAllStop();
     omOvlReturnEx(lbl_1_data_54, 1);
 }
-/* @@END@@ */
