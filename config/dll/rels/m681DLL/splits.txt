@@ -6,60 +6,95 @@ Sections:
 	.data       type:data align:8
 	.bss        type:bss align:8
 
-REL/m681DLL/tu_0000.cpp:
-	.text       start:0x00000000 end:0x00000D1C
+REL/m681DLL/hole.cpp:
+	.text       start:0x00000000 end:0x00000D50
 	.ctors      start:0x00000000 end:0x00000004
+	.rodata     start:0x00000000 end:0x000000E8
+	.data       start:0x00000000 end:0x00000048
+	.bss        start:0x00000000 end:0x00000008
 
-REL/m681DLL/tu_0D1C.cpp:
-	.text       start:0x00000D1C end:0x00001164
+REL/m681DLL/world.cpp:
+	.text       start:0x00000D50 end:0x00001164
 	.ctors      start:0x00000004 end:0x00000008
+	.rodata     start:0x000000E8 end:0x00000108
+	.data       start:0x00000048 end:0x00000060
+	.bss        start:0x00000008 end:0x00000028
 
-REL/m681DLL/tu_1164.cpp:
-	.text       start:0x00001164 end:0x0000180C
+REL/m681DLL/gamemaster.cpp:
+	.text       start:0x00001164 end:0x0000182C
 	.ctors      start:0x00000008 end:0x0000000C
+	.rodata     start:0x00000108 end:0x00000138
+	.data       start:0x00000060 end:0x000000B8
+	.bss        start:0x00000028 end:0x00000048
 
-REL/m681DLL/tu_180C.cpp:
-	.text       start:0x0000180C end:0x00002198
+REL/m681DLL/referee.cpp:
+	.text       start:0x0000182C end:0x000021A8
 	.ctors      start:0x0000000C end:0x00000010
+	.rodata     start:0x00000138 end:0x00000178
+	.data       start:0x000000B8 end:0x000001A0
+	.bss        start:0x00000048 end:0x00000050
 
-REL/m681DLL/tu_2198.cpp:
-	.text       start:0x00002198 end:0x000024F8
+REL/m681DLL/kuribo.cpp:
+	.text       start:0x000021A8 end:0x00002508
 	.ctors      start:0x00000010 end:0x00000014
+	.rodata     start:0x00000178 end:0x000001C8
+	.data       start:0x000001A0 end:0x000001F0
+	.bss        start:0x00000050 end:0x00000058
 
-REL/m681DLL/tu_24F8.cpp:
-	.text       start:0x000024F8 end:0x00002638
+REL/m681DLL/objectsetup.cpp:
+	.text       start:0x00002508 end:0x00002638
 	.ctors      start:0x00000014 end:0x00000018
+	.rodata     start:0x000001C8 end:0x000001E8
+	.bss        start:0x00000058 end:0x00000068
 
-REL/m681DLL/tu_2638.cpp:
+REL/m681DLL/input.cpp:
 	.text       start:0x00002638 end:0x00002D48
 	.ctors      start:0x00000018 end:0x0000001C
+	.rodata     start:0x000001E8 end:0x000001F8
+	.data       start:0x000001F0 end:0x00000248
+	.bss        start:0x00000068 end:0x00000078
 
-REL/m681DLL/tu_2D48.cpp:
+REL/m681DLL/stage.cpp:
 	.text       start:0x00002D48 end:0x00003068
 	.ctors      start:0x0000001C end:0x00000020
+	.rodata     start:0x000001F8 end:0x00000200
+	.data       start:0x00000248 end:0x00000288
+	.bss        start:0x00000078 end:0x00000080
 
-REL/m681DLL/tu_3068.cpp:
-	.text       start:0x00003068 end:0x00005098
+REL/m681DLL/monitor.cpp:
+	.text       start:0x00003068 end:0x000050A8
 	.ctors      start:0x00000020 end:0x00000024
+	.rodata     start:0x00000200 end:0x00000278
+	.data       start:0x00000288 end:0x00000370
+	.bss        start:0x00000080 end:0x00000090
 
-REL/m681DLL/tu_5098.cpp:
-	.text       start:0x00005098 end:0x0000533C
+REL/m681DLL/pipe.cpp:
+	.text       start:0x000050A8 end:0x0000533C
 	.ctors      start:0x00000024 end:0x00000028
+	.rodata     start:0x00000278 end:0x00000288
+	.data       start:0x00000370 end:0x00000380
+	.bss        start:0x00000090 end:0x00000098
 
-REL/m681DLL/tu_533C.cpp:
-	.text       start:0x0000533C end:0x00007A24
+REL/m681DLL/player.cpp:
+	.text       start:0x0000533C end:0x00007A34
 	.ctors      start:0x00000028 end:0x0000002C
+	.rodata     start:0x00000288 end:0x00000350
+	.data       start:0x00000380 end:0x000004C8
+	.bss        start:0x00000098 end:0x000000B0
 
-REL/m681DLL/tu_7A24.cpp:
-	.text       start:0x00007A24 end:0x00007E5C
+REL/m681DLL/camera_obj.cpp:
+	.text       start:0x00007A34 end:0x00007E6C
 	.ctors      start:0x0000002C end:0x00000030
+	.rodata     start:0x00000350 end:0x00000428
+	.data       start:0x000004C8 end:0x00000520
+	.bss        start:0x000000B0 end:0x000000B8
 
-REL/m681DLL/tu_7E5C.cpp:
-	.text       start:0x00007E5C end:0x000084F0
+REL/m681DLL/stand.cpp:
+	.text       start:0x00007E6C end:0x00008500
 	.ctors      start:0x00000030 end:0x00000034
-
-REL/m681DLL/tu_84F0.cpp:
-	.text       start:0x000084F0 end:0x00008500
+	.rodata     start:0x00000428 end:0x00000478
+	.data       start:0x00000520 end:0x00000570
+	.bss        start:0x000000B8 end:0x000000C8
 
 REL/m681DLL/sound3d.cpp:
 	.text       start:0x00008500 end:0x0000A8DC
@@ -118,8 +153,10 @@ REL/m681DLL/game_object.cpp:
 	.rodata     start:0x00000780 end:0x000007C0
 	.data       start:0x00001510 end:0x00001538
 
-REL/m681DLL/tu_14B68.cpp:
+REL/m681DLL/game_object2.cpp:
 	.text       start:0x00014B68 end:0x00014C98
+	.rodata     start:0x000007C0 end:0x00000800
+	.data       start:0x00001538 end:0x00001550
 
 REL/m681DLL/game_object_man.cpp:
 	.text       start:0x00014C98 end:0x00017110
@@ -150,8 +187,9 @@ REL/m681DLL/model.cpp:
 	.data       start:0x00001630 end:0x00001650
 	.bss        start:0x000000F0 end:0x000000F2
 
-REL/m681DLL/tu_19EA0.cpp:
+REL/m681DLL/model_motion.cpp:
 	.text       start:0x00019EA0 end:0x0001AC74
+	.data       start:0x00001650 end:0x000016D0
 
 REL/m681DLL/mt19937.cpp:
 	.text       start:0x0001AC74 end:0x0001BC74

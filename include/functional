@@ -131,13 +131,17 @@ inline binder1st<Operation> bind1st(const Operation& op, const T& x)
 	return binder1st<Operation>(op, x);
 }
 
+// a function that takes its first argument by reference is bound as it is (m681 model_motion.cpp)
+template <class T> struct __binder_arg { typedef const T& type; };
+template <class T> struct __binder_arg<T&> { typedef T& type; };
+
 template <class Operation>
 class binder2nd
 	: public unary_function<typename Operation::first_argument_type, typename Operation::result_type>
 {
 public:
 	binder2nd(const Operation& x, typename Operation::second_argument_type y) : op(x), value(y) {}
-	typename Operation::result_type operator()(const typename Operation::first_argument_type& x) const { return op(x, value); }
+	typename Operation::result_type operator()(typename __binder_arg<typename Operation::first_argument_type>::type x) const { return op(x, value); }
 protected:
 	Operation op;
 	typename Operation::second_argument_type value;
