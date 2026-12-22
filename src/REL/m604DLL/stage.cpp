@@ -95,11 +95,11 @@ CStage::CStage() : m_model(0), m_groundModel(0), m_gateModel(0)
         m_layerDisp[i] = false;
     }
     HU3D_MODELID hookModel = Hu3DHookFuncCreate(Hook);
-    HU3D_MODEL *modelP = &Hu3DData[hookModel];
+    HU3D_MODEL *modelP = &Hu3DData[(int)hookModel];
     modelP->hookData = this;
-    Hu3DModelLayerSet(hookModel, 0);
-    Hu3DModelCameraSet(hookModel, 15);
-    m_hookModel = hookModel;
+    Hu3DModelLayerSet((int)hookModel, 0);
+    Hu3DModelCameraSet((int)hookModel, 15);
+    m_hookModel = (int)hookModel;
     if (night == 0) {
         new CEffRing;
     } else {
