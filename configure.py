@@ -1545,11 +1545,11 @@ config.libs = [
     Rel(
         "m652DLL",
         objects={
-            Object(NonMatching, "REL/m652DLL/tu_0000.cpp"),
-            Object(NonMatching, "REL/m652DLL/tu_17DC.cpp"),
-            Object(NonMatching, "REL/m652DLL/tu_2178.cpp"),
-            Object(NonMatching, "REL/m652DLL/tu_2F44.cpp"),
-            Object(NonMatching, "REL/m652DLL/tu_302C.cpp"),
+            Object(Matching, "REL/m652DLL/com.cpp"),
+            Object(Matching, "REL/m652DLL/gamemaster.cpp"),
+            Object(Matching, "REL/m652DLL/carrier.cpp"),
+            Object(Matching, "REL/m652DLL/objectsetup.cpp"),
+            Object(Matching, "REL/m652DLL/camera_obj.cpp"),
             Object(NonMatching, "REL/m652DLL/tu_487C.cpp"),
             Object(NonMatching, "REL/m652DLL/tu_56A8.cpp"),
             Object(NonMatching, "REL/m652DLL/tu_7FE0.cpp"),

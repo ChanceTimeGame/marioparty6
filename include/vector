@@ -452,6 +452,8 @@ public:
 	typedef typename base::const_iterator  const_iterator;
 
 	__vector_pod() {}
+	// m652 com: the base first, then the static zero into a temporary
+	explicit __vector_pod(size_type n) { __init(n, value_type()); }
 	__vector_pod(size_type n, const value_type& x) { __init(n, x); }
 	explicit __vector_pod(const allocator_type& a) : base(a) {}
 	__vector_pod(const __vector_pod& x) : base(x.alloc())
@@ -727,6 +729,7 @@ public:                                                                         
     typedef typename base::size_type       size_type;                                                 \
                                                                                                       \
     __vector_pod() {}                                                                                 \
+    explicit __vector_pod(size_type n) { __init(n, value_type()); }                                   \
     __vector_pod(size_type n, const value_type& x) { __init(n, x); }                                  \
                                                                                                       \
     /* a call to the out-of-line, range-checked at(): m501 player, m648 kuribo; the extra move after  \
@@ -769,7 +772,7 @@ public:
 
 	vector() {}
 	// m522 fire: CSun's `m_waves(0x400)` (the caller copies the static zero Wave() into a temporary).
-	explicit vector(size_type n) : base(n, value_type()) {}
+	explicit vector(size_type n) : base(n) {}
 	vector(size_type n, const value_type& x) { this->__init(n, x); }
 	vector(const vector& x) : base(x) {}
 	vector& operator=(const vector& x)
@@ -852,6 +855,7 @@ public:                                                                         
     const_iterator end() const { return (const_iterator)base::end(); }                                \
     size_type size() const { return base::size(); }                                                   \
     void clear() { base::clear(); }                                                                   \
+    void __init_fill(size_type n, const value_type& x) { base::__init(n, (const unsigned long&)x); }  \
     void reserve(size_type n) { base::reserve(n); }                                                   \
     reference at(size_type n) { return (reference)base::at(n); }                                      \
     const_reference at(size_type n) const { return (const_reference)base::at(n); }                    \
@@ -882,6 +886,17 @@ class vector<type, Allocator>                                                   
 {                                                                                                     \
 public:                                                                                               \
     vector() {}                                                                                       \
+    /* vector(n, x) with two ints takes the iterators' constructor, which finds that they are none    \
+       (m652 camera_obj: the tag is a byte of .bss) */                                                \
+    template <class InputIterator>                                                                    \
+    vector(InputIterator first, InputIterator last) { __init_dispatch(first, last, __range_tag()); }  \
+private:                                                                                              \
+    template <class Integer>                                                                          \
+    void __init_dispatch(Integer n, Integer x, __range_tag)                                           \
+    {                                                                                                 \
+        typename Allocator::value_type v = x;                                                         \
+        this->__init_fill(n, v);                                                                      \
+    }                                                                                                 \
 };
 
 #define _MSL_COMMA ,
