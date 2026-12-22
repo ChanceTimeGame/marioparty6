@@ -343,10 +343,10 @@ void fn_1_AE8(OM_CAMERA_VIEW *a, OM_CAMERA_VIEW *b, OM_CAMERA_VIEW *out, float t
 
 void fn_1_BA8(OMOBJ *obj, s32 bit, u32 no)
 {
-    M676_CAMWORK *work;
-    M676_CAMERA *cam;
-    OM_CAMERA_VIEW *view;
-    OM_CAMERA_VIEW *target;
+    M676_CAMWORK *work = obj->data;
+    M676_CAMERA *cam = &work->cam[no];
+    OM_CAMERA_VIEW *view = &cam->view;
+    OM_CAMERA_VIEW *target = &cam->viewTarget;
     float t;
     float dist;
     Mtx mtx;
@@ -357,10 +357,6 @@ void fn_1_BA8(OMOBJ *obj, s32 bit, u32 no)
     HuVecF pos;
     HuVecF ofs;
 
-    work = obj->data;
-    cam = &work->cam[no];
-    view = &cam->view;
-    target = &cam->viewTarget;
     switch (cam->state) {
         case 0:
             cam->state++;

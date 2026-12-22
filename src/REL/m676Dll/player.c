@@ -749,44 +749,43 @@ void fn_1_767C(M676_OBJ *work)
     s32 motStand;
     s32 shiftF;
 
-    if (work->unk118 || work->ballNo >= 0) {
-        return;
-    }
-    walkSpeed = param->walkSpeed;
-    runSpeed = param->runSpeed;
-    motStand = param->motStand;
-    motWalk = param->motWalk;
-    motRun = param->motRun;
-    if (motWalk == -1) {
-        if (motRun == -1) {
-            motWalk = motRun = motStand;
-        } else {
-            motWalk = motRun;
-        }
-    } else if (motRun == -1) {
-        motRun = motWalk;
-    }
-    shiftF = work->shiftF;
-    if (mag >= 0.05f && work->stunTime == 0) {
-        work->shiftF = 0;
-        speed = mag * param->speed;
-        work->vel.x = speed * sin(M_PI * work->stkAngle / 180.0);
-        work->vel.z = speed * cos(M_PI * work->stkAngle / 180.0);
-        if (!work->unk114) {
-            work->rot.y = fn_1_52C0(work->rot.y, work->stkAngle, 0.5f);
-        }
-        if (!shiftF) {
-            if (mag < ((work->motNo == motRun) ? 0.45 : 0.5)) {
-                fn_1_6CC0(work, motWalk, mag * walkSpeed);
+    if (!work->unk118 && work->ballNo < 0) {
+        walkSpeed = param->walkSpeed;
+        runSpeed = param->runSpeed;
+        motStand = param->motStand;
+        motWalk = param->motWalk;
+        motRun = param->motRun;
+        if (motWalk == -1) {
+            if (motRun == -1) {
+                motWalk = motRun = motStand;
             } else {
-                fn_1_6CC0(work, motRun, mag * runSpeed);
+                motWalk = motRun;
             }
+        } else if (motRun == -1) {
+            motRun = motWalk;
         }
-    } else {
-        if (!shiftF) {
-            fn_1_6CC0(work, motStand, 1.0f);
+        shiftF = work->shiftF;
+        if (mag >= 0.05f && work->stunTime == 0) {
+            work->shiftF = 0;
+            speed = mag * param->speed;
+            work->vel.x = speed * sin(M_PI * work->stkAngle / 180.0);
+            work->vel.z = speed * cos(M_PI * work->stkAngle / 180.0);
+            if (!work->unk114) {
+                work->rot.y = fn_1_52C0(work->rot.y, work->stkAngle, 0.5f);
+            }
+            if (!shiftF) {
+                if (mag < ((work->motNo == motRun) ? 0.45 : 0.5)) {
+                    fn_1_6CC0(work, motWalk, mag * walkSpeed);
+                } else {
+                    fn_1_6CC0(work, motRun, mag * runSpeed);
+                }
+            }
+        } else {
+            if (!shiftF) {
+                fn_1_6CC0(work, motStand, 1.0f);
+            }
+            work->vel.x = work->vel.z = 0.0f;
         }
-        work->vel.x = work->vel.z = 0.0f;
     }
 }
 
@@ -840,9 +839,9 @@ s32 fn_1_7920(M676_OBJ *work, HuVecF *pos, float rotY, float speed)
     dz = pos->z - work->pos.z;
     dist = sqrtf(dx * dx + dz * dz);
     if (dist < 120.0) {
-        speed *= 0.6;
+        speed *= 0.8;
         if (dist < 70.0) {
-            speed *= 0.3;
+            speed *= 0.5;
         }
     }
     if (dist < 50.0) {
@@ -853,8 +852,8 @@ s32 fn_1_7920(M676_OBJ *work, HuVecF *pos, float rotY, float speed)
                 fn_1_6CC0(work, motWalk, 0.5 * walkSpeed);
             }
         }
-        work->pos.x += 0.1 * dx;
-        work->pos.z += 0.1 * dz;
+        work->pos.x += 0.2 * dx;
+        work->pos.z += 0.2 * dz;
         work->vel.x *= 0.8;
         work->vel.z *= 0.8;
         work->rot.y = fn_1_52C0(work->rot.y, rotY, 0.2f);
