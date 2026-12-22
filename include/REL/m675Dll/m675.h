@@ -446,7 +446,7 @@ s32 fn_1_A50(void);
 s32 fn_1_A60(void);
 s32 fn_1_A80(s32 playerNo);
 s32 fn_1_A98(u32 no);
-void fn_1_B14(u32 playerNo, s16 no, s16 charNo);
+void fn_1_B14(u32 playerNo, s32 no, s32 charNo);
 void fn_1_B4C(u32 playerNo);
 s32 fn_1_B6C(void);
 
