@@ -12,18 +12,29 @@
 #include "game/hsfex.h"
 #include "game/hu3d.h"
 #include "game/memory.h"
+#include "game/mgscore.h"
 #include "game/object.h"
+#include "game/pad.h"
 #include "game/process.h"
 #include "game/seqman.h"
 #include "game/sprite.h"
 #include "game/wipe.h"
 #include "dolphin.h"
 
+#define M615_BALL_MAX 3
+#define M615_BLOCK_MAX 26
+
 /* An axis-aligned box (size 0x18) */
 typedef struct M615Box_s {
     HuVecF min; /* 0x00 */
     HuVecF max; /* 0x0C */
 } M615_BOX;
+
+/* A sphere (size 0x10) */
+typedef struct M615Sphere_s {
+    HuVecF pos; /* 0x00 */
+    float radius; /* 0x0C */
+} M615_SPHERE;
 
 /* A segment: origin and direction, the end is origin + dir (size 0x18) */
 typedef struct M615Seg_s {
@@ -81,9 +92,91 @@ typedef struct M615HitList_s {
 
 /* The game object's work (fn_1_9620) (size 0x8) */
 typedef struct M615Work_s {
-    s32 unk0; /* 0x00 */
+    s32 timer; /* 0x00 */
     s16 streamNo; /* 0x04 */
 } M615_WORK;
+
+/* The stage object's work (fn_1_A010) (size 0x4) */
+typedef struct M615Stage_s {
+    OMOBJ *obj; /* 0x00 */
+} M615_STAGE;
+
+/* A block of the wall around the stage (fn_1_A468) (size 0x5C) */
+typedef struct M615Block_s {
+    HU3D_MODELID mdlId; /* 0x00 */
+    M615_OBB obb; /* 0x04 */
+    M615_BOX box; /* 0x40 */
+    float open; /* 0x58: 1 in place, 0 pushed out by a ball */
+} M615_BLOCK;
+
+/* The place of a block of the wall (size 0x18) */
+typedef struct M615BlockData_s {
+    HuVecF pos; /* 0x00 */
+    HuVecF dir; /* 0x0C */
+} M615_BLOCKDATA;
+
+/* The object that creates and collides the balls (fn_1_AB58) (size 0x4) */
+typedef struct M615BallMan_s {
+    s32 unk0; /* 0x00 */
+} M615_BALLMAN;
+
+/* A ball (fn_1_B71C) (size 0x58) */
+typedef struct M615Ball_s {
+    OMOBJ *obj; /* 0x00 */
+    u8 unk4[4]; /* 0x04 */
+    HU3D_MODELID trailMdlId; /* 0x08 */
+    HU3D_MODELID breakMdlId; /* 0x0A */
+    HU3D_MODELID hitMdlId; /* 0x0C */
+    HU3D_MODELID glowMdlId; /* 0x0E */
+    HuVecF pos; /* 0x10 */
+    float angle; /* 0x1C */
+    float speed; /* 0x20 */
+    float scale; /* 0x24 */
+    float scaleX; /* 0x28 */
+    float scaleY; /* 0x2C */
+    s32 no; /* 0x30 */
+    HuVecF dir; /* 0x34 */
+    HuVecF push; /* 0x40 */
+    HuVecF vel; /* 0x4C */
+} M615_BALL;
+
+/* The camera object's work (fn_1_CAC4) (size 0x28) */
+typedef struct M615Camera_s {
+    HU3D_MODELID mdlId; /* 0x00 */
+    HuVecF pos; /* 0x04 */
+    HuVecF up; /* 0x10 */
+    HuVecF target; /* 0x1C */
+} M615_CAMERA;
+
+/* A player's score box (fn_1_D118) (size 0x10) */
+typedef struct M615Score_s {
+    s16 no; /* 0x00 */
+    s16 charNo; /* 0x02 */
+    s16 posNo; /* 0x04 */
+    HUSPR_GROUPID sprGrpId; /* 0x06 */
+    MGSCORE *score; /* 0x08 */
+    s32 unkC; /* 0x0C */
+} M615_SCORE;
+
+/* The object that keeps the players apart (fn_1_D708) (size 0x4) */
+typedef struct M615PlayerMan_s {
+    s32 unk0; /* 0x00 */
+} M615_PLAYERMAN;
+
+/* A player (fn_1_DA90) (size 0x48) */
+typedef struct M615Player_s {
+    MGPLAYER *player; /* 0x00 */
+    s16 no; /* 0x04 */
+    s16 charNo; /* 0x06 */
+    s16 posNo; /* 0x08 */
+    HuVecF oldPos; /* 0x0C */
+    HuVecF pos; /* 0x18 */
+    s32 hitOnF[M615_BALL_MAX]; /* 0x24: the ball has been clear of the player */
+    float hitDist[M615_BALL_MAX]; /* 0x30 */
+    s32 activeF; /* 0x3C */
+    s32 motNo; /* 0x40 */
+    float comPosX; /* 0x44 */
+} M615_PLAYER;
 
 /* setup.c (0x0-0x398) */
 void ObjectSetup(void);
@@ -148,10 +241,70 @@ void fn_1_9140(M615_HITLIST **list, s32 num);
 M615_HIT *fn_1_9228(M615_HITLIST *list, s32 no);
 M615_HIT *fn_1_9238(M615_HITLIST *list, M615_CAPSULE *capsule);
 
-/* m615.c (0x9500-) */
+/* m615.c (0x9500-0x10818) */
+M615_PLAYER *fn_1_9500(s32 no);
+M615_BALL *fn_1_9518(s32 no);
+void fn_1_9530(s32 *team);
 void fn_1_9620(OMOBJ *obj);
+void fn_1_9884(OMOBJ *obj);
+void fn_1_98E4(OMOBJ *obj);
+void fn_1_9948(OMOBJ *obj);
+void fn_1_99D0(OMOBJ *obj);
+void fn_1_9C28(OMOBJ *obj);
+void fn_1_9CDC(OMOBJ *obj);
+s32 fn_1_9D18(HSF_OBJECT *obj);
+void fn_1_9D3C(HSF_OBJECT *obj, s32 no, M615_TRI *tri);
+void fn_1_9E04(M615_HITLIST *list, HSF_OBJECT *obj, s32 no, s32 hitNo);
+void fn_1_9FCC(HSF_OBJECT *obj, s32 no, HuVecF *normal);
+void fn_1_A010(OMOBJ *obj);
+void fn_1_A454(OMOBJ *obj);
+void fn_1_A468(OMOBJ *obj);
+void fn_1_A6A4(OMOBJ *obj);
+void fn_1_A9C8(OMOBJ *obj);
+void fn_1_AB58(OMOBJ *obj);
+void fn_1_ABF4(OMOBJ *obj);
+void fn_1_AF3C(HU3D_MODEL *modelP, HU3D_PARTICLE *particleP, Mtx mtx);
+void fn_1_AFB0(HU3D_MODEL *modelP, HU3D_PARTICLE *particleP, Mtx mtx);
+void fn_1_B094(HU3D_MODEL *modelP, HU3D_PARTICLE *particleP, Mtx mtx);
+void fn_1_B4F8(HU3D_MODEL *modelP, HU3D_PARTICLE *particleP, Mtx mtx);
+void fn_1_B71C(OMOBJ *obj);
+void fn_1_BCE8(OMOBJ *obj);
+void fn_1_C9DC(OMOBJ *obj);
+void fn_1_CAB0(OMOBJ *obj);
+void fn_1_CAC4(OMOBJ *obj);
+void fn_1_CB3C(OMOBJ *obj);
+void fn_1_CBD0(OMOBJ *obj);
+void fn_1_D118(OMOBJ *obj);
+void fn_1_D270(OMOBJ *obj);
+void fn_1_D2D8(OMOBJ *obj);
+void fn_1_D32C(float radius);
+void fn_1_D708(OMOBJ *obj);
+void fn_1_D748(OMOBJ *obj);
+void fn_1_D7A8(OMOBJ *obj);
+void fn_1_D7E8(M615_PLAYER *work, s32 motNo, float shift, u32 attr);
+void fn_1_D864(M615_PLAYER *work);
+void fn_1_DA90(OMOBJ *obj);
+void fn_1_DD08(OMOBJ *obj);
+void fn_1_DDA0(OMOBJ *obj);
+void fn_1_E02C(OMOBJ *obj);
+void fn_1_E358(OMOBJ *obj);
+void fn_1_E6BC(OMOBJ *obj);
+void fn_1_E8EC(OMOBJ *obj);
+void fn_1_EC50(OMOBJ *obj);
+void fn_1_EFD4(OMOBJ *obj);
+void fn_1_F058(OMOBJ *obj);
+s32 fn_1_F170(M615_PLAYER *work, s32 *stkX);
+s32 fn_1_F2D4(M615_PLAYER *work, s32 *stkX);
+s32 fn_1_F554(M615_PLAYER *work, s32 *stkX);
+s32 fn_1_F938(M615_PLAYER *work, s32 *stkX);
 
 extern M615_WORK *lbl_1_bss_0;
 extern OMOBJMAN *lbl_1_bss_4;
+extern s32 lbl_1_bss_8; /* camera and players done with the result */
+extern s32 lbl_1_bss_C[4]; /* result by player: 1 won, -1 lost, 0 nobody scored */
+extern s32 lbl_1_bss_1C[4]; /* score by player */
+extern M615_BALL *lbl_1_bss_2C[M615_BALL_MAX];
+extern M615_PLAYER *lbl_1_bss_38[4];
+extern M615_HITLIST *lbl_1_bss_48;
 
 #endif
