@@ -708,7 +708,7 @@ void fn_1_43C0(OMOBJ *obj)
     map = lbl_1_data_518[lbl_1_bss_14C];
     for (row = 0; row < 4; row++) {
         for (col = 0; col < 5; col++) {
-            if ((s8)map[row][col] == '@') {
+            if (map[row][col] == '@') {
                 panelF[no] = 1;
                 num++;
             } else {
@@ -1006,17 +1006,18 @@ void fn_1_53B4(M645_WALLMAN *work, float radius)
         fn_1_B34(&box, &sphere);
         for (j = 0; j < work->num; j++) {
             M645_WALL *wall = &work->wall[j];
+            float dist;
 
-            if (fn_1_BC8(&wall->box, &box)) {
-                float dist = fn_1_F6C(&sphere, &wall->rect, NULL, NULL);
-
-                if (0.0f == dist) {
-                    dist = fn_1_E40(&sphere.pos, &wall->rect, NULL, NULL);
-                    if (sphere.pos.x > wall->rect.origin.x) {
-                        push[i].x += radius - dist;
-                    } else {
-                        push[i].x -= radius - dist;
-                    }
+            if (!fn_1_BC8(&wall->box, &box)) {
+                continue;
+            }
+            dist = fn_1_F6C(&sphere, &wall->rect, NULL, NULL);
+            if (0.0f == dist) {
+                dist = fn_1_E40(&sphere.pos, &wall->rect, NULL, NULL);
+                if (sphere.pos.x > wall->rect.origin.x) {
+                    push[i].x += radius - dist;
+                } else {
+                    push[i].x -= radius - dist;
                 }
             }
         }
@@ -1035,14 +1036,14 @@ void fn_1_557C(OMOBJ *obj)
     s32 j;
     s32 k;
     s32 no;
-    HU3D_MODELID mdlId0 = -1;
     HU3D_MODELID mdlId1 = -1;
+    HU3D_MODELID mdlId0 = -1;
     char **map = lbl_1_data_574[lbl_1_bss_150];
 
     work->num = 0;
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 2; j++) {
-            if ((s8)map[i][j] == '!') {
+            if (map[i][j] == '!') {
                 work->num++;
             }
         }
@@ -1052,7 +1053,7 @@ void fn_1_557C(OMOBJ *obj)
     no = 0;
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 2; j++) {
-            if ((s8)map[i][j] == '!') {
+            if (map[i][j] == '!') {
                 HuVecF edge0 = { 0.0f, 200.0f, 0.0f };
                 HuVecF edge1 = { 0.0f, 0.0f, 200.0f };
                 HuVecF pos = (&lbl_1_data_378[i].left)[j];
@@ -1089,7 +1090,7 @@ void fn_1_557C(OMOBJ *obj)
     memset(lbl_1_bss_138, 0, sizeof(lbl_1_bss_138));
     for (i = 0; i < M645_LADDER_ROW; i++) {
         for (j = 0; j < 2; j++) {
-            if ((s8)lbl_1_data_574[lbl_1_bss_150][i][j] == '!') {
+            if (lbl_1_data_574[lbl_1_bss_150][i][j] == '!') {
                 fn_1_299C(i, j + 1);
                 break;
             }
