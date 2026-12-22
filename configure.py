@@ -1798,7 +1798,7 @@ config.libs = [
             Object(Matching, "REL/m655DLL/com.cpp"),
             Object(Matching, "REL/m655DLL/gamemaster.cpp"),
             Object(Matching, "REL/m655DLL/goal.cpp"),
-            Object(NonMatching, "REL/m655DLL/heiho.cpp"),
+            Object(Matching, "REL/m655DLL/heiho.cpp"),
             Object(Matching, "REL/m655DLL/icon.cpp"),
             Object(Matching, "REL/m655DLL/objectsetup.cpp"),
             Object(NonMatching, "REL/m655DLL/tu_65BC.cpp"),
