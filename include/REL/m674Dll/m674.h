@@ -268,7 +268,7 @@ void fn_1_67B0(M674_OBJ *work);
 void fn_1_67CC(M674_OBJ *work, s32 motNo, float speed);
 s32 fn_1_7660(M674_COLL *coll, M674_COLL *other);
 void fn_1_8894(M674_OBJ *work);
-void fn_1_88C8(M674_OBJ *work, s16 modelId);
+void fn_1_88C8(M674_OBJ *work, s32 modelId);
 
 /* object.c */
 void fn_1_A400(OMOBJ *obj);
@@ -326,7 +326,7 @@ void fn_1_F028(M674_WATER *water, Mtx *mtx);
 void fn_1_F5D8(M674_WATER *water);
 void fn_1_F660(HuVecF *pos);
 void fn_1_F9A4(HuVecF *pos, float size, float scale, float speed, u8 alpha);
-void HuSprTexLoad(ANIMDATA *anim, s16 bmpNo, s16 texMapId, GXTexWrapMode wrapS, GXTexWrapMode wrapT, GXTexFilter filter);
+void HuSprTexLoad(ANIMDATA *anim, s16 bmpNo, GXTexMapID texMapId, GXTexWrapMode wrapS, GXTexWrapMode wrapT, GXTexFilter filter);
 void GXSetVtxAttrFmtv(GXVtxFmt vtxfmt, GXVtxAttrFmtList *list);
 
 /* score.c */
@@ -356,7 +356,7 @@ s32 fn_1_11218(M674_COLL *coll);
 s32 fn_1_112A8(void *field);
 void fn_1_11338(s32 no);
 void *fn_1_113B8(s32 no);
-void *fn_1_11444(s32 type, s32 index);
+void *fn_1_11444(u32 type, s32 index);
 
 extern OMOBJ *lbl_1_bss_310[26];
 extern s32 lbl_1_bss_378[26];

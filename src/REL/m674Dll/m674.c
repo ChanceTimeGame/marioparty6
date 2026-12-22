@@ -139,8 +139,8 @@ void fn_1_A400(OMOBJ *obj)
 {
     M674_WORK *work = obj->data;
     M674_OBJ *base = &work->obj;
-    s32 modelId = obj->mdlId[0];
     float speed = 0.8333333f;
+    s32 modelId = obj->mdlId[0];
     float angle;
     float velX;
     float velZ;
@@ -381,14 +381,15 @@ void fn_1_AFE0(OMOBJ *obj)
                 star->timer = 5;
                 Hu3DModelAttrSet(star->mdlId, HU3D_ATTR_DISPOFF);
             case 4:
-                if ((star->t -= 1.0) <= 0.0) {
-                    star->t = 9.0f;
-                    pos = star->pos;
-                    pos.y += 30.0;
-                    fn_1_DB50(2, star->playerNo, &pos);
-                    if (--star->timer <= 0) {
-                        star->mode = 0;
-                    }
+                if ((star->t -= 1.0) >= 0.0) {
+                    break;
+                }
+                star->t = 9.0f;
+                pos = star->pos;
+                pos.y += 30.0;
+                fn_1_DB50(2, star->playerNo, &pos);
+                if (--star->timer <= 0) {
+                    star->mode = 0;
                 }
                 break;
         }
@@ -531,7 +532,7 @@ void fn_1_B6A4(OMOBJ *obj)
             work->mode++;
             work->time = 0;
         case 4:
-            Hu3DModelTPLvlSet(work->mdlId, 1.0 - work->time / 24.0);
+            Hu3DModelTPLvlSet(work->mdlId, 1.0 - (float)work->time / 24.0);
             if (++work->time < 24) {
                 break;
             }
@@ -834,11 +835,11 @@ s32 fn_1_C8BC(M674_OBJ *base)
             base->actTime = 0;
             base->moveMode = 0;
             base->angle = 0.0f;
-            if (frand() & 1) {
+            if ((s32)frand() & 1) {
                 base->actMode++;
             }
         case 2:
-            speed = -2.0f;
+            speed = -speed;
         case 3:
             angle = base->actTime * speed;
             ofs = 100.0 * (2.4 * sin(M_PI * angle / 180.0));
@@ -1139,14 +1140,14 @@ void fn_1_DB50(s32 type, s32 playerNo, HuVecF *pos)
     for (i = 0; i < num; i++, star++) {
         if (star->mode == 0) {
             switch (type) {
-                default:
-                    star->mode = 1;
-                    break;
                 case 2:
                     star->mode = 2;
                     break;
                 case 3:
                     star->mode = 3;
+                    break;
+                default:
+                    star->mode = 1;
                     break;
             }
             star->playerNo = playerNo;
@@ -1159,12 +1160,12 @@ void fn_1_DB50(s32 type, s32 playerNo, HuVecF *pos)
 /* The nearest balloon left within range degrees of rotY and dist; NULL if none. */
 M674_OBJ *fn_1_DC2C(HuVecF *pos, float rotY, float range, float dist)
 {
-    M674_OBJ *ret = NULL;
-    float min = 100000.0f;
+    M674_OBJ *base;
     s32 i;
     OMOBJ *obj;
     M674_WORK *work;
-    M674_OBJ *base;
+    M674_OBJ *ret = NULL;
+    float min = 100000.0f;
     float dx;
     float dy;
     float dz;
@@ -1211,9 +1212,9 @@ M674_OBJ *fn_1_DC2C(HuVecF *pos, float rotY, float range, float dist)
 /* The number of balloons left. */
 s32 fn_1_DF88(void)
 {
-    s32 num = 0;
     s32 i;
     OMOBJ *obj;
+    s32 num = 0;
     M674_WORK *work;
     M674_OBJ *base;
 
@@ -1241,11 +1242,11 @@ float lbl_1_data_674 = 280.0f;
 /* The number of balloons left outside the centre. */
 s32 fn_1_E014(void)
 {
-    s32 num = 0;
     s32 i;
     OMOBJ *obj;
-    M674_WORK *work;
     M674_OBJ *base;
+    s32 num = 0;
+    M674_WORK *work;
 
     for (i = 0; i < 26; i++) {
         obj = lbl_1_bss_310[i];
@@ -1310,9 +1311,9 @@ void fn_1_E1C8(OMOBJ *obj)
 {
     M674_DRAWWORK *work = obj->data;
     ANIMDATA *anim;
+    HU3D_PARTICLE_DATA *data;
     s16 modelId;
     HU3D_PARTICLE *particle;
-    HU3D_PARTICLE_DATA *data;
     s32 i;
 
     work->color = lbl_1_data_678[0];
@@ -1371,8 +1372,8 @@ void fn_1_E4DC(OMOBJ *obj)
 {
     M674_DRAWWORK *work = obj->data;
     M674_DUST *dust;
-    s32 i;
     GXColor *color;
+    s32 i;
     s32 alpha;
 
     for (i = 0; i < 128; i++) {
@@ -1484,8 +1485,8 @@ void fn_1_E980(HU3D_MODEL *model, Mtx *mtx)
 
 void fn_1_E9D8(OMOBJ *obj, M674_WATER *water)
 {
-    s16 modelId = obj->mdlId[2];
     u32 size;
+    s16 modelId = obj->mdlId[2];
 
     Hu3DModelLayerSet(modelId, 4);
     if (water->copyBuf == NULL) {
@@ -1710,7 +1711,7 @@ void fn_1_F660(HuVecF *pos)
 {
     OMOBJ *obj = lbl_1_bss_6C0;
     M674_DRAWWORK *work = obj->data;
-    s32 modelId = obj->mdlId[0];
+    s16 modelId = obj->mdlId[0];
     HU3D_PARTICLE *particle = Hu3DData[modelId].hookData;
     HU3D_PARTICLE_DATA *data;
     s32 i;
@@ -1802,9 +1803,9 @@ void fn_1_FB38(OMOBJ *obj)
     s32 i;
     M674_SCOREENTRY *entry;
     s16 boxId;
-    MGSCORE *score;
     s16 grpId;
     s32 j;
+    MGSCORE *score;
 
     animStar = HuSprAnimRead(HuDataSelHeapReadNum(fn_1_E18(13), HU_MEMNUM_OVL, HEAP_MODEL));
     animNum = HuSprAnimRead(HuDataSelHeapReadNum(DATANUM(DATA_mgconst, 0x30), HU_MEMNUM_OVL, HEAP_MODEL));
@@ -2022,9 +2023,10 @@ void fn_1_10254(OMOBJ *obj)
 void fn_1_10308(OMOBJ *obj)
 {
     M674_COLLWORK *work = obj->data;
+    M674_COLL *a;
+    M674_COLL *b;
     s32 i;
     M674_COLL *collA;
-    M674_COLL *a;
     s32 j;
     void *collB;
 
@@ -2049,8 +2051,7 @@ void fn_1_10308(OMOBJ *obj)
         for (j = i + 1; j < 31; j++) {
             collB = work->body[j];
             if (collB != NULL) {
-                M674_COLL *b = collB;
-
+                b = collB;
                 if (!(b->flag & 1)) {
                     continue;
                 }
@@ -2074,8 +2075,7 @@ void fn_1_10308(OMOBJ *obj)
         for (j = 0; j < 10; j++) {
             collB = work->field[j];
             if (collB != NULL) {
-                M674_COLL *b = collB;
-
+                b = collB;
                 if (!(b->flag & 1)) {
                     continue;
                 }
@@ -2172,50 +2172,46 @@ BOOL fn_1_10950(M674_COLL *coll, M674_COLLCYL *cyl)
     float radiusZ;
     float angle;
 
-    if (pos->y < bottom) {
-        return FALSE;
-    }
-    depthY = top - pos->y;
-    if (depthY < 0.0f) {
-        return FALSE;
-    }
-    inX = rateIn * (pos->x - center->x);
-    inZ = pos->z - center->z;
-    distIn = sqrtf(inX * inX + inZ * inZ);
-    depthIn = distIn - radiusIn;
-    if (depthIn < 0.0f) {
-        return FALSE;
-    }
-    outX = rateOut * (pos->x - center->x);
-    outZ = pos->z - center->z;
-    distOut = sqrtf(outX * outX + outZ * outZ);
-    depthOut = radiusOut - distOut;
-    if (depthOut < 0.0f) {
-        return FALSE;
-    }
-    if (depthY < depthIn && depthY < depthOut && !(coll->flag & 4)) {
-        pos->y = top;
-        coll->vel->y = 0.0f;
-        coll->ground = cyl;
-    } else {
-        if (depthIn < depthOut) {
-            radiusX = cyl->inX - coll->radius;
-            radiusZ = cyl->inZ - coll->radius;
-            angle = 180.0 * (atan2(inX, inZ) / M_PI);
-        } else {
-            radiusX = cyl->outX + coll->radius;
-            radiusZ = cyl->outZ + coll->radius;
-            angle = 180.0 * (atan2(outX, outZ) / M_PI);
+    if (!(pos->y < bottom)) {
+        depthY = top - pos->y;
+        if (!(depthY < 0.0f)) {
+            inX = rateIn * (pos->x - center->x);
+            inZ = pos->z - center->z;
+            distIn = sqrtf(inX * inX + inZ * inZ);
+            depthIn = distIn - radiusIn;
+            if (!(depthIn < 0.0f)) {
+                outX = rateOut * (pos->x - center->x);
+                outZ = pos->z - center->z;
+                distOut = sqrtf(outX * outX + outZ * outZ);
+                depthOut = radiusOut - distOut;
+                if (!(depthOut < 0.0f)) {
+                    if (depthY < depthIn && depthY < depthOut && !(coll->flag & 4)) {
+                        pos->y = top;
+                        coll->vel->y = 0.0f;
+                        coll->ground = cyl;
+                    } else {
+                        if (depthIn < depthOut) {
+                            radiusX = cyl->inX - coll->radius;
+                            radiusZ = cyl->inZ - coll->radius;
+                            angle = 180.0 * (atan2(inX, inZ) / M_PI);
+                        } else {
+                            radiusX = cyl->outX + coll->radius;
+                            radiusZ = cyl->outZ + coll->radius;
+                            angle = 180.0 * (atan2(outX, outZ) / M_PI);
+                        }
+                        pos->x = center->x + radiusX * sin(M_PI * angle / 180.0);
+                        pos->z = center->z + radiusZ * cos(M_PI * angle / 180.0);
+                    }
+                    if (coll->hitHook != NULL) {
+                        coll->hitHook(coll, (M674_COLL *)cyl);
+                    }
+                    return TRUE;
+                }
+            }
         }
-        pos->x = center->x + radiusX * sin(M_PI * angle / 180.0);
-        pos->z = center->z + radiusZ * cos(M_PI * angle / 180.0);
     }
-    if (coll->hitHook != NULL) {
-        coll->hitHook(coll, (M674_COLL *)cyl);
-    }
-    return TRUE;
+    return FALSE;
 }
-
 BOOL fn_1_10F2C(M674_COLL *coll, M674_COLLAREA *area)
 {
     float rate = area->radiusZ / area->radiusX;
@@ -2319,13 +2315,13 @@ void *fn_1_113B8(s32 no)
     return NULL;
 }
 
-void *fn_1_11444(s32 type, s32 index)
+void *fn_1_11444(u32 type, s32 index)
 {
     OMOBJ *obj;
     M674_COLLWORK *work;
+    M674_COLLFIELD *base;
     s32 i;
     M674_COLLFIELD *coll;
-    M674_COLLFIELD *base;
 
     if (lbl_1_bss_6D0 != NULL) {
         obj = lbl_1_bss_6D0;
@@ -2420,7 +2416,7 @@ void fn_1_8894(M674_OBJ *work)
 {
 }
 
-void fn_1_88C8(M674_OBJ *work, s16 modelId)
+void fn_1_88C8(M674_OBJ *work, s32 modelId)
 {
 }
 
