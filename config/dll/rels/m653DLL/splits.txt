@@ -6,21 +6,76 @@ Sections:
 	.data       type:data align:8
 	.bss        type:bss align:8
 
-REL/m653DLL/tu_0000.cpp:
-	.text       start:0x00000000 end:0x000061CC
+REL/m653DLL/camera_obj.cpp:
+	.text       start:0x00000000 end:0x000006C0
+	.rodata     start:0x00000000 end:0x00000048
+	.data       start:0x00000000 end:0x00000060
+	.bss        start:0x00000000 end:0x00000028
+
+REL/m653DLL/player.cpp:
+	.text       start:0x000006C0 end:0x00002300
+	.rodata     start:0x00000048 end:0x00000128
+	.data       start:0x00000060 end:0x000000A8
+	.bss        start:0x00000028 end:0x00000030
+
+REL/m653DLL/com.cpp:
+	.text       start:0x00002300 end:0x000037E0
+	.rodata     start:0x00000128 end:0x00000190
+
+REL/m653DLL/cart.cpp:
+	.text       start:0x000037E0 end:0x00004E40
+	.rodata     start:0x00000190 end:0x000001F0
+	.data       start:0x000000A8 end:0x000000E8
+
+REL/m653DLL/hit.cpp:
+	.text       start:0x00004E40 end:0x000055FC
+	.rodata     start:0x000001F0 end:0x000001F8
+	.data       start:0x000000E8 end:0x00000120
+	.bss        start:0x00000030 end:0x00000038
+
+REL/m653DLL/dossun.cpp:
+	.text       start:0x000055FC end:0x000061CC
 	.ctors      start:0x00000000 end:0x00000004
+	.rodata     start:0x000001F8 end:0x00000270
+	.data       start:0x00000120 end:0x000001A0
+	.bss        start:0x00000038 end:0x00000040
 
-REL/m653DLL/tu_61CC.cpp:
-	.text       start:0x000061CC end:0x00008BA4
+REL/m653DLL/winner.cpp:
+	.text       start:0x000061CC end:0x00006920
+	.rodata     start:0x00000270 end:0x000002E0
+	.data       start:0x000001A0 end:0x000001B0
+
+REL/m653DLL/world.cpp:
+	.text       start:0x00006920 end:0x00007548
+	.rodata     start:0x000002E0 end:0x000002F0
+	.data       start:0x000001B0 end:0x00000220
+	.bss        start:0x00000040 end:0x00000050
+
+REL/m653DLL/gamemaster.cpp:
+	.text       start:0x00007548 end:0x00008BC4
 	.ctors      start:0x00000004 end:0x00000008
+	.rodata     start:0x000002F0 end:0x00000328
+	.data       start:0x00000220 end:0x00000298
+	.bss        start:0x00000050 end:0x00000068
 
-REL/m653DLL/tu_8BA4.cpp:
-	.text       start:0x00008BA4 end:0x0000A900
+REL/m653DLL/field.cpp:
+	.text       start:0x00008BC4 end:0x0000A820
+	.rodata     start:0x00000328 end:0x000003B8
+	.data       start:0x00000298 end:0x000002D0
+	.bss        start:0x00000070 end:0x000000B0
+
+REL/m653DLL/objectsetup.cpp:
+	.text       start:0x0000A820 end:0x0000A900
 	.ctors      start:0x00000008 end:0x0000000C
+	.rodata     start:0x000003B8 end:0x000003D0
+	.bss        start:0x000000B0 end:0x000000BC
 
-REL/m653DLL/tu_A900.cpp:
+REL/m653DLL/effect.cpp:
 	.text       start:0x0000A900 end:0x0000BD64
 	.ctors      start:0x0000000C end:0x00000010
+	.rodata     start:0x000003D0 end:0x00000470
+	.data       start:0x000002D0 end:0x00000308
+	.bss        start:0x000000C0 end:0x000000C4
 
 REL/m653DLL/player_table_1vs1.cpp:
 	.text       start:0x0000BD64 end:0x0000BE28

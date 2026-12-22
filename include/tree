@@ -70,11 +70,12 @@ public:
 
 	static void increment(node_base*& n);
 	static void balance_insert(node_base* x, node_base* root);
-	// m648's copy has the rotations inlined (888 instructions; 886 of the same shape with `inline` on them, which
-	// then breaks balance_insert): retail emits it after the rotations, this file emits it before them.
-	static void balance_erase(node_base* z, node_base* root);
-	static void rotate_right(node_base* x, node_base*& root);
+	// The members are emitted in the order of these declarations.
 	static void rotate_left(node_base* x, node_base*& root);
+	static void rotate_right(node_base* x, node_base*& root);
+	// m648's copy has the rotations inlined (888 instructions; 886 of the same shape with `inline` on them, which
+	// then breaks balance_insert).
+	static void balance_erase(node_base* z, node_base* root);
 };
 
 // n = the next node in order
