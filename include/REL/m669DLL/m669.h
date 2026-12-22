@@ -210,7 +210,7 @@ float fn_1_44C(HuVecF *vec);
 float fn_1_47C(HuVecF *a, HuVecF *b);
 void fn_1_4AC(HuVecF *out, HuVecF *a, HuVecF *b);
 void fn_1_4E4(HuVecF *out, HuVecF *a, HuVecF *b);
-void fn_1_51C(HuVecF *out, HuVecF *a, HuVecF *b);
+void fn_1_51C(HuVecF *out, const HuVecF *a, const HuVecF *b);
 float fn_1_554(HuVecF *out, HuVecF *in);
 void fn_1_734(HuVecF *out, HuVecF *in, float scale);
 void fn_1_76C(HuVecF *out, HuVecF *in, Mtx mtx);

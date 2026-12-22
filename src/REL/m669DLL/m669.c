@@ -930,7 +930,7 @@ void fn_1_7508(OMOBJ *obj)
     if (work->timer == 40) {
         float velY;
 
-        if (work->player->actor->gravity != 0.0f) {
+        if (work->player->actor->gravity) {
             velY = work->player->actor->gravity + work->player->actor->gravity * ((-1.0f + sqrtf(1.0f + 8.0f * (20000.0f / work->player->actor->gravity))) / 2.0f);
         } else {
             velY = 0.0f;
@@ -1090,7 +1090,6 @@ void fn_1_843C(OMOBJ *obj)
     float newRot;
     float angle;
     float cross;
-    float diff;
     HuVecF goalDir;
     HuVecF dir;
 
@@ -1113,8 +1112,7 @@ void fn_1_843C(OMOBJ *obj)
         newRot += M_PI * 2;
     }
     work->player->actor->rotY = 180.0f * newRot / M_PI;
-    diff = fabs(newRot - rot);
-    if (diff <= 0.01f) {
+    if (fabsf(newRot - rot) <= 0.01f) {
         fn_1_6F90(work, 0, 4.0f, HU3D_MOTATTR_LOOP);
         lbl_1_bss_A++;
         fn_1_248(obj, fn_1_8790);
@@ -1135,19 +1133,6 @@ void fn_1_8790(OMOBJ *obj)
         fn_1_248(obj, NULL);
         return;
     }
-}
-
-/* Plays a sound effect panned to a position */
-static inline void M669FXPlayPos(s32 seId, HuVecF *pos)
-{
-    HuVecF pos2D;
-    float pan;
-
-    Hu3D3Dto2D(pos, HU3D_CAM0, &pos2D);
-    pan = 64.0f * (pos2D.x / 576.0f);
-    pan = pan < 0.0f ? 0.0f : (pan > 64.0f ? 64.0f : pan);
-    pan += 32.0f;
-    HuAudFXPlayPan(seId, pan);
 }
 
 /* The balls' answer to an order: louder the more are left */
@@ -1283,11 +1268,6 @@ float fn_1_8F3C(M669_BALL *ball, float angle, float div)
     return diff;
 }
 
-static inline float M669VecAngle(HuVecF *vec)
-{
-    return atan2f(vec->x, vec->z);
-}
-
 /* A ball */
 void fn_1_9144(OMOBJ *obj)
 {
@@ -1394,7 +1374,7 @@ void fn_1_9864(OMOBJ *obj)
     fn_1_8A70(work);
     fn_1_51C(&dir, &lbl_1_rodata_150[work->no % M669_BALL_MAX], &work->pos);
     len = fn_1_554(&dir, &dir);
-    fn_1_8F3C(work, M669VecAngle(&dir), 5.0f);
+    fn_1_8F3C(work, atan2f(dir.x, dir.z), 5.0f);
     if (len < work->speed) {
         work->speed = 0.5f * len;
         Hu3DMotionSpeedSet(work->mdlId, work->speed / 3.0f);
@@ -1426,7 +1406,7 @@ void fn_1_9D24(OMOBJ *obj)
         fn_1_8F3C(work, (float)M_PI, 20.0f);
     } else {
         work->readyF = FALSE;
-        fn_1_8F3C(work, M669VecAngle(&dir), 2.0f);
+        fn_1_8F3C(work, atan2f(dir.x, dir.z), 2.0f);
         work->walkVel.x += 0.5 * (len * sin(work->rotY));
         work->walkVel.z += 0.5 * (len * cos(work->rotY));
     }
@@ -1463,7 +1443,7 @@ void fn_1_A3D8(OMOBJ *obj)
             minDir = dir;
         }
     }
-    fn_1_8F3C(work, M669VecAngle(&minDir), 10.0f);
+    fn_1_8F3C(work, atan2f(minDir.x, minDir.z), 10.0f);
     work->timer++;
     if (work->timer >= 20) {
         fn_1_248(obj, fn_1_A7E4);
@@ -1489,7 +1469,7 @@ void fn_1_A7E4(OMOBJ *obj)
     angle = 2.0 * (M_PI * frandf());
     radius = 800.0f * frandf();
     fn_1_31C(&dir, radius * sin(angle), 0.0f, radius * cos(angle));
-    work->goalRotY = M669VecAngle(&dir);
+    work->goalRotY = atan2f(dir.x, dir.z);
     Hu3DMotionSpeedSet(work->mdlId, work->speed / 3.0f);
     fn_1_248(obj, fn_1_E0C0);
 }
@@ -1589,9 +1569,15 @@ void fn_1_AF60(OMOBJ *obj)
 void fn_1_B1C0(OMOBJ *obj)
 {
     M669_BALL *work = obj->data;
+    HuVecF pos2D;
+    float pan;
 
     fn_1_8A70(work);
-    M669FXPlayPos(0x891, &work->pos);
+    Hu3D3Dto2D(&work->pos, HU3D_CAM0, &pos2D);
+    pan = 64.0f * (pos2D.x / 576.0f);
+    pan = pan < 0.0f ? 0.0f : (pan > 64.0f ? 64.0f : pan);
+    pan += 32.0f;
+    HuAudFXPlayPan(0x891, pan);
     work->speed = 15.0f;
     fn_1_248(obj, fn_1_B3D0);
 }
@@ -1630,7 +1616,7 @@ void fn_1_B3D0(OMOBJ *obj)
         fn_1_248(obj, fn_1_B960);
         return;
     }
-    fn_1_8F3C(work, M669VecAngle(&side), 10.0f);
+    fn_1_8F3C(work, atan2f(side.x, side.z), 10.0f);
     work->walkVel.x += work->speed * sin(work->rotY);
     work->walkVel.z += work->speed * cos(work->rotY);
     if (len > 1200.0f) {
@@ -1651,7 +1637,7 @@ void fn_1_B960(OMOBJ *obj)
     fn_1_51C(&dir, &origin, &work->pos);
     len = fn_1_554(&dir, &dir);
     fn_1_734(&back, &dir, -1.0f);
-    fn_1_8F3C(work, M669VecAngle(&back), 10.0f);
+    fn_1_8F3C(work, atan2f(back.x, back.z), 10.0f);
     work->walkVel.x += work->speed * sin(work->rotY);
     work->walkVel.z += work->speed * cos(work->rotY);
     if (len > 1200.0f) {
