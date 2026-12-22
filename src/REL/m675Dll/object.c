@@ -221,8 +221,8 @@ OMOBJ *fn_1_7998(s32 type, s32 index)
 {
     OMOBJ *obj;
     OMOBJ **list;
-    s32 i;
     M675_WORK *work;
+    s32 i;
 
     for (list = lbl_1_bss_334, i = 0; i < 128; i++, list++) {
         obj = *list;
@@ -272,60 +272,12 @@ void fn_1_7A20(OMOBJ *obj, s32 motNo, s32 shapeF)
 
 void fn_1_7B58(OMOBJ *obj, s32 motNo)
 {
-    M675_WORK *work = obj->data;
-    M675_OBJ *base = &work->obj;
-    s32 modelId;
-    s32 motId;
-    M675_MOTDEF *mot;
-
-    if (base->motNo != motNo && motNo < 9) {
-        motId = obj->mtnId[motNo];
-        work->motCnt = 0;
-        base->motTime = 0;
-        if (motId == -1) {
-            base->shiftF = 0;
-        } else {
-            mot = &work->def->mot[motNo];
-            modelId = obj->mdlId[0];
-            if (base->motNo < 0 || mot->shift == 0.0) {
-                Hu3DMotionSet(modelId, motId);
-                Hu3DModelAttrSet(modelId, mot->attr);
-            } else {
-                Hu3DMotionShiftSet(modelId, motId, 0.0f, 60.0f * mot->shift, mot->attr);
-            }
-            base->motNo = motNo;
-        }
-    }
+    fn_1_7A20(obj, motNo, FALSE);
 }
 
 void fn_1_7C64(OMOBJ *obj, s32 motNo)
 {
-    M675_WORK *work = obj->data;
-    M675_OBJ *base = &work->obj;
-    s32 modelId;
-    s32 motId;
-    M675_MOTDEF *mot;
-
-    if (base->motNo != motNo && motNo < 9) {
-        motId = obj->mtnId[motNo];
-        work->motCnt = 0;
-        base->motTime = 0;
-        if (motId == -1) {
-            base->shiftF = 0;
-        } else {
-            mot = &work->def->mot[motNo];
-            modelId = obj->mdlId[0];
-            if (base->motNo < 0 || mot->shift == 0.0) {
-                Hu3DMotionShapeSet(modelId, motId);
-                Hu3DMotionSet(modelId, motId);
-                Hu3DModelAttrSet(modelId, mot->attr);
-            } else {
-                Hu3DMotionShapeSet(modelId, motId);
-                Hu3DMotionShiftSet(modelId, motId, 0.0f, 60.0f * mot->shift, mot->attr);
-            }
-            base->motNo = motNo;
-        }
-    }
+    fn_1_7A20(obj, motNo, TRUE);
 }
 
 BOOL fn_1_7D88(OMOBJ *obj)
@@ -405,8 +357,8 @@ void fn_1_E48(s32 modelId, char *name, s32 flag);
 void fn_1_80D0(OMOBJ *obj)
 {
     M675_WORK *work = obj->data;
-    s32 modelId = obj->mdlId[0];
     s32 size;
+    s32 modelId = obj->mdlId[0];
 
     lbl_1_bss_330 = obj;
     fn_1_E48(modelId, lbl_1_data_750, 1);
@@ -454,7 +406,7 @@ void fn_1_8394(s32 frameOfs, HuVecF *pos, HuVecF *rot)
         frame -= work->unk1DC - 1;
     }
     if (frame < 0) {
-        frame = work->unk1DC + frame - 1;
+        frame += work->unk1DC - 1;
     }
     if (frame >= work->unk1DC) {
         frame = work->unk1DC - 1;
@@ -598,7 +550,7 @@ void fn_1_8FE0(OMOBJ *obj)
     s32 j;
     s32 a;
     s32 b;
-    u8 temp;
+    s32 temp;
 
     for (i = 0; i < 20; i++) {
         order[i] = lbl_1_rodata_2F0[i];
@@ -609,12 +561,12 @@ void fn_1_8FE0(OMOBJ *obj)
             b = (s32)(8.0 * ((1.0 / 65536.0) * (float)(s32)(u16)frand())) + 1;
             temp = order[a];
             order[a] = order[b];
-            order[b] = temp;
+            order[b] = (u8)temp;
             a = i + 10;
             b = (s32)(8.0 * ((1.0 / 65536.0) * (float)(s32)(u16)frand())) + 11;
             temp = order[a];
             order[a] = order[b];
-            order[b] = temp;
+            order[b] = (u8)temp;
         }
     }
     work->obj.pos = lbl_1_rodata_2B0[work->index];
