@@ -28,8 +28,8 @@ public:
     void deleteItem();
     void procTurn();
     void procFaceCamera();
-    void procStart() {}
     void procStop() {}
+    void procStart() {}
     void setProc(ProcFunc proc) { m_proc = proc; }
 
     ProcFunc m_proc;   /* 0x08 */
@@ -56,8 +56,8 @@ public:
     virtual ~CPlayer();
     virtual void setResult(bool win) {}
     virtual void finish() {}
-    virtual void start() { setProc(&CPlayer::procStart); }
     virtual void stop() { setProc(&CPlayer::procStop); }
+    virtual void start() { setProc(&CPlayer::procStart); }
 
     std::vector<int> m_mot_id;         /* 0x78 */
     std::auto_ptr<CModel> m_model;     /* 0x84 */

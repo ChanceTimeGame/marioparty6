@@ -3,7 +3,7 @@
 #define M604DLL_INTRO_H
 
 #include "REL/m604DLL/gameobject.h"
-#include "REL/m604DLL/hiteff.h"
+#include "REL/m604DLL/splash.h"
 #include "REL/m604DLL/model.h"
 #include "REL/m604DLL/singleton.h"
 #include <memory>
@@ -18,7 +18,7 @@ public:
     virtual void on_update();
 
     std::auto_ptr<CModel> m_model; /* 0x10 */
-    std::auto_ptr<CHitEff> m_eff;  /* 0x14 */
+    std::auto_ptr<CSplash> m_eff;  /* 0x14 */
     Vec m_pos;                     /* 0x18 */
     Vec m_rot;                     /* 0x24 */
     float m_time;                  /* 0x30 */

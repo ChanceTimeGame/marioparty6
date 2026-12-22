@@ -7,7 +7,7 @@
 #include "REL/m604DLL/a_set.h"
 #include "REL/m604DLL/game.h"
 #include "REL/m604DLL/gameobject.h"
-#include "REL/m604DLL/hiteff.h"
+#include "REL/m604DLL/splash.h"
 #include "REL/m604DLL/model.h"
 #include "REL/m604DLL/singleton.h"
 #include "REL/m604DLL/tlink.h"
@@ -95,7 +95,7 @@ public:
     bool m_hit;                      /* 0x6C */
     bool m_motionOn;                 /* 0x6D */
     int m_frame;                     /* 0x70 */
-    std::auto_ptr<CHitEff> m_eff;    /* 0x74 */
+    std::auto_ptr<CSplash> m_eff;    /* 0x74 */
     ProcFunc m_proc;                 /* 0x78 */
 };
 

@@ -466,7 +466,7 @@ CPatapata::CPatapata(const CModel &model, int playerNo, int type)
     m_model->setRot(&m_rot);
     SetVec(&m_basePos, 0.0f, 0.0f, 0.0f);
     if (m_type == TYPE_ITEM) {
-        m_eff.reset(new CHitEff(playerNo));
+        m_eff.reset(new CSplash(playerNo));
     } else {
         setMotion(0, false, 16.0f);
     }
