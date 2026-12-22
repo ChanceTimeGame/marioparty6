@@ -68,7 +68,7 @@ public:
 	size_type size() const { return tree_.size(); }
 
 	mapped_type& operator[](const key_type& x) { return tree_.find_or_insert(x)->second; }
-	size_type erase(const key_type& x) { return tree_.erase_key(x); }
+	size_type erase(const key_type& x) { return __erase_key(tree_, x); }
 
 	pair<iterator, bool> insert(const value_type& x) { return tree_.insert_unique(x); }
 	iterator find(const key_type& x)

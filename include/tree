@@ -16,6 +16,7 @@
 #include <mslconfig>
 #include <memory>
 #include <limits>
+#include <iterator>
 #include <utility>
 
 namespace std {
@@ -33,7 +34,8 @@ public:
 	class parent_color
 	{
 	public:
-		node_base* parent() const { return (node_base*)(p_ & ~1UL); }
+		node_base* ptr() const { return (node_base*)(p_ & ~1UL); }
+		node_base* parent() const { return ptr(); }
 		void set_parent(node_base* p) { p_ = (unsigned long)p | (p_ & 1); }
 		// x's parent, this color (the rotations' y->set_parent(x->parent()))
 		void set_parent(const parent_color& x) { p_ = (x.p_ & ~1UL) | (p_ & 1); }
@@ -64,18 +66,12 @@ public:
 				n = n->left_;
 			return n;
 		}
-		static node_base* next(node_base* n)
-		{
-			if (n->right_ != 0)
-				return min(n->right_);
-			while (n != n->parent_.parent()->left_)
-				n = n->parent_.parent();
-			return n->parent_.parent();
-		}
 	};
 
 	static void increment(node_base*& n);
 	static void balance_insert(node_base* x, node_base* root);
+	// m648's copy has the rotations inlined (888 instructions; 886 of the same shape with `inline` on them, which
+	// then breaks balance_insert): retail emits it after the rotations, this file emits it before them.
 	static void balance_erase(node_base* z, node_base* root);
 	static void rotate_right(node_base* x, node_base*& root);
 	static void rotate_left(node_base* x, node_base*& root);
@@ -195,7 +191,7 @@ __red_black_tree<N>::balance_erase(node_base* z, node_base* root)
 {
 	node_base* y = z;
 	if (z->left_ != 0 && z->right_ != 0)
-		y = node_base::next(y);
+		increment(y);
 	node_base* x = y->left_ != 0 ? y->left_ : y->right_;
 	node_base* w = y->parent_.parent();
 	if (x != 0)
@@ -211,7 +207,7 @@ __red_black_tree<N>::balance_erase(node_base* z, node_base* root)
 		y->parent_.parent()->right_ = x;
 		left = false;
 	}
-	bool black = !y->is_red();
+	bool black = y->color() == 0;
 	if (y != z)
 	{
 		y->parent_.set_parent(z->parent_);
@@ -249,7 +245,7 @@ __red_black_tree<N>::balance_erase(node_base* z, node_base* root)
 					rotate_left(w, root);
 					s = w->right_;
 				}
-				if ((s->left_ == 0 || !s->left_->is_red()) && (s->right_ == 0 || !s->right_->is_red()))
+				if ((s->left_ == 0 || s->left_->color() == 0) && (s->right_ == 0 || s->right_->color() == 0))
 				{
 					s->set_red();
 					x = w;
@@ -258,7 +254,7 @@ __red_black_tree<N>::balance_erase(node_base* z, node_base* root)
 				}
 				else
 				{
-					if (s->right_ == 0 || !s->right_->is_red())
+					if (s->right_ == 0 || s->right_->color() == 0)
 					{
 						s->left_->set_black();
 						s->set_red();
@@ -282,7 +278,7 @@ __red_black_tree<N>::balance_erase(node_base* z, node_base* root)
 					rotate_right(w, root);
 					s = w->left_;
 				}
-				if ((s->left_ == 0 || !s->left_->is_red()) && (s->right_ == 0 || !s->right_->is_red()))
+				if ((s->left_ == 0 || s->left_->color() == 0) && (s->right_ == 0 || s->right_->color() == 0))
 				{
 					s->set_red();
 					x = w;
@@ -291,7 +287,7 @@ __red_black_tree<N>::balance_erase(node_base* z, node_base* root)
 				}
 				else
 				{
-					if (s->left_ == 0 || !s->left_->is_red())
+					if (s->left_ == 0 || s->left_->color() == 0)
 					{
 						s->right_->set_black();
 						s->set_red();
@@ -359,14 +355,13 @@ public:
 	{
 	public:
 		const_iterator() {}
-		const_iterator(const iterator& i) : node_(i.node_) {}
-		const_reference operator*() const { return ((node*)node_)->data_; }
-		const_pointer operator->() const { return &((node*)node_)->data_; }
-		const_iterator& operator++() { tree_base::increment(node_); return *this; }
-		bool operator==(const const_iterator& y) const { return node_ == y.node_; }
-		bool operator!=(const const_iterator& y) const { return node_ != y.node_; }
+		const_iterator(const iterator& i) : it_(i) {}
+		const_reference operator*() const { return *it_; }
+		const_iterator& operator++() { tree_base::increment(it_.node_); return *this; }
+		bool operator==(const const_iterator& y) const { return it_.node_ == y.it_.node_; }
+		bool operator!=(const const_iterator& y) const { return it_.node_ != y.it_.node_; }
 	private:
-		node_base* node_;
+		iterator it_;
 		friend class __tree;
 	};
 
@@ -374,14 +369,13 @@ public:
 	__tree(const __tree& x);
 	~__tree() { if (root()) destroy(root()); }
 
-	iterator begin() { return iterator(leftmost_.first()); }
+	iterator begin() { return leftmost_.first(); }
 	iterator end() { return end_node(); }
 	size_type size() const { return size_.first(); }
 	bool empty() const { return size_.first() == 0; }
 	size_type max_size() const { return numeric_limits<size_type>::max(); }
 
 	template <class K> iterator find(const K& x);
-	template <class K> size_type erase_key(const K& x);
 	void erase(iterator position);
 	pair<iterator, bool> insert_unique(const value_type& x);
 
@@ -391,9 +385,10 @@ private:
 	Metrowerks::compressed_pair<node_base*, value_compare>        leftmost_;	// +8 begin
 
 	node_base* end_node() { return (node_base*)&header_; }
-	// The cast to node*& is one more inline level (retail: `addi rA,this,4; mr rB,rA`).
+	// root() goes through root_base(): two inline levels below the destructor (m648 event.cpp 13A68, 150A8)
 	node* root() const { return (node*)header_.first(); }
-	node*& root() { return (node*&)header_.first(); }
+	node_base*& root_base() { return header_.first(); }
+	node*& root() { return (node*&)root_base(); }
 	allocator_type&      value_alloc() { return size_.second(); }
 	node_allocator_type& node_alloc() { return header_.second(); }
 	node_base*& begin_node() { return leftmost_.first(); }
@@ -539,18 +534,6 @@ __tree<T, Compare, Allocator>::copy_tree(node* n)
 }
 
 template <class T, class Compare, class Allocator>
-template <class K>
-typename __tree<T, Compare, Allocator>::size_type
-__tree<T, Compare, Allocator>::erase_key(const K& x)
-{
-	iterator i = find(x);
-	if (i == end())
-		return 0;
-	erase(i);
-	return 1;
-}
-
-template <class T, class Compare, class Allocator>
 void
 __tree<T, Compare, Allocator>::erase(iterator position)
 {
@@ -561,6 +544,18 @@ __tree<T, Compare, Allocator>::erase(iterator position)
 	value_alloc().destroy(&n->data_);
 	node_alloc().deallocate(n, 1);
 	--size_.first();
+}
+
+// Erase by key: a function template of its own in retail (m648 14E30 is emitted ahead of the member templates).
+template <class Tree, class K>
+typename Tree::size_type
+__erase_key(Tree& t, const K& x)
+{
+	typename Tree::iterator i = t.find(x);
+	if (i == t.end())
+		return 0;
+	t.erase(i);
+	return 1;
 }
 
 } // namespace std

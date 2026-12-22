@@ -48,32 +48,12 @@ public:
 
     void addListener(int ch, CEventListener *listener);
     void removeListener(CEventListener *listener);
-    void dispatch(const CEvent *event);
-    void update()
-    {
-        float time = FrameToSec(++m_frame);
-        m_time = time;
-        EventQueue &queue = m_queue;
-        while (!queue.empty()) {
-            const CTimedEvent &event = queue.top();
-            if (event.time > time) {
-                break;
-            }
-            dispatch(&event);
-            queue.pop();
-        }
-    }
-    void send(const CEvent *event, float delay)
-    {
-        if (delay > 0.0f) {
-            float t = m_time + delay;
-            m_queue.push(CTimedEvent(*event, t));
-        } else {
-            dispatch(event);
-        }
-    }
+    void dispatch(const CEvent &event);
+    void update();
 
     static CEventBroadcaster *getInstance() { return s_self; }
+
+    friend void SendEvent(const CEvent &event, float delay);
 
 private:
     typedef std::set<CEventListener *> ListenerSet;
@@ -98,7 +78,7 @@ public:
     static void Update();
 };
 
-void SendEvent(const CEvent *event, float delay);
+void SendEvent(const CEvent &event, float delay);
 void SendEvent(int ch, int type, void *data, float delay);
 void SendEvent(int ch, int type, float delay);
 

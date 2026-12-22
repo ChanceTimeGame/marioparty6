@@ -45,6 +45,21 @@ CEventManager::~CEventManager()
     delete CEventBroadcaster::getInstance();
 }
 
+inline void CEventBroadcaster::update()
+{
+    float time = FrameToSec(++m_frame);
+
+    m_time = time;
+    while (!m_queue.empty()) {
+        const CTimedEvent &event = m_queue.top();
+        if (event.time > time) {
+            break;
+        }
+        dispatch(event);
+        m_queue.pop();
+    }
+}
+
 /* once a frame: advances the clock and sends the events that are due */
 void CEventManager::Update()
 {
@@ -55,11 +70,11 @@ void CEventManager::Update()
     }
 }
 
-static int CallListener(CEventListener *listener, const CEvent *event);
+static int CallListener(CEventListener *listener, const CEvent &event);
 
-void CEventBroadcaster::dispatch(const CEvent *event)
+void CEventBroadcaster::dispatch(const CEvent &event)
 {
-    ListenerMap::iterator it = m_listener.find(event->ch);
+    ListenerMap::iterator it = m_listener.find(event.ch);
 
     if (it != m_listener.end()) {
         ListenerSet &listener = it->second;
@@ -68,22 +83,26 @@ void CEventBroadcaster::dispatch(const CEvent *event)
             return;
         }
     }
-    printf("CEventBroadcaster::WARNING\nlistener not found in ch.%d\n", event->ch);
+    printf("CEventBroadcaster::WARNING\nlistener not found in ch.%d\n", event.ch);
 }
 
-static int CallListener(CEventListener *listener, const CEvent *event)
+static int CallListener(CEventListener *listener, const CEvent &event)
 {
-    listener->on_event(event);
+    listener->on_event(&event);
     return 0;
 }
 
 /* sends event after delay seconds, or now when delay is not positive */
-void SendEvent(const CEvent *event, float delay)
+void SendEvent(const CEvent &event, float delay)
 {
     CEventBroadcaster *broadcaster = CEventBroadcaster::getInstance();
 
     if (broadcaster) {
-        broadcaster->send(event, delay);
+        if (delay > 0.0f) {
+            broadcaster->m_queue.push(CTimedEvent(event, broadcaster->m_time + delay));
+        } else {
+            broadcaster->dispatch(event);
+        }
     }
 }
 
@@ -113,14 +132,14 @@ void SendEvent(int ch, int type, void *data, float delay)
 {
     CEvent event = { ch, type, data };
 
-    SendEvent(&event, delay);
+    SendEvent(event, delay);
 }
 
 void SendEvent(int ch, int type, float delay)
 {
     CEvent event = { ch, type };
 
-    SendEvent(&event, delay);
+    SendEvent(event, delay);
 }
 
 float FrameToSec(float frame)

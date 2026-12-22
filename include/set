@@ -45,7 +45,7 @@ public:
 		pair<typename tree_type::iterator, bool> r = tree_.insert_unique(x);
 		return pair<iterator, bool>(r.first, r.second);
 	}
-	size_type erase(const key_type& x) { return tree_.erase_key(x); }
+	size_type erase(const key_type& x) { return __erase_key(tree_, x); }
 	iterator find(const key_type& x) { return tree_.find(x); }
 };
 
