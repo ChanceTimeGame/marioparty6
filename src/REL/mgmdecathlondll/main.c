@@ -345,13 +345,15 @@ void fn_1_F184(void)
                     HuPrcVSleep();
                 }
             }
+            lbl_1_data_C74 = HuAudSStreamPlay(63);
             MgModeSubMode = 15;
             fn_1_5DF8();
             fn_1_8778(TRUE);
             HuPrcVSleep();
             break;
         case 15:
-            if (fn_1_6188()) {
+            result = fn_1_6188();
+            if (result) {
                 MgModeSubMode = 16;
             }
             HuPrcVSleep();

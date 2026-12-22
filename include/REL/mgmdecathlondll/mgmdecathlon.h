@@ -44,6 +44,21 @@ typedef struct MgdScore_s {
     s32 score; //0x08
 } MGD_SCORE; //size 0xC
 
+/* one player's row of the score board: lbl_1_bss_B8->data is an array of four */
+typedef struct MgdBoard_s {
+    s16 rank; //0x00
+    s16 nextRank; //0x02
+    s16 prevRank; //0x04
+    s16 pos; //0x06 row from the top
+    s16 nextPos; //0x08
+    s16 prevPos; //0x0A
+    HU3D_MODELID rankMdl[4]; //0x0C
+    HU3D_MODELID charMdl; //0x14
+    HU3D_MODELID scoreMdl[5][10]; //0x16
+    HU3D_MODELID plusMdl; //0x7A
+    HU3D_MODELID pointMdl[4][10]; //0x7C
+} MGD_BOARD; //size 0xCC
+
 typedef struct MgdMg_s {
     s16 mgNo; //0x00
     MG_DATA *data; //0x04
