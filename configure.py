@@ -1343,7 +1343,13 @@ config.libs = [
     Rel(
         "mgmrenshodll",
         objects={
-            Object(NonMatching, "REL/mgmrenshodll/mgmrensho.c"),
+            Object(Matching, "REL/mgmrenshodll/movie.c"),
+            Object(Matching, "REL/mgmrenshodll/camera.c"),
+            Object(Matching, "REL/mgmrenshodll/window.c"),
+            Object(Matching, "REL/mgmrenshodll/stage.c"),
+            Object(Matching, "REL/mgmrenshodll/guide.c"),
+            Object(Matching, "REL/mgmrenshodll/player.c"),
+            Object(Matching, "REL/mgmrenshodll/main.c"),
         },
     ),
     Rel(
