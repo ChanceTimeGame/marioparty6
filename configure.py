@@ -1178,7 +1178,9 @@ config.libs = [
     Rel(
         "m643DLL",
         objects={
-            Object(NonMatching, "REL/m643DLL/m643.c"),
+            Object(Matching, "REL/m643DLL/setup.c"),
+            Object(Matching, "REL/m643DLL/vecmath.c"),
+            Object(Matching, "REL/m643DLL/m643.c"),
         },
     ),
     Rel(
