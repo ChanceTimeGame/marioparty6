@@ -5,3 +5,43 @@ Sections:
 	.rodata     type:rodata align:32
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/m604DLL/tu_0000.cpp:
+	.text       start:0x00000000 end:0x000077A0
+	.ctors      start:0x00000000 end:0x00000004
+
+REL/m604DLL/tu_77A0.cpp:
+	.text       start:0x000077A0 end:0x000078AC
+	.ctors      start:0x00000004 end:0x00000008
+
+REL/m604DLL/tu_78AC.cpp:
+	.text       start:0x000078AC end:0x00014A38
+	.ctors      start:0x00000008 end:0x0000000C
+
+REL/m604DLL/tu_14A38.cpp:
+	.text       start:0x00014A38 end:0x00016920
+
+REL/global_destructor_chain.c:
+	.text       start:0x00016920 end:0x000169A8
+	.dtors      start:0x00000000 end:0x00000004
+
+REL/ptmf.c:
+	.text       start:0x000169A8 end:0x00016AF0
+
+REL/m604DLL/tu_16AF0.cpp:
+	.text       start:0x00016AF0 end:0x0001850C
+	.ctors      start:0x0000000C end:0x00000010
+
+REL/m604DLL/tu_1850C.cpp:
+	.text       start:0x0001850C end:0x000190E0
+	.ctors      start:0x00000010 end:0x00000014
+
+REL/m604DLL/tu_190E0.cpp:
+	.text       start:0x000190E0 end:0x0001B700
+	.ctors      start:0x00000014 end:0x00000018
+
+REL/runtime.c:
+	.text       start:0x0001B700 end:0x0001C144
+
+REL/m604DLL/tu_1C144.cpp:
+	.text       start:0x0001C144 end:0x0001CD9C

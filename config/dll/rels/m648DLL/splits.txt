@@ -5,3 +5,63 @@ Sections:
 	.rodata     type:rodata align:32
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/m648DLL/tu_0000.cpp:
+	.text       start:0x00000000 end:0x000011C8
+	.ctors      start:0x00000000 end:0x00000004
+
+REL/m648DLL/tu_11C8.cpp:
+	.text       start:0x000011C8 end:0x00003614
+	.ctors      start:0x00000004 end:0x00000008
+
+REL/m648DLL/tu_3614.cpp:
+	.text       start:0x00003614 end:0x000041F0
+	.ctors      start:0x00000008 end:0x0000000C
+
+REL/m648DLL/tu_41F0.cpp:
+	.text       start:0x000041F0 end:0x00005A34
+	.ctors      start:0x0000000C end:0x00000010
+
+REL/m648DLL/tu_5A34.cpp:
+	.text       start:0x00005A34 end:0x00008608
+	.ctors      start:0x00000010 end:0x00000014
+
+REL/m648DLL/tu_8608.cpp:
+	.text       start:0x00008608 end:0x00008740
+	.ctors      start:0x00000014 end:0x00000018
+
+REL/m648DLL/tu_8740.cpp:
+	.text       start:0x00008740 end:0x0000A9A8
+	.ctors      start:0x00000018 end:0x0000001C
+
+REL/m648DLL/tu_A9A8.cpp:
+	.text       start:0x0000A9A8 end:0x0000D000
+	.ctors      start:0x0000001C end:0x00000020
+
+REL/m648DLL/tu_D000.cpp:
+	.text       start:0x0000D000 end:0x00010038
+
+REL/global_destructor_chain.c:
+	.text       start:0x00010038 end:0x000100C0
+	.dtors      start:0x00000000 end:0x00000004
+
+REL/ptmf.c:
+	.text       start:0x000100C0 end:0x00010208
+
+REL/m648DLL/tu_10208.cpp:
+	.text       start:0x00010208 end:0x0001C994
+	.ctors      start:0x00000020 end:0x00000024
+
+REL/m648DLL/tu_1C994.cpp:
+	.text       start:0x0001C994 end:0x0001D568
+	.ctors      start:0x00000024 end:0x00000028
+
+REL/m648DLL/tu_1D568.cpp:
+	.text       start:0x0001D568 end:0x0001FB88
+	.ctors      start:0x00000028 end:0x0000002C
+
+REL/runtime.c:
+	.text       start:0x0001FB88 end:0x000205CC
+
+REL/m648DLL/tu_205CC.cpp:
+	.text       start:0x000205CC end:0x0002329C

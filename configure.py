@@ -1424,6 +1424,37 @@ config.libs = [
         },
     ),
     Rel(
+        "m604DLL",
+        objects={
+            Object(NonMatching, "REL/m604DLL/tu_0000.cpp"),
+            Object(NonMatching, "REL/m604DLL/tu_77A0.cpp"),
+            Object(NonMatching, "REL/m604DLL/tu_78AC.cpp"),
+            Object(NonMatching, "REL/m604DLL/tu_14A38.cpp"),
+            Object(NonMatching, "REL/m604DLL/tu_16AF0.cpp"),
+            Object(NonMatching, "REL/m604DLL/tu_1850C.cpp"),
+            Object(NonMatching, "REL/m604DLL/tu_190E0.cpp"),
+            Object(NonMatching, "REL/m604DLL/tu_1C144.cpp"),
+        },
+    ),
+    Rel(
+        "m648DLL",
+        objects={
+            Object(NonMatching, "REL/m648DLL/tu_0000.cpp"),
+            Object(NonMatching, "REL/m648DLL/tu_11C8.cpp"),
+            Object(NonMatching, "REL/m648DLL/tu_3614.cpp"),
+            Object(NonMatching, "REL/m648DLL/tu_41F0.cpp"),
+            Object(NonMatching, "REL/m648DLL/tu_5A34.cpp"),
+            Object(NonMatching, "REL/m648DLL/tu_8608.cpp"),
+            Object(NonMatching, "REL/m648DLL/tu_8740.cpp"),
+            Object(NonMatching, "REL/m648DLL/tu_A9A8.cpp"),
+            Object(NonMatching, "REL/m648DLL/tu_D000.cpp"),
+            Object(NonMatching, "REL/m648DLL/tu_10208.cpp"),
+            Object(NonMatching, "REL/m648DLL/tu_1C994.cpp"),
+            Object(NonMatching, "REL/m648DLL/tu_1D568.cpp"),
+            Object(NonMatching, "REL/m648DLL/tu_205CC.cpp"),
+        },
+    ),
+    Rel(
         "mdbankdll",
         objects={
             Object(NonMatching, "REL/mdbankdll/mdbank.c"),
