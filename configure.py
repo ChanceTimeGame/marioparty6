@@ -1220,6 +1220,38 @@ config.libs = [
         },
     ),
     Rel(
+        "m676Dll",
+        objects={
+            Object(NonMatching, "REL/m676Dll/m676.c"),
+        },
+    ),
+    Rel(
+        "m626Dll",
+        objects={
+            Object(NonMatching, "REL/m626Dll/m626.c"),
+        },
+    ),
+    Rel(
+        "m663dll",
+        objects={
+            Object(NonMatching, "REL/m663dll/m663.c"),
+        },
+    ),
+    Rel(
+        "m622DLL",
+        objects={
+            Object(NonMatching, "REL/m622DLL/tu_0000.cpp"),
+            Object(NonMatching, "REL/m622DLL/tu_04EC.cpp"),
+            Object(NonMatching, "REL/m622DLL/tu_53C4.cpp"),
+            Object(NonMatching, "REL/m622DLL/tu_56B4.cpp"),
+            Object(NonMatching, "REL/m622DLL/tu_8AA4.cpp"),
+            Object(NonMatching, "REL/m622DLL/tu_C57C.cpp"),
+            Object(NonMatching, "REL/m622DLL/tu_E60C.cpp"),
+            Object(NonMatching, "REL/m622DLL/tu_F1E0.cpp"),
+            Object(NonMatching, "REL/m622DLL/tu_12244.cpp"),
+        },
+    ),
+    Rel(
         "mdbankdll",
         objects={
             Object(NonMatching, "REL/mdbankdll/mdbank.c"),
