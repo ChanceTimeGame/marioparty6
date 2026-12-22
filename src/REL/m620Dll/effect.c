@@ -130,7 +130,7 @@ void fn_1_B9F0(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx)
                 data->color.a = 180;
             case 1:
                 data->scale += 4.0;
-                data->zRot += M_PI * 0.5 / 180.0;
+                data->zRot += MTXDegToRad(0.5);
                 data->color.a -= 4;
                 if (data->pos.y < -100.0 || data->scale <= 0.0f || data->color.a > 240) {
                     data->time = -1;
@@ -180,7 +180,7 @@ void fn_1_BD10(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx)
                 data->time++;
                 data->parManId = 0;
                 data->scale = 20.0 + 10.0 * ((1.0 / 65536.0) * (float)(s32)(u16)frand());
-                data->zRot = (M_PI / 180.0) * (360.0 * ((1.0 / 65536.0) * (float)(s32)(u16)frand()));
+                data->zRot = MTXDegToRad(360.0 * ((1.0 / 65536.0) * (float)(s32)(u16)frand()));
                 data->color = lbl_1_rodata_3E0[frand() & 7];
             case 1:
                 alpha = data->color.a - data->parManId;
@@ -189,7 +189,7 @@ void fn_1_BD10(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx)
                     data->scale = 0.0f;
                 } else {
                     data->color.a = alpha;
-                    data->zRot += M_PI * 5.0 / 180.0;
+                    data->zRot += MTXDegToRad(5.0);
                     data->parManId++;
                 }
                 break;
@@ -352,55 +352,68 @@ void fn_1_C564(HU3D_MODEL *model, Mtx *mtx)
 
 void fn_1_C5E8(M620_ROPE *rope, s32 num)
 {
-    M620_HITCYL *hit;
-    HuVecF *pos;
-    float radius;
-    float top;
-    float slope;
+    M620_HIT *hit;
+    M620_HITCYL *cyl;
+    HuVecF *center;
     s32 i;
-    HuVecF *node;
+    M620_NODE *node;
+    HuVecF *pos;
     float x;
     float z;
+    float radius;
+    float top;
     float dist;
+    float floorY;
     float y;
     float depth;
     float angle;
+    float edgeY;
+    float slope;
 
     if (rope->ringNo == -1) {
         return;
     }
-    hit = (M620_HITCYL *)fn_1_10118(3, rope->ringNo);
+    hit = fn_1_10118(3, rope->ringNo);
     if (hit == NULL) {
         return;
     }
-    pos = hit->pos;
-    radius = hit->radius + hit->range;
-    top = hit->pos->y + hit->bottom + hit->height;
-    slope = ((top - 60.0) - top) / radius;
+    cyl = &hit->cyl;
+    center = cyl->pos;
+    radius = cyl->radius + cyl->range;
+    top = cyl->height + (cyl->pos->y + cyl->bottom);
+    edgeY = top - 60.0;
+    slope = (edgeY - top) / radius;
+    floorY = 0.0f;
     for (i = 1; i < num; i++) {
-        node = &rope->node[i].pos;
-        if (node->y > top) {
+        node = &rope->node[i];
+        pos = &node->pos;
+        if (pos->y > top) {
             continue;
         }
-        x = node->x - pos->x;
-        z = node->z - pos->z;
+        x = pos->x - center->x;
+        z = pos->z - center->z;
         dist = sqrtf(x * x + z * z);
         y = top + slope * dist;
-        depth = y - node->y;
+        depth = y - pos->y;
         if (depth > 0.0 && dist < radius) {
             if (depth < radius - dist) {
-                node->y = y;
+                pos->y = y;
             } else {
                 angle = 180.0 * (atan2(x, z) / M_PI);
-                node->x = hit->pos->x + radius * sin(M_PI * angle / 180.0);
-                node->z = hit->pos->z + radius * cos(M_PI * angle / 180.0);
+                pos->x = cyl->pos->x + radius * sin(M_PI * angle / 180.0);
+                pos->z = cyl->pos->z + radius * cos(M_PI * angle / 180.0);
             }
         }
-        if (node->y <= 0.0f) {
-            node->y = 0.0f;
-            PSVECScale(&rope->node[i].vel, &rope->node[i].vel, 0.8f);
+        if (pos->y <= floorY) {
+            pos->y = floorY;
+            PSVECScale(&node->vel, &node->vel, 0.8f);
         }
     }
+}
+
+static inline double RopeLerp(float start, float end, double t)
+{
+    return (1.0 - t) * start + t * end;
 }
 
 void fn_1_C9D0(M620_ROPE *rope, HuVecF *start, HuVecF *end, float length, s32 type, s32 stiffF, s32 ringNo)
@@ -418,9 +431,9 @@ void fn_1_C9D0(M620_ROPE *rope, HuVecF *start, HuVecF *end, float length, s32 ty
     rope->endF = 0;
     for (i = 0; i < 32; i++) {
         t = i / 31.0;
-        pos.x = (1.0 - t) * start->x + t * end->x;
-        pos.y = (1.0 - t) * start->y + t * end->y;
-        pos.z = (1.0 - t) * start->z + t * end->z;
+        pos.x = RopeLerp(start->x, end->x, t);
+        pos.y = RopeLerp(start->y, end->y, t);
+        pos.z = RopeLerp(start->z, end->z, t);
         fn_1_CC84(&node, &pos);
         rope->node[i] = node;
     }
@@ -464,20 +477,21 @@ void fn_1_CDAC(M620_NODE *node)
 
 BOOL fn_1_CE14(M620_ROPE *rope, HuVecF *pos, HuVecF *out)
 {
-    M620_NODE *node = &rope->node[31];
+    M620_NODE *start = &rope->node[0];
+    M620_NODE *end = &rope->node[31];
     HuVecF dir;
     float mag;
 
     rope->endF = 1;
-    PSVECSubtract(&rope->node[0].pos, pos, &dir);
+    PSVECSubtract(&start->pos, pos, &dir);
     mag = PSVECMag(&dir);
     if (mag <= rope->length) {
-        fn_1_CC84(node, pos);
+        fn_1_CC84(end, pos);
         return FALSE;
     }
     PSVECScale(&dir, &dir, (mag - rope->length) / mag);
     PSVECAdd(pos, &dir, out);
-    fn_1_CC84(node, out);
+    fn_1_CC84(end, out);
     return TRUE;
 }
 
@@ -526,7 +540,7 @@ static inline void RopeLinkFix(M620_NODE *a, M620_NODE *b, float length, s32 sti
             return;
         }
     }
-    PSVECScale(&dir, &dir, (mag - length) / mag * 0.5f);
+    PSVECScale(&dir, &dir, (mag - length) / mag / 2.0f);
     PSVECAdd(&a->pos, &dir, &a->pos);
     PSVECSubtract(&b->pos, &dir, &b->pos);
 }
@@ -536,19 +550,23 @@ void fn_1_D194(M620_ROPE *rope)
     HuVecF start = rope->node[0].pos;
     HuVecF end = rope->node[31].pos;
     float length = rope->length / 31.0f;
-    s32 div = rope->endF ? 2 : 1;
-    s32 i;
+    s32 num = 9 / (rope->endF ? 2 : 1);
     M620_NODE *node;
     s32 j;
+    M620_NODE *list;
+    s32 i;
+    M620_NODE *last;
 
-    for (i = 0; i < 9 / div; i++) {
-        for (node = &rope->node[0]; node != &rope->node[32 - (rope->endF ? 2 : 1)]; node++) {
+    for (i = 0; i < num; i++) {
+        node = &rope->node[0];
+        last = &rope->node[32 - (rope->endF ? 2 : 1)];
+        for (; node != last; node++) {
             RopeLinkFix(node, node + 1, length, rope->stiffF);
         }
         if (rope->endF) {
-            node = &rope->node[0];
+            list = &rope->node[0];
             for (j = 31; j >= 1; j--) {
-                RopeLinkFix(&node[j], &node[j - 1], length, rope->stiffF);
+                RopeLinkFix(&list[j], &list[j - 1], length, rope->stiffF);
             }
         }
         rope->node[0].pos = start;
@@ -607,33 +625,42 @@ void fn_1_D70C(Mtx *mtx, M620_ROPE *rope)
     HuVecF eye = { 0.0f, 0.0f, 0.0f };
     Mtx mtxInv;
     s32 i;
+    s32 prev;
+    s32 cur;
+    s32 next;
     HuVecF pos[3];
-    HuVecF dir[2];
-    HuVecF axis;
-    HuVecF view;
+    HuVecF nextDir;
+    HuVecF prevDir;
     HuVecF side;
+    HuVecF view;
+    HuVecF axis;
     Mtx mtxRot;
     s32 j;
+    s32 k;
     HuVecF vtx[32 * 3];
     HuVecF *vtx0;
     HuVecF *vtx1;
     float u;
+    float u2;
     float v;
 
     PSMTXInverse(*mtx, mtxInv);
     PSMTXMultVec(mtxInv, &eye, &eye);
     for (i = 0; i < 32; i++) {
-        pos[0] = rope->node[CLAMP(i - 1, 0, 31)].pos;
-        pos[1] = rope->node[CLAMP(i, 0, 31)].pos;
-        pos[2] = rope->node[CLAMP(i + 1, 0, 31)].pos;
-        PSVECSubtract(&pos[1], &pos[0], &dir[0]);
-        PSVECSubtract(&pos[2], &pos[1], &dir[1]);
-        if (PSVECSquareMag(&dir[0]) <= 0.0f) {
-            dir[0] = dir[1];
-        } else if (PSVECSquareMag(&dir[1]) <= 0.0f) {
-            dir[1] = dir[0];
+        prev = CLAMP(i - 1, 0, 31);
+        cur = CLAMP(i, 0, 31);
+        next = CLAMP(i + 1, 0, 31);
+        pos[0] = rope->node[prev].pos;
+        pos[1] = rope->node[cur].pos;
+        pos[2] = rope->node[next].pos;
+        PSVECSubtract(&pos[1], &pos[0], &prevDir);
+        PSVECSubtract(&pos[2], &pos[1], &nextDir);
+        if (PSVECSquareMag(&prevDir) <= 0.0f) {
+            prevDir = nextDir;
+        } else if (PSVECSquareMag(&nextDir) <= 0.0f) {
+            nextDir = prevDir;
         }
-        PSVECAdd(&dir[0], &dir[1], &axis);
+        PSVECAdd(&prevDir, &nextDir, &axis);
         if (PSVECSquareMag(&axis) <= 0.0f) {
             PSVECSubtract(&pos[1], &pos[0], &axis);
             if (PSVECSquareMag(&axis) <= 0.0f) {
@@ -649,22 +676,23 @@ void fn_1_D70C(Mtx *mtx, M620_ROPE *rope)
         PSMTXRotAxisRad(mtxRot, &axis, 0.34906584f);
         PSMTXMultVecSR(mtxRot, &side, &side);
         PSMTXRotAxisRad(mtxRot, &axis, 1.2217305f);
-        for (j = 0; j < 3; j++) {
-            PSVECAdd(&pos[1], &side, &vtx[i * 3 + j]);
+        for (k = 0; k < 3; k++) {
+            PSVECAdd(&pos[1], &side, &vtx[i * 3] + k);
             PSMTXMultVecSR(mtxRot, &side, &side);
         }
     }
     for (i = 0; i < 31; i++) {
         u = (i == 30) ? 0.6 : 0.2;
+        u2 = 0.4 + u;
         GXBegin(GX_TRIANGLESTRIP, GX_VTXFMT0, 6);
         for (j = 0; j < 3; j++) {
-            vtx0 = &vtx[i * 3 + j];
-            vtx1 = &vtx[(i + 1) * 3 + j];
-            v = j * 0.5f;
+            vtx0 = &vtx[j + i * 3];
+            vtx1 = &vtx[j + (i + 1) * 3];
+            v = j / 2.0f;
             GXPosition3f32(vtx0->x, vtx0->y, vtx0->z);
             GXTexCoord2f32(u, v);
             GXPosition3f32(vtx1->x, vtx1->y, vtx1->z);
-            GXTexCoord2f32(0.4 + u, v);
+            GXTexCoord2f32(u2, v);
         }
         GXEnd();
     }
@@ -674,8 +702,7 @@ void fn_1_DC54(HuVecF *pos, HuVecF *vel)
 {
     OMOBJ *obj = lbl_1_bss_650;
     s16 modelId = obj->mdlId[0];
-    HU3D_MODEL *model = &Hu3DData[modelId];
-    HU3D_PARTICLE *particle = model->hookData;
+    HU3D_PARTICLE *particle = Hu3DData[modelId].hookData;
     HU3D_PARTICLE_DATA *data;
     s32 i;
 
@@ -692,9 +719,9 @@ void fn_1_DC54(HuVecF *pos, HuVecF *vel)
 void fn_1_DD18(HuVecF *pos, float radius, s32 num)
 {
     s32 i;
-    float angle;
     float x;
     float z;
+    float angle;
     HuVecF partPos;
     HuVecF vel;
 
@@ -716,8 +743,7 @@ void fn_1_E148(HuVecF *pos)
 {
     OMOBJ *obj = lbl_1_bss_650;
     s16 modelId = obj->mdlId[1];
-    HU3D_MODEL *model = &Hu3DData[modelId];
-    HU3D_PARTICLE *particle = model->hookData;
+    HU3D_PARTICLE *particle = Hu3DData[modelId].hookData;
     HU3D_PARTICLE_DATA *data;
     s32 i;
 
@@ -828,10 +854,11 @@ void fn_1_E8A8(s32 no, float rate)
     s16 modelId;
     HU3D_MODEL *model;
     M620_ROPEWORK *work;
+    M620_NODE *node;
+    s32 i;
     M620_ROPE *rope;
     M620_NODE *start;
     M620_NODE *end;
-    s32 i;
     double t;
     HuVecF pos;
 
@@ -844,11 +871,12 @@ void fn_1_E8A8(s32 no, float rate)
         start = &rope->node[0];
         end = &rope->node[31];
         for (i = 1; i < 31; i++) {
+            node = &rope->node[i];
             t = i / 31.0;
-            pos.x = (1.0 - t) * start->pos.x + t * end->pos.x;
-            pos.y = (1.0 - t) * start->pos.y + t * end->pos.y;
-            pos.z = (1.0 - t) * start->pos.z + t * end->pos.z;
-            fn_1_CCE8(&rope->node[i], &pos, 1.0f);
+            pos.x = RopeLerp(start->pos.x, end->pos.x, t);
+            pos.y = RopeLerp(start->pos.y, end->pos.y, t);
+            pos.z = RopeLerp(start->pos.z, end->pos.z, t);
+            fn_1_CCE8(node, &pos, 1.0f);
         }
     }
 }
@@ -860,9 +888,9 @@ void fn_1_EB28(s32 no, float speed)
     HU3D_MODEL *model;
     M620_ROPEWORK *work;
     M620_ROPE *rope;
+    HuVecF *node;
     s32 i;
     float angle;
-    HuVecF *node;
 
     if (no >= 0 && no < 8) {
         obj = lbl_1_bss_650;
@@ -870,7 +898,8 @@ void fn_1_EB28(s32 no, float speed)
         model = &Hu3DData[modelId];
         work = model->hookData;
         rope = &work->rope[no];
-        for (i = 1, angle = 60.0 + 90.0 * no; i < 31; i++, angle += 30.0) {
+        angle = 60.0 + 90.0 * no;
+        for (i = 1; i < 31; i++, angle += 30.0) {
             node = &rope->node[i].pos;
             node->x += speed * sin(M_PI * angle / 180.0);
             node->z += speed * cos(M_PI * angle / 180.0);
