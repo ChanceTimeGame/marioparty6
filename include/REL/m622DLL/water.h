@@ -1,5 +1,5 @@
-/* water.h -- CWater (water.cpp): the belt water. It copies the frame after layers 8 and 9 and draws the two copies,
- * added together, on four quads in the scene. */
+/* water.h -- CWater (water.cpp): the X-ray screens that show what is in each chest (the class name is ours, and wrong).
+ * It copies the frame after layers 8 and 9 and draws the two copies, added together, on four quads in the scene. */
 #ifndef M622DLL_WATER_H
 #define M622DLL_WATER_H
 
