@@ -1904,7 +1904,7 @@ config.libs = [
             Object(Matching, "REL/m672DLL/enemy.cpp"),
             Object(NonMatching, "REL/m672DLL/objectsetup.cpp"),
             Object(Matching, "REL/m672DLL/camera_obj.cpp"),
-            Object(NonMatching, "REL/m672DLL/gate.cpp"),
+            Object(Matching, "REL/m672DLL/gate.cpp"),
             Object(NonMatching, "REL/m672DLL/player.cpp"),
             Object(Matching, "REL/m672DLL/dust.cpp"),
             Object(Matching, "REL/m672DLL/sound3d.cpp"),
