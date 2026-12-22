@@ -326,6 +326,201 @@ void fn_1_BD0(HU3D_MODEL *modelP, Mtx *mtx)
     }
 }
 
+/* Shadows under the players and the enemies, and the glow of those hit (Hu3DHookFuncCreate) */
+void fn_1_112C(HU3D_MODEL *modelP, Mtx *mtx)
+{
+    s32 i;
+    s32 x;
+    s32 y;
+    s32 z;
+    s32 alpha;
+    s32 j;
+    s32 k;
+    float size;
+    HU3D_MODEL *effP;
+    s32 mode;
+
+    alpha = 208;
+    mode = MgSeqModeGet();
+    GXLoadPosMtxImm(*mtx, GX_PNMTX0);
+    GXSetNumTevStages(1);
+    GXSetNumTexGens(1);
+    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+    GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
+    GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_RASC);
+    GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_RASA, GX_CA_ZERO, GX_CA_TEXA, GX_CA_ZERO);
+    GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetNumChans(1);
+    GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_VTX, 0, GX_DF_CLAMP, GX_AF_NONE);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_NOOP);
+    GXSetZMode(GX_TRUE, GX_LEQUAL, GX_FALSE);
+    GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
+    GXClearVtxDesc();
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+    GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
+    GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
+    HuSprTexLoad(espanim[esprite[lbl_1_bss_A0C8[0]].animNo].anim, 0, 0, GX_CLAMP, GX_CLAMP, GX_LINEAR);
+    if (lbl_1_bss_18 == 0) {
+        if (modelP->cameraBit & 1) {
+            for (i = 0; i < 4; i++) {
+                for (j = 0; j < 19; j++) {
+                    HU3D_MODEL *modelP2 = &Hu3DData[lbl_1_bss_A0FC->mdlId[j + (i * 19 + 126)]];
+
+                    if (lbl_1_bss_A168[i][j].type) {
+                        x = modelP2->pos.x;
+                        y = 2;
+                        z = modelP2->pos.z;
+                        GXBegin(GX_QUADS, GX_VTXFMT0, 4);
+                        GXPosition3f32(x - 50, y, z - 50);
+                        GXColor4u8(0, 0, 0, alpha);
+                        GXTexCoord2f32(0.0f, 0.0f);
+                        GXPosition3f32(x + 50, y, z - 50);
+                        GXColor4u8(0, 0, 0, alpha);
+                        GXTexCoord2f32(1.0f, 0.0f);
+                        GXPosition3f32(x + 50, y, z + 50);
+                        GXColor4u8(0, 0, 0, alpha);
+                        GXTexCoord2f32(1.0f, 1.0f);
+                        GXPosition3f32(x - 50, y, z + 50);
+                        GXColor4u8(0, 0, 0, alpha);
+                        GXTexCoord2f32(0.0f, 1.0f);
+                    }
+                }
+            }
+            i = 0;
+            x = lbl_1_bss_A100[i]->trans.x;
+            y = 2.5f + lbl_1_bss_A100[i]->trans.y;
+            z = lbl_1_bss_A100[i]->trans.z;
+            GXBegin(GX_QUADS, GX_VTXFMT0, 4);
+            GXPosition3f32(x - 70, y, z - 70);
+            GXColor4u8(0, 0, 0, alpha);
+            GXTexCoord2f32(0.0f, 0.0f);
+            GXPosition3f32(x + 70, y, z - 70);
+            GXColor4u8(0, 0, 0, alpha);
+            GXTexCoord2f32(1.0f, 0.0f);
+            GXPosition3f32(x + 70, y, z + 70);
+            GXColor4u8(0, 0, 0, alpha);
+            GXTexCoord2f32(1.0f, 1.0f);
+            GXPosition3f32(x - 70, y, z + 70);
+            GXColor4u8(0, 0, 0, alpha);
+            GXTexCoord2f32(0.0f, 1.0f);
+        }
+    } else if (lbl_1_bss_2C && lbl_1_data_34 != 4) {
+        if (modelP->cameraBit & 1) {
+            for (i = 0; i < 4; i++) {
+                x = lbl_1_bss_A100[i]->trans.x;
+                y = 2.5f + lbl_1_bss_A100[i]->trans.y;
+                z = lbl_1_bss_A100[i]->trans.z;
+                GXBegin(GX_QUADS, GX_VTXFMT0, 4);
+                GXPosition3f32(x - 70, y, z - 70);
+                GXColor4u8(0, 0, 0, alpha);
+                GXTexCoord2f32(0.0f, 0.0f);
+                GXPosition3f32(x + 70, y, z - 70);
+                GXColor4u8(0, 0, 0, alpha);
+                GXTexCoord2f32(1.0f, 0.0f);
+                GXPosition3f32(x + 70, y, z + 70);
+                GXColor4u8(0, 0, 0, alpha);
+                GXTexCoord2f32(1.0f, 1.0f);
+                GXPosition3f32(x - 70, y, z + 70);
+                GXColor4u8(0, 0, 0, alpha);
+                GXTexCoord2f32(0.0f, 1.0f);
+            }
+            for (i = 0; i < 2; i++) {
+                HU3D_MODEL *modelP3 = &Hu3DData[lbl_1_bss_A0FC->mdlId[i + 126]];
+
+                x = modelP3->pos.x;
+                y = 2;
+                z = modelP3->pos.z;
+                GXBegin(GX_QUADS, GX_VTXFMT0, 4);
+                GXPosition3f32(x - 50, y, z - 50);
+                GXColor4u8(0, 0, 0, alpha);
+                GXTexCoord2f32(0.0f, 0.0f);
+                GXPosition3f32(x + 50, y, z - 50);
+                GXColor4u8(0, 0, 0, alpha);
+                GXTexCoord2f32(1.0f, 0.0f);
+                GXPosition3f32(x + 50, y, z + 50);
+                GXColor4u8(0, 0, 0, alpha);
+                GXTexCoord2f32(1.0f, 1.0f);
+                GXPosition3f32(x - 50, y, z + 50);
+                GXColor4u8(0, 0, 0, alpha);
+                GXTexCoord2f32(0.0f, 1.0f);
+            }
+        }
+    } else {
+        for (i = 0; i < 4; i++) {
+            HU3D_MODEL *playerP = &Hu3DData[lbl_1_bss_A100[i]->mdlId[0]];
+
+            if ((1 << i) & modelP->cameraBit) {
+                for (k = 0; k <= lbl_1_bss_20; k++) {
+                    M606_WORK *work = lbl_1_bss_A100[i]->data;
+                    s32 glow[9] = { 0, 45, 90, 135, 180, 225, 255, 200, 100 };
+
+                    size = (k == 0) ? 70 : 230;
+                    if (k == 1) {
+                        GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ONE);
+                        GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_RASA, GX_CA_ZERO, GX_CA_TEXA, GX_CA_ZERO);
+                        GXSetBlendMode(GX_BM_BLEND, GX_BL_DSTCLR, GX_BL_SRCALPHA, GX_LO_NOOP);
+                    }
+                    if (!lbl_1_bss_20 || k == (work->hitTime >= 0 && work->hitTime < 90)) {
+                        if ((playerP->attr & HU3D_ATTR_DISPOFF) == 0) {
+                            if (k == 1) {
+                                effP = &Hu3DData[lbl_1_bss_A0FC->mdlId[i + 44]];
+                            }
+                            x = lbl_1_bss_A100[i]->trans.x;
+                            y = 2.5f + lbl_1_bss_A100[i]->trans.y;
+                            z = lbl_1_bss_A100[i]->trans.z;
+                            alpha = (k == 0) ? 208 : glow[(s32)effP->motWork.time % 9];
+                            GXBegin(GX_QUADS, GX_VTXFMT0, 4);
+                            GXPosition3f32(x - size, y, z - size);
+                            GXColor4u8(0, 0, 0, alpha);
+                            GXTexCoord2f32(0.0f, 0.0f);
+                            GXPosition3f32(x + size, y, z - size);
+                            GXColor4u8(0, 0, 0, alpha);
+                            GXTexCoord2f32(1.0f, 0.0f);
+                            GXPosition3f32(x + size, y, z + size);
+                            GXColor4u8(0, 0, 0, alpha);
+                            GXTexCoord2f32(1.0f, 1.0f);
+                            GXPosition3f32(x - size, y, z + size);
+                            GXColor4u8(0, 0, 0, alpha);
+                            GXTexCoord2f32(0.0f, 1.0f);
+                        }
+                    }
+                    size = (k == 0) ? 50 : 210;
+                    for (j = 0; j < 19; j++) {
+                        if (lbl_1_bss_A168[i][j].type) {
+                            if (!lbl_1_bss_20 || k == (lbl_1_bss_A168[i][j].state == 2 && lbl_1_bss_A168[i][j].unk54 && lbl_1_bss_A168[i][j].effectNo != -1)) {
+                                if (k == 1) {
+                                    effP = &Hu3DData[lbl_1_bss_A0FC->mdlId[lbl_1_bss_A168[i][j].effectNo * 4 + (i + 48)]];
+                                }
+                                x = lbl_1_bss_A168[i][j].x;
+                                y = 2;
+                                z = lbl_1_bss_A168[i][j].z;
+                                alpha = (k == 0) ? 208 : glow[(s32)effP->motWork.time % 9];
+                                GXBegin(GX_QUADS, GX_VTXFMT0, 4);
+                                GXPosition3f32(x - size, y, z - size);
+                                GXColor4u8(0, 0, 0, alpha);
+                                GXTexCoord2f32(0.0f, 0.0f);
+                                GXPosition3f32(x + size, y, z - size);
+                                GXColor4u8(0, 0, 0, alpha);
+                                GXTexCoord2f32(1.0f, 0.0f);
+                                GXPosition3f32(x + size, y, z + size);
+                                GXColor4u8(0, 0, 0, alpha);
+                                GXTexCoord2f32(1.0f, 1.0f);
+                                GXPosition3f32(x - size, y, z + size);
+                                GXColor4u8(0, 0, 0, alpha);
+                                GXTexCoord2f32(0.0f, 1.0f);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
 
 s32 fn_1_3144(s32 mdlId)
 {
@@ -414,20 +609,139 @@ float fn_1_58F8(float t, float accel, float flat, float decel)
         : 1.0f;
 }
 
+/* Deal the enemies of a pattern into a player's field */
+void fn_1_5ABC(s32 no, s32 pattern)
+{
+    M606_ENEMY *enemyP;
+    s32 i;
+    s32 playerNo;
+    OMOBJ *obj;
+    s32 first;
+    s32 mdlNo;
+    s32 ofs;
+    s32 mode;
+    float len;
+    float ofsX;
+    float ofsZ;
+    float angle;
+
+    obj = lbl_1_bss_A0FC;
+    mode = MgSeqModeGet();
+    first = lbl_1_data_0[no];
+    for (i = 0; i < 12; i++) {
+        enemyP = &lbl_1_bss_A168[no][lbl_1_data_0[no]];
+        if (0.0f == lbl_1_rodata_40[pattern][i].type) {
+            break;
+        }
+        enemyP->type = lbl_1_rodata_40[pattern][i].type;
+        enemyP->unk50 = lbl_1_rodata_40[pattern][i].unk04;
+        enemyP->unk04 = 0;
+        enemyP->unk3C = 0;
+        enemyP->velX = enemyP->velZ = enemyP->baseX = enemyP->baseZ = enemyP->dirX = enemyP->dirZ = enemyP->speed = 0.0f;
+        enemyP->pattern = pattern;
+        enemyP->state = 0;
+        enemyP->time = (enemyP->type == 1) ? (rand8() - 30) + 220.0f * (rand8() / 255.0f)
+            : (enemyP->type == 2)          ? rand8() + 280.0f * (rand8() / 255.0f)
+                                           : 60.0f;
+        enemyP->unk54 = 0;
+        enemyP->effectNo = -1;
+        enemyP->unk5C = (mode < 5) ? (i - 7) / 5.0f + ((pattern == 0) ? 0.75f : 0.0f) : 1.0f;
+        enemyP->unk5C = (enemyP->unk5C > 1.0f) ? 1.0f : enemyP->unk5C;
+        switch (enemyP->type) {
+            case 1:
+                enemyP->x = lbl_1_rodata_40[pattern][i].x;
+                enemyP->z = lbl_1_rodata_40[pattern][i].z;
+                break;
+            case 2:
+                enemyP->baseX = lbl_1_rodata_40[pattern][i].x;
+                enemyP->baseZ = lbl_1_rodata_40[pattern][i].z;
+                enemyP->dirX = lbl_1_rodata_40[pattern][i].x2 - lbl_1_rodata_40[pattern][i].x;
+                enemyP->dirZ = lbl_1_rodata_40[pattern][i].z2 - lbl_1_rodata_40[pattern][i].z;
+                len = fn_1_0(enemyP->dirX, enemyP->dirZ);
+                ofsX = 70.0f * (enemyP->dirX / len);
+                ofsZ = 70.0f * (enemyP->dirZ / len);
+                enemyP->baseX += ofsX;
+                enemyP->baseZ += ofsZ;
+                enemyP->dirX -= 2.0f * ofsX;
+                enemyP->dirZ -= 2.0f * ofsZ;
+                enemyP->t = rand8() / 255.0f;
+                enemyP->speed = 150.0f / fn_1_0(enemyP->dirX, enemyP->dirZ) / 60.0f * ((rand8() % 2) * 2 - 1);
+                enemyP->x = enemyP->baseX + enemyP->dirX * enemyP->t;
+                enemyP->z = enemyP->baseZ + enemyP->dirZ * enemyP->t;
+                break;
+            case 3:
+                enemyP->x = lbl_1_rodata_40[pattern][i].x;
+                enemyP->z = lbl_1_rodata_40[pattern][i].z;
+                angle = 360.0f * (rand8() / 256.0f);
+                enemyP->velX = 150.0 * sin(M_PI * angle / 180.0) / 60.0;
+                enemyP->velZ = 150.0 * cos(M_PI * angle / 180.0) / 60.0;
+                break;
+        }
+        mdlNo = no * 19 + lbl_1_data_0[no];
+        mdlNo += 126;
+        Hu3DMotionSet(obj->mdlId[mdlNo], obj->mtnId[0]);
+        Hu3DModelAttrSet(obj->mdlId[mdlNo], HU3D_MOTATTR_LOOP);
+        Hu3DModelCameraSet(obj->mdlId[mdlNo], lbl_1_rodata_30[no]);
+        Hu3DModelPosSet(obj->mdlId[mdlNo], enemyP->x, 75.0f, enemyP->z);
+        Hu3DModelScaleSet(obj->mdlId[mdlNo], 0.7f, 0.7f, 0.7f);
+        Hu3DMotionTimeSet(obj->mdlId[mdlNo], Hu3DMotionMaxTimeGet(obj->mdlId[mdlNo]) * rand8() / 256.0f);
+        Hu3DModelAttrReset(obj->mdlId[mdlNo], HU3D_ATTR_DISPOFF);
+        lbl_1_data_0[no]++;
+        lbl_1_data_0[no] %= 19;
+    }
+    switch (pattern) {
+        case 2:
+            lbl_1_bss_A168[no][(first + 1) % 19].speed *= 2.0f;
+            break;
+        case 3:
+            lbl_1_bss_A168[no][(first + rand8() % 3) % 19].speed *= 2.0f;
+            break;
+        case 6:
+            lbl_1_bss_A168[no][first % 19].speed *= 2.0f;
+            lbl_1_bss_A168[no][(first + 1) % 19].speed *= 2.0f;
+            lbl_1_bss_A168[no][(first + 2) % 19].speed *= 2.0f;
+            break;
+        case 7:
+            lbl_1_bss_A168[no][first % 19].velX *= 2.0f;
+            lbl_1_bss_A168[no][first % 19].velZ *= 2.0f;
+            lbl_1_bss_A168[no][(first + 1) % 19].velX *= 2.0f;
+            lbl_1_bss_A168[no][(first + 1) % 19].velZ *= 2.0f;
+            lbl_1_bss_A168[no][(first + 2) % 19].velX *= 2.0f;
+            lbl_1_bss_A168[no][(first + 2) % 19].velZ *= 2.0f;
+            break;
+        case 5: {
+            s32 used[6] = { 0 };
+
+            for (i = 0; i < 3;) {
+                ofs = i * 2 + rand8() % 2;
+                if (used[ofs]) {
+                    continue;
+                }
+                lbl_1_bss_A168[no][(first + ofs) % 19].speed *= 2.0f;
+                i++;
+            }
+            for (i = 0; i < 6; i++) {
+                lbl_1_bss_A168[no][(first + i) % 19].t = (i % 2 == 0) ? 0.25f : 0.75f;
+            }
+            break;
+        }
+    }
+}
+
 void fn_1_6BE0(s32 src, s32 dst)
 {
     OMOBJ *obj = lbl_1_bss_A0FC;
-    M606_ENEMY *srcP;
-    M606_ENEMY *dstP;
-    s32 i;
     s32 no;
+    s32 i;
+    M606_ENEMY *dstP;
+    M606_ENEMY *srcP;
 
     lbl_1_data_0[dst] = lbl_1_data_0[src];
     for (i = 0; i < 19; i++) {
         srcP = &lbl_1_bss_A168[src][i];
         dstP = &lbl_1_bss_A168[dst][i];
         memcpy(dstP, srcP, sizeof(M606_ENEMY));
-        no = dst * 19 + i + 126;
+        no = i + (dst * 19 + 126);
         if (dstP->type == 0) {
             Hu3DModelAttrSet(obj->mdlId[no], HU3D_ATTR_DISPOFF);
             continue;
@@ -437,7 +751,7 @@ void fn_1_6BE0(s32 src, s32 dst)
         Hu3DModelCameraSet(obj->mdlId[no], lbl_1_rodata_30[dst]);
         Hu3DModelPosSet(obj->mdlId[no], dstP->x, 75.0f, dstP->z);
         Hu3DModelScaleSet(obj->mdlId[no], 0.7f, 0.7f, 0.7f);
-        Hu3DMotionTimeSet(obj->mdlId[no], Hu3DMotionTimeGet(obj->mdlId[src * 19 + i + 126]));
+        Hu3DMotionTimeSet(obj->mdlId[no], Hu3DMotionTimeGet(obj->mdlId[i + (src * 19 + 126)]));
         Hu3DModelAttrReset(obj->mdlId[no], HU3D_ATTR_DISPOFF);
     }
 }
