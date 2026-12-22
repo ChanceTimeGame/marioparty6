@@ -68,64 +68,81 @@ void fn_1_F190(OMOBJ *obj)
     s32 j;
     M620_HIT *hit;
     M620_HIT *other;
+    M620_HITBALL *ball;
+    M620_HITBALL *otherBall;
 
     for (i = 0; i < 39; i++) {
         hit = work->actor[i];
-        if (hit == NULL || !(hit->ball.type & 1)) {
+        if (hit == NULL) {
             continue;
         }
-        if (hit->ball.attr != 0) {
+        ball = &hit->ball;
+        if (!(ball->type & 1)) {
+            continue;
+        }
+        if (ball->attr != 0) {
             continue;
         }
         for (j = i + 1; j < 39; j++) {
             other = work->actor[j];
-            if (other == NULL || !(other->ball.type & 1)) {
+            if (other == NULL) {
                 continue;
             }
-            if (!(hit->ball.mask & other->ball.mask)) {
+            otherBall = &other->ball;
+            if (!(otherBall->type & 1)) {
                 continue;
             }
-            if (hit->ball.unk18 != NULL && hit->ball.unk18 == other->ball.obj) {
+            if (!(ball->mask & otherBall->mask)) {
                 continue;
             }
-            if (other->ball.unk18 != NULL && other->ball.unk18 == hit->ball.obj) {
+            if (ball->unk18 != NULL && ball->unk18 == otherBall->obj) {
                 continue;
             }
-            if (other->ball.attr == 0) {
-                fn_1_F3DC(&hit->ball, &other->ball);
+            if (otherBall->unk18 != NULL && otherBall->unk18 == ball->obj) {
+                continue;
+            }
+            if (otherBall->attr == 0) {
+                fn_1_F3DC((M620_HITBALL *)hit, (M620_HITBALL *)other);
             }
         }
-        if (hit->ball.type & 2) {
+        if (ball->type & 2) {
             continue;
         }
         for (j = 0; j < 10; j++) {
             other = work->fixed[j];
-            if (other == NULL || !(other->ball.type & 1)) {
+            if (other == NULL) {
                 continue;
             }
-            if (!(hit->ball.mask & other->ball.mask)) {
+            otherBall = &other->ball;
+            if (!(otherBall->type & 1)) {
                 continue;
             }
-            if (hit->ball.unk18 != NULL && hit->ball.unk18 == other->ball.obj) {
+            if (!(ball->mask & otherBall->mask)) {
                 continue;
             }
-            if (other->ball.unk18 != NULL && other->ball.unk18 == hit->ball.obj) {
+            if (ball->unk18 != NULL && ball->unk18 == otherBall->obj) {
                 continue;
             }
-            switch (other->ball.attr) {
+            if (otherBall->unk18 != NULL && otherBall->unk18 == ball->obj) {
+                continue;
+            }
+            switch (otherBall->attr) {
                 case 10:
-                    fn_1_F78C(&hit->ball, &other->cyl);
+                    fn_1_F78C((M620_HITBALL *)hit, (M620_HITCYL *)other);
                     break;
                 case 11:
-                    fn_1_FC68(&hit->ball, &other->oval);
+                    fn_1_FC68((M620_HITBALL *)hit, (M620_HITOVAL *)other);
                     break;
             }
         }
     }
     for (i = 0; i < 39; i++) {
         hit = work->actor[i];
-        if (hit != NULL && hit->ball.hook != NULL) {
-            hit->ball.hook(hit->ball.obj);
+        if (hit != NULL) {
+            ball = &hit->ball;
+            if (ball->hook != NULL) {
+                ball->hook(ball->obj);
+            }
         }
     }
 }
@@ -176,8 +193,6 @@ BOOL fn_1_F78C(M620_HITBALL *hit, M620_HITCYL *ring)
     float dist;
     float oldX;
     float oldZ;
-    float oldDist;
-    float radius;
     float angle;
 
     if (hit->pos->y < ring->pos->y + ring->bottom) {
@@ -192,15 +207,15 @@ BOOL fn_1_F78C(M620_HITBALL *hit, M620_HITCYL *ring)
     if (dist < hit->radius + ring->radius + ring->range && dist > ring->radius - hit->radius) {
         oldX = hit->oldPos.x - ring->pos->x;
         oldZ = hit->oldPos.z - ring->pos->z;
-        oldDist = sqrtf(oldX * oldX + oldZ * oldZ);
-        if (oldDist > ring->radius + 0.5 * ring->range) {
-            radius = hit->radius + (ring->radius + ring->range);
+        dist = sqrtf(oldX * oldX + oldZ * oldZ);
+        if (dist > ring->radius + 0.5 * ring->range) {
+            dist = hit->radius + (ring->radius + ring->range);
         } else {
-            radius = ring->radius - hit->radius;
+            dist = ring->radius - hit->radius;
         }
         angle = 180.0 * (atan2(x, z) / M_PI);
-        hit->pos->x = ring->pos->x + radius * sin(M_PI * angle / 180.0);
-        hit->pos->z = ring->pos->z + radius * cos(M_PI * angle / 180.0);
+        hit->pos->x = ring->pos->x + dist * sin(M_PI * angle / 180.0);
+        hit->pos->z = ring->pos->z + dist * cos(M_PI * angle / 180.0);
         if (hit->hitHook != NULL) {
             hit->hitHook((M620_HIT *)hit, (M620_HIT *)ring);
         }
@@ -209,9 +224,10 @@ BOOL fn_1_F78C(M620_HITBALL *hit, M620_HITCYL *ring)
     return FALSE;
 }
 
-BOOL fn_1_FC68(M620_HIT *hit, M620_HIT *oval)
+BOOL fn_1_FC68(M620_HITBALL *hit, M620_HITOVAL *oval)
 {
-    float x = (hit->pos->x - oval->pos.x) * (oval->radiusZ / oval->radiusX);
+    float ratio = oval->radiusZ / oval->radiusX;
+    float x = ratio * (hit->pos->x - oval->pos.x);
     float z = hit->pos->z - oval->pos.z;
     float dist = sqrtf(x * x + z * z);
     float angle;
@@ -298,9 +314,9 @@ M620_HIT *fn_1_10118(u32 kind, s32 no)
 {
     OMOBJ *obj = lbl_1_bss_660;
     M620_HITWORK *work = obj->data;
-    s32 i;
     M620_HIT *hit;
     M620_HITBALL *ball;
+    s32 i;
 
     for (i = 0; i < 10; i++) {
         hit = work->fixed[i];
