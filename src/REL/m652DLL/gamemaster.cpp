@@ -1,7 +1,7 @@
 #include "REL/m652DLL/gamemaster.h"
 #include "REL/m652DLL/m652.h"
 #include "REL/m652DLL/camera_obj.h"
-#include "REL/m652DLL/map.h"
+#include "REL/m652DLL/man_map.h"
 #include "REL/m652DLL/game_object_man.h"
 #include "REL/m652DLL/player.h"
 #include "REL/m652DLL/random.h"

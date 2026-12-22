@@ -4,7 +4,7 @@
 extern "C" double cos(double x);
 #include <math.h>
 #include "REL/m652DLL/com.h"
-#include "REL/m652DLL/map.h"
+#include "REL/m652DLL/man_map.h"
 #include "REL/m652DLL/player.h"
 #include "REL/m652DLL/random.h"
 
