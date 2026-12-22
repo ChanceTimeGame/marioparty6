@@ -29,7 +29,12 @@ int HuAudFXPlayVolPan(int seId, s16 vol, s16 pan);
 
 void HuAudFXPlayDelay(int seId, u16 delay);
 void HuAudFXPlayDelayVol(int seId, u8 vol, u16 delay);
+#ifdef __cplusplus
+/* m622's sound.cpp passes the pan without the u8 conversion audio.c's definition asks for */
+void HuAudFXPlayDelayPan(int seId, s16 pan, u16 delay);
+#else
 void HuAudFXPlayDelayPan(int seId, u8 pan, u16 delay);
+#endif
 void HuAudFXPlayDelayVolPan(int seId, u8 vol, u8 pan, u16 delay);
 
 void HuAudFXStop(int seNo);

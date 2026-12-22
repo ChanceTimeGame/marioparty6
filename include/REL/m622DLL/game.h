@@ -62,6 +62,7 @@ extern "C" {
 #include "game/hu3d.h"
 #include "game/memory.h"
 #include "game/mgdata.h"
+#include "game/mgscore.h"
 #include "game/mgtimer.h"
 #include "game/object.h"
 #include "game/pad.h"
