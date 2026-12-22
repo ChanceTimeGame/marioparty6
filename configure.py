@@ -1413,7 +1413,14 @@ config.libs = [
     Rel(
         "mgmbingodll",
         objects={
-            Object(NonMatching, "REL/mgmbingodll/mgmbingo.c"),
+            Object(Matching, "REL/mgmbingodll/movie.c"),
+            Object(Matching, "REL/mgmbingodll/camera.c"),
+            Object(Matching, "REL/mgmbingodll/window.c"),
+            Object(NonMatching, "REL/mgmbingodll/card.c"),
+            Object(Matching, "REL/mgmbingodll/player.c"),
+            Object(Matching, "REL/mgmbingodll/guide.c"),
+            Object(Matching, "REL/mgmbingodll/main.c"),
+            Object(Matching, "REL/mgmbingodll/util.c"),
         },
     ),
     Rel(

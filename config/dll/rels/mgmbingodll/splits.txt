@@ -6,11 +6,50 @@ Sections:
 	.data       type:data align:8
 	.bss        type:bss align:8
 
-REL/mgmbingodll/mgmbingo.c:
-	.text       start:0x00000000 end:0x00012CA0
-	.rodata     start:0x00000000 end:0x00000308
-	.data       start:0x00000000 end:0x00000ADC
-	.bss        start:0x00000000 end:0x00000B04
+REL/mgmbingodll/movie.c:
+	.text       start:0x00000000 end:0x00000E9C
+	.rodata     start:0x00000000 end:0x00000040
+	.bss        start:0x00000000 end:0x000000A8
+
+REL/mgmbingodll/camera.c:
+	.text       start:0x00000E9C end:0x000014B8
+	.rodata     start:0x00000040 end:0x00000090
+	.data       start:0x00000000 end:0x00000090
+	.bss        start:0x000000A8 end:0x000000C8
+
+REL/mgmbingodll/window.c:
+	.text       start:0x000014B8 end:0x00003B6C
+	.rodata     start:0x00000090 end:0x000000F0
+	.data       start:0x00000090 end:0x000002A8
+	.bss        start:0x000000C8 end:0x000000F0
+
+REL/mgmbingodll/card.c:
+	.text       start:0x00003B6C end:0x0000BF3C
+	.rodata     start:0x000000F0 end:0x00000200
+	.data       start:0x000002A8 end:0x00000848
+	.bss        start:0x000000F0 end:0x00000A70
+
+REL/mgmbingodll/player.c:
+	.text       start:0x0000BF3C end:0x00010548
+	.rodata     start:0x00000200 end:0x00000240
+	.data       start:0x00000848 end:0x00000A60
+	.bss        start:0x00000A70 end:0x00000AE0
+
+REL/mgmbingodll/guide.c:
+	.text       start:0x00010548 end:0x000112B8
+	.rodata     start:0x00000240 end:0x00000290
+	.data       start:0x00000A60 end:0x00000AC8
+	.bss        start:0x00000AE0 end:0x00000AF8
+
+REL/mgmbingodll/main.c:
+	.text       start:0x000112B8 end:0x00012A88
+	.rodata     start:0x00000290 end:0x000002E0
+	.data       start:0x00000AC8 end:0x00000ADC
+	.bss        start:0x00000AF8 end:0x00000B04
+
+REL/mgmbingodll/util.c:
+	.text       start:0x00012A88 end:0x00012CA0
+	.rodata     start:0x000002E0 end:0x00000308
 
 REL/runtime.c:
 	.text       start:0x00012CA0 end:0x000136E4
