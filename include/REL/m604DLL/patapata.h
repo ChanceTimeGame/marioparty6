@@ -4,12 +4,12 @@
 #ifndef M604DLL_PATAPATA_H
 #define M604DLL_PATAPATA_H
 
+#include "REL/m604DLL/singleton.h" /* before a_set.h: the order of the statics in .bss */
 #include "REL/m604DLL/a_set.h"
 #include "REL/m604DLL/game.h"
 #include "REL/m604DLL/gameobject.h"
 #include "REL/m604DLL/splash.h"
 #include "REL/m604DLL/model.h"
-#include "REL/m604DLL/singleton.h"
 #include "REL/m604DLL/tlink.h"
 #include <memory>
 #include <vector>
@@ -99,6 +99,8 @@ public:
     ProcFunc m_proc;                 /* 0x78 */
 };
 
+typedef ASet<CPatapata> CPatapataList;
+
 /* Size 0x3454 */
 class CPatapataSet : public CGameObject, public CSingleton<CPatapataSet> {
 public:
@@ -117,6 +119,7 @@ public:
     void updateRow();
     int checkHit(int kind, int playerNo, int *row, const Vec *from, const Vec *to, Vec *hitPos);
     void setRow(int playerNo, int row, const CPatapata::Row &data, bool used);
+    CPatapata::Row *getRow(int playerNo, int row) { return &m_data[playerNo][row]; }
     s16 getMotion(int no) { return m_mot_id.at(no); }
     void setProc(ProcFunc proc) { m_proc = proc; }
 

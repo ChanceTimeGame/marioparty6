@@ -26,25 +26,20 @@ public:
     Data m_data; /* 0x04 */
 };
 
-/* Size 0x20 */
-class CInputPad : public CInput {
+class CPlayerRef {
 public:
-    CInputPad(CPlayer *player);
-    virtual ~CInputPad();
-    virtual void get(Data *data);
+    CPlayerRef(CPlayer *player) : m_player(player) {}
 
-    CPlayer *m_player; /* 0x18 */
-    int m_padNo;       /* 0x1C */
+    CPlayer *m_player;
 };
 
 /* the race up the course. Size 0x3C */
-class CInputDay : public CInput {
+class CInputDay : public CInput, public CPlayerRef /* 0x18 */ {
 public:
     CInputDay(CPlayer *player, int level);
     virtual ~CInputDay();
     virtual void get(Data *data);
 
-    CPlayer *m_player; /* 0x18 */
     int m_row;         /* 0x1C the row the last decision was made on */
     int m_state;       /* 0x20 */
     float m_x;         /* 0x24 */
@@ -56,13 +51,12 @@ public:
 };
 
 /* the way down. Size 0x48 */
-class CInputNight : public CInput {
+class CInputNight : public CInput, public CPlayerRef /* 0x18 */ {
 public:
     CInputNight(CPlayer *player, int level);
     virtual ~CInputNight();
     virtual void get(Data *data);
 
-    CPlayer *m_player; /* 0x18 */
     int m_row;         /* 0x1C */
     int m_state;       /* 0x20 */
     float m_x;         /* 0x24 the first move: direction, strength and length */
@@ -74,6 +68,16 @@ public:
     int m_startState;  /* 0x3C */
     int m_nextRow;     /* 0x40 */
     u32 m_count;       /* 0x44 */
+};
+
+/* Size 0x20 */
+class CInputPad : public CInput, public CPlayerRef /* 0x18 */ {
+public:
+    CInputPad(CPlayer *player);
+    virtual ~CInputPad() {}
+    virtual void get(Data *data);
+
+    int m_padNo;       /* 0x1C */
 };
 
 } // namespace m604

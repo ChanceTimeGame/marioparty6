@@ -3,9 +3,12 @@
 #include "REL/m604DLL/patapata.h"
 #include "REL/m604DLL/camera_obj.h"
 #include "REL/m604DLL/vec.h"
+#include "REL/m604DLL/confetti.h"
+#include "REL/m604DLL/input.h"
 #include "REL/m604DLL/intro.h"
 #include "REL/m604DLL/minigame.h"
 #include "REL/m604DLL/score.h"
+#include "REL/m604DLL/splash.h"
 
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 

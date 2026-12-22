@@ -3,16 +3,18 @@
 #define M604DLL_PLAYER_H
 
 #include "REL/m604DLL/a_set.h"
-#include "REL/m604DLL/confetti.h"
 #include "REL/m604DLL/game.h"
-#include "REL/m604DLL/input.h"
 #include "REL/m604DLL/model.h"
-#include "REL/m604DLL/splash.h"
 #include "REL/m604DLL/tlink.h"
 #include <memory>
 #include <vector>
 
 namespace m604 {
+
+class CConfetti;
+class CInput;
+class CSplash;
+class CTrail;
 
 /* Size 0xC4 */
 class CPlayer : public TLinkItem<CPlayer> {
@@ -34,6 +36,10 @@ public:
     void procIntro() {}
     void procPlay() {}
     void setProc(ProcFunc proc) { m_proc = proc; }
+    int getNo() { return m_no; }
+    int getCharNo() { return m_charNo; }
+    int getScore() { return m_score; }
+    bool isClimb() { return (0.0f == m_groundTime) ? false : true; } /* on the ground or on a row */
 
     ProcFunc m_proc;   /* 0x08 */
     int m_no;          /* 0x14 */

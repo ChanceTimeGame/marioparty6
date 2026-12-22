@@ -1,5 +1,5 @@
 /* camera_obj.h -- m604::CCameraObj (camera_obj.cpp): one camera per player on a split screen. By day the
- * minigame opens on player 1's full screen, which then narrows to its quarter. Size 0x168 */
+ * minigame opens on player 1's full screen, which then narrows to its quarter. Size 0x16C */
 #ifndef M604DLL_CAMERA_OBJ_H
 #define M604DLL_CAMERA_OBJ_H
 
@@ -42,6 +42,7 @@ public:
     bool m_lock;     /* 0x154 setView does nothing */
     int m_night;     /* 0x158 */
     ProcFunc m_proc; /* 0x15C */
+    int m_unk168;    /* 0x168 never used; the allocation is 0x16C */
 };
 
 } // namespace m604

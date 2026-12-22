@@ -1,7 +1,8 @@
 /* stage.cpp -- CStage: the light, the shadow and the scrolling background. */
 #include "REL/m604DLL/stage.h"
 #include "REL/m604DLL/camera_obj.h"
-#include "REL/m604DLL/firework.h"
+#include "REL/m604DLL/confetti.h"
+#include "REL/m604DLL/effring.h"
 #include "REL/m604DLL/vec.h"
 
 namespace m604 {
@@ -102,9 +103,9 @@ CStage::CStage() : m_model(0), m_groundModel(0), m_gateModel(0)
     Hu3DModelCameraSet(hookModel, 15);
     m_hookModel = hookModel;
     if (night == 0) {
-        new CDayEffect;
+        new CEffRing;
     } else {
-        new CNightEffect;
+        new CFireworkMgr;
     }
     m_gateModel.reset(new CModel(s_gateModel[night]));
     m_gateModel->setAttr(HU3D_ATTR_DISPOFF);
