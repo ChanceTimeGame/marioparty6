@@ -54,7 +54,7 @@ CPlayer::CPlayer(int no, bool day)
 #line 96
     assert(m_mot_id.size() == NUMBEROF_MOTION);
     CharMotionDataClose(m_charNo);
-    Hu3DMotionAttrSet(m_mot_id.at(0), 1);
+    Hu3DMotionAttrSet(getMotionID(0), 1);
     HU3D_MODELID id = m_model.id();
     Hu3DModelLayerSet(id, 4);
     Hu3DModelCameraSet(id, 1);
@@ -73,7 +73,10 @@ CPlayer::CPlayer(int no, bool day)
     rot.z = 0.0f;
     m_model.setPos(&m_pos);
     m_model.setRot(&rot);
-    Vec pos = m_pos;
+    Vec pos;
+    pos.x = m_pos.x;
+    pos.y = m_pos.y;
+    pos.z = m_pos.z;
     pos.x -= 50.0f;
     pos.z -= 100.0f;
     m_itemModel.setPos(&pos);
@@ -308,9 +311,9 @@ void CPlayer::procIntro()
         m_itemModel.setAttr(HU3D_ATTR_DISPOFF);
         setProc(&CPlayer::procPlay);
         setMotion(0, false);
-    } else {
-        setMotion(1, false);
+        return;
     }
+    setMotion(1, false);
 }
 
 void CPlayer::procReady()
@@ -331,7 +334,10 @@ void CPlayer::setResultPos()
     m_model.setPos(&m_pos);
     Vec rot = { 0.0f, 0.0f, 0.0f };
     m_model.setRot(&rot);
-    Vec pos = m_pos;
+    Vec pos;
+    pos.x = m_pos.x;
+    pos.y = m_pos.y;
+    pos.z = m_pos.z;
     pos.z += 150.0f;
     m_itemModel.setPos(&pos);
     m_itemModel.setRot(&rot);
@@ -401,7 +407,7 @@ float CPlayer::getStickCom(bool *shot)
 
 float CPlayer::getStick(bool *shot)
 {
-    u16 btn = HuPadBtn[m_padNo];
+    unsigned int btn = HuPadBtn[m_padNo];
     if (btn & PAD_BUTTON_A) {
         *shot = true;
     }

@@ -107,7 +107,7 @@ void CGameMaster::intro()
     for (int i = 0; i < 60; i++) {
         sleepThread(0);
     }
-    CNamePlate::getInstance()->setDispOff();
+    CNamePlate::getInstance()->start();
     for (int i = 0; i < 60; i++) {
         sleepThread(0);
     }
