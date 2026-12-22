@@ -85,7 +85,16 @@ private:
 	{
 		operator size_type() const { return 1; }
 	};
-	typedef Metrowerks::compressed_pair<node*, __node_capacity> __node_block;
+	class __node_block
+		: private __node_capacity
+	{
+	public:
+		__node_block(node* p, const __node_capacity& n) : __node_capacity(n), first_(p) {}
+		node*& first() { return first_; }
+		__node_capacity& second() { return *this; }
+	private:
+		node* first_;
+	};
 
 	struct __node_data
 	{
@@ -106,11 +115,10 @@ private:
 			if (get())
 				data_.alloc_.deallocate(get(), capacity());
 		}
-		node* get() { return ptr(); }
-		node* release() { node* p = get(); ptr() = 0; return p; }
+		node* get() { return data_.block_.first(); }
+		node* release() { node* p = get(); data_.block_.first() = 0; return p; }
 	private:
-		node*& ptr() { node*& p = data_.block_.first(); return p; }
-		__node_capacity& capacity() { __node_capacity& n = data_.block_.second(); return n; }
+		__node_capacity& capacity() { return data_.block_.second(); }
 
 		__node_data data_;
 	};
