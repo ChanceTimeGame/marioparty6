@@ -5,3 +5,186 @@ Sections:
 	.rodata     type:rodata align:32
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/m624DLL/tu_0000.cpp:
+	.text       start:0x00000000 end:0x0000107C
+	.ctors      start:0x00000000 end:0x00000004
+
+REL/m624DLL/tu_107C.cpp:
+	.text       start:0x0000107C end:0x00001C10
+	.ctors      start:0x00000004 end:0x00000008
+
+REL/m624DLL/tu_1C10.cpp:
+	.text       start:0x00001C10 end:0x00003630
+	.ctors      start:0x00000008 end:0x0000000C
+
+REL/m624DLL/tu_3630.cpp:
+	.text       start:0x00003630 end:0x00003B68
+	.ctors      start:0x0000000C end:0x00000010
+
+REL/m624DLL/tu_3B68.cpp:
+	.text       start:0x00003B68 end:0x00003C50
+	.ctors      start:0x00000010 end:0x00000014
+
+REL/m624DLL/tu_3C50.cpp:
+	.text       start:0x00003C50 end:0x00004840
+	.ctors      start:0x00000014 end:0x00000018
+
+REL/m624DLL/tu_4840.cpp:
+	.text       start:0x00004840 end:0x000057B8
+	.ctors      start:0x00000018 end:0x0000001C
+
+REL/m624DLL/tu_57B8.cpp:
+	.text       start:0x000057B8 end:0x000060B8
+	.ctors      start:0x0000001C end:0x00000020
+
+REL/m624DLL/tu_60B8.cpp:
+	.text       start:0x000060B8 end:0x000075D0
+	.ctors      start:0x00000020 end:0x00000024
+
+REL/m624DLL/tu_75D0.cpp:
+	.text       start:0x000075D0 end:0x00009FF8
+	.ctors      start:0x00000024 end:0x00000028
+
+REL/m624DLL/tu_9FF8.cpp:
+	.text       start:0x00009FF8 end:0x0000A0BC
+
+REL/m624DLL/sound3d.cpp:
+	.text       start:0x0000A0BC end:0x0000C498
+	.rodata     start:0x00000448 end:0x00000480
+	.data       start:0x00000908 end:0x000009D8
+
+REL/m624DLL/heap.cpp:
+	.text       start:0x0000C498 end:0x0000C618
+	.rodata     start:0x00000480 end:0x000004B8
+	.data       start:0x000009D8 end:0x000009F8
+	.bss        start:0x000000C8 end:0x000000CC
+
+REL/global_destructor_chain.c:
+	.text       start:0x0000C618 end:0x0000C6A0
+	.dtors      start:0x00000000 end:0x00000004
+	.bss        start:0x000000D0 end:0x000000D4
+
+REL/ptmf.c:
+	.text       start:0x0000C6A0 end:0x0000C7E8
+	.rodata     start:0x000004B8 end:0x000004C4
+
+REL/m624DLL/new.cpp:
+	.text       start:0x0000C7E8 end:0x0000C9B0
+	.rodata     start:0x000004C8 end:0x00000500
+	.data       start:0x000009F8 end:0x00000A20
+
+REL/m624DLL/tu_C9B0.cpp:
+	.text       start:0x0000C9B0 end:0x0000CFA4
+
+REL/m624DLL/camera.cpp:
+	.text       start:0x0000CFA4 end:0x0000D7B0
+	.rodata     start:0x00000558 end:0x000005C8
+
+REL/m624DLL/camera_ut0.cpp:
+	.text       start:0x0000D7B0 end:0x0000EBA8
+	.rodata     start:0x000005C8 end:0x00000628
+	.data       start:0x00000A20 end:0x00000A78
+
+REL/m624DLL/camera_ut1.cpp:
+	.text       start:0x0000EBA8 end:0x0000EF2C
+	.rodata     start:0x00000628 end:0x00000670
+
+REL/m624DLL/ctrl_point.cpp:
+	.text       start:0x0000EF2C end:0x0000F468
+	.rodata     start:0x00000670 end:0x00000678
+	.data       start:0x00000A78 end:0x00000AB0
+	.bss        start:0x000000D8 end:0x000000E0
+
+REL/m624DLL/debug.cpp:
+	.text       start:0x0000F468 end:0x0000F6B0
+	.rodata     start:0x00000678 end:0x000006D0
+
+REL/m624DLL/event.cpp:
+	.text       start:0x0000F6B0 end:0x00015348
+	.rodata     start:0x000006D0 end:0x00000730
+	.data       start:0x00000AB0 end:0x00000BA0
+	.bss        start:0x000000E0 end:0x000000E8
+
+REL/m624DLL/game_object.cpp:
+	.text       start:0x00015348 end:0x000154C0
+	.rodata     start:0x00000730 end:0x00000770
+	.data       start:0x00000BA0 end:0x00000BC8
+	.bss        start:0x000000E8 end:0x000000F0
+
+REL/m624DLL/game_object_man.cpp:
+	.text       start:0x000154C0 end:0x00017938
+	.rodata     start:0x00000770 end:0x000007B0
+	.data       start:0x00000BC8 end:0x00000C50
+
+REL/m624DLL/tu_17938.cpp:
+	.text       start:0x00017938 end:0x00017D9C
+
+REL/m624DLL/divide.cpp:
+	.text       start:0x00017D9C end:0x00017E80
+
+REL/m624DLL/free.cpp:
+	.text       start:0x00017E80 end:0x00018144
+	.data       start:0x00000C70 end:0x00000C90
+
+REL/m624DLL/linknode.cpp:
+	.text       start:0x00018144 end:0x00018B20
+	.rodata     start:0x000007F0 end:0x00000830
+
+REL/m624DLL/gameobject.cpp:
+	.text       start:0x00018B20 end:0x00018E3C
+	.ctors      start:0x00000028 end:0x0000002C
+	.bss        start:0x000000F0 end:0x00000108
+
+REL/m624DLL/minigame_core.cpp:
+	.text       start:0x00018E3C end:0x000199B8
+	.ctors      start:0x0000002C end:0x00000030
+	.rodata     start:0x00000830 end:0x00000888
+	.data       start:0x00000C90 end:0x00000CC8
+	.bss        start:0x00000108 end:0x00000114
+
+REL/m624DLL/model.cpp:
+	.text       start:0x000199B8 end:0x0001AE48
+	.rodata     start:0x00000888 end:0x00000890
+	.data       start:0x00000CC8 end:0x00000CE8
+	.bss        start:0x00000118 end:0x0000011A
+
+REL/m624DLL/mt19937.cpp:
+	.text       start:0x0001AE48 end:0x0001BE48
+	.rodata     start:0x00000890 end:0x00000900
+
+REL/m624DLL/random.cpp:
+	.text       start:0x0001BE48 end:0x0001BFD8
+	.ctors      start:0x00000030 end:0x00000034
+	.rodata     start:0x00000900 end:0x00000940
+	.bss        start:0x00000120 end:0x00000AE8
+
+REL/runtime.c:
+	.text       start:0x0001BFD8 end:0x0001CA1C
+	.rodata     start:0x00000940 end:0x00000958
+
+REL/m624DLL/scene_shadow.cpp:
+	.text       start:0x0001CA1C end:0x0001EA94
+	.rodata     start:0x00000958 end:0x000009D8
+	.data       start:0x00000CE8 end:0x00000D50
+	.bss        start:0x00000AE8 end:0x00000AF0
+
+REL/m624DLL/startup.cpp:
+	.text       start:0x0001EA94 end:0x0001EB3C
+	.rodata     start:0x000009D8 end:0x00000A18
+
+REL/m624DLL/subthread.cpp:
+	.text       start:0x0001EB3C end:0x0001EE28
+	.rodata     start:0x00000A18 end:0x00000A58
+	.data       start:0x00000D50 end:0x00000DB0
+
+REL/m624DLL/thread.cpp:
+	.text       start:0x0001EE28 end:0x0001F2A0
+	.rodata     start:0x00000A58 end:0x00000AA8
+	.data       start:0x00000DB0 end:0x00000E60
+	.bss        start:0x00000AF0 end:0x00000AF1
+
+REL/m624DLL/timer.cpp:
+	.text       start:0x0001F2A0 end:0x0001F6EC
+	.rodata     start:0x00000AA8 end:0x00000AE5
+	.data       start:0x00000E60 end:0x00000E7D

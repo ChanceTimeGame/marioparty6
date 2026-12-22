@@ -5,3 +5,176 @@ Sections:
 	.rodata     type:rodata align:32
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/m652DLL/tu_0000.cpp:
+	.text       start:0x00000000 end:0x000017DC
+	.ctors      start:0x00000000 end:0x00000004
+
+REL/m652DLL/tu_17DC.cpp:
+	.text       start:0x000017DC end:0x00002178
+	.ctors      start:0x00000004 end:0x00000008
+
+REL/m652DLL/tu_2178.cpp:
+	.text       start:0x00002178 end:0x00002F44
+	.ctors      start:0x00000008 end:0x0000000C
+
+REL/m652DLL/tu_2F44.cpp:
+	.text       start:0x00002F44 end:0x0000302C
+	.ctors      start:0x0000000C end:0x00000010
+
+REL/m652DLL/tu_302C.cpp:
+	.text       start:0x0000302C end:0x0000487C
+	.ctors      start:0x00000010 end:0x00000014
+
+REL/m652DLL/tu_487C.cpp:
+	.text       start:0x0000487C end:0x000056A8
+	.ctors      start:0x00000014 end:0x00000018
+
+REL/m652DLL/tu_56A8.cpp:
+	.text       start:0x000056A8 end:0x00007FE0
+	.ctors      start:0x00000018 end:0x0000001C
+
+REL/m652DLL/tu_7FE0.cpp:
+	.text       start:0x00007FE0 end:0x000081D4
+
+REL/m652DLL/sound3d.cpp:
+	.text       start:0x000081D4 end:0x0000A5B0
+	.rodata     start:0x00000430 end:0x00000468
+	.data       start:0x000005A8 end:0x00000678
+
+REL/m652DLL/heap.cpp:
+	.text       start:0x0000A5B0 end:0x0000A730
+	.rodata     start:0x00000468 end:0x000004A0
+	.data       start:0x00000678 end:0x00000698
+	.bss        start:0x000000C0 end:0x000000C4
+
+REL/global_destructor_chain.c:
+	.text       start:0x0000A730 end:0x0000A7B8
+	.dtors      start:0x00000000 end:0x00000004
+	.bss        start:0x000000C8 end:0x000000CC
+
+REL/ptmf.c:
+	.text       start:0x0000A7B8 end:0x0000A900
+	.rodata     start:0x000004A0 end:0x000004AC
+
+REL/m652DLL/new.cpp:
+	.text       start:0x0000A900 end:0x0000AAC8
+	.rodata     start:0x000004B0 end:0x000004E8
+	.data       start:0x00000698 end:0x000006C0
+
+REL/m652DLL/tu_AAC8.cpp:
+	.text       start:0x0000AAC8 end:0x0000B0BC
+
+REL/m652DLL/camera.cpp:
+	.text       start:0x0000B0BC end:0x0000B8C8
+	.rodata     start:0x00000540 end:0x000005B0
+
+REL/m652DLL/camera_ut0.cpp:
+	.text       start:0x0000B8C8 end:0x0000D46C
+	.rodata     start:0x000005B0 end:0x00000610
+	.data       start:0x000006C0 end:0x00000718
+
+REL/m652DLL/camera_ut1.cpp:
+	.text       start:0x0000D46C end:0x0000D7F0
+	.rodata     start:0x00000610 end:0x00000658
+
+REL/m652DLL/ctrl_point.cpp:
+	.text       start:0x0000D7F0 end:0x0000DD2C
+	.rodata     start:0x00000658 end:0x00000660
+	.data       start:0x00000718 end:0x00000750
+	.bss        start:0x000000D0 end:0x000000D8
+
+REL/m652DLL/tu_DD2C.cpp:
+	.text       start:0x0000DD2C end:0x0000ECCC
+
+REL/m652DLL/debug.cpp:
+	.text       start:0x0000ECCC end:0x0000EF14
+	.rodata     start:0x000006A0 end:0x000006F8
+
+REL/m652DLL/event.cpp:
+	.text       start:0x0000EF14 end:0x00014BAC
+	.rodata     start:0x000006F8 end:0x00000758
+	.data       start:0x00001458 end:0x00001548
+	.bss        start:0x000000D8 end:0x000000DC
+
+REL/m652DLL/game_object.cpp:
+	.text       start:0x00014BAC end:0x00014D24
+	.rodata     start:0x00000758 end:0x00000798
+	.data       start:0x00001548 end:0x00001570
+
+REL/m652DLL/game_object_man.cpp:
+	.text       start:0x00014D24 end:0x0001719C
+	.rodata     start:0x00000798 end:0x000007D8
+	.data       start:0x00001570 end:0x000015F8
+
+REL/m652DLL/divide.cpp:
+	.text       start:0x0001719C end:0x00017280
+
+REL/m652DLL/free.cpp:
+	.text       start:0x00017280 end:0x00017544
+	.data       start:0x000015F8 end:0x00001618
+
+REL/m652DLL/linknode.cpp:
+	.text       start:0x00017544 end:0x00017F20
+	.rodata     start:0x000007D8 end:0x00000818
+
+REL/m652DLL/gameobject.cpp:
+	.text       start:0x00017F20 end:0x0001823C
+	.ctors      start:0x0000001C end:0x00000020
+	.bss        start:0x000000E0 end:0x000000F8
+
+REL/m652DLL/minigame_core.cpp:
+	.text       start:0x0001823C end:0x00018DB8
+	.ctors      start:0x00000020 end:0x00000024
+	.rodata     start:0x00000818 end:0x00000870
+	.data       start:0x00001618 end:0x00001650
+	.bss        start:0x000000F8 end:0x00000104
+
+REL/m652DLL/model.cpp:
+	.text       start:0x00018DB8 end:0x0001A248
+	.rodata     start:0x00000870 end:0x00000878
+	.data       start:0x00001650 end:0x00001670
+	.bss        start:0x00000108 end:0x0000010A
+
+REL/m652DLL/mt19937.cpp:
+	.text       start:0x0001A248 end:0x0001B248
+	.rodata     start:0x00000878 end:0x000008E8
+
+REL/m652DLL/tu_1B248.cpp:
+	.text       start:0x0001B248 end:0x0001C6B8
+
+REL/m652DLL/random.cpp:
+	.text       start:0x0001C6B8 end:0x0001C848
+	.ctors      start:0x00000024 end:0x00000028
+	.rodata     start:0x00000900 end:0x00000940
+	.bss        start:0x00000110 end:0x00000AD8
+
+REL/runtime.c:
+	.text       start:0x0001C848 end:0x0001D28C
+	.rodata     start:0x00000940 end:0x00000958
+
+REL/m652DLL/scene_shadow.cpp:
+	.text       start:0x0001D28C end:0x0001F0C4
+	.rodata     start:0x00000958 end:0x000009D8
+	.data       start:0x000016F8 end:0x00001760
+	.bss        start:0x00000AD8 end:0x00000AE0
+
+REL/m652DLL/startup.cpp:
+	.text       start:0x0001F0C4 end:0x0001F16C
+	.rodata     start:0x000009D8 end:0x00000A18
+
+REL/m652DLL/subthread.cpp:
+	.text       start:0x0001F16C end:0x0001F458
+	.rodata     start:0x00000A18 end:0x00000A58
+	.data       start:0x00001760 end:0x000017C0
+
+REL/m652DLL/thread.cpp:
+	.text       start:0x0001F458 end:0x0001F8D0
+	.rodata     start:0x00000A58 end:0x00000AA8
+	.data       start:0x000017C0 end:0x00001870
+	.bss        start:0x00000AE0 end:0x00000AE1
+
+REL/m652DLL/timer.cpp:
+	.text       start:0x0001F8D0 end:0x0001FD1C
+	.rodata     start:0x00000AA8 end:0x00000AE5
+	.data       start:0x00001870 end:0x0000188D

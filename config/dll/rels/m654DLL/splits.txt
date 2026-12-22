@@ -5,3 +5,184 @@ Sections:
 	.rodata     type:rodata align:8
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/m654DLL/tu_0000.cpp:
+	.text       start:0x00000000 end:0x00000B80
+	.ctors      start:0x00000000 end:0x00000004
+
+REL/m654DLL/tu_0B80.cpp:
+	.text       start:0x00000B80 end:0x000011F4
+	.ctors      start:0x00000004 end:0x00000008
+
+REL/m654DLL/tu_11F4.cpp:
+	.text       start:0x000011F4 end:0x000012F0
+	.ctors      start:0x00000008 end:0x0000000C
+
+REL/m654DLL/tu_12F0.cpp:
+	.text       start:0x000012F0 end:0x00001C44
+	.ctors      start:0x0000000C end:0x00000010
+
+REL/m654DLL/tu_1C44.cpp:
+	.text       start:0x00001C44 end:0x00003274
+	.ctors      start:0x00000010 end:0x00000014
+
+REL/m654DLL/tu_3274.cpp:
+	.text       start:0x00003274 end:0x000060CC
+	.ctors      start:0x00000014 end:0x00000018
+
+REL/m654DLL/tu_60CC.cpp:
+	.text       start:0x000060CC end:0x000080E0
+	.ctors      start:0x00000018 end:0x0000001C
+
+REL/m654DLL/tu_80E0.cpp:
+	.text       start:0x000080E0 end:0x000085D8
+	.ctors      start:0x0000001C end:0x00000020
+
+REL/m654DLL/tu_85D8.cpp:
+	.text       start:0x000085D8 end:0x000099E4
+	.ctors      start:0x00000020 end:0x00000024
+
+REL/m654DLL/tu_99E4.cpp:
+	.text       start:0x000099E4 end:0x00009C5C
+
+REL/m654DLL/sound3d.cpp:
+	.text       start:0x00009C5C end:0x0000C038
+	.rodata     start:0x00000528 end:0x00000560
+	.data       start:0x000006D0 end:0x000007A0
+
+REL/m654DLL/heap.cpp:
+	.text       start:0x0000C038 end:0x0000C1B8
+	.rodata     start:0x00000560 end:0x00000598
+	.data       start:0x000007A0 end:0x000007C0
+	.bss        start:0x000000E0 end:0x000000E4
+
+REL/global_destructor_chain.c:
+	.text       start:0x0000C1B8 end:0x0000C240
+	.dtors      start:0x00000000 end:0x00000004
+	.bss        start:0x000000E8 end:0x000000EC
+
+REL/ptmf.c:
+	.text       start:0x0000C240 end:0x0000C388
+	.rodata     start:0x00000598 end:0x000005A4
+
+REL/m654DLL/new.cpp:
+	.text       start:0x0000C388 end:0x0000C550
+	.rodata     start:0x000005A8 end:0x000005E0
+	.data       start:0x000007C0 end:0x000007E8
+
+REL/m654DLL/tu_C550.cpp:
+	.text       start:0x0000C550 end:0x0000CB08
+
+REL/m654DLL/camera.cpp:
+	.text       start:0x0000CB08 end:0x0000D314
+	.rodata     start:0x00000638 end:0x000006A8
+
+REL/m654DLL/camera_ut0.cpp:
+	.text       start:0x0000D314 end:0x0000E70C
+	.rodata     start:0x000006A8 end:0x00000708
+	.data       start:0x000007E8 end:0x00000840
+
+REL/m654DLL/camera_ut1.cpp:
+	.text       start:0x0000E70C end:0x0000EA90
+	.rodata     start:0x00000708 end:0x00000750
+
+REL/m654DLL/ctrl_point.cpp:
+	.text       start:0x0000EA90 end:0x0000EFCC
+	.rodata     start:0x00000750 end:0x00000758
+	.data       start:0x00000840 end:0x00000878
+	.bss        start:0x000000F0 end:0x000000F8
+
+REL/m654DLL/tu_EFCC.cpp:
+	.text       start:0x0000EFCC end:0x0000FF6C
+
+REL/m654DLL/debug.cpp:
+	.text       start:0x0000FF6C end:0x000101B4
+	.rodata     start:0x00000798 end:0x000007F0
+
+REL/m654DLL/event.cpp:
+	.text       start:0x000101B4 end:0x00015E4C
+	.rodata     start:0x000007F0 end:0x00000850
+	.data       start:0x00001580 end:0x00001670
+	.bss        start:0x000000F8 end:0x000000FC
+
+REL/m654DLL/game_object.cpp:
+	.text       start:0x00015E4C end:0x00015FC4
+	.rodata     start:0x00000850 end:0x00000890
+	.data       start:0x00001670 end:0x00001698
+
+REL/m654DLL/game_object_man.cpp:
+	.text       start:0x00015FC4 end:0x0001843C
+	.rodata     start:0x00000890 end:0x000008D0
+	.data       start:0x00001698 end:0x00001720
+
+REL/m654DLL/divide.cpp:
+	.text       start:0x0001843C end:0x00018520
+
+REL/m654DLL/free.cpp:
+	.text       start:0x00018520 end:0x000187E4
+	.data       start:0x00001720 end:0x00001740
+
+REL/m654DLL/linknode.cpp:
+	.text       start:0x000187E4 end:0x000191C0
+	.rodata     start:0x000008D0 end:0x00000910
+
+REL/m654DLL/gameobject.cpp:
+	.text       start:0x000191C0 end:0x000194DC
+	.ctors      start:0x00000024 end:0x00000028
+	.bss        start:0x00000100 end:0x00000118
+
+REL/m654DLL/minigame_core.cpp:
+	.text       start:0x000194DC end:0x0001A058
+	.ctors      start:0x00000028 end:0x0000002C
+	.rodata     start:0x00000910 end:0x00000968
+	.data       start:0x00001740 end:0x00001778
+	.bss        start:0x00000118 end:0x00000124
+
+REL/m654DLL/model.cpp:
+	.text       start:0x0001A058 end:0x0001B4E8
+	.rodata     start:0x00000968 end:0x00000970
+	.data       start:0x00001778 end:0x00001798
+	.bss        start:0x00000128 end:0x0000012A
+
+REL/m654DLL/mt19937.cpp:
+	.text       start:0x0001B4E8 end:0x0001C4E8
+	.rodata     start:0x00000970 end:0x000009E0
+
+REL/m654DLL/tu_1C4E8.cpp:
+	.text       start:0x0001C4E8 end:0x0001D404
+
+REL/m654DLL/random.cpp:
+	.text       start:0x0001D404 end:0x0001D594
+	.ctors      start:0x0000002C end:0x00000030
+	.rodata     start:0x000009F8 end:0x00000A38
+	.bss        start:0x00000130 end:0x00000AF8
+
+REL/runtime.c:
+	.text       start:0x0001D594 end:0x0001DFD8
+	.rodata     start:0x00000A38 end:0x00000A50
+
+REL/m654DLL/scene_shadow.cpp:
+	.text       start:0x0001DFD8 end:0x0001FF30
+	.rodata     start:0x00000A50 end:0x00000AD0
+	.data       start:0x00001820 end:0x00001888
+	.bss        start:0x00000AF8 end:0x00000B00
+
+REL/m654DLL/startup.cpp:
+	.text       start:0x0001FF30 end:0x0001FFD8
+	.rodata     start:0x00000AD0 end:0x00000B10
+
+REL/m654DLL/subthread.cpp:
+	.text       start:0x0001FFD8 end:0x000202C4
+	.rodata     start:0x00000B10 end:0x00000B50
+	.data       start:0x00001888 end:0x000018E8
+
+REL/m654DLL/thread.cpp:
+	.text       start:0x000202C4 end:0x0002073C
+	.rodata     start:0x00000B50 end:0x00000BA0
+	.data       start:0x000018E8 end:0x00001998
+	.bss        start:0x00000B00 end:0x00000B01
+
+REL/m654DLL/timer.cpp:
+	.text       start:0x0002073C end:0x00020B88
+	.rodata     start:0x00000BA0 end:0x00000BDD
+	.data       start:0x00001998 end:0x000019B5
