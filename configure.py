@@ -1426,8 +1426,12 @@ config.libs = [
     Rel(
         "m604DLL",
         objects={
-            Object(NonMatching, "REL/m604DLL/tu_0000.cpp"),
-            Object(NonMatching, "REL/m604DLL/tu_77A0.cpp"),
+            Object(NonMatching, "REL/m604DLL/intro.cpp"),
+            Object(NonMatching, "REL/m604DLL/input.cpp"),
+            Object(NonMatching, "REL/m604DLL/effect.cpp"),
+            Object(NonMatching, "REL/m604DLL/effring.cpp"),
+            Object(NonMatching, "REL/m604DLL/gamemaster.cpp"),
+            Object(NonMatching, "REL/m604DLL/objectsetup.cpp"),
             Object(NonMatching, "REL/m604DLL/tu_78AC.cpp"),
             Object(NonMatching, "REL/m604DLL/tu_14A38.cpp"),
             Object(Matching, "REL/m604DLL/heap.cpp"),
