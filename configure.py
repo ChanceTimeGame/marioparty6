@@ -1933,7 +1933,7 @@ config.libs = [
             Object(NonMatching, "REL/m673DLL/boss.cpp"),
             Object(Matching, "REL/m673DLL/light.cpp"),
             Object(NonMatching, "REL/m673DLL/objectsetup.cpp"),
-            Object(NonMatching, "REL/m673DLL/camera_obj.cpp"),
+            Object(Matching, "REL/m673DLL/camera_obj.cpp"),
             Object(NonMatching, "REL/m673DLL/dark.cpp"),
             Object(NonMatching, "REL/m673DLL/player.cpp"),
             Object(Matching, "REL/m673DLL/dust.cpp"),
