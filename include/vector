@@ -239,15 +239,14 @@ __vector_scalar<T, Allocator>::insert(iterator position, size_type n, const valu
 			__msl_error("vector::insert length error\n");
 		if (size_ + n <= capacity())
 		{
-			const S* xp;
 			iterator old_end = end();
 			size_type n_move = static_cast<size_type>(old_end - position);
-			xp = (const S*)&x;
-			if ((const S*)old_end - (n_move - n) <= xp && xp < (const S*)old_end)
+			const F* xp = (const F*)&x;
+			if ((const F*)old_end - (n_move - n) <= xp && xp < (const F*)old_end)
 				xp += n;
 			if (n_move)
 				copy_backward((S*)position, (S*)old_end, (S*)(old_end + n));
-			__fill_n((F*)position, n, (const F&)*xp);
+			__fill_n((F*)position, n, *xp);
 			size_ += n;
 		}
 		else
@@ -711,9 +710,9 @@ __vector_pod<T, Allocator>::reserve(size_type n)
 // retail's __vector_pod<float>::insert (m531 cleaneff 11220) is byte-identical to the int one (m501)
 // and copies with lwz/stw, never lfs/stfs.  Every call-site cast is needed: with float-typed
 // overloads of copy/copy_backward/__fill_n instead, the inline temporaries and the register ranking
-// change (best tried: 238 insns, masked 12).  `xp` must itself be a `const S*` (a cast at its use
+// change (best tried: 238 insns, masked 12).  `xp` must itself be a `const F*` (a cast at its use
 // leaves insert masked-identical but with three registers rotated: old_end/xp/old_data).
-// `fill` is the type insert's two fill loops move elements as: a short goes through unsigned short (lhz, clrlwi).
+// `fill` (F) is the type insert's two __fill_n calls move elements as: a short goes through unsigned short (lhz, clrlwi).
 // Types without a specialization keep T (identity casts: every instance compiled by regress.sh is
 // unchanged).  double is not specialized: no evidence.
 
@@ -855,6 +854,7 @@ public:                                                                         
     void clear() { base::clear(); }                                                                   \
     void reserve(size_type n) { base::reserve(n); }                                                   \
     reference at(size_type n) { return (reference)base::at(n); }                                      \
+    const_reference at(size_type n) const { return (const_reference)base::at(n); }                    \
     reference operator[](size_type n) { return (reference)base::__ref(n); }                           \
     const_reference operator[](size_type n) const { return (const_reference)base::__ref(n); }         \
     void push_back(const value_type& x) { base::insert(base::end(), 1, (const unsigned long&)x); }    \
