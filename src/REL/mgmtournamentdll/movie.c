@@ -127,7 +127,7 @@ void fn_1_6F4(void)
     while (HuTHPProcCheck()) {
         HuPrcVSleep();
     }
-    if (lbl_1_bss_90 != NULL) {
+    if (lbl_1_bss_90) {
         sprId = HuTHPSprCreateVol(lbl_1_bss_90->movie[lbl_1_bss_A0][0], TRUE, 100, 0.0f);
         HuSprGrpMemberSet(lbl_1_bss_A2, 0, sprId);
         HuSprGrpDrawNoSet(lbl_1_bss_A2, 127);
@@ -176,7 +176,7 @@ static void fn_1_898(HU3D_MODEL *modelP, Mtx *mtx)
     HuSprTexLoad(lbl_1_bss_9C, 0, GX_TEXMAP1, GX_CLAMP, GX_CLAMP, GX_LINEAR);
 
     GXSetTexCoordGen(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY);
-    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_ALPHA_BUMPN);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0);
     GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_TEXC);
     GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
     GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_TEXA);
@@ -195,7 +195,7 @@ static void fn_1_898(HU3D_MODEL *modelP, Mtx *mtx)
     GXEnd();
 
     GXSetTexCoordGen(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY);
-    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP1, GX_ALPHA_BUMPN);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP1, GX_COLOR0);
     GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_TEXC);
     GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
     GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_TEXA);

@@ -42,7 +42,7 @@ void fn_1_5154(void)
     lbl_1_bss_100->work[2] = 0;
     lbl_1_bss_100->work[3] = 1;
     lbl_1_bss_FC = 1;
-    omSetStatBit(lbl_1_bss_100, OM_STAT_MODELPAUSE);
+    lbl_1_bss_100->stat |= OM_STAT_MODELPAUSE;
     lbl_1_bss_100->mdlId[0] = Hu3DModelCreateData(DATANUM(DATA_mgmtournament, 28));
     Hu3DModelCameraSet(lbl_1_bss_100->mdlId[0], HU3D_CAM0);
     Hu3DModelLayerSet(lbl_1_bss_100->mdlId[0], 2);
@@ -187,7 +187,7 @@ static void fn_1_5B84(OMOBJ *obj)
             Hu3DMotionShiftSet(obj->mdlId[0], obj->mtnId[1], 0.0f, 8.0f, HU3D_MOTATTR_LOOP);
             Hu3DMotionSpeedSet(obj->mdlId[0], 2.0f);
         } else if (Hu3DMotionShiftIDGet(obj->mdlId[0]) < 0 && obj->mtnId[1] == Hu3DMotionIDGet(obj->mdlId[0])) {
-            if (Hu3DData[obj->mdlId[0]].motSpeed + Hu3DMotionTimeGet(obj->mdlId[0]) >= Hu3DMotionMaxTimeGet(obj->mdlId[0])) {
+            if (Hu3DData[obj->mdlId[0]].motWork.speed + Hu3DMotionTimeGet(obj->mdlId[0]) >= Hu3DMotionMaxTimeGet(obj->mdlId[0])) {
                 Hu3DMotionShiftSet(obj->mdlId[0], obj->mtnId[0], 0.0f, 8.0f, HU3D_MOTATTR_LOOP);
                 Hu3DMotionSpeedSet(obj->mdlId[0], 1.0f);
                 obj->work[0] = 0;

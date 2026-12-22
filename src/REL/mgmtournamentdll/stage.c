@@ -84,7 +84,7 @@ void fn_1_2E28(void)
 
     lbl_1_bss_DC = omAddObj(lbl_1_bss_12C, 0x1000, 8, 0, fn_1_4424);
     lbl_1_bss_DC->work[0] = lbl_1_bss_DC->work[1] = lbl_1_bss_DC->work[2] = lbl_1_bss_DC->work[3] = 0;
-    omSetStatBit(lbl_1_bss_DC, OM_STAT_MODELPAUSE);
+    lbl_1_bss_DC->stat |= OM_STAT_MODELPAUSE;
     for (i = 0; i < 8; i++) {
         lbl_1_bss_DC->mdlId[i] = Hu3DModelCreateData(lbl_1_data_278[i]);
         Hu3DModelCameraSet(lbl_1_bss_DC->mdlId[i], HU3D_CAM0);
