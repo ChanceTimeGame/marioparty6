@@ -6,24 +6,50 @@ Sections:
 	.data       type:data align:8
 	.bss        type:bss align:8
 
-REL/m603DLL/tu_0000.cpp:
-	.text       start:0x00000000 end:0x00000AB0
+REL/m603DLL/angle.cpp:
+	.text       start:0x00000000 end:0x0000021C
+	.rodata     start:0x00000000 end:0x00000018
+
+REL/m603DLL/gamemaster.cpp:
+	.text       start:0x0000021C end:0x00000ADC
 	.ctors      start:0x00000000 end:0x00000004
+	.rodata     start:0x00000018 end:0x00000050
+	.data       start:0x00000000 end:0x00000048
+	.bss        start:0x00000000 end:0x0000002C
 
-REL/m603DLL/tu_0AB0.cpp:
-	.text       start:0x00000AB0 end:0x00000BBC
+REL/m603DLL/objectsetup.cpp:
+	.text       start:0x00000ADC end:0x00000BBC
 	.ctors      start:0x00000004 end:0x00000008
+	.rodata     start:0x00000050 end:0x00000060
+	.bss        start:0x00000030 end:0x0000003C
 
-REL/m603DLL/tu_0BBC.cpp:
-	.text       start:0x00000BBC end:0x00005290
+REL/m603DLL/camera_obj.cpp:
+	.text       start:0x00000BBC end:0x00003548
+	.rodata     start:0x00000060 end:0x00000194
+	.data       start:0x00000048 end:0x00000100
+	.bss        start:0x00000040 end:0x00000054
+
+REL/m603DLL/shutter.cpp:
+	.text       start:0x00003548 end:0x00005340
 	.ctors      start:0x00000008 end:0x0000000C
+	.rodata     start:0x00000198 end:0x00000210
+	.data       start:0x00000100 end:0x000001F4
+	.bss        start:0x00000058 end:0x0000008D
 
-REL/m603DLL/tu_5290.cpp:
-	.text       start:0x00005290 end:0x000080B4
+REL/m603DLL/stage.cpp:
+	.text       start:0x00005340 end:0x00005994
+	.rodata     start:0x00000210 end:0x00000244
+	.data       start:0x000001F8 end:0x00000224
+
+REL/m603DLL/player.cpp:
+	.text       start:0x00005994 end:0x0000810C
 	.ctors      start:0x0000000C end:0x00000010
+	.rodata     start:0x00000248 end:0x00000310
+	.data       start:0x00000228 end:0x00000324
+	.bss        start:0x00000090 end:0x000000B4
 
 REL/m603DLL/tu_80B4.cpp:
-	.text       start:0x000080B4 end:0x00009170
+	.text       start:0x0000810C end:0x00009170
 	.ctors      start:0x00000010 end:0x00000014
 
 REL/m603DLL/tu_9170.cpp:

@@ -1717,10 +1717,13 @@ config.libs = [
     Rel(
         "m603DLL",
         objects={
-            Object(NonMatching, "REL/m603DLL/tu_0000.cpp"),
-            Object(NonMatching, "REL/m603DLL/tu_0AB0.cpp"),
-            Object(NonMatching, "REL/m603DLL/tu_0BBC.cpp"),
-            Object(NonMatching, "REL/m603DLL/tu_5290.cpp"),
+            Object(NonMatching, "REL/m603DLL/angle.cpp"),
+            Object(NonMatching, "REL/m603DLL/gamemaster.cpp"),
+            Object(NonMatching, "REL/m603DLL/objectsetup.cpp"),
+            Object(NonMatching, "REL/m603DLL/camera_obj.cpp"),
+            Object(NonMatching, "REL/m603DLL/shutter.cpp"),
+            Object(NonMatching, "REL/m603DLL/stage.cpp"),
+            Object(NonMatching, "REL/m603DLL/player.cpp"),
             Object(NonMatching, "REL/m603DLL/tu_80B4.cpp"),
             Object(NonMatching, "REL/m603DLL/tu_9170.cpp"),
             Object(NonMatching, "REL/m603DLL/tu_B4C8.cpp"),
