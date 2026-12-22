@@ -1755,7 +1755,11 @@ config.libs = [
         "m653DLL",
         objects={
             Object(Matching, "REL/m653DLL/camera_obj.cpp"),
-            Object(NonMatching, "REL/m653DLL/tu_6C0.cpp"),
+            Object(NonMatching, "REL/m653DLL/player.cpp"),
+            Object(NonMatching, "REL/m653DLL/com.cpp"),
+            Object(NonMatching, "REL/m653DLL/cart.cpp"),
+            Object(Matching, "REL/m653DLL/hit.cpp"),
+            Object(NonMatching, "REL/m653DLL/dossun.cpp"),
             Object(NonMatching, "REL/m653DLL/tu_61CC.cpp"),
             Object(NonMatching, "REL/m653DLL/tu_8BA4.cpp"),
             Object(NonMatching, "REL/m653DLL/tu_A900.cpp"),
