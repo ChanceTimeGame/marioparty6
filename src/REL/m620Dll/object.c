@@ -1041,3 +1041,446 @@ void fn_1_8FC8(OMOBJ *obj)
         }
     }
 }
+
+/* @@PART2@@ */
+s32 fn_1_9AB4(OMOBJ *obj)
+{
+    M620_WORK *work = obj->data;
+    M620_OBJ *base = &work->obj;
+    BOOL endF = FALSE;
+    s32 index = work->index;
+    s32 no;
+    s32 modelId = obj->mdlId[0];
+    float speed;
+    float angle;
+    float x;
+    float z;
+
+    switch (base->mode) {
+        case 0:
+            if (index >= 3 && index < 34) {
+                work->shadow.dispF = 0;
+                Hu3DModelAttrSet(modelId, HU3D_ATTR_DISPOFF);
+                endF = TRUE;
+                break;
+            }
+            base->mode++;
+            base->time = 0;
+            if (index < 3) {
+                no = index;
+            } else {
+                no = 3;
+            }
+            base->pos = lbl_1_data_64C[no];
+            base->vel.z = 1.1666666f;
+        case 1:
+            if (++base->time < 87) {
+                break;
+            }
+            base->mode++;
+            base->time = 0;
+            fn_1_697C(obj, 1);
+            base->shiftF = 1;
+            base->vel.z = 0.0f;
+        case 2:
+            if (base->shiftF) {
+                break;
+            }
+            base->mode++;
+            base->time = 0;
+            fn_1_697C(obj, 0);
+        case 3:
+            if (++base->time < 6) {
+                break;
+            }
+            base->mode++;
+            base->time = 0;
+        case 4:
+            angle = fn_1_47F0(&lbl_1_data_64C[4], &base->pos);
+            speed = 16.666666f;
+            x = speed * sin(M_PI * angle / 180.0);
+            z = speed * cos(M_PI * angle / 180.0);
+            base->vel.x += 0.3 * (x - base->vel.x);
+            base->vel.z += 0.3 * (z - base->vel.z);
+            if (++base->time < 18) {
+                break;
+            }
+            base->mode++;
+            base->time = 0;
+        case 5:
+            base->vel.x *= 0.95;
+            base->vel.z *= 0.95;
+            if (++base->time < 30) {
+                break;
+            }
+            base->mode++;
+            base->time = 0;
+        default:
+            endF = TRUE;
+            break;
+    }
+    return endF;
+}
+
+s32 fn_1_9F88(OMOBJ *obj)
+{
+    M620_WORK *work = obj->data;
+    M620_OBJ *base = &work->obj;
+    BOOL endF = FALSE;
+    s32 index = work->index;
+    s32 modelId = obj->mdlId[0];
+    float angle;
+    float dist;
+    float x;
+    float z;
+
+    switch (base->mode) {
+        case 0:
+            base->mode++;
+            base->time = 0;
+        case 1:
+            if (!fn_1_FC0()) {
+                break;
+            }
+            base->mode++;
+            base->time = 0;
+            base->pos.x = 450.0 * ((1.0 / 32768.0) * (float)((u16)frand() - 0x8000));
+            base->pos.z = 450.0 * ((1.0 / 32768.0) * (float)((u16)frand() - 0x8000));
+            base->hit.ball.type |= 1;
+            work->shadow.dispF = 1;
+            Hu3DModelAttrReset(modelId, HU3D_ATTR_DISPOFF);
+            break;
+        case 2:
+            base->mode++;
+            base->time = 0;
+            if (work->score != 1) {
+                base->hit.ball.unk3C = 0.0f;
+            }
+            if ((index & 1) == 0) {
+                work->unk1E8 = 90.0 + 5.0 * ((1.0 / 32768.0) * (float)((u16)frand() - 0x8000));
+            } else {
+                work->unk1E8 = -90.0 + 5.0 * ((1.0 / 32768.0) * (float)((u16)frand() - 0x8000));
+            }
+            work->unk1EC = 2.5 + (5.0 / 6.0) * ((1.0 / 32768.0) * (float)((u16)frand() - 0x8000));
+        case 3:
+            if (work->score == 1) {
+                angle = 2.0f;
+            } else {
+                angle = 5.0f;
+            }
+            work->unk1E8 = fmodf(work->unk1E8 + angle * ((1.0 / 32768.0) * (float)((u16)frand() - 0x8000)), 360.0);
+            work->unk1EC += (1.0 / 6.0) * ((1.0 / 32768.0) * (float)((u16)frand() - 0x8000));
+            if (work->unk1EC < 2.0) {
+                work->unk1EC = 2.0f;
+            }
+            if (work->unk1EC > 5.0) {
+                work->unk1EC = 5.0f;
+            }
+            dist = fn_1_488C(&base->pos, &lbl_1_data_1F0);
+            if (dist < 150.0) {
+                angle = fmodf(work->unk1E8, 360.0);
+                if (angle < 0.0) {
+                    angle += 360.0;
+                }
+                if (angle < 180.0) {
+                    angle = 135.0f;
+                } else {
+                    angle = -135.0f;
+                }
+                work->unk1E8 = fn_1_4620(work->unk1E8, angle, 0.1f);
+            }
+            angle = fn_1_47F0(&base->pos, &lbl_1_data_1F0);
+            angle += work->unk1E8;
+            x = work->unk1EC * sin(M_PI * angle / 180.0);
+            z = work->unk1EC * cos(M_PI * angle / 180.0);
+            base->vel.x += 0.05 * (x - base->vel.x);
+            base->vel.z += 0.05 * (z - base->vel.z);
+            if (MgSeqModeGet() != 6) {
+                break;
+            }
+            base->mode++;
+            base->time = 0;
+        default:
+            endF = TRUE;
+            break;
+    }
+    return endF;
+}
+
+s32 fn_1_A618(OMOBJ *obj)
+{
+    M620_WORK *work = obj->data;
+    M620_OBJ *base = &work->obj;
+    BOOL endF = FALSE;
+    float maxSpeed = 25.0f;
+    float speed = 0.0f;
+    float x = 0.0f;
+    float z = 0.0f;
+    HuVecF *pos;
+    float angle;
+
+    switch (base->mode) {
+        case 0:
+            base->mode++;
+            base->time = 0;
+            base->hit.ball.unk3C = 1.0f;
+        case 1:
+            if (base->pos.z > 300.0 || base->pos.z < -300.0) {
+                speed = maxSpeed;
+                if (base->pos.x < -100.0) {
+                    x = speed;
+                }
+                if (base->pos.x > 100.0) {
+                    x = -speed;
+                }
+                z = (base->pos.z < 0.0f) ? speed : -speed;
+                break;
+            }
+            base->mode++;
+            base->time = 0;
+        case 2:
+            pos = &lbl_1_data_688[(base->pos.x < 0.0f) ? 0 : 1];
+            if (fn_1_488C(&base->pos, pos) > 100.0) {
+                angle = fn_1_47F0(&base->pos, pos);
+                speed = maxSpeed;
+                x = speed * sin(M_PI * angle / 180.0);
+                z = speed * cos(M_PI * angle / 180.0);
+                break;
+            }
+            base->mode++;
+            base->time = 0;
+            base->hit.ball.mask &= ~4;
+        case 3:
+            speed = maxSpeed;
+            x = (base->pos.x < 0.0f) ? -speed : speed;
+            break;
+        default:
+            endF = TRUE;
+            break;
+    }
+    base->vel.x += 0.2 * (x - base->vel.x);
+    base->vel.z += 0.2 * (z - base->vel.z);
+    return endF;
+}
+
+s32 fn_1_A95C(OMOBJ *obj)
+{
+    M620_WORK *work = obj->data;
+    M620_OBJ *base = &work->obj;
+    BOOL endF = FALSE;
+    float walkSpeed = 8.333333f;
+    float runSpeed = 16.666666f;
+    float speed = 0.0f;
+    float x = 0.0f;
+    float z = 0.0f;
+    HuVecF *pos;
+    float angle;
+
+    switch (base->mode) {
+        case 0:
+            base->mode++;
+            base->time = 0;
+            base->hit.ball.unk3C = 0.0f;
+        case 1:
+            pos = &lbl_1_data_5EC[work->stateNo];
+            if (fn_1_488C(&base->pos, pos) > 30.0) {
+                angle = fn_1_47F0(&base->pos, pos);
+                speed = walkSpeed;
+                x = speed * sin(M_PI * angle / 180.0);
+                z = speed * cos(M_PI * angle / 180.0);
+                break;
+            }
+            base->mode++;
+            base->time = 0;
+            base->hit.ball.mask &= ~8;
+        case 2:
+            pos = &lbl_1_data_61C[work->stateNo];
+            if (fn_1_488C(&base->pos, pos) > 30.0) {
+                angle = fn_1_47F0(&base->pos, pos);
+                speed = walkSpeed;
+                x = speed * sin(M_PI * angle / 180.0);
+                z = speed * cos(M_PI * angle / 180.0);
+                break;
+            }
+            if (work->score == 1) {
+                fn_1_8A64(obj);
+            }
+            fn_1_EFF4(work->stateNo, work->score);
+            base->hit.ball.mask |= 8;
+            base->hit.ball.unk3C = 1.0f;
+            base->mode++;
+            base->time = 0;
+        case 3:
+            if (work->stateNo < 2 && ++base->time < 12) {
+                break;
+            }
+            if (work->score == 1) {
+                base->mode = 7;
+                base->time = 0;
+                break;
+            }
+            base->mode++;
+            base->time = 0;
+            base->hit.ball.unk3C = 0.0f;
+        case 4:
+            if (++base->time < 12) {
+                break;
+            }
+            base->mode++;
+            base->time = 0;
+            fn_1_697C(obj, 1);
+            base->shiftF = 1;
+            fn_1_8A64(obj);
+        case 5:
+            base->rot.y = fn_1_4620(base->rot.y, 0.0f, 0.05f);
+            if (base->shiftF) {
+                break;
+            }
+            if (++base->time < 4) {
+                base->motNo = -1;
+                fn_1_697C(obj, 1);
+                base->shiftF = 1;
+                break;
+            }
+            base->mode++;
+            base->time = 0;
+            fn_1_697C(obj, 0);
+        case 6:
+            if (++base->time < 12) {
+                break;
+            }
+            base->mode++;
+            base->time = 0;
+            base->hit.ball.unk3C = 1.0f;
+        case 7:
+            pos = &lbl_1_data_6A0;
+            if (fn_1_488C(&base->pos, pos) > 100.0) {
+                angle = fn_1_47F0(&base->pos, pos);
+                speed = runSpeed;
+                x = speed * sin(M_PI * angle / 180.0);
+                z = speed * cos(M_PI * angle / 180.0);
+                break;
+            }
+            base->mode++;
+            base->time = 0;
+            base->hit.ball.mask &= ~4;
+        case 8:
+            speed = runSpeed;
+            z = -speed;
+            if (base->pos.z < -500.0) {
+                x = speed * (-0.0015 * (base->pos.z - -500.0));
+            }
+            break;
+        default:
+            endF = TRUE;
+            break;
+    }
+    base->vel.x += 0.2 * (x - base->vel.x);
+    base->vel.z += 0.2 * (z - base->vel.z);
+    return endF;
+}
+
+void fn_1_B254(OMOBJ *obj)
+{
+    M620_WORK *work = obj->data;
+    M620_OBJ *base = &work->obj;
+
+    base->hit.ball.oldPos = *base->hit.ball.pos;
+    fn_1_6C2C(obj);
+}
+
+BOOL fn_1_B3A0(M620_HIT *hit, M620_HIT *other)
+{
+    OMOBJ *obj = hit->ball.obj;
+    M620_WORK *work = obj->data;
+    M620_OBJ *base = &work->obj;
+
+    if (MgSeqModeGet() == 5 && (other->ball.attr != 0 || work->score == 1)) {
+        if ((work->index & 1) == 0) {
+            work->unk1E8 += 5.0;
+        } else {
+            work->unk1E8 -= 5.0;
+        }
+        base->vel.x *= 0.9;
+        base->vel.z *= 0.9;
+    }
+    return TRUE;
+}
+
+void fn_1_B48C(s32 playerNo)
+{
+    OMOBJ *obj = lbl_1_bss_438[playerNo & 3];
+    M620_WORK *work;
+
+    if (obj != NULL) {
+        work = obj->data;
+        work->state = 1;
+    }
+}
+
+s32 fn_1_B4D8(void)
+{
+    s32 num = 0;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (fn_1_B534(i)) {
+            num++;
+        }
+    }
+    return num;
+}
+
+BOOL fn_1_B534(s32 playerNo)
+{
+    OMOBJ *obj = lbl_1_bss_438[playerNo & 3];
+    M620_WORK *work;
+
+    if (obj != NULL) {
+        work = obj->data;
+        if (work->stateNo) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+s32 fn_1_B590(s32 playerNo)
+{
+    OMOBJ *obj = lbl_1_bss_438[playerNo & 3];
+    s32 num = 0;
+    M620_WORK *work;
+    M620_OBJ *base;
+    float radius;
+    M620_OBJ *otherBase;
+    s32 i;
+    OMOBJ *otherObj;
+    M620_WORK *otherWork;
+    float x;
+    float z;
+
+    if (obj != NULL) {
+        work = obj->data;
+        base = &work->obj;
+        radius = base->hit.cyl.radius + 0.5 * base->hit.cyl.range;
+        for (i = 0; i < 35; i++) {
+            otherObj = lbl_1_bss_3AC[i];
+            if (otherObj != NULL) {
+                otherWork = otherObj->data;
+                otherBase = &otherWork->obj;
+                x = otherBase->pos.x - base->pos.x;
+                z = otherBase->pos.z - base->pos.z;
+                if (sqrtf(x * x + z * z) < radius) {
+                    num++;
+                }
+            }
+        }
+    }
+    return num;
+}
+
+s32 fn_1_B7C4(void)
+{
+    return lbl_1_bss_3A4;
+}
+/* @@END@@ */

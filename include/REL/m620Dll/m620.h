@@ -145,17 +145,17 @@ typedef struct M620PlayerParam_s {
 } M620_PLAYERPARAM;
 
 typedef union M620Hit_u M620_HIT;
-typedef void (*M620_HITHOOK)(M620_HIT *hit, M620_HIT *other);
+typedef BOOL (*M620_HITHOOK)(M620_HIT *hit, M620_HIT *other);
 
 /* A cylinder (type 1) of the hit list (fn_1_FFCC) (size 0x38) */
 typedef struct M620HitCyl_s {
-    s32 type; /* 0x00 */
+    u32 type; /* 0x00 */
     u32 mask; /* 0x04 */
     u32 kind; /* 0x08: with no, the key of fn_1_10118 */
     s32 no; /* 0x0C */
     s32 attr; /* 0x10 */
     OMOBJ *obj; /* 0x14 */
-    s32 unk18; /* 0x18 */
+    OMOBJ *unk18; /* 0x18: never hits this object */
     OMOBJ_FUNC hook; /* 0x1C */
     HuVecF *pos; /* 0x20 */
     float bottom; /* 0x24 */
@@ -165,15 +165,31 @@ typedef struct M620HitCyl_s {
     s32 unk34; /* 0x34 */
 } M620_HITCYL;
 
-/* A ball (type 0) of the hit list (fn_1_FF54) (size 0x40) */
-typedef struct M620HitBall_s {
+/* An ellipse (attr 11) of the hit list (fn_1_FC68) (size 0x38) */
+typedef struct M620HitOval_s {
     s32 type; /* 0x00 */
     u32 mask; /* 0x04 */
     u32 kind; /* 0x08 */
     s32 no; /* 0x0C */
     s32 attr; /* 0x10 */
     OMOBJ *obj; /* 0x14 */
-    s32 unk18; /* 0x18 */
+    OMOBJ *unk18; /* 0x18: never hits this object */
+    OMOBJ_FUNC hook; /* 0x1C */
+    HuVecF pos; /* 0x20 */
+    float radiusX; /* 0x2C */
+    float radiusZ; /* 0x30 */
+    s32 insideF; /* 0x34: keeps the balls inside */
+} M620_HITOVAL;
+
+/* A ball (type 0) of the hit list (fn_1_FF54) (size 0x40) */
+typedef struct M620HitBall_s {
+    u32 type; /* 0x00 */
+    u32 mask; /* 0x04 */
+    u32 kind; /* 0x08 */
+    s32 no; /* 0x0C */
+    s32 attr; /* 0x10 */
+    OMOBJ *obj; /* 0x14 */
+    OMOBJ *unk18; /* 0x18: never hits this object */
     OMOBJ_FUNC hook; /* 0x1C */
     M620_HITHOOK hitHook; /* 0x20 */
     HuVecF *pos; /* 0x24 */
@@ -186,6 +202,7 @@ typedef struct M620HitBall_s {
 union M620Hit_u {
     M620_HITCYL cyl;
     M620_HITBALL ball;
+    M620_HITOVAL oval;
 };
 
 /* The common head of a player's and an object's work (size 0x10C) */
@@ -307,7 +324,7 @@ typedef struct M620Work_s {
     float effTime; /* 0x1E0 */
     s32 score; /* 0x1E4 */
     float unk1E8; /* 0x1E8 */
-    s32 unk1EC; /* 0x1EC */
+    float unk1EC; /* 0x1EC */
     s32 shadowMapF; /* 0x1F0 */
     M620_SHADOW shadow; /* 0x1F4 */
     s32 ropeId[2]; /* 0x204 */
@@ -319,6 +336,55 @@ typedef struct M620ObjMan_s {
     s32 mode; /* 0x00 */
     s32 time; /* 0x04 */
 } M620_OBJMAN;
+
+/* The shadow model's hook data (fn_1_BF14) (size 0x10C) */
+typedef struct M620ShadowWork_s {
+    M620_SHADOW *list[35]; /* 0x00 */
+    float sinTbl[16]; /* 0x8C */
+    float cosTbl[16]; /* 0xCC */
+} M620_SHADOWWORK;
+
+/* A point of a rope (size 0x24) */
+typedef struct M620Node_s {
+    HuVecF pos; /* 0x00 */
+    HuVecF oldPos; /* 0x0C */
+    HuVecF vel; /* 0x18 */
+} M620_NODE;
+
+/* A rope (fn_1_C9D0) (size 0x494) */
+typedef struct M620Rope_s {
+    s32 type; /* 0x00: texture, -1 unused */
+    s32 stiffF; /* 0x04: keeps the length of each piece both ways */
+    s32 ringNo; /* 0x08: the ring it hangs over, -1 none */
+    float length; /* 0x0C */
+    s32 endF; /* 0x10: the last point is held */
+    M620_NODE node[32]; /* 0x14 */
+} M620_ROPE;
+
+/* The rope model's hook data (fn_1_C358) (size 0x24B0) */
+typedef struct M620RopeWork_s {
+    ANIMDATA *anim[4]; /* 0x00 */
+    M620_ROPE rope[8]; /* 0x10 */
+} M620_ROPEWORK;
+
+/* The collision object's work (fn_1_F0F4) (size 0xC4) */
+typedef struct M620HitWork_s {
+    M620_HIT *actor[39]; /* 0x00 */
+    M620_HIT *fixed[10]; /* 0x9C */
+} M620_HITWORK;
+
+/* A player's score display (size 0xC) */
+typedef struct M620ScoreEntry_s {
+    s32 value; /* 0x00 */
+    s16 boxId; /* 0x04 */
+    MGSCORE *score; /* 0x08 */
+} M620_SCOREENTRY;
+
+/* The score object's work (fn_1_ECB4) (size 0x34) */
+typedef struct M620ScoreWork_s {
+    s32 mode; /* 0x00 */
+    M620_SCOREENTRY entry[4]; /* 0x04 */
+} M620_SCOREWORK;
 
 /* m620.c */
 extern OM_CAMERA_VIEW lbl_1_bss_0;
@@ -553,37 +619,93 @@ void fn_1_8B00(OMOBJ *obj);
 void fn_1_8D4C(OMOBJ *obj);
 void fn_1_8FC8(OMOBJ *obj);
 
-/* Part 2 */
+/* object.c, second half */
 s32 fn_1_9AB4(OMOBJ *obj);
 s32 fn_1_9F88(OMOBJ *obj);
 s32 fn_1_A618(OMOBJ *obj);
 s32 fn_1_A95C(OMOBJ *obj);
 void fn_1_B254(OMOBJ *obj);
-void fn_1_B3A0(M620_HIT *hit, M620_HIT *other);
-void fn_1_B48C(u32 no);
+BOOL fn_1_B3A0(M620_HIT *hit, M620_HIT *other);
+void fn_1_B48C(s32 playerNo);
 s32 fn_1_B4D8(void);
-BOOL fn_1_B534(u32 no);
-s32 fn_1_B590(u32 no);
+BOOL fn_1_B534(s32 playerNo);
+s32 fn_1_B590(s32 playerNo);
 s32 fn_1_B7C4(void);
+
+/* effect.c */
+extern OMOBJ *lbl_1_bss_650;
+extern OMOBJMAN *lbl_1_bss_654;
+extern s32 lbl_1_data_6D0[4];
 void fn_1_B7D4(OMOBJMAN *objman);
+void fn_1_B894(void);
+void fn_1_B898(OMOBJ *obj);
+void fn_1_B8A8(OMOBJ *obj);
+void fn_1_B8D0(OMOBJ *obj);
+void fn_1_B9F0(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx);
+void fn_1_BC04(OMOBJ *obj);
+void fn_1_BD10(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx);
+void fn_1_BF14(OMOBJ *obj);
+void fn_1_C050(HU3D_MODEL *model, Mtx *mtx);
+void fn_1_C358(OMOBJ *obj);
+void fn_1_C458(OMOBJ *obj);
+void fn_1_C4E0(HU3D_MODEL *model, Mtx *mtx);
+void fn_1_C564(HU3D_MODEL *model, Mtx *mtx);
+void fn_1_C5E8(M620_ROPE *rope, s32 num);
+void fn_1_C9D0(M620_ROPE *rope, HuVecF *start, HuVecF *end, float length, s32 type, s32 stiffF, s32 ringNo);
+void fn_1_CC84(M620_NODE *node, HuVecF *pos);
+void fn_1_CCE8(M620_NODE *node, HuVecF *pos, float rate);
+void fn_1_CD58(M620_NODE *node);
+void fn_1_CDAC(M620_NODE *node);
+BOOL fn_1_CE14(M620_ROPE *rope, HuVecF *pos, HuVecF *out);
+void fn_1_CF8C(M620_ROPE *rope);
+void fn_1_D014(M620_ROPE *rope, s32 num);
+void fn_1_D0B4(M620_ROPE *rope, s32 num);
+void fn_1_D194(M620_ROPE *rope);
+void fn_1_D45C(Mtx *mtx, M620_ROPEWORK *work, M620_ROPE *rope);
+void fn_1_D56C(void);
+void fn_1_D60C(void);
+void fn_1_D70C(Mtx *mtx, M620_ROPE *rope);
+void fn_1_DC54(HuVecF *pos, HuVecF *vel);
 void fn_1_DD18(HuVecF *pos, float radius, s32 num);
+void fn_1_E148(HuVecF *pos);
 void fn_1_E1F4(HuVecF *pos, float radius, s32 num);
 void fn_1_E4E0(M620_SHADOW *shadow);
-s32 fn_1_E570(HuVecF *start, HuVecF *end, float len, u32 no, s32 a, s32 b);
-void fn_1_E640(s32 id, HuVecF *pos);
-void fn_1_E6D0(s32 id, HuVecF *end, HuVecF *out);
-void fn_1_E8A8(s32 id, float rate);
-void fn_1_EB28(s32 id, float power);
+s32 fn_1_E570(HuVecF *start, HuVecF *end, float length, u32 type, s32 stiffF, s32 ringNo);
+void fn_1_E640(s32 no, HuVecF *pos);
+BOOL fn_1_E6D0(s32 no, HuVecF *pos, HuVecF *out);
+void fn_1_E8A8(s32 no, float rate);
+void fn_1_EB28(s32 no, float speed);
+
+/* score.c */
+extern OMOBJ *lbl_1_bss_658;
+extern HuVecF lbl_1_data_6E0[4];
 void fn_1_ECB4(OMOBJMAN *objman);
 void fn_1_ED3C(void);
+void fn_1_ED40(OMOBJ *obj);
+void fn_1_ED7C(OMOBJ *obj);
+void fn_1_EDA4(OMOBJ *obj);
+void fn_1_EF00(OMOBJ *obj);
+void fn_1_EFF4(s32 playerNo, s32 value);
 void fn_1_F070(void);
-s32 fn_1_F0B4(s32 no);
+s32 fn_1_F0B4(s32 playerNo);
+s32 fn_1_F0EC(void);
+
+/* hit.c */
+extern OMOBJ *lbl_1_bss_660;
 void fn_1_F0F4(OMOBJMAN *objman);
 void fn_1_F17C(void);
+void fn_1_F180(OMOBJ *obj);
+void fn_1_F190(OMOBJ *obj);
+BOOL fn_1_F3DC(M620_HITBALL *hit, M620_HITBALL *other);
+BOOL fn_1_F78C(M620_HITBALL *hit, M620_HITCYL *ring);
+BOOL fn_1_FC68(M620_HITBALL *hit, M620_HITOVAL *oval);
 s32 fn_1_FF54(M620_HIT *hit);
 s32 fn_1_FFCC(M620_HIT *hit);
-void fn_1_10044(s32 id);
+void fn_1_10044(s32 no);
+M620_HIT *fn_1_100A8(s32 no);
 M620_HIT *fn_1_10118(u32 kind, s32 no);
 void Hu3DModelShadowMapReset(HU3D_MODELID modelId); /* hu3d.h has no prototype */
+
+void HuSprTexLoad(ANIMDATA *anim, s16 bmpNo, s16 texMapId, GXTexWrapMode wrapS, GXTexWrapMode wrapT, GXTexFilter filter);
 
 #endif
