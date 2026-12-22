@@ -1926,8 +1926,12 @@ config.libs = [
     Rel(
         "m673DLL",
         objects={
-            Object(NonMatching, "REL/m673DLL/tu_0000.cpp"),
-            Object(NonMatching, "REL/m673DLL/tu_09B4.cpp"),
+            Object(Matching, "REL/m673DLL/hit.cpp"),
+            Object(Matching, "REL/m673DLL/vec.cpp"),
+            Object(Matching, "REL/m673DLL/com.cpp"),
+            Object(NonMatching, "REL/m673DLL/flame.cpp"),
+            Object(NonMatching, "REL/m673DLL/world.cpp"),
+            Object(NonMatching, "REL/m673DLL/gamemaster.cpp"),
             Object(NonMatching, "REL/m673DLL/tu_75E0.cpp"),
             Object(NonMatching, "REL/m673DLL/tu_C09C.cpp"),
             Object(NonMatching, "REL/m673DLL/tu_113E0.cpp"),
