@@ -1085,11 +1085,11 @@ void fn_1_4D8C(OMOBJ *obj)
 }
 
 /* Upward speed of a jump that rises by height */
-static inline float JumpVelYGet(MGPLAYER *player, float height)
+static inline float JumpVelYGet(M643_PLAYER *work, float height)
 {
-    if (player->actor->gravity != 0.0f) {
-        return player->actor->gravity
-            + player->actor->gravity * ((-1.0f + sqrtf(1.0f + 8.0f * (height / player->actor->gravity))) / 2.0f);
+    if (work->player->actor->gravity != 0.0f) {
+        return work->player->actor->gravity
+            + work->player->actor->gravity * ((-1.0f + sqrtf(1.0f + 8.0f * (height / work->player->actor->gravity))) / 2.0f);
     }
     return 0.0f;
 }
@@ -1101,7 +1101,7 @@ void fn_1_4EF8(OMOBJ *obj)
     fn_1_4880(work);
     work->timer++;
     if (work->timer == 180) {
-        MgActorVelYSet(work->player->actor, JumpVelYGet(work->player, 30000.0f));
+        MgActorVelYSet(work->player->actor, JumpVelYGet(work, 30000.0f));
     } else if (work->timer >= 180) {
         HuVecF pos = lbl_1_data_C4[lbl_1_bss_8][0];
         pos.z = 100.0f;
@@ -1198,7 +1198,7 @@ void fn_1_5D94(OMOBJ *obj)
     }
     if (!MgPlayerVecChase(work->player, &lbl_1_data_B8, 7.0f, 10.0f)) {
         if (MgActorColMeshGet(work->player->actor, &colMesh) && !PlayerAirCheck(work->player)) {
-            MgActorVelYSet(work->player->actor, JumpVelYGet(work->player, 30000.0f));
+            MgActorVelYSet(work->player->actor, JumpVelYGet(work, 30000.0f));
         }
     }
 }
@@ -1345,7 +1345,8 @@ void fn_1_6CA0(M643_GUNNER *work, s16 *last, s16 *first)
 
 s32 fn_1_6DE0(M643_GUNNER *work, float radius)
 {
-    s16 blockNo = fn_1_1640(work->team)->blockNo;
+    M643_PLAYER *player = fn_1_1640(work->team);
+    s16 blockNo = player->blockNo;
     s32 i;
 
     for (i = M643_BLOCK_MAX - 1; i >= blockNo + 1; i--) {
@@ -1566,24 +1567,6 @@ static const GXVtxAttrFmtList lbl_1_rodata_390[] = {
 void fn_1_7D1C(HU3D_MODEL *modelP, Mtx *mtx)
 {
     M643_GUNNER *work = modelP->hookData;
-    HuVecF down = { 0.0f, 0.0f, -1.0f };
-    HuVecF cannonPos;
-    HuVecF targetPos;
-    HuVecF from;
-    HuVecF to;
-    HuVecF fromVel;
-    HuVecF toVel;
-    HuVecF pos;
-    HuVecF oldPos;
-    HuVecF blockPos;
-    HuVecF blockPos2;
-    HuVecF temp;
-    float dist;
-    float dot;
-    float t;
-    float t2;
-    float t3;
-    s32 i;
 
     GXLoadPosMtxImm(*mtx, GX_PNMTX0);
     GXSetNumChans(1);
@@ -1605,48 +1588,69 @@ void fn_1_7D1C(HU3D_MODEL *modelP, Mtx *mtx)
     GXClearVtxDesc();
     GXSetVtxDescv((GXVtxDescList *)lbl_1_rodata_378);
     GXSetVtxAttrFmtv(GX_VTXFMT0, (GXVtxAttrFmtList *)lbl_1_rodata_390);
-    cannonPos = work->basePos;
-    targetPos = work->targetPos;
-    from = cannonPos;
-    to = targetPos;
-    fn_1_498(&fromVel, &to, &from);
-    dist = fn_1_4D0(&fromVel, &fromVel);
-    dot = fn_1_3F8(&fromVel, &down);
-    fn_1_6B0(&fromVel, &fromVel, 3.0f * dist * dot);
-    fn_1_298(&toVel, 0.0f, 0.0f, 3.0f * -dist * (1.0f - dot));
-    GXBegin(GX_LINES, GX_VTXFMT0, 280);
-    GXPosition3f32(cannonPos.x, cannonPos.y, cannonPos.z);
-    GXColor1x16(0xDEFB);
-    GXPosition3f32(targetPos.x, targetPos.y, targetPos.z);
-    GXColor1x16(0xDEFB);
-    for (i = 0; i < 39; i++) {
-        blockPos = lbl_1_data_C4[lbl_1_bss_8][i];
-        blockPos2 = blockPos;
-        blockPos2.z += 300.0f;
-        GXPosition3f32(blockPos.x, blockPos.y, blockPos.z);
-        GXColor1x16(0xD800);
-        GXPosition3f32(blockPos2.x, blockPos2.y, blockPos2.z);
-        GXColor1x16(0xD800);
+    {
+        HuVecF down = { 0.0f, 0.0f, -1.0f };
+        HuVecF cannonPos;
+        HuVecF targetPos;
+        HuVecF from;
+        HuVecF to;
+        HuVecF fromVel;
+        HuVecF toVel;
+        HuVecF pos;
+        HuVecF oldPos;
+        HuVecF blockPos;
+        HuVecF blockPos2;
+        HuVecF temp;
+        float dist;
+        float dot;
+        float t;
+        float t2;
+        float t3;
+        s32 i;
+
+        cannonPos = work->basePos;
+        targetPos = work->targetPos;
+        from = cannonPos;
+        to = targetPos;
+        fn_1_498(&fromVel, &to, &from);
+        dist = fn_1_4D0(&fromVel, &fromVel);
+        dot = fn_1_3F8(&fromVel, &down);
+        fn_1_6B0(&fromVel, &fromVel, 3.0f * dist * dot);
+        fn_1_298(&toVel, 0.0f, 0.0f, 3.0f * -dist * (1.0f - dot));
+        GXBegin(GX_LINES, GX_VTXFMT0, 280);
+        GXPosition3f32(cannonPos.x, cannonPos.y, cannonPos.z);
+        GXColor1x16(0xDEFB);
+        GXPosition3f32(targetPos.x, targetPos.y, targetPos.z);
+        GXColor1x16(0xDEFB);
+        for (i = 0; i < 39; i++) {
+            blockPos = lbl_1_data_C4[lbl_1_bss_8][i];
+            blockPos2 = blockPos;
+            blockPos2.z += 300.0f;
+            GXPosition3f32(blockPos.x, blockPos.y, blockPos.z);
+            GXColor1x16(0xD800);
+            GXPosition3f32(blockPos2.x, blockPos2.y, blockPos2.z);
+            GXColor1x16(0xD800);
+        }
+        pos = from;
+        for (i = 0; i < 100; i++) {
+            t = i / 100.0f;
+            t2 = t * t;
+            t3 = t * (t * t);
+            oldPos = pos;
+            fn_1_6B0(&pos, &from, 1.0f + (2.0f * t3 - 3.0f * t2));
+            fn_1_6B0(&temp, &to, -2.0f * t3 + 3.0f * t2);
+            fn_1_460(&pos, &pos, &temp);
+            fn_1_6B0(&temp, &fromVel, t + (t3 - 2.0f * t2));
+            fn_1_460(&pos, &pos, &temp);
+            fn_1_6B0(&temp, &toVel, t3 - t2);
+            fn_1_460(&pos, &pos, &temp);
+            GXPosition3f32(oldPos.x, oldPos.y, oldPos.z);
+            GXColor1x16(0x7E0);
+            GXPosition3f32(pos.x, pos.y, pos.z);
+            GXColor1x16(0x7E0);
+        }
+        GXEnd();
     }
-    pos = from;
-    for (i = 0; i < 100; i++) {
-        t = i / 100.0f;
-        t2 = t * t;
-        t3 = t * (t * t);
-        oldPos = pos;
-        fn_1_6B0(&pos, &from, 1.0f + (2.0f * t3 - 3.0f * t2));
-        fn_1_6B0(&temp, &to, -2.0f * t3 + 3.0f * t2);
-        fn_1_460(&pos, &pos, &temp);
-        fn_1_6B0(&temp, &fromVel, t + (t3 - 2.0f * t2));
-        fn_1_460(&pos, &pos, &temp);
-        fn_1_6B0(&temp, &toVel, t3 - t2);
-        fn_1_460(&pos, &pos, &temp);
-        GXPosition3f32(oldPos.x, oldPos.y, oldPos.z);
-        GXColor1x16(0x7E0);
-        GXPosition3f32(pos.x, pos.y, pos.z);
-        GXColor1x16(0x7E0);
-    }
-    GXEnd();
 }
 
 void fn_1_83C8(OMOBJ *obj)
@@ -1813,11 +1817,8 @@ void fn_1_90A8(OMOBJ *obj)
     M643_GUNNER *work = obj->data;
     s16 padNo = GwPlayerConf[work->no].padNo;
     HuVecF cursorPos;
-    HuVecF camUp;
-    HuVecF camTarget;
-    HuVecF camPos;
-    s16 max;
-    s16 min;
+    s16 last;
+    s16 first;
 
     if (MgSeqModeGet() == 6) {
         fn_1_20C(obj, fn_1_9A48);
@@ -1830,22 +1831,12 @@ void fn_1_90A8(OMOBJ *obj)
     } else if (work->key[1].out) {
         work->targetNo++;
     }
-    Hu3DCameraPosGet(lbl_1_rodata_60[work->team], &camPos, &camUp, &camTarget);
-    for (max = 0; max < 38; max++) {
-        if (lbl_1_data_C4[lbl_1_bss_8][max].x > 300.0f + camPos.x) {
-            break;
-        }
+    fn_1_6CA0(work, &last, &first);
+    if (work->targetNo < last) {
+        work->targetNo = last;
     }
-    for (min = 38; min > 0; min--) {
-        if (lbl_1_data_C4[lbl_1_bss_8][min].x < camPos.x - 1000.0f) {
-            break;
-        }
-    }
-    if (work->targetNo < min) {
-        work->targetNo = min;
-    }
-    if (work->targetNo > max) {
-        work->targetNo = max;
+    if (work->targetNo > first) {
+        work->targetNo = first;
     }
     work->targetPos = lbl_1_data_C4[lbl_1_bss_8][work->targetNo];
     cursorPos = work->targetPos;
@@ -2441,7 +2432,7 @@ BOOL fn_1_BCB0(M643_PLAYER *work)
     if (MgActorColMeshGet(work->player->actor, &colMesh) && !airF
         && (work->blockNo == 38 || work->blockNo == 37 || work->blockNo == 36 || work->blockNo == 35)) {
         MgPlayerComStkOn(work->player);
-        MgActorVelYSet(work->player->actor, JumpVelYGet(work->player, 30000.0f));
+        MgActorVelYSet(work->player->actor, JumpVelYGet(work, 30000.0f));
         return 1;
     }
     if (work->comWait != 0) {
@@ -2462,7 +2453,7 @@ BOOL fn_1_BCB0(M643_PLAYER *work)
             }
             if (work->comWait == 0) {
                 MgPlayerComStkOn(work->player);
-                MgActorVelYSet(work->player->actor, JumpVelYGet(work->player, 30000.0f));
+                MgActorVelYSet(work->player->actor, JumpVelYGet(work, 30000.0f));
             }
         } else {
             HuVecF blockPos;
@@ -2502,29 +2493,16 @@ s32 fn_1_C5B0(M643_GUNNER *work)
     M643_PLAYER *player = fn_1_1640(work->team);
     s16 comDif = GwPlayerConf[work->no].comDif;
     s32 fireF = 0;
-    HuVecF camUp;
-    HuVecF camTarget;
-    HuVecF camPos;
-    s16 max;
-    s16 min;
+    s16 last;
+    s16 first;
     float rate;
 
-    Hu3DCameraPosGet(lbl_1_rodata_60[work->team], &camPos, &camUp, &camTarget);
-    for (max = 0; max < 38; max++) {
-        if (lbl_1_data_C4[lbl_1_bss_8][max].x > 300.0f + camPos.x) {
-            break;
-        }
-    }
-    for (min = 38; min > 0; min--) {
-        if (lbl_1_data_C4[lbl_1_bss_8][min].x < camPos.x - 1000.0f) {
-            break;
-        }
-    }
+    fn_1_6CA0(work, &last, &first);
     if (work->comTargetNo == 0 || work->comRunnerBlockNo != player->blockNo) {
         work->comRunnerBlockNo = player->blockNo;
         work->comTargetNo = fn_1_6DE0(work, 380.0f);
         if (100.0f * frandf() > lbl_1_rodata_118[comDif]) {
-            work->comTargetNo = work->comTargetNo + rand8() % 3 - 1;
+            work->comTargetNo = rand8() % 3 + work->comTargetNo - 1;
         }
         if (work->comTargetNo < 0) {
             work->comTargetNo = 0;
@@ -2544,14 +2522,14 @@ s32 fn_1_C5B0(M643_GUNNER *work)
                 work->targetNo--;
             }
         } else {
-            work->targetNo = work->targetNo + rand8() % 3 - 1;
+            work->targetNo = rand8() % 3 + work->targetNo - 1;
         }
     }
-    if (work->targetNo < min) {
-        work->targetNo = min;
+    if (work->targetNo < last) {
+        work->targetNo = last;
     }
-    if (work->targetNo > max) {
-        work->targetNo = max;
+    if (work->targetNo > first) {
+        work->targetNo = first;
     }
     if (work->fireWait == 0 && work->comWait != 0) {
         work->comWait--;
