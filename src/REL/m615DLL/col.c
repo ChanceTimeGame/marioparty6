@@ -459,14 +459,7 @@ float fn_1_2544(M615_SEG *seg, M615_RECT *rect, float *pR, float *pS, float *pT)
     float cof00;
     float cof01;
     float cof02;
-    float cof11;
-    float cof12;
-    float cof22;
     float det;
-    float invDet;
-    float rhs0;
-    float rhs1;
-    float rhs2;
     float r;
     float s;
     float t;
@@ -490,13 +483,14 @@ float fn_1_2544(M615_SEG *seg, M615_RECT *rect, float *pR, float *pS, float *pT)
     cof02 = -a02 * a11;
     det = a00 * cof00 + a01 * cof01 + a02 * cof02;
     if (fabsf(det) >= 1.1920929e-7f) {
-        cof11 = a00 * a22 - a02 * a02;
-        cof12 = a02 * a01;
-        cof22 = a00 * a11 - a01 * a01;
-        invDet = 1.0f / det;
-        rhs0 = -b0 * invDet;
-        rhs1 = -b1 * invDet;
-        rhs2 = -b2 * invDet;
+        float cof11 = a00 * a22 - a02 * a02;
+        float cof12 = a02 * a01;
+        float cof22 = a00 * a11 - a01 * a01;
+        float invDet = 1.0f / det;
+        float rhs0 = -b0 * invDet;
+        float rhs1 = -b1 * invDet;
+        float rhs2 = -b2 * invDet;
+
         r = cof00 * rhs0 + cof01 * rhs1 + cof02 * rhs2;
         s = cof01 * rhs0 + cof11 * rhs1 + cof12 * rhs2;
         t = cof02 * rhs0 + cof12 * rhs1 + cof22 * rhs2;
@@ -1174,17 +1168,6 @@ float fn_1_4C9C(M615_SEG *seg, M615_TRI *tri, float *pR, float *pS, float *pT)
     float b0;
     float b1;
     float b2;
-    float cof00;
-    float cof01;
-    float cof02;
-    float cof11;
-    float cof12;
-    float cof22;
-    float det;
-    float invDet;
-    float rhs0;
-    float rhs1;
-    float rhs2;
     float r;
     float s;
     float t;
@@ -1212,17 +1195,18 @@ float fn_1_4C9C(M615_SEG *seg, M615_TRI *tri, float *pR, float *pS, float *pT)
     dot = fn_1_5A4(&seg->dir, &normal);
     notParallel = dot * dot >= 1.1920929e-7f * a00 * normalLen;
     if (notParallel) {
-        cof00 = a11 * a22 - a12 * a12;
-        cof01 = a02 * a12 - a01 * a22;
-        cof02 = a01 * a12 - a02 * a11;
-        cof11 = a00 * a22 - a02 * a02;
-        cof12 = a02 * a01 - a00 * a12;
-        cof22 = a00 * a11 - a01 * a01;
-        det = a00 * cof00 + a01 * cof01 + a02 * cof02;
-        invDet = 0.0f == det ? 0.0f : 1.0f / det;
-        rhs0 = -b0 * invDet;
-        rhs1 = -b1 * invDet;
-        rhs2 = -b2 * invDet;
+        float cof00 = a11 * a22 - a12 * a12;
+        float cof01 = a02 * a12 - a01 * a22;
+        float cof02 = a01 * a12 - a02 * a11;
+        float cof11 = a00 * a22 - a02 * a02;
+        float cof12 = a02 * a01 - a00 * a12;
+        float cof22 = a00 * a11 - a01 * a01;
+        float det = a00 * cof00 + a01 * cof01 + a02 * cof02;
+        float invDet = 0.0f == det ? 0.0f : 1.0f / det;
+        float rhs0 = -b0 * invDet;
+        float rhs1 = -b1 * invDet;
+        float rhs2 = -b2 * invDet;
+
         r = cof00 * rhs0 + cof01 * rhs1 + cof02 * rhs2;
         s = cof01 * rhs0 + cof11 * rhs1 + cof12 * rhs2;
         t = cof02 * rhs0 + cof12 * rhs1 + cof22 * rhs2;
@@ -1680,11 +1664,14 @@ float fn_1_6960(HuVecF *point, M615_OBB *box, float *pX, float *pY, float *pZ)
     return sqrtf(fn_1_6718(point, box, pX, pY, pZ));
 }
 
-/* A line leaving a box through the face pnt[i0] = ext[i0] (Eberly) */
-void fn_1_6A94(s32 i0, s32 i1, s32 i2, float *pnt, float *dir, M615_OBB *box, float *pmE, float *pT, float *sqrDist)
+/* A line leaving a box through the face pntP[i0] = ext[i0] (Eberly) */
+void fn_1_6A94(s32 i0, s32 i1, s32 i2, HuVecF *pnt, HuVecF *dir, M615_OBB *box, HuVecF *pmE, float *pT, float *sqrDist)
 {
     HuVecF ppEVec;
     float *ppE = &ppEVec.x;
+    float *pntP = &pnt->x;
+    float *dirP = &dir->x;
+    float *pmEP = &pmE->x;
     float lenSqr;
     float inv;
     float tmp;
@@ -1692,154 +1679,154 @@ void fn_1_6A94(s32 i0, s32 i1, s32 i2, float *pnt, float *dir, M615_OBB *box, fl
     float t;
     float delta;
 
-    ppE[i1] = pnt[i1] + box->ext[i1];
-    ppE[i2] = pnt[i2] + box->ext[i2];
-    if (dir[i0] * ppE[i1] >= dir[i1] * pmE[i0]) {
-        if (dir[i0] * ppE[i2] >= dir[i2] * pmE[i0]) {
+    ppE[i1] = pntP[i1] + box->ext[i1];
+    ppE[i2] = pntP[i2] + box->ext[i2];
+    if (dirP[i0] * ppE[i1] >= dirP[i1] * pmEP[i0]) {
+        if (dirP[i0] * ppE[i2] >= dirP[i2] * pmEP[i0]) {
             if (pT) {
-                pnt[i0] = box->ext[i0];
-                inv = 1.0f / dir[i0];
-                pnt[i1] -= dir[i1] * pmE[i0] * inv;
-                pnt[i2] -= dir[i2] * pmE[i0] * inv;
-                *pT = -pmE[i0] * inv;
+                pntP[i0] = box->ext[i0];
+                inv = 1.0f / dirP[i0];
+                pntP[i1] -= dirP[i1] * pmEP[i0] * inv;
+                pntP[i2] -= dirP[i2] * pmEP[i0] * inv;
+                *pT = -pmEP[i0] * inv;
             }
         } else {
-            lenSqr = dir[i0] * dir[i0] + dir[i2] * dir[i2];
-            tmp = lenSqr * ppE[i1] - dir[i1] * (dir[i0] * pmE[i0] + dir[i2] * ppE[i2]);
+            lenSqr = dirP[i0] * dirP[i0] + dirP[i2] * dirP[i2];
+            tmp = lenSqr * ppE[i1] - dirP[i1] * (dirP[i0] * pmEP[i0] + dirP[i2] * ppE[i2]);
             if (tmp <= 2.0f * lenSqr * box->ext[i1]) {
                 t = tmp / lenSqr;
-                lenSqr += dir[i1] * dir[i1];
+                lenSqr += dirP[i1] * dirP[i1];
                 tmp = ppE[i1] - t;
-                delta = dir[i0] * pmE[i0] + dir[i1] * tmp + dir[i2] * ppE[i2];
+                delta = dirP[i0] * pmEP[i0] + dirP[i1] * tmp + dirP[i2] * ppE[i2];
                 param = -delta / lenSqr;
-                *sqrDist += pmE[i0] * pmE[i0] + tmp * tmp + ppE[i2] * ppE[i2] + delta * param;
+                *sqrDist += pmEP[i0] * pmEP[i0] + tmp * tmp + ppE[i2] * ppE[i2] + delta * param;
                 if (pT) {
                     *pT = param;
-                    pnt[i0] = box->ext[i0];
-                    pnt[i1] = t - box->ext[i1];
-                    pnt[i2] = -box->ext[i2];
+                    pntP[i0] = box->ext[i0];
+                    pntP[i1] = t - box->ext[i1];
+                    pntP[i2] = -box->ext[i2];
                 }
             } else {
-                lenSqr += dir[i1] * dir[i1];
-                delta = dir[i0] * pmE[i0] + dir[i1] * pmE[i1] + dir[i2] * ppE[i2];
+                lenSqr += dirP[i1] * dirP[i1];
+                delta = dirP[i0] * pmEP[i0] + dirP[i1] * pmEP[i1] + dirP[i2] * ppE[i2];
                 param = -delta / lenSqr;
-                *sqrDist += pmE[i0] * pmE[i0] + pmE[i1] * pmE[i1] + ppE[i2] * ppE[i2] + delta * param;
+                *sqrDist += pmEP[i0] * pmEP[i0] + pmEP[i1] * pmEP[i1] + ppE[i2] * ppE[i2] + delta * param;
                 if (pT) {
                     *pT = param;
-                    pnt[i0] = box->ext[i0];
-                    pnt[i1] = box->ext[i1];
-                    pnt[i2] = -box->ext[i2];
+                    pntP[i0] = box->ext[i0];
+                    pntP[i1] = box->ext[i1];
+                    pntP[i2] = -box->ext[i2];
                 }
             }
         }
     } else {
-        if (dir[i0] * ppE[i2] >= dir[i2] * pmE[i0]) {
-            lenSqr = dir[i0] * dir[i0] + dir[i1] * dir[i1];
-            tmp = lenSqr * ppE[i2] - dir[i2] * (dir[i0] * pmE[i0] + dir[i1] * ppE[i1]);
+        if (dirP[i0] * ppE[i2] >= dirP[i2] * pmEP[i0]) {
+            lenSqr = dirP[i0] * dirP[i0] + dirP[i1] * dirP[i1];
+            tmp = lenSqr * ppE[i2] - dirP[i2] * (dirP[i0] * pmEP[i0] + dirP[i1] * ppE[i1]);
             if (tmp <= 2.0f * lenSqr * box->ext[i2]) {
                 t = tmp / lenSqr;
-                lenSqr += dir[i2] * dir[i2];
+                lenSqr += dirP[i2] * dirP[i2];
                 tmp = ppE[i2] - t;
-                delta = dir[i0] * pmE[i0] + dir[i1] * ppE[i1] + dir[i2] * tmp;
+                delta = dirP[i0] * pmEP[i0] + dirP[i1] * ppE[i1] + dirP[i2] * tmp;
                 param = -delta / lenSqr;
-                *sqrDist += pmE[i0] * pmE[i0] + ppE[i1] * ppE[i1] + tmp * tmp + delta * param;
+                *sqrDist += pmEP[i0] * pmEP[i0] + ppE[i1] * ppE[i1] + tmp * tmp + delta * param;
                 if (pT) {
                     *pT = param;
-                    pnt[i0] = box->ext[i0];
-                    pnt[i1] = -box->ext[i1];
-                    pnt[i2] = t - box->ext[i2];
+                    pntP[i0] = box->ext[i0];
+                    pntP[i1] = -box->ext[i1];
+                    pntP[i2] = t - box->ext[i2];
                 }
             } else {
-                lenSqr += dir[i2] * dir[i2];
-                delta = dir[i0] * pmE[i0] + dir[i1] * ppE[i1] + dir[i2] * pmE[i2];
+                lenSqr += dirP[i2] * dirP[i2];
+                delta = dirP[i0] * pmEP[i0] + dirP[i1] * ppE[i1] + dirP[i2] * pmEP[i2];
                 param = -delta / lenSqr;
-                *sqrDist += pmE[i0] * pmE[i0] + ppE[i1] * ppE[i1] + pmE[i2] * pmE[i2] + delta * param;
+                *sqrDist += pmEP[i0] * pmEP[i0] + ppE[i1] * ppE[i1] + pmEP[i2] * pmEP[i2] + delta * param;
                 if (pT) {
                     *pT = param;
-                    pnt[i0] = box->ext[i0];
-                    pnt[i1] = -box->ext[i1];
-                    pnt[i2] = box->ext[i2];
+                    pntP[i0] = box->ext[i0];
+                    pntP[i1] = -box->ext[i1];
+                    pntP[i2] = box->ext[i2];
                 }
             }
         } else {
-            lenSqr = dir[i0] * dir[i0] + dir[i2] * dir[i2];
-            tmp = lenSqr * ppE[i1] - dir[i1] * (dir[i0] * pmE[i0] + dir[i2] * ppE[i2]);
+            lenSqr = dirP[i0] * dirP[i0] + dirP[i2] * dirP[i2];
+            tmp = lenSqr * ppE[i1] - dirP[i1] * (dirP[i0] * pmEP[i0] + dirP[i2] * ppE[i2]);
             if (tmp >= 0.0f) {
                 if (tmp <= 2.0f * lenSqr * box->ext[i1]) {
                     t = tmp / lenSqr;
-                    lenSqr += dir[i1] * dir[i1];
+                    lenSqr += dirP[i1] * dirP[i1];
                     tmp = ppE[i1] - t;
-                    delta = dir[i0] * pmE[i0] + dir[i1] * tmp + dir[i2] * ppE[i2];
+                    delta = dirP[i0] * pmEP[i0] + dirP[i1] * tmp + dirP[i2] * ppE[i2];
                     param = -delta / lenSqr;
-                    *sqrDist += pmE[i0] * pmE[i0] + tmp * tmp + ppE[i2] * ppE[i2] + delta * param;
+                    *sqrDist += pmEP[i0] * pmEP[i0] + tmp * tmp + ppE[i2] * ppE[i2] + delta * param;
                     if (pT) {
                         *pT = param;
-                        pnt[i0] = box->ext[i0];
-                        pnt[i1] = t - box->ext[i1];
-                        pnt[i2] = -box->ext[i2];
+                        pntP[i0] = box->ext[i0];
+                        pntP[i1] = t - box->ext[i1];
+                        pntP[i2] = -box->ext[i2];
                     }
                 } else {
-                    lenSqr += dir[i1] * dir[i1];
-                    delta = dir[i0] * pmE[i0] + dir[i1] * pmE[i1] + dir[i2] * ppE[i2];
+                    lenSqr += dirP[i1] * dirP[i1];
+                    delta = dirP[i0] * pmEP[i0] + dirP[i1] * pmEP[i1] + dirP[i2] * ppE[i2];
                     param = -delta / lenSqr;
-                    *sqrDist += pmE[i0] * pmE[i0] + pmE[i1] * pmE[i1] + ppE[i2] * ppE[i2] + delta * param;
+                    *sqrDist += pmEP[i0] * pmEP[i0] + pmEP[i1] * pmEP[i1] + ppE[i2] * ppE[i2] + delta * param;
                     if (pT) {
                         *pT = param;
-                        pnt[i0] = box->ext[i0];
-                        pnt[i1] = box->ext[i1];
-                        pnt[i2] = -box->ext[i2];
+                        pntP[i0] = box->ext[i0];
+                        pntP[i1] = box->ext[i1];
+                        pntP[i2] = -box->ext[i2];
                     }
                 }
                 return;
             }
-            lenSqr = dir[i0] * dir[i0] + dir[i1] * dir[i1];
-            tmp = lenSqr * ppE[i2] - dir[i2] * (dir[i0] * pmE[i0] + dir[i1] * ppE[i1]);
+            lenSqr = dirP[i0] * dirP[i0] + dirP[i1] * dirP[i1];
+            tmp = lenSqr * ppE[i2] - dirP[i2] * (dirP[i0] * pmEP[i0] + dirP[i1] * ppE[i1]);
             if (tmp >= 0.0f) {
                 if (tmp <= 2.0f * lenSqr * box->ext[i2]) {
                     t = tmp / lenSqr;
-                    lenSqr += dir[i2] * dir[i2];
+                    lenSqr += dirP[i2] * dirP[i2];
                     tmp = ppE[i2] - t;
-                    delta = dir[i0] * pmE[i0] + dir[i1] * ppE[i1] + dir[i2] * tmp;
+                    delta = dirP[i0] * pmEP[i0] + dirP[i1] * ppE[i1] + dirP[i2] * tmp;
                     param = -delta / lenSqr;
-                    *sqrDist += pmE[i0] * pmE[i0] + ppE[i1] * ppE[i1] + tmp * tmp + delta * param;
+                    *sqrDist += pmEP[i0] * pmEP[i0] + ppE[i1] * ppE[i1] + tmp * tmp + delta * param;
                     if (pT) {
                         *pT = param;
-                        pnt[i0] = box->ext[i0];
-                        pnt[i1] = -box->ext[i1];
-                        pnt[i2] = t - box->ext[i2];
+                        pntP[i0] = box->ext[i0];
+                        pntP[i1] = -box->ext[i1];
+                        pntP[i2] = t - box->ext[i2];
                     }
                 } else {
-                    lenSqr += dir[i2] * dir[i2];
-                    delta = dir[i0] * pmE[i0] + dir[i1] * ppE[i1] + dir[i2] * pmE[i2];
+                    lenSqr += dirP[i2] * dirP[i2];
+                    delta = dirP[i0] * pmEP[i0] + dirP[i1] * ppE[i1] + dirP[i2] * pmEP[i2];
                     param = -delta / lenSqr;
-                    *sqrDist += pmE[i0] * pmE[i0] + ppE[i1] * ppE[i1] + pmE[i2] * pmE[i2] + delta * param;
+                    *sqrDist += pmEP[i0] * pmEP[i0] + ppE[i1] * ppE[i1] + pmEP[i2] * pmEP[i2] + delta * param;
                     if (pT) {
                         *pT = param;
-                        pnt[i0] = box->ext[i0];
-                        pnt[i1] = -box->ext[i1];
-                        pnt[i2] = box->ext[i2];
+                        pntP[i0] = box->ext[i0];
+                        pntP[i1] = -box->ext[i1];
+                        pntP[i2] = box->ext[i2];
                     }
                 }
                 return;
             }
-            lenSqr += dir[i2] * dir[i2];
-            delta = dir[i0] * pmE[i0] + dir[i1] * ppE[i1] + dir[i2] * ppE[i2];
+            lenSqr += dirP[i2] * dirP[i2];
+            delta = dirP[i0] * pmEP[i0] + dirP[i1] * ppE[i1] + dirP[i2] * ppE[i2];
             param = -delta / lenSqr;
-            *sqrDist += pmE[i0] * pmE[i0] + ppE[i1] * ppE[i1] + ppE[i2] * ppE[i2] + delta * param;
+            *sqrDist += pmEP[i0] * pmEP[i0] + ppE[i1] * ppE[i1] + ppE[i2] * ppE[i2] + delta * param;
             if (pT) {
                 *pT = param;
-                pnt[i0] = box->ext[i0];
-                pnt[i1] = -box->ext[i1];
-                pnt[i2] = -box->ext[i2];
+                pntP[i0] = box->ext[i0];
+                pntP[i1] = -box->ext[i1];
+                pntP[i2] = -box->ext[i2];
             }
         }
     }
 }
 
 /* All three direction components positive */
-void fn_1_78B8(float *pnt, float *dir, M615_OBB *box, float *pT, float *sqrDist)
+void fn_1_78B8(HuVecF *pnt, HuVecF *dir, M615_OBB *box, float *pT, float *sqrDist)
 {
-    float pmE[3];
+    HuVecF pmE;
     float prod0;
     float prod1;
     float prod2;
@@ -1847,33 +1834,35 @@ void fn_1_78B8(float *pnt, float *dir, M615_OBB *box, float *pT, float *sqrDist)
     float prod4;
     float prod5;
 
-    pmE[0] = pnt[0] - box->ext[0];
-    pmE[1] = pnt[1] - box->ext[1];
-    pmE[2] = pnt[2] - box->ext[2];
-    prod0 = dir[0] * pmE[1];
-    prod1 = dir[1] * pmE[0];
+    pmE.x = pnt->x - box->ext[0];
+    pmE.y = pnt->y - box->ext[1];
+    pmE.z = pnt->z - box->ext[2];
+    prod0 = dir->x * pmE.y;
+    prod1 = dir->y * pmE.x;
     if (prod1 >= prod0) {
-        prod2 = dir[2] * pmE[0];
-        prod3 = dir[0] * pmE[2];
+        prod2 = dir->z * pmE.x;
+        prod3 = dir->x * pmE.z;
         if (prod2 >= prod3) {
-            fn_1_6A94(0, 1, 2, pnt, dir, box, pmE, pT, sqrDist);
+            fn_1_6A94(0, 1, 2, pnt, dir, box, &pmE, pT, sqrDist);
         } else {
-            fn_1_6A94(2, 0, 1, pnt, dir, box, pmE, pT, sqrDist);
+            fn_1_6A94(2, 0, 1, pnt, dir, box, &pmE, pT, sqrDist);
         }
     } else {
-        prod4 = dir[2] * pmE[1];
-        prod5 = dir[1] * pmE[2];
+        prod4 = dir->z * pmE.y;
+        prod5 = dir->y * pmE.z;
         if (prod4 >= prod5) {
-            fn_1_6A94(1, 2, 0, pnt, dir, box, pmE, pT, sqrDist);
+            fn_1_6A94(1, 2, 0, pnt, dir, box, &pmE, pT, sqrDist);
         } else {
-            fn_1_6A94(2, 0, 1, pnt, dir, box, pmE, pT, sqrDist);
+            fn_1_6A94(2, 0, 1, pnt, dir, box, &pmE, pT, sqrDist);
         }
     }
 }
 
-/* dir[i2] is zero, the others positive */
-void fn_1_7AA0(s32 i0, s32 i1, s32 i2, float *pnt, float *dir, M615_OBB *box, float *pT, float *sqrDist)
+/* dirP[i2] is zero, the others positive */
+void fn_1_7AA0(s32 i0, s32 i1, s32 i2, HuVecF *pnt, HuVecF *dir, M615_OBB *box, float *pT, float *sqrDist)
 {
+    float *pntP = &pnt->x;
+    float *dirP = &dir->x;
     float delta;
     float invLenSqr;
     float inv;
@@ -1884,114 +1873,116 @@ void fn_1_7AA0(s32 i0, s32 i1, s32 i2, float *pnt, float *dir, M615_OBB *box, fl
     float ppE1;
     float ppE0;
 
-    pmE0 = pnt[i0] - box->ext[i0];
-    pmE1 = pnt[i1] - box->ext[i1];
-    prod0 = dir[i1] * pmE0;
-    prod1 = dir[i0] * pmE1;
+    pmE0 = pntP[i0] - box->ext[i0];
+    pmE1 = pntP[i1] - box->ext[i1];
+    prod0 = dirP[i1] * pmE0;
+    prod1 = dirP[i0] * pmE1;
     if (prod0 >= prod1) {
-        pnt[i0] = box->ext[i0];
-        ppE1 = pnt[i1] + box->ext[i1];
-        delta = prod0 - dir[i0] * ppE1;
+        pntP[i0] = box->ext[i0];
+        ppE1 = pntP[i1] + box->ext[i1];
+        delta = prod0 - dirP[i0] * ppE1;
         if (delta >= 0.0f) {
-            invLenSqr = 1.0f / (dir[i0] * dir[i0] + dir[i1] * dir[i1]);
+            invLenSqr = 1.0f / (dirP[i0] * dirP[i0] + dirP[i1] * dirP[i1]);
             *sqrDist += delta * delta * invLenSqr;
             if (pT) {
-                pnt[i1] = -box->ext[i1];
-                *pT = -(dir[i0] * pmE0 + dir[i1] * ppE1) * invLenSqr;
+                pntP[i1] = -box->ext[i1];
+                *pT = -(dirP[i0] * pmE0 + dirP[i1] * ppE1) * invLenSqr;
             }
         } else if (pT) {
-            inv = 1.0f / dir[i0];
-            pnt[i1] -= prod0 * inv;
+            inv = 1.0f / dirP[i0];
+            pntP[i1] -= prod0 * inv;
             *pT = -pmE0 * inv;
         }
     } else {
-        pnt[i1] = box->ext[i1];
-        ppE0 = pnt[i0] + box->ext[i0];
-        delta = prod1 - dir[i1] * ppE0;
+        pntP[i1] = box->ext[i1];
+        ppE0 = pntP[i0] + box->ext[i0];
+        delta = prod1 - dirP[i1] * ppE0;
         if (delta >= 0.0f) {
-            invLenSqr = 1.0f / (dir[i0] * dir[i0] + dir[i1] * dir[i1]);
+            invLenSqr = 1.0f / (dirP[i0] * dirP[i0] + dirP[i1] * dirP[i1]);
             *sqrDist += delta * delta * invLenSqr;
             if (pT) {
-                pnt[i0] = -box->ext[i0];
-                *pT = -(dir[i0] * ppE0 + dir[i1] * pmE1) * invLenSqr;
+                pntP[i0] = -box->ext[i0];
+                *pT = -(dirP[i0] * ppE0 + dirP[i1] * pmE1) * invLenSqr;
             }
         } else if (pT) {
-            inv = 1.0f / dir[i1];
-            pnt[i0] -= prod1 * inv;
+            inv = 1.0f / dirP[i1];
+            pntP[i0] -= prod1 * inv;
             *pT = -pmE1 * inv;
         }
     }
-    if (pnt[i2] < -box->ext[i2]) {
-        delta = pnt[i2] + box->ext[i2];
+    if (pntP[i2] < -box->ext[i2]) {
+        delta = pntP[i2] + box->ext[i2];
         *sqrDist += delta * delta;
-        pnt[i2] = -box->ext[i2];
-    } else if (pnt[i2] > box->ext[i2]) {
-        delta = pnt[i2] - box->ext[i2];
+        pntP[i2] = -box->ext[i2];
+    } else if (pntP[i2] > box->ext[i2]) {
+        delta = pntP[i2] - box->ext[i2];
         *sqrDist += delta * delta;
-        pnt[i2] = box->ext[i2];
+        pntP[i2] = box->ext[i2];
     }
 }
 
-/* Only dir[i0] is positive. Retail stores the lower clamp of pnt[i2] into pnt[i1]. */
-void fn_1_7EC8(s32 i0, s32 i1, s32 i2, float *pnt, float *dir, M615_OBB *box, float *pT, float *sqrDist)
+/* Only dirP[i0] is positive. Retail stores the lower clamp of pntP[i2] into pntP[i1]. */
+void fn_1_7EC8(s32 i0, s32 i1, s32 i2, HuVecF *pnt, HuVecF *dir, M615_OBB *box, float *pT, float *sqrDist)
 {
+    float *pntP = &pnt->x;
+    float *dirP = &dir->x;
     float delta;
 
     if (pT) {
-        *pT = (box->ext[i0] - pnt[i0]) / dir[i0];
+        *pT = (box->ext[i0] - pntP[i0]) / dirP[i0];
     }
-    pnt[i0] = box->ext[i0];
-    if (pnt[i1] < -box->ext[i1]) {
-        delta = pnt[i1] + box->ext[i1];
+    pntP[i0] = box->ext[i0];
+    if (pntP[i1] < -box->ext[i1]) {
+        delta = pntP[i1] + box->ext[i1];
         *sqrDist += delta * delta;
-        pnt[i1] = -box->ext[i1];
-    } else if (pnt[i1] > box->ext[i1]) {
-        delta = pnt[i1] - box->ext[i1];
+        pntP[i1] = -box->ext[i1];
+    } else if (pntP[i1] > box->ext[i1]) {
+        delta = pntP[i1] - box->ext[i1];
         *sqrDist += delta * delta;
-        pnt[i1] = box->ext[i1];
+        pntP[i1] = box->ext[i1];
     }
-    if (pnt[i2] < -box->ext[i2]) {
-        delta = pnt[i2] + box->ext[i2];
+    if (pntP[i2] < -box->ext[i2]) {
+        delta = pntP[i2] + box->ext[i2];
         *sqrDist += delta * delta;
-        pnt[i1] = -box->ext[i2];
-    } else if (pnt[i2] > box->ext[i2]) {
-        delta = pnt[i2] - box->ext[i2];
+        pntP[i1] = -box->ext[i2];
+    } else if (pntP[i2] > box->ext[i2]) {
+        delta = pntP[i2] - box->ext[i2];
         *sqrDist += delta * delta;
-        pnt[i2] = box->ext[i2];
+        pntP[i2] = box->ext[i2];
     }
 }
 
 /* The direction is zero */
-void fn_1_80B8(float *pnt, M615_OBB *box, float *sqrDist)
+void fn_1_80B8(HuVecF *pnt, M615_OBB *box, float *sqrDist)
 {
     float delta;
 
-    if (pnt[0] < -box->ext[0]) {
-        delta = pnt[0] + box->ext[0];
+    if (pnt->x < -box->ext[0]) {
+        delta = pnt->x + box->ext[0];
         *sqrDist += delta * delta;
-        pnt[0] = -box->ext[0];
-    } else if (pnt[0] > box->ext[0]) {
-        delta = pnt[0] - box->ext[0];
+        pnt->x = -box->ext[0];
+    } else if (pnt->x > box->ext[0]) {
+        delta = pnt->x - box->ext[0];
         *sqrDist += delta * delta;
-        pnt[0] = box->ext[0];
+        pnt->x = box->ext[0];
     }
-    if (pnt[1] < -box->ext[1]) {
-        delta = pnt[1] + box->ext[1];
+    if (pnt->y < -box->ext[1]) {
+        delta = pnt->y + box->ext[1];
         *sqrDist += delta * delta;
-        pnt[1] = -box->ext[1];
-    } else if (pnt[1] > box->ext[1]) {
-        delta = pnt[1] - box->ext[1];
+        pnt->y = -box->ext[1];
+    } else if (pnt->y > box->ext[1]) {
+        delta = pnt->y - box->ext[1];
         *sqrDist += delta * delta;
-        pnt[1] = box->ext[1];
+        pnt->y = box->ext[1];
     }
-    if (pnt[2] < -box->ext[2]) {
-        delta = pnt[2] + box->ext[2];
+    if (pnt->z < -box->ext[2]) {
+        delta = pnt->z + box->ext[2];
         *sqrDist += delta * delta;
-        pnt[2] = -box->ext[2];
-    } else if (pnt[2] > box->ext[2]) {
-        delta = pnt[2] - box->ext[2];
+        pnt->z = -box->ext[2];
+    } else if (pnt->z > box->ext[2]) {
+        delta = pnt->z - box->ext[2];
         *sqrDist += delta * delta;
-        pnt[2] = box->ext[2];
+        pnt->z = box->ext[2];
     }
 }
 
@@ -1999,8 +1990,8 @@ void fn_1_80B8(float *pnt, M615_OBB *box, float *sqrDist)
 float fn_1_8230(M615_SEG *line, M615_OBB *box, float *pT, float *pX, float *pY, float *pZ)
 {
     HuVecF diff;
-    float pnt[3];
-    float dir[3];
+    HuVecF pnt;
+    HuVecF dir;
     s32 reflect[3];
     float *pntP;
     float *dirP;
@@ -2008,14 +1999,14 @@ float fn_1_8230(M615_SEG *line, M615_OBB *box, float *pT, float *pX, float *pY, 
     s32 i;
 
     fn_1_644(&diff, &line->origin, &box->center);
-    pnt[0] = fn_1_5A4(&diff, &box->axis[0]);
-    pnt[1] = fn_1_5A4(&diff, &box->axis[1]);
-    pnt[2] = fn_1_5A4(&diff, &box->axis[2]);
-    dir[0] = fn_1_5A4(&line->dir, &box->axis[0]);
-    dir[1] = fn_1_5A4(&line->dir, &box->axis[1]);
-    dir[2] = fn_1_5A4(&line->dir, &box->axis[2]);
-    dirP = dir;
-    pntP = pnt;
+    pnt.x = fn_1_5A4(&diff, &box->axis[0]);
+    pnt.y = fn_1_5A4(&diff, &box->axis[1]);
+    pnt.z = fn_1_5A4(&diff, &box->axis[2]);
+    dir.x = fn_1_5A4(&line->dir, &box->axis[0]);
+    dir.y = fn_1_5A4(&line->dir, &box->axis[1]);
+    dir.z = fn_1_5A4(&line->dir, &box->axis[2]);
+    dirP = &dir.x;
+    pntP = &pnt.x;
     for (i = 0; i < 3; i++) {
         if (dirP[i] < 0.0f) {
             pntP[i] = -pntP[i];
@@ -2026,32 +2017,32 @@ float fn_1_8230(M615_SEG *line, M615_OBB *box, float *pT, float *pX, float *pY, 
         }
     }
     sqrDist = 0.0f;
-    if (dir[0] > 0.0f) {
-        if (dir[1] > 0.0f) {
-            if (dir[2] > 0.0f) {
-                fn_1_78B8(pnt, dir, box, pT, &sqrDist);
+    if (dir.x > 0.0f) {
+        if (dir.y > 0.0f) {
+            if (dir.z > 0.0f) {
+                fn_1_78B8(&pnt, &dir, box, pT, &sqrDist);
             } else {
-                fn_1_7AA0(0, 1, 2, pnt, dir, box, pT, &sqrDist);
+                fn_1_7AA0(0, 1, 2, &pnt, &dir, box, pT, &sqrDist);
             }
         } else {
-            if (dir[2] > 0.0f) {
-                fn_1_7AA0(0, 2, 1, pnt, dir, box, pT, &sqrDist);
+            if (dir.z > 0.0f) {
+                fn_1_7AA0(0, 2, 1, &pnt, &dir, box, pT, &sqrDist);
             } else {
-                fn_1_7EC8(0, 1, 2, pnt, dir, box, pT, &sqrDist);
+                fn_1_7EC8(0, 1, 2, &pnt, &dir, box, pT, &sqrDist);
             }
         }
     } else {
-        if (dir[1] > 0.0f) {
-            if (dir[2] > 0.0f) {
-                fn_1_7AA0(1, 2, 0, pnt, dir, box, pT, &sqrDist);
+        if (dir.y > 0.0f) {
+            if (dir.z > 0.0f) {
+                fn_1_7AA0(1, 2, 0, &pnt, &dir, box, pT, &sqrDist);
             } else {
-                fn_1_7EC8(1, 0, 2, pnt, dir, box, pT, &sqrDist);
+                fn_1_7EC8(1, 0, 2, &pnt, &dir, box, pT, &sqrDist);
             }
         } else {
-            if (dir[2] > 0.0f) {
-                fn_1_7EC8(2, 0, 1, pnt, dir, box, pT, &sqrDist);
+            if (dir.z > 0.0f) {
+                fn_1_7EC8(2, 0, 1, &pnt, &dir, box, pT, &sqrDist);
             } else {
-                fn_1_80B8(pnt, box, &sqrDist);
+                fn_1_80B8(&pnt, box, &sqrDist);
                 if (pT) {
                     *pT = 0.0f;
                 }
@@ -2064,13 +2055,13 @@ float fn_1_8230(M615_SEG *line, M615_OBB *box, float *pT, float *pX, float *pY, 
         }
     }
     if (pX) {
-        *pX = pnt[0];
+        *pX = pnt.x;
     }
     if (pY) {
-        *pY = pnt[1];
+        *pY = pnt.y;
     }
     if (pZ) {
-        *pZ = pnt[2];
+        *pZ = pnt.z;
     }
     return sqrDist;
 }

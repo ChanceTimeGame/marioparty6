@@ -82,7 +82,7 @@ typedef struct M615HitList_s {
 /* The game object's work (fn_1_9620) (size 0x8) */
 typedef struct M615Work_s {
     s32 unk0; /* 0x00 */
-    s32 unk4; /* 0x04 */
+    s16 streamNo; /* 0x04 */
 } M615_WORK;
 
 /* setup.c (0x0-0x398) */
@@ -133,11 +133,11 @@ float fn_1_643C(HuVecF *point, M615_SEG *seg);
 float fn_1_6534(HuVecF *point, M615_SEG *seg);
 float fn_1_6718(HuVecF *point, M615_OBB *box, float *pX, float *pY, float *pZ);
 float fn_1_6960(HuVecF *point, M615_OBB *box, float *pX, float *pY, float *pZ);
-void fn_1_6A94(s32 i0, s32 i1, s32 i2, float *pnt, float *dir, M615_OBB *box, float *pmE, float *pT, float *sqrDist);
-void fn_1_78B8(float *pnt, float *dir, M615_OBB *box, float *pT, float *sqrDist);
-void fn_1_7AA0(s32 i0, s32 i1, s32 i2, float *pnt, float *dir, M615_OBB *box, float *pT, float *sqrDist);
-void fn_1_7EC8(s32 i0, s32 i1, s32 i2, float *pnt, float *dir, M615_OBB *box, float *pT, float *sqrDist);
-void fn_1_80B8(float *pnt, M615_OBB *box, float *sqrDist);
+void fn_1_6A94(s32 i0, s32 i1, s32 i2, HuVecF *pnt, HuVecF *dir, M615_OBB *box, HuVecF *pmE, float *pT, float *sqrDist);
+void fn_1_78B8(HuVecF *pnt, HuVecF *dir, M615_OBB *box, float *pT, float *sqrDist);
+void fn_1_7AA0(s32 i0, s32 i1, s32 i2, HuVecF *pnt, HuVecF *dir, M615_OBB *box, float *pT, float *sqrDist);
+void fn_1_7EC8(s32 i0, s32 i1, s32 i2, HuVecF *pnt, HuVecF *dir, M615_OBB *box, float *pT, float *sqrDist);
+void fn_1_80B8(HuVecF *pnt, M615_OBB *box, float *sqrDist);
 float fn_1_8230(M615_SEG *line, M615_OBB *box, float *pT, float *pX, float *pY, float *pZ);
 float fn_1_8BCC(M615_SEG *line, M615_OBB *box, float *pT, float *pX, float *pY, float *pZ);
 float fn_1_8D08(M615_SEG *seg, M615_OBB *box, float *pT, float *pX, float *pY, float *pZ);
