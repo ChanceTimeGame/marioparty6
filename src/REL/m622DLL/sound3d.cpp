@@ -51,7 +51,7 @@ float GetSndScreenPos(const Vec *pos, Vec *out, HU3D_CAMERA *camera, CPanParam *
     return PSVECMag(&view);
 }
 
-int CalcSndVol(float dist)
+s16 CalcSndVol(float dist)
 {
     CVolParam *param = &s_vol;
     if (dist < param->near) {
@@ -62,7 +62,7 @@ int CalcSndVol(float dist)
     }
     float t = 1.0 - (dist - param->near) / (param->far - param->near);
     t *= t;
-    int vol = param->min + t * (param->max - param->min);
+    s16 vol = param->min + t * (param->max - param->min);
     return vol;
 }
 
@@ -134,7 +134,7 @@ void InitSndPan(int type)
     }
 }
 
-int GetSndVol(s16 camBit, const Vec *pos)
+s16 GetSndVol(s16 camBit, const Vec *pos)
 {
     Vec d;
     HU3D_CAMERA *camera = GetSndCamera(camBit);
@@ -155,7 +155,7 @@ void GetSndVolPan(s16 camBit, const Vec *pos, int *vol, int *pan)
     CPanParam *param = GetPanParam(camBit);
     Vec screenPos;
     float dist = GetSndScreenPos(pos, &screenPos, GetSndCamera(camBit), param);
-    *vol = (s16)CalcSndVol(dist);
+    *vol = CalcSndVol(dist);
     *pan = CalcSndPan(&screenPos, param);
 }
 
@@ -190,12 +190,12 @@ void SetVoicePan(s16 camBit, s16 charNo, const Vec *pos)
 
 bool SetSeVol(s16 camBit, int seNo, const Vec *pos)
 {
-    return HuAudFXVolSet(seNo, GetSndVol(camBit, pos)) == 0;
+    return HuAudFXVolSet(seNo, (s16)GetSndVol(camBit, pos)) == 0;
 }
 
 void SetVoiceVol(s16 camBit, s16 charNo, const Vec *pos)
 {
-    CharModelVoiceVolSet(charNo, GetSndVol(camBit, pos));
+    CharModelVoiceVolSet(charNo, (s16)GetSndVol(camBit, pos));
 }
 
 bool SetSePitch(int seNo, s16 pitch)

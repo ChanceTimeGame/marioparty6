@@ -24,13 +24,18 @@ void HuAudFadeOut(s32 speed);
 int HuAudFXPlay(int seId);
 int HuAudFXPlayVol(int seId, s16 vol);
 int HuAudFXPlayPan(int seId, s16 pan);
+#ifdef __cplusplus
+/* m622's sound3d.cpp passes both without the s16 conversion */
+int HuAudFXPlayVolPan(int seId, int vol, int pan);
+#else
 int HuAudFXPlayVolPan(int seId, s16 vol, s16 pan);
+#endif
 
 
 void HuAudFXPlayDelay(int seId, u16 delay);
 void HuAudFXPlayDelayVol(int seId, u8 vol, u16 delay);
 #ifdef __cplusplus
-/* m622's sound.cpp passes the pan without the u8 conversion audio.c's definition asks for */
+/* m622's sound3d.cpp passes the pan without the u8 conversion audio.c's definition asks for */
 void HuAudFXPlayDelayPan(int seId, s16 pan, u16 delay);
 #else
 void HuAudFXPlayDelayPan(int seId, u8 pan, u16 delay);

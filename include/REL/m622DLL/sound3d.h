@@ -23,14 +23,14 @@ struct CVolParam {
 HU3D_CAMERA *GetSndCamera(s16 camBit);
 CPanParam *GetPanParam(s16 camBit);
 float GetSndScreenPos(const Vec *pos, Vec *out, HU3D_CAMERA *camera, CPanParam *pan);
-int CalcSndVol(float dist);
+s16 CalcSndVol(float dist);
 s16 CalcSndPan(const Vec *screenPos, CPanParam *pan);
 int PlaySe(int seId);
 void StopSe(int seNo);
 void SetSndVolParam(int min, int max, float far, float near);
 void SetSoundCamera(s16 camBit, int min, int max, float aspect);
 void InitSndPan(int type);
-int GetSndVol(s16 camBit, const Vec *pos);
+s16 GetSndVol(s16 camBit, const Vec *pos);
 s16 GetSndPan(s16 camBit, const Vec *pos);
 void GetSndVolPan(s16 camBit, const Vec *pos, int *vol, int *pan);
 int PlaySound3D(s16 camBit, int seId, const Vec *pos);
