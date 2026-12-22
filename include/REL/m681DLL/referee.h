@@ -28,10 +28,8 @@ public:
     void selectPose();
     void debugDisp();
     void setProc(ProcFunc proc) { m_proc = proc; }
-    int getAliveNum() const { return m_aliveNum; }
-    int getWinner() const { return m_winner; }
-    const CPose &getPose() const { return m_pose; }
-    const CPose &getWrongPose() const { return m_wrongPose; }
+
+    bool isWinner() const { return m_winner >= 0; }
 
     float m_time;      /* 0x14 seconds a player has for the pose */
     u32 m_frame;       /* 0x18 */

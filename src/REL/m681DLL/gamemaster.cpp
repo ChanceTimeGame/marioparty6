@@ -41,7 +41,7 @@ void CGameMaster::on_update()
 void CGameMaster::thread_exec(int param)
 {
     StartFadeIn();
-    while (!WipeCheckIn()) {
+    while (WipeCheckIn()) {
         sleepThread(0);
     }
     SendEvent(0, EVENT_INTRO0, 0.0f);
@@ -74,7 +74,8 @@ void CGameMaster::thread_exec(int param)
         sleepThread(0);
     }
     SendEvent(0, EVENT_RESULT, 0.0f);
-    HuAudJinglePlay(CReferee::getInstance()->getAliveNum() > 0 ? 0x43 : 0x45);
+    int aliveNum = CReferee::getInstance()->m_aliveNum;
+    HuAudJinglePlay(aliveNum > 0 ? 0x43 : 0x45);
     for (int i = 0; i < SecToFrame(3); i++) {
         sleepThread(0);
     }
@@ -86,7 +87,10 @@ void CGameMaster::thread_exec(int param)
 
 bool CGameMaster::isEnd()
 {
-    return m_endF == true;
+    if (m_endF == true) {
+        return true;
+    }
+    return false;
 }
 
 void CGameMaster::on_close() {}

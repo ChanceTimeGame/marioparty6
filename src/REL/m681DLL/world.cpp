@@ -24,9 +24,8 @@ void CWorld::createCamera()
 void CWorld::createStage()
 {
     m_stage.reset(new CStage);
-    CStage *stage = m_stage.get();
     Vec dir;
-    stage->getLightDir(&dir);
+    m_stage->getLightDir(&dir);
     Vec target = { -16.0f, 176.0f, -80.0f };
     SetShadowDir(1, &dir, &target, 800.0f, 600.0f, 5.0f);
 }

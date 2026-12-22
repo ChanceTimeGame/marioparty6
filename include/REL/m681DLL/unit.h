@@ -2,6 +2,9 @@
 #ifndef M681DLL_UNIT_H
 #define M681DLL_UNIT_H
 
+#include "REL/m681DLL/game.h"
+#include <vector>
+
 /* minigame.h defines SecToFrame too: a file that needs both includes minigame.h first */
 #ifndef M648DLL_MINIGAME_H
 template <class T>
@@ -23,6 +26,12 @@ inline float PerFrame2(float a)
     return a / (60.0f * 60.0f);
 }
 
+/* a at 0, b at 1, without the fraction */
+inline int LerpInt(double a, double b, float rate)
+{
+    return (1.0 - rate) * a + rate * b;
+}
+
 /* one step of a counter of frames; true when it reaches 0 */
 inline bool CountDown(int &count)
 {
@@ -31,6 +40,12 @@ inline bool CountDown(int &count)
         end = true;
     }
     return end;
+}
+
+/* the bytes of a texture buffer */
+inline void *GetData(std::vector<s8> &v)
+{
+    return v.begin();
 }
 
 /* every file that includes this header has its own copy; nothing reads them */

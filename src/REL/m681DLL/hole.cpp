@@ -1,6 +1,11 @@
 /* hole.cpp -- the holes in the floor, under the players' stands.
- * This file and target.cpp's kin use math.h itself (its sqrtf constants open .rodata); see game.h */
+ * This file uses math.h itself (its sqrtf constants open .rodata); see game.h */
 #define M648DLL_MATH_H
+/* math.h alone would give these C++ linkage */
+extern "C" {
+double cos(double x);
+double sin(double x);
+}
 #include <math.h>
 #include "REL/m681DLL/hole.h"
 #include "REL/m681DLL/unit.h"
@@ -21,10 +26,10 @@ static inline void MtxTransApply(Mtx m, float x, float y, float z)
 
 CHole::CHole(const Vec &pos, float radius)
     : CHookObj(1), m_pos(pos), m_radius(radius), m_div(32),
-      m_buf(GXGetTexBufferSize(4, 4, GX_TF_Z24X8, GX_FALSE, 0))
+      m_buf(GXGetTexBufferSize(4, 4, GX_TF_Z24X8, GX_FALSE, 0), -1)
 {
     setLayer(2);
-    GXInitTexObj(&m_tex, m_buf.begin(), 4, 4, GX_TF_Z24X8, GX_REPEAT, GX_REPEAT, GX_FALSE);
+    GXInitTexObj(&m_tex, GetData(m_buf), 4, 4, GX_TF_Z24X8, GX_REPEAT, GX_REPEAT, GX_FALSE);
     GXInitTexObjLOD(&m_tex, GX_NEAR, GX_NEAR, 0.0f, 0.0f, 0.0f, GX_FALSE, GX_FALSE, GX_ANISO_1);
 }
 
@@ -64,7 +69,7 @@ void CHole::drawHole()
     GXSetTexCoordGen(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY);
     GXSetZTexture(GX_ZT_REPLACE, GX_TF_Z24X8, 0);
     GXSetNumTevStages(2);
-    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_ALPHA0);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0);
     GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_C0);
     GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_FALSE, GX_TEVPREV);
     GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_KONST);
@@ -80,8 +85,8 @@ void CHole::drawHole()
     GXClearVtxDesc();
     GXSetVtxDescv((GXVtxDescList *)s_vtxDesc);
     GXSetVtxAttrFmtv(GX_VTXFMT0, (GXVtxAttrFmtList *)s_vtxFmt);
-    static const GXColor s_black = { 0, 0, 0, 0 };
-    GXSetTevColor(GX_TEVREG0, s_black);
+    GXColor black = { 0, 0, 0, 0 };
+    GXSetTevColor(GX_TEVREG0, black);
     int div = m_div;
     GXBegin(GX_TRIANGLEFAN, GX_VTXFMT0, div + 2);
     GXPosition3f32(0.0f, 0.0f, 0.0f);

@@ -30,7 +30,7 @@ private:
 CScreenCopy::CScreenCopy() : CHookObj(4), m_buf(GXGetTexBufferSize(WIDTH, HEIGHT, GX_TF_RGB565, GX_FALSE, 0))
 {
     setLayer(6);
-    GXInitTexObj(&m_tex, m_buf.begin(), WIDTH, HEIGHT, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, GX_FALSE);
+    GXInitTexObj(&m_tex, GetData(m_buf), WIDTH, HEIGHT, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, GX_FALSE);
 }
 
 void CScreenCopy::load(GXTexMapID map)
@@ -42,7 +42,7 @@ void CScreenCopy::draw(Mtx *mtx)
 {
     GXSetTexCopySrc(0, 0, WIDTH * 2, HEIGHT * 2);
     GXSetTexCopyDst(WIDTH, HEIGHT, GX_TF_RGB565, GX_TRUE);
-    GXCopyTex(m_buf.begin(), GX_FALSE);
+    GXCopyTex(GetData(m_buf), GX_FALSE);
     GXPixModeSync();
 }
 
@@ -102,14 +102,14 @@ void CScreenCopy::draw(Mtx *mtx)
 
 
 
-
-
-
-
 CMonitor::CMonitor()
     : CGameObj(4), CModelMotion(0x8C000B), m_proc(&CMonitor::procIdle), max_frames(0.0f), m_width(48), m_height(36), m_count(0),
-      m_maxCount(0), m_frame(0), m_copyF(false)
+      m_maxCount(0)
 {
+    m_pose.left = DIR_NONE;
+    m_pose.right = DIR_NONE;
+    m_frame = 0;
+    m_copyF = false;
     setLayer(3);
     setAttr(HU3D_MOTATTR_LOOP);
     addMotion(0x8C000C);
@@ -134,16 +134,19 @@ void CMonitor::setPose(const CPose &pose, float sec)
     int count = SecToFrame(sec);
     m_count = count;
     m_maxCount = count;
-    m_proc = &CMonitor::procCount;
+    setProc(&CMonitor::procCount);
 }
 
 void CMonitor::on_update()
 {
     (this->*m_proc)();
     m_frame++;
-    setMotOverlayTime(getClock() * max_frames);
-    if (m_copyF && !CScreenCopy::getInstancePtr()) {
-        new CScreenCopy;
+    float rate = m_maxCount <= 0 ? 0.0 : 1.0 - (float)getCount() / m_maxCount;
+    setMotOverlayTime(rate * max_frames);
+    if (m_copyF) {
+        if (CScreenCopy::getInstancePtr() == NULL) {
+            new CScreenCopy;
+        }
     }
 }
 
@@ -155,7 +158,7 @@ void CMonitor::on_event(const CEvent *event)
             m_pose.right = DIR_NONE;
             break;
         case EVENT_FINISH:
-            if (CReferee::getInstance()->getWinner() >= 0) {
+            if (CReferee::getInstance()->isWinner()) {
                 m_copyF = true;
             }
             break;
@@ -164,16 +167,20 @@ void CMonitor::on_event(const CEvent *event)
 
 bool CMonitor::isTimeUp()
 {
-    return isPose() && isCountEnd();
+    return m_pose.left != DIR_NONE && m_pose.right != DIR_NONE && isCountEnd();
 }
 
 void CMonitor::procIdle() {}
 
 void CMonitor::procCount()
 {
-    int old = getClockNo();
-    CountDown(m_count);
-    int no = getClockNo();
+    bool end;
+    int old = LerpInt(1.0, 4.0, (float)getCount() / m_maxCount);
+    end = false;
+    if (m_count > 0 && --m_count == 0) {
+        end = true;
+    }
+    int no = LerpInt(1.0, 4.0, (float)getCount() / m_maxCount);
     if (m_count > 0) {
         if (old != no) {
             PlaySe(0x91B);
@@ -226,13 +233,8 @@ static void SetTev(GXTevStageID stage, GXTexCoordID coord, GXTexMapID map, GXTev
 void CMonitor::setPoseMaterial()
 {
     static const float s_angle[] = { 0.0f, M_PI / 2, -M_PI / 2, M_PI, 0.0f };
-    int no;
+    int no = isCountEnd() ? (isPoseEnd() ? 0 : 4) : LerpInt(1.0, 4.0, (float)getCount() / m_maxCount);
 
-    if (isCountEnd()) {
-        no = isPoseEnd() ? 0 : 4;
-    } else {
-        no = getClockNo();
-    }
     HuSprTexLoad(m_anim[2], no, GX_TEXMAP0, GX_CLAMP, GX_CLAMP, GX_LINEAR);
     HuSprTexLoad(m_anim[0], 0, GX_TEXMAP1, GX_CLAMP, GX_CLAMP, GX_NEAR);
     HuSprTexLoad(m_anim[1], 0, GX_TEXMAP2, GX_REPEAT, GX_REPEAT, GX_LINEAR);
@@ -243,7 +245,7 @@ void CMonitor::setPoseMaterial()
     Mtx dotMtx;
     SetHandMtx(leftMtx, left, 0.25f, 0.0f);
     SetHandMtx(rightMtx, right, -0.25f, 0.0f);
-    PSMTXScale(dotMtx, m_width, m_height, 1.0f);
+    PSMTXScale(dotMtx, m_width, m_width, 1.0f);
     GXLoadTexMtxImm(leftMtx, GX_TEXMTX0, GX_MTX2x4);
     GXLoadTexMtxImm(rightMtx, GX_TEXMTX1, GX_MTX2x4);
     GXLoadTexMtxImm(dotMtx, GX_TEXMTX2, GX_MTX2x4);
@@ -263,9 +265,7 @@ void CMonitor::setPoseMaterial()
 /* the copy of the frame, tinted, and the dots */
 void CMonitor::setCopyMaterial()
 {
-    static const GXColor s_color = { 255, 192, 128, 80 };
-
-    if (!CScreenCopy::getInstancePtr()) {
+    if (CScreenCopy::getInstancePtr() == NULL) {
         return;
     }
     CScreenCopy::getInstance()->load(GX_TEXMAP0);
@@ -274,12 +274,13 @@ void CMonitor::setCopyMaterial()
     PSMTXScale(m, 0.6f, 0.7f, 1.0f);
     PSMTXTransApply(m, m, 0.2f, 0.15f, 0.0f);
     GXLoadTexMtxImm(m, GX_TEXMTX0, GX_MTX2x4);
-    PSMTXScale(m, m_width, m_height, 1.0f);
+    PSMTXScale(m, m_width, m_width, 1.0f);
     GXLoadTexMtxImm(m, GX_TEXMTX1, GX_MTX2x4);
     GXSetNumTexGens(2);
     GXSetTexCoordGen(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_TEXMTX0);
     GXSetTexCoordGen(GX_TEXCOORD1, GX_TG_MTX2x4, GX_TG_TEX0, GX_TEXMTX1);
-    GXSetTevColor(GX_TEVREG0, s_color);
+    GXColor color = { 255, 192, 128, 80 };
+    GXSetTevColor(GX_TEVREG0, color);
     GXSetNumTevStages(2);
     SetTev(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_CC_TEXC, GX_CC_C0, GX_CC_A0, GX_CC_ZERO, GX_CA_ZERO);
     SetTev(GX_TEVSTAGE1, GX_TEXCOORD1, GX_TEXMAP1, GX_CC_ZERO, GX_CC_CPREV, GX_CC_TEXA, GX_CC_ZERO, GX_CA_KONST);

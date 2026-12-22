@@ -20,15 +20,17 @@ CInput::~CInput() {}
 /* the direction of a pad word: def when none, or more than one, of the bits of mask is set */
 static int GetDir(int button, int mask, int def)
 {
-    switch (button & mask) {
+    int bit = button & mask;
+
+    switch (bit) {
+        case PAD_BUTTON_UP:
+            return DIR_UP;
         case PAD_BUTTON_LEFT:
             return DIR_LEFT;
         case PAD_BUTTON_RIGHT:
             return DIR_RIGHT;
         case PAD_BUTTON_DOWN:
             return DIR_DOWN;
-        case PAD_BUTTON_UP:
-            return DIR_UP;
         default:
             return def;
     }
@@ -91,9 +93,9 @@ CInputCom::~CInputCom() {}
 void CInputCom::get(CPlayer *player)
 {
     if (m_round >= m_missRound && m_random <= 40) {
-        player->m_pose = CReferee::getInstance()->getWrongPose();
+        player->m_pose = CReferee::getInstance()->m_wrongPose;
     } else if (player->m_poseFrame >= SecToFrame(player->m_poseTime)) {
-        player->m_pose = CReferee::getInstance()->getPose();
+        player->m_pose = CReferee::getInstance()->m_pose;
     }
 }
 
