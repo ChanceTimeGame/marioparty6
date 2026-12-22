@@ -42,6 +42,38 @@ typedef struct BingoWin_s {
     float y; //0x10
 } BINGO_WIN; //size 0x14
 
+/* OMOBJ.data of the four player objects */
+typedef struct MgmBingoPlayer_s {
+    s16 no; //0x00
+    s16 charNo; //0x02
+    s16 padNo; //0x04
+    s16 grpNo; //0x06
+    s32 type; //0x08
+    s16 comDif; //0x0C
+    s16 mode; //0x0E
+    s16 motNo; //0x10 index into the motion table, -1 none
+    HuVecF pos; //0x14
+    HuVecF rot; //0x20
+    s32 unk2C; //0x2C
+    HuVecF vel; //0x30
+    HuVecF targetPos; //0x3C
+} MGMBINGO_PLAYER; //size 0x48
+
+/* player motion table */
+typedef struct MgmBingoMotion_s {
+    s16 motNo; //0x00
+    float shiftTime; //0x04
+    u32 attr; //0x08
+    BOOL voiceF; //0x0C
+    s32 loopF; //0x10
+} MGMBINGO_MOTION; //size 0x14
+
+/* a computer player's button plan */
+typedef struct MgmBingoComKey_s {
+    s16 time; //0x00
+    u16 btn; //0x02
+} MGMBINGO_COMKEY; //size 0x4
+
 /* movie.c: the monitor showing a minigame's picture or movie */
 extern s16 lbl_1_bss_0;
 extern u8 lbl_1_bss_2[128];
@@ -160,20 +192,74 @@ void fn_1_8BDC(s16 playerNo, s16 num, s16 *point);
 s16 fn_1_8FA8(s16 *point);
 s16 fn_1_901C(s16 *point);
 void fn_1_90F4(void);
+void fn_1_9554(void);
+void fn_1_A2A4(void);
 void fn_1_A3A0(void);
+void fn_1_A704(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx);
 void fn_1_AAC8(HuVecF pos);
+void fn_1_AEE8(HuVecF pos);
 void fn_1_B2F8(void);
+void fn_1_B498(void);
+void fn_1_B524(OMOBJ *obj);
+void fn_1_BDB4(void);
 
 /* player.c */
-s16 fn_1_CEF0(s16 playerNo); /* its character */
-s16 fn_1_CF30(s16 playerNo); /* its COM flag */
-s16 fn_1_CF74(s16 playerNo); /* its pad */
-u16 fn_1_C8B8(s16 playerNo, s16 no); /* its buttons on a card */
+extern OMOBJ *lbl_1_bss_ACC[4];
+void fn_1_BF3C(OMOBJ *obj, s16 no);
+void fn_1_C168(void);
+void fn_1_C578(void);
+void fn_1_C848(void);
+u16 fn_1_C8B8(s16 playerNo, s16 curNo);
+s16 fn_1_CEF0(s16 playerNo);
+s16 fn_1_CF30(s16 playerNo);
+s16 fn_1_CF74(s16 playerNo);
+void fn_1_CFA8(void);
+void fn_1_D000(void);
+void fn_1_D058(s16 playerNo, s16 winF);
+void fn_1_D0A8(s16 playerNo, s16 winF);
+void fn_1_D0F8(s16 playerNo, s16 winNum, s16 no);
+void fn_1_D3D4(s16 playerNo);
+s16 fn_1_D4A8(s16 playerNo);
+void fn_1_D538(void);
+void fn_1_D634(OMOBJ *obj);
+void fn_1_EE18(s16 grpId, s16 no, float *x, float *y);
+void fn_1_EE74(void);
+s16 fn_1_F018(void);
+void fn_1_F704(void);
+void fn_1_FCF4(void);
+void fn_1_FD14(void);
 
 /* guide.c */
+void fn_1_10548(void);
+void fn_1_10970(u16 dispF);
 void fn_1_109E4(void);
+void fn_1_109FC(s16 onF);
+void fn_1_10A64(s16 posNo, s16 maxTime);
+void fn_1_10B04(OMOBJ *obj);
+void fn_1_11138(HuVecF *out, HuVecF *p0, HuVecF *p1, HuVecF *p2, HuVecF *p3, float maxTime, float time);
 
 /* main.c */
 extern OMOBJMAN *lbl_1_bss_B00;
+extern s16 lbl_1_bss_AFC;
+extern HU3D_MODELID lbl_1_bss_AFA;
+extern s16 lbl_1_bss_AF8;
+extern s32 lbl_1_data_AC8;
+extern s32 lbl_1_data_ACC;
+extern s32 lbl_1_data_AD0;
+extern s32 lbl_1_data_AD4;
+extern s32 lbl_1_data_AD8;
+void ObjectSetup(void);
+void fn_1_11410(void);
+void fn_1_11A60(void);
+void fn_1_11B5C(void);
+void fn_1_11CE8(void);
+void fn_1_11D2C(void);
+void fn_1_12038(void);
+void fn_1_120E4(void);
+void fn_1_1217C(void);
+
+/* util.c */
+s32 fn_1_12A88(HuVecF *src, HuVecF *dst);
+void fn_1_12BE0(float rotX, float rotY, float rotZ, HuVecF src, HuVecF *dst);
 
 #endif
