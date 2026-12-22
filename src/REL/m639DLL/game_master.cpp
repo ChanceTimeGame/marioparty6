@@ -9,7 +9,7 @@
 #include "REL/m639DLL/param.h"
 #include "REL/m639DLL/player.h"
 #include "REL/m639DLL/random.h"
-#include "REL/m639DLL/scene_light.h"
+#include "REL/m639DLL/shadow.h"
 #include "REL/m639DLL/sound3d.h"
 #include "REL/m639DLL/timer.h"
 

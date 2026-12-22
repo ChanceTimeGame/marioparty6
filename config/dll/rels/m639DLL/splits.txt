@@ -82,7 +82,7 @@ REL/m639DLL/shadow.cpp:
 	.rodata     start:0x00000400 end:0x00000420
 	.data       start:0x00000488 end:0x000004C0
 
-REL/m639DLL/icon.cpp:
+REL/m639DLL/sprite.cpp:
 	.text       start:0x0000C6FC end:0x0000CD58
 	.rodata     start:0x00000420 end:0x00000490
 	.bss        start:0x000000C8 end:0x000000D0

@@ -17,7 +17,7 @@ public:
     virtual void on_update();
 
     CModel m_model;        /* 0x10 */
-    CModel m_screenModel;  /* 0x12 with CScreen's picture */
+    CModel m_seaModel;     /* 0x12 CSea moves its waves */
     CModel m_loopModel;    /* 0x14 */
     CModel m_finishModel;  /* 0x16 its motion runs from the finish */
     CModel m_machineModel; /* 0x18 the lights and the machines */

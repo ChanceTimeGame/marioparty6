@@ -1685,7 +1685,7 @@ config.libs = [
             Object(NonMatching, "REL/m639DLL/player.cpp"),
             Object(NonMatching, "REL/m639DLL/sea.cpp"),
             Object(NonMatching, "REL/m639DLL/shadow.cpp"),
-            Object(NonMatching, "REL/m639DLL/icon.cpp"),
+            Object(NonMatching, "REL/m639DLL/sprite.cpp"),
             Object(NonMatching, "REL/m639DLL/lighthouse.cpp"),
             Object(NonMatching, "REL/m639DLL/fan.cpp"),
             Object(Matching, "REL/m639DLL/sound3d.cpp"),

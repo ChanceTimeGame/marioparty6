@@ -21,7 +21,7 @@ public:
     float m_tpLvl;    /* 0x14 */
     ANIMDATA *m_anim; /* 0x18 */
     ANIMDATA *m_mask; /* 0x1C */
-    bool m_addF;      /* 0x20 */
+    u8 m_addF;        /* 0x20 */
 
     static float s_tpLvl; /* of all pictures */
 };
