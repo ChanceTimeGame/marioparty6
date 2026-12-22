@@ -23,12 +23,12 @@ extern inline float sqrtf(float x)
     }
     return x;
 }
+#pragma cplusplus reset
 
 extern inline double fabs(double x)
 {
     return __fabs(x);
 }
-#pragma cplusplus reset
 
 /* .bss comes out in reverse definition order */
 s16 lbl_1_bss_EA0[9];
@@ -1970,7 +1970,7 @@ void fn_1_854C(s16 no, s16 bomNo)
         param.param = 4 + (no * 8) + bomNo;
         param.type = 1;
         param.attr = 0;
-        param.narrowHook = fn_1_4378;
+        param.narrowHook = (COL_NARROW_HOOK)fn_1_4378;
         param.correctHook = NULL;
         lbl_1_bss_604[no][bomNo].actor = MgActorCreate(&param, lbl_1_bss_604[no][bomNo].mdlId);
         MgActorPosSet(lbl_1_bss_604[no][bomNo].actor, &pos);
