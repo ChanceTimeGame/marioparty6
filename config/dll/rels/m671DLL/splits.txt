@@ -6,17 +6,32 @@ Sections:
 	.data       type:data align:8
 	.bss        type:bss align:8
 
-REL/m671DLL/tu_0000.cpp:
-	.text       start:0x00000000 end:0x000012A8
+REL/m671DLL/hit_obj.cpp:
+	.text       start:0x00000000 end:0x000013C8
 	.ctors      start:0x00000000 end:0x00000004
+	.rodata     start:0x00000000 end:0x0000003C
+	.data       start:0x00000000 end:0x00000070
+	.bss        start:0x00000000 end:0x00000020
 
-REL/m671DLL/tu_12A8.cpp:
-	.text       start:0x000012A8 end:0x000049C0
+REL/m671DLL/com.cpp:
+	.text       start:0x000013C8 end:0x0000295C
+	.rodata     start:0x00000040 end:0x000000C4
+	.data       start:0x00000070 end:0x000000D0
+	.bss        start:0x00000020 end:0x00000024
+
+REL/m671DLL/effect.cpp:
+	.text       start:0x0000295C end:0x000049C0
 	.ctors      start:0x00000004 end:0x00000008
+	.rodata     start:0x000000C8 end:0x00000198
+	.data       start:0x000000D0 end:0x00000196
+	.bss        start:0x00000028 end:0x00000030
 
-REL/m671DLL/tu_49C0.cpp:
+REL/m671DLL/ball.cpp:
 	.text       start:0x000049C0 end:0x00006B8C
 	.ctors      start:0x00000008 end:0x0000000C
+	.rodata     start:0x00000198 end:0x00000214
+	.data       start:0x00000198 end:0x00000270
+	.bss        start:0x00000030 end:0x00000044
 
 REL/m671DLL/tu_6B8C.cpp:
 	.text       start:0x00006B8C end:0x0000823C
