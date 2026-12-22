@@ -452,8 +452,6 @@ void fn_1_32E8(OMOBJ *obj)
     M645_CAMERA *work = obj->data;
     s32 i;
     float aspect;
-    const HuVecF up = { 0.0f, 1.0f, 0.0f };
-    const HuVecF down = { 0.0f, -1.0f, 0.0f };
 
     work->width = 320.0f;
     work->height = 480.0f;
@@ -464,11 +462,16 @@ void fn_1_32E8(OMOBJ *obj)
     Hu3DCameraViewportSet(HU3D_CAM1, 322.0f, 0.0f, work->width, work->height, 0.0f, 1.0f);
     Hu3DCameraScissorSet(HU3D_CAM0, 0, 0, 318, work->height);
     Hu3DCameraScissorSet(HU3D_CAM1, 322, 0, 318, work->height);
-    for (i = 0; i < 2; i++) {
-        work->pos[i] = lbl_1_data_4C8[i];
-        fn_1_2B8(&work->target[i], 0.0f, sin(lbl_1_data_4E0[i].x), -cos(lbl_1_data_4E0[i].z));
-        fn_1_480(&work->target[i], &work->target[i], &work->pos[i]);
-        work->up[i] = up;
+    {
+        const HuVecF up = { 0.0f, 1.0f, 0.0f };
+        const HuVecF down = { 0.0f, -1.0f, 0.0f };
+
+        for (i = 0; i < 2; i++) {
+            work->pos[i] = lbl_1_data_4C8[i];
+            fn_1_2B8(&work->target[i], 0.0f, sin(lbl_1_data_4E0[i].x), -cos(lbl_1_data_4E0[i].z));
+            fn_1_480(&work->target[i], &work->target[i], &work->pos[i]);
+            work->up[i] = up;
+        }
     }
     Hu3DCameraPosSetV(HU3D_CAM0, &work->pos[0], &work->up[0], &work->target[0]);
     Hu3DCameraPosSetV(HU3D_CAM1, &work->pos[0], &work->up[0], &work->target[0]);
@@ -577,7 +580,7 @@ void fn_1_3BA8(OMOBJ *obj)
         Hu3DCameraViewportSet(lbl_1_rodata_B4[(lbl_1_bss_158 + 1) % 2], 640.0f, 480.0f, 576.0f, 480.0f, 0.0f, 1.0f);
         height = 500.0f;
         fov = 0.61086524f;
-        tanFov = tan(fov * 0.5f);
+        tanFov = tan(fov / 2.0f);
         dist = height / tanFov;
         Hu3DCameraPosSet(lbl_1_rodata_B4[lbl_1_bss_158], 0.0f, 300.0f, dist, 0.0f, 1.0f, 0.0f, 0.0f, 300.0f, 0.0f);
         WipeCreate(WIPE_MODE_IN, WIPE_TYPE_PREV, 60);
@@ -690,19 +693,22 @@ void fn_1_43C0(OMOBJ *obj)
 {
     M645_TEAM *work = obj->data;
     s32 i;
-    s32 j;
+    s32 col;
+    s32 row;
     s32 k;
-    s32 no = 0;
-    s32 num = 0;
+    s32 no;
+    s32 num;
     char **map;
     s32 panelF[M645_PANEL_MAX];
 
+    num = 0;
+    no = 0;
     work->panelNum = 0;
     work->clearF = 0;
     map = lbl_1_data_518[lbl_1_bss_14C];
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 5; j++) {
-            if (map[i][j] == '@') {
+    for (row = 0; row < 4; row++) {
+        for (col = 0; col < 5; col++) {
+            if ((s8)map[row][col] == '@') {
                 panelF[no] = 1;
                 num++;
             } else {
@@ -712,9 +718,8 @@ void fn_1_43C0(OMOBJ *obj)
         }
     }
     for (i = 0; i < 12; i++) {
-        s32 col = i % 3 + 1;
-        s32 row = i / 3;
-
+        col = i % 3 + 1;
+        row = i / 3;
         if (panelF[col + row * 5]) {
             work->windowMdlId[i] = Hu3DModelCreateData(lbl_1_data_480[M645TimeGet()]);
             Hu3DModelLayerSet(work->windowMdlId[i], 2);
@@ -752,10 +757,11 @@ void fn_1_43C0(OMOBJ *obj)
     }
     if (M645TimeGet() == 1) {
         for (i = 0; i < 12; i++) {
-            s32 col = i % 3 + 1;
-            s32 row = i / 3;
-            HuVecF pos = lbl_1_data_24C[col + row * 5];
+            HuVecF pos;
 
+            col = i % 3 + 1;
+            row = i / 3;
+            pos = lbl_1_data_24C[col + row * 5];
             pos.z = -100.0f;
             work->lightMdlId[i] = Hu3DModelCreateData(lbl_1_data_498[i]);
             Hu3DModelLayerSet(work->lightMdlId[i], 4);
@@ -1036,7 +1042,7 @@ void fn_1_557C(OMOBJ *obj)
     work->num = 0;
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 2; j++) {
-            if (map[i][j] == '!') {
+            if ((s8)map[i][j] == '!') {
                 work->num++;
             }
         }
@@ -1046,7 +1052,7 @@ void fn_1_557C(OMOBJ *obj)
     no = 0;
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 2; j++) {
-            if (map[i][j] == '!') {
+            if ((s8)map[i][j] == '!') {
                 HuVecF edge0 = { 0.0f, 200.0f, 0.0f };
                 HuVecF edge1 = { 0.0f, 0.0f, 200.0f };
                 HuVecF pos = (&lbl_1_data_378[i].left)[j];
@@ -1083,7 +1089,7 @@ void fn_1_557C(OMOBJ *obj)
     memset(lbl_1_bss_138, 0, sizeof(lbl_1_bss_138));
     for (i = 0; i < M645_LADDER_ROW; i++) {
         for (j = 0; j < 2; j++) {
-            if (lbl_1_data_574[lbl_1_bss_150][i][j] == '!') {
+            if ((s8)lbl_1_data_574[lbl_1_bss_150][i][j] == '!') {
                 fn_1_299C(i, j + 1);
                 break;
             }
@@ -1223,8 +1229,8 @@ void fn_1_649C(OMOBJ *obj)
     M645_MIRROR *work = obj->data;
     s16 charNo = work->player->charNo;
     s16 side = work->player->side;
-    HSF_DATA *hsf;
     HSF_OBJECT *object;
+    HSF_DATA *hsf;
 
     work->mdlId = Hu3DModelLink(work->player->obj->mdlId[0]);
     hsf = Hu3DData[work->mdlId].hsf;
@@ -1488,8 +1494,9 @@ s32 fn_1_78F4(M645_PLAYER *player, HuVecF *stick, s32 panelF)
     s32 i;
     float len = fn_1_2C8(stick);
     float speed = 8.0f * stick->x;
+    s16 motNo = len >= 0.8f ? 2 : (len > 0.0f ? 1 : 0);
 
-    fn_1_7160(player, len >= 0.8f ? 2 : (len > 0.0f ? 1 : 0), 8.0f, HU3D_MOTATTR_LOOP, 1);
+    fn_1_7160(player, motNo, 8.0f, HU3D_MOTATTR_LOOP, 1);
     if (len > 0.0f) {
         player->rotY = fn_1_72FC(player->rotY, atan2f(stick->x, stick->z), 10.0f);
     }
@@ -1604,8 +1611,10 @@ void fn_1_8738(OMOBJ *obj)
     M645_PLAYER *player = obj->data;
     s32 i;
     HU3D_MODELID mdlId;
-    HU3D_PARTICLE *particleP;
+    HU3D_PARTICLE_DATA *markData;
     HU3D_PARTICLE_DATA *data;
+    HU3D_PARTICLE *markP;
+    HU3D_PARTICLE *particleP;
     s32 toolNo[4] = { 0, 1, 0, 1 };
 
     player->charNo = GwPlayerConf[player->no].charNo;
@@ -1660,10 +1669,10 @@ void fn_1_8738(OMOBJ *obj)
     Hu3DModelAttrSet(player->markMdlId, HU3D_ATTR_ZCMP_OFF);
     Hu3DParticleBlendModeSet(player->markMdlId, 0);
     {
-        HU3D_PARTICLE *markP = Hu3DData[player->markMdlId].hookData;
-        HU3D_PARTICLE_DATA *markData = markP->data;
         s32 j;
 
+        markP = Hu3DData[player->markMdlId].hookData;
+        markData = markP->data;
         for (j = 0; j < markP->maxCnt; j++, markData++) {
             markData->scale = 0.0f;
             markData->time = -1;
