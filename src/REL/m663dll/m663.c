@@ -155,8 +155,8 @@ void fn_1_404(OMOBJ *obj)
 void fn_1_408(void)
 {
     s16 order[2] = { -1, -1 };
-    HuVecF pos[2] = { { -700.0f, 0.0f, 550.0f }, { 700.0f, 0.0f, 550.0f } };
-    HuVecF rot[2] = { { 0.0f, 135.0f, 0.0f }, { 0.0f, -135.0f, 0.0f } };
+    HuVecF pos[2] = { { -150.0f, 10.0f, -100.0f }, { 150.0f, 10.0f, -100.0f } };
+    HuVecF rot[2] = { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } };
     s16 i;
     s16 grpNo;
 
@@ -177,31 +177,20 @@ void fn_1_408(void)
         lbl_1_bss_4F0[i].pos = pos[i];
         lbl_1_bss_4F0[i].rot = rot[i];
         lbl_1_bss_4F0[i].unk1C = -1;
-        lbl_1_bss_750[i].mdlId = CharModelCreate(lbl_1_bss_4F0[i].charNo, 1);
-        Hu3DModelAttrSet(lbl_1_bss_750[i].mdlId, HU3D_ATTR_DISPOFF);
-        Hu3DModelAttrReset(lbl_1_bss_750[i].mdlId, HU3D_ATTR_DISPOFF);
-        Hu3DModelShadowSet(lbl_1_bss_750[i].mdlId);
-        CharModelVoiceFlagSet(lbl_1_bss_4F0[i].charNo, 1);
-        CharModelStepSet(lbl_1_bss_4F0[i].charNo, 0);
     }
-    CharEffectLayerSet(1);
 }
 
 void fn_1_EF0(void)
 {
-    u32 motFile[6] = { DATANUM(DATA_mariomot, 0x00), DATANUM(DATA_mariomot, 0x02), DATANUM(DATA_mariomot, 0x03), DATANUM(DATA_mariomot, 0x04),
-        DATANUM(DATA_mariomot, 0x06), DATANUM(DATA_mariomot, 0x28) };
+    u32 motFile[8] = { DATANUM(DATA_mariomot, 0x00), DATANUM(DATA_mariomot, 0x02), DATANUM(DATA_mariomot, 0x06), DATANUM(DATA_mariomot, 0x07),
+        DATANUM(DATA_mariomot, 0x24), DATANUM(DATA_mariomot, 0x25), DATANUM(DATA_mariomot, 0x20), DATANUM(DATA_mariomot, 0x36) };
     s16 i;
     s16 j;
 
     for (i = 0; i < 2; i++) {
-        for (j = 0; j < 6; j++) {
+        for (j = 0; j < 8; j++) {
             lbl_1_bss_688[i].motId[j] = CharMotionCreate(lbl_1_bss_4F0[i].charNo, motFile[j]);
         }
-        Hu3DMotionSet(lbl_1_bss_750[i].mdlId, lbl_1_bss_688[i].motId[0]);
-        lbl_1_bss_688[i].no = 0;
-        lbl_1_bss_688[i].speed = 1.0f;
-        lbl_1_bss_688[i].attr = HU3D_MOTATTR_LOOP;
     }
 }
 
@@ -296,7 +285,7 @@ void fn_1_FE8(void)
                 break;
             case 2:
                 lbl_1_bss_688[i].shiftTime = Hu3DMotionShiftTimeGet(lbl_1_bss_750[i].mdlId);
-                if (!(lbl_1_bss_688[i].shiftAttr & HU3D_MOTATTR_LOOP) && lbl_1_bss_688[i].shiftTime >= lbl_1_bss_688[i].shiftEnd - 1.0f) {
+                if (lbl_1_bss_688[i].shiftTime >= lbl_1_bss_688[i].shiftEnd - 1.0f) {
                     lbl_1_bss_688[i].shiftMode = 3;
                 }
                 break;
@@ -325,8 +314,8 @@ void fn_1_FE8(void)
 void fn_1_17E0(s16 no)
 {
     M663_CAMERAINIT camInit[4] = {
-        { { 0.0f, 1573.0f, -446.0f }, { -15.2f, 0.0f, 0.0f }, 3317.7f, 1.33f, 0.0f, 0.0f, 640.0f, 480.0f, 17.55f },
-        { { 0.0f, 293.0f, -326.0f }, { -15.2f, 0.0f, 0.0f }, 3409.7f, 1.33f, 0.0f, 0.0f, 640.0f, 480.0f, 17.5f },
+        { { 0.0f, 260.0f, 25.0f }, { -37.7f, 0.0f, 0.0f }, 3026.3f, 1.33f, 0.0f, 0.0f, 640.0f, 480.0f, 25.5f },
+        { { 0.0f, 208.0f, 75.0f }, { -21.0f, 0.0f, 0.0f }, 1415.0f, 1.33f, 0.0f, 0.0f, 640.0f, 480.0f, 45.0f },
         { { 0.0f, 208.0f, 75.0f }, { -21.0f, 0.0f, 0.0f }, 1415.0f, 1.33f, 0.0f, 0.0f, 640.0f, 480.0f, 45.0f },
         { { 0.0f, 208.0f, 75.0f }, { -21.0f, 0.0f, 0.0f }, 1415.0f, 1.33f, 0.0f, 0.0f, 640.0f, 480.0f, 45.0f },
     };
@@ -349,7 +338,7 @@ void fn_1_17E0(s16 no)
     Hu3DCameraCreate(camBit[no]);
     Hu3DCameraViewportSet(camBit[no], lbl_1_bss_1428.cam[no].vpX, lbl_1_bss_1428.cam[no].vpY, lbl_1_bss_1428.cam[no].vpW, lbl_1_bss_1428.cam[no].vpH, 0.0f,
         1.0f);
-    Hu3DCameraPerspectiveSet(camBit[no], lbl_1_bss_1428.cam[no].fov, 20.0f, 40000.0f, lbl_1_bss_1428.cam[no].aspect);
+    Hu3DCameraPerspectiveSet(camBit[no], lbl_1_bss_1428.cam[no].fov, 20.0f, 30000.0f, lbl_1_bss_1428.cam[no].aspect);
     Center.x = camInit[no].center.x;
     Center.y = camInit[no].center.y;
     Center.z = camInit[no].center.z;
@@ -412,7 +401,7 @@ void fn_1_2104(void)
     lbl_1_bss_139C.target.x = 0.0f;
     lbl_1_bss_139C.target.y = -100.0f;
     lbl_1_bss_139C.target.z = 0.0f;
-    lbl_1_bss_139C.tpLvl = 0.2f;
+    lbl_1_bss_139C.tpLvl = 0.4f;
     lbl_1_bss_139C.dist = 21000.0f;
     fn_1_2214();
 }
@@ -433,6 +422,23 @@ void fn_1_2214(void)
 
 void fn_1_2538(void)
 {
+    s16 i;
+
+    lbl_1_bss_1378.id = Hu3DProjectionCreate(HuSprAnimRead(HuDataSelHeapReadNum(DATANUM(DATA_m663, 0x23), HU_MEMNUM_OVL, HEAP_MODEL)), 1.0f, 20.0f, 30000.0f);
+    lbl_1_bss_1378.target.x = 0.0f;
+    lbl_1_bss_1378.target.y = 50.0f;
+    lbl_1_bss_1378.target.z = 0.0f;
+    lbl_1_bss_1378.rot.x = 0.0f;
+    lbl_1_bss_1378.rot.y = 0.0f;
+    lbl_1_bss_1378.rot.z = 0.0f;
+    lbl_1_bss_1378.dist = 5000.0f;
+    lbl_1_bss_1378.tpLvl = 1.0f;
+    for (i = 0; i < M663_MODEL_MAX; i++) {
+        if (i != 2 && (i < 26 || i > 78) && i != 80 && i != 81 && i != 82 && i != 83) {
+            Hu3DModelProjectionSet(lbl_1_bss_750[i].mdlId, lbl_1_bss_1378.id);
+        }
+    }
+    fn_1_2700();
 }
 
 void fn_1_2700(void)
@@ -613,12 +619,6 @@ void fn_1_3D8C(s16 padNo, s16 no)
             if (HuPadStkY[padNo] < -10) {
                 lbl_1_bss_4F0[no].pos.z += step;
             }
-            if (HuPadSubStkY[padNo] < 10) {
-                lbl_1_bss_4F0[no].pos.y -= step;
-            }
-            if (HuPadSubStkY[padNo] > -10) {
-                lbl_1_bss_4F0[no].pos.y += step;
-            }
         } else if (HuPadBtnDown[padNo] & PAD_BUTTON_X) {
             if (HuPadStkX[padNo] > 10) {
                 lbl_1_bss_4F0[no].pos.x += step;
@@ -631,12 +631,6 @@ void fn_1_3D8C(s16 padNo, s16 no)
             }
             if (HuPadStkY[padNo] < -10) {
                 lbl_1_bss_4F0[no].pos.z += step;
-            }
-            if (HuPadSubStkY[padNo] < 10) {
-                lbl_1_bss_4F0[no].pos.y -= step;
-            }
-            if (HuPadSubStkY[padNo] > -10) {
-                lbl_1_bss_4F0[no].pos.y += step;
             }
         }
         if (HuPadBtnDown[padNo] & PAD_BUTTON_A) {
@@ -745,19 +739,19 @@ float fn_1_46A8(float max)
 
 void fn_1_4720(void)
 {
-    u32 file[1] = { DATANUM(DATA_m663, 0x25) };
-    s16 num[1] = { 100 };
-    s16 layer[1] = { 0 };
-    s16 cam[1] = { HU3D_CAM0 };
-    s16 blend[1] = { 1 };
-    HU3D_PARTICLE_HOOK hook[1] = { fn_1_5294 };
+    u32 file[2] = { DATANUM(DATA_m663, 0x21), DATANUM(DATA_m663, 0x22) };
+    s16 num[2] = { 500, 2 };
+    s16 layer[2] = { 6, 7 };
+    s16 cam[2] = { HU3D_CAM0, HU3D_CAM0 };
+    s16 blend[2] = { 0, 0 };
+    HU3D_PARTICLE_HOOK hook[2] = { fn_1_5294, fn_1_54C8 };
     s16 i;
     HU3D_PARTICLE *particle;
     HU3D_PARTICLE_DATA *data;
     s16 j;
     ANIMDATA *anim;
 
-    for (i = 0; i < 1; i++) {
+    for (i = 0; i < 2; i++) {
         lbl_1_bss_1368.num[i] = num[i];
         anim = HuSprAnimRead(HuDataSelHeapReadNum(file[i], HU_MEMNUM_OVL, HEAP_MODEL));
         lbl_1_bss_1368.work[i] = HuMemDirectMallocNum(HEAP_HEAP, num[i] * sizeof(M663_PARTWORK), HU_MEMNUM_OVL);
@@ -777,39 +771,66 @@ void fn_1_4720(void)
     }
 }
 
-void fn_1_49F8(HuVecF *pos)
+void fn_1_49F8(HuVecF *pos, float angle)
 {
     M663_PARTWORK work;
     HuVecF vel;
     HuVecF p;
+    float ang[4];
     float scale;
+    float ofs;
+    float speed;
+    s16 time;
+    s16 i;
 
+    time = 1000;
     work.unk00 = 0;
     work.color.r = 255;
     work.color.g = 255;
     work.color.b = 255;
-    work.color.a = 255;
-    work.colorEnd.r = 0;
-    work.colorEnd.g = 0;
-    work.colorEnd.b = 0;
+    work.color.a = 12;
+    work.colorEnd.r = 255;
+    work.colorEnd.g = 255;
+    work.colorEnd.b = 255;
     work.colorEnd.a = 0;
     work.rotSpeed = 0.0f;
-    work.alphaSpeed = 0.01f;
-    work.colorSpeed = 0.01f;
+    work.alphaSpeed = -1.0f;
+    work.colorSpeed = 0.0f;
     work.gravity = 0.0f;
-    p.x = pos->x;
-    p.y = pos->y;
-    p.z = pos->z;
-    scale = 30.0f;
-    work.scaleSpeed = -0.1f;
-    work.scaleMul = 1.2f;
-    work.velMul.x = 1.05f;
-    work.velMul.y = 0.95f;
-    work.velMul.z = 1.0f;
-    vel.x = 0.4f * (fn_1_46A8(3.0f) - 1.0f);
-    vel.y = 3.0f + fn_1_46A8(4.0f);
-    vel.z = 0.0f;
-    fn_1_5094(0, -1, p, vel, scale, 20, &work);
+    scale = 30.0f + fn_1_46A8(10.0f);
+    work.scaleSpeed = 1.0f + (fn_1_46A8(20.0f) / 10.0f);
+    work.scaleMul = 1.0f;
+    ofs = fn_1_46A8(45.0f);
+    ang[0] = angle + ofs;
+    ang[1] = angle - ofs;
+    ofs = 60.0f + fn_1_46A8(60.0f);
+    ang[2] = angle + ofs;
+    ang[3] = angle - ofs;
+    for (i = 0; i < 2; i++) {
+        p.x = pos->x + (60.0 * sin((M_PI * ang[i]) / 180.0));
+        p.y = pos->y;
+        p.z = pos->z + (60.0 * cos((M_PI * ang[i]) / 180.0));
+        speed = fn_1_46A8(30.0f) / 10.0f;
+        vel.x = speed * sin((M_PI * ang[i + 2]) / 180.0);
+        vel.y = 0.0f;
+        vel.z = speed * cos((M_PI * ang[i + 2]) / 180.0);
+        work.velMul.x = 0.98f;
+        work.velMul.y = 1.0f;
+        work.velMul.z = 0.98f;
+        fn_1_5094(0, -1, p, vel, scale, time, &work);
+    }
+}
+
+void fn_1_4FA8(void)
+{
+    HuVecF vel = { 0.0f, 0.0f, 0.0f };
+    HuVecF pos = { 0.0f, 0.0f, 0.0f };
+    M663_PARTWORK work;
+    s16 i;
+
+    for (i = 0; i < 2; i++) {
+        fn_1_5094(1, i, pos, vel, 0.0f, 1, &work);
+    }
 }
 
 s16 fn_1_5094(s16 no, s16 parManId, HuVecF pos, HuVecF vel, float scale, s16 time, M663_PARTWORK *work)
@@ -859,39 +880,18 @@ void fn_1_5294(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx)
             data->vel.y *= work[i].velMul.y;
             data->vel.z *= work[i].velMul.z;
             PSVECAdd(&data->vel, &data->pos, &data->pos);
-            data->vel.y += work[i].gravity;
-            data->zRot += work[i].rotSpeed;
-            color = data->color.r + work[i].colorSpeed * (work[i].colorEnd.r - work[i].color.r);
-            if (color < 0) {
-                color = 0;
-            } else if (color > 255) {
-                color = 255;
-            }
-            data->color.r = color;
-            color = data->color.g + work[i].colorSpeed * (work[i].colorEnd.g - work[i].color.g);
-            if (color < 0) {
-                color = 0;
-            } else if (color > 255) {
-                color = 255;
-            }
-            data->color.g = color;
-            color = data->color.b + work[i].colorSpeed * (work[i].colorEnd.b - work[i].color.b);
-            if (color < 0) {
-                color = 0;
-            } else if (color > 255) {
-                color = 255;
-            }
-            data->color.b = color;
-            color = data->color.a + work[i].alphaSpeed;
-            if (color < 0) {
-                color = 0;
-            } else if (color > 255) {
-                color = 255;
-            }
-            data->color.a = color;
-            if (color <= 0) {
-                data->time = 0;
-                data->scale = 0.0f;
+            if ((data->time % 3) == 0) {
+                color = data->color.a + work[i].alphaSpeed;
+                if (color < 0) {
+                    color = 0;
+                } else if (color > 255) {
+                    color = 255;
+                }
+                data->color.a = color;
+                if (color <= 0) {
+                    data->time = 0;
+                    data->scale = 0.0f;
+                }
             }
             work[i].scaleSpeed *= work[i].scaleMul;
             data->scale += work[i].scaleSpeed;
@@ -903,6 +903,78 @@ void fn_1_5294(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx)
         } else {
             data->scale = 0.0f;
             data->time = -1;
+        }
+    }
+}
+
+void fn_1_54C8(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx)
+{
+    HU3D_PARTICLE_DATA *data;
+    M663_PARTWORK *work;
+    s16 i;
+    M663_PLAYER *player;
+
+    work = particle->work;
+    data = particle->data;
+    if (lbl_1_bss_424.unk78 != 0) {
+        return;
+    }
+    for (i = 0; i < particle->maxCnt; i++, data++) {
+        player = &lbl_1_bss_4F0[data->parManId];
+        if (player->unk68 != 0 && player->unk20 == 0 && lbl_1_bss_424.unk12 == 0 && lbl_1_bss_4F0[i ^ 1].unk6C == 0) {
+            if (data->color.a + 16 >= 255) {
+                data->color.a = 255;
+            } else {
+                data->color.a += 16;
+            }
+            if (data->time == 1) {
+                data->time = 2;
+            }
+        } else {
+            data->time = 1;
+            if (data->color.a - 48 <= 0) {
+                data->color.a = 0;
+            } else {
+                data->color.a -= 48;
+            }
+        }
+        data->pos = player->pos;
+        data->pos.y = 250.0f;
+        data->scale += work[i].scaleSpeed;
+        if (data->scale <= 70.0f) {
+            data->scale = 70.0f;
+            work[i].scaleSpeed = 3.0f;
+        }
+        if (data->scale >= 100.0f) {
+            data->scale = 100.0f;
+            work[i].scaleSpeed = -3.0f;
+        }
+        data->color.r = data->color.g = data->color.b = 255;
+    }
+}
+
+void fn_1_56E8(HU3D_MODEL *model, Mtx *mtx)
+{
+    char objName[6][0x20] = { "kiri1", "kiri2", "kiri3", "kiri4", "kiri5", "kiri6" };
+    s16 i;
+    s16 j;
+    HU3D_MODEL *modelP;
+    M663_MODEL *mdl;
+    Mtx trans;
+    Mtx rot;
+
+    Hu3DModelObjDrawInit();
+    for (i = 80, j = 0; i <= 85; i++, j++) {
+        mdl = &lbl_1_bss_750[i];
+        modelP = &Hu3DData[mdl->mdlId];
+        if (lbl_1_bss_0[j].unk02 < 2) {
+            mtxRot(rot, modelP->rot.x, modelP->rot.y, modelP->rot.z);
+            PSMTXTrans(trans, modelP->pos.x, modelP->pos.y, modelP->pos.z);
+            PSMTXConcat(trans, rot, trans);
+            mtxScaleCat(trans, mdl->scale, mdl->scale, mdl->scale);
+            PSMTXConcat(trans, rot, trans);
+            PSMTXConcat(*mtx, trans, trans);
+            Hu3DModelObjDraw(mdl->mdlId, objName[j], trans);
         }
     }
 }
@@ -957,6 +1029,11 @@ void fn_1_584C(M663_PLAYER *player, s16 type)
     if (type != 5 && type != 6) {
         CharModelVoiceVolSet(player->charNo, vol);
     }
+    if (player->unk30 == 1) {
+        s32 seTbl[14] = { 0x243, 0x22B, 0x2BB, 0x31B, 0x2EB, 0x1E3, 0x303, 0x1FB, 0x2D3, 0x28B, 0x213, 0x2A3, 0x273, 0x25B };
+        HuAudFXPlayVolPan(seTbl[player->charNo], vol, pan);
+        player->unk30 = -1;
+    }
 }
 
 void fn_1_5D14(void)
@@ -965,16 +1042,16 @@ void fn_1_5D14(void)
 
     lbl_1_bss_424.bgmNo = -1;
     lbl_1_bss_424.jingleNo = -1;
-    lbl_1_bss_424.bgmId = 85;
+    lbl_1_bss_424.bgmId = 0x55;
     lbl_1_bss_424.jingleId = -1;
     lbl_1_bss_424.sound[0].min = 48;
     lbl_1_bss_424.sound[0].max = 80;
-    lbl_1_bss_424.sound[0].posMin = -500.0f;
-    lbl_1_bss_424.sound[0].posMax = 500.0f;
-    lbl_1_bss_424.sound[1].min = 32;
-    lbl_1_bss_424.sound[1].max = 96;
-    lbl_1_bss_424.sound[1].posMin = -800.0f;
-    lbl_1_bss_424.sound[1].posMax = 300.0f;
+    lbl_1_bss_424.sound[0].posMin = -550.0f;
+    lbl_1_bss_424.sound[0].posMax = 550.0f;
+    lbl_1_bss_424.sound[1].min = 80;
+    lbl_1_bss_424.sound[1].max = 110;
+    lbl_1_bss_424.sound[1].posMin = -550.0f;
+    lbl_1_bss_424.sound[1].posMax = 550.0f;
     for (i = 0; i < 4; i++) {
         lbl_1_bss_424.seF[i] = -1;
         lbl_1_bss_424.seNo[i] = -1;
@@ -1021,7 +1098,7 @@ void fn_1_5FB8(s16 bgmF)
     HuAudSStreamStop(no);
 }
 
-s16 lbl_1_data_F6[4] = { 0x846, 0x847, 0x848, 0x849 };
+s16 lbl_1_data_F6[4] = { 0x84A, 0x84B, 0x84C, 0x84D };
 
 void fn_1_6018(s16 no, s16 type, HuVecF *pos)
 {
@@ -1031,7 +1108,7 @@ void fn_1_6018(s16 no, s16 type, HuVecF *pos)
     s16 pan;
     s16 vol;
 
-    if (type <= 7) {
+    if ((no != 0 || lbl_1_bss_424.seF[no] == -1) && type <= 7) {
         if (type == 0 || type == 1 || type == 6) {
             if (lbl_1_bss_424.sound[0].posMax >= pos->x && lbl_1_bss_424.sound[0].posMin <= pos->x) {
                 panRate = (lbl_1_bss_424.sound[0].max - lbl_1_bss_424.sound[0].min) / (lbl_1_bss_424.sound[0].posMax - lbl_1_bss_424.sound[0].posMin);

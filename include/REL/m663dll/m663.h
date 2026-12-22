@@ -361,7 +361,7 @@ s16 fn_1_44F8(s16 mdlId, s16 lightId);
 s16 fn_1_4610(s16 mdlId, s16 lightId);
 float fn_1_46A8(float max);
 void fn_1_4720(void);
-void fn_1_49F8(HuVecF *pos);
+void fn_1_49F8(HuVecF *pos, float angle);
 void fn_1_4FA8(void);
 s16 fn_1_5094(s16 no, s16 parManId, HuVecF pos, HuVecF vel, float scale, s16 time, M663_PARTWORK *work);
 void fn_1_5294(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx);
