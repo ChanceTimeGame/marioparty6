@@ -6,13 +6,13 @@
 namespace m681 {
 
 struct MotionList {
-    const unsigned int *no;
+    const int *no;
     int num;
 };
 
-static const unsigned int s_modelNo[2] = { 0x8C0010, 0x8C0013 };
-static const unsigned int s_motionNo0[2] = { 0x8C0011, 0x8C0012 };
-static const unsigned int s_motionNo1[2] = { 0x8C0014, 0x8C0015 };
+static const int s_modelNo[2] = { 0x8C0010, 0x8C0013 };
+static const int s_motionNo0[2] = { 0x8C0011, 0x8C0012 };
+static const int s_motionNo1[2] = { 0x8C0014, 0x8C0015 };
 static const MotionList s_motion[2] = { { s_motionNo0, 2 }, { s_motionNo1, 2 } };
 
 CKuribo::CKuribo(const Vec *pos, int no)

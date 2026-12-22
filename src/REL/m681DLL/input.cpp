@@ -56,9 +56,9 @@ CInputPad::~CInputPad() {}
 void CInputPad::get(CPlayer *player)
 {
     static u32 s_prev;
-    int button = player->m_info.getButton() & (PAD_BUTTON_LEFT | PAD_BUTTON_DOWN | PAD_BUTTON_UP);
-    int stick = player->m_info.getStick();
-    int subStick = player->m_info.getSubStick();
+    int button = player->getButton() & (PAD_BUTTON_LEFT | PAD_BUTTON_DOWN | PAD_BUTTON_UP);
+    int stick = player->getStick();
+    int subStick = player->getSubStick();
 
     s_prev = player->m_pose.left;
     int dir = GetDir(button, PAD_BUTTON_LEFT | PAD_BUTTON_DOWN | PAD_BUTTON_UP, player->m_pose.left);
@@ -94,7 +94,7 @@ void CInputCom::get(CPlayer *player)
 {
     if (m_round >= m_missRound && m_random <= 40) {
         player->m_pose = CReferee::getInstance()->m_wrongPose;
-    } else if (player->m_poseFrame >= SecToFrame(player->m_poseTime)) {
+    } else if (player->m_frame >= SecToFrame(player->m_comWait)) {
         player->m_pose = CReferee::getInstance()->m_pose;
     }
 }

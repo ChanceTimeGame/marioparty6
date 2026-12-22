@@ -17,6 +17,8 @@ enum {
 struct CPose {
     int left;  /* 0x0 the control stick or the + Control Pad */
     int right; /* 0x4 the C Stick */
+
+    bool operator!=(const CPose &pose) const { return left != pose.left || right != pose.right; }
 };
 
 /* the events of channel 0, which every object hears */

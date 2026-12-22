@@ -16,7 +16,7 @@ public:
     virtual void on_event(const CEvent *event);
 
 private:
-    const unsigned int *m_motionNo; /* 0x28 the idle motion and the cheer */
+    const int *m_motionNo; /* 0x28 the idle motion and the cheer */
     bool m_idleF;                   /* 0x2C back to the idle motion once this one has ended */
 };
 

@@ -5,8 +5,12 @@
 #include "REL/m681DLL/game.h"
 #include <vector>
 
-/* minigame.h defines SecToFrame too: a file that needs both includes minigame.h first */
-#ifndef M648DLL_MINIGAME_H
+/* minigame.h defines SecToFrame too: a file that needs both includes minigame.h first, or defines
+ * M681DLL_MINIGAME_LATER and includes it after this one (the order of their statics) */
+#ifdef M681DLL_MINIGAME_LATER
+template <class T>
+T SecToFrame(T sec);
+#elif !defined(M648DLL_MINIGAME_H)
 template <class T>
 T SecToFrame(T sec)
 {
@@ -18,6 +22,13 @@ template <class T>
 T MinToFrame(T min)
 {
     return SecToFrame(60 * min);
+}
+
+/* a speed given in seconds, for one frame; frames in seconds */
+template <class T>
+T PerSec(T a)
+{
+    return 1.0 / 60.0 * a;
 }
 
 /* a speed or an acceleration given in seconds, for one frame */
