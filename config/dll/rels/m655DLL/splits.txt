@@ -17,13 +17,14 @@ REL/m655DLL/com.cpp:
 	.text       start:0x00002148 end:0x00002484
 	.rodata     start:0x00000118 end:0x00000128
 	.data       start:0x00000060 end:0x000000A0
+	.bss        start:0x00000020 end:0x00000028
 
 REL/m655DLL/gamemaster.cpp:
 	.text       start:0x00002484 end:0x00002CB8
 	.ctors      start:0x00000004 end:0x00000008
 	.rodata     start:0x00000128 end:0x00000158
 	.data       start:0x000000A0 end:0x000000E0
-	.bss        start:0x00000020 end:0x00000050
+	.bss        start:0x00000028 end:0x00000050
 
 REL/m655DLL/goal.cpp:
 	.text       start:0x00002CB8 end:0x000039C4

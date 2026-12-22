@@ -15,6 +15,26 @@ void GXSetVtxAttrFmtv(GXVtxFmt vtxfmt, GXVtxAttrFmtList *list);
 
 namespace m655 {
 
+static inline Vec &LerpVec(Vec &v, const Vec &a, const Vec &b, double t)
+{
+    v.x = Lerp(a.x, b.x, t);
+    v.y = Lerp(a.y, b.y, t);
+    v.z = Lerp(a.z, b.z, t);
+    return v;
+}
+
+static inline Vec &Add(Vec &v, const Vec &a)
+{
+    PSVECAdd(&a, &v, &v);
+    return v;
+}
+
+/* the bytes of a texture buffer */
+static inline void *GetData(std::vector<s8> &v)
+{
+    return v.begin();
+}
+
 static Vec s_vel;    /* of the particles, against the camera's */
 static bool s_copyF; /* the frame is not copied yet */
 
@@ -90,12 +110,6 @@ void CHaze::updateCamera()
     }
 }
 
-static inline Vec &Add(Vec &v, const Vec &a)
-{
-    PSVECAdd(&a, &v, &v);
-    return v;
-}
-
 void CHaze::addParticle()
 {
     float range = 1200.0f;
@@ -166,7 +180,7 @@ void CHaze::drawFrame()
     GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_FALSE, GX_TEVPREV);
     GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_A0);
     GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_FALSE, GX_TEVPREV);
-    float t = tan(DEG_TO_RAD(m_fov / 2));
+    float t = tan(M_PI * (m_fov / 2) / 180.0);
     float w = 1.2f * t;
     float h = t;
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
