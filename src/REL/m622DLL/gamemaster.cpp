@@ -1,3 +1,6 @@
+/* this file alone uses math.h itself (its sqrtf constants open .rodata); see game.h */
+#define M622DLL_MATH_H
+#include <math.h>
 #include "REL/m622DLL/gamemaster.h"
 #include "REL/m622DLL/camera_obj.h"
 #include "REL/m622DLL/stage.h"
@@ -69,13 +72,7 @@ void CGameMaster::thread_exec(int param)
         sleepThread(0);
     }
     bool draw = CPlayer::ResultAll();
-    s16 jingle;
-    if (draw) {
-        jingle = 0x45;
-    } else {
-        jingle = 0x43;
-    }
-    HuAudJinglePlay(jingle);
+    HuAudJinglePlay(draw ? 0x45 : 0x43);
     int frame = 0;
     while (++frame < 240.0f) {
         sleepThread(0);

@@ -14,11 +14,36 @@ class CSingleton {
 public:
     static T *self;
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     static T *getInstance()
     {
         assert(self != 0);
         return self;
     }
+
+
+
+
+
+
 
     CSingleton()
     {

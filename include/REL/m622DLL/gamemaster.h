@@ -23,6 +23,8 @@ public:
 
     CTimer m_timer; /* 0x358 */
     bool m_day;     /* 0x35C */
+    int m_unk360;   /* 0x360 */
+    int m_unk364;   /* 0x364 */
 };
 
 } // namespace m622

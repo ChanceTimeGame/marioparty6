@@ -11,6 +11,7 @@ public:
     ~CModelHandle() { reset(-1); }
     HU3D_MODELID reset(HU3D_MODELID id);
     HU3D_MODELID id() const { return m_id; }
+    operator HU3D_MODELID() const { return m_id; }
 
     HU3D_MODELID m_id; /* 0x0 */
 };

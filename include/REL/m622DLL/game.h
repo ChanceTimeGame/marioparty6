@@ -5,6 +5,50 @@
 
 #include <stddef.h>
 
+/* math.h's sqrtf puts two static doubles (0.5 and 3.0) first in the .rodata of every C++ file that includes it.
+ * Only gamemaster.cpp has them in retail: it defines M622DLL_MATH_H before including this header. The other files
+ * see these declarations instead. */
+#ifndef M622DLL_MATH_H
+#define _MATH_H
+#define M_PI 3.141592653589793
+
+extern "C" {
+extern int __float_nan[];
+extern int __float_huge[];
+double acos(double x);
+double asin(double x);
+double atan(double x);
+double atan2(double y, double x);
+double cos(double x);
+double fmod(double x, double y);
+double pow(double x, double y);
+double sin(double x);
+double tan(double x);
+}
+
+#define INFINITY (*(float *)__float_huge)
+#define NAN (*(float *)__float_nan)
+
+extern inline double fabs(double x) { return __fabs(x); }
+
+extern inline double sqrt(double x)
+{
+    if (x > 0.0) {
+        double guess = __frsqrte(x);
+        guess = .5 * guess * (3.0 - guess * guess * x);
+        guess = .5 * guess * (3.0 - guess * guess * x);
+        guess = .5 * guess * (3.0 - guess * guess * x);
+        guess = .5 * guess * (3.0 - guess * guess * x);
+        return x * guess;
+    } else if (x == 0) {
+        return 0;
+    } else if (x) {
+        return NAN;
+    }
+    return INFINITY;
+}
+#endif
+
 extern "C" {
 #include "dolphin.h"
 #include "humath.h"

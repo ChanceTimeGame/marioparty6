@@ -607,14 +607,13 @@ void CBomb::start()
 
 void CBomb::procOpen()
 {
-    HU3D_MODELID id;
     switch (m_state) {
         case 0:
             if ((m_scale += 0.1f) > 1.0f) {
                 m_scale = 1.0f;
                 m_timer = 0;
                 Hu3DMotionSet(m_model.id(), s_bombOpenMotion);
-                id = m_sparkModel.id();
+                HU3D_MODELID id = m_sparkModel.id();
                 Hu3DModelAttrReset(id, HU3D_MOTATTR_PAUSE);
                 Hu3DModelAttrSet(id, HU3D_MOTATTR_LOOP);
                 Hu3DModelAttrReset(id, HU3D_ATTR_DISPOFF);
@@ -628,7 +627,7 @@ void CBomb::procOpen()
             if (s_speed > 0.0f) {
                 Hu3DModelAttrSet(m_sparkModel.id(), HU3D_ATTR_DISPOFF);
                 Hu3DModelAttrSet(m_model.id(), HU3D_ATTR_DISPOFF);
-                id = m_blastModel.id();
+                HU3D_MODELID id = m_blastModel.id();
                 Hu3DModelAttrReset(id, HU3D_MOTATTR_PAUSE);
                 Hu3DModelAttrReset(id, HU3D_MOTATTR_LOOP);
                 Hu3DModelAttrReset(id, HU3D_ATTR_DISPOFF);

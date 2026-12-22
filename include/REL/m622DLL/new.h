@@ -22,7 +22,7 @@ public:
     };
 
     void *split(Block *block, int size);
-    CFreeList(void *buf, int size);
+    static CFreeList *create(void *buf, int size);
     void free(void *p);
     void removeFree(Block *block);
     void init(void *buf, int size);

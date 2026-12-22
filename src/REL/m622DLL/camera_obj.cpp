@@ -115,21 +115,23 @@ void CCameraObj::killMotion()
     m_cameraModel = -1;
 }
 
+static inline int Clamp(int value, int lo, int hi)
+{
+    if (value < lo) {
+        return lo;
+    }
+    if (value > hi) {
+        return hi;
+    }
+    return value;
+}
+
 s16 CCameraObj::GetSePan(Vec *pos)
 {
     Vec screen;
     Hu3D3Dto2D(pos, 1, &screen);
     screen.x *= 0.055555556f;
-    int result;
-    int pan = 48.0f + screen.x;
-    if (pan < 0) {
-        result = 0;
-    } else if (pan > 127) {
-        result = 127;
-    } else {
-        result = pan;
-    }
-    return result;
+    return Clamp(48.0f + screen.x, 0, 127);
 }
 
 s16 CCameraObj::GetSeVol(Vec *pos)
@@ -140,15 +142,7 @@ s16 CCameraObj::GetSeVol(Vec *pos)
     double dist = sqrt(dir.z * dir.z + (dir.x * dir.x + dir.y * dir.y)) / 100.0;
     float weight = (dist - 14.0) / 11.0;
     s16 vol = 127.0f - 32.0f * weight;
-    int result;
-    if (vol < 96) {
-        result = 96;
-    } else if (vol > 127) {
-        result = 127;
-    } else {
-        result = vol;
-    }
-    return result;
+    return Clamp(vol, 96, 127);
 }
 
 void CCameraObj::PlaySe(Vec *pos, int seNo)

@@ -19,16 +19,13 @@ void CStage::on_update() {}
 
 void CStage::startMotion()
 {
-    HU3D_MODELID id = m_model.id();
-    Hu3DModelAttrReset(id, HU3D_MOTATTR_PAUSE);
-    HU3D_MODELID beltId = m_beltModel.id();
-    Hu3DMotionTimeSet(beltId, 0.0f);
+    Hu3DModelAttrReset(m_model, HU3D_MOTATTR_PAUSE);
+    Hu3DMotionTimeSet(m_beltModel, 0.0f);
 }
 
 void CStage::stopMotion()
 {
-    HU3D_MODELID id = m_model.id();
-    Hu3DModelAttrSet(id, HU3D_MOTATTR_PAUSE);
+    Hu3DModelAttrSet(m_model, HU3D_MOTATTR_PAUSE);
 }
 
 void CStage::on_new_mode(int mode)

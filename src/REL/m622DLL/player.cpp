@@ -7,6 +7,7 @@
 
 namespace m622 {
 
+static int s_unused; /* never read; it keeps the .bss layout */
 static bool s_coinSeF;
 static bool s_bagSeF;
 TLinkList<CPlayer> CPlayer::list;
@@ -26,8 +27,7 @@ void CPlayer::GetStartPos(Vec *pos, int no)
 void CPlayer::Close()
 {
     while (!list.isEmpty()) {
-        CPlayer *player = list.last();
-        delete player;
+        delete list.last();
     }
 }
 
@@ -208,7 +208,7 @@ void CPlayer::procTurn()
 
 bool CPlayer::isPush()
 {
-    u16 button = HuPadBtnDown[m_padNo];
+    int button = HuPadBtnDown[m_padNo];
     return (button & PAD_BUTTON_A) != 0;
 }
 
@@ -243,6 +243,7 @@ void CPlayer::procBomb()
             m_motionEnd = false;
             setMotion(4, true);
         }
+        return;
     } else {
         updateStunMotion();
         if (m_stunTimer > 162.0f) {
@@ -306,20 +307,34 @@ void CPlayer::procHitEnd()
     }
 }
 
+inline void CPlayer::startHit()
+{
+    setMotion(3, true);
+    m_chest = CChest::Find(m_playerNo);
+    m_timer = 0;
+    setProc(&CPlayer::procHit);
+}
+
+inline bool CPlayer::getInput()
+{
+    if (m_padNo < 0) {
+        return isPushCom();
+    } else {
+        return isPush();
+    }
+}
+
 void CPlayer::procPlay()
 {
     if (CGameObject::GetUpdateMode() != 2) {
         setMotion(0, false);
         return;
     }
-    bool push = (m_padNo < 0) ? isPushCom() : isPush();
+    bool push = getInput();
     if (push) {
-        setMotion(3, true);
-        m_chest = CChest::Find(m_playerNo);
-        m_timer = 0;
-        setProc(&CPlayer::procHit);
+        startHit();
     } else {
-        setMotion(0, false);
+        startIdle();
     }
 }
 
@@ -341,7 +356,7 @@ bool CPlayer::isPushCom()
         m_comWait = 0;
         return false;
     }
-    if ((CRandom::irandom() & 7) == 0) {
+    if (CRandom::irandom() & 7) {
         return false;
     }
     if (m_comWait != 0) {

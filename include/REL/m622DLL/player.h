@@ -50,6 +50,8 @@ public:
     void procHit();
     void procHitEnd();
     void procPlay();
+    bool getInput();  /* the computer or the pad */
+    void startHit();  /* jump at the chest */
     void initCom();
     bool isPushCom();
     void setProc(ProcFunc proc) { m_proc = proc; }
@@ -68,6 +70,7 @@ public:
     int m_comDif;                /* 0x3C */
     float m_rotY;                /* 0x40 */
     CModel m_model;              /* 0x44 */
+    int m_unk48;                 /* 0x48 */
     int m_comWait;               /* 0x4C the computer player has already decided about this chest */
     int m_vibrateBomb;           /* 0x50 */
     int m_vibratePunch;          /* 0x54 */

@@ -455,10 +455,12 @@ __vector_pod<T, Allocator>::reserve(size_type n)
 // overloads of copy/copy_backward/__fill_n instead, the inline temporaries and the register ranking
 // change (best tried: 238 insns, masked 12).  `xp` must itself be a `const S*` (a cast at its use
 // leaves insert masked-identical but with three registers rotated: old_end/xp/old_data).
+// `fill` is the type insert's two fill loops move elements as: a short goes through unsigned short (lhz, clrlwi).
 // Types without a specialization keep T (identity casts: every instance compiled by regress.sh is
 // unchanged).  double is not specialized: no evidence.
-template <class T> struct __vector_store { typedef T store; };
-template <> struct __vector_store<float> { typedef unsigned long store; };
+template <class T> struct __vector_store { typedef T store; typedef T fill; };
+template <> struct __vector_store<float> { typedef unsigned long store; typedef unsigned long fill; };
+template <> struct __vector_store<short> { typedef short store; typedef unsigned short fill; };
 
 #define _MSL_VECTOR_POD(type)                                                                         \
 template <class Allocator>                                                                            \
@@ -476,6 +478,7 @@ public:                                                                         
     typedef typename base::pointer         pointer;                                                   \
     typedef typename base::iterator        iterator;                                                  \
     typedef __vector_store<type>::store   S;                                                          \
+    typedef __vector_store<type>::fill    F;                                                          \
                                                                                                       \
     __vector_pod() {}                                                                                 \
                                                                                                       \
@@ -517,14 +520,17 @@ __vector_pod<type, Allocator>::insert(iterator position, size_type n, const valu
             __msl_error("vector::insert length error\n");                                             \
         if (size_ + n <= capacity())                                                                  \
         {                                                                                             \
-            iterator old_end = end();                                                                 \
+            const S* xp;                                                                              \
+            iterator old_end = end();\
             size_type n_move = static_cast<size_type>(old_end - position);                            \
-            const S* xp = (const S*)&x;                                                               \
+            xp = (const S*)&x;                                                                        \
             if ((const S*)old_end - (n_move - n) <= xp && xp < (const S*)old_end)                     \
                 xp += n;                                                                              \
             if (n_move)                                                                               \
                 copy_backward((S*)position, (S*)old_end, (S*)(old_end + n));                          \
-            __fill_n((S*)position, n, *xp);                                                           \
+            size_type i = n;                                                                          \
+            for (F* p = (F*)position; i > 0; ++p, --i)                                                \
+                *p = *(const F*)xp;                                                                   \
             size_ += n;                                                                               \
         }                                                                                             \
         else                                                                                          \
@@ -541,7 +547,9 @@ __vector_pod<type, Allocator>::insert(iterator position, size_type n, const valu
                     new_cap = ms;                                                                     \
             }                                                                                         \
             data_.first() = alloc().allocate(new_cap);                                                \
-            __fill_n((S*)(data_.first() + before), n, (const S&)x);                                   \
+            size_type i = n;                                                                          \
+            for (F* p = (F*)(data_.first() + before); i > 0; ++p, --i)                                \
+                *p = (const F&)x;                                                                     \
             if (old_data)                                                                             \
             {                                                                                         \
                 copy((S*)old_data, (S*)(old_data + before), (S*)data_.first());                       \
