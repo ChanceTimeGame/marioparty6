@@ -117,13 +117,13 @@ OMOBJ *fn_1_7998(s32 type, s32 index)
     return NULL;
 }
 
-void fn_1_7B58(OMOBJ *obj, s32 motNo)
+void fn_1_7A20(OMOBJ *obj, s32 motNo, s32 shapeF)
 {
     M675_WORK *work = obj->data;
     M675_OBJ *base = &work->obj;
-    M675_MOTDEF *mot;
-    s32 motId;
     s32 modelId;
+    s32 motId;
+    M675_MOTDEF *mot;
 
     if (base->motNo != motNo && motNo < 9) {
         motId = obj->mtnId[motNo];
@@ -135,14 +135,30 @@ void fn_1_7B58(OMOBJ *obj, s32 motNo)
             mot = &work->def->mot[motNo];
             modelId = obj->mdlId[0];
             if (base->motNo < 0 || mot->shift == 0.0) {
+                if (shapeF) {
+                    Hu3DMotionShapeSet(modelId, motId);
+                }
                 Hu3DMotionSet(modelId, motId);
                 Hu3DModelAttrSet(modelId, mot->attr);
             } else {
+                if (shapeF) {
+                    Hu3DMotionShapeSet(modelId, motId);
+                }
                 Hu3DMotionShiftSet(modelId, motId, 0.0f, 60.0f * mot->shift, mot->attr);
             }
             base->motNo = motNo;
         }
     }
+}
+
+void fn_1_7B58(OMOBJ *obj, s32 motNo)
+{
+    fn_1_7A20(obj, motNo, FALSE);
+}
+
+void fn_1_7C64(OMOBJ *obj, s32 motNo)
+{
+    fn_1_7A20(obj, motNo, TRUE);
 }
 
 BOOL fn_1_7D88(OMOBJ *obj)
@@ -195,8 +211,7 @@ void fn_1_8394(s32 frame, HuVecF *pos, HuVecF *rot)
         no -= work->unk1DC - 1;
     }
     if (no < 0) {
-        no = work->unk1DC + no;
-        no--;
+        no += work->unk1DC - 1;
     }
     if (no >= work->unk1DC) {
         no = work->unk1DC - 1;
@@ -212,6 +227,17 @@ void fn_1_8394(s32 frame, HuVecF *pos, HuVecF *rot)
     }
     if (rot != NULL) {
         *rot = path[no * 2 + 1];
+    }
+}
+
+void fn_1_8AC4(s32 value)
+{
+    OMOBJ *obj = fn_1_7998(0, 2);
+    M675_WORK *work;
+
+    if (obj != NULL) {
+        work = obj->data;
+        work->unk1DC = value;
     }
 }
 
@@ -1028,8 +1054,6 @@ s32 fn_1_C29C(M675_OBJ *base)
     float gravity = 1.0896277f;
     HuVecF rot;
     s32 frame;
-    OMOBJ *obj;
-    M675_WORK *work;
 
     switch (base->subMode) {
         case 0:
@@ -1048,11 +1072,7 @@ s32 fn_1_C29C(M675_OBJ *base)
             fn_1_8394(frame, &base->targetPos, &rot);
         case 2:
             if (base->vel.y < 0.0 && base->pos.y - base->targetPos.y < 120.0) {
-                obj = fn_1_7998(0, 2);
-                if (obj != NULL) {
-                    work = obj->data;
-                    work->unk1DC = 1;
-                }
+                fn_1_8AC4(1);
             }
             if (!fn_1_CDF4(base, gravity, 800.0f, 0, FALSE)) {
                 break;
