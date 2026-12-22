@@ -78,9 +78,7 @@ CStage::CStage() : m_model(0), m_groundModel(0), m_gateModel(0)
         model->setLayer(1);
         model->setPos(&m_cloudPos[i]);
         m_cloudAngle[i] = 0.0f;
-        m_cloudPos[i].x = s_cloudPos[i].x;
-        m_cloudPos[i].y = s_cloudPos[i].y;
-        m_cloudPos[i].z = s_cloudPos[i].z;
+        SetVec(&m_cloudPos[i], s_cloudPos[i]);
     }
     for (int i = 0; i < NUMBEROF_LAYER; i++) {
         int no = NUMBEROF_LAYER - 1 - i;
@@ -125,9 +123,7 @@ CStage::CStage() : m_model(0), m_groundModel(0), m_gateModel(0)
             SetVec(&gatePos, 0.0f, 20000.0f - 4000.0f * i, -1000.0f);
         }
         model->setPos(&gatePos);
-        m_gatePos[i].x = gatePos.x;
-        m_gatePos[i].y = gatePos.y;
-        m_gatePos[i].z = gatePos.z;
+        SetVec(&m_gatePos[i], gatePos);
     }
 }
 
@@ -137,10 +133,7 @@ CStage::~CStage()
     Hu3DGLightKill(m_light);
 }
 
-static inline float Abs(float x)
-{
-    return x < 0.0f ? -x : x;
-}
+#define ABS(x) ((x) < 0.0f ? -(x) : (x))
 
 /* the clouds drift sideways and wrap */
 void CStage::on_update()
@@ -158,7 +151,7 @@ void CStage::on_update()
                 pos->x = 600.0f;
             }
         }
-        if (Abs(pos->x) > 550.0f) {
+        if (ABS(pos->x) > 550.0f) {
             m_cloud[i]->setAttr(HU3D_ATTR_DISPOFF);
         } else {
             m_cloud[i]->resetAttr(HU3D_ATTR_DISPOFF);
@@ -182,14 +175,12 @@ static const float s_cloudHeight[CStage::NUMBEROF_CLOUD] = { 0.0f, 1500.0f, 2500
 void CStage::draw(Mtx *mtx)
 {
     CCameraObj *camera = CCameraObj::getInstance();
-    Vec cameraPos;
+    Vec cameraPos = camera->getPos(Hu3DCameraNo);
     Vec pos;
-    int i;
 
-    cameraPos = camera->getPos(Hu3DCameraNo);
     cameraPos.z = 0.0f;
     cameraPos.y -= 300.0f;
-    for (i = 0; i < NUMBEROF_LAYER; i++) {
+    for (int i = 0; i < NUMBEROF_LAYER; i++) {
         SetVec(&pos, cameraPos);
         pos.y *= s_layerRate[i];
         if (pos.y < 0.0f) {
@@ -203,7 +194,7 @@ void CStage::draw(Mtx *mtx)
             m_layerDisp[i] = true;
         }
     }
-    for (i = 0; i < NUMBEROF_CLOUD; i++) {
+    for (int i = 0; i < NUMBEROF_CLOUD; i++) {
         SetVec(&pos, cameraPos);
         pos.y *= 0.75f;
         pos.y += 2000.0 + 100.0 * (0.3f * sin(M_PI * m_cloudAngle[i] / 180.0));
@@ -212,7 +203,7 @@ void CStage::draw(Mtx *mtx)
         pos.z = -1000.0f - 100.0f * (10.0f * i);
         m_cloud[i]->setPos(&pos);
     }
-    for (i = 0; i < NUMBEROF_GATE; i++) {
+    for (int i = 0; i < NUMBEROF_GATE; i++) {
         CModel *model = m_gate[i].get();
         Vec dir;
         PSVECSubtract(&cameraPos, &m_gatePos[i], &dir);
