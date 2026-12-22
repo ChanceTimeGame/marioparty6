@@ -378,6 +378,8 @@ public:
 	template <class K> iterator find(const K& x);
 	void erase(iterator position);
 	pair<iterator, bool> insert_unique(const value_type& x);
+	// map::operator[]: the value at x, inserted with a default second when absent
+	template <class K> reference find_or_insert(const K& x);
 
 private:
 	Metrowerks::compressed_pair<size_type, allocator_type>        size_;		// +0
@@ -544,6 +546,37 @@ __tree<T, Compare, Allocator>::erase(iterator position)
 	value_alloc().destroy(&n->data_);
 	node_alloc().deallocate(n, 1);
 	--size_.first();
+}
+
+template <class T, class Compare, class Allocator>
+template <class K>
+typename __tree<T, Compare, Allocator>::reference
+__tree<T, Compare, Allocator>::find_or_insert(const K& x)
+{
+	node* j = 0;
+	node_base* y = end_node();
+	node* n = root();
+	bool left = true;
+	bool leftmost = true;
+	while (n != 0)
+	{
+		y = n;
+		if (comp()(x, n->data_))
+		{
+			n = (node*)n->left_;
+			left = true;
+		}
+		else
+		{
+			j = (node*)y;
+			n = (node*)n->right_;
+			left = false;
+			leftmost = false;
+		}
+	}
+	if (j == 0 || comp()(j->data_, x))
+		return ((node*)insert_node_at(y, left, leftmost, value_type(x, typename value_type::second_type())))->data_;
+	return j->data_;
 }
 
 // Erase by key: a function template of its own in retail (m648 14E30 is emitted ahead of the member templates).
