@@ -257,8 +257,10 @@ void CPlayer::updateModel()
     float size = Lerp(m_height, MeterToCm(8.4f), level);
     SetW(m_camPoint, Lerp(m_camPoint.getW(), size, 0.05));
     CShaft::getInstance()->setLevel(level);
-    m_shadowPoint.setPos(m_sphere.getPos());
-    m_camPoint.setPos(m_sphere.getPos());
+    const Vec &shadowPos = m_sphere.getPos();
+    m_shadowPoint.setPos(shadowPos);
+    const Vec &camPos = m_sphere.getPos();
+    m_camPoint.setPos(camPos);
     m_shadowPoint.y += m_shadowPoint.getW();
     m_camPoint.y += m_camPoint.getW();
 }
@@ -534,7 +536,8 @@ void CPlayer::holdRope(bool fixF, float rate)
     CRope *rope = CRope::Get(m_place);
     Vec handPos;
     Vec ropePos;
-    if (rope->pull(getHandPos(&handPos), &ropePos, rate) && !fixF) {
+    Vec *hand = getHandPos(&handPos);
+    if (rope->pull(hand, &ropePos, rate) && !fixF) {
         Vec move;
         PSVECSubtract(&ropePos, &handPos, &move);
         float angle = RAD_TO_DEG(Atan2(move.z, move.y));
