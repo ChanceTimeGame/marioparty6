@@ -13,15 +13,11 @@ namespace m604 {
 static const s16 s_camBit[4] = { 1, 2, 4, 8 };
 static const int s_stateTbl[4] = { CPatapata::STATE_HOVER_R, CPatapata::STATE_HOVER_L, CPatapata::STATE_MOVE_L, CPatapata::STATE_MOVE_R };
 
-/* the sign of a random state; an unsigned number is never below 0, so it is always false */
-static inline bool RandSign()
-{
-    return (frand() & 3) < 0;
-}
+#define ABS(x) (((x) < 0) ? -(x) : (x))
 
-static inline float Abs(float x)
+inline void AddVec(Vec *v, const Vec &a)
 {
-    return x < 0.0f ? -x : x;
+    PSVECAdd(v, &a, v);
 }
 
 /* where the segments ab and cd cross in the xy plane: 1 and the point in out, 0 when they are parallel, -1 when
@@ -85,6 +81,29 @@ int CrossSegment(const Vec *a, const Vec *b, const Vec *c, const Vec *d, Vec *ou
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 CPatapataSet::CPatapataSet() : m_mot_id(), m_proc(&CPatapataSet::procIntro), m_model(0x3F0000U), m_itemModel(0), m_finish(false)
 {
     static const unsigned int s_itemModel[2] = { 0x3F002D, 0x3F0016 };
@@ -132,7 +151,7 @@ CPatapataSet::CPatapataSet() : m_mot_id(), m_proc(&CPatapataSet::procIntro), m_m
         } else if (((i >> 2) & 1) == 0) {
             state = s_stateTbl[i & 3];
         } else {
-            state = RandSign() ? -(frand() & 3) : (frand() & 3);
+            state = ABS(frand() & 3);
         }
         switch (state) {
             case CPatapata::STATE_HOVER_L:
@@ -160,7 +179,7 @@ CPatapataSet::CPatapataSet() : m_mot_id(), m_proc(&CPatapataSet::procIntro), m_m
                     } else {
                         if (night == 0) {
                             speed = 160.0f / 60.0f;
-                        } else if (40.0f / 60.0f != Abs(prevSpeed)) {
+                        } else if (40.0f / 60.0f != ABS(prevSpeed)) {
                             speed = 40.0f / 60.0f;
                         } else {
                             speed = 160.0f / 60.0f;
@@ -194,7 +213,7 @@ CPatapataSet::CPatapataSet() : m_mot_id(), m_proc(&CPatapataSet::procIntro), m_m
                     } else {
                         if (night == 0) {
                             speed = -160.0f / 60.0f;
-                        } else if (40.0f / 60.0f != Abs(prevSpeed)) {
+                        } else if (40.0f / 60.0f != ABS(prevSpeed)) {
                             speed = -40.0f / 60.0f;
                         } else {
                             speed = -160.0f / 60.0f;
@@ -286,7 +305,8 @@ void CPatapataSet::on_update()
     if (m_proc) {
         (this->*m_proc)();
     }
-    ASet<CPatapata>::instance()->exec(&CPatapata::update);
+    ASet<CPatapata> *set = ASet<CPatapata>::instance();
+    set->exec(&CPatapata::update);
     if (m_finish != true) {
         updateRow();
     }
@@ -347,7 +367,12 @@ void CPatapataSet::updateRow()
                 continue;
             }
             for (p = begin; p != end; p = p->next()) {
-                if (p->getPlayerNo() == i && p->isActive() != true && row->type == p->getType()) {
+                int playerNo = p->getPlayerNo();
+                if (playerNo != i) {
+                    continue;
+                }
+                bool active = p->isActive();
+                if (active != true && row->type == p->getType()) {
                     CPatapata::Row data;
                     data.state = row->state;
                     data.baseState = row->baseState;
@@ -375,7 +400,7 @@ int CPatapataSet::checkHit(int kind, int playerNo, int *row, const Vec *from, co
     CLinkNode *end = set->end();
     *row = -1;
     for (; p != end; p = p->next()) {
-        if (playerNo != p->getPlayerNo() || !p->isActive()) {
+        if (playerNo != p->getPlayerNo() || p->isActive() == false) {
             continue;
         }
         if (p->getType() == CPatapata::TYPE_PATAPATA) {
@@ -415,7 +440,7 @@ int CPatapataSet::checkHit(int kind, int playerNo, int *row, const Vec *from, co
             Vec a = *from;
             if (CrossSegment(&a, &b, &left, &right, hitPos) == 1) {
                 hitPos->x = b.x;
-                if (!p->isHit()) {
+                if (p->isHit() == false) {
                     p->hit();
                     if (kind == 0) {
                         p->m_hit = true;
@@ -574,26 +599,28 @@ void CPatapata::procFly()
                 m_pos.y += -500.0 / 60.0;
             }
             m_time += 1.0 / 60.0;
-            if (m_time >= 1.0f) {
-                m_state = STATE_RETURN;
-                m_time = 0.0f;
-                if (m_pos.x > 0.0f) {
-                    m_rot.y = -90.0f;
-                } else {
-                    m_rot.y = 90.0f;
-                }
+            if (m_time < 1.0f) {
+                break;
             }
-            break;
+            m_state = STATE_RETURN;
+            m_time = 0.0f;
+            if (m_pos.x > 0.0f) {
+                m_rot.y = -90.0f;
+            } else {
+                m_rot.y = 90.0f;
+            }
+            /* fall through */
         case STATE_RETURN:
-            m_pos.x += (m_basePos.x - m_pos.x) * 0.25f;
-            m_pos.y += (m_basePos.y - m_pos.y) * 0.25f;
+            m_pos.x += (m_basePos.x - m_pos.x) / 4.0f;
+            m_pos.y += (m_basePos.y - m_pos.y) / 4.0f;
             m_time += 1.0 / 60.0;
-            if (m_time >= 1.0f) {
-                SetVec(&m_pos, m_basePos);
-                SetVec(&m_rot, m_baseRot);
-                m_state = m_baseState;
-                m_time = 0.0f;
+            if (m_time < 1.0f) {
+                break;
             }
+            SetVec(&m_pos, m_basePos);
+            SetVec(&m_rot, m_baseRot);
+            m_state = m_baseState;
+            m_time = 0.0f;
             break;
     }
 }
@@ -613,7 +640,7 @@ void CPatapata::procLeave()
         m_rot.y += (-90.0f - m_rot.y) / 30.0f;
         m_pos.x += (-500.0f - m_pos.x) / 72.0f;
     }
-    if (Abs(m_pos.x) > 460.0f) {
+    if (ABS(m_pos.x) > 460.0f) {
         m_model->setAttr(HU3D_ATTR_DISPOFF);
         m_active = false;
     }
@@ -653,7 +680,7 @@ void CPatapata::checkDisp()
     Vec pos = camera->getPos(m_playerNo);
     Vec dir;
     PSVECSubtract(&pos, &m_pos, &dir);
-    if (Abs(dir.y) > 750.0f) {
+    if (ABS(dir.y) > 750.0f) {
         m_active = false;
         m_model->setAttr(HU3D_ATTR_DISPOFF);
     } else {
@@ -679,7 +706,7 @@ void CPatapata::setRow(int row, const Row *data)
 Vec CPatapata::getBodyPos() const
 {
     HU3D_MODELID id = m_model->id();
-    HSF_OBJECT *obj = Hu3DModelObjPtrGet(id, "nokobody");
+    HSF_OBJECT *obj = Hu3DModelObjPtrGet(id, "noko_body");
     Vec pos = *(Vec *)&obj->mesh.curr.pos;
     return pos;
 }
@@ -688,8 +715,7 @@ Vec CPatapata::getHitPos() const
 {
     Vec pos = m_pos;
     if (m_type == TYPE_PATAPATA) {
-        Vec bodyPos = getBodyPos();
-        PSVECAdd(&pos, &bodyPos, &pos);
+        AddVec(&pos, getBodyPos());
     }
     return pos;
 }

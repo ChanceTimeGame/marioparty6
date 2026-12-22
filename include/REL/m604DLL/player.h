@@ -1,4 +1,4 @@
-/* player.h -- m604::CPlayer (player.cpp): what the flying and the other players share. */
+/* player.h -- m604::CPlayer (player.cpp): the base, and the day and night players. */
 #ifndef M604DLL_PLAYER_H
 #define M604DLL_PLAYER_H
 

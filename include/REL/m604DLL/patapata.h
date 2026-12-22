@@ -68,11 +68,11 @@ public:
     void fly() { setProc(&CPatapata::procFly); }
     void leave() { setProc(&CPatapata::procLeave); }
     void setProc(ProcFunc proc) { m_proc = proc; }
-    int getPlayerNo() const { return m_playerNo; }
+    int getPlayerNo() { return m_playerNo; }
     int getType() const { return m_type; }
     int getState() const { return m_state; }
     int getRow() const { return m_row; }
-    bool isActive() const { return m_active; }
+    bool isActive() { return m_active; }
     bool isHit() const { return m_hit; }
 
     std::auto_ptr<CModel> m_model;   /* 0x08 */
