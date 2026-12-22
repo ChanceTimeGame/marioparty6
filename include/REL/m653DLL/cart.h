@@ -10,11 +10,14 @@
 
 namespace m653 {
 
-class CPlayer;
+/* nothing makes one */
+struct CCartWork {
+    int m_unk0;
+};
 
 class CCart {
 public:
-    CCart(CPlayer *player, CPlayerInfo *info);
+    CCart(CCartWork *work, CPlayerInfo *info);
     void push(const CSphere *sphere);
     void hit(CCart *other);
     void setPos(const Vec &pos);
@@ -30,9 +33,10 @@ public:
     void playSe(int se);
     void setEngine(float pitch);
     void stopEngine();
+    bool isFall() const { return m_fallF; }
     CHitObj &getHit() { return m_hit; }
 
-    CPlayer *m_player;                 /* 0x00 */
+    CCartWork *m_work;                 /* 0x00 NULL */
     CPlayerInfo *m_info;               /* 0x04 */
     int m_rumble;                      /* 0x08 the wanted rumble, -1 for none */
     int m_rumbleOld;                   /* 0x0C */

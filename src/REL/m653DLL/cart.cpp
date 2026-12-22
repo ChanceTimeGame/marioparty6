@@ -7,7 +7,7 @@
 
 namespace m653 {
 
-CCart::CCart(CPlayer *player, CPlayerInfo *info) : m_player(player), m_info(info), m_hit(HIT_PLAYER, this)
+CCart::CCart(CCartWork *work, CPlayerInfo *info) : m_work(work), m_info(info), m_hit(HIT_PLAYER, this)
 {
     Vec pos;
     setPos(VecSet(&pos, 0.0f, 0.0f, 0.0f));

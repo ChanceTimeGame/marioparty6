@@ -50,7 +50,8 @@ inline float VecMag(const Vec *v)
     return PSVECMag(v);
 }
 
-inline Vec &VecSet(Vec *v, float x, float y, float z)
+template <class T>
+inline Vec &VecSet(Vec *v, T x, T y, T z)
 {
     v->x = x;
     v->y = y;
