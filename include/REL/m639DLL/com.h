@@ -20,7 +20,7 @@ public:
     CPlayer *m_player; /* 0x4 */
 };
 
-/* the L and R Buttons. Size 0x8 */
+/* the two triggers. Size 0x8 */
 class CComNone : public CCom {
 public:
     CComNone(CPlayer *player) : CCom(player) {}
@@ -36,8 +36,8 @@ public:
     virtual void on_start();
     virtual void on_update();
 
-    int m_level;   /* 0x8 */
-    float m_angle; /* 0xC */
+    int m_level;   /* 0x8 the computer level */
+    float m_angle; /* 0xC of the wave it moves in */
 };
 
 } // namespace m639

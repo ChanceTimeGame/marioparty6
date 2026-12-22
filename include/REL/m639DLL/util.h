@@ -1,4 +1,4 @@
-/* util.h -- small helpers of the game's files: units, clamping, interpolation. */
+/* util.h -- small helpers of the game's files: units, clamping (minimum and maximum are in cangle.h), interpolation, timers. */
 #ifndef M639DLL_UTIL_H
 #define M639DLL_UTIL_H
 
@@ -9,7 +9,7 @@ template <class T>
 T SecToFrame(T sec);
 
 /* minigame.h defines the same template: a file that needs both includes minigame.h first, or defines
- * M639DLL_MINIGAME_AFTER when its constants come after m639.h's */
+ * M639DLL_MINIGAME_AFTER when its constants come after param.h's */
 #if !defined(M639DLL_MINIGAME_H) && !defined(M639DLL_MINIGAME_AFTER)
 template <class T>
 T SecToFrame(T sec)
@@ -44,12 +44,6 @@ inline T MeterToCm(T m)
 }
 
 template <class T>
-inline T Square(const T &x)
-{
-    return x * x;
-}
-
-template <class T>
 inline T Clamp(T x, T min, T max)
 {
     if (x < min) {
@@ -74,15 +68,13 @@ inline T Sign(T x)
     if (0 == x) {
         return 0;
     }
-    return x < 0 ? -1 : 1;
+    return x < 0 ? T(-1) : T(1);
 }
 
-inline Vec &SetVec(Vec *v, double x, double y, double z)
+template <class T>
+inline T Square(const T &x)
 {
-    v->x = x;
-    v->y = y;
-    v->z = z;
-    return *v;
+    return x * x;
 }
 
 inline float Length(const Vec &v)
@@ -90,15 +82,18 @@ inline float Length(const Vec &v)
     return PSVECMag(&v);
 }
 
-inline float Dot(const Vec &a, const Vec &b)
+/* out = a - b */
+inline Vec &Subtract(const Vec &a, const Vec &b, Vec &out)
 {
-    return PSVECDotProduct(&a, &b);
+    PSVECSubtract(&a, &b, &out);
+    return out;
 }
 
-inline Vec &Normalize(Vec &v)
+/* also sets out to a - b */
+inline float Distance(const Vec &a, const Vec &b, Vec &out)
 {
-    PSVECNormalize(&v, &v);
-    return v;
+    PSVECSubtract(&a, &b, &out);
+    return Length(out);
 }
 
 inline Vec &Scale(Vec &v, float s)
@@ -110,7 +105,16 @@ inline Vec &Scale(Vec &v, float s)
 /* counts a timer down; true on the frame that it reaches 0 */
 inline bool CountDown(int &timer)
 {
-    return timer > 0 && --timer == 0;
+    bool end = false;
+    if (timer > 0 && --timer == 0) {
+        end = true;
+    }
+    return end;
+}
+
+inline bool IsCountEnd(const int &timer)
+{
+    return timer <= 0;
 }
 
 /* such a timer. Size 0x4 */

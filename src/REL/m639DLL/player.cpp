@@ -1,11 +1,11 @@
 /* player.cpp -- m639::CPlayer: a player at the handle of a fan. */
 #define M639DLL_MINIGAME_AFTER
 #include "REL/m639DLL/player.h"
-#include "REL/m639DLL/m639.h"
+#include "REL/m639DLL/param.h"
 #include "REL/m639DLL/minigame.h"
 #include "REL/m639DLL/event.h"
 #include "REL/m639DLL/game_object_man.h"
-#include "REL/m639DLL/referee.h"
+#include "REL/m639DLL/judge.h"
 #include "REL/m639DLL/sound3d.h"
 
 namespace m639 {
@@ -16,8 +16,6 @@ static const Vec s_pos[] = {
     { 82.97457f, -841.4495f, 1169.5018f },
     { -235.2234f, -841.4495f, 851.30396f },
 };
-
-static const unsigned int s_motion[] = { 0x8E0073, 0x8E0074, 0x930000, 0x930006, 0x930028 };
 
 CTurnCount::CTurnCount() : m_count(0), m_frame()
 {
@@ -31,7 +29,7 @@ int CTurnCount::get()
     return m_count;
 }
 
-void CTurnCount::update(bool turnF)
+void CTurnCount::update(u8 turnF)
 {
     if (turnF) {
         m_count++;
@@ -43,7 +41,7 @@ void CTurnCount::update(bool turnF)
     m_frame.push(turnF);
 }
 
-void CPlayer::CreateAll()
+void CPlayer::Create()
 {
     int members[2] = { 0, 0 };
     for (int i = 0; i < 4; i++) {
@@ -61,6 +59,13 @@ void CPlayer::CreateAll()
     assert(members[1] == 2);
 }
 
+inline void CPlayer::start()
+{
+    m_startF = true;
+    m_com->on_start();
+    setProc(&CPlayer::procPlay);
+}
+
 void CPlayer::StartAll()
 {
     std::vector<CPlayer *> players;
@@ -74,7 +79,7 @@ void CPlayer::StartAll()
 void CPlayer::FinishAll()
 {
     int team = -1;
-    int winner = CReferee::getInstance()->getWinner();
+    int winner = CJudge::getInstance()->getWinner();
     switch (winner) {
         case 0:
             team = 0;
@@ -145,14 +150,12 @@ void CPlayer::GetShadowPoints(std::vector<CSphere> &points)
     points.clear();
     for (int i = 0; i < num; i++) {
         CPlayer *player = players[i];
-        CModel *model = player;
         CSphere point;
-        HU3D_MODELID id = model->id();
-        Hu3DModelPosGet(id, &point.pos);
+        Hu3DModelPosGet(GetId(player), &point.pos);
         point.pos.x -= 120.0;
         point.pos.y += 120.0;
         point.pos.z += 120.0;
-        point.radius = MeterToCm(2.1f);
+        point.setRadius(MeterToCm(2.1));
         points.push_back(point);
     }
 }
@@ -171,7 +174,8 @@ CPlayer::CPlayer(int playerNo, int team, int no)
     m_rot.y = -45.0f;
     m_rot.z = 0.0f;
     setRot(&m_rot);
-    Hu3DModelHookSet(CModel::id(), m_hook, m_item.id());
+    int id = GetId(this);
+    Hu3DModelHookSet(id, m_hook, m_item.id());
     m_item.setShadow();
     set(0x8E0073);
 }
@@ -196,7 +200,8 @@ void CPlayer::procPlay()
             m_dir = 0.0f;
         }
     }
-    float dir = Sign(m_stick - m_preStick);
+    float diff = m_stick - m_preStick;
+    float dir = Sign(diff);
     bool stopF = 0.0f == m_dir;
     bool moveF = 0.0f != dir;
     if (stopF && moveF) {
@@ -233,7 +238,7 @@ void CPlayer::procFinish()
     setRot(&m_rot);
 }
 
-void CPlayer::setStick(float x)
+void CPlayer::setPower(float x)
 {
     m_stick = Clamp(x / 0.7f, -1.0f, 1.0f);
 }
@@ -254,7 +259,8 @@ void CPlayer::result()
 
 void CPlayer::addMotions()
 {
-    add(s_motion, 5);
+    static const unsigned int motion[] = { 0x8E0073, 0x8E0074, 0x930000, 0x930006, 0x930028 };
+    add(motion, 5);
 }
 
 } // namespace m639

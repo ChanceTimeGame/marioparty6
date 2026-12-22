@@ -1,20 +1,20 @@
-/* lerp.h -- CLerp<T>: a value that moves to its goal in a number of frames. */
+/* lerp.h -- CLerp<T>: a value that moves in a straight line to its goal over a number of frames. Size 0x14 */
 #ifndef M639DLL_LERP_H
 #define M639DLL_LERP_H
 
-/* size 0x14 for float */
 template <class T>
 class CLerp {
 public:
-    CLerp(T to, int n) { set(to, n); }
+    CLerp(T to, int time = 0) { set(to, time); }
+    /* this order decides the order the instances come out in */
+    void set(T to, int time);
+    void set(T from, T to, int time);
     T update();
-    void set(T to, int n); /* from the present value */
-    void set(T from, T to, int n);
+    bool isDone() const { return m_count > m_time; }
     T get() const { return m_value; }
-    bool isRunning() const { return m_count <= m_n; }
+    operator T() const { return m_value; }
 
-private:
-    int m_n;     /* 0x00 frames */
+    int m_time;  /* 0x00 */
     int m_count; /* 0x04 */
     T m_value;   /* 0x08 */
     T m_from;    /* 0x0C */
@@ -25,10 +25,9 @@ template <class T>
 T CLerp<T>::update()
 {
     T value = m_value;
-
-    if (m_count <= m_n) {
+    if (m_count <= m_time) {
         double count = ++m_count;
-        double t = count / (m_n + 1);
+        double t = count / (m_time + 1);
         value = m_from * (1.0 - t) + m_to * t;
         m_value = value;
     }
@@ -36,17 +35,17 @@ T CLerp<T>::update()
 }
 
 template <class T>
-void CLerp<T>::set(T to, int n)
+void CLerp<T>::set(T to, int time)
 {
-    set(m_value, to, n);
+    set(m_value, to, time);
 }
 
 template <class T>
-void CLerp<T>::set(T from, T to, int n)
+void CLerp<T>::set(T from, T to, int time)
 {
-    m_n = n;
+    m_time = time;
     m_count = 0;
-    if (n == 0) {
+    if (time == 0) {
         m_value = to;
         m_from = to;
         m_to = to;

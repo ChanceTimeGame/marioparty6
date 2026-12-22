@@ -1,6 +1,6 @@
-/* m639.h -- the game's constants. Every file that includes this header has its own copy. */
-#ifndef M639DLL_M639_H
-#define M639DLL_M639_H
+/* param.h -- the game's constants. Every file that includes this header has its own copy. */
+#ifndef M639DLL_PARAM_H
+#define M639DLL_PARAM_H
 
 #include "REL/m639DLL/util.h"
 

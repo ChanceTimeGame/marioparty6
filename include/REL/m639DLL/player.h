@@ -18,18 +18,18 @@ class CTurnCount {
 public:
     CTurnCount();
     int get();
-    void update(bool turnF);
+    void update(u8 turnF);
 
 private:
     int m_count;              /* 0x0 */
-    std::queue<bool> m_frame; /* 0x4 the oldest one first */
+    std::queue<u8> m_frame; /* 0x4 the oldest one first */
 };
 
 class CPlayer : public CPlayerChara, public CGameObj {
 public:
     typedef void (CPlayer::*ProcFunc)();
 
-    static void CreateAll();
+    static void Create();
     static void StartAll();
     static void FinishAll();
     static void ResultAll();
@@ -43,17 +43,12 @@ public:
     void procIdle();
     void procPlay();
     void procFinish();
-    void setStick(float x);
+    void setPower(float x);
     void finish();
     void result();
     void addMotions();
 
-    void start()
-    {
-        m_startF = true;
-        m_com->on_start();
-        setProc(&CPlayer::procPlay);
-    }
+    void start();
     void setProc(ProcFunc proc) { m_proc = proc; }
 
     ProcFunc m_proc;           /* 0x30 */

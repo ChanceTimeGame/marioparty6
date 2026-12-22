@@ -1,4 +1,4 @@
-/*  <deque> -- reconstruction of the Metrowerks MSL C++ deque, from m639 player.cpp (std::queue<bool>).
+/*  <deque> -- reconstruction of the Metrowerks MSL C++ deque, from m639 player.cpp (std::queue<unsigned char>).
  *
  *  deque<T, A>   (0x1C bytes)
  *      +0    block size (elements per block, compressed with the empty allocator)
