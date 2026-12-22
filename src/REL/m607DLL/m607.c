@@ -1,18 +1,6 @@
 /* @@HEAD@@ */
 #define _MATH_H
-#include "game/actman.h"
-#include "game/audio.h"
-#include "game/charman.h"
-#include "game/data.h"
-#include "game/frand.h"
-#include "game/gamework.h"
-#include "game/hu3d.h"
-#include "game/memory.h"
-#include "game/object.h"
-#include "game/pad.h"
-#include "game/seqman.h"
-#include "game/sprite.h"
-#include "dolphin.h"
+#include "REL/m607DLL/m607.h"
 #include "datadir_enum.h"
 
 #ifndef M_PI
@@ -56,78 +44,21 @@ static inline float atan2f(float y, float x)
     return (float)atan2((double)y, (double)x);
 }
 
-typedef struct M607Player_s M607_PLAYER;
-typedef struct M607Item_s M607_ITEM;
+extern const float lbl_1_rodata_84[4];
+extern const HuVecF lbl_1_rodata_94;
 
-/* A player (size 0x54) */
-struct M607Player_s {
-    MGPLAYER *player; /* 0x00 */
-    u8 unk04[0x12]; /* 0x04 */
-    s16 no; /* 0x16 */
-    s16 orderNo; /* 0x18 */
-    s16 charNo; /* 0x1A */
-    s32 motNo; /* 0x1C */
-    u8 unk20[0x8]; /* 0x20 */
-    s32 scoreId; /* 0x28 */
-    u8 unk2C[0x4]; /* 0x2C */
-    s32 itemState; /* 0x30 */
-    M607_ITEM *item; /* 0x34 */
-    s32 score; /* 0x38 */
-    s32 ovlF; /* 0x3C */
-    u8 unk40[0x14]; /* 0x40 */
-};
-
-/* A falling item (size 0x3C) */
-struct M607Item_s {
-    OMOBJ *obj; /* 0x00: the item and its particle */
-    MGACTOR *actor; /* 0x04 */
-    s32 no; /* 0x08 */
-    s32 state; /* 0x0C: 0 unused, 1 falling, 2 landed, 3 taken, 4 being taken */
-    s32 timer; /* 0x10 */
-    float swing; /* 0x14: -1 to 1 */
-    float swingTo; /* 0x18 */
-    float rotSpeed; /* 0x1C */
-    HuVecF pos; /* 0x20: start position */
-    M607_PLAYER *player; /* 0x2C: who holds it */
-    s32 bigF; /* 0x30 */
-    void *effData; /* 0x34 */
-    s16 seNo; /* 0x38 */
-};
-
-/* The walking character (size 0x4C) */
-typedef struct M607Npc_s {
-    OMOBJ *obj; /* 0x00 */
-    MGACTOR *actor; /* 0x04 */
-    s32 motNo; /* 0x08 */
-    s32 timer; /* 0x0C */
-    s32 side; /* 0x10: 1 or -1, the way round the stage */
-    u8 unk14[0x18]; /* 0x14 */
-    float angle; /* 0x2C */
-    HuVecF dir; /* 0x30 */
-    s32 hitF; /* 0x3C */
-    M607_PLAYER *player; /* 0x40: who was hit */
-    OMOBJ *startObj; /* 0x44: the model it hangs from at the start */
-    M607_ITEM *item; /* 0x48 */
-} M607_NPC;
-
-float fn_1_364(float x);
-void fn_1_35C(OMOBJ *obj, OMOBJ_FUNC func);
-void *fn_1_2BC(int prio, u32 size, OMOBJ_FUNC func);
-
-extern OMOBJMAN *lbl_1_bss_4;
-extern s32 lbl_1_bss_8;
-extern s32 lbl_1_bss_C;
-extern s32 lbl_1_bss_10[4];
-extern M607_NPC *lbl_1_bss_20;
-extern M607_ITEM *lbl_1_bss_24[10];
-extern M607_PLAYER *lbl_1_bss_4C[4];
+/* .bss comes out in reverse definition order */
+M607_PLAYER *lbl_1_bss_4C[4];
+M607_NPC *lbl_1_bss_24[10];
+M607_BOSS *lbl_1_bss_20;
+s32 lbl_1_bss_10[4];
+s32 lbl_1_bss_C;
+s32 lbl_1_bss_8;
 
 extern unsigned int lbl_1_data_6C[4];
 extern unsigned int lbl_1_data_7C[5];
 extern unsigned int lbl_1_data_90[5];
 extern HuVecF lbl_1_data_104;
-extern const float lbl_1_rodata_84[4];
-extern const HuVecF lbl_1_rodata_94;
 
 float fn_1_364(float x)
 {
@@ -190,7 +121,7 @@ void fn_1_828(HuVecF *out, HuVecF *in, float scale)
     VECScale(in, out, scale);
 }
 
-M607_ITEM *fn_1_9FC(s32 no)
+M607_NPC *fn_1_9FC(s32 no)
 {
     return lbl_1_bss_24[no];
 }
@@ -200,7 +131,7 @@ M607_PLAYER *fn_1_A14(s32 no)
     return lbl_1_bss_4C[no];
 }
 
-M607_NPC *fn_1_A2C(void)
+M607_BOSS *fn_1_A2C(void)
 {
     return lbl_1_bss_20;
 }
@@ -242,7 +173,7 @@ void fn_1_1D80(M607_PLAYER *player, s32 motNo, float shift, u32 attr)
             player->ovlF = FALSE;
         }
         CharMotionShiftSet(player->charNo, player->player->omObj->mtnId[player->motNo], 0.0f, shift, attr);
-        if (player->item && (motNo == 0 || motNo == 1 || motNo == 2)) {
+        if (player->npc && (motNo == 0 || motNo == 1 || motNo == 2)) {
             Hu3DMotionOverlaySet(player->player->actor->mdlId, player->player->omObj->mtnId[5]);
             Hu3DModelAttrSet(player->player->actor->mdlId, HU3D_MOTATTR_OVL_LOOP);
             player->ovlF = TRUE;
@@ -276,12 +207,12 @@ typedef struct M607FlyMan_s {
 } M607_FLYMAN;
 
 /* The item object (fn_1_CEA8) (size 0xC10) */
-typedef struct M607ItemMan_s {
+typedef struct M607NpcMan_s {
     HuVecF pos[256]; /* 0x000: where an item may fall */
     s32 posNum; /* 0xC00 */
     s32 bigF[2]; /* 0xC04: a big item has been dropped */
     s32 unkC0C; /* 0xC0C */
-} M607_ITEMMAN;
+} M607_NPCMAN;
 
 void fn_1_8324(OMOBJ *obj);
 void fn_1_93D8(OMOBJ *obj);
@@ -330,34 +261,34 @@ void fn_1_8324(OMOBJ *obj)
 
 void fn_1_8474(s32 no)
 {
-    M607_NPC *npc = fn_1_A2C();
+    M607_BOSS *boss = fn_1_A2C();
 
-    npc->hitF = TRUE;
-    npc->player = fn_1_A14(no);
+    boss->state = TRUE;
+    boss->player = fn_1_A14(no);
 }
 
-s32 fn_1_84C8(void)
+BOOL fn_1_84C8(void)
 {
-    return lbl_1_bss_20->hitF == FALSE;
+    return lbl_1_bss_20->state == FALSE;
 }
 
-void fn_1_84E4(M607_NPC *npc, s32 motNo, float shift, u32 attr)
+void fn_1_84E4(M607_BOSS *boss, s32 motNo, float shift, u32 attr)
 {
-    if (npc->motNo != motNo) {
-        npc->motNo = motNo;
-        Hu3DMotionShiftSet(npc->obj->mdlId[0], npc->obj->mtnId[motNo], 0.0f, shift, attr);
+    if (boss->motNo != motNo) {
+        boss->motNo = motNo;
+        Hu3DMotionShiftSet(boss->obj->mdlId[0], boss->obj->mtnId[motNo], 0.0f, shift, attr);
     }
 }
 
 int fn_1_8564(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b)
 {
-    if (b->paramA >= 200) {
+    if (b->paramB >= 200) {
         return FALSE;
     }
     return TRUE;
 }
 
-s32 fn_1_8580(M607_NPC *npc, float radius, s32 *list)
+s32 fn_1_8580(M607_BOSS *boss, float radius, s32 *list)
 {
     HuVecF pos;
     HuVecF playerPos;
@@ -366,7 +297,7 @@ s32 fn_1_8580(M607_NPC *npc, float radius, s32 *list)
     s32 num = 0;
     s32 i;
 
-    MgActorPosGet(npc->actor, &pos);
+    MgActorPosGet(boss->actor, &pos);
     for (i = 0; i < 4; i++) {
         MgActorPosGet(lbl_1_bss_4C[i]->player->actor, &playerPos);
         fn_1_610(&dir, &playerPos, &pos);
@@ -378,21 +309,21 @@ s32 fn_1_8580(M607_NPC *npc, float radius, s32 *list)
     return num;
 }
 
-s32 fn_1_8774(M607_NPC *npc, float radius, s32 *list)
+s32 fn_1_8774(M607_BOSS *boss, float radius, s32 *list)
 {
     HuVecF pos;
     HuVecF dir;
     s32 near[4];
     HuVecF playerPos;
     HuVecF playerDir;
-    float angle = M_PI * npc->actor->rotY / 180.0;
+    float angle = M_PI * boss->actor->rotY / 180.0;
     s32 num = 0;
     s32 nearNum;
     s32 i;
 
     fn_1_410(&dir, sin(angle), 0.0f, cos(angle));
-    MgActorPosGet(npc->actor, &pos);
-    nearNum = fn_1_8580(npc, radius, near);
+    MgActorPosGet(boss->actor, &pos);
+    nearNum = fn_1_8580(boss, radius, near);
     for (i = 0; i < nearNum; i++) {
         s32 no = near[i];
 
@@ -406,39 +337,39 @@ s32 fn_1_8774(M607_NPC *npc, float radius, s32 *list)
     return num;
 }
 
-void fn_1_8C64(M607_NPC *npc, float angle, float speed, float rate)
+void fn_1_8C64(M607_BOSS *boss, float angle, float speed, float rate)
 {
-    npc->actor->rotY = 180.0f * M607AngleChase(M_PI * (npc->actor->rotY / 180.0f), angle, rate) / M_PI;
-    fn_1_410(&npc->actor->vel, 0.0f, 0.0f, speed);
-    Hu3DMotionSpeedSet(npc->obj->mdlId[0], lbl_1_rodata_84[npc->motNo]);
+    boss->actor->rotY = 180.0f * M607AngleChase(M_PI * (boss->actor->rotY / 180.0f), angle, rate) / M_PI;
+    fn_1_410(&boss->actor->vel, 0.0f, 0.0f, speed);
+    Hu3DMotionSpeedSet(boss->obj->mdlId[0], lbl_1_rodata_84[boss->motNo]);
 }
 
-void fn_1_8FC8(M607_NPC *npc, HuVecF *pos)
+void fn_1_8FC8(M607_BOSS *boss, HuVecF *pos)
 {
     HuVecF dir;
     HuVecF effPos = *pos;
 
     effPos.y += 150.0f;
-    dir.x = sin(M_PI * (180.0f + npc->actor->rotY) / 180.0);
+    dir.x = sin(M_PI * (180.0f + boss->actor->rotY) / 180.0);
     dir.y = 0.8f;
-    dir.z = cos(M_PI * (180.0f + npc->actor->rotY) / 180.0);
+    dir.z = cos(M_PI * (180.0f + boss->actor->rotY) / 180.0);
     CharEffectCryCreate(1, &effPos, &dir, 1.0f);
 }
 
 void fn_1_90E0(OMOBJ *obj)
 {
-    M607_NPC *npc = obj->data;
+    M607_BOSS *boss = obj->data;
     MGACTOR_PARAM param = { 0 };
     s32 i;
 
-    npc->hitF = FALSE;
-    npc->obj = omAddObjEx(lbl_1_bss_4, 40, 1, 4, -1, NULL);
-    npc->obj->mdlId[0] = Hu3DModelCreateData(DATANUM(DATA_m607, 0));
-    omSetStatBit(npc->obj, OM_STAT_MODELPAUSE);
+    boss->state = FALSE;
+    boss->obj = omAddObjEx(lbl_1_bss_4, 40, 1, 4, -1, NULL);
+    boss->obj->mdlId[0] = Hu3DModelCreateData(DATANUM(DATA_m607, 0));
+    omSetStatBit(boss->obj, OM_STAT_MODELPAUSE);
     for (i = 0; i < 4; i++) {
-        npc->obj->mtnId[i] = Hu3DJointMotionData(npc->obj->mdlId[0], lbl_1_data_6C[i]);
+        boss->obj->mtnId[i] = Hu3DJointMotionData(boss->obj->mdlId[0], lbl_1_data_6C[i]);
     }
-    fn_1_84E4(npc, 1, 4.0f, HU3D_MOTATTR_LOOP);
+    fn_1_84E4(boss, 1, 4.0f, HU3D_MOTATTR_LOOP);
     param.height = 150.0f;
     param.radius = 40.0f;
     param.param = 100;
@@ -447,30 +378,30 @@ void fn_1_90E0(OMOBJ *obj)
     param.attr = 0;
     param.correctHookParam = 0;
     param.correctHook = NULL;
-    npc->actor = MgActorCreate(&param, npc->obj->mdlId[0]);
-    npc->actor->gravity = 100.0f;
-    npc->startObj = omAddObjEx(lbl_1_bss_4, 40, 1, 1, -1, NULL);
-    npc->startObj->mdlId[0] = Hu3DModelCreateData(DATANUM(DATA_m607, 25));
-    npc->startObj->mtnId[0] = Hu3DJointMotionData(npc->startObj->mdlId[0], DATANUM(DATA_m607, 25));
-    Hu3DMotionSpeedSet(npc->startObj->mdlId[0], 1.0f);
-    Hu3DModelHookSet(npc->startObj->mdlId[0], "607dotabata-npcMOV", npc->obj->mdlId[0]);
-    Hu3DModelShadowSet(npc->obj->mdlId[0]);
-    Hu3DModelShadowSet(npc->startObj->mdlId[0]);
+    boss->actor = MgActorCreate(&param, boss->obj->mdlId[0]);
+    boss->actor->gravity = 100.0f;
+    boss->npcObj = omAddObjEx(lbl_1_bss_4, 40, 1, 1, -1, NULL);
+    boss->npcObj->mdlId[0] = Hu3DModelCreateData(DATANUM(DATA_m607, 25));
+    boss->npcObj->mtnId[0] = Hu3DJointMotionData(boss->npcObj->mdlId[0], DATANUM(DATA_m607, 25));
+    Hu3DMotionSpeedSet(boss->npcObj->mdlId[0], 1.0f);
+    Hu3DModelHookSet(boss->npcObj->mdlId[0], "607dotabata-npcMOV", boss->obj->mdlId[0]);
+    Hu3DModelShadowSet(boss->obj->mdlId[0]);
+    Hu3DModelShadowSet(boss->npcObj->mdlId[0]);
     fn_1_35C(obj, fn_1_93D8);
 }
 
 void fn_1_93D8(OMOBJ *obj)
 {
-    M607_NPC *npc = obj->data;
+    M607_BOSS *boss = obj->data;
     HuVecF pos;
 
-    Hu3DModelObjPosGet(npc->startObj->mdlId[0], "607dotabata-npcMOV", &pos);
-    fn_1_8FC8(npc, &pos);
-    Hu3DMotionSpeedSet(npc->obj->mdlId[0], lbl_1_rodata_84[npc->motNo]);
-    npc->timer++;
-    if (Hu3DMotionEndCheck(npc->startObj->mdlId[0])) {
-        Hu3DModelHookReset(npc->startObj->mdlId[0]);
-        Hu3DModelAttrSet(npc->obj->mdlId[0], HU3D_ATTR_DISPOFF);
+    Hu3DModelObjPosGet(boss->npcObj->mdlId[0], "607dotabata-npcMOV", &pos);
+    fn_1_8FC8(boss, &pos);
+    Hu3DMotionSpeedSet(boss->obj->mdlId[0], lbl_1_rodata_84[boss->motNo]);
+    boss->timer++;
+    if (Hu3DMotionEndCheck(boss->npcObj->mdlId[0])) {
+        Hu3DModelHookReset(boss->npcObj->mdlId[0]);
+        Hu3DModelAttrSet(boss->obj->mdlId[0], HU3D_ATTR_DISPOFF);
         fn_1_35C(obj, fn_1_9590);
         return;
     }
@@ -478,17 +409,17 @@ void fn_1_93D8(OMOBJ *obj)
 
 void fn_1_9590(OMOBJ *obj)
 {
-    M607_NPC *npc = obj->data;
+    M607_BOSS *boss = obj->data;
 
-    npc->timer++;
-    if (npc->timer == 250) {
-        Hu3DModelAttrReset(npc->obj->mdlId[0], HU3D_ATTR_DISPOFF);
+    boss->timer++;
+    if (boss->timer == 250) {
+        Hu3DModelAttrReset(boss->obj->mdlId[0], HU3D_ATTR_DISPOFF);
         {
             HuVecF startPos = { 300.0f, 0.0f, 0.0f };
 
-            MgActorPosSet(npc->actor, &startPos);
+            MgActorPosSet(boss->actor, &startPos);
         }
-        npc->actor->rotY = 360.0f * frandf();
+        boss->actor->rotY = 360.0f * frandf();
         fn_1_35C(obj, fn_1_964C);
         return;
     }
@@ -496,7 +427,7 @@ void fn_1_9590(OMOBJ *obj)
 
 void fn_1_964C(OMOBJ *obj)
 {
-    M607_NPC *npc = obj->data;
+    M607_BOSS *boss = obj->data;
     HuVecF center = { 0.0f, 0.0f, 0.0f };
     HuVecF target;
     HuVecF pos;
@@ -508,22 +439,22 @@ void fn_1_964C(OMOBJ *obj)
         fn_1_35C(obj, fn_1_C004);
         return;
     }
-    MgActorPosGet(npc->actor, &pos);
+    MgActorPosGet(boss->actor, &pos);
     fn_1_610(&dir, &pos, &center);
     fn_1_648(&dir, &dir);
     fn_1_828(&target, &dir, 500.0f);
     fn_1_610(&targetDir, &target, &pos);
     dist = fn_1_648(&targetDir, &targetDir);
-    fn_1_8C64(npc, atan2f(targetDir.x, targetDir.z), 12.0f, 0.1f);
-    fn_1_8FC8(npc, &pos);
+    fn_1_8C64(boss, atan2f(targetDir.x, targetDir.z), 12.0f, 0.1f);
+    fn_1_8FC8(boss, &pos);
     if (dist <= 10.0f) {
-        npc->side = (rand8() % 2 == 0) ? 1 : -1;
-        npc->timer = 0;
+        boss->side = (rand8() % 2 == 0) ? 1 : -1;
+        boss->timer = 0;
         fn_1_35C(obj, fn_1_9F24);
         return;
     }
-    if (npc->hitF == TRUE) {
-        npc->timer = 0;
+    if (boss->state == TRUE) {
+        boss->timer = 0;
         fn_1_35C(obj, fn_1_B998);
         return;
     }
@@ -531,7 +462,7 @@ void fn_1_964C(OMOBJ *obj)
 
 void fn_1_9F24(OMOBJ *obj)
 {
-    M607_NPC *npc = obj->data;
+    M607_BOSS *boss = obj->data;
     HuVecF center = { 0.0f, 0.0f, 0.0f };
     HuVecF pos;
     HuVecF dir;
@@ -545,53 +476,53 @@ void fn_1_9F24(OMOBJ *obj)
         fn_1_35C(obj, fn_1_C004);
         return;
     }
-    MgActorPosGet(npc->actor, &pos);
+    MgActorPosGet(boss->actor, &pos);
     fn_1_610(&dir, &center, &pos);
     dist = fn_1_648(&dir, &dir);
-    fn_1_410(&up, 0.0f, npc->side, 0.0f);
+    fn_1_410(&up, 0.0f, boss->side, 0.0f);
     fn_1_5A0(&moveDir, &up, &dir);
     sideDir = moveDir;
     fn_1_828(&dir, &dir, (500.0f - dist) / 12.0f);
     fn_1_828(&dir, &dir, -1.0f);
     fn_1_5D8(&moveDir, &moveDir, &dir);
     fn_1_648(&moveDir, &moveDir);
-    fn_1_8C64(npc, atan2f(moveDir.x, moveDir.z), 12.0f, 0.1f);
-    fn_1_8FC8(npc, &pos);
-    if (fn_1_8774(npc, 200.0f, list) && rand8() % 20 == 0) {
+    fn_1_8C64(boss, atan2f(moveDir.x, moveDir.z), 12.0f, 0.1f);
+    fn_1_8FC8(boss, &pos);
+    if (fn_1_8774(boss, 200.0f, list) && rand8() % 20 == 0) {
         s32 type = rand8() % 3;
 
         if (type == 0) {
-            npc->side = -npc->side;
-            npc->timer = 0;
-            npc->angle = atan2f(-sideDir.x, -sideDir.z);
+            boss->side = -boss->side;
+            boss->timer = 0;
+            boss->angle = atan2f(-sideDir.x, -sideDir.z);
             fn_1_35C(obj, fn_1_AD60);
             return;
         } else if (type == 1) {
-            fn_1_610(&npc->dir, &center, &pos);
-            fn_1_648(&npc->dir, &npc->dir);
-            npc->timer = 0;
+            fn_1_610(&boss->dir, &center, &pos);
+            fn_1_648(&boss->dir, &boss->dir);
+            boss->timer = 0;
             fn_1_35C(obj, fn_1_B248);
             return;
         }
-    } else if (npc->timer++ >= 60) {
+    } else if (boss->timer++ >= 60) {
         s32 type = rand8() % 3;
 
-        npc->timer = 0;
+        boss->timer = 0;
         if (type == 0) {
-            npc->side = -npc->side;
-            npc->angle = atan2f(-sideDir.x, -sideDir.z);
+            boss->side = -boss->side;
+            boss->angle = atan2f(-sideDir.x, -sideDir.z);
             fn_1_35C(obj, fn_1_AD60);
             return;
         } else if (type == 1) {
-            fn_1_610(&npc->dir, &center, &pos);
-            fn_1_648(&npc->dir, &npc->dir);
-            npc->timer = 0;
+            fn_1_610(&boss->dir, &center, &pos);
+            fn_1_648(&boss->dir, &boss->dir);
+            boss->timer = 0;
             fn_1_35C(obj, fn_1_B248);
             return;
         }
     }
-    if (npc->hitF == TRUE) {
-        npc->timer = 0;
+    if (boss->state == TRUE) {
+        boss->timer = 0;
         fn_1_35C(obj, fn_1_B998);
         return;
     }
@@ -599,23 +530,23 @@ void fn_1_9F24(OMOBJ *obj)
 
 void fn_1_AD60(OMOBJ *obj)
 {
-    M607_NPC *npc = obj->data;
+    M607_BOSS *boss = obj->data;
     HuVecF pos;
 
     if (MgSeqModeGet() == MGSEQ_MODE_FINISH) {
         fn_1_35C(obj, fn_1_C004);
         return;
     }
-    MgActorPosGet(npc->actor, &pos);
-    fn_1_8C64(npc, npc->angle, 0.0f, 0.1f);
-    fn_1_8FC8(npc, &pos);
-    if (npc->timer++ >= 10) {
-        npc->timer = 0;
+    MgActorPosGet(boss->actor, &pos);
+    fn_1_8C64(boss, boss->angle, 0.0f, 0.1f);
+    fn_1_8FC8(boss, &pos);
+    if (boss->timer++ >= 10) {
+        boss->timer = 0;
         fn_1_35C(obj, fn_1_9F24);
         return;
     }
-    if (npc->hitF == TRUE) {
-        npc->timer = 0;
+    if (boss->state == TRUE) {
+        boss->timer = 0;
         fn_1_35C(obj, fn_1_B998);
         return;
     }
@@ -623,7 +554,7 @@ void fn_1_AD60(OMOBJ *obj)
 
 void fn_1_B248(OMOBJ *obj)
 {
-    M607_NPC *npc = obj->data;
+    M607_BOSS *boss = obj->data;
     HuVecF center = { 0.0f, 0.0f, 0.0f };
     HuVecF pos;
     HuVecF dir;
@@ -634,21 +565,21 @@ void fn_1_B248(OMOBJ *obj)
         fn_1_35C(obj, fn_1_C004);
         return;
     }
-    MgActorPosGet(npc->actor, &pos);
+    MgActorPosGet(boss->actor, &pos);
     fn_1_610(&dir, &center, &pos);
     dist = fn_1_648(&dir, &dir);
-    fn_1_8C64(npc, atan2f(dir.x, dir.z), 12.0f, 0.1f);
-    fn_1_8FC8(npc, &pos);
-    if (fn_1_8774(npc, 200.0f, list) && rand8() % 20 == 0) {
+    fn_1_8C64(boss, atan2f(dir.x, dir.z), 12.0f, 0.1f);
+    fn_1_8FC8(boss, &pos);
+    if (fn_1_8774(boss, 200.0f, list) && rand8() % 20 == 0) {
         fn_1_35C(obj, fn_1_964C);
         return;
     }
-    if (fn_1_570(&npc->dir, &dir) < 0.0f) {
+    if (fn_1_570(&boss->dir, &dir) < 0.0f) {
         fn_1_35C(obj, fn_1_964C);
         return;
     }
-    if (npc->hitF == TRUE) {
-        npc->timer = 0;
+    if (boss->state == TRUE) {
+        boss->timer = 0;
         fn_1_35C(obj, fn_1_B998);
         return;
     }
@@ -656,7 +587,7 @@ void fn_1_B248(OMOBJ *obj)
 
 void fn_1_B998(OMOBJ *obj)
 {
-    M607_NPC *npc = obj->data;
+    M607_BOSS *boss = obj->data;
     HuVecF dir;
     HuVecF playerPos;
     HuVecF pos;
@@ -665,16 +596,16 @@ void fn_1_B998(OMOBJ *obj)
         fn_1_35C(obj, fn_1_C004);
         return;
     }
-    fn_1_84E4(npc, 2, 4.0f, HU3D_MOTATTR_LOOP);
-    MgActorPosGet(npc->actor, &pos);
-    MgActorPosGet(npc->player->player->actor, &playerPos);
+    fn_1_84E4(boss, 2, 4.0f, HU3D_MOTATTR_LOOP);
+    MgActorPosGet(boss->actor, &pos);
+    MgActorPosGet(boss->player->player->actor, &playerPos);
     fn_1_610(&dir, &playerPos, &pos);
     fn_1_648(&dir, &dir);
-    fn_1_8C64(npc, atan2f(dir.x, dir.z), 0.0f, 0.2f);
-    if (npc->timer++ >= 30) {
-        npc->hitF = FALSE;
-        fn_1_84E4(npc, 1, 4.0f, HU3D_MOTATTR_LOOP);
-        fn_1_D59C(npc->item->no);
+    fn_1_8C64(boss, atan2f(dir.x, dir.z), 0.0f, 0.2f);
+    if (boss->timer++ >= 30) {
+        boss->state = FALSE;
+        fn_1_84E4(boss, 1, 4.0f, HU3D_MOTATTR_LOOP);
+        fn_1_D59C(boss->npc->no);
         fn_1_35C(obj, fn_1_964C);
         return;
     }
@@ -682,9 +613,9 @@ void fn_1_B998(OMOBJ *obj)
 
 void fn_1_C004(OMOBJ *obj)
 {
-    M607_NPC *npc = obj->data;
+    M607_BOSS *boss = obj->data;
 
-    fn_1_84E4(npc, 0, 4.0f, HU3D_MOTATTR_LOOP);
+    fn_1_84E4(boss, 0, 4.0f, HU3D_MOTATTR_LOOP);
     if (MgSeqModeGet() == MGSEQ_MODE_PREWIN) {
         fn_1_35C(obj, fn_1_C0A8);
         return;
@@ -693,7 +624,7 @@ void fn_1_C004(OMOBJ *obj)
 
 void fn_1_C0A8(OMOBJ *obj)
 {
-    M607_NPC *npc = obj->data;
+    M607_BOSS *boss = obj->data;
     HuVecF pos;
     HuVecF dir;
     HuVecF playerPos;
@@ -702,12 +633,12 @@ void fn_1_C0A8(OMOBJ *obj)
     float speed;
     s32 i;
 
-    MgActorPosGet(npc->actor, &pos);
+    MgActorPosGet(boss->actor, &pos);
     fn_1_610(&dir, &lbl_1_data_104, &pos);
     dist = fn_1_648(&dir, &dir);
     if (dist < 30.0f) {
         lbl_1_bss_8++;
-        MgActorPosSetRaw(npc->actor, &lbl_1_data_104);
+        MgActorPosSetRaw(boss->actor, &lbl_1_data_104);
         fn_1_35C(obj, fn_1_CACC);
         return;
     }
@@ -726,23 +657,23 @@ void fn_1_C0A8(OMOBJ *obj)
         }
     }
     speed = (9.0f > dist) ? dist : 9.0f;
-    fn_1_84E4(npc, 1, 4.0f, HU3D_MOTATTR_LOOP);
-    fn_1_8C64(npc, atan2f(dir.x, dir.z), speed, 0.3f);
+    fn_1_84E4(boss, 1, 4.0f, HU3D_MOTATTR_LOOP);
+    fn_1_8C64(boss, atan2f(dir.x, dir.z), speed, 0.3f);
 }
 
 void fn_1_CACC(OMOBJ *obj)
 {
-    M607_NPC *npc = obj->data;
+    M607_BOSS *boss = obj->data;
 
-    fn_1_84E4(npc, 3, 4.0f, HU3D_MOTATTR_LOOP);
-    fn_1_8C64(npc, 0.0f, 0.0f, 0.1f);
+    fn_1_84E4(boss, 3, 4.0f, HU3D_MOTATTR_LOOP);
+    fn_1_8C64(boss, 0.0f, 0.0f, 0.1f);
 }
 
 void fn_1_CEA8(OMOBJ *obj)
 {
-    M607_ITEMMAN *work = obj->data;
+    M607_NPCMAN *work = obj->data;
     HuVecF pos = { -500.0f, 0.0f, -500.0f };
-    void *effData;
+    void *data;
     s32 i;
     s32 j;
 
@@ -759,18 +690,18 @@ void fn_1_CEA8(OMOBJ *obj)
         }
         pos.z += 62.5f;
     }
-    effData = HuDataReadNum(DATANUM(DATA_effect, 0), HU_MEMNUM_OVL);
+    data = HuDataReadNum(DATANUM(DATA_effect, 0), HU_MEMNUM_OVL);
     for (i = 0; i < 10; i++) {
-        lbl_1_bss_24[i] = fn_1_2BC(20, sizeof(M607_ITEM), fn_1_D83C);
+        lbl_1_bss_24[i] = fn_1_2BC(20, sizeof(M607_NPC), fn_1_D83C);
         lbl_1_bss_24[i]->no = i;
-        lbl_1_bss_24[i]->effData = effData;
+        lbl_1_bss_24[i]->data = data;
     }
     fn_1_35C(obj, fn_1_D16C);
 }
 
 void fn_1_D16C(OMOBJ *obj)
 {
-    M607_ITEMMAN *work = obj->data;
+    M607_NPCMAN *work = obj->data;
 
     if (lbl_1_bss_C) {
         fn_1_35C(obj, fn_1_D1C4);
@@ -780,7 +711,7 @@ void fn_1_D16C(OMOBJ *obj)
 
 void fn_1_D1C4(OMOBJ *obj)
 {
-    M607_ITEMMAN *work = obj->data;
+    M607_NPCMAN *work = obj->data;
     u32 sec = MgSeqTimerValueGet() / 60u;
     s32 i;
 
@@ -827,31 +758,31 @@ void fn_1_D464(OMOBJ *obj)
 
 void fn_1_D468(s32 no, s32 playerNo)
 {
-    M607_ITEM *item = fn_1_9FC(no);
+    M607_NPC *npc = fn_1_9FC(no);
 
-    item->player = fn_1_A14(playerNo);
-    item->state = 4;
+    npc->player = fn_1_A14(playerNo);
+    npc->state = 4;
 }
 
 void fn_1_D4C4(s32 no)
 {
-    M607_ITEM *item = fn_1_9FC(no);
-    M607_PLAYER *player = item->player;
+    M607_NPC *npc = fn_1_9FC(no);
+    M607_PLAYER *player = npc->player;
 
     Hu3DModelHookReset(player->player->actor->mdlId);
-    Hu3DModelPosSet(item->obj->mdlId[0], 0.0f, 0.0f, 0.0f);
-    Hu3DModelHookSet(fn_1_A2C()->obj->mdlId[0], "itemhook_R", item->obj->mdlId[0]);
-    fn_1_A2C()->item = item;
+    Hu3DModelPosSet(npc->obj->mdlId[0], 0.0f, 0.0f, 0.0f);
+    Hu3DModelHookSet(fn_1_A2C()->obj->mdlId[0], "itemhook_R", npc->obj->mdlId[0]);
+    fn_1_A2C()->npc = npc;
 }
 
 void fn_1_D59C(s32 no)
 {
-    M607_ITEM *item = fn_1_9FC(no);
+    M607_NPC *npc = fn_1_9FC(no);
 
-    item->player = NULL;
-    item->state = 0;
+    npc->player = NULL;
+    npc->state = 0;
     Hu3DModelHookReset(fn_1_A2C()->obj->mdlId[0]);
-    Hu3DModelAttrSet(item->obj->mdlId[0], HU3D_ATTR_DISPOFF);
+    Hu3DModelAttrSet(npc->obj->mdlId[0], HU3D_ATTR_DISPOFF);
 }
 
 s32 fn_1_D630(s32 no)
@@ -901,22 +832,22 @@ void fn_1_D664(HU3D_MODEL *modelP, HU3D_PARTICLE *particleP, Mtx mtx)
 
 void fn_1_D83C(OMOBJ *obj)
 {
-    M607_ITEM *item = obj->data;
+    M607_NPC *npc = obj->data;
     MGACTOR_PARAM param = { 0 };
     HU3D_PARTICLE *particle;
     HU3D_PARTICLE_DATA *data;
     s32 i;
 
-    item->obj = omAddObjEx(lbl_1_bss_4, 40, 2, 5, -1, NULL);
-    omSetStatBit(item->obj, OM_STAT_MODELPAUSE);
-    item->bigF = (item->no == 0 || item->no == 1) ? TRUE : FALSE;
-    item->obj->mdlId[0] = Hu3DModelCreateData(item->bigF ? DATANUM(DATA_m607, 14) : DATANUM(DATA_m607, 13));
-    item->obj->mdlId[1] = Hu3DParticleCreate(HuSprAnimRead(item->effData), 256);
-    particle = Hu3DData[item->obj->mdlId[1]].hookData;
-    Hu3DParticleBlendModeSet(item->obj->mdlId[1], HU3D_PARTICLE_BLEND_ADDCOL);
-    Hu3DParticleHookSet(item->obj->mdlId[1], fn_1_D664);
-    Hu3DModelLayerSet(item->obj->mdlId[1], 5);
-    Hu3DModelPosSet(item->obj->mdlId[1], 0.0f, 0.0f, 0.0f);
+    npc->obj = omAddObjEx(lbl_1_bss_4, 40, 2, 5, -1, NULL);
+    omSetStatBit(npc->obj, OM_STAT_MODELPAUSE);
+    npc->bigF = (npc->no == 0 || npc->no == 1) ? TRUE : FALSE;
+    npc->obj->mdlId[0] = Hu3DModelCreateData(npc->bigF ? DATANUM(DATA_m607, 14) : DATANUM(DATA_m607, 13));
+    npc->obj->mdlId[1] = Hu3DParticleCreate(HuSprAnimRead(npc->data), 256);
+    particle = Hu3DData[npc->obj->mdlId[1]].hookData;
+    Hu3DParticleBlendModeSet(npc->obj->mdlId[1], HU3D_PARTICLE_BLEND_ADDCOL);
+    Hu3DParticleHookSet(npc->obj->mdlId[1], fn_1_D664);
+    Hu3DModelLayerSet(npc->obj->mdlId[1], 5);
+    Hu3DModelPosSet(npc->obj->mdlId[1], 0.0f, 0.0f, 0.0f);
     data = particle->data;
     for (i = 0; i < particle->maxCnt; i++, data++) {
         data->time = -1;
@@ -924,45 +855,45 @@ void fn_1_D83C(OMOBJ *obj)
     }
     param.height = 10.0f;
     param.radius = sqrtf(92.0f);
-    param.param = item->no + 200;
+    param.param = npc->no + 200;
     param.type = 7;
     param.narrowHook = fn_1_D65C;
     param.attr = 0;
     param.correctHookParam = 0;
     param.correctHook = NULL;
-    item->actor = MgActorCreate(&param, item->obj->mdlId[0]);
-    item->actor->gravity = 1.0f;
+    npc->actor = MgActorCreate(&param, npc->obj->mdlId[0]);
+    npc->actor->gravity = 1.0f;
     for (i = 0; i < 5; i++) {
-        item->obj->mtnId[i] = Hu3DJointMotionData(item->obj->mdlId[0], item->bigF ? lbl_1_data_90[i] : lbl_1_data_7C[i]);
+        npc->obj->mtnId[i] = Hu3DJointMotionData(npc->obj->mdlId[0], npc->bigF ? lbl_1_data_90[i] : lbl_1_data_7C[i]);
     }
-    Hu3DMotionShiftSet(item->obj->mdlId[0], item->obj->mtnId[1], 0.0f, 4.0f, HU3D_MOTATTR_LOOP);
-    Hu3DModelShadowSet(item->actor->mdlId);
-    item->state = 0;
-    MgPlayerColDisable(item->actor);
-    Hu3DModelAttrSet(item->obj->mdlId[0], HU3D_ATTR_DISPOFF);
-    item->timer = 0;
-    item->seNo = -1;
+    Hu3DMotionShiftSet(npc->obj->mdlId[0], npc->obj->mtnId[1], 0.0f, 4.0f, HU3D_MOTATTR_LOOP);
+    Hu3DModelShadowSet(npc->actor->mdlId);
+    npc->state = 0;
+    MgPlayerColDisable(npc->actor);
+    Hu3DModelAttrSet(npc->obj->mdlId[0], HU3D_ATTR_DISPOFF);
+    npc->timer = 0;
+    npc->seNo = -1;
     fn_1_35C(obj, fn_1_DCCC);
 }
 
 void fn_1_DCCC(OMOBJ *obj)
 {
-    M607_ITEM *item = obj->data;
+    M607_NPC *npc = obj->data;
 
     if (MgSeqModeGet() == MGSEQ_MODE_FINISH) {
         fn_1_35C(obj, fn_1_E544);
         return;
     }
-    if (item->state == 1) {
-        item->actor->rotY = 360.0f * frandf();
-        item->actor->velY = 0.0f;
-        MgPlayerColEnable(item->actor, &item->pos);
-        Hu3DModelAttrReset(item->obj->mdlId[0], HU3D_ATTR_DISPOFF);
-        item->swingTo = (rand8() % 2 == 0) ? 1.0f : -1.0f;
-        item->swing = frandf();
-        item->rotSpeed = 8.0f * frandf() - 4.0f;
-        if (item->bigF) {
-            item->seNo = HuAudFXEmiterPlay(0x64F, &item->pos);
+    if (npc->state == 1) {
+        npc->actor->rotY = 360.0f * frandf();
+        npc->actor->velY = 0.0f;
+        MgPlayerColEnable(npc->actor, &npc->pos);
+        Hu3DModelAttrReset(npc->obj->mdlId[0], HU3D_ATTR_DISPOFF);
+        npc->swingTo = (rand8() % 2 == 0) ? 1.0f : -1.0f;
+        npc->swing = frandf();
+        npc->rotSpeed = 8.0f * frandf() - 4.0f;
+        if (npc->bigF) {
+            npc->seNo = HuAudFXEmiterPlay(0x64F, &npc->pos);
         }
         fn_1_35C(obj, fn_1_DE2C);
         return;
@@ -971,58 +902,58 @@ void fn_1_DCCC(OMOBJ *obj)
 
 void fn_1_DE2C(OMOBJ *obj)
 {
-    M607_ITEM *item = obj->data;
+    M607_NPC *npc = obj->data;
     HuVecF pos;
 
     if (MgSeqModeGet() == MGSEQ_MODE_FINISH) {
-        if (item->timer % 2 == 0) {
-            Hu3DModelAttrSet(item->obj->mdlId[0], HU3D_ATTR_DISPOFF);
+        if (npc->timer % 2 == 0) {
+            Hu3DModelAttrSet(npc->obj->mdlId[0], HU3D_ATTR_DISPOFF);
         } else {
-            Hu3DModelAttrReset(item->obj->mdlId[0], HU3D_ATTR_DISPOFF);
+            Hu3DModelAttrReset(npc->obj->mdlId[0], HU3D_ATTR_DISPOFF);
         }
-        if (item->timer++ >= 90) {
-            Hu3DModelAttrSet(item->obj->mdlId[0], HU3D_ATTR_DISPOFF);
+        if (npc->timer++ >= 90) {
+            Hu3DModelAttrSet(npc->obj->mdlId[0], HU3D_ATTR_DISPOFF);
             fn_1_35C(obj, NULL);
             return;
         }
     }
-    item->swing += (item->swingTo - item->swing) / 15.0f;
-    if (fabsf(item->swing - item->swingTo) < 0.01f) {
-        item->swingTo = -item->swingTo;
+    npc->swing += (npc->swingTo - npc->swing) / 15.0f;
+    if (fabsf(npc->swing - npc->swingTo) < 0.01f) {
+        npc->swingTo = -npc->swingTo;
     }
-    fn_1_410(&item->actor->vel, 10.0f * item->swing, 2.0f + 15.0f * -fabsf(item->swing), 0.0f);
-    item->actor->rotY += item->rotSpeed;
-    if (item->swing > 0.0f) {
+    fn_1_410(&npc->actor->vel, 10.0f * npc->swing, 2.0f + 15.0f * -fabsf(npc->swing), 0.0f);
+    npc->actor->rotY += npc->rotSpeed;
+    if (npc->swing > 0.0f) {
         float maxTime;
         float time;
 
-        Hu3DMotionSet(item->obj->mdlId[0], item->obj->mtnId[2]);
-        maxTime = Hu3DMotionMaxTimeGet(item->obj->mdlId[0]);
-        time = maxTime * fabsf(item->swing);
+        Hu3DMotionSet(npc->obj->mdlId[0], npc->obj->mtnId[2]);
+        maxTime = Hu3DMotionMaxTimeGet(npc->obj->mdlId[0]);
+        time = maxTime * fabsf(npc->swing);
         time = (time > maxTime) ? maxTime : ((time < 0.0f) ? 0.0f : time);
-        Hu3DMotionTimeSet(item->obj->mdlId[0], time);
+        Hu3DMotionTimeSet(npc->obj->mdlId[0], time);
     } else {
         float maxTime;
         float time;
 
-        Hu3DMotionSet(item->obj->mdlId[0], item->obj->mtnId[3]);
-        maxTime = Hu3DMotionMaxTimeGet(item->obj->mdlId[0]);
-        time = maxTime * fabsf(item->swing);
+        Hu3DMotionSet(npc->obj->mdlId[0], npc->obj->mtnId[3]);
+        maxTime = Hu3DMotionMaxTimeGet(npc->obj->mdlId[0]);
+        time = maxTime * fabsf(npc->swing);
         time = (time > maxTime) ? maxTime : ((time < 0.0f) ? 0.0f : time);
-        Hu3DMotionTimeSet(item->obj->mdlId[0], time);
+        Hu3DMotionTimeSet(npc->obj->mdlId[0], time);
     }
-    MgActorPosGet(item->actor, &pos);
+    MgActorPosGet(npc->actor, &pos);
     if (pos.y <= 10.0f) {
-        item->state = 2;
-        Hu3DMotionSet(item->obj->mdlId[0], item->obj->mtnId[0]);
+        npc->state = 2;
+        Hu3DMotionSet(npc->obj->mdlId[0], npc->obj->mtnId[0]);
         fn_1_35C(obj, fn_1_E34C);
         return;
     }
-    if (item->bigF) {
-        HuAudFXEmiterUpDate(item->seNo, (HuVecF *)&item->actor);
+    if (npc->bigF) {
+        HuAudFXEmiterUpDate(npc->seNo, (HuVecF *)&npc->actor);
     }
-    if (item->bigF) {
-        HU3D_MODELID mdlId = item->obj->mdlId[1];
+    if (npc->bigF) {
+        HU3D_MODELID mdlId = npc->obj->mdlId[1];
         HU3D_PARTICLE *particle = Hu3DData[mdlId].hookData;
         HU3D_PARTICLE_DATA *data = particle->data;
         s32 num = 0;
@@ -1042,22 +973,22 @@ void fn_1_DE2C(OMOBJ *obj)
 
 void fn_1_E34C(OMOBJ *obj)
 {
-    M607_ITEM *item = obj->data;
+    M607_NPC *npc = obj->data;
 
     if (MgSeqModeGet() == MGSEQ_MODE_FINISH) {
         fn_1_35C(obj, fn_1_E544);
         return;
     }
-    if (item->state == 3) {
-        MgPlayerColDisable(item->actor);
-        Hu3DModelHookSet(item->player->player->actor->mdlId, CharModelItemHookGet(item->player->charNo, 2, 0), item->obj->mdlId[0]);
-        if (item->player->charNo == 8) {
-            Hu3DModelPosSet(item->obj->mdlId[0], 0.0f, 0.0f, -18.0f);
+    if (npc->state == 3) {
+        MgPlayerColDisable(npc->actor);
+        Hu3DModelHookSet(npc->player->player->actor->mdlId, CharModelItemHookGet(npc->player->charNo, 2, 0), npc->obj->mdlId[0]);
+        if (npc->player->charNo == 8) {
+            Hu3DModelPosSet(npc->obj->mdlId[0], 0.0f, 0.0f, -18.0f);
         } else {
-            Hu3DModelPosSet(item->obj->mdlId[0], 0.0f, 0.0f, 0.0f);
+            Hu3DModelPosSet(npc->obj->mdlId[0], 0.0f, 0.0f, 0.0f);
         }
-        Hu3DModelRotSet(item->obj->mdlId[0], 0.0f, 0.0f, 0.0f);
-        Hu3DMotionSet(item->obj->mdlId[0], item->obj->mtnId[4]);
+        Hu3DModelRotSet(npc->obj->mdlId[0], 0.0f, 0.0f, 0.0f);
+        Hu3DMotionSet(npc->obj->mdlId[0], npc->obj->mtnId[4]);
         fn_1_35C(obj, fn_1_E4D0);
         return;
     }
@@ -1065,13 +996,13 @@ void fn_1_E34C(OMOBJ *obj)
 
 void fn_1_E4D0(OMOBJ *obj)
 {
-    M607_ITEM *item = obj->data;
+    M607_NPC *npc = obj->data;
 
     if (MgSeqModeGet() == MGSEQ_MODE_FINISH) {
         fn_1_35C(obj, fn_1_E544);
         return;
     }
-    if (item->state == 0) {
+    if (npc->state == 0) {
         fn_1_35C(obj, fn_1_DCCC);
         return;
     }
@@ -1079,16 +1010,16 @@ void fn_1_E4D0(OMOBJ *obj)
 
 void fn_1_E544(OMOBJ *obj)
 {
-    M607_ITEM *item = obj->data;
+    M607_NPC *npc = obj->data;
 
-    if (item->timer % 2 == 0) {
-        Hu3DModelAttrSet(item->obj->mdlId[0], HU3D_ATTR_DISPOFF);
+    if (npc->timer % 2 == 0) {
+        Hu3DModelAttrSet(npc->obj->mdlId[0], HU3D_ATTR_DISPOFF);
     } else {
-        Hu3DModelAttrReset(item->obj->mdlId[0], HU3D_ATTR_DISPOFF);
+        Hu3DModelAttrReset(npc->obj->mdlId[0], HU3D_ATTR_DISPOFF);
     }
-    item->timer++;
-    if (item->timer >= 90 || item->player) {
-        Hu3DModelAttrSet(item->obj->mdlId[0], HU3D_ATTR_DISPOFF);
+    npc->timer++;
+    if (npc->timer >= 90 || npc->player) {
+        Hu3DModelAttrSet(npc->obj->mdlId[0], HU3D_ATTR_DISPOFF);
         fn_1_35C(obj, NULL);
         return;
     }
