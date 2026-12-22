@@ -39,8 +39,8 @@ public:
     CModel m_model;       /* 0x14 */
     CModel m_shadowModel; /* 0x16 */
     int m_seNo;           /* 0x18 */
-    bool m_finishF;          /* 0x1C */
-    bool m_readyF;         /* 0x1D */
+    bool m_finishF;       /* 0x1C */
+    bool m_readyF;        /* 0x1D */
     Vec m_startPos;       /* 0x20 */
     Vec m_pos;            /* 0x2C */
     Vec m_vel;            /* 0x38 */

@@ -1,4 +1,4 @@
-/* button.h -- button.cpp's classes: m648::CButton, the character on the other side of a player's ball that holds up the
+/* button.h -- button.cpp's classes: m648::CButton, the character on the other side of a player's target that holds up the
  * button to press, and m648::CButtonMan, their manager. The names are guesses. */
 #ifndef M648DLL_BUTTON_H
 #define M648DLL_BUTTON_H
@@ -53,8 +53,8 @@ public:
     CModel m_buttonL;  /* 0x12 */
     CModel m_buttonR;  /* 0x14 */
     ProcFunc m_proc;   /* 0x18 */
-    bool m_readyF;      /* 0x24 the button is up */
-    bool m_nextF;       /* 0x25 */
+    bool m_readyF;     /* 0x24 the button is up */
+    bool m_nextF;      /* 0x25 */
     int m_comDif;      /* 0x28 */
     int m_no;          /* 0x2C */
     Vec m_pos;         /* 0x30 */
