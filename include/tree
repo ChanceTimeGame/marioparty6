@@ -1,0 +1,597 @@
+/*  <tree> -- Metrowerks MSL C++ red-black tree (__tree), first reconstructed from Mario Party 5
+ *  m539 drum.cpp, extended from m648's event.cpp and game_object_man.cpp (CodeWarrior GC 1.3.2, -O0,p -inline auto).
+ *  Internal header of <map> and <set>; the spellings are load-bearing, see the notes.
+ *
+ *  Object (12 bytes, 16 when the comparison is not an empty base that shares its address):
+ *                      +0 size_     compressed_pair<size_type, allocator_type>   (value_alloc() = this)
+ *                      +4 header_   compressed_pair<node_base*, node allocator>  first_ = root; end_node() = &header_
+ *                      +8 leftmost_ compressed_pair<node_base*, value_compare>   begin; the comparison is the empty base
+ *  Node (0x14):        +0 left_, +4 right_, +8 parent_ (parent pointer | color, bit 0: 1 = red), +0xC data_
+ *  The end node is the header: only its left_ (the root) exists, and the root's parent is the header,
+ *  so the rotations update the root through the parent link; the root& argument only ends the loop.
+ */
+#ifndef _TREE
+#define _TREE
+
+#include <mslconfig>
+#include <memory>
+#include <limits>
+#include <iterator>
+#include <utility>
+
+namespace std {
+
+// The part that does not depend on the element type: one instance serves every tree (m648: event.cpp's map and
+// set and game_object_man.cpp's maps call the same functions).
+template <int N>
+class __red_black_tree
+{
+public:
+	struct node_base;
+
+	// The tagged parent word.  It is an object of its own: retail reaches it through its address
+	// (`addi rX,node,8` when the node is itself a temporary), and set_parent keeps the color bit.
+	class parent_color
+	{
+	public:
+		node_base* ptr() const { return (node_base*)(p_ & ~1UL); }
+		node_base* parent() const { return ptr(); }
+		void set_parent(node_base* p) { p_ = (unsigned long)p | (p_ & 1); }
+		// x's parent, this color (the rotations' y->set_parent(x->parent()))
+		void set_parent(const parent_color& x) { p_ = (x.p_ & ~1UL) | (p_ & 1); }
+		bool is_red() const { return (bool)(p_ & 1); }
+		void set_color(bool red) { if (red) p_ = p_ | 1; else p_ = p_ & ~1UL; }
+
+		unsigned long p_;
+	};
+
+	struct node_base
+	{
+		node_base*   left_;
+		node_base*   right_;
+		parent_color parent_;
+
+		// color(): bool -> unsigned char is the second byte temporary retail shows before `== 1`.
+		unsigned char color() const { return parent_.is_red(); }
+		// Written as `p = p | 1`, not `p |= 1`: `this` is then referenced twice, which is the
+		// reference count CodeWarrior ranks register candidates by (balance_insert's allocation).
+		void set_red() { parent_.p_ = parent_.p_ | 1; }
+		void set_black() { parent_.p_ = parent_.p_ & ~1UL; }
+		bool is_red() const { return parent_.is_red(); }
+		void set_color(unsigned char c) { parent_.set_color(c); }
+
+		static node_base* min(node_base* n)
+		{
+			while (n->left_ != 0)
+				n = n->left_;
+			return n;
+		}
+	};
+
+	static void increment(node_base*& n);
+	static void balance_insert(node_base* x, node_base* root);
+	// m648's copy has the rotations inlined (888 instructions; 886 of the same shape with `inline` on them, which
+	// then breaks balance_insert): retail emits it after the rotations, this file emits it before them.
+	static void balance_erase(node_base* z, node_base* root);
+	static void rotate_right(node_base* x, node_base*& root);
+	static void rotate_left(node_base* x, node_base*& root);
+};
+
+// n = the next node in order
+template <int N>
+void
+__red_black_tree<N>::increment(node_base*& n)
+{
+	if (n->right_ != 0)
+		n = node_base::min(n->right_);
+	else
+	{
+		while (n != n->parent_.parent()->left_)
+			n = n->parent_.parent();
+		n = n->parent_.parent();
+	}
+}
+
+template <int N>
+void
+__red_black_tree<N>::balance_insert(node_base* x, node_base* root)
+{
+	x->set_red();
+	while (x != root && x->parent_.parent()->color() == 1)
+	{
+		if (x->parent_.parent() == x->parent_.parent()->parent_.parent()->left_)
+		{
+			node_base* y = x->parent_.parent()->parent_.parent()->right_;
+			if (y != 0 && y->color() == 1)
+			{
+				x->parent_.parent()->set_black();
+				y->set_black();
+				x = x->parent_.parent()->parent_.parent();
+				x->set_red();
+			}
+			else
+			{
+				if (x == x->parent_.parent()->right_)
+				{
+					x = x->parent_.parent();
+					rotate_left(x, root);
+				}
+				x->parent_.parent()->set_black();
+				x->parent_.parent()->parent_.parent()->set_red();
+				rotate_right(x->parent_.parent()->parent_.parent(), root);
+			}
+		}
+		else
+		{
+			node_base* y = x->parent_.parent()->parent_.parent()->left_;
+			if (y != 0 && y->color() == 1)
+			{
+				x->parent_.parent()->set_black();
+				y->set_black();
+				x = x->parent_.parent()->parent_.parent();
+				x->set_red();
+			}
+			else
+			{
+				if (x == x->parent_.parent()->left_)
+				{
+					x = x->parent_.parent();
+					rotate_right(x, root);
+				}
+				x->parent_.parent()->set_black();
+				x->parent_.parent()->parent_.parent()->set_red();
+				rotate_left(x->parent_.parent()->parent_.parent(), root);
+			}
+		}
+	}
+	root->set_black();
+}
+
+template <int N>
+void
+__red_black_tree<N>::rotate_right(node_base* x, node_base*& root)
+{
+	node_base* y = x->left_;
+	if (root == x)
+		root = y;
+	x->left_ = y->right_;
+	if (y->right_ != 0)
+		y->right_->parent_.set_parent(x);
+	y->parent_.set_parent(x->parent_);
+	if (x == x->parent_.parent()->left_)
+		x->parent_.parent()->left_ = y;
+	else
+		x->parent_.parent()->right_ = y;
+	y->right_ = x;
+	x->parent_.set_parent(y);
+}
+
+template <int N>
+void
+__red_black_tree<N>::rotate_left(node_base* x, node_base*& root)
+{
+	node_base* y = x->right_;
+	if (root == x)
+		root = y;
+	x->right_ = y->left_;
+	if (y->left_ != 0)
+		y->left_->parent_.set_parent(x);
+	y->parent_.set_parent(x->parent_);
+	if (x == x->parent_.parent()->left_)
+		x->parent_.parent()->left_ = y;
+	else
+		x->parent_.parent()->right_ = y;
+	y->left_ = x;
+	x->parent_.set_parent(y);
+}
+
+template <int N>
+void
+__red_black_tree<N>::balance_erase(node_base* z, node_base* root)
+{
+	node_base* y = z;
+	if (z->left_ != 0 && z->right_ != 0)
+		increment(y);
+	node_base* x = y->left_ != 0 ? y->left_ : y->right_;
+	node_base* w = y->parent_.parent();
+	if (x != 0)
+		x->parent_.set_parent(w);
+	bool left;
+	if (y == y->parent_.parent()->left_)
+	{
+		y->parent_.parent()->left_ = x;
+		left = true;
+	}
+	else
+	{
+		y->parent_.parent()->right_ = x;
+		left = false;
+	}
+	bool black = y->color() == 0;
+	if (y != z)
+	{
+		y->parent_.set_parent(z->parent_);
+		if (z == y->parent_.parent()->left_)
+			y->parent_.parent()->left_ = y;
+		else
+			y->parent_.parent()->right_ = y;
+		y->left_ = z->left_;
+		if (y->left_ != 0)
+			y->left_->parent_.set_parent(y);
+		else
+			w = y;
+		y->right_ = z->right_;
+		if (y->right_ != 0)
+			y->right_->parent_.set_parent(y);
+		else
+			w = y;
+		y->set_color(z->color());
+		if (root == z)
+			root = y;
+	}
+	else if (x == 0 && z == root)
+		black = false;
+	if (black)
+	{
+		while (x != root && (x == 0 || x->color() == 0))
+		{
+			if (left)
+			{
+				node_base* s = w->right_;
+				if (s->color() == 1)
+				{
+					s->set_black();
+					w->set_red();
+					rotate_left(w, root);
+					s = w->right_;
+				}
+				if ((s->left_ == 0 || s->left_->color() == 0) && (s->right_ == 0 || s->right_->color() == 0))
+				{
+					s->set_red();
+					x = w;
+					w = x->parent_.parent();
+					left = x == w->left_;
+				}
+				else
+				{
+					if (s->right_ == 0 || s->right_->color() == 0)
+					{
+						s->left_->set_black();
+						s->set_red();
+						rotate_right(s, root);
+						s = w->right_;
+					}
+					s->set_color(w->color());
+					w->set_black();
+					s->right_->set_black();
+					rotate_left(w, root);
+					x = root;
+				}
+			}
+			else
+			{
+				node_base* s = w->left_;
+				if (s->color() == 1)
+				{
+					s->set_black();
+					w->set_red();
+					rotate_right(w, root);
+					s = w->left_;
+				}
+				if ((s->left_ == 0 || s->left_->color() == 0) && (s->right_ == 0 || s->right_->color() == 0))
+				{
+					s->set_red();
+					x = w;
+					w = x->parent_.parent();
+					left = x == w->left_;
+				}
+				else
+				{
+					if (s->left_ == 0 || s->left_->color() == 0)
+					{
+						s->right_->set_black();
+						s->set_red();
+						rotate_left(s, root);
+						s = w->left_;
+					}
+					s->set_color(w->color());
+					w->set_black();
+					s->left_->set_black();
+					rotate_right(w, root);
+					x = root;
+				}
+			}
+		}
+		if (x != 0)
+			x->set_black();
+	}
+}
+
+template <class T, class Compare, class Allocator>
+class __tree
+{
+public:
+	typedef T                                   value_type;
+	typedef Compare                             value_compare;
+	typedef Allocator                           allocator_type;
+	typedef typename Allocator::size_type       size_type;
+	typedef typename Allocator::difference_type difference_type;
+	typedef typename Allocator::reference       reference;
+	typedef typename Allocator::const_reference const_reference;
+	typedef typename Allocator::pointer         pointer;
+	typedef typename Allocator::const_pointer   const_pointer;
+
+	typedef __red_black_tree<1>         tree_base;
+	typedef tree_base::node_base        node_base;
+
+	struct node
+		: public node_base
+	{
+		value_type data_;
+	};
+
+	typedef allocator<node> node_allocator_type;
+
+	class const_iterator;
+	class iterator
+	{
+	public:
+		iterator() {}
+		// not explicit: find() and end() return a node pointer through this conversion, which is
+		// what puts the constructed iterator's address through a stack slot in retail.
+		iterator(node_base* n) : node_(n) {}
+		reference operator*() const { return ((node*)node_)->data_; }
+		pointer operator->() const { return &((node*)node_)->data_; }
+		iterator& operator++() { tree_base::increment(node_); return *this; }
+		bool operator==(const iterator& y) const { return node_ == y.node_; }
+		bool operator!=(const iterator& y) const { return node_ != y.node_; }
+	private:
+		node_base* node_;
+		friend class __tree;
+		friend class const_iterator;
+	};
+
+	class const_iterator
+	{
+	public:
+		const_iterator() {}
+		const_iterator(const iterator& i) : it_(i) {}
+		const_reference operator*() const { return *it_; }
+		const_iterator& operator++() { tree_base::increment(it_.node_); return *this; }
+		bool operator==(const const_iterator& y) const { return it_.node_ == y.it_.node_; }
+		bool operator!=(const const_iterator& y) const { return it_.node_ != y.it_.node_; }
+	private:
+		iterator it_;
+		friend class __tree;
+	};
+
+	__tree(const value_compare& comp, const allocator_type& a);
+	__tree(const __tree& x);
+	~__tree() { if (root()) destroy(root()); }
+
+	iterator begin() { return leftmost_.first(); }
+	iterator end() { return end_node(); }
+	size_type size() const { return size_.first(); }
+	bool empty() const { return size_.first() == 0; }
+	size_type max_size() const { return numeric_limits<size_type>::max(); }
+
+	template <class K> iterator find(const K& x);
+	void erase(iterator position);
+	pair<iterator, bool> insert_unique(const value_type& x);
+	// map::operator[]: the value at x, inserted with a default second when absent
+	template <class K> reference find_or_insert(const K& x);
+
+private:
+	Metrowerks::compressed_pair<size_type, allocator_type>        size_;		// +0
+	Metrowerks::compressed_pair<node_base*, node_allocator_type>  header_;		// +4 first_ = root
+	Metrowerks::compressed_pair<node_base*, value_compare>        leftmost_;	// +8 begin
+
+	node_base* end_node() { return (node_base*)&header_; }
+	// root() goes through root_base(): two inline levels below the destructor (m648 event.cpp 13A68, 150A8)
+	node* root() const { return (node*)header_.first(); }
+	node_base*& root_base() { return header_.first(); }
+	node*& root() { return (node*&)root_base(); }
+	allocator_type&      value_alloc() { return size_.second(); }
+	node_allocator_type& node_alloc() { return header_.second(); }
+	node_base*& begin_node() { return leftmost_.first(); }
+	const value_compare& comp() const { return leftmost_.second(); }
+
+	void destroy(node_base* x);
+	node* copy_tree(node* n);
+	node_base* insert_node_at(node_base* parent, bool left, bool leftmost, const value_type& x);
+};
+
+template <class T, class Compare, class Allocator>
+template <class K>
+typename __tree<T, Compare, Allocator>::iterator
+__tree<T, Compare, Allocator>::find(const K& x)
+{
+	node_base* n = root();
+	node_base* y = end_node();
+	while (n != 0)
+	{
+		if (!comp()(((node*)n)->data_, x))
+		{
+			y = n;
+			n = n->left_;
+		}
+		else
+			n = n->right_;
+	}
+	if (y == end_node() || comp()(x, ((node*)y)->data_))
+		return end();
+	return y;
+}
+
+template <class T, class Compare, class Allocator>
+void
+__tree<T, Compare, Allocator>::destroy(node_base* x)
+{
+	if (x->left_ != 0)
+		destroy(x->left_);
+	if (x->right_ != 0)
+		destroy(x->right_);
+	value_alloc().destroy(&((node*)x)->data_);
+	node_alloc().deallocate((node*)x, 1);
+}
+
+template <class T, class Compare, class Allocator>
+pair<typename __tree<T, Compare, Allocator>::iterator, bool>
+__tree<T, Compare, Allocator>::insert_unique(const value_type& x)
+{
+	node_base* j = 0;
+	node_base* y = end_node();
+	node_base* n = root();
+	bool left = true;
+	bool leftmost = true;
+	while (n != 0)
+	{
+		y = n;
+		if (comp()(x, ((node*)n)->data_))
+		{
+			n = n->left_;
+			left = true;
+		}
+		else
+		{
+			j = y;
+			n = n->right_;
+			left = false;
+			leftmost = false;
+		}
+	}
+	if (j == 0 || comp()(((node*)j)->data_, x))
+	{
+		n = insert_node_at(y, left, leftmost, x);
+		return pair<iterator, bool>(iterator(n), true);
+	}
+	return pair<iterator, bool>(iterator(j), false);
+}
+
+template <class T, class Compare, class Allocator>
+__tree<T, Compare, Allocator>::__tree(const value_compare& comp, const allocator_type& a)
+	: size_(0, a),
+	  header_(0),
+	  leftmost_(comp)
+{
+	leftmost_.first() = end_node();
+}
+
+template <class T, class Compare, class Allocator>
+typename __tree<T, Compare, Allocator>::node_base*
+__tree<T, Compare, Allocator>::insert_node_at(node_base* parent, bool left, bool leftmost, const value_type& x)
+{
+	if (size() > max_size() - 1)
+		__msl_error("tree::insert length error\n");
+	node* n = node_alloc().allocate(1);
+	value_alloc().construct(&n->data_, x);
+	n->left_ = n->right_ = 0;
+	n->parent_.set_parent(parent);
+	if (left)
+		parent->left_ = n;
+	else
+		parent->right_ = n;
+	++size_.first();
+	tree_base::balance_insert(n, root());
+	if (leftmost)
+		leftmost_.first() = n;
+	return n;
+}
+
+template <class T, class Compare, class Allocator>
+__tree<T, Compare, Allocator>::__tree(const __tree& x)
+	: size_(x.size_),
+	  header_(x.header_),
+	  leftmost_(x.leftmost_)
+{
+	if (x.root() != 0)
+	{
+		root() = copy_tree(x.root());
+		root()->parent_.set_parent(end_node());
+		begin_node() = node_base::min(root());
+	}
+	else
+		leftmost_.first() = end_node();
+}
+
+template <class T, class Compare, class Allocator>
+typename __tree<T, Compare, Allocator>::node*
+__tree<T, Compare, Allocator>::copy_tree(node* n)
+{
+	node* p = node_alloc().allocate(1);
+	p->left_ = p->right_ = 0;
+	if (n->left_ != 0)
+	{
+		p->left_ = copy_tree((node*)n->left_);
+		p->left_->parent_.set_parent(p);
+	}
+	if (n->right_ != 0)
+	{
+		p->right_ = copy_tree((node*)n->right_);
+		p->right_->parent_.set_parent(p);
+	}
+	value_alloc().construct(&p->data_, n->data_);
+	p->set_color(n->color());
+	return p;
+}
+
+template <class T, class Compare, class Allocator>
+void
+__tree<T, Compare, Allocator>::erase(iterator position)
+{
+	node* n = (node*)position.node_;
+	if (position == begin())
+		leftmost_.first() = (++position).node_;
+	tree_base::balance_erase(n, root());
+	value_alloc().destroy(&n->data_);
+	node_alloc().deallocate(n, 1);
+	--size_.first();
+}
+
+template <class T, class Compare, class Allocator>
+template <class K>
+typename __tree<T, Compare, Allocator>::reference
+__tree<T, Compare, Allocator>::find_or_insert(const K& x)
+{
+	node* j = 0;
+	node_base* y = end_node();
+	node* n = root();
+	bool left = true;
+	bool leftmost = true;
+	while (n != 0)
+	{
+		y = n;
+		if (comp()(x, n->data_))
+		{
+			n = (node*)n->left_;
+			left = true;
+		}
+		else
+		{
+			j = (node*)y;
+			n = (node*)n->right_;
+			left = false;
+			leftmost = false;
+		}
+	}
+	if (j == 0 || comp()(j->data_, x))
+		return ((node*)insert_node_at(y, left, leftmost, value_type(x, typename value_type::second_type())))->data_;
+	return j->data_;
+}
+
+// Erase by key: a function template of its own in retail (m648 14E30, behind set::erase; map::erase is a
+// member that does the same, m648 1A688).
+template <class Tree, class K>
+typename Tree::size_type
+__erase_key(Tree& t, const K& x)
+{
+	typename Tree::iterator i = t.find(x);
+	if (i == t.end())
+		return 0;
+	t.erase(i);
+	return 1;
+}
+
+} // namespace std
+
+#endif

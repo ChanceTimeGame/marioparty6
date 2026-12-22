@@ -504,7 +504,7 @@ void CPatapata::setMotion(int no, bool once, float shift)
 {
     CPatapataSet *set = CPatapataSet::getInstance();
     HU3D_MODELID id = m_model->id();
-    s16 motion = set->m_mot_id[no];
+    s16 motion = set->m_mot_id.at(no);
     if (m_motion != no) {
         Hu3DModelAttrReset(id, HU3D_MOTATTR_PAUSE);
         Hu3DMotionShiftSet(id, motion, 0.0f, shift, !once ? HU3D_MOTATTR_LOOP : 0);

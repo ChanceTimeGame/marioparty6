@@ -74,7 +74,7 @@ CPlayer::CPlayer(int no)
     m_night = GWMgTimeGet();
     createItem();
     CharModelStepSet(m_charNo, 0);
-    Hu3DMotionAttrSet(m_mot_id[10], 1);
+    Hu3DMotionAttrSet(m_mot_id.at(10), 1);
     CharMotionUpdateSet(m_charNo, 0x930001, FALSE);
     CharMotionUpdateSet(m_charNo, 0x930002, FALSE);
     CharMotionUpdateSet(m_charNo, 0x930004, FALSE);
@@ -103,7 +103,7 @@ void CPlayer::addMotion(unsigned int dataNum)
 void CPlayer::setMotion(int no, bool force, bool once, float shift)
 {
     HU3D_MODELID id = m_model->id();
-    s16 motion = m_mot_id[no];
+    s16 motion = m_mot_id.at(no);
     if (m_motion != no || force) {
         Hu3DModelAttrReset(id, HU3D_MOTATTR_PAUSE);
         CharMotionShiftSet(m_charNo, motion, 0.0f, shift, !once ? HU3D_MOTATTR_LOOP : 0);
