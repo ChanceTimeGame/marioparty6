@@ -26,7 +26,7 @@ public:
     virtual void on_close() = 0;          /* 0x14 */
 
     void setup(int objMax, int prio);
-    void actorSetup(int objMax, int prio);
+    void actorSetup();
     static void ObjUpdate(OMOBJ *obj);
     void update();
     static void MgExit(OMOBJ *obj);
