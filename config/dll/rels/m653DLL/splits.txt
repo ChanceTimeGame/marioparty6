@@ -84,8 +84,10 @@ REL/m653DLL/event.cpp:
 	.data       start:0x000011E8 end:0x000012C8
 	.bss        start:0x000000D8 end:0x000000DC
 
-REL/m653DLL/tu_17544.cpp:
+REL/m653DLL/event_hm.cpp:
 	.text       start:0x00017544 end:0x00018214
+	.rodata     start:0x00000778 end:0x000007B0
+	.data       start:0x000012C8 end:0x00001310
 
 REL/m653DLL/game_object.cpp:
 	.text       start:0x00018214 end:0x0001838C
@@ -125,8 +127,13 @@ REL/m653DLL/mt19937.cpp:
 	.text       start:0x0001D594 end:0x0001E594
 	.rodata     start:0x000008D0 end:0x00000940
 
-REL/m653DLL/tu_1E594.cpp:
-	.text       start:0x0001E594 end:0x0001E958
+REL/m653DLL/particle.cpp:
+	.text       start:0x0001E594 end:0x0001E878
+	.rodata     start:0x00000940 end:0x00000978
+
+REL/m653DLL/plane.cpp:
+	.text       start:0x0001E878 end:0x0001E958
+	.rodata     start:0x00000978 end:0x000009B0
 
 REL/m653DLL/p_chara.cpp:
 	.text       start:0x0001E958 end:0x0001EA18
@@ -152,8 +159,9 @@ REL/m653DLL/scene_shadow.cpp:
 	.data       start:0x000014C0 end:0x00001528
 	.bss        start:0x00000AC0 end:0x00000AC8
 
-REL/m653DLL/tu_22AD4.cpp:
+REL/m653DLL/sphere.cpp:
 	.text       start:0x00022AD4 end:0x00022FFC
+	.rodata     start:0x00000AA0 end:0x00000B08
 
 REL/m653DLL/startup.cpp:
 	.text       start:0x00022FFC end:0x000230A4
