@@ -5,3 +5,148 @@ Sections:
 	.rodata     type:rodata align:8
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/m672DLL/tu_0000.cpp:
+	.text       start:0x00000000 end:0x000005B4
+	.ctors      start:0x00000000 end:0x00000004
+
+REL/m672DLL/tu_05B4.cpp:
+	.text       start:0x000005B4 end:0x00008024
+	.ctors      start:0x00000004 end:0x00000008
+
+REL/m672DLL/tu_8024.cpp:
+	.text       start:0x00008024 end:0x0000A348
+	.ctors      start:0x00000008 end:0x0000000C
+
+REL/m672DLL/tu_A348.cpp:
+	.text       start:0x0000A348 end:0x0000FC10
+	.ctors      start:0x0000000C end:0x00000010
+
+REL/m672DLL/tu_FC10.cpp:
+	.text       start:0x0000FC10 end:0x000100E4
+	.ctors      start:0x00000010 end:0x00000014
+
+REL/m672DLL/sound3d.cpp:
+	.text       start:0x000100E4 end:0x000124C0
+	.rodata     start:0x000006B0 end:0x000006E8
+	.data       start:0x00000618 end:0x000006E8
+
+REL/m672DLL/heap.cpp:
+	.text       start:0x000124C0 end:0x00012640
+	.rodata     start:0x000006E8 end:0x00000720
+	.data       start:0x000006E8 end:0x00000708
+	.bss        start:0x00000068 end:0x0000006C
+
+REL/global_destructor_chain.c:
+	.text       start:0x00012640 end:0x000126C8
+	.dtors      start:0x00000000 end:0x00000004
+	.bss        start:0x00000070 end:0x00000074
+
+REL/ptmf.c:
+	.text       start:0x000126C8 end:0x00012810
+	.rodata     start:0x00000720 end:0x0000072C
+
+REL/m672DLL/new.cpp:
+	.text       start:0x00012810 end:0x000129D8
+	.rodata     start:0x00000730 end:0x00000768
+	.data       start:0x00000708 end:0x00000730
+
+REL/m672DLL/com_pad.cpp:
+	.text       start:0x000129D8 end:0x00013494
+	.rodata     start:0x00000768 end:0x000007C0
+
+REL/m672DLL/camera.cpp:
+	.text       start:0x00013494 end:0x00013CA0
+	.rodata     start:0x000007C0 end:0x00000830
+
+REL/m672DLL/event.cpp:
+	.text       start:0x00013CA0 end:0x000198E0
+	.rodata     start:0x00000830 end:0x00000890
+	.data       start:0x00000730 end:0x00000810
+	.bss        start:0x00000078 end:0x0000007C
+
+REL/m672DLL/event_hm.cpp:
+	.text       start:0x000198E0 end:0x0001A5B0
+	.rodata     start:0x00000890 end:0x000008C8
+	.data       start:0x00000810 end:0x00000858
+
+REL/m672DLL/game_object.cpp:
+	.text       start:0x0001A5B0 end:0x0001A728
+	.rodata     start:0x000008C8 end:0x00000908
+	.data       start:0x00000858 end:0x00000880
+
+REL/m672DLL/game_object2.cpp:
+	.text       start:0x0001A728 end:0x0001A858
+	.rodata     start:0x00000908 end:0x00000948
+	.data       start:0x00000880 end:0x00000898
+
+REL/m672DLL/game_object_man.cpp:
+	.text       start:0x0001A858 end:0x0001CCD0
+	.rodata     start:0x00000948 end:0x00000988
+	.data       start:0x00000898 end:0x00000920
+
+REL/m672DLL/divide.cpp:
+	.text       start:0x0001CCD0 end:0x0001CDB4
+
+REL/m672DLL/free.cpp:
+	.text       start:0x0001CDB4 end:0x0001D078
+	.data       start:0x00000920 end:0x00000940
+
+REL/m672DLL/linknode.cpp:
+	.text       start:0x0001D078 end:0x0001DA54
+	.rodata     start:0x00000988 end:0x000009C8
+
+REL/m672DLL/minigame_core.cpp:
+	.text       start:0x0001DA54 end:0x0001E5D0
+	.ctors      start:0x00000014 end:0x00000018
+	.rodata     start:0x000009C8 end:0x00000A20
+	.data       start:0x00000940 end:0x00000978
+	.bss        start:0x00000080 end:0x0000008C
+
+REL/m672DLL/model.cpp:
+	.text       start:0x0001E5D0 end:0x0001FA60
+	.rodata     start:0x00000A20 end:0x00000A28
+	.data       start:0x00000978 end:0x00000998
+	.bss        start:0x00000090 end:0x00000092
+
+REL/m672DLL/model_motion.cpp:
+	.text       start:0x0001FA60 end:0x00020834
+	.data       start:0x00000998 end:0x00000A18
+
+REL/m672DLL/mt19937.cpp:
+	.text       start:0x00020834 end:0x00021834
+	.rodata     start:0x00000A28 end:0x00000A98
+
+REL/m672DLL/particle.cpp:
+	.text       start:0x00021834 end:0x00021B18
+	.rodata     start:0x00000A98 end:0x00000AD0
+
+REL/m672DLL/random.cpp:
+	.text       start:0x00021B18 end:0x00021CA8
+	.ctors      start:0x00000018 end:0x0000001C
+	.rodata     start:0x00000AD0 end:0x00000B10
+	.bss        start:0x00000098 end:0x00000A60
+
+REL/runtime.c:
+	.text       start:0x00021CA8 end:0x000226EC
+	.rodata     start:0x00000B10 end:0x00000B28
+
+REL/m672DLL/startup.cpp:
+	.text       start:0x000226EC end:0x00022794
+	.rodata     start:0x00000B28 end:0x00000B68
+
+REL/m672DLL/subthread.cpp:
+	.text       start:0x00022794 end:0x00022A80
+	.rodata     start:0x00000B68 end:0x00000BA8
+	.data       start:0x00000A18 end:0x00000A78
+
+REL/m672DLL/thread.cpp:
+	.text       start:0x00022A80 end:0x00022EF8
+	.rodata     start:0x00000BA8 end:0x00000BF8
+	.data       start:0x00000A78 end:0x00000B24
+	.bss        start:0x00000A60 end:0x00000A61
+
+REL/m672DLL/timer.cpp:
+	.text       start:0x00022EF8 end:0x00023344
+	.rodata     start:0x00000BF8 end:0x00000C35
+	.data       start:0x00000B28 end:0x00000B45

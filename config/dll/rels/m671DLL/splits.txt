@@ -5,3 +5,151 @@ Sections:
 	.rodata     type:rodata align:32
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/m671DLL/tu_0000.cpp:
+	.text       start:0x00000000 end:0x000012A8
+	.ctors      start:0x00000000 end:0x00000004
+
+REL/m671DLL/tu_12A8.cpp:
+	.text       start:0x000012A8 end:0x000049C0
+	.ctors      start:0x00000004 end:0x00000008
+
+REL/m671DLL/tu_49C0.cpp:
+	.text       start:0x000049C0 end:0x00006B8C
+	.ctors      start:0x00000008 end:0x0000000C
+
+REL/m671DLL/tu_6B8C.cpp:
+	.text       start:0x00006B8C end:0x0000823C
+	.ctors      start:0x0000000C end:0x00000010
+
+REL/m671DLL/tu_823C.cpp:
+	.text       start:0x0000823C end:0x0000B3A8
+	.ctors      start:0x00000010 end:0x00000014
+
+REL/m671DLL/tu_B3A8.cpp:
+	.text       start:0x0000B3A8 end:0x0000B480
+	.ctors      start:0x00000014 end:0x00000018
+
+REL/m671DLL/tu_B480.cpp:
+	.text       start:0x0000B480 end:0x0000EABC
+	.ctors      start:0x00000018 end:0x0000001C
+
+REL/m671DLL/sound3d.cpp:
+	.text       start:0x0000EABC end:0x00010E98
+	.rodata     start:0x00000550 end:0x00000588
+	.data       start:0x00000710 end:0x000007E0
+
+REL/m671DLL/heap.cpp:
+	.text       start:0x00010E98 end:0x00011018
+	.rodata     start:0x00000588 end:0x000005C0
+	.data       start:0x000007E0 end:0x00000800
+	.bss        start:0x00000090 end:0x00000094
+
+REL/global_destructor_chain.c:
+	.text       start:0x00011018 end:0x000110A0
+	.dtors      start:0x00000000 end:0x00000004
+	.bss        start:0x00000098 end:0x0000009C
+
+REL/ptmf.c:
+	.text       start:0x000110A0 end:0x000111E8
+	.rodata     start:0x000005C0 end:0x000005CC
+
+REL/m671DLL/new.cpp:
+	.text       start:0x000111E8 end:0x000113B0
+	.rodata     start:0x000005D0 end:0x00000608
+	.data       start:0x00000800 end:0x00000828
+
+REL/m671DLL/com_pad.cpp:
+	.text       start:0x000113B0 end:0x00011E6C
+	.rodata     start:0x00000608 end:0x00000660
+
+REL/m671DLL/camera.cpp:
+	.text       start:0x00011E6C end:0x00012678
+	.rodata     start:0x00000660 end:0x000006D0
+
+REL/m671DLL/event.cpp:
+	.text       start:0x00012678 end:0x000182B8
+	.rodata     start:0x000006D0 end:0x00000730
+	.data       start:0x00000828 end:0x00000908
+	.bss        start:0x000000A0 end:0x000000A4
+
+REL/m671DLL/event_hm.cpp:
+	.text       start:0x000182B8 end:0x00018F88
+	.rodata     start:0x00000730 end:0x00000768
+	.data       start:0x00000908 end:0x00000950
+
+REL/m671DLL/game_object.cpp:
+	.text       start:0x00018F88 end:0x00019100
+	.rodata     start:0x00000768 end:0x000007A8
+	.data       start:0x00000950 end:0x00000978
+
+REL/m671DLL/game_object2.cpp:
+	.text       start:0x00019100 end:0x00019230
+	.rodata     start:0x000007A8 end:0x000007E8
+	.data       start:0x00000978 end:0x00000990
+
+REL/m671DLL/game_object_man.cpp:
+	.text       start:0x00019230 end:0x0001B6A8
+	.rodata     start:0x000007E8 end:0x00000828
+	.data       start:0x00000990 end:0x00000A18
+
+REL/m671DLL/divide.cpp:
+	.text       start:0x0001B6A8 end:0x0001B78C
+
+REL/m671DLL/free.cpp:
+	.text       start:0x0001B78C end:0x0001BA50
+	.data       start:0x00000A18 end:0x00000A38
+
+REL/m671DLL/linknode.cpp:
+	.text       start:0x0001BA50 end:0x0001C42C
+	.rodata     start:0x00000828 end:0x00000868
+
+REL/m671DLL/minigame_core.cpp:
+	.text       start:0x0001C42C end:0x0001CFA8
+	.ctors      start:0x0000001C end:0x00000020
+	.rodata     start:0x00000868 end:0x000008C0
+	.data       start:0x00000A38 end:0x00000A70
+	.bss        start:0x000000A8 end:0x000000B4
+
+REL/m671DLL/model.cpp:
+	.text       start:0x0001CFA8 end:0x0001E438
+	.rodata     start:0x000008C0 end:0x000008C8
+	.data       start:0x00000A70 end:0x00000A90
+	.bss        start:0x000000B8 end:0x000000BA
+
+REL/m671DLL/model_motion.cpp:
+	.text       start:0x0001E438 end:0x0001F20C
+	.data       start:0x00000A90 end:0x00000B10
+
+REL/m671DLL/mt19937.cpp:
+	.text       start:0x0001F20C end:0x0002020C
+	.rodata     start:0x000008C8 end:0x00000938
+
+REL/m671DLL/particle.cpp:
+	.text       start:0x0002020C end:0x000204F0
+	.rodata     start:0x00000938 end:0x00000970
+
+REL/m671DLL/random.cpp:
+	.text       start:0x000204F0 end:0x00020680
+	.ctors      start:0x00000020 end:0x00000024
+	.rodata     start:0x00000970 end:0x000009B0
+	.bss        start:0x000000C0 end:0x00000A88
+
+REL/runtime.c:
+	.text       start:0x00020680 end:0x000210C4
+	.rodata     start:0x000009B0 end:0x000009C8
+
+REL/m671DLL/startup.cpp:
+	.text       start:0x000210C4 end:0x0002116C
+	.rodata     start:0x000009C8 end:0x00000A08
+
+REL/m671DLL/subthread.cpp:
+	.text       start:0x0002116C end:0x00021458
+	.rodata     start:0x00000A08 end:0x00000A48
+	.data       start:0x00000B10 end:0x00000B70
+
+REL/m671DLL/thread.cpp:
+	.text       start:0x00021458 end:0x000218D0
+	.rodata     start:0x00000A48 end:0x00000A98
+	.data       start:0x00000B70 end:0x00000C1C
+	.bss        start:0x00000A88 end:0x00000A89

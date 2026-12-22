@@ -5,3 +5,156 @@ Sections:
 	.rodata     type:rodata align:32
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/m673DLL/tu_0000.cpp:
+	.text       start:0x00000000 end:0x000009B4
+	.ctors      start:0x00000000 end:0x00000004
+
+REL/m673DLL/tu_09B4.cpp:
+	.text       start:0x000009B4 end:0x000075E0
+	.ctors      start:0x00000004 end:0x00000008
+
+REL/m673DLL/tu_75E0.cpp:
+	.text       start:0x000075E0 end:0x0000C09C
+	.ctors      start:0x00000008 end:0x0000000C
+
+REL/m673DLL/tu_C09C.cpp:
+	.text       start:0x0000C09C end:0x000113E0
+	.ctors      start:0x0000000C end:0x00000010
+
+REL/m673DLL/tu_113E0.cpp:
+	.text       start:0x000113E0 end:0x0001189C
+	.ctors      start:0x00000010 end:0x00000014
+
+REL/m673DLL/sound3d.cpp:
+	.text       start:0x0001189C end:0x00013C78
+	.rodata     start:0x00000738 end:0x00000770
+	.data       start:0x000008F0 end:0x000009C0
+
+REL/m673DLL/heap.cpp:
+	.text       start:0x00013C78 end:0x00013DF8
+	.rodata     start:0x00000770 end:0x000007A8
+	.data       start:0x000009C0 end:0x000009E0
+	.bss        start:0x000000B0 end:0x000000B4
+
+REL/global_destructor_chain.c:
+	.text       start:0x00013DF8 end:0x00013E80
+	.dtors      start:0x00000000 end:0x00000004
+	.bss        start:0x000000B8 end:0x000000BC
+
+REL/ptmf.c:
+	.text       start:0x00013E80 end:0x00013FC8
+	.rodata     start:0x000007A8 end:0x000007B4
+
+REL/m673DLL/new.cpp:
+	.text       start:0x00013FC8 end:0x00014190
+	.rodata     start:0x000007B8 end:0x000007F0
+	.data       start:0x000009E0 end:0x00000A08
+
+REL/m673DLL/com_pad.cpp:
+	.text       start:0x00014190 end:0x00014C4C
+	.rodata     start:0x000007F0 end:0x00000848
+
+REL/m673DLL/camera.cpp:
+	.text       start:0x00014C4C end:0x00015458
+	.rodata     start:0x00000848 end:0x000008B8
+
+REL/m673DLL/camera_ut1.cpp:
+	.text       start:0x00015458 end:0x000157DC
+	.rodata     start:0x000008B8 end:0x00000900
+
+REL/m673DLL/debug.cpp:
+	.text       start:0x000157DC end:0x00015A24
+	.rodata     start:0x00000900 end:0x00000958
+
+REL/m673DLL/event.cpp:
+	.text       start:0x00015A24 end:0x0001B664
+	.rodata     start:0x00000958 end:0x000009B8
+	.data       start:0x00000A08 end:0x00000AE8
+	.bss        start:0x000000C0 end:0x000000C4
+
+REL/m673DLL/event_hm.cpp:
+	.text       start:0x0001B664 end:0x0001C334
+	.rodata     start:0x000009B8 end:0x000009F0
+	.data       start:0x00000AE8 end:0x00000B30
+
+REL/m673DLL/game_object.cpp:
+	.text       start:0x0001C334 end:0x0001C4AC
+	.rodata     start:0x000009F0 end:0x00000A30
+	.data       start:0x00000B30 end:0x00000B58
+
+REL/m673DLL/game_object2.cpp:
+	.text       start:0x0001C4AC end:0x0001C5DC
+	.rodata     start:0x00000A30 end:0x00000A70
+	.data       start:0x00000B58 end:0x00000B70
+
+REL/m673DLL/game_object_man.cpp:
+	.text       start:0x0001C5DC end:0x0001EA54
+	.rodata     start:0x00000A70 end:0x00000AB0
+	.data       start:0x00000B70 end:0x00000BF8
+
+REL/m673DLL/divide.cpp:
+	.text       start:0x0001EA54 end:0x0001EB38
+
+REL/m673DLL/free.cpp:
+	.text       start:0x0001EB38 end:0x0001EDFC
+	.data       start:0x00000BF8 end:0x00000C18
+
+REL/m673DLL/linknode.cpp:
+	.text       start:0x0001EDFC end:0x0001F7D8
+	.rodata     start:0x00000AB0 end:0x00000AF0
+
+REL/m673DLL/minigame_core.cpp:
+	.text       start:0x0001F7D8 end:0x00020354
+	.ctors      start:0x00000014 end:0x00000018
+	.rodata     start:0x00000AF0 end:0x00000B48
+	.data       start:0x00000C18 end:0x00000C50
+	.bss        start:0x000000C8 end:0x000000D4
+
+REL/m673DLL/model.cpp:
+	.text       start:0x00020354 end:0x000217E4
+	.rodata     start:0x00000B48 end:0x00000B50
+	.data       start:0x00000C50 end:0x00000C70
+	.bss        start:0x000000D8 end:0x000000DA
+
+REL/m673DLL/model_motion.cpp:
+	.text       start:0x000217E4 end:0x000225B8
+	.data       start:0x00000C70 end:0x00000CF0
+
+REL/m673DLL/mt19937.cpp:
+	.text       start:0x000225B8 end:0x000235B8
+	.rodata     start:0x00000B50 end:0x00000BC0
+
+REL/m673DLL/particle.cpp:
+	.text       start:0x000235B8 end:0x0002389C
+	.rodata     start:0x00000BC0 end:0x00000BF8
+
+REL/m673DLL/random.cpp:
+	.text       start:0x0002389C end:0x00023A2C
+	.ctors      start:0x00000018 end:0x0000001C
+	.rodata     start:0x00000BF8 end:0x00000C38
+	.bss        start:0x000000E0 end:0x00000AA8
+
+REL/runtime.c:
+	.text       start:0x00023A2C end:0x00024470
+	.rodata     start:0x00000C38 end:0x00000C50
+
+REL/m673DLL/startup.cpp:
+	.text       start:0x00024470 end:0x00024518
+	.rodata     start:0x00000C50 end:0x00000C90
+
+REL/m673DLL/subthread.cpp:
+	.text       start:0x00024518 end:0x00024804
+	.rodata     start:0x00000C90 end:0x00000CD0
+	.data       start:0x00000CF0 end:0x00000D50
+
+REL/m673DLL/thread.cpp:
+	.text       start:0x00024804 end:0x00024C7C
+	.rodata     start:0x00000CD0 end:0x00000D20
+	.data       start:0x00000D50 end:0x00000DFC
+	.bss        start:0x00000AA8 end:0x00000AA9
+
+REL/m673DLL/timer.cpp:
+	.text       start:0x00024C7C end:0x000250C8
+	.rodata     start:0x00000D20 end:0x00000D5D
+	.data       start:0x00000E00 end:0x00000E1D
