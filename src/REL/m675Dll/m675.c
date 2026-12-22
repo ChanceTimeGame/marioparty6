@@ -948,7 +948,7 @@ s32 fn_1_BE60(M675_OBJ *base)
             base->subTime = 0;
             base->actMode = 0;
             base->targetRotY = 0.0f;
-            if (frand() & 1) {
+            if ((s32)frand() & 1) {
                 base->subMode++;
             }
         case 2:
