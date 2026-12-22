@@ -494,7 +494,7 @@ void fn_1_112C(HU3D_MODEL *modelP, Mtx *mtx)
                         if (lbl_1_bss_A168[i][j].type) {
                             if (!lbl_1_bss_20 || k == (lbl_1_bss_A168[i][j].state == 2 && lbl_1_bss_A168[i][j].unk54 && lbl_1_bss_A168[i][j].effectNo != -1)) {
                                 if (k == 1) {
-                                    effP = &Hu3DData[lbl_1_bss_A0FC->mdlId[lbl_1_bss_A168[i][j].effectNo * 4 + (i + 48)]];
+                                    effP = &Hu3DData[lbl_1_bss_A0FC->mdlId[i + (lbl_1_bss_A168[i][j].effectNo * 4 + 48)]];
                                 }
                                 x = lbl_1_bss_A168[i][j].x;
                                 y = 2;
