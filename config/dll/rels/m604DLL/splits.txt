@@ -19,29 +19,91 @@ REL/m604DLL/tu_78AC.cpp:
 	.ctors      start:0x00000008 end:0x0000000C
 
 REL/m604DLL/tu_14A38.cpp:
-	.text       start:0x00014A38 end:0x00016920
+	.text       start:0x00014A38 end:0x000167A0
+
+REL/m604DLL/heap.cpp:
+	.text       start:0x000167A0 end:0x00016920
+	.rodata     start:0x000009F8 end:0x00000A30
+	.data       start:0x00000910 end:0x00000930
+	.bss        start:0x00000060 end:0x00000064
 
 REL/global_destructor_chain.c:
 	.text       start:0x00016920 end:0x000169A8
 	.dtors      start:0x00000000 end:0x00000004
+	.bss        start:0x00000068 end:0x0000006C
 
 REL/ptmf.c:
 	.text       start:0x000169A8 end:0x00016AF0
+	.rodata     start:0x00000A30 end:0x00000A3C
 
-REL/m604DLL/tu_16AF0.cpp:
-	.text       start:0x00016AF0 end:0x0001850C
+REL/m604DLL/new.cpp:
+	.text       start:0x00016AF0 end:0x00016CB8
+	.rodata     start:0x00000A40 end:0x00000A78
+	.data       start:0x00000930 end:0x00000958
+
+REL/m604DLL/camera.cpp:
+	.text       start:0x00016CB8 end:0x000174C4
+	.rodata     start:0x00000A78 end:0x00000AE8
+
+REL/m604DLL/divide.cpp:
+	.text       start:0x000174C4 end:0x000175A8
+
+REL/m604DLL/free.cpp:
+	.text       start:0x000175A8 end:0x0001786C
+	.data       start:0x00000958 end:0x00000978
+
+REL/m604DLL/linknode.cpp:
+	.text       start:0x0001786C end:0x00018248
+	.rodata     start:0x00000AE8 end:0x00000B28
+
+REL/m604DLL/gameobject.cpp:
+	.text       start:0x00018248 end:0x00018564
 	.ctors      start:0x0000000C end:0x00000010
+	.bss        start:0x00000070 end:0x00000088
 
-REL/m604DLL/tu_1850C.cpp:
-	.text       start:0x0001850C end:0x000190E0
+REL/m604DLL/minigame_core.cpp:
+	.text       start:0x00018564 end:0x000190E0
 	.ctors      start:0x00000010 end:0x00000014
+	.rodata     start:0x00000B28 end:0x00000B80
+	.data       start:0x00000978 end:0x000009B0
+	.bss        start:0x00000088 end:0x00000094
 
-REL/m604DLL/tu_190E0.cpp:
-	.text       start:0x000190E0 end:0x0001B700
+REL/m604DLL/model.cpp:
+	.text       start:0x000190E0 end:0x0001A570
+	.rodata     start:0x00000B80 end:0x00000B88
+	.data       start:0x000009B0 end:0x000009D0
+	.bss        start:0x00000098 end:0x0000009A
+
+REL/m604DLL/mt19937.cpp:
+	.text       start:0x0001A570 end:0x0001B570
+	.rodata     start:0x00000B88 end:0x00000BF8
+
+REL/m604DLL/random.cpp:
+	.text       start:0x0001B570 end:0x0001B700
 	.ctors      start:0x00000014 end:0x00000018
+	.rodata     start:0x00000BF8 end:0x00000C38
+	.bss        start:0x000000A0 end:0x00000A68
 
 REL/runtime.c:
 	.text       start:0x0001B700 end:0x0001C144
+	.rodata     start:0x00000C38 end:0x00000C50
 
-REL/m604DLL/tu_1C144.cpp:
-	.text       start:0x0001C144 end:0x0001CD9C
+REL/m604DLL/startup.cpp:
+	.text       start:0x0001C144 end:0x0001C1EC
+	.rodata     start:0x00000C50 end:0x00000C90
+
+REL/m604DLL/subthread.cpp:
+	.text       start:0x0001C1EC end:0x0001C4D8
+	.rodata     start:0x00000C90 end:0x00000CD0
+	.data       start:0x000009D0 end:0x00000A30
+
+REL/m604DLL/thread.cpp:
+	.text       start:0x0001C4D8 end:0x0001C950
+	.rodata     start:0x00000CD0 end:0x00000D20
+	.data       start:0x00000A30 end:0x00000AE0
+	.bss        start:0x00000A68 end:0x00000A69
+
+REL/m604DLL/timer.cpp:
+	.text       start:0x0001C950 end:0x0001CD9C
+	.rodata     start:0x00000D20 end:0x00000D5D
+	.data       start:0x00000AE0 end:0x00000AFD
