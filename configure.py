@@ -1941,7 +1941,7 @@ config.libs = [
             Object(Matching, "REL/m673DLL/marker.cpp"),
             Object(Matching, "REL/m673DLL/boss.cpp"),
             Object(Matching, "REL/m673DLL/light.cpp"),
-            Object(NonMatching, "REL/m673DLL/objectsetup.cpp"),
+            Object(Matching, "REL/m673DLL/objectsetup.cpp"),
             Object(Matching, "REL/m673DLL/camera_obj.cpp"),
             Object(Matching, "REL/m673DLL/dark.cpp"),
             Object(Matching, "REL/m673DLL/player.cpp"),
