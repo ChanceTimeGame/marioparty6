@@ -135,8 +135,14 @@ REL/m681DLL/ctrl_point.cpp:
 	.data       start:0x000006E0 end:0x00000718
 	.bss        start:0x000000D0 end:0x000000D8
 
-REL/m681DLL/tu_D9DC.cpp:
-	.text       start:0x0000D9DC end:0x0000EB10
+REL/m681DLL/chara.cpp:
+	.text       start:0x0000D9DC end:0x0000DB70
+	.rodata     start:0x00000650 end:0x00000688
+
+REL/m681DLL/chara_motion.cpp:
+	.text       start:0x0000DB70 end:0x0000EB10
+	.rodata     start:0x00000688 end:0x000006C8
+	.data       start:0x00000718 end:0x00001420
 
 REL/m681DLL/debug.cpp:
 	.text       start:0x0000EB10 end:0x0000ED58
@@ -195,8 +201,13 @@ REL/m681DLL/mt19937.cpp:
 	.text       start:0x0001AC74 end:0x0001BC74
 	.rodata     start:0x000008E0 end:0x00000950
 
-REL/m681DLL/tu_1BC74.cpp:
-	.text       start:0x0001BC74 end:0x0001D1A4
+REL/m681DLL/p_chara.cpp:
+	.text       start:0x0001BC74 end:0x0001BD34
+
+REL/m681DLL/p_info.cpp:
+	.text       start:0x0001BD34 end:0x0001D1A4
+	.rodata     start:0x00000950 end:0x00000968
+	.data       start:0x000016D0 end:0x00001758
 
 REL/m681DLL/random.cpp:
 	.text       start:0x0001D1A4 end:0x0001D334
