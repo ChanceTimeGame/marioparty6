@@ -18,21 +18,51 @@ REL/m671DLL/tu_49C0.cpp:
 	.text       start:0x000049C0 end:0x00006B8C
 	.ctors      start:0x00000008 end:0x0000000C
 
-REL/m671DLL/tu_6B8C.cpp:
-	.text       start:0x00006B8C end:0x0000823C
+REL/m671DLL/world.cpp:
+	.text       start:0x00006B8C end:0x000077D8
+	.rodata     start:0x00000218 end:0x00000258
+	.data       start:0x00000270 end:0x00000340
+
+REL/m671DLL/gamemaster.cpp:
+	.text       start:0x000077D8 end:0x00008260
 	.ctors      start:0x0000000C end:0x00000010
+	.rodata     start:0x00000258 end:0x00000298
+	.data       start:0x00000340 end:0x00000388
+	.bss        start:0x00000048 end:0x00000060
 
-REL/m671DLL/tu_823C.cpp:
-	.text       start:0x0000823C end:0x0000B3A8
+REL/m671DLL/field.cpp:
+	.text       start:0x00008260 end:0x000088B0
+	.data       start:0x00000388 end:0x000003B0
+
+REL/m671DLL/boss.cpp:
+	.text       start:0x000088B0 end:0x0000B3A8
 	.ctors      start:0x00000010 end:0x00000014
+	.rodata     start:0x00000298 end:0x000003B0
+	.data       start:0x000003B0 end:0x000004E8
+	.bss        start:0x00000060 end:0x00000068
 
-REL/m671DLL/tu_B3A8.cpp:
+REL/m671DLL/objectsetup.cpp:
 	.text       start:0x0000B3A8 end:0x0000B480
 	.ctors      start:0x00000014 end:0x00000018
+	.rodata     start:0x000003B0 end:0x000003C8
+	.bss        start:0x00000068 end:0x00000078
 
-REL/m671DLL/tu_B480.cpp:
-	.text       start:0x0000B480 end:0x0000EABC
+REL/m671DLL/camera_obj.cpp:
+	.text       start:0x0000B480 end:0x0000BD84
+	.rodata     start:0x000003C8 end:0x00000428
+	.data       start:0x000004E8 end:0x00000538
+
+REL/m671DLL/sky.cpp:
+	.text       start:0x0000BD84 end:0x0000C4DC
+	.rodata     start:0x00000428 end:0x00000448
+	.data       start:0x00000538 end:0x00000550
+
+REL/m671DLL/player.cpp:
+	.text       start:0x0000C4DC end:0x0000EABC
 	.ctors      start:0x00000018 end:0x0000001C
+	.rodata     start:0x00000448 end:0x00000550
+	.data       start:0x00000550 end:0x00000710
+	.bss        start:0x00000078 end:0x00000090
 
 REL/m671DLL/sound3d.cpp:
 	.text       start:0x0000EABC end:0x00010E98
