@@ -1,17 +1,5 @@
-#define _MATH_H
 #include "REL/m676Dll/m676.h"
 #include "string.h"
-
-#define M_PI 3.141592653589793
-
-double cos(double x);
-double sin(double x);
-double fmod(double x, double y);
-
-static inline float fmodf(float x, float m)
-{
-    return (float)fmod((double)x, (double)m);
-}
 
 #include "datadir_enum.h"
 
@@ -42,7 +30,7 @@ M676_SPHERE lbl_1_bss_4[20];
 MGTIMER *lbl_1_bss_0;
 
 OM_CAMERA_VIEW lbl_1_data_0[2] = {
-    { { -175.0f, 4800.0f, -43.0f }, { 0.0f, 0.0f, 0.0f }, 2345.0f },
+    { { 0.0f, -175.0f, 4800.0f }, { -43.0f, 0.0f, 0.0f }, 2345.0f },
     { { 0.0f, -500.0f, 4800.0f }, { -43.0f, 0.0f, 0.0f }, 2500.0f },
 };
 HuVecF lbl_1_data_38 = { 0.0f, 800.0f, 0.0f };
@@ -69,6 +57,7 @@ MGSEQ_PARAM lbl_1_data_CC = {
     fn_1_9E8,
     fn_1_A20,
 };
+HuVecF lbl_1_data_F4 = { 0.0f, 0.0f, 0.0f };
 
 int _prolog(void)
 {
