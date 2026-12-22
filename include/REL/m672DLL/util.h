@@ -3,6 +3,7 @@
 #define M672DLL_UTIL_H
 
 #include "REL/m672DLL/game.h"
+#include "REL/m672DLL/model.h"
 
 template <class T>
 T SecToFrame(T sec);
@@ -36,6 +37,20 @@ inline Vec &SetVec(Vec *v, const Vec &src)
     v->y = src.y;
     v->z = src.z;
     return *v;
+}
+
+inline Vec &CopyVec(Vec &dst, const Vec &src)
+{
+    dst.x = src.x;
+    dst.y = src.y;
+    dst.z = src.z;
+    return dst;
+}
+
+/* the id of an object that is a model */
+inline HU3D_MODELID ModelId(const CModel *model)
+{
+    return model->id();
 }
 
 inline float Length(const Vec &v)
