@@ -191,6 +191,11 @@ void fn_1_D7E0(void);
 s32 fn_1_D820(void);
 s32 fn_1_D830(void);
 
+static inline void WallGet(s32 x, s32 z, M679_WALL *wall)
+{
+    *wall = lbl_1_bss_68B4[lbl_1_bss_7E6C.stageNo].wall[x + z * 16];
+}
+
 void fn_1_6BD0(MGACTOR *actor)
 {
     HuVecF norm;
@@ -204,7 +209,7 @@ void fn_1_6BD0(MGACTOR *actor)
     x = M679_CELL(pos.x);
     z = M679_CELL(pos.z);
     if (MgActorColCodeGet(actor, &code) && (code & 0x100)) {
-        wall = lbl_1_bss_68B4[lbl_1_bss_7E6C.stageNo].wall[x + z * 16];
+        WallGet(x, z, &wall);
         MgActorColNormalGet(actor, &norm);
         if ((1.0f == norm.x && wall.dir[2] == 0) || (-1.0f == norm.x && wall.dir[3] == 0)) {
             if (M679_CELLPOS(z) < pos.z) {
@@ -272,10 +277,10 @@ void fn_1_6EB4(OMOBJ *obj)
 
 void fn_1_70EC(OMOBJ *obj)
 {
-    s32 time;
-    s32 j;
-    s32 i;
     s32 score;
+    s32 i;
+    s32 j;
+    s32 time;
 
     if (WipeCheck() != 1) {
         if (lbl_1_bss_7E6C.clearF == 1) {
@@ -469,16 +474,7 @@ void fn_1_7D94(void)
 
 void fn_1_7E38(OMOBJ *obj)
 {
-    HuVecF pos;
-    HuVecF rot;
-    HuVecF stk;
-    HuVecF actorPos;
-    s32 x;
-    s32 z;
-    s32 playerX;
-    s32 playerZ;
     s32 hitF;
-    float scale;
 
     hitF = 0;
     lbl_1_bss_7E6C.player->actor->velWorld.x = 0.0f;
@@ -512,6 +508,16 @@ void fn_1_7E38(OMOBJ *obj)
         }
     }
     if (lbl_1_data_C4 != 0) {
+        HuVecF pos;
+        HuVecF rot;
+        HuVecF stk;
+        HuVecF actorPos;
+        s32 x;
+        s32 z;
+        s32 playerX;
+        s32 playerZ;
+        float scale;
+
         fn_1_7D94();
         fn_1_AD40(0);
         if (lbl_1_bss_7E6C.player->motNo == 0) {
@@ -577,6 +583,7 @@ void fn_1_7E38(OMOBJ *obj)
         else if (fn_1_7798() == 1) {
             fn_1_D6B4();
             obj->objFunc = fn_1_74EC;
+            return;
         }
     }
 }
@@ -849,6 +856,7 @@ void fn_1_A09C(OMOBJ *obj)
             fn_1_9D70(npc, &lbl_1_bss_E4[0][0].pos, 0.0f, 0.0f);
             npc->state = 4;
             obj->objFunc = fn_1_C8C0;
+            return;
         }
     }
 }
@@ -1069,9 +1077,16 @@ void fn_1_B1F8(M679_NPC *npc)
     }
 }
 
-static inline s32 WallCheck(M679_WALL wall, s32 dir)
+static inline void WallPosGet(HuVecF *pos, M679_WALL *wall)
 {
-    return wall.dir[dir];
+    s32 stageNo;
+    s32 x;
+    s32 z;
+
+    stageNo = lbl_1_bss_7E6C.stageNo;
+    x = M679_CELL(pos->x);
+    z = M679_CELL(pos->z);
+    *wall = lbl_1_bss_68B4[stageNo].wall[x + z * 16];
 }
 
 void fn_1_C100(M679_NPC *npc)
@@ -1087,17 +1102,15 @@ void fn_1_C100(M679_NPC *npc)
     stageNo = lbl_1_bss_7E6C.stageNo;
     Hu3DModelPosGet(npc->mdlId, &pos);
     if (npc->cellX == -1 || npc->cellZ == -1) {
-        s32 no = lbl_1_bss_7E6C.stageNo;
-        s32 wallX = M679_CELL(pos.x);
-        s32 wallZ = M679_CELL(pos.z);
-
-        wall = lbl_1_bss_68B4[no].wall[wallX + wallZ * 16];
+        WallPosGet(&pos, &wall);
         do {
             x = M679_CELL(pos.x);
             z = M679_CELL(pos.z);
             dir = rand8() % 4;
             for (i = 0; i < 4; i++) {
-                if (WallCheck(wall, dir) == 0) {
+                M679_WALL check = wall;
+
+                if (check.dir[dir] == 0) {
                     break;
                 }
                 dir = (dir + 1) % 4;
@@ -1139,10 +1152,9 @@ void fn_1_C100(M679_NPC *npc)
 
 void fn_1_C7C4(OMOBJ *obj)
 {
-    M679_NPC *npc;
+    M679_NPC *npc = obj->data;
     HuVecF pos = { 0.0f, 0.0f, 0.0f };
 
-    npc = obj->data;
     pos.x = 300.0f;
     pos.z = 300.0f;
     Hu3DModelPosSetV(npc->mdlId, &pos);
@@ -1185,7 +1197,7 @@ void fn_1_C8C0(OMOBJ *obj)
     }
     switch (npc->state) {
         case 0:
-            break;
+            return;
         case 1:
             if (npc->stageNo < lbl_1_bss_7E6C.stageNo) {
                 Hu3DModelAttrSet(npc->mdlId, HU3D_ATTR_DISPOFF);
