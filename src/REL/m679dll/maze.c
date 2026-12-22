@@ -814,7 +814,7 @@ void fn_1_2D7C(void)
                     cell.wall[3] = M679_WALL_OUTER;
                     wall &= ~2;
                 }
-                else if (*(x + z * pitch + map + 1) == 0) {
+                else if (map[z * pitch + (x + 1)] == 0) {
                     cell.wall[3] = M679_WALL_NONE;
                     wall &= ~2;
                 }
@@ -1075,6 +1075,7 @@ void fn_1_4AC8(OMOBJ *obj)
         s32 maxZ;
         s32 row;
         s32 col;
+        s32 j;
         MgActorPosGet(lbl_1_bss_7E6C.player->actor, &pos);
         x = pos.x / M679_BLOCK_SIZE;
         z = pos.z / M679_BLOCK_SIZE;
@@ -1085,11 +1086,11 @@ void fn_1_4AC8(OMOBJ *obj)
         ofsZ = 0;
         lbl_1_bss_68B4[stageNo].view.x = x;
         lbl_1_bss_68B4[stageNo].view.z = z;
-        for (i = 0; i < M679_WALL_MAX; i++) {
-            Hu3DModelAttrSet(lbl_1_bss_66B0.mdlId[i], HU3D_ATTR_DISPOFF);
-            Hu3DModelAttrSet(lbl_1_bss_64F4.mdlId[i], HU3D_ATTR_DISPOFF);
-            Hu3DModelAttrSet(lbl_1_bss_6338.mdlId[i], HU3D_ATTR_DISPOFF);
-            Hu3DModelAttrSet(lbl_1_bss_617C.mdlId[i], HU3D_ATTR_DISPOFF);
+        for (j = 0; j < M679_WALL_MAX; j++) {
+            Hu3DModelAttrSet(lbl_1_bss_66B0.mdlId[j], HU3D_ATTR_DISPOFF);
+            Hu3DModelAttrSet(lbl_1_bss_64F4.mdlId[j], HU3D_ATTR_DISPOFF);
+            Hu3DModelAttrSet(lbl_1_bss_6338.mdlId[j], HU3D_ATTR_DISPOFF);
+            Hu3DModelAttrSet(lbl_1_bss_617C.mdlId[j], HU3D_ATTR_DISPOFF);
         }
         minX = x - 5;
         maxX = x + 5;
@@ -1117,7 +1118,7 @@ void fn_1_4AC8(OMOBJ *obj)
             for (col = 0; col < 10; col++) {
                 s16 frontMdlId = -1;
                 s16 sideMdlId = -1;
-                M679_CELL cell = lbl_1_bss_68B4[stageNo].cell[ofsX + (col + (ofsZ + row) * M679_GRID_W)];
+                M679_CELL cell = lbl_1_bss_68B4[stageNo].cell[ofsX + col + (ofsZ + row) * M679_GRID_W];
                 switch (cell.wall[1]) {
                     case M679_WALL_NORMAL:
                         frontMdlId = lbl_1_bss_64F4.mdlId[col + row * 10];
@@ -1125,7 +1126,6 @@ void fn_1_4AC8(OMOBJ *obj)
                     case M679_WALL_ALT:
                         frontMdlId = lbl_1_bss_617C.mdlId[col + row * 10];
                         break;
-                    case M679_WALL_NONE:
                     case M679_WALL_OUTER:
                     default:
                         frontMdlId = -1;
@@ -1138,7 +1138,6 @@ void fn_1_4AC8(OMOBJ *obj)
                     case M679_WALL_ALT:
                         sideMdlId = lbl_1_bss_6338.mdlId[col + row * 10];
                         break;
-                    case M679_WALL_NONE:
                     case M679_WALL_OUTER:
                     default:
                         sideMdlId = -1;
@@ -1171,7 +1170,7 @@ void fn_1_50D4(s32 stageNo)
     s32 i;
     s32 size = lbl_1_bss_68B4[stageNo].size;
     s32 ofs = (M679_GRID_W - size) / 2;
-    s32 last = ofs + (size - 1);
+    s32 last = ofs + size - 1;
     lbl_1_bss_68B4[stageNo].view.x = -1;
     lbl_1_bss_68B4[stageNo].view.z = -1;
     for (i = 0; i < M679_STAGE_MAX; i++) {
