@@ -79,7 +79,7 @@ extern MG_DATA MgDataTbl[];
 extern GW_COMMON GwCommonBackup;
 extern u8 MgModeWork[256];
 
-extern int MgModeSubMode;
+extern s16 MgModeSubMode;
 extern s16 MgModeScore[GW_PLAYER_MAX];
 extern s16 MgGameNo;
 extern u8 MgModePlayNum;
