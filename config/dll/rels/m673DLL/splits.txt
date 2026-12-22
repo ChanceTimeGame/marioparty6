@@ -6,13 +6,41 @@ Sections:
 	.data       type:data align:8
 	.bss        type:bss align:8
 
-REL/m673DLL/tu_0000.cpp:
-	.text       start:0x00000000 end:0x000009B4
+REL/m673DLL/hit.cpp:
+	.text       start:0x00000000 end:0x00000B58
 	.ctors      start:0x00000000 end:0x00000004
+	.rodata     start:0x00000000 end:0x00000014
+	.data       start:0x00000000 end:0x00000070
+	.bss        start:0x00000000 end:0x0000001C
 
-REL/m673DLL/tu_09B4.cpp:
-	.text       start:0x000009B4 end:0x000075F0
+REL/m673DLL/vec.cpp:
+	.text       start:0x00000B58 end:0x00000BDC
+	.rodata     start:0x00000018 end:0x0000001C
+
+REL/m673DLL/com.cpp:
+	.text       start:0x00000BDC end:0x00002728
+	.rodata     start:0x00000020 end:0x00000140
+	.data       start:0x00000070 end:0x000000D0
+	.bss        start:0x00000020 end:0x0000002C
+
+REL/m673DLL/flame.cpp:
+	.text       start:0x00002728 end:0x00005894
+	.rodata     start:0x00000140 end:0x00000200
+	.data       start:0x000000D0 end:0x000001B8
+	.bss        start:0x00000030 end:0x00000034
+
+REL/m673DLL/world.cpp:
+	.text       start:0x00005894 end:0x00006934
+	.rodata     start:0x00000200 end:0x000002D8
+	.data       start:0x000001B8 end:0x00000218
+	.bss        start:0x00000038 end:0x0000003C
+
+REL/m673DLL/gamemaster.cpp:
+	.text       start:0x00006934 end:0x000075F0
 	.ctors      start:0x00000004 end:0x00000008
+	.rodata     start:0x000002D8 end:0x00000320
+	.data       start:0x00000218 end:0x00000260
+	.bss        start:0x00000040 end:0x00000058
 
 REL/m673DLL/com_info.cpp:
 	.text       start:0x000075F0 end:0x000084D4

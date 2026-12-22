@@ -48,7 +48,7 @@ public:
     void setProc(ProcFunc proc) { m_proc = proc; }
     void setAct(ProcFunc act) { m_act = act; }
     float getRotY() const { return m_rotY; }
-    bool isEnd() const { return m_endF; }
+    const bool isEnd() const { return m_endF; }
     int getState() const { return m_state; }
 
     CHitSphere m_hit;                 /* 0x024 */

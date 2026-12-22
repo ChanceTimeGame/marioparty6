@@ -293,7 +293,7 @@ void CSceneCopy::onHide(const CEvent *event)
     m_showF = false;
 }
 
-CDark::CDark(const GXColor &color) : CHookObj(4), m_color(color)
+CDark::CDark(GXColor color) : CHookObj(4), m_color(color)
 {
     setLayer(5);
 }
