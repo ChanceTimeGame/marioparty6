@@ -43,27 +43,6 @@ OMOBJ *lbl_1_bss_650;
 
 s32 lbl_1_data_6D0[4] = { 17, 18, 19, 20 };
 
-static const GXColor lbl_1_rodata_3E0[8] = {
-    { 0xFF, 0xFF, 0xFF, 0xFF },
-    { 0xFF, 0xFF, 0xC0, 0xFF },
-    { 0xFF, 0xC0, 0xFF, 0xFF },
-    { 0xFF, 0xC0, 0xC0, 0xFF },
-    { 0xC0, 0xFF, 0xFF, 0xFF },
-    { 0xC0, 0xFF, 0xC0, 0xFF },
-    { 0xC0, 0xC0, 0xFF, 0xFF },
-    { 0xFF, 0xFF, 0xFF, 0xFF },
-};
-static const GXVtxDescList lbl_1_rodata_484[3] = {
-    { GX_VA_POS, GX_DIRECT },
-    { GX_VA_TEX0, GX_DIRECT },
-    { GX_VA_NULL, GX_NONE },
-};
-static const GXVtxAttrFmtList lbl_1_rodata_49C[3] = {
-    { GX_VA_POS, GX_POS_XYZ, GX_F32, 0 },
-    { GX_VA_TEX0, GX_TEX_ST, GX_F32, 0 },
-    { GX_VA_NULL, GX_POS_XY, GX_U8, 0 },
-};
-
 void fn_1_B7D4(OMOBJMAN *objman)
 {
     OMOBJ *obj;
@@ -167,6 +146,17 @@ void fn_1_BC04(OMOBJ *obj)
         data->scale = 0.0f;
     }
 }
+
+static const GXColor lbl_1_rodata_3E0[8] = {
+    { 0xFF, 0xFF, 0xFF, 0xFF },
+    { 0xFF, 0xFF, 0xC0, 0xFF },
+    { 0xFF, 0xC0, 0xFF, 0xFF },
+    { 0xFF, 0xC0, 0xC0, 0xFF },
+    { 0xC0, 0xFF, 0xFF, 0xFF },
+    { 0xC0, 0xFF, 0xC0, 0xFF },
+    { 0xC0, 0xC0, 0xFF, 0xFF },
+    { 0xFF, 0xFF, 0xFF, 0xFF },
+};
 
 void fn_1_BD10(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx)
 {
@@ -575,6 +565,18 @@ void fn_1_D194(M620_ROPE *rope)
         }
     }
 }
+
+static const GXVtxDescList lbl_1_rodata_484[3] = {
+    { GX_VA_POS, GX_DIRECT },
+    { GX_VA_TEX0, GX_DIRECT },
+    { GX_VA_NULL, GX_NONE },
+};
+
+static const GXVtxAttrFmtList lbl_1_rodata_49C[3] = {
+    { GX_VA_POS, GX_POS_XYZ, GX_F32, 0 },
+    { GX_VA_TEX0, GX_TEX_ST, GX_F32, 0 },
+    { GX_VA_NULL, GX_POS_XY, GX_U8, 0 },
+};
 
 void fn_1_D45C(Mtx *mtx, M620_ROPEWORK *work, M620_ROPE *rope)
 {
