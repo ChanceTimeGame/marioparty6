@@ -302,8 +302,8 @@ void fn_1_4CE4(M626_OBJ *work)
             work->oldPos = work->pos;
             work->vel.x = work->vel.y = work->vel.z = 0.0f;
             work->rot.y = lbl_1_data_290[no];
-            work->hit.cap.vec2C = lbl_1_data_2CC[work->team];
-            work->hit.cap.vec38 = work->hit.cap.vec2C;
+            work->hit.cap.center = lbl_1_data_2CC[work->team];
+            work->hit.cap.oldPos = work->hit.cap.center;
             work->unk194 = 1.0f;
             work->unk198 = 1.0f;
             work->unk180 = 0;
