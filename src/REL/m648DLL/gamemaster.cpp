@@ -1,8 +1,8 @@
 #include "REL/m648DLL/gamemaster.h"
 #include "REL/m648DLL/stage.h"
 #include "REL/m648DLL/kuribo.h"
-#include "REL/m648DLL/guide.h"
-#include "REL/m648DLL/ball.h"
+#include "REL/m648DLL/button.h"
+#include "REL/m648DLL/target.h"
 #include "REL/m648DLL/butterfly.h"
 #include "REL/m648DLL/camera_obj.h"
 #include "REL/m648DLL/effect.h"
@@ -23,23 +23,23 @@ void CGameMaster::on_setup(HUPROCESS *om)
 {
     CRandom::setSeed(OSGetTick());
     m_day = GWMgTimeGet() == 0;
-    new CEffectMan;
+    new CEffect;
     new CCameraObj;
     new CScore;
     if (!_CheckFlag(FLAG_INST_DECA)) {
-        m_raceTimer = new CRaceTimer(m_record, false);
+        m_gameTimer = new CGameTimer(m_record, false);
     }
-    new CGuideMan;
+    new CButtonMan;
     new CKuriboMan;
-    new CBallMan;
+    new CTargetMan;
     if (m_day) {
         new CButterflyMan;
     }
     CharEffectLayerSet(3);
     for (int i = 0; i < 4; i++) {
-        int motion = i * 2 + (GWMgTimeGet() != 0);
+        int type = i * 2 + (GWMgTimeGet() != 0);
         printf("CPlayer %d %d\n", i, GwPlayerConf[i].charNo);
-        new CPlayer(i, motion, m_day);
+        new CPlayer(i, type, m_day);
     }
     new CStage(m_day);
 }
@@ -124,7 +124,7 @@ bool CGameMaster::updateRecord()
 
 void CGameMaster::finish()
 {
-    CPlayer::DecideWinner();
+    CPlayer::SetWinner();
     CPlayer::FinishAll();
     CMinigameCore::StartFinishGameMes();
     while (!CMinigameCore::CheckGameMes()) {
@@ -134,7 +134,7 @@ void CGameMaster::finish()
     CGameObject::SetObjExecMode(3);
     if (updateRecord()) {
         if (!_CheckFlag(FLAG_MG_PRACTICE)) {
-            m_raceTimer->setRecord(m_record);
+            m_gameTimer->setRecord(m_record);
             GWRecordSet((GW_RECORD_NO)4, m_record);
             CMinigameCore::StartRecordGameMes(m_record);
             while (!CMinigameCore::CheckGameMes()) {
@@ -154,7 +154,7 @@ void CGameMaster::finish()
 
 void CGameMaster::finishDecathlon()
 {
-    CPlayer::SetDecathlonScore();
+    CPlayer::SetAllScore();
     CPlayer::FinishAll();
     CMinigameCore::StartFinishGameMes();
     while (!CMinigameCore::CheckGameMes()) {
@@ -166,7 +166,7 @@ bool CGameMaster::checkEnd()
 {
     if (!_CheckFlag(FLAG_INST_DECA)) {
         m_frame++;
-        return CPlayer::CheckGoal() || m_timer.checkDone();
+        return CPlayer::IsClear() || m_timer.checkDone();
     }
     return m_timer.checkDone();
 }

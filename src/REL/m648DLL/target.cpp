@@ -1,7 +1,7 @@
 /* this file alone uses math.h itself (its sqrtf constants open .rodata); see game.h */
 #define M648DLL_MATH_H
 #include <math.h>
-#include "REL/m648DLL/ball.h"
+#include "REL/m648DLL/target.h"
 #include "REL/m648DLL/minigame.h"
 #include "REL/m648DLL/camera_obj.h"
 #include "REL/m648DLL/effect.h"
@@ -15,7 +15,7 @@ namespace m648 {
 /* 980.665 cm/s^2 at 60 frames a second */
 #define GRAVITY (980.665 / 60.0 / 60.0)
 
-TLinkList<CBall> CBall::list;
+TLinkList<CTarget> CTarget::list;
 
 static inline void ModelDispOn(HU3D_MODELID id)
 {
@@ -27,19 +27,19 @@ static inline void ModelDispOff(HU3D_MODELID id)
     Hu3DModelAttrSet(id, HU3D_ATTR_DISPOFF);
 }
 
-CBallMan::CBallMan() {}
+CTargetMan::CTargetMan() {}
 
-CBallMan::~CBallMan()
+CTargetMan::~CTargetMan()
 {
-    CBall::Close();
+    CTarget::Close();
 }
 
-void CBallMan::on_update()
+void CTargetMan::on_update()
 {
-    CBall::UpdateAll();
+    CTarget::UpdateAll();
 }
 
-void CBallMan::on_new_mode(int mode)
+void CTargetMan::on_new_mode(int mode)
 {
     m_execFlags &= ~(1 << mode);
     switch (mode) {
@@ -47,7 +47,7 @@ void CBallMan::on_new_mode(int mode)
         case 1:
             break;
         case 2:
-            CBall::StartAll();
+            CTarget::StartAll();
             break;
         case 3:
         case 4:
@@ -55,8 +55,8 @@ void CBallMan::on_new_mode(int mode)
     }
 }
 
-CBall::CBall(const Vec *pos)
-    : m_model(0x6B0005U), m_shadowModel(0x6B0006U), m_last(false), m_ready(false), m_rot(0.0f), m_frame(0)
+CTarget::CTarget(Vec *pos)
+    : m_model(0x6B0005U), m_shadowModel(0x6B0006U), m_finishF(false), m_readyF(false), m_rot(0.0f), m_frame(0)
 {
     insertBack(&list);
     m_startPos.x = pos->x;
@@ -76,43 +76,43 @@ CBall::CBall(const Vec *pos)
     start();
 }
 
-CBall::~CBall() {}
+CTarget::~CTarget() {}
 
-void CBall::StartAll()
+void CTarget::StartAll()
 {
-    CBall *ball = list.begin();
+    CTarget *target = list.begin();
     CLinkNode *end = list.end();
-    while (ball != end) {
-        ball->start();
-        ball = ball->next();
+    while (target != end) {
+        target->start();
+        target = target->next();
     }
 }
 
-void CBall::Close()
+void CTarget::Close()
 {
     while (!list.isEmpty()) {
         delete list.last();
     }
 }
 
-void CBall::UpdateAll()
+void CTarget::UpdateAll()
 {
-    TLinkList<CBall>::exec(&list, Update);
+    TLinkList<CTarget>::exec(&list, Update);
 }
 
-void CBall::dispOn()
+void CTarget::dispOn()
 {
     ModelDispOn(m_model);
 }
 
-void CBall::Update(CBall *ball)
+void CTarget::Update(CTarget *target)
 {
-    (ball->*ball->m_proc)();
-    ball->updateModel();
-    ball->m_frame++;
+    (target->*target->m_proc)();
+    target->updateModel();
+    target->m_frame++;
 }
 
-void CBall::updateModel()
+void CTarget::updateModel()
 {
     if (m_rot > 180.0f) {
         m_rot -= 360.0f;
@@ -125,7 +125,7 @@ void CBall::updateModel()
     m_shadowModel.setPos(&m_shadowPos);
 }
 
-void CBall::start()
+void CTarget::start()
 {
     m_pos.x = m_startPos.x;
     m_pos.y = m_startPos.y;
@@ -136,13 +136,13 @@ void CBall::start()
     m_pos.y += 7.0f;
     HU3D_MODELID id = m_model.id();
     Hu3DModelAttrReset(id, HU3D_ATTR_DISPOFF);
-    setProc(&CBall::procAppear);
+    setProc(&CTarget::procAppear);
 }
 
-void CBall::hit(bool last)
+void CTarget::hit(bool finish)
 {
-    m_last = last;
-    m_ready = false;
+    m_finishF = finish;
+    m_readyF = false;
     Vec pos;
     Vec up;
     Vec target;
@@ -154,13 +154,13 @@ void CBall::hit(bool last)
     m_hitFrame = 0;
     m_seNo = HuAudFXEmiterPlay(0x7DE, &m_pos);
     PlaySound3D(1, 0x7DD, &m_pos);
-    new CHitEffect(&m_pos);
-    setProc(&CBall::procHit);
+    new CStar(&m_pos);
+    setProc(&CTarget::procHit);
 }
 
-void CBall::miss()
+void CTarget::miss()
 {
-    m_ready = false;
+    m_readyF = false;
     Vec pos;
     Vec up;
     Vec target;
@@ -171,27 +171,27 @@ void CBall::miss()
     m_vel.z = 100.0f / 60.0f;
     m_timer = 120;
     PlaySound3D(1, 0x7DF, &m_pos);
-    setProc(&CBall::procMiss);
+    setProc(&CTarget::procMiss);
 }
 
-void CBall::procAppear()
+void CTarget::procAppear()
 {
     if ((m_tpLvl += 0.13333334f) > 1.0f) {
         m_tpLvl = 1.0f;
-        m_ready = true;
+        m_readyF = true;
     }
 }
 
-void CBall::procHit()
+void CTarget::procHit()
 {
     m_vel.y -= GRAVITY;
     VECAdd(&m_pos, &m_vel, &m_pos);
     if (m_pos.z > m_cameraZ - 20.0f) {
         m_tpLvl = 0.0f;
-        if (!m_last) {
+        if (!m_finishF) {
             start();
         } else {
-            setProc(&CBall::procEnd);
+            setProc(&CTarget::procEnd);
         }
         HuAudFXStop(m_seNo);
     } else {
@@ -200,16 +200,16 @@ void CBall::procHit()
     m_rot += 20.0f;
     m_hitFrame++;
     if ((m_hitFrame & 3) == 0) {
-        new CBallEffect(&m_pos);
+        new CRing(&m_pos);
     }
 }
 
-void CBall::procEnd()
+void CTarget::procEnd()
 {
     ModelDispOff(m_model);
 }
 
-void CBall::procMiss()
+void CTarget::procMiss()
 {
     m_vel.y -= GRAVITY;
     VECAdd(&m_pos, &m_vel, &m_pos);

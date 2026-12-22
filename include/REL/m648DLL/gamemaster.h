@@ -10,7 +10,7 @@
 
 namespace m648 {
 
-class CRaceTimer;
+class CGameTimer;
 
 class CGameMaster : public CMinigameCore, public CSubThread {
 public:
@@ -26,7 +26,7 @@ public:
     bool checkEnd();
     virtual void on_close();
 
-    CRaceTimer *m_raceTimer; /* 0x358 not created in the Decathlon */
+    CGameTimer *m_gameTimer; /* 0x358 not created (and not set) in the Decathlon */
     CTimer m_timer;          /* 0x35C */
     int m_frame;             /* 0x360 */
     bool m_day;              /* 0x364 */

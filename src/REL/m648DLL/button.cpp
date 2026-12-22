@@ -1,25 +1,25 @@
 #include "REL/m648DLL/minigame.h"
-#include "REL/m648DLL/guide.h"
+#include "REL/m648DLL/button.h"
 #include "REL/m648DLL/angle.h"
 #include "REL/m648DLL/random.h"
 
 namespace m648 {
 
-TLinkList<CGuide> CGuide::list;
+TLinkList<CButton> CButton::list;
 
-CGuideMan::CGuideMan() {}
+CButtonMan::CButtonMan() {}
 
-CGuideMan::~CGuideMan()
+CButtonMan::~CButtonMan()
 {
-    CGuide::Close();
+    CButton::Close();
 }
 
-void CGuideMan::on_update()
+void CButtonMan::on_update()
 {
-    CGuide::UpdateAll();
+    CButton::UpdateAll();
 }
 
-void CGuideMan::on_new_mode(int mode)
+void CButtonMan::on_new_mode(int mode)
 {
     m_execFlags &= ~(1 << mode);
     switch (mode) {
@@ -27,7 +27,7 @@ void CGuideMan::on_new_mode(int mode)
         case 1:
             break;
         case 2:
-            CGuide::StartAll();
+            CButton::StartAll();
             break;
         case 3:
         case 4:
@@ -35,7 +35,7 @@ void CGuideMan::on_new_mode(int mode)
     }
 }
 
-void CGuide::InitModel(HU3D_MODELID id, bool disp)
+void CButton::InitModel(HU3D_MODELID id, bool disp)
 {
     Hu3DModelLayerSet(id, 3);
     Hu3DModelCameraSet(id, 1);
@@ -49,7 +49,7 @@ void CGuide::InitModel(HU3D_MODELID id, bool disp)
     Hu3DModelShadowDispOn(id);
 }
 
-void CGuide::GetStartPos(Vec *pos, int no)
+void CButton::GetStartPos(Vec *pos, int no)
 {
     pos->x = no * 260 - 390;
     pos->y = 0.0f;
@@ -57,9 +57,9 @@ void CGuide::GetStartPos(Vec *pos, int no)
 }
 
 /* m_button is not set before setButton() reads it, and 7 is no button: it shows the A model */
-CGuide::CGuide(int no, int comDif)
+CButton::CButton(int no, int comDif)
     : m_model(0x6B0007U), m_buttonA(0x6B0016U), m_buttonB(0x6B0017U), m_buttonX(0x6B0018U), m_buttonY(0x6B0019U),
-      m_buttonL(0x6B001AU), m_buttonR(0x6B001BU), m_ready(false), m_comDif(comDif), m_no(no), m_frame(0)
+      m_buttonL(0x6B001AU), m_buttonR(0x6B001BU), m_readyF(false), m_comDif(comDif), m_no(no), m_frame(0)
 {
     insertBack(&list);
     InitModel(m_model.id(), true);
@@ -77,19 +77,19 @@ CGuide::CGuide(int no, int comDif)
     startIdle();
 }
 
-CGuide::~CGuide() {}
+CButton::~CButton() {}
 
-void CGuide::StartAll()
+void CButton::StartAll()
 {
-    CGuide *guide = list.begin();
+    CButton *button = list.begin();
     CLinkNode *end = list.end();
-    while (guide != end) {
-        guide->change();
-        guide = guide->next();
+    while (button != end) {
+        button->change();
+        button = button->next();
     }
 }
 
-bool CGuide::checkButton(int button)
+bool CButton::isRight(int button)
 {
     if (m_button == button) {
         return true;
@@ -97,26 +97,26 @@ bool CGuide::checkButton(int button)
     return false;
 }
 
-void CGuide::Close()
+void CButton::Close()
 {
     while (!list.isEmpty()) {
         delete list.last();
     }
 }
 
-void CGuide::UpdateAll()
+void CButton::UpdateAll()
 {
-    TLinkList<CGuide>::exec(&list, Update);
+    TLinkList<CButton>::exec(&list, Update);
 }
 
-void CGuide::Update(CGuide *guide)
+void CButton::Update(CButton *button)
 {
-    (guide->*guide->m_proc)();
-    guide->updateModel();
-    guide->m_frame++;
+    (button->*button->m_proc)();
+    button->updateModel();
+    button->m_frame++;
 }
 
-void CGuide::updateModel()
+void CButton::updateModel()
 {
     Vec rot;
     SetVec(&rot, 0.0f, 0.0f, 0.0f);
@@ -124,7 +124,7 @@ void CGuide::updateModel()
     m_model.setPos(&m_pos);
 }
 
-HU3D_MODELID CGuide::getButtonModel(int button)
+HU3D_MODELID CButton::getButtonModel(int button)
 {
     HU3D_MODELID id = m_buttonA.id();
     switch (button) {
@@ -150,7 +150,7 @@ HU3D_MODELID CGuide::getButtonModel(int button)
     return id;
 }
 
-void CGuide::setButton(int button)
+void CButton::setButton(int button)
 {
     if (m_button >= 0) {
         HU3D_MODELID id = getButtonModel(m_button);
@@ -163,68 +163,68 @@ void CGuide::setButton(int button)
     m_button = button;
 }
 
-void CGuide::change()
+void CButton::change()
 {
     setButton(((CRandom::irandom() & 0xFFFF) * NUMBEROF_BUTTON) >> 16);
     startShow();
 }
 
-void CGuide::startIdle()
+void CButton::startIdle()
 {
     HU3D_MODELID id = m_model.id();
     Hu3DModelAttrSet(id, HU3D_MOTATTR_PAUSE);
     Hu3DModelAttrReset(id, HU3D_MOTATTR_REV);
     Hu3DMotionTimeSet(id, 0.0f);
-    setProc(&CGuide::procIdle);
+    setProc(&CButton::procIdle);
 }
 
-void CGuide::procIdle() {}
+void CButton::procIdle() {}
 
-void CGuide::startShow()
+void CButton::startShow()
 {
     HU3D_MODELID id = m_model.id();
     Hu3DModelAttrReset(id, HU3D_MOTATTR_PAUSE);
     Hu3DModelAttrReset(id, HU3D_MOTATTR_REV);
     Hu3DMotionTimeSet(id, 0.0f);
-    setProc(&CGuide::procShow);
+    setProc(&CButton::procShow);
 }
 
-void CGuide::procShow()
+void CButton::procShow()
 {
     if (Hu3DMotionEndCheck(m_model.id())) {
-        m_ready = true;
+        m_readyF = true;
     }
 }
 
-void CGuide::startHide()
+void CButton::hit()
 {
-    m_ready = false;
+    m_readyF = false;
     HU3D_MODELID id = m_model.id();
     Hu3DModelAttrReset(id, HU3D_MOTATTR_PAUSE);
     Hu3DModelAttrSet(id, HU3D_MOTATTR_REV);
     Hu3DMotionTimeSet(id, Hu3DMotionMaxTimeGet(id));
-    m_next = false;
-    setProc(&CGuide::procHide);
+    m_nextF = false;
+    setProc(&CButton::procHit);
 }
 
-void CGuide::procHide()
+void CButton::procHit()
 {
-    if (Hu3DMotionEndCheck(m_model.id()) && m_next) {
+    if (Hu3DMotionEndCheck(m_model.id()) && m_nextF) {
         change();
     }
 }
 
-void CGuide::startEnd()
+void CButton::finish()
 {
     HU3D_MODELID id;
-    m_ready = false;
+    m_readyF = false;
     id = m_model.id();
     Hu3DModelAttrReset(id, HU3D_MOTATTR_PAUSE);
     Hu3DModelAttrSet(id, HU3D_MOTATTR_REV);
     Hu3DMotionTimeSet(id, Hu3DMotionMaxTimeGet(id));
-    setProc(&CGuide::procEnd);
+    setProc(&CButton::procFinish);
 }
 
-void CGuide::procEnd() {}
+void CButton::procFinish() {}
 
 } // namespace m648

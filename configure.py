@@ -1439,11 +1439,11 @@ config.libs = [
     Rel(
         "m648DLL",
         objects={
-            Object(NonMatching, "REL/m648DLL/ball.cpp"),
+            Object(NonMatching, "REL/m648DLL/target.cpp"),
             Object(NonMatching, "REL/m648DLL/butterfly.cpp"),
             Object(NonMatching, "REL/m648DLL/angle.cpp"),
             Object(NonMatching, "REL/m648DLL/gamemaster.cpp"),
-            Object(NonMatching, "REL/m648DLL/guide.cpp"),
+            Object(NonMatching, "REL/m648DLL/button.cpp"),
             Object(NonMatching, "REL/m648DLL/kuribo.cpp"),
             Object(NonMatching, "REL/m648DLL/objectsetup.cpp"),
             Object(NonMatching, "REL/m648DLL/camera_obj.cpp"),
