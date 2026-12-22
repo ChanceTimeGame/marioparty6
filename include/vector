@@ -693,7 +693,43 @@ public:
 	const_reference operator[](size_type n) const { return at(n); }
 	// push_back always goes through insert (no in-place fast path in retail).
 	void push_back(const value_type& x) { insert(end(), 1, x); }
+	// m648 event (priority_queue)
+	bool empty() const { return this->size_ == 0; }
+	const_reference front() const { return *begin(); }
+	void pop_back() { this->alloc().destroy(this->data_.first() + --this->size_); }
 };
+
+// vector<T*> and vector<float> keep their elements as unsigned long, on __vector_pod<unsigned long> directly:
+// m648 camera_ut0's vector<float>, ctrl_point's and game_object_man's vectors of pointers all call the one
+// insert of the overlay (fn_1_11DB8), and the vector<float> destructor has the usual three levels.
+#define _MSL_VECTOR_UL(params, type)                                                                  \
+template <params>                                                                                     \
+class vector<type, Allocator>                                                                         \
+    : private __vector_pod<unsigned long, allocator<unsigned long> >                                  \
+{                                                                                                     \
+    typedef __vector_pod<unsigned long, allocator<unsigned long> > base;                              \
+public:                                                                                               \
+    typedef type                                value_type;                                           \
+    typedef unsigned long                       size_type;                                            \
+    typedef type*                               iterator;                                             \
+    typedef type&                               reference;                                            \
+                                                                                                      \
+    vector() {}                                                                                       \
+                                                                                                      \
+    iterator begin() { return (iterator)base::begin(); }                                              \
+    iterator end() { return (iterator)base::end(); }                                                  \
+    size_type size() const { return base::size(); }                                                   \
+    void clear() { base::clear(); }                                                                   \
+    void reserve(size_type n) { base::reserve(n); }                                                   \
+    reference operator[](size_type n) { return (reference)base::at(n); }                              \
+    void push_back(const value_type& x) { base::insert(base::end(), 1, (const unsigned long&)x); }    \
+};
+
+#define _MSL_COMMA ,
+_MSL_VECTOR_UL(class T _MSL_COMMA class Allocator, T*)
+_MSL_VECTOR_UL(class Allocator, float)
+#undef _MSL_COMMA
+#undef _MSL_VECTOR_UL
 
 } // namespace std
 

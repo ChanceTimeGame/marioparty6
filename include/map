@@ -1,0 +1,82 @@
+/*  <map> -- Metrowerks MSL C++ std::map over __tree (<tree>), first reconstructed from Mario Party 5's
+ *  m539 drum.cpp, adapted to m648's event.cpp and game_object_man.cpp.  Only what they use is provided.
+ */
+#ifndef _MAP
+#define _MAP
+
+#include <mslconfig>
+#include <functional>
+#include <utility>
+#include <memory>
+#include <tree>
+
+namespace std {
+
+template <class Key, class T, class Compare = less<Key>, class Allocator = allocator<pair<const Key, T> > >
+class map
+{
+public:
+	typedef Key                                 key_type;
+	typedef T                                   mapped_type;
+	typedef pair<const Key, T>                  value_type;
+	typedef Compare                             key_compare;
+	typedef Allocator                           allocator_type;
+	typedef typename Allocator::size_type       size_type;
+	typedef typename Allocator::difference_type difference_type;
+	typedef typename Allocator::reference       reference;
+	typedef typename Allocator::const_reference const_reference;
+	typedef typename Allocator::pointer         pointer;
+	typedef typename Allocator::const_pointer   const_pointer;
+
+	// the standard's value_compare (value_comp() is not provided; unverified)
+	class value_compare
+		: public binary_function<value_type, value_type, bool>
+	{
+		friend class map;
+	protected:
+		key_compare comp;
+		value_compare(key_compare c) : comp(c) {}
+	public:
+		bool operator()(const value_type& x, const value_type& y) const
+			{return comp(x.first, y.first);}
+	};
+
+private:
+	// The tree's comparison.  It holds the key_compare, so it is not empty and puts the begin pointer at
+	// +12 of a 16-byte map (m648).  It compares a value or a bare key on either side: find and erase pass
+	// the key itself.
+	struct __value_compare
+		: public binary_function<value_type, value_type, bool>
+	{
+		bool operator()(const value_type& x, const value_type& y) const {return comp(x.first, y.first);}
+		bool operator()(const value_type& x, const key_type& y) const {return comp(x.first, y);}
+		bool operator()(const key_type& x, const value_type& y) const {return comp(x, y.first);}
+
+		key_compare comp;
+	};
+
+	typedef __tree<value_type, __value_compare, allocator_type> tree_type;
+	tree_type tree_;
+
+public:
+	typedef typename tree_type::iterator iterator;
+
+	map() : tree_(__value_compare(), allocator_type()) {}
+
+	iterator begin() { return tree_.begin(); }
+	iterator end() { return tree_.end(); }
+	size_type size() const { return tree_.size(); }
+
+	mapped_type& operator[](const key_type& x) { return tree_.find_or_insert(x)->second; }
+	size_type erase(const key_type& x) { return tree_.erase_key(x); }
+
+	pair<iterator, bool> insert(const value_type& x) { return tree_.insert_unique(x); }
+	iterator find(const key_type& x)
+	{
+		return tree_.find(x);
+	}
+};
+
+} // namespace std
+
+#endif

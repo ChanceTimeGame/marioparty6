@@ -100,15 +100,32 @@ REL/m648DLL/camera_ut1.cpp:
 	.text       start:0x00012BBC end:0x00012F40
 	.rodata     start:0x000005D0 end:0x00000618
 
-REL/m648DLL/tu_12F40.cpp:
+REL/m648DLL/ctrl_point.cpp:
 	.text       start:0x00012F40 end:0x0001347C
+	.rodata     start:0x00000618 end:0x00000620
+	.data       start:0x00000738 end:0x00000770
+	.bss        start:0x00000618 end:0x00000620
 
 REL/m648DLL/debug.cpp:
 	.text       start:0x0001347C end:0x000136C4
 	.rodata     start:0x00000620 end:0x00000678
 
-REL/m648DLL/tu_136C4.cpp:
-	.text       start:0x000136C4 end:0x0001B94C
+REL/m648DLL/event.cpp:
+	.text       start:0x000136C4 end:0x0001935C
+	.rodata     start:0x00000678 end:0x000006D8
+	.data       start:0x00000770 end:0x00000860
+	.bss        start:0x00000620 end:0x00000628
+
+REL/m648DLL/game_object.cpp:
+	.text       start:0x0001935C end:0x000194D4
+	.rodata     start:0x000006D8 end:0x00000718
+	.data       start:0x00000860 end:0x00000888
+
+REL/m648DLL/game_object_man.cpp:
+	.text       start:0x000194D4 end:0x0001B94C
+	.rodata     start:0x00000718 end:0x00000758
+	.data       start:0x00000888 end:0x00000910
+	.bss        start:0x00000628 end:0x00000630
 
 REL/m648DLL/divide.cpp:
 	.text       start:0x0001B94C end:0x0001BA30

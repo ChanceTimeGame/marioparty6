@@ -21,13 +21,20 @@ struct binary_function
 	typedef Result result_type;
 };
 
-// std::less must stay `return x < y;`: with a static_cast<bool> the map's __tree::find and
-// insert_unique (m539 drum 745C/79BC) compute the compare branchless instead of cmplw/blt.
+// static_cast<bool>: m648's trees compute the comparison branchless and test it with `clrlwi; cmplwi`.  (Mario
+// Party 5's library had plain `return x < y;`.)
 template <class T>
 struct less
 	: public binary_function<T, T, bool>
 {
-	bool operator()(const T& x, const T& y) const { return x < y; }
+	bool operator()(const T& x, const T& y) const { return static_cast<bool>(x < y); }
+};
+
+template <class T>
+struct greater
+	: public binary_function<T, T, bool>
+{
+	bool operator()(const T& x, const T& y) const { return static_cast<bool>(x > y); }
 };
 
 // The comparator of the 2-argument sort (name not known).  It is not std::less: retail truncates
@@ -102,6 +109,78 @@ template <class Operation, class T>
 inline __binder2nd_const_ref<Operation> __bind2nd_const_ref(const Operation& op, const T& x)
 {
 	return __binder2nd_const_ref<Operation>(op, x);
+}
+
+// binder1st, binder2nd (they copy the bound value), pointer_to_binary_function and mem_fun1_t: m648 event.cpp
+// and game_object_man.cpp.
+template <class Operation>
+class binder1st
+	: public unary_function<typename Operation::second_argument_type, typename Operation::result_type>
+{
+public:
+	binder1st(const Operation& x, const typename Operation::first_argument_type& y) : op(x), value(y) {}
+	typename Operation::result_type operator()(typename Operation::second_argument_type& x) const { return op(value, x); }
+protected:
+	Operation op;
+	typename Operation::first_argument_type value;
+};
+
+template <class Operation, class T>
+inline binder1st<Operation> bind1st(const Operation& op, const T& x)
+{
+	return binder1st<Operation>(op, typename Operation::first_argument_type(x));
+}
+
+template <class Operation>
+class binder2nd
+	: public unary_function<typename Operation::first_argument_type, typename Operation::result_type>
+{
+public:
+	binder2nd(const Operation& x, const typename Operation::second_argument_type& y) : op(x), value(y) {}
+	typename Operation::result_type operator()(const typename Operation::first_argument_type& x) const { return op(x, value); }
+protected:
+	Operation op;
+	typename Operation::second_argument_type value;
+};
+
+template <class Operation, class T>
+inline binder2nd<Operation> bind2nd(const Operation& op, const T& x)
+{
+	return binder2nd<Operation>(op, typename Operation::second_argument_type(x));
+}
+
+template <class Arg1, class Arg2, class Result>
+class pointer_to_binary_function
+	: public binary_function<Arg1, Arg2, Result>
+{
+public:
+	explicit pointer_to_binary_function(Result (*x)(Arg1, Arg2)) : ptr_(x) {}
+	Result operator()(Arg1 x, Arg2 y) const { return ptr_(x, y); }
+protected:
+	Result (*ptr_)(Arg1, Arg2);
+};
+
+template <class Arg1, class Arg2, class Result>
+inline pointer_to_binary_function<Arg1, Arg2, Result> ptr_fun(Result (*x)(Arg1, Arg2))
+{
+	return pointer_to_binary_function<Arg1, Arg2, Result>(x);
+}
+
+template <class S, class T, class A>
+class mem_fun1_t
+	: public binary_function<T*, A, S>
+{
+public:
+	explicit mem_fun1_t(S (T::*p)(A)) : ptr_(p) {}
+	S operator()(T* p, A x) const { return (p->*ptr_)(x); }
+private:
+	S (T::*ptr_)(A);
+};
+
+template <class S, class T, class A>
+inline mem_fun1_t<S, T, A> mem_fun(S (T::*f)(A))
+{
+	return mem_fun1_t<S, T, A>(f);
 }
 
 } // namespace std
