@@ -706,7 +706,7 @@ void CPatapata::setRow(int row, const Row *data)
 Vec CPatapata::getBodyPos() const
 {
     HU3D_MODELID id = m_model->id();
-    HSF_OBJECT *obj = Hu3DModelObjPtrGet(id, "nokobody");
+    HSF_OBJECT *obj = Hu3DModelObjPtrGet(id, "noko_body");
     Vec pos = *(Vec *)&obj->mesh.curr.pos;
     return pos;
 }

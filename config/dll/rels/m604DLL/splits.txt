@@ -38,12 +38,13 @@ REL/m604DLL/player.cpp:
 	.text       start:0x0000E4F8 end:0x00014A38
 	.ctors      start:0x00000008 end:0x0000000C
 	.rodata     start:0x00000730 end:0x000008E0
-	.data       start:0x000005D0 end:0x00000838
+	.data       start:0x000005D0 end:0x000007F0
+	.bss        start:0x00000050 end:0x0000005C
 
 REL/m604DLL/score.cpp:
 	.text       start:0x00014A38 end:0x00015128
 	.rodata     start:0x000008E0 end:0x00000918
-	.data       start:0x00000838 end:0x000008C8
+	.data       start:0x000007F0 end:0x000008C8
 
 REL/m604DLL/splash.cpp:
 	.text       start:0x00015128 end:0x00015CC8
