@@ -153,6 +153,23 @@ inline binder2nd<Operation> bind2nd(const Operation& op, const T& x)
 	return binder2nd<Operation>(op, x);
 }
 
+template <class Arg, class Result>
+class pointer_to_unary_function
+	: public unary_function<Arg, Result>
+{
+public:
+	explicit pointer_to_unary_function(Result (*x)(Arg)) : ptr_(x) {}
+	Result operator()(Arg x) const { return ptr_(x); }
+private:
+	Result (*ptr_)(Arg);
+};
+
+template <class Arg, class Result>
+inline pointer_to_unary_function<Arg, Result> ptr_fun(Result (*x)(Arg))
+{
+	return pointer_to_unary_function<Arg, Result>(x);
+}
+
 template <class Arg1, class Arg2, class Result>
 class pointer_to_binary_function
 	: public binary_function<Arg1, Arg2, Result>

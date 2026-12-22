@@ -1,0 +1,19 @@
+/* sphere.h -- CSphere and its collision tests (sphere.cpp). Size 0x10. */
+#ifndef M653DLL_SPHERE_H
+#define M653DLL_SPHERE_H
+
+#include "REL/m653DLL/game.h"
+
+class CSphere {
+public:
+    float radius() const { return m_radius; }
+
+    Vec m_pos;      /* 0x0 */
+    float m_radius; /* 0xC */
+};
+
+bool HitCheckSphere(CSphere *a, CSphere *b);
+bool HitPushSphere(CSphere *a, CSphere *b, float ratio, float k);
+bool HitMoveSphere(float *time, CSphere *aFrom, CSphere *aTo, CSphere *bFrom, CSphere *bTo);
+
+#endif

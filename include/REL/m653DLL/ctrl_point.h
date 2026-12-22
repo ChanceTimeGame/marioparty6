@@ -8,7 +8,7 @@
 
 class CCtrlPoint {
 public:
-    CCtrlPoint(int id);
+    CCtrlPoint(int id = 0);
     CCtrlPoint(const CCtrlPoint &p);
     CCtrlPoint(const Quaternion &pos, int id);
     CCtrlPoint(const Vec &pos, int id);
@@ -28,6 +28,7 @@ public:
     void deactivate();
     void activate();
     float getW() const { return w; }
+    void setW(float weight) { w = weight; }
 
     float x;            /* 0x00 */
     float y;            /* 0x04 */
