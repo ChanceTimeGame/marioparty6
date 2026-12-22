@@ -11,7 +11,7 @@ CMap::CMap() : CModel(0x720000U)
     pos.x = -30.0f;
     setLayer(1);
     setPos(&pos);
-    int lights = Hu3DModelLightInfoSet(id(), TRUE); /* retail: setLightInfo(false), which model.h declares void */
+    int lights = setLightInfo(false);
 #line 34
     assert(lights > 0);
     const Vec down = { 0.0f, -1.0f, 0.0f };
