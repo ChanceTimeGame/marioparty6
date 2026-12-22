@@ -642,17 +642,17 @@ void fn_1_2458(s16 no)
     HuVecF pos;
     HuVecF dir;
     HuVecF minPos;
+    s16 near[4];
     s16 rate[4] = { 90, 50, 10, 0 };
     float range[4] = { 250.0f, 300.0f, 350.0f, 400.0f };
-    s16 near[4];
     MGPLAYER *mgPlayer;
-    MGACTOR *actor;
     s16 enemyF;
     s16 boxF;
     s16 blockF;
     s16 edgeF;
     s32 i;
     s32 j;
+    MGACTOR *actor;
     s32 minI;
     s32 minJ;
     s32 stkX;
@@ -669,9 +669,7 @@ void fn_1_2458(s16 no)
     }
     angle = -500.0f;
     edgeF = 0;
-    boxF = 0;
-    blockF = 0;
-    enemyF = 0;
+    enemyF = blockF = boxF = 0;
     if (player->unk0E - 3 < 0) {
         near[0] = -1;
     } else if (lbl_1_bss_EA0[player->unk0E - 3]) {
@@ -711,13 +709,12 @@ void fn_1_2458(s16 no)
         player->unk24_0 = 0;
     }
     minDist = 1000.0f;
-    minJ = -1;
-    minI = -1;
+    minI = minJ = -1;
     for (i = 0; i < 6; i++) {
         for (j = 0; j < 8; j++) {
             if (lbl_1_bss_604[i][j].unk18 == 6) {
                 Hu3DModelPosGet(lbl_1_bss_604[i][j].unk14, &objPos);
-            } else if (lbl_1_bss_604[i][j].actor != NULL) {
+            } else if (lbl_1_bss_604[i][j].actor) {
                 MgActorPosGet(lbl_1_bss_604[i][j].actor, &objPos);
             } else if (lbl_1_bss_604[i][j].unk18 == 3) {
                 Hu3DModelPosGet(lbl_1_bss_604[i][j].mdlId, &objPos);
