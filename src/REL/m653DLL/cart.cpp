@@ -11,8 +11,7 @@ CCart::CCart(CCartWork *work, CPlayerInfo *info) : m_work(work), m_info(info), m
 {
     Vec pos;
     setPos(VecSet(&pos, 0.0f, 0.0f, 0.0f));
-    float radius = 150.0f;
-    m_hit.setRadius(radius);
+    m_hit.setRadius(Meter(1.5f));
     m_rumble = -1;
     m_rumbleOld = -1;
     PSMTXIdentity(m_mtx);
@@ -30,8 +29,7 @@ CCart::CCart(CCartWork *work, CPlayerInfo *info) : m_work(work), m_info(info), m
     m_rotVel.y = 0.0f;
     m_rotVel.z = 0.0f;
     m_rotVel.w = 1.0f;
-    float weight = 200.0f;
-    m_point.setW(weight);
+    m_point.setW(Meter(2.0f));
     int grpNo = m_info->getGrpNo();
     m_engineMuteF = false;
     m_engineSe = PlaySe(0x818 + grpNo);

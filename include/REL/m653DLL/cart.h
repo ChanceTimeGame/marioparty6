@@ -33,7 +33,6 @@ public:
     void playSe(int se);
     void setEngine(float pitch);
     void stopEngine();
-    bool isFall() const { return m_fallF; }
     CHitObj &getHit() { return m_hit; }
 
     CCartWork *m_work;                 /* 0x00 NULL */

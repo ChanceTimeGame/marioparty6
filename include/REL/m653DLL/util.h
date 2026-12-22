@@ -69,6 +69,11 @@ inline void MtxTransApply(Mtx m, float x, float y, float z)
     PSMTXTransApply(m, m, x, y, z);
 }
 
+inline void MtxTransApply(Mtx m, const Vec &v)
+{
+    MtxTransApply(m, v.x, v.y, v.z);
+}
+
 inline void MtxRotDeg(Mtx m, char axis, float deg)
 {
     PSMTXRotRad(m, axis, MTXDegToRad(deg));
