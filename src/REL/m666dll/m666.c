@@ -241,14 +241,6 @@ M666_POSTBL lbl_1_data_728[9] = {
     { { -680.0f, -100.0f, -300.0f }, -90.0f, 3 },
 };
 
-float lbl_1_data_810[8] = {
-    820.0f, 1040.0f, 1260.0f, 1480.0f, 1700.0f, 1700.0f, 1700.0f, 1700.0f,
-};
-
-float lbl_1_data_830[3] = {
-    720.0f, 1100.0f, 1380.0f,
-};
-
 int fn_1_4378(COL_NARROW_PARAM *paramA, COL_NARROW_PARAM *paramB);
 void fn_1_5A78(void);
 void fn_1_6030(int no);
@@ -482,7 +474,7 @@ void fn_1_77B0(void)
                 fn_1_7348(i);
                 break;
             case 6:
-                if (--heiho->timer == 0) {
+                if (heiho->timer-- == 0) {
                     heiho->state = 0;
                     HuSprAttrSet(heiho->grpId, 9, HUSPR_ATTR_DISPOFF);
                     Hu3DMotionShiftSet(heiho->mdlId, heiho->motId[0], 0.0f, 8.0f, HU3D_MOTATTR_LOOP);
@@ -611,7 +603,7 @@ void fn_1_80E0(void)
     int i;
 
     for (i = 0; i < 3; i++) {
-        Hu3DMotionShiftSet(lbl_1_bss_D84[i].mdlId, lbl_1_bss_D84[i].motId[2], 0.0f, 8.0f, HU3D_MOTATTR_LOOP);
+        Hu3DMotionShiftSet(lbl_1_bss_D84[i].mdlId, lbl_1_bss_D84[i].motId[3], 0.0f, 8.0f, HU3D_MOTATTR_LOOP);
     }
 }
 
@@ -630,9 +622,9 @@ void fn_1_81E4(void)
     int i;
     int j;
     int k;
-    int srcMdlId;
-    int mdlId;
-    int motId;
+    s16 srcMdlId;
+    s16 mdlId;
+    s16 motId;
 
     for (i = 0; i < 6; i++) {
         for (j = 0; j < 8; j++) {
@@ -687,11 +679,11 @@ void fn_1_854C(s16 no, s16 bomNo)
     MGACTOR_PARAM param;
     HuVecF pos;
 
-    if (lbl_1_bss_604[no][bomNo].actor == NULL) {
+    if (!lbl_1_bss_604[no][bomNo].actor) {
         Hu3DModelPosGet(lbl_1_bss_604[no][bomNo].mdlId, &pos);
         param.height = 100.0f;
         param.radius = 50.0f;
-        param.param = (no * 8) + bomNo + 4;
+        param.param = 4 + (no * 8) + bomNo;
         param.type = 1;
         param.attr = 0;
         param.narrowHook = fn_1_4378;
@@ -711,11 +703,11 @@ void fn_1_8720(s16 no, s16 bomNo)
     MGACTOR_PARAM param;
     HuVecF pos;
 
-    if (lbl_1_bss_604[no][bomNo].blastActor == NULL) {
+    if (!lbl_1_bss_604[no][bomNo].blastActor) {
         Hu3DModelPosGet(lbl_1_bss_604[no][bomNo].blastMdlId, &pos);
         param.height = 200.0f;
         param.radius = 100.0f;
-        param.param = (no * 8) + bomNo + 0x34;
+        param.param = 0x34 + (no * 8) + bomNo;
         param.type = 2;
         param.attr = 2;
         param.narrowHook = NULL;
@@ -728,7 +720,7 @@ void fn_1_8720(s16 no, s16 bomNo)
 
 void fn_1_88B4(s16 no, s16 bomNo)
 {
-    if (lbl_1_bss_604[no][bomNo].actor != NULL) {
+    if (lbl_1_bss_604[no][bomNo].actor) {
         MgActorKill(lbl_1_bss_604[no][bomNo].actor);
         lbl_1_bss_604[no][bomNo].actor = NULL;
     }
@@ -736,7 +728,7 @@ void fn_1_88B4(s16 no, s16 bomNo)
 
 void fn_1_8964(s16 no, s16 bomNo)
 {
-    if (lbl_1_bss_604[no][bomNo].blastActor != NULL) {
+    if (lbl_1_bss_604[no][bomNo].blastActor) {
         MgActorKill(lbl_1_bss_604[no][bomNo].blastActor);
         lbl_1_bss_604[no][bomNo].blastActor = NULL;
     }
@@ -866,6 +858,10 @@ void fn_1_901C(int no, int bomNo)
     HuAudFXPlayPan(0x883, 64.0 - (32.0 * HuSin(pos.x)));
 }
 
+float lbl_1_data_810[8] = {
+    820.0f, 1040.0f, 1260.0f, 1480.0f, 1700.0f, 1700.0f, 1700.0f, 1700.0f,
+};
+
 /* The bombs' frame update. */
 void fn_1_9260(void)
 {
@@ -883,7 +879,7 @@ void fn_1_9260(void)
             Hu3DModelPosGet(bom->mdlId, &pos);
             switch (bom->state) {
                 case 1:
-                    if (fabsf(pos.z) > lbl_1_data_810[bom->no]) {
+                    if (fabs(pos.z) > lbl_1_data_810[bom->no]) {
                         pos.z += (i < 3) ? 5.0f : -5.0f;
                     } else {
                         Hu3DMotionShiftSet(bom->mdlId, bom->motId[0], 0.0f, 8.0f, HU3D_MOTATTR_LOOP);
@@ -1051,8 +1047,8 @@ void fn_1_A1CC(void)
     int i;
     int j;
     int k;
-    int srcMdlId;
-    int mdlId;
+    s16 srcMdlId;
+    s16 mdlId;
 
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 3; j++) {
@@ -1104,6 +1100,10 @@ void fn_1_A430(s16 no, s16 killerNo)
     }
 }
 
+float lbl_1_data_830[3] = {
+    720.0f, 1100.0f, 1380.0f,
+};
+
 /* The killers' frame update. */
 void fn_1_A798(void)
 {
@@ -1123,13 +1123,13 @@ void fn_1_A798(void)
             Hu3DModelPosGet(killer->mdlId, &pos);
             switch (killer->state) {
                 case 1:
-                    if (fabsf(pos.x) != lbl_1_data_830[killer->no]) {
+                    if (fabs(pos.x) != lbl_1_data_830[killer->no]) {
                         killer->state = 2;
                     }
                     break;
                 case 2:
                     Hu3DModelTPLvlSet(killer->mdlId, 1.0f);
-                    if (fabsf(pos.x) > lbl_1_data_830[killer->no]) {
+                    if (fabs(pos.x) > lbl_1_data_830[killer->no]) {
                         pos.x += (i == 0) ? -5.0f : 5.0f;
                     } else {
                         pos.x = (i == 0) ? lbl_1_data_830[killer->no] : -lbl_1_data_830[killer->no];
@@ -1145,7 +1145,7 @@ void fn_1_A798(void)
                     } else {
                         pos.x += killer->speed;
                     }
-                    if (fabsf(pos.x) < 300.0) {
+                    if (fabs(pos.x) < 300.0) {
                         for (k = 0; k < 3; k++) {
                             if (k != j) {
                                 lbl_1_bss_148[i][k].no--;
@@ -1164,7 +1164,7 @@ void fn_1_A798(void)
                     } else {
                         pos.x += killer->speed;
                     }
-                    if (fabsf(pos.x) > 2000.0) {
+                    if (fabs(pos.x) > 2000.0) {
                         killer->speed = 0.0f;
                         killer->state = 2;
                         pos.x = (i == 0) ? lbl_1_data_830[2] : -lbl_1_data_830[2];
@@ -1247,7 +1247,7 @@ void fn_1_B30C(void)
 
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 3; j++) {
-            lbl_1_bss_148[i][j].state = 1;
+            lbl_1_bss_148[i][j].state = 2;
         }
     }
 }
@@ -1278,7 +1278,7 @@ void fn_1_B4F4(s16 no, s16 killerNo)
 
     param.height = 100.0f;
     param.radius = 50.0f;
-    param.param = (no * 3) + killerNo + 0x64;
+    param.param = 0x64 + (no * 3) + killerNo;
     param.type = 3;
     param.attr = 0;
     param.narrowHook = NULL;
@@ -1293,8 +1293,8 @@ void fn_1_B558(void)
 void fn_1_B55C(void)
 {
     int i;
-    int srcMdlId;
-    int mdlId;
+    s16 srcMdlId;
+    s16 mdlId;
 
     for (i = 0; i < 3; i++) {
         if (i == 0) {
@@ -1317,7 +1317,7 @@ void fn_1_B654(s16 no)
     MGACTOR_PARAM param;
     HuVecF pos;
 
-    if (lbl_1_bss_E3C[no].actor == NULL && MgSeqModeGet() == MGSEQ_MODE_MAIN) {
+    if (!lbl_1_bss_E3C[no].actor && MgSeqModeGet() == MGSEQ_MODE_MAIN) {
         Hu3DModelPosGet(lbl_1_bss_E3C[no].mdlId, &pos);
         param.height = 100.0f;
         param.radius = 120.0f;
@@ -1336,7 +1336,7 @@ void fn_1_B794(s16 no)
 {
     HuVecF pos;
 
-    if (lbl_1_bss_E3C[no].actor != NULL) {
+    if (lbl_1_bss_E3C[no].actor) {
         MgActorPosGet(lbl_1_bss_E3C[no].actor, &pos);
         MgActorKill(lbl_1_bss_E3C[no].actor);
         lbl_1_bss_E3C[no].actor = NULL;
@@ -1394,7 +1394,7 @@ void fn_1_B854(void)
                     }
                     pos.y = 0.0f;
                     ball->velY *= -0.2;
-                    if (fabsf(ball->velY) < 1.0) {
+                    if (fabs(ball->velY) < 1.0) {
                         fn_1_B654(i);
                         ball->state = 2;
                         if (i < 2) {
@@ -1414,7 +1414,7 @@ void fn_1_B854(void)
                     for (j = 0; j < 6; j++) {
                         for (k = 0; k < 8; k++) {
                             if (lbl_1_bss_604[j][k].state == 4 || lbl_1_bss_604[j][k].state == 5) {
-                                if (lbl_1_bss_604[j][k].actor != NULL) {
+                                if (lbl_1_bss_604[j][k].actor) {
                                     MgActorPosGet(lbl_1_bss_604[j][k].actor, &bomPos);
                                     if (50.0f + bomPos.x > pos.x - 100.0f && bomPos.x - 50.0f < 100.0f + pos.x
                                         && 50.0f + bomPos.z > pos.z - 100.0f && bomPos.z - 50.0f < 100.0f + pos.z) {
@@ -1436,7 +1436,7 @@ void fn_1_B854(void)
                     ball->timer--;
                     continue;
                 }
-                if (lbl_1_bss_E3C[i].actor != NULL) {
+                if (lbl_1_bss_E3C[i].actor) {
                     MgActorPosGet(lbl_1_bss_E3C[i].actor, &pos);
                 }
                 pos.y += 2000.0f / 60.0f;
@@ -1467,7 +1467,7 @@ void fn_1_B854(void)
                         }
                     }
                 }
-                if (lbl_1_bss_E3C[i].actor != NULL) {
+                if (lbl_1_bss_E3C[i].actor) {
                     MgActorPosSetRaw(lbl_1_bss_E3C[i].actor, &pos);
                 }
                 break;
@@ -1682,3 +1682,16 @@ void fn_1_D83C(void)
     }
 }
 /* @@END@@ */
+
+int fn_1_4378(COL_NARROW_PARAM *paramA, COL_NARROW_PARAM *paramB)
+{
+    return 0;
+}
+
+void fn_1_6030(int no)
+{
+}
+
+void fn_1_5A78(void)
+{
+}
