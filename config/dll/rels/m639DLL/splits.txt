@@ -34,24 +34,43 @@ REL/m639DLL/tu_5640.cpp:
 	.text       start:0x00005640 end:0x00005C80
 	.ctors      start:0x00000018 end:0x0000001C
 
-REL/m639DLL/tu_5C80.cpp:
-	.text       start:0x00005C80 end:0x0000BD8C
+REL/m639DLL/player.cpp:
+	.text       start:0x00005C80 end:0x0000BD9C
 	.ctors      start:0x0000001C end:0x00000020
+	.rodata     start:0x000002D0 end:0x000003B8
+	.data       start:0x000002E0 end:0x00000458
+	.bss        start:0x00000098 end:0x000000B8
 
-REL/m639DLL/tu_BD8C.cpp:
-	.text       start:0x0000BD8C end:0x0000C28C
+REL/m639DLL/sea.cpp:
+	.text       start:0x0000BD9C end:0x0000C28C
 	.ctors      start:0x00000020 end:0x00000024
+	.rodata     start:0x000003B8 end:0x00000400
+	.data       start:0x00000458 end:0x00000488
+	.bss        start:0x000000B8 end:0x000000C8
 
-REL/m639DLL/tu_C28C.cpp:
-	.text       start:0x0000C28C end:0x0000DE1C
+REL/m639DLL/shadow.cpp:
+	.text       start:0x0000C28C end:0x0000C6FC
+	.rodata     start:0x00000400 end:0x00000420
+	.data       start:0x00000488 end:0x000004C0
+
+REL/m639DLL/icon.cpp:
+	.text       start:0x0000C6FC end:0x0000CD58
+	.rodata     start:0x00000420 end:0x00000490
+	.bss        start:0x000000C8 end:0x000000D0
+
+REL/m639DLL/lighthouse.cpp:
+	.text       start:0x0000CD58 end:0x0000DE1C
 	.ctors      start:0x00000024 end:0x00000028
+	.rodata     start:0x00000490 end:0x00000530
+	.data       start:0x000004C0 end:0x00000668
+	.bss        start:0x000000D0 end:0x000000E0
 
-REL/m639DLL/tu_DE1C.cpp:
-	.text       start:0x0000DE1C end:0x0000E9A0
+REL/m639DLL/fan.cpp:
+	.text       start:0x0000DE1C end:0x0000E9B0
 	.ctors      start:0x00000028 end:0x0000002C
-
-REL/m639DLL/tu_E9A0.cpp:
-	.text       start:0x0000E9A0 end:0x0000E9B0
+	.rodata     start:0x00000530 end:0x000005E0
+	.data       start:0x00000668 end:0x00000728
+	.bss        start:0x000000E0 end:0x000000F0
 
 REL/m639DLL/sound3d.cpp:
 	.text       start:0x0000E9B0 end:0x00010D8C
