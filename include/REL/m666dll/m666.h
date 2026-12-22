@@ -123,7 +123,7 @@ typedef struct M666Group_s {
 /* An enemy (lbl_1_bss_604) */
 typedef struct M666Enemy_s {
     MGACTOR *actor; /* 0x00 */
-    MGPLAYER *target; /* 0x04 */
+    MGACTOR *unk04; /* 0x04 */
     s16 mdlId; /* 0x08 */
     s16 unk0A; /* 0x0A */
     s16 motId[4]; /* 0x0C */
@@ -215,7 +215,7 @@ extern float lbl_1_data_27C[9];
 extern M666_ENEMYDEF lbl_1_data_2A0[6][8];
 extern M666_FILE lbl_1_data_660[4];
 extern M666_FILE lbl_1_data_680[6];
-extern u32 lbl_1_data_6B0[16];
+extern unsigned int lbl_1_data_6B0[16];
 extern s32 lbl_1_data_6F0[14];
 extern M666_PLACE lbl_1_data_728[9];
 extern s16 lbl_1_data_7DC[11];
