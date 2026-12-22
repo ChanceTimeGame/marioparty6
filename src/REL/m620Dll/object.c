@@ -378,7 +378,7 @@ void fn_1_6DCC(OMOBJ *obj)
 {
 }
 
-static const M620_HITCYL lbl_1_rodata_1B0 = { 1, 4, 2, 0, 11, NULL, 0, NULL, NULL, 0.0f, 0.0f, 580.0f, 580.0f, 1 };
+static const M620_HITOVAL lbl_1_rodata_1B0 = { 1, 4, 2, 0, 11, NULL, NULL, NULL, { 0.0f, 0.0f, 0.0f }, 580.0f, 580.0f, 1 };
 
 void fn_1_6DD0(OMOBJ *obj)
 {
@@ -386,7 +386,7 @@ void fn_1_6DD0(OMOBJ *obj)
     M620_HIT *hit = lbl_1_bss_338;
 
     memset(hit, 0, sizeof(lbl_1_bss_338));
-    hit->cyl = lbl_1_rodata_1B0;
+    hit->oval = lbl_1_rodata_1B0;
     fn_1_FFCC(hit++);
     obj->objFunc = fn_1_6EB0;
 }
