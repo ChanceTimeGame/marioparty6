@@ -414,6 +414,18 @@ inline Function for_each(InputIterator first, InputIterator last, Function f)
 	return f;
 }
 
+// random_shuffle with a generator (m654 switch_panel)
+template <class RandomAccessIterator, class RandomNumberGenerator>
+inline void random_shuffle(RandomAccessIterator first, RandomAccessIterator last, RandomNumberGenerator& rand)
+{
+	int n = last - first;
+	if (n > 1)
+	{
+		for (--last; first < last; ++first, --n)
+			swap(*first, *(first + rand(n)));
+	}
+}
+
 // The heap functions, reconstructed from m648 event.cpp's std::priority_queue.
 
 template <class RandomAccessIterator, class Compare>
