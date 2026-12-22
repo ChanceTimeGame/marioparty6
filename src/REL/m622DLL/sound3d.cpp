@@ -4,7 +4,18 @@
 extern "C" {
 #include <math.h>
 }
+/* fakematch: retail passes these arguments without the s16/u8 conversions of game/audio.h's prototypes, so this file
+ * hides those and declares its own */
+#define HuAudFXPlayVolPan HuAudFXPlayVolPan_proto
+#define HuAudFXPlayDelayPan HuAudFXPlayDelayPan_proto
 #include "REL/m622DLL/sound3d.h"
+#undef HuAudFXPlayVolPan
+#undef HuAudFXPlayDelayPan
+
+extern "C" {
+int HuAudFXPlayVolPan(int seId, int vol, int pan);
+void HuAudFXPlayDelayPan(int seId, s16 pan, u16 delay);
+}
 
 static CPanParam s_pan[16] = { { 32, 96, 1.2f } };
 static CVolParam s_vol = { 32, 110, 20000.0f, 100.0f };
