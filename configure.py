@@ -1754,7 +1754,8 @@ config.libs = [
     Rel(
         "m653DLL",
         objects={
-            Object(NonMatching, "REL/m653DLL/tu_0000.cpp"),
+            Object(Matching, "REL/m653DLL/camera_obj.cpp"),
+            Object(NonMatching, "REL/m653DLL/tu_6C0.cpp"),
             Object(NonMatching, "REL/m653DLL/tu_61CC.cpp"),
             Object(NonMatching, "REL/m653DLL/tu_8BA4.cpp"),
             Object(NonMatching, "REL/m653DLL/tu_A900.cpp"),

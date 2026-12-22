@@ -6,8 +6,14 @@ Sections:
 	.data       type:data align:8
 	.bss        type:bss align:8
 
-REL/m653DLL/tu_0000.cpp:
-	.text       start:0x00000000 end:0x000061CC
+REL/m653DLL/camera_obj.cpp:
+	.text       start:0x00000000 end:0x000006C0
+	.rodata     start:0x00000000 end:0x00000048
+	.data       start:0x00000000 end:0x00000060
+	.bss        start:0x00000000 end:0x00000028
+
+REL/m653DLL/tu_6C0.cpp:
+	.text       start:0x000006C0 end:0x000061CC
 	.ctors      start:0x00000000 end:0x00000004
 
 REL/m653DLL/tu_61CC.cpp:
