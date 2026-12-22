@@ -246,7 +246,7 @@ typedef struct M676Obj_s {
     s32 rideTime; /* 0x140 */
     s32 ballNo; /* 0x144: the ball it rides, -1 none */
     s32 order; /* 0x148: from the left (fn_1_5C58) */
-    float unk14C; /* 0x14C */
+    float walkDist; /* 0x14C */
     M676_SHADOW shadow; /* 0x150 */
     HuVecF shadowPos; /* 0x15C */
     M676_PLAYERPARAM param; /* 0x168 */
@@ -754,6 +754,39 @@ void fn_1_AA3C(OMOBJ *obj);
 void fn_1_AB10(OMOBJ *obj);
 void fn_1_AC9C(OMOBJ *obj);
 s32 fn_1_AE34(OMOBJ *obj, HuVecF *pos);
+void fn_1_B4B4(OMOBJ *obj);
+s32 fn_1_BE3C(M676_COL *col, M676_COL *other);
+void fn_1_BFA4(OMOBJ *obj);
+void fn_1_C1B8(void);
+s32 fn_1_C2E4(HuVecF *pos, s32 num);
+void fn_1_C4A4(HuVecF *pos, float ofs, float move);
+void fn_1_C5D8(HuVecF *pos, float move);
+void fn_1_CB74(OMOBJ *obj, s32 dataNum, s32 type, float ofsY, float height);
+void fn_1_CCE0(s32 playerNo, HuVecF *out);
+void fn_1_CE30(OMOBJ *obj);
+void fn_1_D030(M676_BALL *ball);
+void fn_1_D1E4(M676_BALL *ball);
+void fn_1_D320(M676_BALL *ball);
+void fn_1_D488(M676_BALL *ball);
+void fn_1_D63C(M676_BALL *ball);
+void fn_1_D724(M676_BALL *ball);
+void fn_1_D768(M676_BALL *ball);
+void fn_1_D8E4(OMOBJ *obj);
+void fn_1_DA08(OMOBJ *obj);
+s32 fn_1_DB74(M676_OBJ *base);
+s32 fn_1_E024(M676_OBJ *base);
+s32 fn_1_E184(M676_OBJ *base);
+s32 fn_1_E260(M676_OBJ *base);
+s32 fn_1_E4D4(M676_OBJ *base);
+s32 fn_1_EAC8(M676_OBJ *base);
+s32 fn_1_EC00(M676_OBJ *base, float rate);
+s32 fn_1_ED6C(M676_OBJ *base, float speed);
+s32 fn_1_F214(M676_OBJ *base, float gravity, float height, s32 wait, s32 turnF);
+void fn_1_F548(OMOBJ *obj);
+void fn_1_F678(OMOBJ *obj);
+OMOBJ *fn_1_FF18(HuVecF *pos, float rotY, float range, float maxDist, OMOBJ *skipObj);
+float fn_1_FCA0(void);
+void fn_1_10288(s32 type, s32 no, HuVecF *pos, s32 slot);
 void fn_1_AF20(OMOBJ *obj);
 void fn_1_B228(OMOBJ *obj);
 void fn_1_B284(OMOBJ *obj);
