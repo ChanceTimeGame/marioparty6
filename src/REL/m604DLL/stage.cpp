@@ -133,7 +133,7 @@ CStage::~CStage()
     Hu3DGLightKill(m_light);
 }
 
-#define ABS(x) ((x) < 0.0f ? -(x) : (x))
+#define ABS(x) (((x) < 0) ? -(x) : (x))
 
 /* the clouds drift sideways and wrap */
 void CStage::on_update()
