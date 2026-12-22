@@ -1,5 +1,5 @@
-/* score.h -- score.cpp: m603::CScore, the four score boxes of the result, and m603::CNamePlate, the players' pictures
- * in their quarters. */
+/* score.h -- score.cpp: m603::CScore, the four players' score boxes, and m603::CNamePlate, the players' pictures. The
+ * names are guesses. */
 #ifndef M603DLL_SCORE_H
 #define M603DLL_SCORE_H
 
@@ -14,43 +14,53 @@ namespace m603 {
 class CScore : public CGameObject, public CSingleton<CScore> {
 public:
     struct Entry {
-        s16 box;          /* 0x00 */
+        s16 box;          /* 0x00 MgScoreBox group */
+        s16 grpId;        /* 0x02 not used */
         MgScore_s *score; /* 0x04 */
-        float tpLvl;      /* 0x08 */
+        float tpLvl;      /* 0x08 not used */
         int charNo;       /* 0x0C */
         int value;        /* 0x10 */
         HuVec2f pos;      /* 0x14 */
     };
 
     CScore();
-    virtual ~CScore();
     void create(int no, int charNo);
-    void setScore(int no, int score);
+    void addScore(int no, int score);
     int getScore(int no);
-    void setResultPos();
+    void setResultPos(); /* the four boxes in one row */
     void dispEntry(Entry *entry);
-    virtual void on_new_mode(int mode);
     virtual void on_update();
+    virtual void on_new_mode(int mode);
+    virtual ~CScore();
+    void playSe() { m_seF = true; }
 
     bool m_disp;      /* 0x10 */
-    bool m_unk12;     /* 0x12 */
+    bool m_unk11;     /* 0x11 not used */
+    bool m_seF;       /* 0x12 the next update plays the hit sound */
     Entry m_entry[4]; /* 0x14 */
 };
 
 /* Size 0x4C */
 class CNamePlate : public CGameObject, public CSingleton<CNamePlate> {
 public:
+    struct Entry {
+        HUSPR_GROUPID grpId; /* 0x0 */
+        HuVec2f pos;         /* 0x4 */
+    };
+
     CNamePlate(int *charNo);
     virtual ~CNamePlate();
-    virtual void on_new_mode(int mode);
     virtual void on_update();
-    void setDispOff() { m_disp = false; }
+    void updateWait();
+    void updateFade();
+    virtual void on_new_mode(int mode);
+    void start() { m_waitF = false; }
 
-    bool m_unk10;   /* 0x10 */
-    bool m_disp;    /* 0x11 */
-    int m_unk14;    /* 0x14 */
-    float m_tpLvl;  /* 0x18 */
-    int m_unk1C[12];
+    bool m_outF;      /* 0x10 fades out, then deletes itself */
+    bool m_waitF;     /* 0x11 */
+    int m_time;       /* 0x14 not used */
+    float m_tpLvl;    /* 0x18 */
+    Entry m_entry[4]; /* 0x1C */
 };
 
 } // namespace m603
