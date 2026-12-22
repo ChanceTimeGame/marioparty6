@@ -143,30 +143,26 @@ void fn_1_4C9C(M620_OBJ *work)
 
 void fn_1_4D68(OMOBJ *obj)
 {
-    M620_PLAYER *player;
-    M620_OBJ *work;
     s32 playerNo;
     s32 charNo;
-    u32 no;
-    s32 posNo;
     s32 modelId;
-    s32 i;
-    s32 motId;
+    M620_PLAYER *player;
+    s32 posNo;
+    u32 no;
     M620_PLAYERPARAM *param;
+    s32 i;
+    M620_OBJ *work;
+    s32 motId;
 
     player = HuMemDirectMallocNum(HEAP_HEAP, sizeof(M620_PLAYER), HU_MEMNUM_OVL);
     obj->data = player;
     memset(player, 0, sizeof(M620_PLAYER));
     obj->stat |= 0x100;
     work = &player->obj;
-    playerNo = obj->work[0];
-    player->playerNo = playerNo;
-    charNo = GwPlayerConf[playerNo].charNo;
-    player->charNo = charNo;
-    no = obj->work[1];
-    work->camNo = no;
-    posNo = obj->work[2];
-    work->unk48 = posNo;
+    playerNo = player->playerNo = obj->work[0];
+    charNo = player->charNo = GwPlayerConf[playerNo].charNo;
+    no = work->camNo = obj->work[1];
+    posNo = work->unk48 = obj->work[2];
     if (no == 0) {
         work->unk44 = 0;
     } else {
@@ -349,7 +345,6 @@ s32 fn_1_5724(M620_OBJ *work)
     s32 ret = FALSE;
     float angle;
     float speed;
-    float dx;
 
     switch (work->mode) {
         case 0:
@@ -371,8 +366,7 @@ s32 fn_1_5724(M620_OBJ *work)
             if (work->pos.z > 0.0) {
                 if (work->time < 10) {
                     speed = 1.4f;
-                    dx = (work->pos.x < 0.0) ? speed : -speed;
-                    work->pos.x += dx;
+                    work->pos.x += (work->pos.x < 0.0) ? speed : -speed;
                     work->pos.z -= speed;
                 }
                 angle = (work->pos.x < 0.0) ? 15.0 : 345.0;
@@ -610,7 +604,7 @@ void fn_1_6094(M620_OBJ *work)
             if (lbl_1_bss_308 != 0) {
                 break;
             }
-            if (frand() & 1) {
+            if ((u16)frand() & 1) {
                 break;
             }
             work->btnDown |= 0x100;
@@ -640,9 +634,11 @@ void fn_1_63A0(u32 playerNo, HuVecF *pos)
 {
     OMOBJ *obj = lbl_1_bss_320[playerNo & 3];
     M620_PLAYER *player = obj->data;
-    s32 modelId = obj->mdlId[0];
-    char *hook = CharModelItemHookGet(player->charNo, 4, 0);
+    char *hook;
+    s32 modelId;
 
+    modelId = obj->mdlId[0];
+    hook = CharModelItemHookGet(player->charNo, 4, 0);
     Hu3DModelObjPosGet(modelId, hook, pos);
 }
 

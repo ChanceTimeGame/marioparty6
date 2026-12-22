@@ -43,7 +43,7 @@ typedef struct M620Camera_s {
 
 typedef void (*M620_CAMHOOK)(OMOBJ *obj, s32 bit, u32 no);
 
-/* The camera object's work (fn_1_192C) (size 0xAA8) */
+/* The camera object's work (fn_1_192C) (size 0xAA0) */
 typedef struct M620CamWork_s {
     u32 bits; /* 0x00 */
     float shadowDist; /* 0x04: > 0 recreates the shadow every frame */
@@ -52,8 +52,6 @@ typedef struct M620CamWork_s {
     GXColor shadowCol; /* 0x18 */
     M620_CAMHOOK hook; /* 0x1C */
     M620_CAMERA cam[16]; /* 0x20 */
-    s32 shadowInitF; /* 0xAA0 */
-    s32 unkAA4; /* 0xAA4 */
 } M620_CAMWORK;
 
 /* The global light object's work (fn_1_1244) (size 0x30) */
@@ -449,7 +447,7 @@ void fn_1_18EC(float time);
 void fn_1_192C(OMOBJMAN *objman, u32 bits, float fov, float near, float far, float shadowDist, OM_CAMERA_VIEW *view);
 void fn_1_1C88(OMOBJ *obj);
 void fn_1_1EAC(OMOBJ *obj, s32 bit, u32 no);
-void fn_1_2320(u32 bits, HuVecF *dir, HuVecF *target, float fov, float dist);
+void fn_1_2320(HuVecF *dir, HuVecF *target, float fov, float dist);
 s32 fn_1_24B0(u32 bits);
 void fn_1_24F4(M620_CAMHOOK hook);
 void fn_1_251C(u32 bits, float aspect);
@@ -586,5 +584,6 @@ s32 fn_1_FF54(M620_HIT *hit);
 s32 fn_1_FFCC(M620_HIT *hit);
 void fn_1_10044(s32 id);
 M620_HIT *fn_1_10118(u32 kind, s32 no);
+void Hu3DModelShadowMapReset(HU3D_MODELID modelId); /* hu3d.h has no prototype */
 
 #endif

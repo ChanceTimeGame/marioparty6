@@ -28,7 +28,7 @@ float lbl_1_bss_20;
 float lbl_1_bss_1C;
 OM_CAMERA_VIEW lbl_1_bss_0;
 
-OM_CAMERA_VIEW lbl_1_data_0 = { { -472.0f, 650.0f, 860.0f }, { -45.5f, 14.5f, 0.0f }, 2000.0f };
+OM_CAMERA_VIEW lbl_1_data_0 = { { -472.0f, -650.0f, -860.0f }, { -45.5f, 14.5f, 0.0f }, 2000.0f };
 HuVecF lbl_1_data_1C = { 0.0f, 800.0f, 0.0f };
 HuVecF lbl_1_data_28 = { 0.0f, 0.0f, 0.0f };
 GXColor lbl_1_data_34 = { 0xFF, 0xFF, 0xFF, 0xFF };
@@ -209,7 +209,7 @@ void fn_1_708(s16 mode, s16 frameNo)
     s32 i;
     s32 max;
     s32 score;
-    s16 winner;
+    u16 winner;
     s32 scores[4];
 
     max = 0;
@@ -274,9 +274,14 @@ void fn_1_9E0(s16 mode, s16 frameNo)
     if (!fn_1_B1C(mode, frameNo) && frameNo == 0) {
         for (i = 0; i < 4; i++) {
             if (lbl_1_bss_34[i] >= 0) {
-                s32 coin = GwPlayer[i].mgCoinBonus;
+                s16 total;
+                s32 coin;
 
-                GWMgCoinBonusSet(i, coin + 10);
+                coin = GwPlayer[i].mgCoinBonus;
+                total = coin + 10;
+                if (!_CheckFlag(FLAG_MG_PRACTICE)) {
+                    GwPlayer[i].mgCoinBonus = total;
+                }
             }
         }
     }
@@ -352,7 +357,6 @@ void fn_1_BF0(OMOBJ *obj, s32 bit, u32 no)
             lbl_1_bss_0 = *view;
             break;
         case 3:
-        case 4:
             break;
     }
     if (lbl_1_bss_20 > 0.0) {
@@ -362,10 +366,10 @@ void fn_1_BF0(OMOBJ *obj, s32 bit, u32 no)
         } else {
             lbl_1_bss_1C += 70.0f;
             view->center.x = lbl_1_bss_0.center.x + 0.2 * (lbl_1_bss_20 * sin(M_PI * lbl_1_bss_1C / 180.0));
-            view->center.z = lbl_1_bss_0.center.z + 0.2 * (lbl_1_bss_20 * cos(M_PI * lbl_1_bss_1C / 180.0));
+            view->center.z = lbl_1_bss_0.center.z + lbl_1_bss_20 * cos(M_PI * lbl_1_bss_1C / 180.0);
         }
     }
-    fn_1_2320(1, &lbl_1_data_B4, &lbl_1_data_A8, 10.0f, 1000.0f);
+    fn_1_2320(&lbl_1_data_B4, &lbl_1_data_A8, 10.0f, 1000.0f);
 }
 
 s32 fn_1_FB8(s32 fileNo)

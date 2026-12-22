@@ -185,12 +185,12 @@ void fn_1_65FC(OMOBJMAN *objman, M620_OBJDEF *def)
 {
     s32 i;
     OMOBJ *obj;
-    M620_WORK *work;
     M620_OBJ *base;
     s32 j;
     s32 modelId;
-    M620_MOTDEF *mot;
     s32 dataNum;
+    M620_MOTDEF *mot;
+    M620_WORK *work;
 
     for (i = 0; i < def->num; i++) {
         obj = omAddObjEx(objman, 12, 1, 4, 0, def->func);
@@ -527,7 +527,7 @@ void fn_1_73A0(OMOBJ *obj)
             work->seF = 0;
         case 3:
             work->rope[1].y += 30.0;
-            base->vel.y -= 2.0 * (980.665 / 3600.0);
+            base->vel.y -= 2.0 * 980.665 / 60.0 / 60.0;
             base->pos.y += base->vel.y;
             if (!work->seF && base->pos.y < 700.0) {
                 HuAudFXPlay(1769);
@@ -634,22 +634,22 @@ void fn_1_7B64(OMOBJ *obj)
 
 void fn_1_7BC4(void)
 {
-    s32 i;
-    s32 j;
-    HuVecF *blockPos[4];
-    float range;
-    M620_HIT *hit;
-    M620_HITCYL *cyl;
-    OMOBJ *obj;
+    HuVecF *pos;
     M620_WORK *work;
     M620_OBJ *base;
-    HuVecF *pos;
     HuVecF *block;
-    s32 nearF;
-    s32 modelId;
+    float range;
     float dx;
-    float dz;
     float dist;
+    M620_HITCYL *cyl;
+    OMOBJ *obj;
+    M620_HIT *hit;
+    s32 j;
+    s32 nearF;
+    s32 i;
+    HuVecF *blockPos[4];
+    s32 modelId;
+    float dz;
 
     for (i = 0; i < 4; i++) {
         hit = fn_1_10118(3, i);
@@ -696,17 +696,17 @@ void fn_1_7BC4(void)
 
 void fn_1_7E98(void)
 {
-    s32 i;
-    s32 j;
-    OMOBJ *obj;
-    M620_WORK *work;
-    M620_OBJ *base;
-    OMOBJ *blockObj;
-    M620_WORK *blockWork;
-    M620_OBJ *block;
-    float range;
     float dx;
+    OMOBJ *obj;
+    M620_OBJ *base;
+    float range;
+    M620_WORK *work;
+    s32 i;
+    OMOBJ *blockObj;
+    M620_OBJ *block;
+    s32 j;
     float dz;
+    M620_WORK *blockWork;
 
     for (i = 0; i < 35; i++) {
         obj = lbl_1_bss_3AC[i];
@@ -737,15 +737,16 @@ void fn_1_7E98(void)
 
 s32 fn_1_80F8(void)
 {
-    s32 ret = FALSE;
-    s32 i;
-    s32 j;
-    OMOBJ *obj;
     M620_WORK *work;
-    M620_WORK *near;
-    float nearDist;
+    s32 j;
     float dist;
+    s32 i;
+    M620_WORK *near;
+    OMOBJ *obj;
+    float nearDist;
+    s32 ret;
 
+    ret = FALSE;
     for (i = 0; i < 4; i++) {
         if (lbl_1_bss_394[i]) {
             lbl_1_bss_394[i]--;
@@ -779,11 +780,12 @@ s32 fn_1_80F8(void)
 void fn_1_8270(void)
 {
     s32 i;
-    s32 num = 0;
     OMOBJ *obj;
     M620_WORK *work;
     M620_OBJ *base;
+    s32 num;
 
+    num = 0;
     for (i = 0; i < 35; i++) {
         obj = lbl_1_bss_3AC[i];
         if (obj != NULL) {

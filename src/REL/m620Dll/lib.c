@@ -36,6 +36,11 @@ static inline float fmodf(float x, float m)
     return (float)fmod((double)x, (double)m);
 }
 
+static inline float tanf(float x)
+{
+    return (float)tan((double)x);
+}
+
 #include "datadir_enum.h"
 
 OMOBJ *lbl_1_bss_300;
@@ -302,7 +307,7 @@ void fn_1_1C88(OMOBJ *obj)
             Hu3DCameraPerspectiveGet(bit, &cam->fov, &cam->near, &cam->far);
             if (!shadowF) {
                 if (work->shadowDist > 0.0) {
-                    fn_1_2320(work->bits, &work->shadowDir, &cam->target, work->shadowFov, work->shadowDist);
+                    fn_1_2320(&work->shadowDir, &cam->target, work->shadowFov, work->shadowDist);
                     Hu3DShadowColSet(work->shadowCol.r, work->shadowCol.g, work->shadowCol.b);
                 }
                 shadowF = TRUE;
@@ -356,19 +361,17 @@ void fn_1_1EAC(OMOBJ *obj, s32 bit, u32 no)
     }
 }
 
-void fn_1_2320(u32 bits, HuVecF *dir, HuVecF *target, float fov, float dist)
+void fn_1_2320(HuVecF *dir, HuVecF *target, float fov, float dist)
 {
     static const HuVecF upTbl[2] = { { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 1.0f } };
     const HuVecF *up = upTbl;
     float angle;
-    float tanV;
     float camDist;
     HuVecF pos;
     HuVecF dirN;
 
     angle = (M_PI * (fov / 2.0f)) / 180.0;
-    tanV = tan(angle);
-    camDist = dist / tanV;
+    camDist = dist / tanf(angle);
     PSVECNormalize(dir, &dirN);
     PSVECScale(&dirN, &pos, camDist);
     PSVECSubtract(target, &pos, &pos);
