@@ -929,7 +929,7 @@ void fn_1_7E38(OMOBJ *obj)
         obj->objFunc = fn_1_6EB4;
         return;
     }
-    if (HuPadBtnDown[lbl_1_bss_7E6C.playerNo] & 0x2000) {
+    if (HuPadBtnDown[lbl_1_bss_7E6C.playerNo] & PAD_BUTTON_TRIGGER_R) {
         fn_1_D7E0();
         if (lbl_1_data_C4 == 1) {
             MgPlayerComStkOff(lbl_1_bss_7E6C.player);
