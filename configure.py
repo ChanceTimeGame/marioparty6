@@ -1204,7 +1204,13 @@ config.libs = [
     Rel(
         "m674Dll",
         objects={
-            Object(NonMatching, "REL/m674Dll/m674.c"),
+            Object(Matching, "REL/m674Dll/m674.c"),
+            Object(Matching, "REL/m674Dll/lib.c"),
+            Object(Matching, "REL/m674Dll/player.c"),
+            Object(Matching, "REL/m674Dll/object.c"),
+            Object(Matching, "REL/m674Dll/draw.c"),
+            Object(Matching, "REL/m674Dll/score.c"),
+            Object(Matching, "REL/m674Dll/coll.c"),
         },
     ),
     Rel(
