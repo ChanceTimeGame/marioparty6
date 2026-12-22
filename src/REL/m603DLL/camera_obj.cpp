@@ -184,13 +184,35 @@ void CCameraObj::follow()
     for (int i = 0; i < 4; i++) {
         SubCam *c = &m_cam[i];
         if (c->active == true) {
+            Vec dir;
             Vec p;
             Vec t;
             CPlayer::GetCameraPos(i, &t, &p);
             c->cam.m_target = t;
             c->cam.m_pos = p;
             if (c->backF) {
-                Vec dir;
+                dir.x = c->cam.m_pos.x - c->cam.m_target.x;
+                dir.y = c->cam.m_pos.y - c->cam.m_target.y;
+                dir.z = c->cam.m_pos.z - c->cam.m_target.z;
+                float len = sqrt(dir.z * dir.z + (dir.x * dir.x + dir.y * dir.y));
+                c->cam.m_pos.x += 50.0f * dir.x / len;
+                c->cam.m_pos.y += 50.0f * dir.y / len;
+                c->cam.m_pos.z += 50.0f * dir.z / len;
+            }
+            c->cam.setPos(s_camBit[i]);
+        }
+    }
+}
+
+/* follow with getFollow: the three functions below */
+inline void CCameraObj::followAll()
+{
+    for (int i = 0; i < 4; i++) {
+        SubCam *c = &m_cam[i];
+        if (c->active == true) {
+            Vec dir;
+            getFollow(i, &c->cam.m_target, &c->cam.m_pos);
+            if (c->backF) {
                 dir.x = c->cam.m_pos.x - c->cam.m_target.x;
                 dir.y = c->cam.m_pos.y - c->cam.m_target.y;
                 dir.z = c->cam.m_pos.z - c->cam.m_target.z;
@@ -206,44 +228,12 @@ void CCameraObj::follow()
 
 void CCameraObj::procWait()
 {
-    for (int i = 0; i < 4; i++) {
-        SubCam *c = &m_cam[i];
-        if (c->active == true) {
-            getFollow(i, &c->cam.m_target, &c->cam.m_pos);
-            if (c->backF) {
-                Vec dir;
-                dir.x = c->cam.m_pos.x - c->cam.m_target.x;
-                dir.y = c->cam.m_pos.y - c->cam.m_target.y;
-                dir.z = c->cam.m_pos.z - c->cam.m_target.z;
-                float len = sqrt(dir.z * dir.z + (dir.x * dir.x + dir.y * dir.y));
-                c->cam.m_pos.x += 50.0f * dir.x / len;
-                c->cam.m_pos.y += 50.0f * dir.y / len;
-                c->cam.m_pos.z += 50.0f * dir.z / len;
-            }
-            c->cam.setPos(s_camBit[i]);
-        }
-    }
+    followAll();
 }
 
 void CCameraObj::procPlay()
 {
-    for (int i = 0; i < 4; i++) {
-        SubCam *c = &m_cam[i];
-        if (c->active == true) {
-            getFollow(i, &c->cam.m_target, &c->cam.m_pos);
-            if (c->backF) {
-                Vec dir;
-                dir.x = c->cam.m_pos.x - c->cam.m_target.x;
-                dir.y = c->cam.m_pos.y - c->cam.m_target.y;
-                dir.z = c->cam.m_pos.z - c->cam.m_target.z;
-                float len = sqrt(dir.z * dir.z + (dir.x * dir.x + dir.y * dir.y));
-                c->cam.m_pos.x += 50.0f * dir.x / len;
-                c->cam.m_pos.y += 50.0f * dir.y / len;
-                c->cam.m_pos.z += 50.0f * dir.z / len;
-            }
-            c->cam.setPos(s_camBit[i]);
-        }
-    }
+    followAll();
 }
 
 /* the four players side by side, on the full screen */
@@ -274,7 +264,7 @@ void CCameraObj::procSplit()
     if (m_splitF) {
         Hu3DModelKill(m_cameraModel);
         setSplit(361.0f, 240.0f);
-        procPlay();
+        followAll();
     }
 }
 

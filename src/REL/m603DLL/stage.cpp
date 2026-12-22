@@ -4,8 +4,6 @@
 
 namespace m603 {
 
-static const int s_camBit[4] = { 1, 2, 4, 8 };
-
 CStage::CStage(bool day)
     : m_model(day ? 0x3E0000U : 0x3E0002U), m_shadowModel(day ? 0x3E0001U : 0x3E0003U),
       m_motModel(day ? 0x3E0004U : 0x3E0005U)
@@ -38,6 +36,7 @@ CStage::CStage(bool day)
     m_viewModel[1] = Hu3DModelLink(m_motModel.id());
     m_viewModel[2] = Hu3DModelLink(m_motModel.id());
     m_viewModel[3] = Hu3DModelLink(m_motModel.id());
+    static const int camBit[4] = { 1, 2, 4, 8 };
     for (int i = 0; i < 4; i++) {
         id = m_viewModel[i];
         Hu3DModelLayerSet(id, 1);
@@ -45,7 +44,7 @@ CStage::CStage(bool day)
         Hu3DModelAttrReset(id, HU3D_MOTATTR_PAUSE);
         Hu3DModelAttrSet(id, HU3D_MOTATTR_LOOP);
         Hu3DModelAttrReset(id, HU3D_ATTR_DISPOFF);
-        Hu3DModelCameraSet(id, s_camBit[i]);
+        Hu3DModelCameraSet(id, camBit[i]);
     }
 }
 

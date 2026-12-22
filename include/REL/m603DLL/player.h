@@ -43,6 +43,7 @@ public:
     void setShot();
     void play();
     static void CreateNamePlate();
+    s16 &getMotionID(int no) { return m_mot_id.at(no); }
     void setProc(ProcFunc proc) { m_proc = proc; }
 
     static TLinkList<CPlayer> list;

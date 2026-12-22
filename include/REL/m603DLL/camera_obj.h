@@ -36,6 +36,7 @@ public:
     void getFollow(int no, Vec *target, Vec *pos);
     void getFollowResult(int no, Vec *target, Vec *pos);     /* not used */
     void follow();                                           /* not used */
+    void followAll();                                        /* inline, camera_obj.cpp only */
     void procWait();
     void procPlay();
     void procResult();
