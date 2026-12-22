@@ -1756,8 +1756,8 @@ config.libs = [
         objects={
             Object(NonMatching, "REL/m653DLL/tu_0000.cpp"),
             Object(Matching, "REL/m653DLL/winner.cpp"),
-            Object(NonMatching, "REL/m653DLL/world.cpp"),
-            Object(NonMatching, "REL/m653DLL/gamemaster.cpp"),
+            Object(Matching, "REL/m653DLL/world.cpp"),
+            Object(Matching, "REL/m653DLL/gamemaster.cpp"),
             Object(Matching, "REL/m653DLL/field.cpp"),
             Object(Matching, "REL/m653DLL/objectsetup.cpp"),
             Object(Matching, "REL/m653DLL/effect.cpp"),
