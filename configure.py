@@ -1184,11 +1184,11 @@ config.libs = [
     Rel(
         "m620Dll",
         objects={
-            Object(NonMatching, "REL/m620Dll/m620.c"),
-            Object(NonMatching, "REL/m620Dll/lib.c"),
-            Object(NonMatching, "REL/m620Dll/player.c"),
-            Object(NonMatching, "REL/m620Dll/object.c"),
-            Object(NonMatching, "REL/m620Dll/effect.c"),
+            Object(Matching, "REL/m620Dll/m620.c"),
+            Object(Matching, "REL/m620Dll/lib.c"),
+            Object(Matching, "REL/m620Dll/player.c"),
+            Object(Matching, "REL/m620Dll/object.c"),
+            Object(Matching, "REL/m620Dll/effect.c"),
             Object(Matching, "REL/m620Dll/score.c"),
             Object(Matching, "REL/m620Dll/hit.c"),
         },

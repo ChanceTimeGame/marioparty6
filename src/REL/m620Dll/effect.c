@@ -689,7 +689,7 @@ void fn_1_D70C(Mtx *mtx, M620_ROPE *rope)
         GXBegin(GX_TRIANGLESTRIP, GX_VTXFMT0, 6);
         for (j = 0; j < 3; j++) {
             vtx0 = &vtx[j + i * 3];
-            vtx1 = &vtx[j + (i + 1) * 3];
+            vtx1 = &vtx[j + i * 3 + 3];
             v = j / 2.0f;
             GXPosition3f32(vtx0->x, vtx0->y, vtx0->z);
             GXTexCoord2f32(u, v);

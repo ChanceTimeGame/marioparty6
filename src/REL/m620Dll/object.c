@@ -1042,7 +1042,6 @@ void fn_1_8FC8(OMOBJ *obj)
     }
 }
 
-/* @@PART2@@ */
 s32 fn_1_9AB4(OMOBJ *obj)
 {
     M620_WORK *work = obj->data;
@@ -1483,4 +1482,3 @@ s32 fn_1_B7C4(void)
 {
     return lbl_1_bss_3A4;
 }
-/* @@END@@ */
