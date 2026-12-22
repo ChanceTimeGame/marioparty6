@@ -1,7 +1,7 @@
 /* assert.h -- the MSL assert. The expression text, the file name and the line are part of .data and .text, so
  * every assert() stays on its retail line. */
-#ifndef M648DLL_ASSERT_H
-#define M648DLL_ASSERT_H
+#ifndef M652DLL_ASSERT_H
+#define M652DLL_ASSERT_H
 
 extern "C" void __msl_assertion_failed(const char *condition, const char *file, int line);
 

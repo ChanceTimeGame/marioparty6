@@ -1,7 +1,7 @@
 /* scene_shadow.h -- scene_shadow.cpp: SetShadowDir, a fixed shadow, and CSceneShadow, whose shadow cameras follow
  * control points. */
-#ifndef M648DLL_SCENE_SHADOW_H
-#define M648DLL_SCENE_SHADOW_H
+#ifndef M652DLL_SCENE_SHADOW_H
+#define M652DLL_SCENE_SHADOW_H
 
 #include "REL/m652DLL/camera_ut0.h"
 #include "REL/m652DLL/game_object.h"

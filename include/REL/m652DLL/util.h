@@ -10,7 +10,7 @@ T SecToFrame(T sec);
 
 /* minigame.h defines the same template: a file that needs both includes minigame.h first, or defines
  * M652DLL_MINIGAME_AFTER when its constants come after m652.h's */
-#if !defined(M648DLL_MINIGAME_H) && !defined(M652DLL_MINIGAME_AFTER)
+#if !defined(M652DLL_MINIGAME_H) && !defined(M652DLL_MINIGAME_AFTER)
 template <class T>
 T SecToFrame(T sec)
 {

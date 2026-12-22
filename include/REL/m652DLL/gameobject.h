@@ -1,8 +1,8 @@
 /* gameobject.h -- CGameObject (gameobject.cpp): a polymorphic object on the global ObjectList.
  * SetObjExecMode(m) sets bit (1 << m) in every object and calls on_new_mode(m); an object clears its bit when it
  * has finished that mode; CheckObjExec() is true when no bit is left. Size 0x10. */
-#ifndef M648DLL_GAMEOBJECT_H
-#define M648DLL_GAMEOBJECT_H
+#ifndef M652DLL_GAMEOBJECT_H
+#define M652DLL_GAMEOBJECT_H
 
 #include "REL/m652DLL/link.h"
 

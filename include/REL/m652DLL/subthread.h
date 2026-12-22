@@ -1,7 +1,7 @@
 /* subthread.h -- CSubThread (subthread.cpp): a coroutine. wakeupThread(v) runs the thread until it calls
  * sleepThread(v2) or returns; each side gets the other's value through m_param. Size 0x338. */
-#ifndef M648DLL_SUBTHREAD_H
-#define M648DLL_SUBTHREAD_H
+#ifndef M652DLL_SUBTHREAD_H
+#define M652DLL_SUBTHREAD_H
 
 #include "REL/m652DLL/thread.h"
 

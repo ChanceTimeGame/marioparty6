@@ -1,6 +1,6 @@
 /* This file uses math.h itself: sqrtf's two static constants open its .rodata (see game.h). They stay apart from
  * sound3d.cpp's in retail, so sqrtf has C++ linkage here, while cos has C linkage. */
-#define M648DLL_MATH_H
+#define M652DLL_MATH_H
 extern "C" double cos(double x);
 #include <math.h>
 #include "REL/m652DLL/com.h"

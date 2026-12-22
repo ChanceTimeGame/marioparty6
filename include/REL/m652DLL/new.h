@@ -1,7 +1,7 @@
 /* new.h -- the global allocator (new.cpp) and the heap behind it: one 768 KB block of the overlay heap
  * (g_heapsize, heapsize.cpp), created by the first allocation (heap.cpp), managed by CFreeList (free.cpp). */
-#ifndef M648DLL_NEW_H
-#define M648DLL_NEW_H
+#ifndef M652DLL_NEW_H
+#define M652DLL_NEW_H
 
 #include "REL/m652DLL/game.h"
 

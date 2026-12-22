@@ -1,6 +1,6 @@
 /* angle.h -- angle helpers (angle.cpp): 65536 units to the turn, degrees outside. */
-#ifndef M648DLL_ANGLE_H
-#define M648DLL_ANGLE_H
+#ifndef M652DLL_ANGLE_H
+#define M652DLL_ANGLE_H
 
 inline int DegToAngle(float deg)
 {

@@ -1,7 +1,7 @@
 /* singleton.h -- CSingleton<T>: an empty base that registers the one live T.
  * `self` is a weak static: the linker keeps the copy of the first file that names it. */
-#ifndef M648DLL_SINGLETON_H
-#define M648DLL_SINGLETON_H
+#ifndef M652DLL_SINGLETON_H
+#define M652DLL_SINGLETON_H
 
 #include "REL/m652DLL/assert.h"
 
