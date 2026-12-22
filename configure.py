@@ -1503,12 +1503,12 @@ config.libs = [
     Rel(
         "m624DLL",
         objects={
-            Object(NonMatching, "REL/m624DLL/tu_0000.cpp"),
-            Object(NonMatching, "REL/m624DLL/tu_107C.cpp"),
-            Object(NonMatching, "REL/m624DLL/tu_1C10.cpp"),
-            Object(NonMatching, "REL/m624DLL/tu_3630.cpp"),
-            Object(NonMatching, "REL/m624DLL/tu_3B68.cpp"),
-            Object(NonMatching, "REL/m624DLL/tu_3C50.cpp"),
+            Object(Matching, "REL/m624DLL/attacker.cpp"),
+            Object(Matching, "REL/m624DLL/input.cpp"),
+            Object(NonMatching, "REL/m624DLL/obstacle.cpp"),
+            Object(Matching, "REL/m624DLL/gamemaster.cpp"),
+            Object(Matching, "REL/m624DLL/objectsetup.cpp"),
+            Object(Matching, "REL/m624DLL/camera_obj.cpp"),
             Object(Matching, "REL/m624DLL/man_map.cpp"),
             Object(Matching, "REL/m624DLL/man_object.cpp"),
             Object(Matching, "REL/m624DLL/player.cpp"),

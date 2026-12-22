@@ -66,6 +66,7 @@ public:
 	size_type capacity() const { return cap_.first(); }
 	size_type max_size() const { return alloc().max_size(); }
 	void clear();
+	reference at(size_type n);
 	// Retail stores a temporary's capacity through one more inline level than its data
 	// pointer (m501 insert<HuVec2f_s>: `addi r0,r1,0xb8; stw r0,0x28(r1); lwz r3,0x28(r1)`).
 	size_type& cap() { return cap_.first(); }
@@ -119,6 +120,15 @@ __vector_base<T, Allocator>::~__vector_base()
 	clear();
 	if (data_.first())
 		alloc().deallocate(data_.first(), cap_.first());
+}
+
+template <class T, class Allocator>
+typename __vector_base<T, Allocator>::reference
+__vector_base<T, Allocator>::at(size_type n)
+{
+	if (n >= size_)
+		__msl_error("vector::at index out of range");
+	return data_.first()[n];
 }
 
 // How the elements are copied: store by insert, reserve and erase, fill by insert's fill.
@@ -180,8 +190,8 @@ public:
 	reference at(size_type n);
 	const_reference at(size_type n) const;
 	void reserve(size_type n);
-	iterator erase(iterator position);
 	void insert(iterator position, size_type n, const value_type& x);
+	iterator erase(iterator position);
 	void resize(size_type n) { resize(n, value_type()); }
 	void resize(size_type n, const value_type& x);
 	iterator erase(iterator first, iterator last);
@@ -460,7 +470,8 @@ public:
 	// unchecked: m648 camera_ut0's vector<Vec>
 	reference operator[](size_type n) { return data_.first()[n]; }
 	const_reference operator[](size_type n) const { return data_.first()[n]; }
-	reference at(size_type n);
+	// one inline level over the out-of-line function: m624 obstacle
+	reference at(size_type n) { return base::at(n); }
 	void reserve(size_type n);
 	void insert(iterator position, size_type n, const value_type& x);
 	iterator erase(iterator position);
@@ -536,15 +547,6 @@ __vector_pod<T, Allocator>::insert(iterator position, size_type n, const value_t
 			tmp.swap(*this);
 		}
 	}
-}
-
-template <class T, class Allocator>
-typename __vector_pod<T, Allocator>::reference
-__vector_pod<T, Allocator>::at(size_type n)
-{
-	if (n >= size_)
-		__msl_error("vector::at index out of range");
-	return data_.first()[n];
 }
 
 // m532 player.o 12C38 (vector<Vec>, the waypoint queue's erase-front): shift down, then destroy the
@@ -742,7 +744,6 @@ _MSL_VECTOR_POD(unsigned char)
 _MSL_VECTOR_POD(wchar_t)
 _MSL_VECTOR_POD(short)
 _MSL_VECTOR_POD(unsigned short)
-_MSL_VECTOR_POD(unsigned int)
 _MSL_VECTOR_POD(long)
 _MSL_VECTOR_POD(unsigned long)
 _MSL_VECTOR_POD(double)
@@ -858,6 +859,7 @@ public:                                                                         
     const_reference at(size_type n) const { return (const_reference)base::at(n); }                    \
     reference operator[](size_type n) { return (reference)base::__ref(n); }                           \
     const_reference operator[](size_type n) const { return (const_reference)base::__ref(n); }         \
+    iterator erase(iterator position) { return (iterator)base::erase((base::iterator)position); }     \
     void push_back(const value_type& x) { base::insert(base::end(), 1, (const unsigned long&)x); }    \
     template <class InputIterator>                                                                    \
     void insert(iterator position, InputIterator first, InputIterator last)                           \
@@ -888,6 +890,7 @@ public:                                                                         
 #define _MSL_COMMA ,
 _MSL_VECTOR_UL(class T _MSL_COMMA class Allocator, T*)
 _MSL_VECTOR_UL(class Allocator, int)
+_MSL_VECTOR_UL(class Allocator, unsigned int)
 _MSL_VECTOR_UL(class Allocator, float)
 #undef _MSL_COMMA
 #undef _MSL_VECTOR_UL

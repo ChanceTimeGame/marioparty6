@@ -5,12 +5,13 @@
 template <class T>
 class CLerp {
 public:
-    CLerp(T to, int time) { set(to, time); }
+    CLerp(T to, int time = 0) { set(to, time); }
     T update();
     void set(T to, int time);
     void set(T from, T to, int time);
     bool isDone() const { return m_count > m_time; }
     T get() const { return m_value; }
+    operator T() const { return m_value; }
 
     int m_time;  /* 0x00 */
     int m_count; /* 0x04 */
