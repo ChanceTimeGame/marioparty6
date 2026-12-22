@@ -7,7 +7,7 @@ by hand.
 *bytes*: size of the original function. Functions at 0% either have no C yet or have C whose
 shape differs from the original (functions merged or split, wrong inlining).
 
-**Summary:** 9,531 functions short of 100%: 67 at 95% or better, 52 at 80-95%, 36 below 80%, 9,376 at 0%; in 293 units.
+**Summary:** 9,967 functions short of 100%: 67 at 95% or better, 52 at 80-95%, 36 below 80%, 9,812 at 0%; in 297 units.
 
 ## Started, not matching yet
 
@@ -275,6 +275,8 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m612dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m614Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m616dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m618dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m619Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m620Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m621dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m622DLL/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
@@ -305,12 +307,14 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m662dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m663dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m664dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m666dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m667dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m668DLL/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m670dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m674Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m675Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m676Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m679dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m680Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mdbankdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mdminidll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
