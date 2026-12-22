@@ -1,6 +1,7 @@
 /* Minigame picture and preview movie shown on the stage's screen */
 #include "REL/mgmtournamentdll/mgmtournament.h"
 #include "math.h"
+#include "game/frand.h"
 #include "game/thpmain.h"
 
 void HuSprTexLoad(ANIMDATA *anim, s16 bmpNo, s16 texMapId, GXTexWrapMode wrapS, GXTexWrapMode wrapT, GXTexFilter filter);
