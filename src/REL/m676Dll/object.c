@@ -363,7 +363,6 @@ void fn_1_93F4(OMOBJ *obj)
 
 void fn_1_94A0(OMOBJ *obj)
 {
-    obj->objFunc = fn_1_10408;
 }
 
 static const M676_BOX lbl_1_rodata_340 = {
@@ -584,8 +583,8 @@ const HuVecF lbl_1_rodata_46C[4] = {
 
 void fn_1_AA3C(OMOBJ *obj)
 {
-    s32 i;
     s32 j;
+    s32 i;
     M676_CROSS *cross;
     M676_RAIL *rail;
 
@@ -627,8 +626,7 @@ void fn_1_AB10(OMOBJ *obj)
                 row = num[j]++;
                 left = j + row * 5;
                 row = num[j + 1]++;
-                right = row * 5 + 1;
-                right = j + right;
+                right = j + (row * 5 + 1);
                 cross = &lbl_1_bss_5EC[left];
                 cross->side = 1;
                 cross->link = right;

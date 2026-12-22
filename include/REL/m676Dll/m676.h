@@ -530,6 +530,7 @@ extern GXColor lbl_1_data_50;
 extern M676_FOG lbl_1_data_54[2];
 extern M676_SNDPARAM lbl_1_data_84[2];
 extern MGSEQ_PARAM lbl_1_data_CC;
+extern HuVecF lbl_1_data_F4;
 
 /* lib.c */
 extern s32 lbl_1_bss_1A0[80];
