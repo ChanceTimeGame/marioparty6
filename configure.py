@@ -1230,7 +1230,7 @@ config.libs = [
         objects={
             Object(NonMatching, "REL/m626Dll/m626.c"),
             Object(NonMatching, "REL/m626Dll/lib.c"),
-            Object(NonMatching, "REL/m626Dll/player.c"),
+            Object(Matching, "REL/m626Dll/player.c"),
             Object(NonMatching, "REL/m626Dll/object.c"),
             Object(NonMatching, "REL/m626Dll/draw.c"),
             Object(NonMatching, "REL/m626Dll/hit.c"),

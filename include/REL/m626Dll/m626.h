@@ -568,7 +568,7 @@ s32 fn_1_57A8(M626_OBJ *work);
 s32 fn_1_5C20(M626_OBJ *work);
 s32 fn_1_5E88(M626_OBJ *work);
 void fn_1_5FA4(OMOBJ *obj);
-void fn_1_6040(OMOBJ *obj, s16 seNo);
+void fn_1_6040(OMOBJ *obj, s32 seNo);
 void fn_1_60C4(OMOBJ *obj);
 void fn_1_6120(M626_OBJ *work);
 void fn_1_613C(M626_OBJ *work, s32 motNo, float speed);
@@ -592,7 +592,7 @@ s32 fn_1_7C44(M626_OBJ *work);
 s32 fn_1_7F30(M626_OBJ *work, float x);
 void fn_1_8570(M626_OBJ *work);
 void fn_1_85A4(M626_OBJ *work, s32 modelId);
-M626_OBJ *fn_1_879C(u32 team, M626_OBJ *work, HuVecF *pos, float angle, float range, float dist, s32 flag);
+M626_OBJ *fn_1_879C(u32 team, M626_OBJ *work, HuVecF *pos, float angle, float range, float dist, u32 flag);
 s32 fn_1_8ADC(u32 team);
 s32 fn_1_8B58(s32 playerNo);
 s32 fn_1_8B90(s32 playerNo);
@@ -631,7 +631,7 @@ M626_WORK *fn_1_B998(s32 no);
 
 /* draw.c */
 void fn_1_BA34(OMOBJMAN *objman);
-void fn_1_DD48(s32 num, HuVecF *pos, float size);
+void fn_1_DD48(s32 num, float size, HuVecF *pos);
 void fn_1_E068(HuVecF *pos);
 void fn_1_E114(HuVecF *pos, float size);
 void fn_1_E1D8(M626_SHADOW *shadow);

@@ -101,7 +101,7 @@ void fn_1_42DC(OMOBJMAN *objman)
 {
     s32 team[4];
     s32 num[2] = { 0, 0 };
-    s32 teamNum[2] = { 0, 0 };
+    s32 teamNum[2] = { 0, 1 };
     s32 i;
     OMOBJ *obj;
     s32 no;
@@ -207,21 +207,21 @@ void fn_1_48C4(M626_OBJ *work)
 {
     HuVecF pos;
     HuVecF ofs;
-    M626_PLAYERPARAM *param = &work->param;
     float scaleX;
+    float step;
     float scaleY;
 
     if (work->hitF) {
-        work->angle += 10.0 * work->mdlScale;
-        if (work->angle > 90.0) {
+        step = 10.0 * work->mdlScale;
+        if ((work->angle += step) > 90.0) {
             work->angle = 90.0f;
             if (!work->downF) {
                 ofs.x = ofs.z = 0.0f;
-                ofs.y = 0.7 * param->height;
+                ofs.y = 0.7 * work->param.height;
                 PSMTXMultVec(*work->hit.cap.mtx, &ofs, &pos);
                 pos.y += 30.0;
                 PSVECAdd(&pos, &work->pos, &pos);
-                fn_1_DD48(50, &pos, 120.0f);
+                fn_1_DD48(50, 120.0f, &pos);
                 work->hit.cap.weight = 0.0f;
                 work->downF = 1;
                 if (work->padF) {
@@ -231,8 +231,7 @@ void fn_1_48C4(M626_OBJ *work)
                 }
             }
         }
-        work->mdlScale += 0.05;
-        if (work->mdlScale > 1.0) {
+        if ((work->mdlScale += 0.05) > 1.0) {
             work->mdlScale = 1.0f;
         }
         if (!work->seF && work->mdlScale > 0.8) {
@@ -240,14 +239,13 @@ void fn_1_48C4(M626_OBJ *work)
             work->seF = 1;
         }
     } else {
-        work->mdlScale -= 0.05;
-        if (work->mdlScale <= 0.0) {
+        if ((work->mdlScale -= 0.05) <= 0.0) {
             work->mdlScale = 0.0f;
         }
     }
     if (work->mdlScale > 0.0) {
-        scaleX = work->mdlScale * param->scaleX;
-        scaleY = work->mdlScale * param->scaleY;
+        scaleX = work->mdlScale * work->param.scaleX;
+        scaleY = work->mdlScale * work->param.scaleY;
         Hu3DModelAttrReset(work->mdlId, 1);
         Hu3DModelRotSet(work->mdlId, work->angle, work->mdlRotY, 0.0f);
         Hu3DModelPosSetV(work->mdlId, &work->pos);
@@ -262,13 +260,11 @@ void fn_1_4B90(M626_OBJ *work)
     float scale;
 
     if (work->itemF) {
-        work->itemScale += 0.2;
-        if (work->itemScale > 1.0) {
+        if ((work->itemScale += 0.2) > 1.0) {
             work->itemScale = 1.0f;
         }
     } else {
-        work->itemScale -= 0.3;
-        if (work->itemScale <= 0.0) {
+        if ((work->itemScale -= 0.3) <= 0.0) {
             work->itemScale = 0.0f;
         }
     }
@@ -324,7 +320,6 @@ void fn_1_4CE4(M626_OBJ *work)
 
 void fn_1_4EA8(OMOBJ *obj)
 {
-    s32 playerNo;
     s32 charNo;
     s32 modelId;
     M626_PLAYER *player;
@@ -335,8 +330,9 @@ void fn_1_4EA8(OMOBJ *obj)
     M626_OBJ *work;
     M626_HITCAP *hit;
     M626_CHARSCALE *scale;
-    s32 motId;
+    s32 playerNo;
     s32 hookId;
+    s32 motId;
 
     player = HuMemDirectMallocNum(HEAP_HEAP, sizeof(M626_PLAYER), HU_MEMNUM_OVL);
     obj->data = player;
@@ -636,11 +632,13 @@ s32 fn_1_5E88(M626_OBJ *work)
 {
     M626_PLAYERPARAM *param = &work->param;
     s32 ret = FALSE;
+    s32 winF = FALSE;
 
     switch (work->mode) {
         case 0:
             if (!work->hitF) {
                 if (fn_1_8A4(work->team) > 0) {
+                    winF = TRUE;
                     fn_1_613C(work, param->winMot, 1.0f);
                 } else {
                     fn_1_613C(work, param->loseMot, 1.0f);
@@ -684,7 +682,7 @@ void fn_1_5FA4(OMOBJ *obj)
     CharModelVoicePanSet(player->charNo, fn_1_29BC(&work->pos));
 }
 
-void fn_1_6040(OMOBJ *obj, s16 seNo)
+void fn_1_6040(OMOBJ *obj, s32 seNo)
 {
     M626_PLAYER *player = obj->data;
     M626_OBJ *work = &player->obj;
@@ -871,6 +869,11 @@ s32 fn_1_6728(M626_OBJ *work, HuVecF *pos, float rotY, float speed)
     float velZ;
 
     work->unk170 = 1;
+    runSpeed = param->runSpeed;
+    speed2 = param->speed2C;
+    standMot = param->standMot;
+    runMot = param->runMot;
+    mot2 = param->mot28;
     if (!work->itemF) {
         runSpeed = param->runSpeed;
         speed2 = param->speed2C;
@@ -1026,16 +1029,17 @@ HuVecF lbl_1_data_3F4 = { 0.0f, 1.0f, 0.0f };
 
 BOOL fn_1_7050(M626_HIT *hit, M626_HIT *other)
 {
-    M626_PLAYER *player;
-    M626_OBJ *work;
-    M626_OBJ *otherWork;
     HuVecF dir;
 
     if (other->cap.kind == 1) {
-        player = hit->cap.obj->data;
-        work = &player->obj;
+        OMOBJ *obj = hit->cap.obj;
+        M626_PLAYER *player = obj->data;
+        M626_OBJ *work = &player->obj;
+        OMOBJ *otherObj = other->cap.obj;
+        M626_WORK *otherData = otherObj->data;
+        M626_OBJ *otherWork = &otherData->obj;
+
         if (!work->hitF) {
-            otherWork = other->cap.obj->data;
             if (work->team != otherWork->team) {
                 work->hitF = 1;
                 fn_1_4CC8(work);
@@ -1132,7 +1136,7 @@ void fn_1_7648(M626_OBJ *work)
     M626_COMFUNC func;
 
     work->comWait = work->teamNo * 50;
-    work->comDir = ((frand() & 1) == 0) ? 1 : -1;
+    work->comDir = (((s32)frand() & 1) == 0) ? 1 : -1;
     if (work->team == 0) {
         if (work->padF) {
             func = fn_1_7708;
@@ -1211,31 +1215,30 @@ s32 fn_1_797C(M626_OBJ *work)
     M626_COMPARAM *param;
     M626_WORK *ball;
     s32 no;
-    float range;
-    float dist;
     float angle;
+    float dir;
+    float dist;
     float ballAngle;
-    float diff;
 
     if (!work->unk15C) {
         param = &lbl_1_data_400[work->comDif];
-        range = (work->team == 0) ? 90 : 270;
+        angle = (work->team == 0) ? 90 : 270;
         dist = 200.0 + 250.0 * param->unk0;
-        no = fn_1_B62C(work->team ^ 1, &work->pos, range, 80.0f, dist);
+        no = fn_1_B62C(work->team ^ 1, &work->pos, angle, 80.0f, dist);
         ball = fn_1_B998(no);
         if (ball == NULL) {
             return FALSE;
         }
         ballAngle = 180.0 * (atan2(ball->obj.vel.x, ball->obj.vel.z) / M_PI);
-        angle = fn_1_407C(&ball->obj.pos, &work->pos);
-        diff = fn_1_3FC8(ballAngle, angle);
-        if (fabs(diff) > 40.0) {
+        dir = fn_1_407C(&ball->obj.pos, &work->pos);
+        angle = fn_1_3FC8(ballAngle, dir);
+        if (fabs(angle) > 40.0) {
             return FALSE;
         }
-        if (diff < 0.0f) {
-            angle -= 90.0f;
+        if (angle < 0.0f) {
+            angle = dir - 90.0f;
         } else {
-            angle += 90.0f;
+            angle = 90.0f + dir;
         }
         if (work->pos.z < -350.0) {
             angle = 0.0f;
@@ -1261,9 +1264,8 @@ s32 fn_1_7C44(M626_OBJ *work)
 {
     M626_COMPARAM *param = &lbl_1_data_400[work->comDif];
     M626_OBJ *target;
-    float angle;
-    float range;
     float dist;
+    float angle;
 
     if (work->unk1A0) {
         work->stkAngle = work->unk164;
@@ -1273,8 +1275,8 @@ s32 fn_1_7C44(M626_OBJ *work)
     }
     if (work->unk17C == 0) {
         angle = (work->team == 0) ? 90 : 270;
-        range = 40.0f + 30.0f * param->unk0;
-        target = fn_1_879C(work->team ^ 1, work, &work->pos, angle, range, 2000.0f, 1);
+        dist = 40.0f + 30.0f * param->unk0;
+        target = fn_1_879C(work->team ^ 1, work, &work->pos, angle, dist, 2000.0f, 1);
         if (target == NULL) {
             return FALSE;
         }
@@ -1307,7 +1309,8 @@ s32 fn_1_7F30(M626_OBJ *work, float x)
     if (work->unk158 > 180.0) {
         target = fn_1_879C(work->team ^ 1, work, &work->pos, 0.0f, 180.0f, 3000.0f, 1);
         if (target != NULL) {
-            work->stkAngle = fn_1_407C(&work->pos, &target->pos);
+            angle = fn_1_407C(&work->pos, &target->pos);
+            work->stkAngle = angle;
             work->stkMag = 0.8f;
             if (work->unk158 > 360.0) {
                 target = fn_1_879C(work->team, work, &work->pos, work->rot.y, 40.0f, 200.0f, 2);
@@ -1322,7 +1325,7 @@ s32 fn_1_7F30(M626_OBJ *work, float x)
     if (target != NULL) {
         work->comWait += work->comDir * 10;
     }
-    angle = 1.5 * work->comWait;
+    angle = 1.5 * (float)work->comWait;
     pos.x = x + 200.0 * sin(M_PI * angle / 180.0);
     pos.y = work->pos.y;
     pos.z = 350.0 * cos(M_PI * angle / 180.0);
@@ -1373,14 +1376,13 @@ void fn_1_85A4(M626_OBJ *work, s32 modelId)
     work->motTime++;
 }
 
-M626_OBJ *fn_1_879C(u32 team, M626_OBJ *work, HuVecF *pos, float angle, float range, float dist, s32 flag)
+M626_OBJ *fn_1_879C(u32 team, M626_OBJ *work, HuVecF *pos, float angle, float range, float dist, u32 flag)
 {
     M626_OBJ *result = NULL;
     M626_OBJ *other;
     float minDist = 100000.0f;
     float dx;
     float dz;
-    float diff;
     float len;
     s32 i;
 
@@ -1404,11 +1406,12 @@ M626_OBJ *fn_1_879C(u32 team, M626_OBJ *work, HuVecF *pos, float angle, float ra
         dx = other->pos.x - pos->x;
         dz = other->pos.z - pos->z;
         if (range < 180.0) {
-            diff = fmodf(180.0 * (atan2(dx, dz) / M_PI) - angle, 360.0);
-            if (diff < 0.0f) {
-                diff += 360.0f;
+            len = 180.0 * (atan2(dx, dz) / M_PI);
+            len = fmodf(len - angle, 360.0);
+            if (len < 0.0f) {
+                len += 360.0f;
             }
-            if (diff > range && diff < 360.0f - range) {
+            if (len > range && len < 360.0f - range) {
                 continue;
             }
         }
@@ -1441,26 +1444,32 @@ s32 fn_1_8ADC(u32 team)
 
 s32 fn_1_8B58(s32 playerNo)
 {
-    M626_PLAYER *player = lbl_1_bss_2F4[playerNo]->data;
+    OMOBJ *obj = lbl_1_bss_2F4[playerNo];
+    M626_PLAYER *player = obj->data;
 
     return player->obj.downF;
 }
 
 s32 fn_1_8B90(s32 playerNo)
 {
-    M626_PLAYER *player = lbl_1_bss_2F4[playerNo]->data;
+    OMOBJ *obj = lbl_1_bss_2F4[playerNo];
+    M626_PLAYER *player = obj->data;
 
     return player->obj.hitF == 0;
 }
 
 s32 fn_1_8BD0(u32 team)
 {
+    OMOBJ *obj;
     M626_PLAYER *player;
+    M626_OBJ *work;
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        player = lbl_1_bss_2F4[i]->data;
-        if (player->obj.team == team && !player->obj.comF) {
+        obj = lbl_1_bss_2F4[i];
+        player = obj->data;
+        work = &player->obj;
+        if (work->team == team && !work->comF) {
             return TRUE;
         }
     }
