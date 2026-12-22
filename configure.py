@@ -1396,7 +1396,7 @@ config.libs = [
     Rel(
         "optionDll",
         objects={
-            Object(NonMatching, "REL/optionDll/option.c"),
+            Object(Matching, "REL/optionDll/option.c"),
             Object(NonMatching, "REL/optionDll/record.c"),
             Object(NonMatching, "REL/optionDll/sound.c"),
             Object(NonMatching, "REL/optionDll/mictest.c"),
