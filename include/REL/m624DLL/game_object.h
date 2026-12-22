@@ -1,7 +1,7 @@
 /* game_object.h -- CGameObj (game_object.cpp): an object that registers with CGameObjMan under an id at
  * construction. Not CGameObject of gameobject.cpp. */
-#ifndef M648DLL_GAME_OBJECT_H
-#define M648DLL_GAME_OBJECT_H
+#ifndef M624DLL_GAME_OBJECT_H
+#define M624DLL_GAME_OBJECT_H
 
 #include "REL/m624DLL/link.h"
 

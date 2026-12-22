@@ -1,7 +1,7 @@
 /* event.h -- CEventListener, CEventBroadcaster and CEventManager (event.cpp): events sent to the listeners of a
  * channel, at once or after a delay. */
-#ifndef M648DLL_EVENT_H
-#define M648DLL_EVENT_H
+#ifndef M624DLL_EVENT_H
+#define M624DLL_EVENT_H
 
 #include "REL/m624DLL/game.h"
 #include "REL/m624DLL/singleton.h"

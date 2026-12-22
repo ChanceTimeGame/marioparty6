@@ -1,7 +1,7 @@
 /* sound3d.h -- helpers (sound3d.cpp): pan and volume of a sound effect or a voice from its world position.
  * camBit is a bit mask of cameras; the lowest camera in it is used (camera 0 when it is empty). */
-#ifndef M648DLL_SOUND3D_H
-#define M648DLL_SOUND3D_H
+#ifndef M624DLL_SOUND3D_H
+#define M624DLL_SOUND3D_H
 
 #include "REL/m624DLL/game.h"
 

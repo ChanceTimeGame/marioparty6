@@ -1,6 +1,6 @@
 /* mt19937.h -- CMT19937 (mt19937.cpp): the Mersenne Twister MT19937. Size 0x9C4. */
-#ifndef M648DLL_MT19937_H
-#define M648DLL_MT19937_H
+#ifndef M654DLL_MT19937_H
+#define M654DLL_MT19937_H
 
 #include "REL/m654DLL/game.h"
 

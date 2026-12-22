@@ -1,7 +1,7 @@
 /* game_object_man.h -- CGameObjMan (game_object_man.cpp): one list of CGameObj per id, each updated once a frame
  * with an optional function before and after it. */
-#ifndef M648DLL_GAME_OBJECT_MAN_H
-#define M648DLL_GAME_OBJECT_MAN_H
+#ifndef M624DLL_GAME_OBJECT_MAN_H
+#define M624DLL_GAME_OBJECT_MAN_H
 
 #include "REL/m624DLL/game.h"
 #include "REL/m624DLL/game_object.h"

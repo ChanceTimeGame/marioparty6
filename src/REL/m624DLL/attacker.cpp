@@ -1,5 +1,5 @@
 /* this file alone uses math.h itself (its sqrtf constants open .rodata); see game.h */
-#define M648DLL_MATH_H
+#define M624DLL_MATH_H
 #include <math.h>
 #include "REL/m624DLL/frame.h"
 #include "REL/m624DLL/param.h"

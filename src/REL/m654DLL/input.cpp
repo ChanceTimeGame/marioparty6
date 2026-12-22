@@ -1,6 +1,6 @@
 /* input.cpp -- the computer player. The file name is ours: retail has no Id string here. */
 /* one of two files here that use math.h itself (its sqrtf constants open .rodata); see game.h */
-#define M648DLL_MATH_H
+#define M654DLL_MATH_H
 #include <math.h>
 #include "REL/m654DLL/input.h"
 #include "REL/m654DLL/param.h"

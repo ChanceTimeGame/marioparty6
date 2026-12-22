@@ -1,7 +1,7 @@
 /* camera.h -- CCamera (camera.cpp, camera_ut1.cpp, debug.cpp): a look-at camera; CCameraView: its position and
  * orientation; CDebugCamera (debug.cpp): a CCamera with debug flags, whose update is empty in retail. */
-#ifndef M648DLL_CAMERA_H
-#define M648DLL_CAMERA_H
+#ifndef M624DLL_CAMERA_H
+#define M624DLL_CAMERA_H
 
 #include "REL/m624DLL/game.h"
 

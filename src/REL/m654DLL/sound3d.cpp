@@ -1,6 +1,6 @@
 /* sound3d.cpp -- pan and volume of a sound from its world position. The file name is ours: retail has no Id string
  * here. It includes math.h (the two sqrtf statics come first in its .rodata). */
-#define M648DLL_MATH_H
+#define M654DLL_MATH_H
 extern "C" {
 #include <math.h>
 }

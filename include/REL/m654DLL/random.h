@@ -1,6 +1,6 @@
 /* random.h -- CRandom (random.cpp): the file-wide random source, one static CMT19937. */
-#ifndef M648DLL_RANDOM_H
-#define M648DLL_RANDOM_H
+#ifndef M654DLL_RANDOM_H
+#define M654DLL_RANDOM_H
 
 #include "REL/m654DLL/mt19937.h"
 

@@ -1,7 +1,7 @@
 /* camera_ut0.h -- CCameraFrame: a picture's size, margins and field of view; FitCamera (camera_ut0.cpp): moves a
  * camera so that every control point, a sphere of the radius w, is inside the frame's margins. */
-#ifndef M648DLL_CAMERA_UT0_H
-#define M648DLL_CAMERA_UT0_H
+#ifndef M624DLL_CAMERA_UT0_H
+#define M624DLL_CAMERA_UT0_H
 
 #include "REL/m624DLL/camera.h"
 #include "REL/m624DLL/ctrl_point.h"

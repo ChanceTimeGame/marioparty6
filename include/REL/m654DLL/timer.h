@@ -1,6 +1,6 @@
 /* timer.h -- CTimer (timer.cpp): owns an MGTIMER. Size 4. */
-#ifndef M648DLL_TIMER_H
-#define M648DLL_TIMER_H
+#ifndef M654DLL_TIMER_H
+#define M654DLL_TIMER_H
 
 #include "REL/m654DLL/game.h"
 

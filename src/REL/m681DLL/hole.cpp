@@ -1,6 +1,6 @@
 /* hole.cpp -- the holes in the floor, under the players' stands.
  * This file uses math.h itself (its sqrtf constants open .rodata); see game.h */
-#define M648DLL_MATH_H
+#define M681DLL_MATH_H
 /* math.h alone would give these C++ linkage */
 extern "C" {
 double cos(double x);
