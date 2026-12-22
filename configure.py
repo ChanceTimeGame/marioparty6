@@ -1340,9 +1340,9 @@ config.libs = [
             Object(Matching, "REL/mgmrenshodll/camera.c"),
             Object(Matching, "REL/mgmrenshodll/window.c"),
             Object(Matching, "REL/mgmrenshodll/stage.c"),
-            Object(NonMatching, "REL/mgmrenshodll/guide.c"),
-            Object(NonMatching, "REL/mgmrenshodll/player.c"),
-            Object(NonMatching, "REL/mgmrenshodll/main.c"),
+            Object(Matching, "REL/mgmrenshodll/guide.c"),
+            Object(Matching, "REL/mgmrenshodll/player.c"),
+            Object(Matching, "REL/mgmrenshodll/main.c"),
         },
     ),
     Rel(

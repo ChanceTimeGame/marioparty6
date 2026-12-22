@@ -31,6 +31,36 @@ typedef struct RenshoFog_s {
     u8 b; //0x0E
 } RENSHO_FOG; //size 0x10
 
+/* OMOBJ.data of the four player objects */
+typedef struct MgmRenshoPlayer_s {
+    s16 no; //0x00
+    s16 charNo; //0x02
+    s16 padNo; //0x04
+    s16 grpNo; //0x06
+    s32 type; //0x08
+    s16 comDif; //0x0C
+    s16 mode; //0x0E
+    s16 motNo; //0x10 index into the motion table, -1 none
+    HuVecF pos; //0x14
+    HuVecF rot; //0x20
+    s32 unk2C; //0x2C
+    HuVecF vel; //0x30
+    s16 time; //0x3C
+    s16 maxTime; //0x3E
+    s32 unk40; //0x40
+    s32 unk44; //0x44
+    float moveDist; //0x48
+} MGMRENSHO_PLAYER; //size 0x4C
+
+/* player motion table */
+typedef struct MgmRenshoMotion_s {
+    s16 motNo; //0x00
+    float shiftTime; //0x04
+    u32 attr; //0x08
+    BOOL voiceF; //0x0C
+    s32 loopF; //0x10
+} MGMRENSHO_MOTION; //size 0x14
+
 /* movie.c: the monitor showing a minigame's picture or movie */
 extern s16 lbl_1_bss_0;
 extern u8 lbl_1_bss_2[128];
@@ -116,21 +146,85 @@ void fn_1_4F0C(float ofsZ);
 void fn_1_4F1C(OMOBJ *obj);
 
 /* guide.c */
+extern OMOBJ *lbl_1_bss_118;
+extern s16 lbl_1_bss_11C[4];
 extern OMOBJ *lbl_1_bss_124;
 extern s16 lbl_1_bss_128;
 extern HuVecF lbl_1_bss_12C;
 extern s32 lbl_1_bss_138;
 extern HuVecF lbl_1_data_298[5];
+extern HuVecF lbl_1_data_2E4[7];
 void fn_1_78FC(void);
-/* part 2 */
+void fn_1_7D08(u16 dispF);
 void fn_1_7D7C(void);
+void fn_1_7D94(s16 posNo, s16 maxTime);
+void fn_1_7E34(void);
+void fn_1_7E5C(void);
 void fn_1_7E84(OMOBJ *obj);
+void fn_1_8480(HuVecF *out, HuVecF *p0, HuVecF *p1, HuVecF *p2, HuVecF *p3, float maxTime, float time);
+void fn_1_8600(void);
+void fn_1_8B1C(s16 stopF);
+void fn_1_8B58(OMOBJ *obj);
 
-/* main.c, player.c (part 2) */
-extern OMOBJMAN *lbl_1_bss_158;
+/* player.c */
+extern OMOBJ *lbl_1_bss_140[4];
+extern s32 lbl_1_data_338[10];
+extern s16 lbl_1_data_360;
+extern float lbl_1_data_364;
+extern HuVecF lbl_1_data_368[2];
+extern MGMRENSHO_MOTION lbl_1_data_380[11];
+extern s16 lbl_1_data_45C[3][10];
+void fn_1_927C(OMOBJ *obj, s16 motNo);
+void fn_1_94A8(void);
+void fn_1_9978(void);
+void fn_1_9A70(void);
+void fn_1_9B9C(void);
+s16 fn_1_9BCC(void);
+void fn_1_9D2C(void);
+void fn_1_9E20(void);
 s16 fn_1_A00C(void); /* the playing player */
-s16 fn_1_A01C(s16 playerNo); /* its character */
-s16 fn_1_A05C(s16 playerNo); /* its COM flag */
-s16 fn_1_A094(s16 playerNo); /* its pad */
+s16 fn_1_A01C(s16 no); /* its character */
+s16 fn_1_A05C(s16 no); /* its COM flag */
+s16 fn_1_A094(s16 no); /* its pad */
+void fn_1_A0C8(void);
+void fn_1_A0CC(void);
+void fn_1_A348(void);
+void fn_1_A34C(s16 no);
+void fn_1_AB9C(s16 no, s16 winF);
+void fn_1_ABEC(s16 no, s16 winF);
+void fn_1_AC3C(s16 no);
+void fn_1_AC74(s16 no);
+s16 fn_1_AD78(s16 no);
+void fn_1_AE08(OMOBJ *obj);
+void fn_1_D2BC(void);
+void fn_1_D3A8(void);
+void fn_1_D5A0(void);
+void fn_1_D964(void);
+
+/* main.c */
+void ObjectSetup(void);
+void fn_1_DDB8(void);
+void fn_1_E80C(void);
+void fn_1_E908(void);
+void fn_1_EA94(void);
+void fn_1_EAD8(void);
+void fn_1_EE24(void);
+void fn_1_EEBC(void);
+void fn_1_F54C(void);
+s32 fn_1_F5F8(HuVecF *src, HuVecF *dst);
+void fn_1_F750(float rotX, float rotY, float rotZ, HuVecF *src, HuVecF *dst);
+
+extern s16 lbl_1_bss_150;
+extern HU3D_MODELID lbl_1_bss_152;
+extern s16 lbl_1_bss_154;
+extern OMOBJMAN *lbl_1_bss_158;
+extern s32 lbl_1_data_500;
+extern s32 lbl_1_data_504;
+extern s32 lbl_1_data_508;
+extern s32 lbl_1_data_50C;
+extern s32 lbl_1_data_510;
+extern s32 lbl_1_data_514;
+extern s32 lbl_1_data_518;
+extern s32 lbl_1_data_51C;
 
 #endif
