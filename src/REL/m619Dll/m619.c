@@ -68,7 +68,6 @@ static inline float AngleGet(float x, float z)
     return atan2f(x, z);
 }
 
-/* @@PART1@@ */
 int _prolog(void)
 {
     const VoidFunc *ctors = _ctors;
@@ -204,7 +203,7 @@ void fn_1_250(s16 mode, s16 frameNo)
                 CharMotionSet(player->charNo, player->motId[7]);
             }
             if (fn_1_E5B8(fn_1_84D8, work)) {
-                work->unk1C58 = 0;
+                work->stageMode = 0;
             }
             work->time = 0;
             work->fadeInMode++;
@@ -227,7 +226,7 @@ void fn_1_250(s16 mode, s16 frameNo)
         case 2:
             fn_1_9454(&work->boat);
             fn_1_962C(&work->boat, 1.0f);
-            if (work->unk1C54) {
+            if (work->stageF) {
                 work->gesso.time = 0;
                 work->time = 0;
                 work->fadeInMode++;
@@ -349,7 +348,7 @@ void fn_1_BD0(s16 mode, s16 frameNo)
                 player = work->player[i];
                 player->activeF = 1;
                 player->limitF = 1;
-                player->unk17C = 0;
+                player->mode = 0;
             }
             work->mainMode++;
             break;
@@ -430,7 +429,7 @@ void fn_1_E84(s16 mode, s16 frameNo)
                 fn_1_E5B8(fn_1_8A3C, &work->gesso);
                 if (fn_1_E5B8(fn_1_7F44, work)) {
                     HuAudFXPlay(0x6E7);
-                    work->unk1C58 = 0;
+                    work->stageMode = 0;
                 }
             }
             work->time = 0;
@@ -455,9 +454,9 @@ void fn_1_E84(s16 mode, s16 frameNo)
                 if (!player->outF) {
                     if (fn_1_E5B8(fn_1_C420, player)) {
                         num++;
-                        player->vel.x = -600.0f + 1200.0f * num / (work->winNum + 1);
-                        player->vel.y = 0.0f;
-                        player->vel.z = 350.0f;
+                        player->target.x = -600.0f + 1200.0f * num / (work->winNum + 1);
+                        player->target.y = 0.0f;
+                        player->target.z = 350.0f;
                     }
                 }
             }
@@ -484,7 +483,7 @@ void fn_1_E84(s16 mode, s16 frameNo)
                     player->rot.x = -20.0f * t;
                 }
             }
-            if (work->time >= 60 && !work->unk1C54) {
+            if (work->time >= 60 && !work->stageF) {
                 MgSeqModeNext();
             }
             break;
@@ -502,7 +501,7 @@ void fn_1_11A8(s16 mode, s16 frameNo)
             for (i = 0; i < 4; i++) {
                 player = work->player[i];
                 if (!player->outF) {
-                    player->unk17C = 4;
+                    player->mode = 4;
                     CharMotionShiftSet(player->charNo, player->motId[4], 0.0f, 15.0f, HU3D_MOTATTR_NONE);
                     fn_1_E5B8(fn_1_C3B4, player);
                     GWMgCoinBonusSet(player->playerNo, 10);
@@ -614,9 +613,9 @@ void fn_1_1688(M619_WORK *work)
     work->ripple = NULL;
     work->flowF = 0;
     work->time = 0;
-    work->unk1C54 = 0;
-    work->unk1C58 = 0;
-    work->unk1C5C = 0;
+    work->stageF = 0;
+    work->stageMode = 0;
+    work->stageTime = 0;
     fn_1_E514();
     fn_1_E05C();
 }
@@ -787,7 +786,7 @@ void fn_1_1F60(M619_GESSO *gesso, M619_WORK *work)
     gesso->mode = 0;
     gesso->mainTime = 0.0f;
     gesso->posY = -400.0f;
-    gesso->unk574 = 0;
+    gesso->moveTime = 0;
     gesso->scale = 1.0f;
     gesso->type[0] = frandmod(3);
     gesso->type[1] = (gesso->type[0] + (s32)frandmod(2) + 1) % 3;
@@ -1593,7 +1592,7 @@ void fn_1_5A80(M619_OBJ *obj, s32 type)
     obj->activeF = 0;
     obj->type = type;
     obj->speed = speed[bigF];
-    obj->unkDC = 0;
+    obj->blinkTime = 0;
     obj->radius = radius[bigF];
     fn_1_55BC(&obj->ripple, 2.0f * (obj->radius / 50.0f), 1);
     fn_1_51EC(&obj->ripple, &obj->pos);
@@ -1804,5 +1803,868 @@ void fn_1_6A8C(void *arg)
     obj->push.z *= 0.9f;
 }
 
-/* @@PART2@@ */
-/* @@END@@ */
+s32 fn_1_7058(void *arg)
+{
+    M619_OBJ *obj = arg;
+    s32 result = 0;
+
+    Hu3DModelPosSetV(obj->mdlId[0], &obj->pos);
+    Hu3DModelRotSetV(obj->mdlId[0], &obj->rot);
+    Hu3DModelPosSet(obj->mdlId[2], obj->pos.x, 0.0f, obj->pos.z);
+    if (obj->activeF == 0) {
+        fn_1_74E0(obj);
+        result = 1;
+    }
+    return result;
+}
+
+void fn_1_70E0(M619_COLL *coll, M619_COLL *other, float dist)
+{
+    M619_OBJ *obj = coll->owner;
+    M619_LEG *leg;
+    float angle;
+    float magSq;
+    float magSq2;
+
+    switch (other->type) {
+        case M619_COLL_LEG:
+            angle = AngleGet(other->posP->x - coll->posP->x, other->posP->z - coll->posP->z);
+            coll->vel.x -= dist * sin(angle);
+            coll->vel.z -= dist * cos(angle);
+            obj->push.x += 0.1f * coll->vel.x;
+            obj->push.z += 0.1f * coll->vel.z;
+            leg = other->owner;
+            if (leg->type) {
+                magSq = (coll->posP->x * coll->posP->x) + (coll->posP->z * coll->posP->z);
+                magSq2 = (other->posP->x * other->posP->x) + (other->posP->z * other->posP->z);
+                if (magSq < magSq2) {
+                    obj->rotV = 20.0f * (1.0f - (magSq / magSq2));
+                }
+                else {
+                    obj->rotV = -20.0f * (1.0f - (magSq2 / magSq));
+                }
+            }
+            break;
+        case M619_COLL_PLAYER:
+        case M619_COLL_OBJ:
+            angle = AngleGet(other->posP->x - coll->posP->x, other->posP->z - coll->posP->z);
+            coll->vel.x -= 0.5f * dist * sin(angle);
+            coll->vel.z -= 0.5f * dist * cos(angle);
+            break;
+        case 2:
+        case M619_COLL_COM:
+            break;
+    }
+    if (other->type == M619_COLL_PLAYER) {
+        obj->activeF = 0;
+    }
+}
+
+void fn_1_74E0(M619_OBJ *obj)
+{
+    HuVecF pos2D;
+    float posX;
+    s16 pan;
+
+    obj->activeF = 0;
+    Hu3DModelAttrSet(obj->mdlId[0], HU3D_ATTR_DISPOFF);
+    Hu3DModelAttrSet(obj->mdlId[2], HU3D_ATTR_DISPOFF);
+    fn_1_5780(&obj->ripple);
+    if (fn_1_E5B8(fn_1_7640, obj)) {
+        Hu3DModelPosSetV(obj->mdlId[1], &obj->pos);
+        Hu3DModelRotSetV(obj->mdlId[1], &obj->rot);
+        Hu3DMotionTimeSet(obj->mdlId[1], 0.0f);
+        Hu3DModelAttrReset(obj->mdlId[1], HU3D_ATTR_DISPOFF);
+        Hu3DModelAttrReset(obj->mdlId[1], HU3D_MOTATTR_PAUSE);
+        Hu3D3Dto2D(&obj->pos, lbl_1_rodata_10[0], &pos2D);
+        posX = pos2D.x / 576.0f;
+        if (posX >= 0.0f && posX <= 1.0f) {
+            pan = (s32)(64.0f * posX) + 32;
+            HuAudFXPlayPan(0x6E5, pan);
+        }
+    }
+}
+
+s32 fn_1_7640(void *arg)
+{
+    M619_OBJ *obj = arg;
+
+    if (Hu3DMotionEndCheck(obj->mdlId[1])) {
+        Hu3DModelAttrSet(obj->mdlId[1], HU3D_ATTR_DISPOFF);
+        return 1;
+    }
+    return 0;
+}
+
+void fn_1_7694(M619_WORK *work)
+{
+    s32 i;
+    s32 j;
+    M619_OBJ *obj;
+
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 8; j++) {
+            obj = &work->spawn.obj[i][j];
+            if (obj->activeF) {
+                obj->activeF = 0;
+                fn_1_5780(&obj->ripple);
+                fn_1_E4A4(&obj->coll);
+                fn_1_E5B8(fn_1_7748, obj);
+            }
+        }
+    }
+}
+
+s32 fn_1_7748(void *arg)
+{
+    M619_OBJ *obj = arg;
+
+    obj->blinkTime++;
+    if (obj->blinkTime & 1) {
+        Hu3DModelAttrSet(obj->mdlId[0], HU3D_ATTR_DISPOFF);
+        Hu3DModelAttrSet(obj->mdlId[2], HU3D_ATTR_DISPOFF);
+    }
+    else {
+        Hu3DModelAttrReset(obj->mdlId[0], HU3D_ATTR_DISPOFF);
+        Hu3DModelAttrReset(obj->mdlId[2], HU3D_ATTR_DISPOFF);
+    }
+    if (obj->blinkTime >= 90) {
+        Hu3DModelAttrSet(obj->mdlId[0], HU3D_ATTR_DISPOFF);
+        Hu3DModelAttrSet(obj->mdlId[2], HU3D_ATTR_DISPOFF);
+        return 1;
+    }
+    return 0;
+}
+
+void fn_1_77F4(M619_WORK *work)
+{
+    s32 i;
+    M619_PLAYER *player;
+
+    for (i = 0; i < 4; i++) {
+        player = work->player[i];
+        if (player->walkTime) {
+            Hu3DModelObjPosGet(player->mdlId, player->hookName[0], &player->hookPos[0]);
+            if (player->hookUpF[0]) {
+                if (player->hookPos[0].y < 0.0f) {
+                    player->hookUpF[0] = 0;
+                    fn_1_C890(&player->effect[0]);
+                }
+            }
+            else {
+                if (player->hookPos[0].y >= 0.0f) {
+                    player->hookUpF[0] = 1;
+                }
+            }
+            Hu3DModelObjPosGet(player->mdlId, player->hookName[1], &player->hookPos[1]);
+            if (player->hookUpF[1]) {
+                if (player->hookPos[1].y < 0.0f) {
+                    player->hookUpF[1] = 0;
+                    fn_1_C890(&player->effect[1]);
+                }
+            }
+            else {
+                if (player->hookPos[1].y >= 0.0f) {
+                    player->hookUpF[1] = 1;
+                }
+            }
+        }
+    }
+}
+
+void fn_1_792C(M619_COM *com, M619_PLAYER *player)
+{
+    float scale[4] = { 0.75f, 1.0f, 1.25f, 1.5f };
+    float radius;
+
+    if (player->comF) {
+        radius = 130.0f * scale[player->comDif];
+        com->player = player;
+        com->pos = player->pos;
+        com->hitF = 0;
+        fn_1_E508(&com->coll, radius, M619_COLL_COM);
+        fn_1_E43C(&com->coll, com, fn_1_7A20, fn_1_7D64, fn_1_7D84, &com->pos);
+    }
+}
+
+void fn_1_7A20(void *arg)
+{
+    M619_COM *com = arg;
+    M619_WORK *work = lbl_1_bss_0->data;
+    float speed[4] = { 0.1f, 0.3f, 6.0f, 7.0f };
+    float angle;
+    float turn;
+
+    if (com->player->activeF) {
+        angle = AngleGet(com->pos.x, com->pos.z);
+        turn = 5.0 + ((2.0 * M_PI * sqrtf((com->pos.x * com->pos.x) + (com->pos.z * com->pos.z))) / 600.0);
+        com->pos.x += (speed[com->player->comDif] * sin(angle)) - (turn * sin((M_PI / 2.0) + angle));
+        com->pos.z += (speed[com->player->comDif] * cos(angle)) - (turn * cos((M_PI / 2.0) + angle));
+    }
+    else {
+        com->pos.x = com->player->pos.x;
+        com->pos.z = com->player->pos.z;
+    }
+    com->hitF = 0;
+}
+
+s32 fn_1_7D64(void *arg)
+{
+    M619_COM *com = arg;
+
+    return com->player->outF;
+}
+
+void fn_1_7D84(M619_COLL *coll, M619_COLL *other, float dist)
+{
+    M619_COM *com = coll->owner;
+    float angle;
+
+    switch (other->type) {
+        case M619_COLL_LEG:
+        case M619_COLL_OBJ:
+            com->hitF = 1;
+        case 2:
+            angle = AngleGet(other->posP->x - coll->posP->x, other->posP->z - coll->posP->z);
+            coll->vel.x -= 0.5f * dist * sin(angle);
+            coll->vel.z -= 0.5f * dist * cos(angle);
+            break;
+        case M619_COLL_PLAYER:
+        case M619_COLL_COM:
+            break;
+    }
+}
+
+/* The stage grows back out after the Blooper leaves */
+s32 fn_1_7F44(void *arg)
+{
+    s32 result = 0;
+    M619_WORK *work = arg;
+    HSF_DATA *hsf;
+    HSF_MATERIAL *mat;
+    s32 num;
+    s32 i;
+    float t;
+    float scale;
+
+    switch (work->stageMode) {
+        case 0:
+            work->stageTime = 0;
+            work->stageMode++;
+        case 1:
+            work->stageTime++;
+            t = work->stageTime / 60.0f;
+            scale = HuCos(30.0f * t);
+            if (work->nightF) {
+                Hu3DModelScaleSet(work->mdlId[27], scale, scale, scale);
+                Hu3DModelScaleSet(work->mdlId[28], scale, scale, scale);
+            }
+            else {
+                Hu3DModelScaleSet(work->mdlId[0], scale, scale, scale);
+                Hu3DModelScaleSet(work->mdlId[1], scale, scale, scale);
+            }
+            if (work->stageTime >= 60) {
+                if (work->nightF) {
+                    Hu3DModelAttrReset(work->mdlId[31], HU3D_ATTR_DISPOFF);
+                    Hu3DModelAttrReset(work->mdlId[31], HU3D_MOTATTR_PAUSE);
+                    Hu3DModelAttrSet(work->mdlId[31], HU3D_MOTATTR_LOOP);
+                    hsf = Hu3DData[work->mdlId[31]].hsf;
+                    mat = hsf->material;
+                    num = hsf->materialNum;
+                    for (i = 0; i < num; i++, mat++) {
+                        mat->invAlpha = 1.0f;
+                    }
+                }
+                else {
+                    Hu3DModelAttrReset(work->mdlId[19], HU3D_ATTR_DISPOFF);
+                    Hu3DModelAttrReset(work->mdlId[19], HU3D_MOTATTR_PAUSE);
+                    Hu3DModelAttrSet(work->mdlId[19], HU3D_MOTATTR_LOOP);
+                    hsf = Hu3DData[work->mdlId[19]].hsf;
+                    mat = hsf->material;
+                    num = hsf->materialNum;
+                    for (i = 0; i < num; i++, mat++) {
+                        mat->invAlpha = 1.0f;
+                    }
+                }
+                HuAudFXPlay(0x6E8);
+                work->stageTime = 0;
+                work->stageMode++;
+            }
+            break;
+        case 2:
+            work->stageTime++;
+            t = work->stageTime / 120.0f;
+            scale = HuCos(30.0f + (60.0f * t));
+            if (work->nightF) {
+                Hu3DModelScaleSet(work->mdlId[27], scale, scale, scale);
+                Hu3DModelScaleSet(work->mdlId[28], scale, scale, scale);
+            }
+            else {
+                Hu3DModelScaleSet(work->mdlId[0], scale, scale, scale);
+                Hu3DModelScaleSet(work->mdlId[1], scale, scale, scale);
+            }
+            if (work->nightF) {
+                hsf = Hu3DData[work->mdlId[27]].hsf;
+            }
+            else {
+                hsf = Hu3DData[work->mdlId[0]].hsf;
+            }
+            mat = hsf->material;
+            num = hsf->materialNum;
+            for (i = 0; i < num; i++, mat++) {
+                mat->invAlpha = t + (work->alpha[0][i] * (1.0f - t));
+            }
+            if (work->nightF) {
+                hsf = Hu3DData[work->mdlId[28]].hsf;
+            }
+            else {
+                hsf = Hu3DData[work->mdlId[1]].hsf;
+            }
+            mat = hsf->material;
+            num = hsf->materialNum;
+            for (i = 0; i < num; i++, mat++) {
+                mat->invAlpha = t + (work->alpha[1][i] * (1.0f - t));
+            }
+            if (work->nightF) {
+                hsf = Hu3DData[work->mdlId[31]].hsf;
+            }
+            else {
+                hsf = Hu3DData[work->mdlId[19]].hsf;
+            }
+            mat = hsf->material;
+            num = hsf->materialNum;
+            for (i = 0; i < num; i++, mat++) {
+                mat->invAlpha = (1.0f - t) + (work->alpha[2][i] * t);
+            }
+            if (work->stageTime >= 120) {
+                if (work->nightF) {
+                    Hu3DModelAttrSet(work->mdlId[27], HU3D_ATTR_DISPOFF);
+                    Hu3DModelAttrSet(work->mdlId[28], HU3D_ATTR_DISPOFF);
+                }
+                else {
+                    Hu3DModelAttrSet(work->mdlId[0], HU3D_ATTR_DISPOFF);
+                    Hu3DModelAttrSet(work->mdlId[1], HU3D_ATTR_DISPOFF);
+                }
+                work->stageF = 0;
+                result = 1;
+            }
+            break;
+    }
+    return result;
+}
+
+s32 fn_1_84D8(void *arg)
+{
+    s32 result = 0;
+    M619_WORK *work = arg;
+    HSF_DATA *hsf;
+    HSF_MATERIAL *mat;
+    s32 num;
+    s32 i;
+    float t;
+    float scale;
+
+    switch (work->stageMode) {
+        case 0:
+            if (work->nightF) {
+                Hu3DModelAttrReset(work->mdlId[27], HU3D_ATTR_DISPOFF);
+                Hu3DModelAttrReset(work->mdlId[28], HU3D_ATTR_DISPOFF);
+            }
+            else {
+                Hu3DModelAttrReset(work->mdlId[0], HU3D_ATTR_DISPOFF);
+                Hu3DModelAttrReset(work->mdlId[1], HU3D_ATTR_DISPOFF);
+            }
+            work->stageTime = 0;
+            work->stageMode++;
+        case 1:
+            work->stageTime++;
+            t = work->stageTime / 120.0f;
+            scale = HuSin(60.0f * t);
+            if (work->nightF) {
+                Hu3DModelScaleSet(work->mdlId[27], scale, scale, scale);
+                Hu3DModelScaleSet(work->mdlId[28], scale, scale, scale);
+            }
+            else {
+                Hu3DModelScaleSet(work->mdlId[0], scale, scale, scale);
+                Hu3DModelScaleSet(work->mdlId[1], scale, scale, scale);
+            }
+            if (work->nightF) {
+                hsf = Hu3DData[work->mdlId[27]].hsf;
+            }
+            else {
+                hsf = Hu3DData[work->mdlId[0]].hsf;
+            }
+            mat = hsf->material;
+            num = hsf->materialNum;
+            for (i = 0; i < num; i++, mat++) {
+                mat->invAlpha = (1.0f - t) + (work->alpha[0][i] * t);
+            }
+            if (work->nightF) {
+                hsf = Hu3DData[work->mdlId[28]].hsf;
+            }
+            else {
+                hsf = Hu3DData[work->mdlId[1]].hsf;
+            }
+            mat = hsf->material;
+            num = hsf->materialNum;
+            for (i = 0; i < num; i++, mat++) {
+                mat->invAlpha = (1.0f - t) + (work->alpha[1][i] * t);
+            }
+            if (work->stageTime == 30) {
+                HuAudFXPlay(0x6DF);
+            }
+            if (work->stageTime >= 120) {
+                work->stageTime = 0;
+                work->stageMode++;
+            }
+            break;
+        case 2:
+            work->stageTime++;
+            t = work->stageTime / 60.0f;
+            scale = HuSin(60.0f + (30.0f * t));
+            if (work->nightF) {
+                Hu3DModelScaleSet(work->mdlId[27], scale, scale, scale);
+                Hu3DModelScaleSet(work->mdlId[28], scale, scale, scale);
+            }
+            else {
+                Hu3DModelScaleSet(work->mdlId[0], scale, scale, scale);
+                Hu3DModelScaleSet(work->mdlId[1], scale, scale, scale);
+            }
+            if (work->stageTime >= 60) {
+                HuAudFXPlay(0x6E0);
+                work->stageF = 1;
+                result = 1;
+            }
+            break;
+    }
+    return result;
+}
+
+/* The Blooper sinks */
+s32 fn_1_88F0(void *arg)
+{
+    M619_GESSO *gesso = arg;
+    float t;
+    float rate;
+
+    gesso->moveTime++;
+    t = gesso->moveTime / 60.0f;
+    rate = sin(0.5 * (M_PI * t));
+    gesso->posY = (-400.0f * (1.0f - rate)) - (100.0f * rate);
+    if (gesso->moveTime == 20) {
+        fn_1_C890(&gesso->effect[0]);
+    }
+    if (gesso->moveTime == 40) {
+        fn_1_C890(&gesso->effect[1]);
+    }
+    if (gesso->moveTime == 60) {
+        fn_1_C890(&gesso->effect[2]);
+    }
+    if (gesso->moveTime >= 60) {
+        gesso->moveTime = 0;
+        return 1;
+    }
+    return 0;
+}
+
+s32 fn_1_8A3C(void *arg)
+{
+    M619_GESSO *gesso = arg;
+    float t;
+    float rate;
+
+    gesso->moveTime++;
+    t = gesso->moveTime / 45.0f;
+    rate = 1.0 + sin((-M_PI / 2.0) + (0.5 * (M_PI * t)));
+    gesso->posY = (-100.0f * (1.0f - rate)) - (400.0f * rate);
+    gesso->scale = (1.0f - t) + (0.75f * t);
+    if (gesso->moveTime == 5) {
+        fn_1_C8CC(&gesso->effect[0]);
+        fn_1_C8CC(&gesso->effect[1]);
+        fn_1_C8CC(&gesso->effect[2]);
+    }
+    if (gesso->moveTime >= 45) {
+        Hu3DModelAttrSet(gesso->mdlId, HU3D_ATTR_DISPOFF);
+        gesso->moveTime = 0;
+        return 1;
+    }
+    return 0;
+}
+
+void fn_1_8BC4(M619_BOAT *boat, M619_WORK *work)
+{
+    HU3D_MODELID mdlId;
+
+    if (work->mdlId[21] < 0) {
+        mdlId = work->mdlId[21] = Hu3DModelCreate(HuDataSelHeapReadNum(lbl_1_data_28[21], HU_MEMNUM_OVL, HEAP_MODEL));
+    }
+    else {
+        mdlId = Hu3DModelLink(work->mdlId[21]);
+    }
+    boat->mdlId[0] = mdlId;
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelLayerSet(mdlId, 0);
+    boat->angle = -15.0f;
+    boat->radius = 600.0f;
+    boat->pos.x = boat->radius * HuSin(boat->angle);
+    boat->pos.y = 0.0f;
+    boat->pos.z = boat->radius * HuCos(boat->angle);
+    boat->rot.x = 0.0f;
+    boat->rot.y = 0.0f;
+    boat->rot.z = 0.0f;
+    Hu3DModelPosSet(mdlId, boat->pos.x, 0.0f, boat->pos.z);
+    Hu3DModelRotSet(mdlId, 0.0f, 180.0f + boat->angle, 0.0f);
+    Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+    if (work->mdlId[22] < 0) {
+        mdlId = work->mdlId[22] = Hu3DModelCreate(HuDataSelHeapReadNum(lbl_1_data_28[22], HU_MEMNUM_OVL, HEAP_MODEL));
+    }
+    else {
+        mdlId = Hu3DModelLink(work->mdlId[22]);
+    }
+    boat->drop[0].mdlId[0] = mdlId;
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelLayerSet(mdlId, 0);
+    Hu3DModelPosSet(mdlId, 0.0f, 2000.0f, 0.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelAttrSet(mdlId, HU3D_ATTR_DISPOFF);
+    Hu3DMotionSpeedSet(mdlId, 0.5f);
+    boat->drop[0].mode = 0;
+    boat->drop[0].pos.x = 600.0f;
+    boat->drop[0].pos.y = 0.0f;
+    boat->drop[0].pos.z = -560.0f;
+    boat->drop[0].no = 0;
+    fn_1_D420(&boat->drop[0].effect, NULL, NULL);
+    if (work->mdlId[23] < 0) {
+        mdlId = work->mdlId[23] = Hu3DModelCreate(HuDataSelHeapReadNum(lbl_1_data_28[23], HU_MEMNUM_OVL, HEAP_MODEL));
+    }
+    else {
+        mdlId = Hu3DModelLink(work->mdlId[23]);
+    }
+    boat->drop[1].mdlId[0] = mdlId;
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelLayerSet(mdlId, 0);
+    Hu3DModelPosSet(mdlId, 0.0f, 2000.0f, 0.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelAttrSet(mdlId, HU3D_ATTR_DISPOFF);
+    boat->drop[1].mode = 0;
+    boat->drop[1].pos.x = -500.0f;
+    boat->drop[1].pos.y = 0.0f;
+    boat->drop[1].pos.z = 780.0f;
+    boat->drop[1].no = 1;
+    fn_1_D420(&boat->drop[1].effect, NULL, NULL);
+    Hu3DModelHookSet(boat->mdlId[0], "db01", work->player[0]->mdlId);
+    Hu3DModelHookSet(boat->mdlId[0], "db02", work->player[1]->mdlId);
+    Hu3DModelHookSet(boat->mdlId[0], "db03", work->player[2]->mdlId);
+    Hu3DModelHookSet(boat->mdlId[0], "db04", work->player[3]->mdlId);
+    boat->wave = 0.0f;
+    boat->turn = 0.0f;
+    boat->waveY = 0.0f;
+    boat->flyY = 0.0f;
+    boat->flyZ = 0.0f;
+    boat->baseZ = 0.0f;
+    if (work->mdlId[24] < 0) {
+        mdlId = work->mdlId[24] = Hu3DModelCreate(HuDataSelHeapReadNum(lbl_1_data_28[24], HU_MEMNUM_OVL, HEAP_MODEL));
+    }
+    else {
+        mdlId = Hu3DModelLink(work->mdlId[24]);
+    }
+    boat->mdlId[1] = mdlId;
+    Hu3DModelAttrReset(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
+    Hu3DModelLayerSet(mdlId, 0);
+    Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
+    Hu3DMotionSpeedSet(mdlId, 0.5f);
+    if (work->mdlId[25] < 0) {
+        mdlId = work->mdlId[25] = Hu3DModelCreate(HuDataSelHeapReadNum(lbl_1_data_28[25], HU_MEMNUM_OVL, HEAP_MODEL));
+    }
+    else {
+        mdlId = Hu3DModelLink(work->mdlId[25]);
+    }
+    boat->drop[0].mdlId[1] = mdlId;
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelLayerSet(mdlId, 0);
+    Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelAttrSet(mdlId, HU3D_ATTR_DISPOFF);
+    Hu3DMotionSpeedSet(mdlId, 0.5f);
+    if (work->mdlId[26] < 0) {
+        mdlId = work->mdlId[26] = Hu3DModelCreate(HuDataSelHeapReadNum(lbl_1_data_28[26], HU_MEMNUM_OVL, HEAP_MODEL));
+    }
+    else {
+        mdlId = Hu3DModelLink(work->mdlId[26]);
+    }
+    boat->drop[1].mdlId[1] = mdlId;
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelLayerSet(mdlId, 0);
+    Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelAttrSet(mdlId, HU3D_ATTR_DISPOFF);
+    Hu3DMotionSpeedSet(mdlId, 0.5f);
+}
+
+void fn_1_9320(M619_BOAT *boat, float t)
+{
+    float rate;
+
+    rate = sin(0.5 * (M_PI * t));
+    boat->angle = (-15.0f * (1.0f - rate)) - (45.0f * rate);
+    boat->radius = 600.0f * (1.0f - rate);
+    boat->pos.x = boat->radius * HuSin(boat->angle);
+    boat->baseZ = boat->radius * HuCos(boat->angle);
+}
+
+void fn_1_9454(M619_BOAT *boat)
+{
+    float rate;
+
+    boat->wave += 5.0f;
+    while (boat->wave > 180.0f) {
+        boat->wave -= 360.0f;
+    }
+    rate = HuSin(boat->wave);
+    boat->waveY = 10.0f * rate;
+    boat->rot.z = 3.0f * rate;
+}
+
+void fn_1_952C(M619_BOAT *boat)
+{
+    boat->rot.y = 180.0f + boat->angle + boat->turn;
+    boat->pos.y = boat->waveY + boat->flyY;
+    boat->pos.z = boat->baseZ + boat->flyZ;
+    while (boat->rot.y > 180.0f) {
+        boat->rot.y -= 360.0f;
+    }
+    while (boat->rot.y < -180.0f) {
+        boat->rot.y += 360.0f;
+    }
+    Hu3DModelPosSetV(boat->mdlId[0], &boat->pos);
+    Hu3DModelRotSetV(boat->mdlId[0], &boat->rot);
+    Hu3DModelPosSetV(boat->mdlId[1], &boat->pos);
+    Hu3DModelRotSetV(boat->mdlId[1], &boat->rot);
+}
+
+void fn_1_962C(M619_BOAT *boat, float t)
+{
+    boat->turn -= 2.0f * t;
+    while (boat->turn < -180.0f) {
+        boat->turn += 360.0f;
+    }
+}
+
+void fn_1_9680(M619_BOAT *boat, float t)
+{
+    boat->flyY = 1200.0 * sin((M_PI / 2.0) * t);
+    Hu3DMotionTimeSet(boat->mdlId[0], 60.0f * t);
+    boat->flyZ = 500.0f * t;
+}
+
+void fn_1_9714(M619_WORK *work)
+{
+    float startAngle[4] = { -135.0f, 135.0f, -45.0f, 45.0f };
+    s32 i;
+    M619_PLAYER *player;
+    float angle;
+
+    for (i = 0; i < 4; i++) {
+        player = work->player[i];
+        angle = 225.0f + (-90.0f * i);
+        angle = startAngle[i];
+        player->pos.x = 500.0 * HuSin(angle);
+        player->pos.y = 1000.0f;
+        player->pos.z = 500.0 * HuCos(angle);
+        player->rot.x = 0.0f;
+        player->rot.y = 90.0f + angle;
+        while (player->rot.y > 180.0f) {
+            player->rot.y -= 360.0f;
+        }
+        player->angle = player->rot.y;
+        player->rot.z = 0.0f;
+        fn_1_C628(player);
+    }
+}
+
+/* The players drop into the water, then bob until play starts */
+s32 fn_1_98F0(void *arg)
+{
+    s32 result = 0;
+    M619_WORK *work = arg;
+    s32 i;
+    M619_PLAYER *player;
+    float t;
+    float posY;
+
+    switch (work->dropMode) {
+        case 0:
+            work->dropTime = 0;
+            work->dropMode++;
+        case 1:
+            work->dropTime++;
+            t = work->dropTime / 30.0f;
+            posY = 800.0 * cos((M_PI / 2.0) * t);
+            for (i = 0; i < 4; i++) {
+                player = work->player[i];
+                player->pos.y = posY;
+                fn_1_C628(player);
+            }
+            if (work->dropTime >= 30) {
+                for (i = 0; i < 4; i++) {
+                    player = work->player[i];
+                    fn_1_A124(&player->splash, player->pos);
+                    omVibrate(player->playerNo, 20, 7, 3);
+                }
+                work->dropTime = 0;
+                work->dropMode++;
+            }
+            break;
+        case 2:
+            for (i = 0; i < 4; i++) {
+                player = work->player[i];
+                CharMotionShiftSet(player->charNo, player->motId[1], 0.0f, 15.0f, HU3D_MOTATTR_LOOP);
+                fn_1_5774(&player->ripple);
+                Hu3DModelAttrReset(player->ring.mdlId, HU3D_ATTR_DISPOFF);
+                fn_1_B3FC(&player->ring, 0);
+                fn_1_E508(&player->coll, 65.0f, M619_COLL_PLAYER);
+                fn_1_E43C(&player->coll, player, fn_1_B678, fn_1_BADC, fn_1_BB4C, &player->pos);
+                player->walkTime = 60;
+                if (i % 2 == 0) {
+                    HuAudFXPlayPan(0x6E4, 32);
+                }
+                else {
+                    HuAudFXPlayPan(0x6E4, 96);
+                }
+            }
+            work->dropMode++;
+        case 3:
+            work->dropTime++;
+            t = work->dropTime / 30.0f;
+            posY = (-50.0f * (1.0f - t)) * sin((2.0 * M_PI) * t);
+            for (i = 0; i < 4; i++) {
+                player = work->player[i];
+                player->pos.y = posY;
+                fn_1_C628(player);
+            }
+            if (work->dropTime >= 30) {
+                result = 1;
+            }
+            break;
+    }
+    return result;
+}
+
+s32 fn_1_9C44(void *arg)
+{
+    s32 result = 0;
+    M619_DROP *drop = arg;
+    float t;
+    float posY;
+
+    switch (drop->mode) {
+        case 0:
+            Hu3DModelAttrReset(drop->mdlId[0], HU3D_ATTR_DISPOFF);
+            drop->time = 0;
+            drop->mode++;
+        case 1:
+            drop->time++;
+            t = drop->time / 30.0f;
+            posY = 1200.0 * cos((M_PI / 2.0) * t);
+            Hu3DModelPosSet(drop->mdlId[0], 0.0f, posY, 0.0f);
+            if (drop->time >= 30) {
+                fn_1_C8D8(&drop->effect, drop->pos);
+                fn_1_C890(&drop->effect);
+                Hu3DModelAttrReset(drop->mdlId[1], HU3D_MOTATTR_PAUSE);
+                Hu3DModelAttrSet(drop->mdlId[1], HU3D_MOTATTR_LOOP);
+                Hu3DModelAttrReset(drop->mdlId[1], HU3D_ATTR_DISPOFF);
+                Hu3DModelAttrReset(drop->mdlId[0], HU3D_MOTATTR_PAUSE);
+                if (drop->no == 0) {
+                    HuAudFXPlayPan(0x6E3, 32);
+                }
+                else {
+                    HuAudFXPlayPan(0x6E3, 96);
+                }
+                drop->time = 0;
+                drop->mode++;
+            }
+            break;
+        case 2:
+            drop->time++;
+            t = drop->time / 480.0f;
+            posY = (-50.0f * (1.0f - t)) * sin((8.0 * M_PI) * t);
+            Hu3DModelPosSet(drop->mdlId[0], 0.0f, posY, 0.0f);
+            if (drop->time >= 480) {
+                result = 1;
+            }
+            break;
+    }
+    return result;
+}
+
+void fn_1_9EEC(M619_SPLASH *splash, s32 type)
+{
+    HU3D_MODELID mdlId;
+    M619_WORK *work = lbl_1_bss_0->data;
+
+    if (type == 0) {
+        if (work->mdlId[8] < 0) {
+            mdlId = work->mdlId[8] = Hu3DModelCreate(HuDataSelHeapReadNum(lbl_1_data_28[8], HU_MEMNUM_OVL, HEAP_MODEL));
+        }
+        else {
+            mdlId = Hu3DModelLink(work->mdlId[8]);
+        }
+    }
+    else {
+        if (work->mdlId[9] < 0) {
+            mdlId = work->mdlId[9] = Hu3DModelCreate(HuDataSelHeapReadNum(lbl_1_data_28[9], HU_MEMNUM_OVL, HEAP_MODEL));
+        }
+        else {
+            mdlId = Hu3DModelLink(work->mdlId[9]);
+        }
+    }
+    splash->mdlId = mdlId;
+    Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
+    Hu3DModelLayerSet(mdlId, 7);
+    Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelAttrSet(mdlId, HU3D_ATTR_DISPOFF);
+    Hu3DMotionSpeedSet(mdlId, 0.5f);
+    if (type == 0) {
+        Hu3DModelScaleSet(mdlId, 1.0f, 1.0f, 1.0f);
+    }
+    else {
+        Hu3DModelScaleSet(mdlId, 3.0f, 1.5f, 3.0f);
+    }
+    splash->pos.x = 0.0f;
+    splash->pos.y = 0.0f;
+    splash->pos.z = 0.0f;
+    if (type == 0) {
+        fn_1_CE20(&splash->effect, NULL, NULL);
+    }
+    else {
+        fn_1_D420(&splash->effect, NULL, NULL);
+    }
+}
+
+void fn_1_A124(M619_SPLASH *splash, HuVecF pos)
+{
+    if (fn_1_E5B8(fn_1_A1F4, splash)) {
+        splash->pos.x = pos.x;
+        splash->pos.z = pos.z;
+        Hu3DModelAttrReset(splash->mdlId, HU3D_MOTATTR_PAUSE);
+        Hu3DModelAttrReset(splash->mdlId, HU3D_ATTR_DISPOFF);
+        Hu3DModelPosSetV(splash->mdlId, &splash->pos);
+        Hu3DMotionTimeSet(splash->mdlId, 0.0f);
+        fn_1_C8D8(&splash->effect, splash->pos);
+        fn_1_C890(&splash->effect);
+    }
+}
+
+s32 fn_1_A1F4(void *arg)
+{
+    M619_SPLASH *splash = arg;
+
+    if (Hu3DMotionEndCheck(splash->mdlId)) {
+        return 1;
+    }
+    return 0;
+}

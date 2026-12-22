@@ -24,6 +24,12 @@ typedef void (*M619_COLLFUNC)(void *owner);
 typedef s32 (*M619_COLLCHECK)(void *owner);
 typedef void (*M619_COLLHIT)(struct M619Coll_s *coll, struct M619Coll_s *other, float dist);
 
+/* M619_COLL.type */
+#define M619_COLL_PLAYER 0
+#define M619_COLL_LEG 1
+#define M619_COLL_OBJ 3
+#define M619_COLL_COM 4
+
 /* A collision circle (size 0x48) */
 typedef struct M619Coll_s {
     HuVecF *posP; /* 0x00 */
@@ -51,13 +57,19 @@ typedef struct M619Ripple_s {
     struct M619Ripple_s *prev; /* 0x3C */
 } M619_RIPPLE;
 
+/* M619_EFFECT.mode */
+#define M619_EFFECT_OFF 0
+#define M619_EFFECT_START 0x10
+#define M619_EFFECT_LOOP 0x11
+#define M619_EFFECT_STOP 0x100
+
 /* A particle effect (size 0x2C) */
 typedef struct M619Effect_s {
     HuVecF pos; /* 0x00 */
     HuVecF rot; /* 0x0C */
     HuVecF *posP; /* 0x18 */
     HuVecF *rotP; /* 0x1C */
-    s32 unk20; /* 0x20 */
+    s32 mode; /* 0x20 */
     s32 unk24; /* 0x24 */
     HU3D_MODELID mdlId; /* 0x28 */
 } M619_EFFECT;
@@ -87,22 +99,32 @@ typedef struct M619Com_s {
     s32 hitF; /* 0x64 */
 } M619_COM;
 
+/* A COM player's plan (size 0x18) */
+typedef struct M619Ai_s {
+    s32 mode; /* 0x00 */
+    s32 turnTime; /* 0x04 */
+    s32 turnTimeMax; /* 0x08 */
+    s32 time; /* 0x0C */
+    s32 timeMax; /* 0x10 */
+    float angle; /* 0x14 */
+} M619_AI;
+
 typedef struct M619Player_s {
     OMOBJ *obj; /* 0x000 */
     M619_RING ring; /* 0x004 */
     M619_RIPPLE ripple; /* 0x018 */
     M619_COM com; /* 0x058 */
-    s32 unkC0[6]; /* 0x0C0 */
+    M619_AI ai; /* 0x0C0 */
     M619_SPLASH splash; /* 0x0D8 */
     HuVecF pos; /* 0x114 */
     HuVecF rot; /* 0x120 */
-    HuVecF vel; /* 0x12C */
+    HuVecF target; /* 0x12C: where fn_1_C420 walks to */
     float angle; /* 0x138 */
-    s32 unk13C; /* 0x13C */
+    s32 walkTime; /* 0x13C */
     s32 activeF; /* 0x140 */
     s32 limitF; /* 0x144 */
-    s32 unk148; /* 0x148 */
-    s32 unk14C; /* 0x14C */
+    s32 downTime; /* 0x148 */
+    s32 blinkTime; /* 0x14C */
     s32 outF; /* 0x150 */
     s32 readyF; /* 0x154 */
     HU3D_MODELID mdlId; /* 0x158 */
@@ -116,13 +138,12 @@ typedef struct M619Player_s {
     s16 unk176; /* 0x176 */
     s16 comF; /* 0x178 */
     s16 comDif; /* 0x17A */
-    s16 unk17C; /* 0x17C */
-    s16 unk17E; /* 0x17E */
+    s16 mode; /* 0x17C */
+    s16 moveF; /* 0x17E */
     M619_EFFECT effect[2]; /* 0x180 */
     HuVecF hookPos[2]; /* 0x1D8 */
     char *hookName[2]; /* 0x1F0 */
-    s32 unk1F8; /* 0x1F8 */
-    s32 unk1FC; /* 0x1FC */
+    s32 hookUpF[2]; /* 0x1F8 */
     M619_COLL coll; /* 0x200 */
 } M619_PLAYER;
 
@@ -164,7 +185,7 @@ typedef struct M619Gesso_s {
     s32 time; /* 0x564 */
     s32 mode; /* 0x568 */
     s32 type[2]; /* 0x56C */
-    s32 unk574; /* 0x574 */
+    s32 moveTime; /* 0x574 */
     float mainTime; /* 0x578 */
     float posY; /* 0x57C */
     float scale; /* 0x580 */
@@ -189,7 +210,7 @@ typedef struct M619Obj_s {
     s32 type; /* 0xD0 */
     s32 time; /* 0xD4 */
     s32 inF; /* 0xD8 */
-    s32 unkDC; /* 0xDC */
+    s32 blinkTime; /* 0xDC */
     HU3D_MODELID mdlId[3]; /* 0xE0 */
 } M619_OBJ;
 
@@ -219,14 +240,14 @@ typedef struct M619Boat_s {
     HuVecF pos; /* 0x00 */
     HuVecF rot; /* 0x0C */
     M619_DROP drop[2]; /* 0x18 */
-    float unkA8; /* 0xA8 */
+    float turn; /* 0xA8 */
     float angle; /* 0xAC */
     float radius; /* 0xB0 */
-    float unkB4; /* 0xB4 */
-    float unkB8; /* 0xB8 */
-    float unkBC; /* 0xBC */
-    float unkC0; /* 0xC0 */
-    float unkC4; /* 0xC4 */
+    float wave; /* 0xB4 */
+    float flyY; /* 0xB8 */
+    float waveY; /* 0xBC */
+    float flyZ; /* 0xC0 */
+    float baseZ; /* 0xC4 */
     HU3D_MODELID mdlId[2]; /* 0xC8 */
 } M619_BOAT;
 
@@ -244,9 +265,9 @@ typedef struct M619Work_s {
     M619_SPAWN spawn; /* 0x0598 */
     M619_BOAT boat; /* 0x1B84 */
     s32 time; /* 0x1C50 */
-    s32 unk1C54; /* 0x1C54 */
-    s32 unk1C58; /* 0x1C58 */
-    s32 unk1C5C; /* 0x1C5C */
+    s32 stageF; /* 0x1C54 */
+    s32 stageMode; /* 0x1C58 */
+    s32 stageTime; /* 0x1C5C */
     s16 mainMode; /* 0x1C60 */
     s16 fadeInMode; /* 0x1C62 */
     s16 startMode; /* 0x1C64 */
@@ -377,11 +398,11 @@ s32 fn_1_C324(void *arg);
 s32 fn_1_C3B4(void *arg);
 s32 fn_1_C420(void *arg);
 void fn_1_C628(M619_PLAYER *player);
-void fn_1_C690(s32 *arg);
+void fn_1_C690(M619_AI *ai);
 
 /* effect files (.text 0xC69C-0xE05C) */
 void fn_1_C69C(M619_EFFECT *effect, HuVecF *posP, HuVecF *rotP);
-HU3D_MODELID fn_1_C7E4(M619_EFFECT *effect, ANIMDATA *anim, s16 num);
+HU3D_MODELID fn_1_C7E4(M619_EFFECT *effect, ANIMDATA *anim, s32 num);
 void fn_1_C890(M619_EFFECT *effect);
 void fn_1_C8CC(M619_EFFECT *effect);
 void fn_1_C8D8(M619_EFFECT *effect, HuVecF pos);
