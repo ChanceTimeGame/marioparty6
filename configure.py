@@ -1185,6 +1185,10 @@ config.libs = [
         "m620Dll",
         objects={
             Object(NonMatching, "REL/m620Dll/m620.c"),
+            Object(NonMatching, "REL/m620Dll/lib.c"),
+            Object(NonMatching, "REL/m620Dll/player.c"),
+            Object(NonMatching, "REL/m620Dll/object.c"),
+            Object(NonMatching, "REL/m620Dll/effect.c"),
         },
     ),
     Rel(
