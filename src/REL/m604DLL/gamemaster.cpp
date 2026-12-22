@@ -1,10 +1,10 @@
 #include "REL/m604DLL/gamemaster.h"
 #include "REL/m604DLL/score.h"
 #include "REL/m604DLL/stage.h"
-#include "REL/m604DLL/efftex.h"
+#include "REL/m604DLL/effect.h"
 #include "REL/m604DLL/course.h"
 #include "REL/m604DLL/camera_obj.h"
-#include "REL/m604DLL/effect.h"
+#include "REL/m604DLL/confetti.h"
 #include "REL/m604DLL/player.h"
 #include "REL/m604DLL/random.h"
 
@@ -13,7 +13,7 @@ namespace m604 {
 /* the lists of live players and items */
 struct CObjSet {
     ASet<CPlayer> m_player; /* 0x0 */
-    ASet<CItem> m_item;     /* 0x8 */
+    ASet<CPatapata> m_item;     /* 0x8 */
 };
 
 CGameMaster::CGameMaster() : CSubThread(0x8000), m_set(new CObjSet), m_timer(new CTimer(0)), m_best(0)
@@ -32,14 +32,14 @@ void CGameMaster::on_setup(HUPROCESS *om)
     if (m_mgTime == 0) {
         m_decaF = _CheckFlag(FLAG_INST_DECA);
     }
-    new CEffTex;
+    new CEffect;
     new CCameraObj;
     for (int i = 0; i < 4; i++) {
         new CSky(i);
     }
     new CStage;
     new CScore;
-    new CCourse;
+    new CPatapataSet;
     for (int i = 0; i < 4; i++) {
         if (m_mgTime == 0) {
             new CPlayerDay(i);
@@ -202,7 +202,7 @@ void CGameMaster::stopAll()
     CPlayer *player = players->begin();
     CLinkNode *end = players->end();
     for (; player != end; player = player->next()) {
-        player->stop();
+        player->startIntro();
     }
 }
 
@@ -212,7 +212,7 @@ void CGameMaster::startAll()
     CPlayer *player = players->begin();
     CLinkNode *end = players->end();
     for (; player != end; player = player->next()) {
-        player->start();
+        player->startPlay();
     }
 }
 

@@ -1428,7 +1428,7 @@ config.libs = [
         objects={
             Object(Matching, "REL/m604DLL/intro.cpp"),
             Object(Matching, "REL/m604DLL/input.cpp"),
-            Object(Matching, "REL/m604DLL/effect.cpp"),
+            Object(Matching, "REL/m604DLL/confetti.cpp"),
             Object(Matching, "REL/m604DLL/effring.cpp"),
             Object(Matching, "REL/m604DLL/gamemaster.cpp"),
             Object(Matching, "REL/m604DLL/objectsetup.cpp"),

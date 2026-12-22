@@ -1,4 +1,4 @@
-/* course.h -- m604::CCourse: each player's 49 rows of footholds. */
+/* course.h -- m604::CPatapataSet: each player's 49 rows of footholds. */
 #ifndef M604DLL_COURSE_H
 #define M604DLL_COURSE_H
 
@@ -7,7 +7,7 @@
 
 namespace m604 {
 
-class CCourse : public CGameObject, public CSingleton<CCourse> {
+class CPatapataSet : public CGameObject, public CSingleton<CPatapataSet> {
 public:
     enum { NUM_PLAYER = 4, NUM_ROW = 49 };
 
@@ -20,8 +20,8 @@ public:
         int unk18[11];
     };
 
-    CCourse();
-    virtual ~CCourse();
+    CPatapataSet();
+    virtual ~CPatapataSet();
     virtual void on_new_mode(int mode);
     virtual void on_update();
     Row *getRow(int player, int row) { return &m_row[player][row]; }

@@ -1,4 +1,4 @@
-/* item.h -- m604::CItem: what the players pick up. */
+/* item.h -- m604::CPatapata: what the players pick up. */
 #ifndef M604DLL_ITEM_H
 #define M604DLL_ITEM_H
 
@@ -7,21 +7,21 @@
 
 namespace m604 {
 
-class CItem : public TLinkItem<CItem> {
+class CPatapata : public TLinkItem<CPatapata> {
 public:
-    typedef void (CItem::*ProcFunc)();
+    typedef void (CPatapata::*ProcFunc)();
 
-    ~CItem();
-    void hit() { m_proc = &CItem::procHit; }
-    void start() { m_proc = &CItem::procMove; }
-    void procMove(); /* fn_1_D698 */
-    void procHit();  /* fn_1_D0F0 */
+    ~CPatapata();
+    void fly() { m_proc = &CPatapata::procFly; }
+    void leave() { m_proc = &CPatapata::procLeave; }
+    void procLeave(); /* fn_1_D698 */
+    void procFly();  /* fn_1_D0F0 */
 
     int m_unk8;
     ProcFunc m_proc;
 };
 
-typedef ASet<CItem> CItemSet;
+typedef ASet<CPatapata> CPatapataList;
 
 } // namespace m604
 

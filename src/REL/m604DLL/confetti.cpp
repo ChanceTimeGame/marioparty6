@@ -1,5 +1,5 @@
-/* effect.cpp -- confetti, trails, fireworks and the sky. The file name is ours: retail has no Id string here. */
-#include "REL/m604DLL/effect.h"
+/* confetti.cpp -- confetti, trails, fireworks and the sky. The file name is ours: retail has no Id string here. */
+#include "REL/m604DLL/confetti.h"
 #include "REL/m604DLL/camera_obj.h"
 
 extern "C" {

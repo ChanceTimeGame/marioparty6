@@ -14,7 +14,7 @@ public:
     virtual ~CCameraObj();
     virtual void on_new_mode(int mode);
     virtual void on_update();
-    Vec getPos(int no);
+    Vec getPos(int no) const;
 
     int m_unk10[0x57];
 };

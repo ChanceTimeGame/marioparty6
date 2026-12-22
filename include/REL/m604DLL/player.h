@@ -13,7 +13,7 @@ public:
 
     CPlayer(int no);
     void procPlay() {}
-    void procStop() {}
+    void procIntro() {}
     void setProc(ProcFunc proc) { m_proc = proc; }
     int getNo() { return m_no; }
     int getCharNo() { return m_charNo; }
@@ -37,22 +37,22 @@ public:
     virtual ~CPlayer();                    /* 0x0C */
     virtual void setResult(bool win) {}    /* 0x10 */
     virtual void finish() {}               /* 0x14 */
-    virtual void stop();                   /* 0x18 */
-    virtual void start();                  /* 0x1C */
+    virtual void startIntro();                   /* 0x18 */
+    virtual void startPlay();                  /* 0x1C */
 
     int m_unk78[5];
     int m_score;     /* 0x8C */
     int m_unk90[13];
 };
 
-inline void CPlayer::start()
+inline void CPlayer::startPlay()
 {
     setProc(&CPlayer::procPlay);
 }
 
-inline void CPlayer::stop()
+inline void CPlayer::startIntro()
 {
-    setProc(&CPlayer::procStop);
+    setProc(&CPlayer::procIntro);
 }
 
 /* the day version (a race) */
@@ -65,11 +65,11 @@ public:
     virtual ~CPlayerDay();
     virtual void setResult(bool win);
     virtual void finish();
-    virtual void stop();
-    virtual void start();
+    virtual void startIntro();
+    virtual void startPlay();
     void setDayProc(DayProcFunc proc) { m_dayProc = proc; }
-    void procPlay(); /* fn_1_104DC */
-    void procStop(); /* fn_1_FF5C */
+    void procStart(); /* fn_1_104DC */
+    void procIntro(); /* fn_1_FF5C */
 
     DayProcFunc m_dayProc; /* 0xC4 */
     int m_unkD0[3];
@@ -85,34 +85,34 @@ public:
     virtual ~CPlayerNight();
     virtual void setResult(bool win);
     virtual void finish();
-    virtual void stop();
-    virtual void start();
+    virtual void startIntro();
+    virtual void startPlay();
     void setNightProc(NightProcFunc proc) { m_nightProc = proc; }
-    void procPlay(); /* fn_1_12BCC */
-    void procStop(); /* fn_1_128EC */
+    void procStart(); /* fn_1_12BCC */
+    void procIntro(); /* fn_1_128EC */
 
     NightProcFunc m_nightProc; /* 0xC4 */
     int m_unkD0[2];
 };
 
-inline void CPlayerDay::start()
+inline void CPlayerDay::startPlay()
 {
-    setDayProc(&CPlayerDay::procPlay);
+    setDayProc(&CPlayerDay::procStart);
 }
 
-inline void CPlayerDay::stop()
+inline void CPlayerDay::startIntro()
 {
-    setDayProc(&CPlayerDay::procStop);
+    setDayProc(&CPlayerDay::procIntro);
 }
 
-inline void CPlayerNight::start()
+inline void CPlayerNight::startPlay()
 {
-    setNightProc(&CPlayerNight::procPlay);
+    setNightProc(&CPlayerNight::procStart);
 }
 
-inline void CPlayerNight::stop()
+inline void CPlayerNight::startIntro()
 {
-    setNightProc(&CPlayerNight::procStop);
+    setNightProc(&CPlayerNight::procIntro);
 }
 
 } // namespace m604

@@ -4,8 +4,8 @@
 #include <math.h>
 #include "REL/m604DLL/player.h"
 #include "REL/m604DLL/intro.h"
-#include "REL/m604DLL/dust.h"
-#include "REL/m604DLL/effect.h"
+#include "REL/m604DLL/splash.h"
+#include "REL/m604DLL/confetti.h"
 #include "REL/m604DLL/camera_obj.h"
 
 namespace m604 {
@@ -29,7 +29,7 @@ CIntro::CIntro() : m_model(0), m_dust(0), m_time(0.0f)
     m_rot.z = 0.0f;
     m_model->setPos(&m_pos);
     m_model->setRot(&m_rot);
-    m_dust.reset(new CDust(0));
+    m_dust.reset(new CSplash(0));
 }
 
 CIntro::~CIntro() {}

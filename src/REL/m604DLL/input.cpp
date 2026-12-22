@@ -77,8 +77,8 @@ void CInputDay::get(Data *data)
     if (next > 48) {
         next = 48;
     }
-    CCourse *course = CCourse::getInstance();
-    CCourse::Row *row = course->getRow(no, next);
+    CPatapataSet *course = CPatapataSet::getInstance();
+    CPatapataSet::Row *row = course->getRow(no, next);
     float dx = FABS(pos.x - row->pos.x);
     float dy = pos.y - row->pos.y;
     if (now != m_row || m_player->m_state == 6) {
@@ -227,7 +227,7 @@ void CInputNight::get(Data *data)
     int level = data->level;
     int now = m_player->m_row;
     bool climb = m_player->isClimb();
-    CCourse *course = CCourse::getInstance();
+    CPatapataSet *course = CPatapataSet::getInstance();
     int cur = 0;
     if (climb == true) {
         cur = now;
@@ -235,7 +235,7 @@ void CInputNight::get(Data *data)
     if (cur < 0) {
         cur = 0;
     }
-    CCourse::Row *row = course->getRow(no, cur);
+    CPatapataSet::Row *row = course->getRow(no, cur);
     int next = (pos.y - 300.0f) / 400.0f;
     if (climb == true) {
         next = now - 1;
@@ -243,7 +243,7 @@ void CInputNight::get(Data *data)
     if (next < 0) {
         next = 0;
     }
-    CCourse::Row *below = course->getRow(no, next);
+    CPatapataSet::Row *below = course->getRow(no, next);
     float dx = FABS(pos.x - row->pos.x);
     float dy = pos.y - row->pos.y;
     switch (m_startState) {
