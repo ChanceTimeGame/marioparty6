@@ -48,7 +48,6 @@ public:
     void procHit();
     int getButton();
     void procPlay();
-    int getInput();
     bool isComOnly();
     void initCom();
     int getButtonCom();

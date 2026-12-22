@@ -16,12 +16,6 @@ namespace m648 {
 static CPlayer *s_winner;
 TLinkList<CPlayer> CPlayer::list;
 
-/* the hammers */
-static const unsigned int s_itemData[15] = {
-    0x6B0012, 0x6B0012, 0x6B0013, 0x6B0012, 0x6B0012, 0x6B0013, 0x6B0012, 0x6B0014,
-    0x6B0012, 0x6B0015, 0x6B0014, 0x6B0015, 0x6B0015, 0x6B0015, 0x6B0015,
-};
-
 void CPlayer::GetStartPos(Vec *pos, int no)
 {
     pos->x = no * 260 - 390;
@@ -50,6 +44,12 @@ void CPlayer::InitModel(HU3D_MODELID id, bool disp)
     Hu3DModelShadowSet(id);
     Hu3DModelShadowDispOn(id);
 }
+
+/* the hammers; meant for the 15 characters, but indexed by player number */
+static const unsigned int s_itemData[15] = {
+    0x6B0012, 0x6B0012, 0x6B0013, 0x6B0012, 0x6B0012, 0x6B0013, 0x6B0012, 0x6B0014,
+    0x6B0012, 0x6B0015, 0x6B0014, 0x6B0015, 0x6B0015, 0x6B0015, 0x6B0015,
+};
 
 CPlayer::CPlayer(int no, int type, bool day)
     : m_finishF(false),
@@ -179,6 +179,7 @@ void CPlayer::SetWinner()
     CPlayer *players[4];
     int value[4];
     int order[4] = { 0, 1, 2, 3 };
+    int winNum = 0; /* not used */
     int num = 0;
     int loseNum = 0;
     while (player != end) {
@@ -237,6 +238,9 @@ void CPlayer::FinishAll()
 
 void CPlayer::startIdle() {}
 
+/* the frames between the players' first hits */
+static inline float StartStep() { return 12.0f; }
+
 /* the players hit once, one after the other */
 void CPlayer::StartAll()
 {
@@ -244,7 +248,7 @@ void CPlayer::StartAll()
     CLinkNode *end = list.end();
     while (player != end) {
         player->m_startF = true;
-        player->m_startWait = 12.0f * player->m_playerNo;
+        player->m_startWait = player->m_playerNo * StartStep();
         player = player->next();
     }
 }
@@ -434,7 +438,7 @@ void CPlayer::procHit()
 int CPlayer::getButton()
 {
     int no = -1;
-    int button = HuPadBtnDown[m_padNo];
+    u32 button = HuPadBtnDown[m_padNo];
     if (button & PAD_BUTTON_A) {
         no = 0;
     }
@@ -462,15 +466,6 @@ int CPlayer::getButton()
     return no;
 }
 
-inline int CPlayer::getInput()
-{
-    if (m_padNo < 0) {
-        return getButtonCom();
-    } else {
-        return getButton();
-    }
-}
-
 void CPlayer::procPlay()
 {
     if (m_finishF) {
@@ -478,7 +473,7 @@ void CPlayer::procPlay()
         return;
     }
     if (m_buttonObj->isReady() && m_target->isReady()) {
-        int button = getInput();
+        int button = (m_padNo < 0) ? getButtonCom() : getButton();
         m_button = button;
         if (button >= 0) {
             setMotion(2, true);

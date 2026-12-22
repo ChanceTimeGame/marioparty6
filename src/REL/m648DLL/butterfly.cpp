@@ -6,7 +6,6 @@
 namespace m648 {
 
 TLinkList<CButterfly> CButterfly::list;
-TLinkList<CBird> CBird::list;
 
 
 void CButterfly::GetRandomPos(Vec *pos, int no)
@@ -164,6 +163,8 @@ void CButterfly::move()
     m_pos.y += dir.y;
     m_pos.z += dir.z;
 }
+
+TLinkList<CBird> CBird::list;
 
 void CBird::GetRandomPos(Vec *pos, int no)
 {

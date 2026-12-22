@@ -214,7 +214,7 @@ void CStar::Hook(HU3D_MODEL *modelP, HU3D_PARTICLE *particle, Mtx mtx)
             data->vel.y = 2.5f * CRandom::frandom(-1.0f, 1.0f);
             data->vel.z = CRandom::frandom(0.0f, 4.0f);
             data->pos.x = data->pos.y = data->pos.z = 0.0f;
-            const GXColor *color = &s_starColor[CRandom::irandom() & 7];
+            GXColor *color = (GXColor *)&s_starColor[CRandom::irandom() & 7];
             data->color.r = color->r;
             data->color.g = color->g;
             data->color.b = color->b;

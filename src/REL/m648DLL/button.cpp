@@ -216,9 +216,8 @@ void CButton::procHit()
 
 void CButton::finish()
 {
-    HU3D_MODELID id;
     m_readyF = false;
-    id = m_model.id();
+    HU3D_MODELID id = m_model.id();
     Hu3DModelAttrReset(id, HU3D_MOTATTR_PAUSE);
     Hu3DModelAttrSet(id, HU3D_MOTATTR_REV);
     Hu3DMotionTimeSet(id, Hu3DMotionMaxTimeGet(id));
