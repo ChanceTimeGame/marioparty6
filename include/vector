@@ -500,6 +500,8 @@ public:
 	const_reference operator[](size_type n) const { return data_.first()[n]; }
 	// one inline level over the out-of-line function: m624 obstacle
 	reference at(size_type n) { return base::at(n); }
+	// m672 effect: a const member's lookup, emitted after insert
+	const_reference at(size_type n) const;
 	void reserve(size_type n);
 	void insert(iterator position, size_type n, const value_type& x);
 	// m654 switch_panel (vector<Vec>): the index of position is kept over the insertion
@@ -586,6 +588,15 @@ __vector_pod<T, Allocator>::insert(iterator position, size_type n, const value_t
 			tmp.swap(*this);
 		}
 	}
+}
+
+template <class T, class Allocator>
+typename __vector_pod<T, Allocator>::const_reference
+__vector_pod<T, Allocator>::at(size_type n) const
+{
+	if (n >= size_)
+		__msl_error("vector::at index out of range");
+	return data_.first()[n];
 }
 
 // m532 player.o 12C38 (vector<Vec>, the waypoint queue's erase-front): shift down, then destroy the
