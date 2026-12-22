@@ -943,7 +943,6 @@ void fn_1_8FC8(OMOBJ *obj)
     float dx;
     float dz;
     float speed;
-    float angle;
     HuVecF pos;
 
     switch (work->mode) {
@@ -991,8 +990,7 @@ void fn_1_8FC8(OMOBJ *obj)
     dx = base->vel.x;
     dz = base->vel.z;
     speed = sqrtf(dx * dx + dz * dz);
-    angle = 180.0 * (atan2(dx, dz) / M_PI);
-    base->rot.y = fn_1_4620(base->rot.y, angle, 0.05 * speed);
+    base->rot.y = fn_1_4620(base->rot.y, 180.0 * (atan2(dx, dz) / M_PI), 0.05 * speed);
     if (!base->shiftF) {
         if (base->motNo == 0) {
             if (speed > 5.0 / 60.0) {

@@ -604,7 +604,7 @@ void fn_1_6094(M620_OBJ *work)
             if (lbl_1_bss_308 != 0) {
                 break;
             }
-            if ((u16)frand() & 1) {
+            if ((s32)frand() & 1) {
                 break;
             }
             work->btnDown |= 0x100;
