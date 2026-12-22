@@ -20,15 +20,17 @@
 
 /* lbl_1_bss_34, _1834, _1A5C and _1ADC */
 typedef struct EndingWork_s {
-    s16 mode; //0x00
+    s16 activeF; //0x00
     float time; //0x04
     float maxTime; //0x08
-    HuVecF pos[3]; //0x0C start, mid, end
+    HuVecF pos; //0x0C
+    HuVecF ctrl; //0x18
+    HuVecF end; //0x24
     float rot; //0x30
     float rotEnd; //0x34
     float unk38; //0x38
     float unk3C; //0x3C
-} ENDING_WORK; //size 0x40
+} ENDING_MOVE; //size 0x40
 
 /* .bss is laid out in reverse definition order */
 int lbl_1_bss_1D5C[32];
@@ -38,7 +40,7 @@ HUWINID lbl_1_bss_1A48[5];
 ANIMDATA *lbl_1_bss_1A20[10];
 HUSPR_GROUPID lbl_1_bss_1A1C[2];
 HUSPRID lbl_1_bss_1A08[10];
-ENDING_WORK lbl_1_bss_34[96];
+ENDING_MOVE lbl_1_bss_34[96];
 s16 lbl_1_bss_30;
 s16 lbl_1_bss_2C;
 float lbl_1_bss_28;
@@ -117,6 +119,14 @@ void fn_1_C44(s16 winNo, u32 mess)
     HuWinMesSet(lbl_1_bss_1A48[winNo], mess);
     if (lbl_1_data_0 != mess) {
         lbl_1_data_0 = -1;
+    }
+}
+
+void fn_1_DAC(s16 winNo, u32 mess, s16 sleep)
+{
+    fn_1_C44(winNo, mess);
+    if (sleep > 0) {
+        HuPrcSleep(sleep);
     }
 }
 
@@ -301,45 +311,45 @@ void fn_1_8CFC(void)
     lbl_1_bss_10 = NULL;
 }
 
-/* rising lanterns: pos[0] is the speed, pos[1] the position, pos[2].x the scale, pos[2].y the spin */
+/* rising lanterns: pos is the speed, ctrl the position, end.x the scale, end.y the spin */
 void fn_1_8F80(OMOBJ *obj)
 {
-    ENDING_WORK *work;
+    ENDING_MOVE *work;
     s16 i;
     HuVecF rot;
     lbl_1_bss_30--;
     for (i = 0, work = lbl_1_bss_34; i < 96; i++, work++) {
-        if (work->mode == 0 && lbl_1_bss_30 <= 0) {
+        if (work->activeF == 0 && lbl_1_bss_30 <= 0) {
             lbl_1_bss_30 = 5;
-            work->mode = 1;
-            work->pos[0].x = frandmod(100) - 50;
-            work->pos[0].y = frandmod(50) + 50;
-            work->pos[0].z = frandmod(100) - 50;
-            PSVECNormalize(&work->pos[0], &work->pos[0]);
-            work->pos[0].x *= 4.0f;
-            work->pos[0].y *= 7.0f;
-            work->pos[0].z *= 4.0f;
-            work->pos[1].x = frandmod(60) - 30;
-            work->pos[1].y = frandmod(100) + 230;
-            work->pos[1].z = 130.0f;
-            work->pos[2].y = (float)frandmod(20) - 1.0f;
-            work->pos[2].x = 0.2f + 0.01f * frandmod(10);
-            Hu3DModelPosSetV(obj->mdlId[i], &work->pos[1]);
+            work->activeF = 1;
+            work->pos.x = frandmod(100) - 50;
+            work->pos.y = frandmod(50) + 50;
+            work->pos.z = frandmod(100) - 50;
+            PSVECNormalize(&work->pos, &work->pos);
+            work->pos.x *= 4.0f;
+            work->pos.y *= 7.0f;
+            work->pos.z *= 4.0f;
+            work->ctrl.x = frandmod(60) - 30;
+            work->ctrl.y = frandmod(100) + 230;
+            work->ctrl.z = 130.0f;
+            work->end.y = (float)frandmod(20) - 1.0f;
+            work->end.x = 0.2f + 0.01f * frandmod(10);
+            Hu3DModelPosSetV(obj->mdlId[i], &work->ctrl);
             Hu3DModelRotSet(obj->mdlId[i], 0.0f, 0.0f, 0.0f);
-            Hu3DModelScaleSet(obj->mdlId[i], work->pos[2].x, work->pos[2].x, work->pos[2].x);
+            Hu3DModelScaleSet(obj->mdlId[i], work->end.x, work->end.x, work->end.x);
             Hu3DModelAttrReset(obj->mdlId[i], HU3D_ATTR_DISPOFF);
-        } else if (work->mode == 1) {
-            work->pos[1].x += work->pos[0].x;
-            work->pos[1].y += work->pos[0].y;
-            work->pos[1].z += work->pos[0].z;
-            Hu3DModelPosSetV(obj->mdlId[i], &work->pos[1]);
-            fn_1_11208(i, &work->pos[1], TRUE);
+        } else if (work->activeF == 1) {
+            work->ctrl.x += work->pos.x;
+            work->ctrl.y += work->pos.y;
+            work->ctrl.z += work->pos.z;
+            Hu3DModelPosSetV(obj->mdlId[i], &work->ctrl);
+            fn_1_11208(i, &work->ctrl, TRUE);
             Hu3DModelRotGet(obj->mdlId[i], &rot);
-            rot.y += work->pos[2].y;
+            rot.y += work->end.y;
             Hu3DModelRotSetV(obj->mdlId[i], &rot);
-            if (work->pos[1].y > 2000.0f) {
+            if (work->ctrl.y > 2000.0f) {
                 fn_1_11208(i, NULL, FALSE);
-                work->mode = 0;
+                work->activeF = 0;
                 Hu3DModelAttrSet(obj->mdlId[i], HU3D_ATTR_DISPOFF);
             }
         }
@@ -349,10 +359,10 @@ void fn_1_8F80(OMOBJ *obj)
 void fn_1_93A0(OMOBJ *obj)
 {
     s16 i;
-    ENDING_WORK *work;
+    ENDING_MOVE *work;
     omSetStatBit(obj, 0x100);
     for (i = 0, work = lbl_1_bss_34; i < 96; i++, work++) {
-        work->mode = 0;
+        work->activeF = 0;
     }
     for (i = 0; i < 96; i++) {
         if (i == 0) {
@@ -797,12 +807,9 @@ void fn_1_D434(void)
     lbl_1_bss_24 = 1;
     HuPrcSleep(120);
     lbl_1_bss_2C = 0;
-    fn_1_C44(0, 0xC0009);
-    HuPrcSleep(300);
-    fn_1_C44(0, 0xC000A);
-    HuPrcSleep(300);
-    fn_1_C44(0, 0xC000B);
-    HuPrcSleep(300);
+    fn_1_DAC(0, 0xC0009, 300);
+    fn_1_DAC(0, 0xC000A, 300);
+    fn_1_DAC(0, 0xC000B, 300);
     fn_1_1798();
     HuPrcSleep(200);
     lbl_1_bss_24 = 0;
