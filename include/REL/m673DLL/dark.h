@@ -28,7 +28,7 @@ public:
     void procHalf();
     void setProc(ProcFunc proc) { m_proc = proc; }
 
-private:
+public:
     Vec m_pos;                     /* 0x10 */
     std::auto_ptr<CModel> m_model; /* 0x1C */
     bool m_centerF;                /* 0x20 */
@@ -80,7 +80,7 @@ public:
     void procClose();
     void setProc(ProcFunc proc) { m_proc = proc; }
 
-private:
+public:
     int m_unused[3];               /* 0x10 not read or written */
     std::auto_ptr<CLight> m_light; /* 0x1C */
     float m_level;                 /* 0x20 */
@@ -99,7 +99,12 @@ public:
     virtual void draw(Mtx *mtx);
     void onShow(const CEvent *event);
     void onHide(const CEvent *event);
-    const GXTexObj &getTexObj() const { return m_texObj; }
+    void loadTex(GXTexMapID id) const
+    {
+        const GXTexObj &src = m_texObj;
+        GXTexObj texObj = src;
+        GXLoadTexObj(&texObj, id);
+    }
 
 private:
     GXTexObj m_texObj;                                            /* 0x14 */
@@ -116,7 +121,7 @@ public:
     virtual void on_update();
     virtual void draw(Mtx *mtx);
 
-private:
+public:
     GXColor m_color; /* 0x14 */
 };
 
