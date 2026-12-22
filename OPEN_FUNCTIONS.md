@@ -7,7 +7,7 @@ by hand.
 *bytes*: size of the original function. Functions at 0% either have no C yet or have C whose
 shape differs from the original (functions merged or split, wrong inlining).
 
-**Summary:** 10,403 functions short of 100%: 67 at 95% or better, 52 at 80-95%, 36 below 80%, 10,248 at 0%; in 301 units.
+**Summary:** 10,841 functions short of 100%: 68 at 95% or better, 52 at 80-95%, 37 below 80%, 10,684 at 0%; in 306 units.
 
 ## Started, not matching yet
 
@@ -23,6 +23,7 @@ order or one wrong type.
 | 99.77% | `fn_1_1330C` | `w01Dll/REL/w01Dll/w01` | 1,756 |
 | 99.74% | `MdPResultGlitterUpdate` | `mdpresultdll/REL/mdpresultdll/mdpresult` | 1,540 |
 | 99.67% | `fn_1_5900` | `w05Dll/REL/w05Dll/w05` | 7,292 |
+| 99.65% | `fn_1_B20C` | `m606Dll/REL/m606Dll/m606` | 11,440 |
 | 99.57% | `fn_1_E234` | `w01Dll/REL/w01Dll/w01` | 2,764 |
 | 99.52% | `MgCallBattleExec` | `main/board/mgcall` | 3,312 |
 | 99.51% | `fn_1_AB00` | `mgmfreedll/REL/mgmfreedll/mgmfree` | 1,632 |
@@ -166,6 +167,7 @@ order or one wrong type.
 | 54.72% | `mbHermiteCalcV` | `main/board/math` | 212 |
 | 48.81% | `fn_1_EE4` | `m601Dll/REL/m601Dll/m601` | 6,548 |
 | 41.22% | `fn_1_B404` | `resultDll/REL/resultDll/effect` | 468 |
+| 36.27% | `fn_1_112C` | `m606Dll/REL/m606Dll/m606` | 8,216 |
 | 36.03% | `fn_1_6F14` | `m602Dll/REL/m602Dll/player` | 7,804 |
 | 31.36% | `fn_1_11AC` | `m614Dll/REL/m614Dll/m614` | 16,944 |
 | 29.47% | `fn_1_12D7C` | `mdpresultdll/REL/mdpresultdll/mdpresult` | 9,724 |
@@ -189,6 +191,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `main/gssdk_lib/asrpho/rec1600/spi1600` | (no source yet) | 57 | 57 | 22,404 |
 | `main/gssdk_lib/asrpho/common/blocks/nbestdp` | (no source yet) | 25 | 25 | 20,688 |
 | `w06Dll/REL/w06Dll/w06` | (no source yet) | 3 | 57 | 20,028 |
+| `m606Dll/REL/m606Dll/m606` | (no source yet) | 2 | 34 | 19,656 |
 | `m614Dll/REL/m614Dll/m614` | (no source yet) | 1 | 33 | 16,944 |
 | `main/board/single` | (no source yet) | 4 | 58 | 13,352 |
 | `main/gssdk_lib/asrpho/common/blocks/flfxblks/dist16` | (no source yet) | 21 | 21 | 11,660 |
@@ -271,6 +274,8 @@ Every unit with a function short of 100%, largest remaining code first.
 | `instDll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m601Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m602Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m606Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m607DLL/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m608dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m612dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m614Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
@@ -312,6 +317,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m666dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m667dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m668DLL/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m669DLL/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m670dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m674Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m675Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
@@ -324,6 +330,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `mdpresultdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mdseldll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `meschkdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `mgmdecathlondll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mgmfreedll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mgmrenshodll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mgmtournamentdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
