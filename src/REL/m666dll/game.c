@@ -34,15 +34,15 @@ extern inline double fabs(double x)
 s16 lbl_1_bss_EA0[9];
 HuVecF lbl_1_bss_E94;
 s32 lbl_1_bss_E90;
-M666_OBJE3C lbl_1_bss_E3C[3];
+M666_BALL lbl_1_bss_E3C[3];
 s16 lbl_1_bss_E38;
 float lbl_1_bss_E14[9];
 M666_WORK lbl_1_bss_DF0;
-M666_OBJD84 lbl_1_bss_D84[3];
-M666_ENEMY lbl_1_bss_604[6][8];
-M666_GROUP lbl_1_bss_580[6];
-M666_OBJ148 lbl_1_bss_148[3][3];
-M666_OBJDC lbl_1_bss_DC[9];
+M666_GUARD lbl_1_bss_D84[3];
+M666_BOMB lbl_1_bss_604[6][8];
+M666_LAUNCHER lbl_1_bss_580[6];
+M666_KILLER lbl_1_bss_148[3][3];
+M666_SWITCH lbl_1_bss_DC[9];
 M666_BOSS lbl_1_bss_98;
 M666_PLAYER lbl_1_bss_8[3];
 
@@ -109,7 +109,7 @@ HuVecF lbl_1_data_210[9] = {
     { -2350.0f, 200.0f, -300.0f },
 };
 float lbl_1_data_27C[9] = { -90.0f, -90.0f, -90.0f, 90.0f, 90.0f, 90.0f, 90.0f, 90.0f, 90.0f };
-M666_ENEMYDEF lbl_1_data_2A0[48] = {
+M666_BOMBDEF lbl_1_data_2A0[48] = {
     { { -300.0f, 60.0f, -1820.0f }, 0.0f, 1 },
     { { -300.0f, 60.0f, -2040.0f }, 0.0f, 1 },
     { { -300.0f, 60.0f, -2260.0f }, 0.0f, 1 },
@@ -535,8 +535,8 @@ void fn_1_1CBC(s16 no)
     HuVecF dir;
     MGPLAYER *player;
     MGACTOR *actor;
-    M666_OBJ148 *obj;
-    M666_OBJE3C *box;
+    M666_KILLER *obj;
+    M666_BALL *box;
     s32 i;
     s32 j;
     s32 col;
@@ -646,7 +646,7 @@ void fn_1_2458(s16 no)
     s16 rate[4] = { 90, 50, 10, 0 };
     float range[4] = { 250.0f, 300.0f, 350.0f, 400.0f };
     MGPLAYER *mgPlayer;
-    s16 enemyF;
+    s16 bombF;
     s16 boxF;
     s16 blockF;
     s16 edgeF;
@@ -669,7 +669,7 @@ void fn_1_2458(s16 no)
     }
     angle = -500.0f;
     edgeF = 0;
-    enemyF = blockF = boxF = 0;
+    bombF = blockF = boxF = 0;
     if (player->unk0E - 3 < 0) {
         near[0] = -1;
     } else if (lbl_1_bss_EA0[player->unk0E - 3]) {
@@ -735,7 +735,7 @@ void fn_1_2458(s16 no)
                 minI = i;
                 minJ = j;
             }
-            enemyF = 1;
+            bombF = 1;
         }
     }
     if (lbl_1_bss_E38) {
@@ -802,7 +802,7 @@ void fn_1_2458(s16 no)
         } else if (near[3] != -1) {
             fn_1_2388(no, 3);
         }
-    } else if (enemyF) {
+    } else if (bombF) {
         if (player->unk14 == -500.0f) {
             if (frandmod(100) < rate[player->comDif]) {
                 player->unk24_2 = 1;
@@ -1198,7 +1198,7 @@ void fn_1_4F24(void)
 
 void fn_1_51F4(s16 no)
 {
-    M666_OBJD84 *obj = &lbl_1_bss_D84[no];
+    M666_GUARD *obj = &lbl_1_bss_D84[no];
 
     Hu3DMotionShiftSet(obj->mdlId, obj->motId[0], 0.0f, 8.0f, HU3D_MOTATTR_LOOP);
     obj->unk12 = 0;
@@ -1206,7 +1206,7 @@ void fn_1_51F4(s16 no)
 
 void fn_1_5264(s16 no)
 {
-    M666_OBJD84 *obj = &lbl_1_bss_D84[no];
+    M666_GUARD *obj = &lbl_1_bss_D84[no];
 
     Hu3DMotionShiftSet(obj->mdlId, obj->motId[4], 0.0f, 8.0f, HU3D_MOTATTR_NONE);
     obj->unk12 = 3;
@@ -1215,7 +1215,7 @@ void fn_1_5264(s16 no)
 
 void fn_1_52EC(s16 no)
 {
-    M666_OBJD84 *obj = &lbl_1_bss_D84[no];
+    M666_GUARD *obj = &lbl_1_bss_D84[no];
 
     Hu3DMotionShiftSet(obj->mdlId, obj->motId[1], 0.0f, 8.0f, HU3D_MOTATTR_LOOP);
     obj->unk12 = 2;
@@ -1224,7 +1224,7 @@ void fn_1_52EC(s16 no)
 s16 fn_1_535C(s16 placeNo)
 {
     HuVecF pos;
-    M666_OBJD84 *obj;
+    M666_GUARD *obj;
     s32 i;
     s16 side;
     s16 no;
@@ -1412,7 +1412,7 @@ void fn_1_5A78(void)
 
 void fn_1_6030(int no)
 {
-    M666_OBJD84 *obj = &lbl_1_bss_D84[no];
+    M666_GUARD *obj = &lbl_1_bss_D84[no];
     s16 side = lbl_1_data_728[obj->unk14].side;
     HuVecF pos;
 
@@ -1587,7 +1587,7 @@ void fn_1_CBE8(s16 no);
 /* A guard runs to its switch. */
 void fn_1_6D70(s16 no)
 {
-    M666_OBJD84 *heiho = &lbl_1_bss_D84[no];
+    M666_GUARD *heiho = &lbl_1_bss_D84[no];
     HuVecF pos;
 
     Hu3DModelPosGet(heiho->mdlId, &pos);
@@ -1663,7 +1663,7 @@ void fn_1_6D70(s16 no)
 /* A guard turns back to the field after the switch. */
 void fn_1_7348(s16 no)
 {
-    M666_OBJD84 *heiho = &lbl_1_bss_D84[no];
+    M666_GUARD *heiho = &lbl_1_bss_D84[no];
     HuVecF pos;
 
     Hu3DModelPosGet(heiho->mdlId, &pos);
@@ -1725,7 +1725,7 @@ void fn_1_77B0(void)
 {
     int i;
     int j;
-    M666_OBJD84 *heiho;
+    M666_GUARD *heiho;
     HuVecF pos;
     HuVecF pos2D;
 
@@ -1773,7 +1773,7 @@ void fn_1_79B4(void)
 {
     int i;
     int j;
-    M666_OBJD84 *heiho;
+    M666_GUARD *heiho;
 
     for (i = 0; i < 3; i++) {
         heiho = &lbl_1_bss_D84[i];
@@ -1789,7 +1789,7 @@ void fn_1_7A64(void)
 {
     int i;
     int j;
-    M666_OBJD84 *heiho;
+    M666_GUARD *heiho;
     HuVecF pos;
 
     for (i = 0; i < 3; i++) {
@@ -1848,7 +1848,7 @@ void fn_1_7DA8(void)
 void fn_1_7E9C(void)
 {
     int i;
-    M666_OBJD84 *heiho;
+    M666_GUARD *heiho;
 
     for (i = 0; i < 3; i++) {
         heiho = &lbl_1_bss_D84[i];
@@ -2018,8 +2018,8 @@ void fn_1_8964(s16 no, s16 bomNo)
 /* Put a used bomb back at the end of its queue. */
 void fn_1_8A14(s16 no, s16 bomNo)
 {
-    M666_GROUP *launcher = &lbl_1_bss_580[no];
-    M666_ENEMY *bom = &lbl_1_bss_604[no][bomNo];
+    M666_LAUNCHER *launcher = &lbl_1_bss_580[no];
+    M666_BOMB *bom = &lbl_1_bss_604[no][bomNo];
 
     launcher->unk02[launcher->unk12] = bomNo;
     lbl_1_bss_604[no][bomNo].unk16 = launcher->unk12;
@@ -2035,7 +2035,7 @@ void fn_1_8A14(s16 no, s16 bomNo)
 /* A walking bomb chases the player it saw nearest on frame 5. */
 void fn_1_8B88(int no, int bomNo)
 {
-    M666_ENEMY *bom = &lbl_1_bss_604[no][bomNo];
+    M666_BOMB *bom = &lbl_1_bss_604[no][bomNo];
     MGACTOR *actor = bom->actor;
     MGPLAYER *playerP;
     MGACTOR *playerActor;
@@ -2120,7 +2120,7 @@ void fn_1_8B88(int no, int bomNo)
 /* Explode a bomb. */
 void fn_1_901C(int no, int bomNo)
 {
-    M666_ENEMY *bom = &lbl_1_bss_604[no][bomNo];
+    M666_BOMB *bom = &lbl_1_bss_604[no][bomNo];
     HuVecF pos;
 
     Hu3DModelAttrSet(bom->unk0A, HU3D_ATTR_DISPOFF);
@@ -2148,7 +2148,7 @@ void fn_1_9260(void)
 {
     int i;
     int j;
-    M666_ENEMY *bom;
+    M666_BOMB *bom;
     HuVecF pos;
     float rotY;
 
@@ -2241,7 +2241,7 @@ void fn_1_9260(void)
 /* Fire the first bomb of a launcher. */
 void fn_1_9D3C(s16 no)
 {
-    M666_ENEMY *bom;
+    M666_BOMB *bom;
 
     if (lbl_1_bss_580[no].unk14 == 0) {
         lbl_1_bss_580[no].unk14 = 1;
@@ -2273,8 +2273,8 @@ void fn_1_9F3C(void)
 {
     int i;
     int j;
-    M666_GROUP *launcher;
-    M666_ENEMY *bom;
+    M666_LAUNCHER *launcher;
+    M666_BOMB *bom;
     HuVecF pos;
 
     for (i = 0; i < 6; i++) {
@@ -2391,8 +2391,8 @@ void fn_1_A798(void)
     int i;
     int j;
     int k;
-    M666_OBJ148 *killer;
-    M666_OBJ148SUB *smoke;
+    M666_KILLER *killer;
+    M666_KILLERSUB *smoke;
     HuVecF pos;
 
     for (i = 0; i < 9; i++) {
@@ -2632,7 +2632,7 @@ void fn_1_B854(void)
     int i;
     int j;
     int k;
-    M666_OBJE3C *ball;
+    M666_BALL *ball;
     HuVecF pos;
     HuVecF bomPos;
 

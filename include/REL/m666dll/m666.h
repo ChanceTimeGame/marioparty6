@@ -38,12 +38,12 @@ typedef struct M666Place_s {
     s16 side; /* 0x10 */
 } M666_PLACE;
 
-/* An enemy's start (lbl_1_data_2A0) */
-typedef struct M666EnemyDef_s {
+/* A bomb's start (lbl_1_data_2A0) */
+typedef struct M666BombDef_s {
     HuVecF pos; /* 0x00 */
     float rotY; /* 0x0C */
     s16 type; /* 0x10 */
-} M666_ENEMYDEF;
+} M666_BOMBDEF;
 
 /* One of the three field players (lbl_1_bss_8) */
 typedef struct M666Player_s {
@@ -85,43 +85,43 @@ typedef struct M666Boss_s {
     u8 unk1C[0x28]; /* 0x1C */
 } M666_BOSS;
 
-/* lbl_1_bss_DC */
-typedef struct M666ObjDC_s {
+/* A floor switch (lbl_1_bss_DC) */
+typedef struct M666Switch_s {
     s16 mdlId; /* 0x00 */
     s16 unk02; /* 0x02 */
     s16 unk04; /* 0x04 */
     s32 unk08; /* 0x08: sound effect, -1 when none */
-} M666_OBJDC;
+} M666_SWITCH;
 
-typedef struct M666Obj148Sub_s {
+typedef struct M666KillerSub_s {
     s16 unk00; /* 0x00 */
     s16 unk02; /* 0x02 */
     float unk04; /* 0x04 */
     float unk08; /* 0x08 */
-} M666_OBJ148SUB;
+} M666_KILLERSUB;
 
-/* lbl_1_bss_148 */
-typedef struct M666Obj148_s {
+/* A killer, three lanes of three (lbl_1_bss_148) */
+typedef struct M666Killer_s {
     MGACTOR *actor; /* 0x00 */
     s16 mdlId; /* 0x04 */
-    M666_OBJ148SUB unk08[8]; /* 0x08 */
+    M666_KILLERSUB unk08[8]; /* 0x08 */
     s16 unk68; /* 0x68 */
     s16 unk6A; /* 0x6A */
     s16 unk6C; /* 0x6C */
     float unk70; /* 0x70 */
     float unk74; /* 0x74 */
-} M666_OBJ148;
+} M666_KILLER;
 
-/* A group of eight enemies (lbl_1_bss_580) */
-typedef struct M666Group_s {
+/* A launcher of eight bombs (lbl_1_bss_580) */
+typedef struct M666Launcher_s {
     s16 mdlId; /* 0x00 */
     s16 unk02[8]; /* 0x02 */
     s16 unk12; /* 0x12 */
     s16 unk14; /* 0x14 */
-} M666_GROUP;
+} M666_LAUNCHER;
 
-/* An enemy (lbl_1_bss_604) */
-typedef struct M666Enemy_s {
+/* A bomb (lbl_1_bss_604) */
+typedef struct M666Bomb_s {
     MGACTOR *actor; /* 0x00 */
     MGACTOR *blastActor; /* 0x04 */
     s16 mdlId; /* 0x08 */
@@ -135,10 +135,10 @@ typedef struct M666Enemy_s {
     s16 unk1E; /* 0x1E */
     float unk20; /* 0x20 */
     float unk24; /* 0x24 */
-} M666_ENEMY;
+} M666_BOMB;
 
-/* lbl_1_bss_D84 */
-typedef struct M666ObjD84_s {
+/* A guard who runs to a switch (lbl_1_bss_D84) */
+typedef struct M666Guard_s {
     s16 mdlId; /* 0x00 */
     s16 motId[7]; /* 0x02 */
     s16 unk10; /* 0x10 */
@@ -149,7 +149,7 @@ typedef struct M666ObjD84_s {
     s16 unk1A; /* 0x1A */
     float unk1C; /* 0x1C */
     float unk20; /* 0x20 */
-} M666_OBJD84;
+} M666_GUARD;
 
 /* lbl_1_bss_DF0 */
 typedef struct M666Work_s {
@@ -161,8 +161,8 @@ typedef struct M666Work_s {
     s32 bgmNo; /* 0x20 */
 } M666_WORK;
 
-/* lbl_1_bss_E3C */
-typedef struct M666ObjE3C_s {
+/* A falling ball (lbl_1_bss_E3C) */
+typedef struct M666Ball_s {
     MGACTOR *actor; /* 0x00 */
     s16 mdlId; /* 0x04 */
     s16 unk06; /* 0x06 */
@@ -173,7 +173,7 @@ typedef struct M666ObjE3C_s {
     s16 unk10; /* 0x10 */
     float unk14; /* 0x14 */
     float unk18; /* 0x18 */
-} M666_OBJE3C;
+} M666_BALL;
 
 /* m666.c */
 extern s16 lbl_1_bss_0;
@@ -183,15 +183,15 @@ extern OMOBJMAN *lbl_1_bss_4;
 /* game.c */
 extern M666_PLAYER lbl_1_bss_8[3];
 extern M666_BOSS lbl_1_bss_98;
-extern M666_OBJDC lbl_1_bss_DC[9];
-extern M666_OBJ148 lbl_1_bss_148[3][3];
-extern M666_GROUP lbl_1_bss_580[6];
-extern M666_ENEMY lbl_1_bss_604[6][8];
-extern M666_OBJD84 lbl_1_bss_D84[3];
+extern M666_SWITCH lbl_1_bss_DC[9];
+extern M666_KILLER lbl_1_bss_148[3][3];
+extern M666_LAUNCHER lbl_1_bss_580[6];
+extern M666_BOMB lbl_1_bss_604[6][8];
+extern M666_GUARD lbl_1_bss_D84[3];
 extern M666_WORK lbl_1_bss_DF0;
 extern float lbl_1_bss_E14[9];
 extern s16 lbl_1_bss_E38;
-extern M666_OBJE3C lbl_1_bss_E3C[3];
+extern M666_BALL lbl_1_bss_E3C[3];
 extern s32 lbl_1_bss_E90;
 extern HuVecF lbl_1_bss_E94;
 extern s16 lbl_1_bss_EA0[9];
@@ -212,7 +212,7 @@ extern float lbl_1_data_1CC[3];
 extern M666_FILE lbl_1_data_1D8[7];
 extern HuVecF lbl_1_data_210[9];
 extern float lbl_1_data_27C[9];
-extern M666_ENEMYDEF lbl_1_data_2A0[48];
+extern M666_BOMBDEF lbl_1_data_2A0[48];
 extern M666_FILE lbl_1_data_660[4];
 extern M666_FILE lbl_1_data_680[6];
 extern unsigned int lbl_1_data_6B0[16];
