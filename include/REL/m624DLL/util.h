@@ -4,15 +4,10 @@
 
 #include "REL/m624DLL/game.h"
 
-/* metres to centimetres, the unit of the game's space */
+/* param.h's Meter, for a file that does not have param.h's two values */
 inline double MeterToUnit(double m)
 {
     return 100.0 * m;
-}
-
-inline int MeterToUnit(int m)
-{
-    return 100 * m;
 }
 
 template <class T>

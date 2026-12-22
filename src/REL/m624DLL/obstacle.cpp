@@ -9,7 +9,7 @@
 namespace m624 {
 
 /* the middle of the last floor */
-static Vec s_center = { MeterToUnit(7.01), MeterToUnit(1.3), MeterToUnit(0.87) };
+static Vec s_center = { Meter(7.01), Meter(1.3), Meter(0.87) };
 
 /* two places on a circle about the middle, one above the other */
 CObstacleMan::CObstacleMan() : m_num(0)
@@ -19,7 +19,7 @@ CObstacleMan::CObstacleMan() : m_num(0)
     for (int i = 0; i < 2; i++, angle += M_PI) {
         Vec pos;
         pos.x = radius * sin(angle);
-        pos.y = MeterToUnit(i * 4 + 10);
+        pos.y = Meter(i * 4 + 10);
         pos.z = radius * cos(angle);
         m_pos.push_back(VecAdd(&s_center, &pos, &pos));
     }

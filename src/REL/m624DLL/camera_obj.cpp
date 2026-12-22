@@ -106,7 +106,7 @@ void CCameraObj::updateQuake()
         ofs.x = CRandom::frandom(-1.0f, 1.0f);
         ofs.y = CRandom::frandom(-1.0f, 1.0f);
         float t = (float)getQuakeTimer() / s_quakeTime;
-        VecScale(&VecNormalize(&ofs), MeterToUnit(0.3 * t));
+        VecScale(&VecNormalize(&ofs), Meter(0.3 * t));
         CCamera camera = m_camera;
         camera.applyOffsetLocal(&ofs);
         camera.setPos(1);

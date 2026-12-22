@@ -13,7 +13,7 @@ namespace m624 {
 
 static const GXColor s_lightColor = { 255, 255, 255, 255 };
 
-static Vec s_startPos = { MeterToUnit(0.0), MeterToUnit(4.0), MeterToUnit(-7.2) };
+static Vec s_startPos = { Meter(0.0), Meter(4.0), Meter(-7.2) };
 static int s_shakeTime = SecToFrame(2);
 
 CAttacker::CAttacker()
@@ -23,7 +23,7 @@ CAttacker::CAttacker()
     m_model.setLayer(4);
     m_model.setShadow();
     m_model.setScale(1.1f);
-    static Vec s_lightPos = { 0.0f, MeterToUnit(1.0), MeterToUnit(-20.0) };
+    static Vec s_lightPos = { 0.0f, Meter(1.0), Meter(-20.0) };
     Vec dir = s_startPos;
     PSVECSubtract(&dir, &s_lightPos, &dir);
     m_light_id = Hu3DLLightCreateV(m_model.id(), &dir, &s_lightPos, (GXColor *)&s_lightColor);
