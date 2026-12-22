@@ -13,7 +13,7 @@
 #define DECA_SCORE_NUM 11
 
 
-int MgModeSubMode;
+s16 MgModeSubMode;
 s16 MgModeScore[GW_PLAYER_MAX];
 s16 MgGameNo;
 u8 MgModePlayNum;
