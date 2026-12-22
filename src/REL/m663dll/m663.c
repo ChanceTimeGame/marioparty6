@@ -17,7 +17,7 @@ M663_MOTION lbl_1_bss_688[2];
 M663_PLAYER lbl_1_bss_4F0[2];
 M663_GAME lbl_1_bss_424;
 M663_ACTOR lbl_1_bss_418;
-M663_UNK378 lbl_1_bss_378[5];
+M663_BIRD lbl_1_bss_378[5];
 M663_UNK350 lbl_1_bss_350[2];
 M663_UNK120 lbl_1_bss_120[14];
 M663_UNK0 lbl_1_bss_0[6];

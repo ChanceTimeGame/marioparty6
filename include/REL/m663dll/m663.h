@@ -17,6 +17,7 @@
 #include "game/seqman.h"
 #include "game/sprite.h"
 #include "game/flag.h"
+#include "game/gamemes.h"
 #include "string.h"
 #include "dolphin.h"
 
@@ -64,7 +65,7 @@ typedef struct M663Player_s {
     s16 unk5E; /* 0x5E */
     s16 unk60; /* 0x60 */
     s16 unk62; /* 0x62 */
-    s32 unk64; /* 0x64 */
+    char *unk64; /* 0x64 */
     s16 unk68; /* 0x68 */
     s16 unk6A; /* 0x6A */
     s16 unk6C; /* 0x6C */
@@ -73,23 +74,33 @@ typedef struct M663Player_s {
     s16 unk72; /* 0x72 */
     float unk74; /* 0x74 */
     float unk78; /* 0x78 */
-    u8 unk7C[4]; /* 0x7C */
+    u32 dustCnt; /* 0x7C */
     int comBtn; /* 0x80 */
     int comBtnDown; /* 0x84 */
     int comStkX; /* 0x88 */
     int comStkY; /* 0x8C */
-    s16 unk90; /* 0x90 */
-    u8 unk92[0xE]; /* 0x92 */
-    HuVecF unkA0; /* 0xA0 */
-    HuVecF unkAC; /* 0xAC */
-    float unkB8; /* 0xB8 */
-    s16 unkBC; /* 0xBC */
+    s16 comStat; /* 0x90 */
+    s16 comMode; /* 0x92 */
+    s16 unk94; /* 0x94 */
+    s16 comChaseMode; /* 0x96 */
+    s16 comRoamMode; /* 0x98 */
+    s16 comWait; /* 0x9A */
+    s16 comMoveMode; /* 0x9C */
+    s16 unk9E; /* 0x9E */
+    HuVecF comPos; /* 0xA0 */
+    float comSpeed; /* 0xAC */
+    float comRadius; /* 0xB0 */
+    s16 comReadyF; /* 0xB4 */
+    s16 comDelay; /* 0xB6 */
+    float comRange; /* 0xB8 */
+    s16 comSlowRate; /* 0xBC */
     s16 unkBE; /* 0xBE */
-    s16 unkC0; /* 0xC0 */
-    s16 unkC2; /* 0xC2 */
-    s16 unkC4; /* 0xC4 */
-    s16 unkC6; /* 0xC6 */
-    u8 unkC8[4]; /* 0xC8 */
+    s16 comDelayMax; /* 0xC0 */
+    s16 comRoamRate; /* 0xC2 */
+    s16 comReadyMin; /* 0xC4 */
+    s16 comReadyRange; /* 0xC6 */
+    s16 comReadyTimer; /* 0xC8 */
+    s16 unkCA; /* 0xCA */
 } M663_PLAYER; /* size 0xCC */
 
 /* Each player's motions (lbl_1_bss_688). */
@@ -270,7 +281,7 @@ typedef struct M663Actor_s {
 } M663_ACTOR; /* size 0x0C */
 
 /* lbl_1_bss_378 */
-typedef struct M663Unk378_s {
+typedef struct M663Bird_s {
     s16 unk00; /* 0x00 */
     s16 unk02; /* 0x02 */
     s16 unk04; /* 0x04 */
@@ -282,7 +293,7 @@ typedef struct M663Unk378_s {
     float unk18; /* 0x18 */
     s16 unk1C; /* 0x1C */
     s16 unk1E; /* 0x1E */
-} M663_UNK378; /* size 0x20 */
+} M663_BIRD; /* size 0x20 */
 
 /* lbl_1_bss_350 */
 typedef struct M663Unk350_s {
@@ -381,6 +392,51 @@ void fn_1_6654(s16 no);
 void fn_1_671C(s16 no);
 void fn_1_67E4(void);
 
+/* game.c (0x6804-) */
+s32 fn_1_6804(void);
+s16 fn_1_6A20(void);
+void fn_1_69E8(void);
+void fn_1_6CB8(void);
+void fn_1_7EFC(void);
+void fn_1_8528(s16 mode);
+void fn_1_8B04(M663_PLAYER *player);
+void fn_1_900C(void);
+void fn_1_91D8(void);
+int fn_1_94E0(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b);
+void fn_1_959C(MGACTOR *actor, int param);
+s16 fn_1_95D0(M663_PLAYER *player);
+void fn_1_987C(void);
+
+/* stage.c (0x9EC8-) */
+s32 fn_1_9EC8(void);
+/* fn_1_A464 (s16) is called unprototyped by m663.c: not declared here */
+s32 fn_1_A4A8(void);
+void fn_1_A4E8(void);
+void fn_1_A85C(void);
+void fn_1_ABF0(void);
+void fn_1_AEAC(void);
+s32 fn_1_B590(void);
+
+/* end.c (0xBCC8-) */
+s32 fn_1_BCC8(void);
+/* fn_1_BD14 (s16) is called unprototyped by m663.c: not declared here */
+s32 fn_1_BD58(void);
+s32 fn_1_BFC0(void);
+s32 fn_1_BFE8(void);
+s32 fn_1_C05C(void);
+
+/* com.c (0xC4F8-) */
+void fn_1_C4F8(void);
+void fn_1_C744(void);
+s16 fn_1_C820(M663_PLAYER *player, s16 stopF);
+s16 fn_1_C974(M663_PLAYER *player);
+s16 fn_1_CEB4(M663_PLAYER *player);
+void fn_1_D2AC(M663_PLAYER *player);
+
+/* score.c (0xD83C-) */
+void fn_1_D83C(void);
+void fn_1_DC48(void);
+
 extern M663_CAMERAWORK lbl_1_bss_1428;
 extern M663_LIGHT lbl_1_bss_13EC;
 extern M663_SHADOW lbl_1_bss_139C;
@@ -391,7 +447,7 @@ extern M663_MOTION lbl_1_bss_688[2];
 extern M663_PLAYER lbl_1_bss_4F0[2];
 extern M663_GAME lbl_1_bss_424;
 extern M663_ACTOR lbl_1_bss_418;
-extern M663_UNK378 lbl_1_bss_378[5];
+extern M663_BIRD lbl_1_bss_378[5];
 extern M663_UNK350 lbl_1_bss_350[2];
 extern M663_UNK120 lbl_1_bss_120[14];
 extern M663_UNK0 lbl_1_bss_0[6];
