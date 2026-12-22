@@ -514,7 +514,7 @@ float fn_1_48F8(float start, float end);
 float fn_1_49AC(HuVecF *a, HuVecF *b);
 float fn_1_4A48(HuVecF *a, HuVecF *b);
 void fn_1_4BB4(HuVecF *a, HuVecF *b, float t, HuVecF *out);
-s32 fn_1_4C0C(HuVecF *start, HuVecF *end, HuVecF *vel, float gravity, float height);
+s32 fn_1_4C0C(HuVecF *start, HuVecF *end, float gravity, float height, HuVecF *vel);
 
 /* player.c */
 void fn_1_4F2C(OMOBJMAN *objman);

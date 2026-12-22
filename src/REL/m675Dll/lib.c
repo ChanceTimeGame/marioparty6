@@ -4,6 +4,11 @@
 
 #define M_PI 3.141592653589793
 
+extern int __float_nan[];
+extern int __float_huge[];
+#define INFINITY (*(float *)__float_huge)
+#define NAN (*(float *)__float_nan)
+
 double cos(double x);
 double sin(double x);
 double tan(double x);
@@ -23,6 +28,25 @@ extern inline float sqrtf(float x)
         return y;
     }
     return x;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern inline double sqrt(double x)
+{
+    if (x > 0.0) {
+        double guess = __frsqrte(x);
+        guess = .5 * guess * (3.0 - guess * guess * x);
+        guess = .5 * guess * (3.0 - guess * guess * x);
+        guess = .5 * guess * (3.0 - guess * guess * x);
+        guess = .5 * guess * (3.0 - guess * guess * x);
+        return x * guess;
+    } else if (x == 0) {
+        return 0;
+    } else if (x) {
+        return NAN;
+    }
+    return INFINITY;
 }
 #pragma cplusplus reset
 
@@ -344,8 +368,6 @@ void fn_1_19F4(OMOBJ *obj, s32 bit, u32 no)
 {
     M675_CAMWORK *work;
     M675_CAMERA *cam;
-    float xz;
-    float len;
     HuVecF dir;
 
     work = obj->data;
@@ -354,12 +376,10 @@ void fn_1_19F4(OMOBJ *obj, s32 bit, u32 no)
     dir.x = cam->pos.x - cam->target.x;
     dir.y = cam->pos.y - cam->target.y;
     dir.z = cam->pos.z - cam->target.z;
-    xz = dir.x * dir.x + dir.z * dir.z;
-    CRotM[no].x = 180.0 * (atan2(-dir.y, sqrtf(xz)) / M_PI);
+    CRotM[no].x = 180.0 * (atan2(-dir.y, sqrtf(dir.x * dir.x + dir.z * dir.z)) / M_PI);
     CRotM[no].y = 180.0 * (atan2(dir.x, dir.z) / M_PI);
     CRotM[no].z = 0.0f;
-    len = dir.z * dir.z + (dir.x * dir.x + dir.y * dir.y);
-    CZoomM[no] = sqrtf(len);
+    CZoomM[no] = sqrtf(dir.z * dir.z + (dir.x * dir.x + dir.y * dir.y));
     cam->view.center = CenterM[no];
     cam->view.rot = CRotM[no];
     cam->view.zoom = CZoomM[no];
@@ -1058,7 +1078,7 @@ void fn_1_4BB4(HuVecF *a, HuVecF *b, float t, HuVecF *out)
 
 /* Aims a throw from start to end that rises height above the higher end: vel gets the first
    velocity, the result is the number of frames (0 when there is no throw). */
-s32 fn_1_4C0C(HuVecF *start, HuVecF *end, HuVecF *vel, float gravity, float height)
+s32 fn_1_4C0C(HuVecF *start, HuVecF *end, float gravity, float height, HuVecF *vel)
 {
     float dist;
     float dy;
