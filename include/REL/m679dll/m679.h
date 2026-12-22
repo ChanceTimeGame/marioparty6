@@ -259,7 +259,7 @@ void fn_1_1434(void);
 void fn_1_17E0(OMOBJ *obj);
 s32 fn_1_1AE0(void);
 s32 fn_1_1AE8(u8 *map, s16 x, s16 z, s16 w, s16 h, s32 dir);
-void fn_1_1BF0(u8 *map, s32 dir, s16 x, s16 z, s16 stageNo);
+s32 fn_1_1BF0(u8 *map, s32 dir, s16 x, s16 z, s16 stageNo);
 void fn_1_2D7C(void);
 void fn_1_3B38(void);
 void fn_1_3B78(void);

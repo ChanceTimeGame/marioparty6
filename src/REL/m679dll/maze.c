@@ -272,5 +272,370 @@ void fn_1_B38(void)
     OMOBJ *obj = omAddObjEx(fn_1_A0(), 400, 0, 0, 0, fn_1_B78);
 }
 
+void fn_1_B78(OMOBJ *obj)
+{
+    lbl_1_bss_686C.mdlId = Hu3DModelCreateData(DATANUM(DATA_m679, 0x35));
+    lbl_1_bss_686C.motId[0] = Hu3DJointMotionData(lbl_1_bss_686C.mdlId, DATANUM(DATA_m679, 0x36));
+    lbl_1_bss_686C.motId[1] = Hu3DJointMotionData(lbl_1_bss_686C.mdlId, DATANUM(DATA_m679, 0x37));
+    lbl_1_bss_686C.mdlId2 = Hu3DModelCreateData(DATANUM(DATA_m679, 0x38));
+    lbl_1_bss_686C.mdlId3 = Hu3DModelCreateData(DATANUM(DATA_m679, 0x3A));
+    lbl_1_bss_686C.motId2 = Hu3DJointMotionData(lbl_1_bss_686C.mdlId2, DATANUM(DATA_m679, 0x39));
+    Hu3DModelAttrSet(lbl_1_bss_686C.mdlId, HU3D_MOTATTR_LOOP);
+    Hu3DModelAttrSet(lbl_1_bss_686C.mdlId2, HU3D_MOTATTR_LOOP);
+    Hu3DModelAttrSet(lbl_1_bss_686C.mdlId3, HU3D_MOTATTR_LOOP);
+    Hu3DMotionSet(lbl_1_bss_686C.mdlId, lbl_1_bss_686C.motId[0]);
+    Hu3DMotionSet(lbl_1_bss_686C.mdlId2, lbl_1_bss_686C.motId2);
+    lbl_1_bss_686C.winId = HUWIN_NONE;
+    lbl_1_bss_686C.seIdx = 0;
+    {
+        HuVecF pos = { 0.0f, 1000.0f, 0.0f };
+        HuVecF up = { 0.0f, 0.0f, -1.0f };
+        HuVecF target = { 0.0f, 0.0f, 0.0f };
+        Hu3DShadowCreate(30.0f, 20.0f, 6000.0f);
+        Hu3DShadowTPLvlSet(0.5f);
+        Hu3DShadowPosSet(&pos, &up, &target);
+        Hu3DModelShadowSet(lbl_1_bss_686C.mdlId);
+        Hu3DModelShadowMapSet(lbl_1_bss_686C.mdlId2);
+    }
+    obj->objFunc = fn_1_E1C;
+}
+
+/* the opening: the host explains the rules */
+void fn_1_E1C(OMOBJ *obj)
+{
+    if (lbl_1_bss_686C.winId == HUWIN_NONE) {
+        lbl_1_bss_686C.winId = HuWinExCreateFrame(HUWIN_POS_CENTER, 340.0f, 480, 90, -1, 1);
+        HuWinExOpen(lbl_1_bss_686C.winId);
+        HuWinDisablePlayerSet(lbl_1_bss_686C.winId, ~(1 << lbl_1_bss_7E6C.padNo) & HUWIN_PLAYER_ALL);
+        OSReport("pad no : %d, %x\n", lbl_1_bss_7E6C.padNo, ~(1 << lbl_1_bss_7E6C.padNo) & HUWIN_PLAYER_ALL);
+        HuWinInsertMesSet(lbl_1_bss_686C.winId, lbl_1_data_D4[lbl_1_bss_7E6C.charNo], 0);
+        HuWinMesSet(lbl_1_bss_686C.winId, MESSNUM(MESS_MG_MESS_679, 0));
+        HuWinMesSpeedSet(lbl_1_bss_686C.winId, 1);
+        Hu3DMotionShiftSet(lbl_1_bss_686C.mdlId, lbl_1_bss_686C.motId[1], 0.0f, 20.0f, HU3D_MOTATTR_LOOP);
+        lbl_1_data_CC = HuAudSStreamPlay(0x47);
+        lbl_1_bss_686C.seNo = HuAudFXPlay(0x8FE);
+        lbl_1_bss_686C.winStat = HuWinStatGet(lbl_1_bss_686C.winId);
+        lbl_1_bss_686C.wipeF = FALSE;
+    }
+    if (lbl_1_bss_686C.winStat != HuWinStatGet(lbl_1_bss_686C.winId)) {
+        switch (lbl_1_bss_686C.winStat) {
+            case 2: {
+                int seId[4] = { 0x8FF, 0x900, 0x901, 0x902 };
+                if (lbl_1_bss_686C.seIdx < 3) {
+                    lbl_1_bss_686C.seNo = HuAudFXPlay(seId[lbl_1_bss_686C.seIdx]);
+                    lbl_1_bss_686C.seIdx++;
+                }
+                OSReport("%d\n", lbl_1_bss_686C.seIdx);
+            } break;
+        }
+        lbl_1_bss_686C.winStat = HuWinStatGet(lbl_1_bss_686C.winId);
+    }
+    if (!lbl_1_bss_686C.wipeF && HuWinStatGet(lbl_1_bss_686C.winId) == 0) {
+        WipeCreate(WIPE_MODE_OUT, 0, 60);
+        lbl_1_bss_686C.wipeF = TRUE;
+        HuWinDispOff(lbl_1_bss_686C.winId);
+        HuAudSStreamFadeOut(lbl_1_data_CC, 1000);
+    }
+    if (lbl_1_bss_686C.wipeF == TRUE && !WipeCheck()) {
+        Hu3DModelAttrSet(lbl_1_bss_686C.mdlId, HU3D_ATTR_DISPOFF);
+        Hu3DModelAttrSet(lbl_1_bss_686C.mdlId2, HU3D_ATTR_DISPOFF);
+        Hu3DModelAttrSet(lbl_1_bss_686C.mdlId3, HU3D_ATTR_DISPOFF);
+        WipeCreate(WIPE_MODE_IN, 5, 60);
+        lbl_1_data_D0 = 0;
+        lbl_1_data_C8 = 0;
+        GameMesPauseEnable(TRUE);
+        obj->objFunc = fn_1_11FC;
+    }
+}
+
+void fn_1_11FC(OMOBJ *obj)
+{
+    if (lbl_1_data_C8 == 1) {
+        obj->objFunc = fn_1_1220;
+    }
+}
+
+/* the result: the host hands out the prize */
+void fn_1_1220(OMOBJ *obj)
+{
+    lbl_1_bss_686C.step = 0;
+    lbl_1_data_D0 = 1;
+    GameMesPauseEnable(FALSE);
+    Hu3DModelPosSet(lbl_1_bss_686C.mdlId, 0.0f, 0.0f, 0.0f);
+    Hu3DModelAttrReset(lbl_1_bss_686C.mdlId, HU3D_ATTR_DISPOFF);
+    Hu3DModelAttrReset(lbl_1_bss_686C.mdlId2, HU3D_ATTR_DISPOFF);
+    Hu3DModelAttrReset(lbl_1_bss_686C.mdlId3, HU3D_ATTR_DISPOFF);
+    HuWinMesSet(lbl_1_bss_686C.winId, MESSNUM(MESS_MG_MESS_679, 1));
+    HuWinInsertMesSet(lbl_1_bss_686C.winId, lbl_1_data_D4[lbl_1_bss_7E6C.charNo], 0);
+    {
+        HuVecF pos = { 0.0f, 1000.0f, 0.0f };
+        HuVecF up = { 0.0f, 0.0f, -1.0f };
+        HuVecF target = { 0.0f, 0.0f, 0.0f };
+        Hu3DShadowCreate(30.0f, 20.0f, 5000.0f);
+        Hu3DShadowTPLvlSet(0.5f);
+        Hu3DShadowPosSet(&pos, &up, &target);
+        Hu3DModelShadowSet(lbl_1_bss_686C.mdlId);
+        Hu3DModelShadowMapSet(lbl_1_bss_686C.mdlId2);
+    }
+    WipeCreate(WIPE_MODE_IN, 5, 60);
+    lbl_1_data_CC = HuAudSStreamPlay(0x47);
+    lbl_1_bss_686C.startF = FALSE;
+    obj->objFunc = fn_1_17E0;
+}
+
+/* the result message and its voices */
+void fn_1_1434(void)
+{
+    s32 num;
+    for (num = 0; num < 10; num++) {
+        lbl_1_bss_686C.seId[num] = -1;
+    }
+    num = 0;
+    switch (lbl_1_bss_7E6C.result) {
+        case 0:
+            HuWinMesSet(lbl_1_bss_686C.winId, MESSNUM(MESS_MG_MESS_679, 2));
+            lbl_1_bss_686C.seId[num] = 0x909;
+            num++;
+            break;
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+            HuWinMesSet(lbl_1_bss_686C.winId, MESSNUM(MESS_MG_MESS_679, 3));
+            lbl_1_bss_686C.seId[num] = 0x90B;
+            num++;
+            sprintf(lbl_1_bss_9E, "%d", lbl_1_bss_7E6C.stageNo + 1);
+            HuWinInsertMesSet(lbl_1_bss_686C.winId, MESSNUM_PTR(lbl_1_bss_9E), 0);
+            break;
+        case 5:
+            HuWinMesSet(lbl_1_bss_686C.winId, MESSNUM(MESS_MG_MESS_679, 4));
+            lbl_1_bss_686C.seId[num] = 0x908;
+            num++;
+            break;
+        case 6:
+        case 7:
+        case 8:
+        case 9: {
+            u32 mess[5] = {
+                0,
+                MESSNUM(MESS_MG_MESS_679, 0x18),
+                MESSNUM(MESS_MG_MESS_679, 0x19),
+                MESSNUM(MESS_MG_MESS_679, 0x1A),
+                MESSNUM(MESS_MG_MESS_679, 0x1B),
+            };
+            HuWinMesSet(lbl_1_bss_686C.winId, MESSNUM(MESS_MG_MESS_679, 5));
+            HuWinInsertMesSet(lbl_1_bss_686C.winId, mess[lbl_1_bss_7E6C.unk4A], 0);
+            lbl_1_bss_686C.seId[num] = 0x908;
+            num++;
+            lbl_1_bss_686C.seId[num] = 0x90C;
+            num++;
+        } break;
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+        case 14:
+        case 15: {
+            s32 time = 18000 - lbl_1_bss_6160.time;
+            HuWinMesSet(lbl_1_bss_686C.winId, MESSNUM(MESS_MG_MESS_679, 6));
+            sprintf(lbl_1_bss_9E, "%02d", time / 3600);
+            HuWinInsertMesSet(lbl_1_bss_686C.winId, MESSNUM_PTR(lbl_1_bss_9E), 0);
+            sprintf(lbl_1_bss_5E, "%02d", (time % 3600) / 60);
+            HuWinInsertMesSet(lbl_1_bss_686C.winId, MESSNUM_PTR(lbl_1_bss_5E), 1);
+            lbl_1_bss_686C.seId[num] = 0x908;
+            num++;
+            lbl_1_bss_686C.seId[num] = 0x90D;
+            num++;
+        } break;
+    }
+    lbl_1_bss_686C.seId[num] = 0x903;
+    num++;
+    lbl_1_bss_686C.seId[num] = 0x905;
+    num++;
+    lbl_1_bss_686C.seId[num] = 0x906;
+    num++;
+}
+
+void fn_1_17E0(OMOBJ *obj)
+{
+    if (WipeCheckIn() == TRUE) {
+        return;
+    }
+    if (lbl_1_bss_686C.step == 0) {
+        HuWinDispOn(lbl_1_bss_686C.winId);
+        if (!lbl_1_bss_686C.startF) {
+            lbl_1_bss_686C.seIdx = 0;
+            lbl_1_bss_686C.winStat = HuWinStatGet(lbl_1_bss_686C.winId);
+            lbl_1_bss_686C.seNo = HuAudFXPlay(0x903);
+            lbl_1_bss_686C.startF = TRUE;
+        }
+    }
+    if (lbl_1_bss_686C.winStat != HuWinStatGet(lbl_1_bss_686C.winId)) {
+        switch (lbl_1_bss_686C.winStat) {
+            case 2:
+                if (lbl_1_bss_686C.seId[lbl_1_bss_686C.seIdx] != -1) {
+                    lbl_1_bss_686C.seNo = HuAudFXPlay(lbl_1_bss_686C.seId[lbl_1_bss_686C.seIdx]);
+                }
+                lbl_1_bss_686C.seIdx++;
+                OSReport("%d\n", lbl_1_bss_686C.seIdx);
+                break;
+        }
+        lbl_1_bss_686C.winStat = HuWinStatGet(lbl_1_bss_686C.winId);
+    }
+    if (HuWinStatGet(lbl_1_bss_686C.winId) == 0) {
+        switch (lbl_1_bss_686C.step) {
+            case 0:
+                fn_1_1434();
+                lbl_1_bss_686C.step = 1;
+                break;
+            case 1:
+                HuWinMesSet(lbl_1_bss_686C.winId, MESSNUM(MESS_MG_MESS_679, 7));
+                HuWinInsertMesSet(lbl_1_bss_686C.winId, lbl_1_data_D4[lbl_1_bss_7E6C.charNo], 0);
+                sprintf(lbl_1_bss_9E, "%d", lbl_1_bss_7E6C.result + 1);
+                HuWinInsertMesSet(lbl_1_bss_686C.winId, MESSNUM_PTR(lbl_1_bss_9E), 1);
+                HuWinInsertMesSet(lbl_1_bss_686C.winId, lbl_1_data_10C[lbl_1_bss_7E6C.result], 2);
+                lbl_1_bss_686C.step = 2;
+                break;
+            case 2:
+                HuAudSStreamFadeOut(lbl_1_data_CC, 1000);
+                HuWinDispOff(lbl_1_bss_686C.winId);
+                MgSeqModeSet(MGSEQ_MODE_FADEOUT);
+                break;
+        }
+    }
+}
+
+s32 fn_1_1AE0(void)
+{
+    return 0;
+}
+
+/* 0: outside the map, 1: dug, 2: rock */
+s32 fn_1_1AE8(u8 *map, s16 x, s16 z, s16 w, s16 h, s32 dir)
+{
+    s32 pitch = M679_MAP_PITCH;
+    if (x < 0 || z < 0) {
+        return 0;
+    }
+    if (x >= w || z >= h) {
+        return 0;
+    }
+    if (map[z * pitch + x] == 0) {
+        if (rand8() % 100 < 2) {
+            dir == 1;
+        }
+        return 1;
+    }
+    else {
+        return 2;
+    }
+}
+
+/* digs the maze from (x, z) */
+s32 fn_1_1BF0(u8 *map, s32 dir, s16 x, s16 z, s16 stageNo)
+{
+    s32 pitch = M679_MAP_PITCH;
+    u32 wall = 0;
+    M679_POINT pos;
+    pos.x = x;
+    pos.z = z;
+    fn_1_7B8();
+    fn_1_7FC(&pos);
+    fn_1_998();
+    while (lbl_1_bss_60E8 >= 0) {
+        s32 ret;
+        *(map + z * pitch + x) = 0;
+        if (rand8() % 100 < 50) {
+            if (rand8() % 2 != 0) {
+                dir = (dir << 1) & 0xF;
+                if (dir == 0) {
+                    dir = 1;
+                }
+            }
+            else {
+                dir = (dir >> 1) & 0xF;
+                if (dir == 0) {
+                    dir = 8;
+                }
+            }
+        }
+        wall = 0;
+        ret = fn_1_1AE8(map, x, z - 2, fn_1_2A0(stageNo) * 2, fn_1_2A0(stageNo) * 2, 0);
+        if (ret == 2) {
+            wall |= 1;
+        }
+        ret = fn_1_1AE8(map, x + 2, z, fn_1_2A0(stageNo) * 2, fn_1_2A0(stageNo) * 2, 0);
+        if (ret == 2) {
+            wall |= 2;
+        }
+        ret = fn_1_1AE8(map, x, z + 2, fn_1_2A0(stageNo) * 2, fn_1_2A0(stageNo) * 2, 0);
+        if (ret == 2) {
+            wall |= 4;
+        }
+        ret = fn_1_1AE8(map, x - 2, z, fn_1_2A0(stageNo) * 2, fn_1_2A0(stageNo) * 2, 0);
+        if (ret == 2) {
+            wall |= 8;
+        }
+        if (wall == 0) {
+            fn_1_860(&pos);
+            x = pos.x;
+            z = pos.z;
+            continue;
+        }
+        while (wall != 0) {
+            s32 dirBit[4] = { 1, 2, 4, 8 };
+            s32 no = rand8() % 4;
+            if ((wall & dirBit[no]) == 0) {
+                no = (no + 1) % 4;
+                continue;
+            }
+            switch (dirBit[no]) {
+                case 1:
+                    *(map + (z - 1) * pitch + x) = 0;
+                    *(map + (z - 2) * pitch + x) = 0;
+                    z -= 2;
+                    pos.x = x;
+                    pos.z = z;
+                    fn_1_7FC(&pos);
+                    break;
+                case 2:
+                    *(map + z * pitch + x + 1) = 0;
+                    *(map + z * pitch + x + 2) = 0;
+                    x += 2;
+                    pos.x = x;
+                    pos.z = z;
+                    fn_1_7FC(&pos);
+                    break;
+                case 4:
+                    *(map + (z + 1) * pitch + x) = 0;
+                    *(map + (z + 2) * pitch + x) = 0;
+                    z += 2;
+                    pos.x = x;
+                    pos.z = z;
+                    fn_1_7FC(&pos);
+                    break;
+                case 8:
+                    *(map + z * pitch + x - 1) = 0;
+                    *(map + z * pitch + x - 2) = 0;
+                    x -= 2;
+                    pos.x = x;
+                    pos.z = z;
+                    fn_1_7FC(&pos);
+                    break;
+            }
+            break;
+        }
+        if (fn_1_1AE8(map, x, z - 2, fn_1_2A0(stageNo) * 2, fn_1_2A0(stageNo) * 2, 0) != 2
+            && fn_1_1AE8(map, x + 2, z, fn_1_2A0(stageNo) * 2, fn_1_2A0(stageNo) * 2, 0) != 2
+            && fn_1_1AE8(map, x, z + 2, fn_1_2A0(stageNo) * 2, fn_1_2A0(stageNo) * 2, 0) != 2
+            && fn_1_1AE8(map, x - 2, z, fn_1_2A0(stageNo) * 2, fn_1_2A0(stageNo) * 2, 0) != 2) {
+            M679_POINT end;
+            end.x = x;
+            end.z = z;
+            fn_1_9DC(&end);
+        }
+    }
+}
+
 /* @@PART2@@ */
 /* @@END@@ */
