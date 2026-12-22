@@ -49,7 +49,7 @@ public:
 class CDebugCamera : public CCamera {
 public:
     CDebugCamera();
-    void update(CCamera *camera, int camBit);
+    void update(int pad, int camBit);
     void setCamera(CCamera *camera);
 
     u8 m_flag80 : 1; /* 0x24 */

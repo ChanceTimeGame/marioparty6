@@ -27,6 +27,7 @@ public:
     void enable();
     void deactivate();
     void activate();
+    void setW(float weight) { w = weight; }
     float getW() const { return w; }
 
     float x;            /* 0x00 */

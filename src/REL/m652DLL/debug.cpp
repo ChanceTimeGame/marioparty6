@@ -42,7 +42,7 @@ CDebugCamera::CDebugCamera()
     resetLookAt();
 }
 
-void CDebugCamera::update(CCamera *camera, int camBit)
+void CDebugCamera::update(int pad, int camBit)
 {
 }
 
