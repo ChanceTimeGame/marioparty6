@@ -1,16 +1,16 @@
 #include "REL/m603DLL/minigame.h"
 #include "REL/m603DLL/ufo.h"
 #include "REL/m603DLL/angle.h"
+#include "REL/m603DLL/camera_obj.h"
 #include "REL/m603DLL/random.h"
 #include "REL/m603DLL/score.h"
-#include "REL/m603DLL/view.h"
 
 namespace m603 {
 
 static Vec s_ringOut[33];
 static Vec s_ringIn[33];
 static Vec s_circle[33];
-static bool s_dispHitF;
+static bool s_finishF;
 TLinkList<CUfo> CUfo::list;
 
 static const unsigned int s_mapNum[CUfo::NUMBEROF_UFO] = { 0x3E0011, 0x3E0012, 0x3E0013 };
@@ -25,12 +25,13 @@ CUfoMan::CUfoMan() : m_model(0x3E0010U)
         }
     }
     for (int i = 0; i < 33; i++) {
+        float rad;
         float angle = 360.0f * ((i & 31) / 32.0f) - 180.0f;
         angle += 90.0f;
         if (angle > 180.0f) {
             angle -= 360.0f;
         }
-        float rad = DEG_TO_RAD(angle);
+        rad = DEG_TO_RAD(angle);
         s_ringIn[i].x = 2.0 * (70.0 * cos(rad));
         s_ringIn[i].y = 2.0 * (70.0 * sin(rad));
         s_ringIn[i].z = 0.0f;
@@ -41,7 +42,7 @@ CUfoMan::CUfoMan() : m_model(0x3E0010U)
         s_circle[i].y = 0.0f;
         s_circle[i].z = 50.0 * sin(rad);
     }
-    s_dispHitF = false;
+    s_finishF = false;
 }
 
 CUfoMan::~CUfoMan()
@@ -73,9 +74,9 @@ void CUfoMan::on_new_mode(int mode)
     }
 }
 
-void CUfo::DispHitAll()
+void CUfo::SetFinish()
 {
-    s_dispHitF = true;
+    s_finishF = true;
 }
 
 static const int s_camBit[4] = { 1, 2, 4, 8 };
@@ -213,14 +214,14 @@ bool CUfo::CheckPos(const Vec *pos, int player)
         p.x = pos->x + 150.0 * cos(rad);
         p.y = pos->y + 150.0 * sin(rad);
         p.z = pos->z;
-        if (CheckView(&p, player, true)) {
+        if (CCameraObj::IsVisible(&p, player, true)) {
             return true;
         }
     }
     return false;
 }
 
-int CUfo::CheckHit(int player, bool hitF, int num)
+int CUfo::GetHitNum(int player, bool hitF, int num)
 {
     CUfo *ufo = list.begin();
     CLinkNode *end = list.end();
@@ -230,7 +231,7 @@ int CUfo::CheckHit(int player, bool hitF, int num)
             if (CheckPos(&ufo->m_pos, player)) {
                 if (hitF) {
                     ufo->m_hitF = true;
-                    ufo->m_hitTime = -(num + 1) * 12.0f;
+                    ufo->m_hitTime = -(num + 1) * SecToFrameF(0.2f);
                 }
                 points += 3;
                 num++;
@@ -250,6 +251,7 @@ void CUfo::Update(CUfo *ufo)
 void CUfo::updateModel()
 {
     HU3D_MODELID id = m_mapModel.id();
+    Vec rot;
     Vec pos;
     Hu3DModelObjPosGet(id, s_objName[m_no], (HuVecF *)&pos);
     m_pos.x = pos.x;
@@ -263,7 +265,6 @@ void CUfo::updateModel()
         }
     }
     float angle = m_rotY;
-    Vec rot;
     SetVec(&rot, 0.0f, angle, 0.0f);
     Vec ofs;
     SetVec(&ofs, 0.0f, 0.0f, 0.0f);
@@ -362,7 +363,7 @@ void CUfo::DrawHook(HU3D_MODEL *modelP, Mtx *mtx)
 
 void CUfo::draw(Mtx *mtx)
 {
-    if (s_dispHitF && m_hitF) {
+    if (s_finishF && m_hitF) {
         drawHit(mtx);
     }
 }
@@ -383,7 +384,7 @@ void CUfo::drawHit(Mtx *mtx)
         m_hitTime = MAX_HITTIME;
     }
     int alpha = 255.0f * (m_hitTime / 12.0f);
-    float scale = (383 - alpha) / 128.0;
+    float scale = (float)(383 - alpha) / 128.0;
     Mtx inv;
     Mtx m;
     MTXInverse(*mtx, inv);

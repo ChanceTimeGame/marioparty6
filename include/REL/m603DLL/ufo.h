@@ -30,7 +30,7 @@ public:
     typedef void (CUfo::*ProcFunc)();
     enum { NUMBEROF_UFO = 3, MAX_HITTIME = 12 };
 
-    static void DispHitAll();
+    static void SetFinish();
     CUfo(CModel &model, unsigned int dataNum, int no, int player);
     ~CUfo();
     static void Close();
@@ -41,7 +41,7 @@ public:
     static void StopSeAll();
     void stopSe();
     static bool CheckPos(const Vec *pos, int player);
-    static int CheckHit(int player, bool hitF, int num); /* the points in view; num targets are hit already */
+    static int GetHitNum(int player, bool hitF, int num); /* the points in view; num targets are hit already */
     static void Update(CUfo *ufo);
     void updateModel();
     void stop(int player);

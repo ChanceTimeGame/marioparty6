@@ -1,5 +1,5 @@
-/* score.h -- score.cpp: m603::CScore, the four players' score boxes, and m603::CFace, the four characters' faces that
- * mark the parts of the screen until the game starts. The names are guesses. */
+/* score.h -- score.cpp: m603::CScore, the four players' score boxes, and m603::CNamePlate, the players' pictures. The
+ * names are guesses. */
 #ifndef M603DLL_SCORE_H
 #define M603DLL_SCORE_H
 
@@ -41,15 +41,15 @@ public:
 };
 
 /* Size 0x4C */
-class CFace : public CGameObject, public CSingleton<CFace> {
+class CNamePlate : public CGameObject, public CSingleton<CNamePlate> {
 public:
     struct Entry {
         HUSPR_GROUPID grpId; /* 0x0 */
         HuVec2f pos;         /* 0x4 */
     };
 
-    CFace(const int *charNo);
-    virtual ~CFace();
+    CNamePlate(int *charNo);
+    virtual ~CNamePlate();
     virtual void on_update();
     void updateWait();
     void updateFade();

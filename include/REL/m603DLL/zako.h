@@ -40,10 +40,10 @@ public:
     static bool CheckReady(CZako *zako); /* the four players' copies are free */
     static void StartRandom();
     static void StopAll(int player);
-    static void DispHitAll();
-    static void IntroAll();
+    static void FinishAll();
+    static void StartAll();
     static bool CheckPos(const Vec *pos, int player);
-    static int CheckHit(int player, bool hitF); /* the points in view */
+    static int GetHitNum(int player, bool hitF); /* the points in view */
     static void Update(CZako *zako);
     void updateModel();
     void setMotion(int no, bool once);
@@ -68,8 +68,8 @@ public:
     CModel m_model;           /* 0x18 */
     CModel m_mapModel;        /* 0x1A its object mapmodel-dmy_* moves the target */
     bool m_activeF;           /* 0x1C */
-    bool m_introF;            /* 0x1D */
-    int m_introWait;          /* 0x20 */
+    bool m_startF;            /* 0x1D */
+    int m_startWait;          /* 0x20 */
     int m_no;                 /* 0x24 */
     Vec m_pos;                /* 0x28 */
     int m_frame;              /* 0x34 */
@@ -87,7 +87,7 @@ public:
     HU3D_MODELID m_hookModel; /* 0x58 draws the shadow and the ring */
     int m_flash;              /* 0x5C not set before drawHit() counts it */
     bool m_scoreF;            /* 0x60 its points have been added */
-    bool m_dispHitF;          /* 0x61 */
+    bool m_finishF;          /* 0x61 */
 };
 
 } // namespace m603

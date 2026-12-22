@@ -1,10 +1,10 @@
 #include "REL/m603DLL/minigame.h"
 #include "REL/m603DLL/zako.h"
 #include "REL/m603DLL/angle.h"
+#include "REL/m603DLL/camera_obj.h"
 #include "REL/m603DLL/random.h"
 #include "REL/m603DLL/rider.h"
 #include "REL/m603DLL/score.h"
-#include "REL/m603DLL/view.h"
 
 namespace m603 {
 
@@ -23,8 +23,8 @@ static char *s_objName[CZako::NUMBEROF_ZAKO] = {
 };
 
 CZako::CZako(CModel &model, unsigned int dataNum, int no, int player)
-    : m_model(model), m_mapModel(dataNum), m_activeF(false), m_introF(false), m_no(no), m_player(player), m_moveF(false),
-      m_stopF(false), m_outF(false), m_hitF(false), m_riderF(false), m_scoreF(false), m_dispHitF(false)
+    : m_model(model), m_mapModel(dataNum), m_activeF(false), m_startF(false), m_no(no), m_player(player), m_moveF(false),
+      m_stopF(false), m_outF(false), m_hitF(false), m_riderF(false), m_scoreF(false), m_finishF(false)
 {
     insertBack(&list);
     m_motion = -1;
@@ -41,7 +41,7 @@ CZako::CZako(CModel &model, unsigned int dataNum, int no, int player)
     Hu3DModelAttrSet(mapId, HU3D_MOTATTR_PAUSE);
     Hu3DModelAttrReset(mapId, HU3D_MOTATTR_LOOP);
     Hu3DMotionSpeedSet(mapId, 0.05f);
-    Hu3DMotionTimeSet(mapId, Hu3DMotionMaxTimeGet(mapId) * 0.5f);
+    Hu3DMotionTimeSet(mapId, Hu3DMotionMaxTimeGet(mapId) / 2.0f);
     m_frame = 0;
     m_pos.x = m_pos.y = m_pos.z = 0.0f;
     m_hookModel = Hu3DHookFuncCreate((HU3D_MODEL_HOOK)DrawHook);
@@ -55,12 +55,13 @@ CZako::CZako(CModel &model, unsigned int dataNum, int no, int player)
     if (!s_initF) {
         s_initF = true;
         for (int i = 0; i < 33; i++) {
+            float rad;
             float angle = 360.0f * ((i & 31) / 32.0f) - 180.0f;
             angle += 90.0f;
             if (angle > 180.0f) {
                 angle -= 360.0f;
             }
-            float rad = DEG_TO_RAD(angle);
+            rad = DEG_TO_RAD(angle);
             s_ringIn[i].x = 70.0 * cos(rad);
             s_ringIn[i].y = 70.0 * sin(rad);
             s_ringIn[i].z = 0.0f;
@@ -156,23 +157,23 @@ void CZako::StopAll(int player)
     }
 }
 
-void CZako::DispHitAll()
+void CZako::FinishAll()
 {
     CZako *zako = list.begin();
     CLinkNode *end = list.end();
     while (zako != end) {
-        zako->m_dispHitF = true;
+        zako->m_finishF = true;
         zako = zako->next();
     }
 }
 
-void CZako::IntroAll()
+void CZako::StartAll()
 {
     CZako *zako = list.begin();
     CLinkNode *end = list.end();
     while (zako != end) {
-        zako->m_introF = true;
-        zako->m_introWait = zako->m_no * 4;
+        zako->m_startF = true;
+        zako->m_startWait = zako->m_no * 4;
         zako = zako->next();
     }
 }
@@ -180,13 +181,13 @@ void CZako::IntroAll()
 bool CZako::CheckPos(const Vec *pos, int player)
 {
     Vec p = *pos;
-    if (CheckView(&p, player, true)) {
+    if (CCameraObj::IsVisible(&p, player, true)) {
         return true;
     }
     return false;
 }
 
-int CZako::CheckHit(int player, bool hitF)
+int CZako::GetHitNum(int player, bool hitF)
 {
     CZako *zako = list.begin();
     CLinkNode *end = list.end();
@@ -197,7 +198,7 @@ int CZako::CheckHit(int player, bool hitF)
             if (CheckPos(&zako->m_pos, player)) {
                 if (hitF) {
                     zako->m_hitF = true;
-                    zako->m_hitTime = -(num + 1) * 12.0f;
+                    zako->m_hitTime = -(num + 1) * SecToFrameF(0.2f);
                 }
                 if (zako->m_riderF) {
                     points += 3;
@@ -221,6 +222,7 @@ void CZako::Update(CZako *zako)
 void CZako::updateModel()
 {
     HU3D_MODELID id = m_mapModel.id();
+    Vec rot;
     Vec pos;
     Hu3DModelObjPosGet(id, s_objName[m_no], (HuVecF *)&pos);
     m_mapModel.shadowOnObj(s_objName[m_no]);
@@ -229,7 +231,6 @@ void CZako::updateModel()
     m_pos.y = pos.y;
     m_pos.z = pos.z;
     m_pos.y += 50.0f;
-    Vec rot;
     SetVec(&rot, 0.0f, -angle, 0.0f);
     Vec ofs;
     SetVec(&ofs, 0.0f, 0.0f, 0.0f);
@@ -270,7 +271,7 @@ void CZako::stop(int player)
 
 void CZako::procIntro()
 {
-    if (m_introF && --m_introWait < 0) {
+    if (m_startF && --m_startWait < 0) {
         HU3D_MODELID mapId = m_mapModel.id();
         Hu3DModelAttrReset(mapId, HU3D_MOTATTR_PAUSE);
         Hu3DModelAttrReset(mapId, HU3D_MOTATTR_LOOP);
@@ -400,7 +401,7 @@ void CZako::DrawHook(HU3D_MODEL *modelP, Mtx *mtx)
 
 void CZako::draw(Mtx *mtx)
 {
-    if (m_dispHitF && m_hitF) {
+    if (m_finishF && m_hitF) {
         drawHit(mtx);
     }
     if (m_no != 11) {
@@ -428,7 +429,7 @@ void CZako::drawHit(Mtx *mtx)
         m_hitTime = MAX_HITTIME;
     }
     int alpha = 255.0f * (m_hitTime / 12.0f);
-    float scale = (383 - alpha) / 128.0;
+    float scale = (float)(383 - alpha) / 128.0;
     Mtx inv;
     Mtx m;
     MTXInverse(*mtx, inv);
