@@ -22,6 +22,10 @@ public:
     virtual void thread_exec(int param);
 
 private:
+    bool isGameEnd();
+    bool isResultReady();
+    int countDead();
+
     std::auto_ptr<CTimer> m_timer;       /* 0x358 */
     std::auto_ptr<CManagers> m_managers; /* 0x35C */
 };

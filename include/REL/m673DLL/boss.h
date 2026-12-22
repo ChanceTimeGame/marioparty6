@@ -24,8 +24,8 @@ public:
     CBoss(unsigned int dataNum, const Vec &pos, float rotY);
     virtual ~CBoss();
     virtual void on_update();
-    void changeMotion(int dataNum, bool loopF);
-    void setIntro();
+    void changeMotion(unsigned int dataNum, bool loopF);
+    void procEnd();
     void procIntro();
     void procPlay();
     void actTurnWalk();
@@ -74,13 +74,13 @@ public:
     Vec m_carrierPos;                 /* 0x0B8 */
     int m_goalNo;                     /* 0x0C4 */
     std::vector<Vec> m_goalList;      /* 0x0C8 */
-    int m_motNo;                      /* 0x0D4 data number */
+    unsigned int m_motNo;             /* 0x0D4 data number */
     std::auto_ptr<CFlame> m_flame;    /* 0x0D8 */
     std::auto_ptr<CLight> m_light;    /* 0x0DC */
     CEventHM m_event;                 /* 0x0E0 */
     CEventHM m_sceneEvent;            /* 0x0E8 */
     ProcFunc m_proc;                  /* 0x0F0 */
-    int m_nextMotNo;                  /* 0x0FC the motion of m_nextAct */
+    unsigned int m_nextMotNo;         /* 0x0FC the motion of m_nextAct */
     ProcFunc m_act;                   /* 0x100 */
     ProcFunc m_nextAct;               /* 0x10C after the turn */
     int m_flameCount;                 /* 0x118 */
