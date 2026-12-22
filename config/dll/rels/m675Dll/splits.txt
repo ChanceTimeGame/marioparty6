@@ -5,3 +5,13 @@ Sections:
 	.rodata     type:rodata align:32
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/m675Dll/m675.c:
+	.text       start:0x00000000 end:0x00010444
+	.rodata     start:0x00000000 end:0x000005B0
+	.data       start:0x00000000 end:0x00000890
+	.bss        start:0x00000000 end:0x0000054C
+
+REL/runtime.c:
+	.text       start:0x00010444 end:0x00010E88
+	.rodata     start:0x000005B0 end:0x000005C8
