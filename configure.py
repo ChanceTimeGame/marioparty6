@@ -1295,7 +1295,8 @@ config.libs = [
     Rel(
         "m679dll",
         objects={
-            Object(NonMatching, "REL/m679dll/m679.c"),
+            Object(Matching, "REL/m679dll/m679.c"),
+            Object(Matching, "REL/m679dll/maze.c"),
         },
     ),
     Rel(
