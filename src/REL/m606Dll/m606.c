@@ -600,6 +600,274 @@ void fn_1_354C(MGPLAYER *player)
     }
 }
 
+/* Player: pushed out of the enemies, computer control, and the blink after a hit */
+void fn_1_35B8(OMOBJ *obj)
+{
+    HuVecF playerPos[4];
+    s32 radius[8];
+    M606_WORK *works[4];
+    HuVecF pos;
+    float unkD0;
+    s32 unkCC;
+    s32 unkC8;
+    s32 no;
+    float dx;
+    float dz;
+    s32 hit;
+    float moveX;
+    float moveZ;
+    float absAngle;
+    float tmp;
+    float turnX;
+    float turnZ;
+    float pushX;
+    float pushZ;
+    float enemyX;
+    float enemyZ;
+    float level;
+    M606_WORK *work;
+    float x;
+    float angle;
+    float z;
+    MGPLAYER *player;
+    s32 stkX;
+    s32 stkY;
+    s32 i;
+
+    work = obj->data;
+    player = lbl_1_bss_A0EC[work->no];
+    unkD0 = 0.0f;
+    stkX = 0;
+    stkY = 0;
+    unkCC = 0;
+    unkC8 = 0;
+    no = work->no;
+    lbl_1_bss_A0E8 = MgSeqModeGet();
+    lbl_1_bss_0 = MgSeqFrameNoGet();
+    for (i = 0; i < 4; i++) {
+        works[i] = lbl_1_bss_A100[i]->data;
+        MgActorPosGet(lbl_1_bss_A0EC[i]->actor, &playerPos[i]);
+    }
+    if (lbl_1_data_34 != -1 && ((lbl_1_data_34 != 4 && lbl_1_bss_2C) || (lbl_1_data_34 == 4 && lbl_1_bss_A0E8 >= 8))) {
+        if (lbl_1_bss_20) {
+            Hu3DLLightColorSet(obj->mdlId[0], work->lightId, lbl_1_data_D0.r, lbl_1_data_D0.g, lbl_1_data_D0.b, 0xFF);
+        } else {
+            Hu3DLLightColorSet(obj->mdlId[0], work->lightId, lbl_1_data_C8.r, lbl_1_data_C8.g, lbl_1_data_C8.b, 0xFF);
+        }
+        Hu3DModelAttrReset(obj->mdlId[0], HU3D_ATTR_DISPOFF);
+        return;
+    }
+    MgActorPosGet(player->actor, &pos);
+    if (work->no <= 0 || work->unk24 != 3) {
+        HU3D_MODEL *modelP = &Hu3DData[obj->mdlId[0]];
+
+        obj->trans.x = pos.x;
+        obj->trans.y = pos.y;
+        obj->trans.z = pos.z;
+        obj->rot.y = player->actor->rotY;
+        obj->scale.x = modelP->scale.x;
+        obj->scale.y = modelP->scale.y;
+        obj->scale.z = modelP->scale.z;
+    }
+    for (i = 0; i < 19; i++) {
+        M606_ENEMY *enemyP = &lbl_1_bss_A168[work->no][i];
+
+        if (enemyP->x - 100.0f < pos.x && pos.x < 100.0f + enemyP->x && enemyP->z - 100.0f < pos.z && pos.z < 100.0f + enemyP->z) {
+            float dist;
+
+            dx = pos.x - enemyP->x;
+            dz = pos.z - enemyP->z;
+            dist = dx * dx + dz * dz;
+            if (0.0f == dist) {
+                dist = 0.0001f;
+                dz = 0.0001f;
+            }
+            if (dist < 5625.0f) {
+                dist = sqrtf(dist);
+                pos.x = enemyP->x + 75.0f * (dx / dist);
+                pos.z = enemyP->z + 75.0f * (dz / dist);
+            }
+        }
+    }
+    MgActorPosSetRaw(player->actor, &pos);
+    if (lbl_1_bss_14 && work->unk6C) {
+        MgPlayerPadSet(player, 0, 0, HuPadBtnDown[player->padNo], HuPadBtn[player->padNo]);
+    } else if (lbl_1_bss_A0E8 != 5) {
+        MgPlayerPadSet(player, 0, 0, HuPadBtnDown[player->padNo], HuPadBtn[player->padNo]);
+    } else {
+        if (work->padNo != -1) {
+            stkX = HuPadStkX[player->padNo];
+            stkY = HuPadStkY[player->padNo];
+        } else {
+            s32 hitWait[4] = { 140, 132, 105, 98 };
+            s32 lead[4] = { 35, 31, 28, 10 };
+            s32 sight[4] = { 0, 0, 1, 2 };
+            s32 dif;
+            s32 dir;
+            s32 ofs;
+            s32 sign;
+
+            dif = (work->dif < 2 && lbl_1_bss_14 && lbl_1_bss_30 == 0) ? 2 : work->dif;
+            hit = 0;
+            x = pos.x;
+            z = pos.z;
+            {
+                s32 radiusTbl[8] = { 1175, 975, 777, 1175, 777, 975, 1175, 975 };
+
+                angle = 180.0 * (atan2(-pos.x, -pos.z) / M_PI);
+                dir = (s32)((360.0f + (22.5f + angle) - ((work->pattern == 7) ? 0 : lead[(work->pattern == 3 && work->dif == 0) ? work->dif + 1 : work->dif])) / 45.0f) % 8;
+                if (angle >= 22.5f && angle <= 57.5f) {
+                    dir = 1;
+                }
+                if (work->hitTime == 1) {
+                    work->comOfs = 80.0f * (rand8() / 255.0f) - 40.0f;
+                }
+                if (work->hitTime > hitWait[dif]) {
+                    absAngle = fabs(angle + (s32)((angle < 0.0f) ? 1.0f + -1.0f * (angle / 45.0f) : -1.0f * (angle / 45.0f)) * 45);
+                    ofs = (absAngle >= 22.49 && absAngle <= 22.51 && work->comSame > 75) ? 1 : 0;
+                    moveX = 5.599999904632568 * ((work->comOfs + radiusTbl[dir]) * sin(M_PI * (180.0f + (22.5f + (s32)((360.0f + (22.5f + angle)) / 45.0f + ofs) % 8 * 45)) / 180.0) - x);
+                    moveZ = 5.599999904632568 * ((work->comOfs + radiusTbl[dir]) * cos(M_PI * (180.0f + (22.5f + (s32)((360.0f + (22.5f + angle)) / 45.0f + ofs) % 8 * 45)) / 180.0) - z);
+                    fn_1_134(&moveX, &moveZ, 56.0f);
+                    x += moveX;
+                    z += moveZ;
+                    if (work->comSame > 240) {
+                        turnX = x - pos.x;
+                        turnZ = z - pos.z;
+                        if (lbl_1_data_3C % 120 > 60) {
+                            tmp = turnX;
+                            turnX = -turnZ;
+                            turnZ = turnX;
+                        } else {
+                            tmp = turnX;
+                            turnX = turnZ;
+                            turnZ = -turnX;
+                        }
+                        x = pos.x + 2.0f * turnX;
+                        z = pos.z + 2.0f * turnZ;
+                    }
+                    stkX = 5.6f * (x - pos.x) / 4.0f;
+                    stkY = -(s32)(5.6f * (z - pos.z) / 4.0f);
+                    fn_1_2DC(&stkX, &stkY, 56.0f);
+                    if (angle > -76.0f && angle < -20.0f && stkX == 0 && stkY == 0) {
+                        pushX = 30.0 * -cos(M_PI * angle / 180.0);
+                        pushZ = 30.0 * sin(M_PI * angle / 180.0);
+                        x += pushX;
+                        moveX += pushX;
+                        z += pushZ;
+                        moveZ += pushZ;
+                    }
+                    for (i = 0; i < 19; i++) {
+                        M606_ENEMY *enemyP = &lbl_1_bss_A168[work->no][i];
+
+                        if (sight[dif] == 0 || (sight[dif] == 1 && i % 2)) {
+                            if (work->comEnemy != i) {
+                                continue;
+                            }
+                        }
+                        if (enemyP->type && enemyP->x - 200.0f < x && x < 200.0f + enemyP->x && enemyP->z - 200.0f < z && z < 200.0f + enemyP->z) {
+                            s32 rad;
+                            float dist;
+
+                            enemyX = x - enemyP->x + 2.0f * ((enemyP->type == 2) ? enemyP->dirX * enemyP->speed : enemyP->velX);
+                            enemyZ = z - enemyP->z + 2.0f * ((enemyP->type == 2) ? enemyP->dirZ * enemyP->speed : enemyP->velZ);
+                            rad = (enemyP->unk54 && (enemyP->state == 1 || enemyP->state == 2)) ? 135 : 100;
+                            dist = enemyX * enemyX + enemyZ * enemyZ;
+                            if (0.0f == dist) {
+                                dist = 1.0f;
+                                enemyZ = 1.0f;
+                            }
+                            if (dist < rad * rad) {
+                                dist = sqrtf(dist);
+                                x = enemyP->x + rad * (enemyX / dist);
+                                z = enemyP->z + rad * (enemyZ / dist);
+                                if (work->pattern == 3 && work->comEnemy == 2 && i == 2 && pos.x <= x) {
+                                    x = pos.x - 56.0f;
+                                    z = pos.z;
+                                }
+                                hit = 1;
+                                work->comTime = 0;
+                            }
+                        }
+                    }
+                }
+                work->comTime++;
+                stkX = 5.6f * (x - pos.x) / 4.0f;
+                stkY = -(s32)(5.6f * (z - pos.z) / 4.0f);
+                fn_1_2DC(&stkX, &stkY, 56.0f);
+                if (angle > -76.0f && angle < -20.0f) {
+                    if (work->comTurn > 0) {
+                        work->comTurn--;
+                        if (work->comTurn > 2) {
+                            stkX = work->stkX;
+                            stkY = work->stkY;
+                        }
+                        if (work->comTurn == 0) {
+                            work->comEnemy = -1;
+                        }
+                    } else if ((stkX > 5 || stkX < -5 || stkY > 5 || stkY < -5) && (work->oldStkX > 5 || work->oldStkX < -5 || work->oldStkY > 5 || work->oldStkY < -5)
+                        && fabs(stkX - work->oldStkX) < 3.0 && fabs(stkY - work->oldStkY) < 3.0 && (stkX * work->stkX < 0 || stkY * work->stkY < 0)
+                        && stkX * work->stkX <= 0 && stkY * work->stkY <= 0) {
+                        stkX = -stkX + rand8() % 4 * (rand8() % 2 * 2 - 1);
+                        stkY = -stkY + rand8() % 4 * (rand8() % 2 * 2 - 1);
+                        work->comTurn = rand8() % 5 + 17;
+                    }
+                }
+                work->comSame = (stkX == work->stkX && stkY == work->stkY) ? work->comSame + 1 : 0;
+                work->oldStkX = work->stkX;
+                work->oldStkY = work->stkY;
+                work->stkX = stkX;
+                work->stkY = stkY;
+            }
+        }
+        MgPlayerPadSet(player, stkX, stkY, HuPadBtnDown[player->padNo], HuPadBtn[player->padNo]);
+    }
+    if (work->hitTime >= 0 && work->hitTime < 90) {
+        char *hook;
+        HuVecF hookPos;
+
+        level = (work->hitTime <= 7) ? 1.0f - work->hitTime / 7.0f : 0.0f;
+        Hu3DModelAttrReset(lbl_1_bss_A0FC->mdlId[work->no + 44], HU3D_ATTR_DISPOFF);
+        Hu3DModelScaleSet(lbl_1_bss_A0FC->mdlId[work->no + 44], 2.5f, 2.5f, 2.5f);
+        Hu3DModelPosSet(lbl_1_bss_A0FC->mdlId[work->no + 44], pos.x, 15.0f + pos.y, pos.z);
+        if (lbl_1_bss_20) {
+            Hu3DLLightColorSet(obj->mdlId[0], work->lightId, lbl_1_data_D0.r * level, lbl_1_data_D0.g * level, lbl_1_data_D0.b * level, 0xFF);
+        } else {
+            Hu3DLLightColorSet(obj->mdlId[0], work->lightId, lbl_1_data_C8.r * level, lbl_1_data_C8.g * level, lbl_1_data_C8.b * level, 0xFF);
+        }
+        hook = CharModelItemHookGet(work->charNo, 8, 4);
+        if (hook) {
+            Hu3DModelObjPosGet(obj->mdlId[0], hook, &hookPos);
+            Hu3DModelPosSet(lbl_1_bss_A0FC->mdlId[work->no + 44], hookPos.x, hookPos.y, hookPos.z);
+        }
+    } else {
+        Hu3DModelAttrSet(lbl_1_bss_A0FC->mdlId[work->no + 44], HU3D_ATTR_DISPOFF);
+        if (lbl_1_bss_20) {
+            Hu3DLLightColorSet(obj->mdlId[0], work->lightId, lbl_1_data_D0.r, lbl_1_data_D0.g, lbl_1_data_D0.b, 0xFF);
+        } else {
+            Hu3DLLightColorSet(obj->mdlId[0], work->lightId, lbl_1_data_C8.r, lbl_1_data_C8.g, lbl_1_data_C8.b, 0xFF);
+        }
+    }
+    if (work->hitTime == 0) {
+        Hu3DMotionTimeSet(lbl_1_bss_A0FC->mdlId[work->no + 44], 0.0f);
+        MgPlayerModeSet(player, 11);
+    }
+    if (work->hitTime == 1) {
+        CharMotionShiftSet(player->charNo, player->omObj->mtnId[10], 6.0f, 0.0f, 0);
+    }
+    if (work->hitTime < 90) {
+        MgPlayerPadSet(player, 0, 0, HuPadBtnDown[player->padNo], HuPadBtn[player->padNo]);
+    }
+    if (work->hitTime == 90) {
+        CharMotionShiftSet(player->charNo, player->omObj->mtnId[0], 0.0f, 0.0f, 0x40000001);
+    }
+    if (work->hitTime >= 90 && work->hitTime <= 150 && work->hitTime % 2 == 0) {
+        Hu3DModelAttrSet(obj->mdlId[0], HU3D_ATTR_DISPOFF);
+    } else {
+        Hu3DModelAttrReset(obj->mdlId[0], HU3D_ATTR_DISPOFF);
+    }
+    work->hitTime += (work->hitTime < 0x8000);
+}
+
 float fn_1_58F8(float t, float accel, float flat, float decel)
 {
     float total = decel / 2.0f + (accel / 2.0f + flat);
