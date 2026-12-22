@@ -1394,6 +1394,24 @@ config.libs = [
         },
     ),
     Rel(
+        "optionDll",
+        objects={
+            Object(NonMatching, "REL/optionDll/option.c"),
+        },
+    ),
+    Rel(
+        "endingdll",
+        objects={
+            Object(NonMatching, "REL/endingdll/ending.c"),
+        },
+    ),
+    Rel(
+        "mgmbingodll",
+        objects={
+            Object(NonMatching, "REL/mgmbingodll/mgmbingo.c"),
+        },
+    ),
+    Rel(
         "mdbankdll",
         objects={
             Object(NonMatching, "REL/mdbankdll/mdbank.c"),

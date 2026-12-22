@@ -5,3 +5,13 @@ Sections:
 	.rodata     type:rodata align:32
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/mgmbingodll/mgmbingo.c:
+	.text       start:0x00000000 end:0x00012CA0
+	.rodata     start:0x00000000 end:0x00000308
+	.data       start:0x00000000 end:0x00000ADC
+	.bss        start:0x00000000 end:0x00000B04
+
+REL/runtime.c:
+	.text       start:0x00012CA0 end:0x000136E4
+	.rodata     start:0x00000308 end:0x00000320
