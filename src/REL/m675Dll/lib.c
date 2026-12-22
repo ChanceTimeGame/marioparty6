@@ -55,6 +55,11 @@ extern inline double fabs(double x)
     return __fabs(x);
 }
 
+static inline float tanf(float x)
+{
+    return (float)tan((double)x);
+}
+
 static inline float fmodf(float x, float m)
 {
     return (float)fmod((double)x, (double)m);
@@ -390,14 +395,12 @@ void fn_1_1DD8(u32 bits, HuVecF *dir, HuVecF *target, float fov, float dist)
     static const HuVecF upTbl[2] = { { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 1.0f } };
     const HuVecF *up = upTbl;
     float angle;
-    float tanV;
     float camDist;
     HuVecF pos;
     HuVecF dirN;
 
     angle = (M_PI * (fov / 2.0f)) / 180.0;
-    tanV = tan(angle);
-    camDist = dist / tanV;
+    camDist = dist / tanf(angle);
     PSVECNormalize(dir, &dirN);
     PSVECScale(&dirN, &pos, camDist);
     PSVECSubtract(target, &pos, &pos);

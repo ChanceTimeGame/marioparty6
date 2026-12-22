@@ -290,12 +290,6 @@ typedef struct M675ObjDef_s {
     OMOBJ_FUNC func; /* 0x28 */
 } M675_OBJDEF;
 
-/* One frame of the ship's path (fn_1_81A8) (size 0x18) */
-typedef struct M675PathPos_s {
-    HuVecF pos; /* 0x00 */
-    HuVecF rot; /* 0x0C */
-} M675_PATHPOS;
-
 /* A thrown object (fn_1_D3DC, fn_1_D550) (size 0xB8) */
 typedef struct M675Ball_s {
     s32 type; /* 0x00 */
@@ -325,7 +319,7 @@ typedef struct M675Work_s {
     u8 unk1EC[0x98]; /* 0x1EC */
     union {
         void *data;
-        M675_PATHPOS *path;
+        HuVecF *path; /* two per frame: position, rotation (fn_1_81A8) */
         M675_BALL *ball;
     }; /* 0x284 */
     s32 seNo; /* 0x288 */
@@ -336,6 +330,12 @@ typedef struct M675Work_s {
     s32 unk29C; /* 0x29C */
     u8 unk2A0[0x20]; /* 0x2A0 */
 } M675_WORK;
+
+/* The object group's work (fn_1_7554) (size 0x8) */
+typedef struct M675ObjMan_s {
+    s32 unk0; /* 0x00 */
+    s32 unk4; /* 0x04 */
+} M675_OBJMAN;
 
 /* m675.c */
 extern s32 lbl_1_bss_0;
