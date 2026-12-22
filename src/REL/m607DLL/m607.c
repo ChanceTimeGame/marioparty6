@@ -32,16 +32,6 @@ extern inline float sqrtf(float x)
 }
 #pragma cplusplus reset
 
-static inline float sinf(float x)
-{
-    return (float)sin((double)x);
-}
-
-static inline float cosf(float x)
-{
-    return (float)cos((double)x);
-}
-
 static inline float atan2f(float y, float x)
 {
     return (float)atan2((double)y, (double)x);
@@ -57,92 +47,6 @@ static inline s16 M607TimeGet(void)
 {
     return GwMgTime;
 }
-
-/* .bss comes out in reverse definition order */
-M607_PLAYER *lbl_1_bss_4C[M607_PLAYER_MAX];
-M607_NPC *lbl_1_bss_24[M607_NPC_MAX];
-M607_BOSS *lbl_1_bss_20;
-s32 lbl_1_bss_10[M607_PLAYER_MAX]; /* result: 1 won, -1 lost, 0 nobody scored */
-s32 lbl_1_bss_C; /* 1 once the opening camera has stopped */
-s32 lbl_1_bss_8; /* what the result scene waits for: 6 when all is done */
-
-/* The boss's motion speeds */
-const float lbl_1_rodata_84[4] = { 1.0f, 2.2f, 1.0f, 1.0f };
-
-const HuVecF lbl_1_rodata_94 = { -898.0f, 167.0f, -656.0f };
-
-/* Day and night */
-unsigned int lbl_1_data_28[2][4] = {
-    { DATANUM(DATA_m607, 0x05), DATANUM(DATA_m607, 0x06), DATANUM(DATA_m607, 0x09), DATANUM(DATA_m607, 0x0A) },
-    { DATANUM(DATA_m607, 0x07), DATANUM(DATA_m607, 0x08), DATANUM(DATA_m607, 0x09), DATANUM(DATA_m607, 0x0A) },
-};
-
-unsigned int lbl_1_data_48[M607_PLAYER_MOT_MAX] = {
-    DATANUM(DATA_mariomot, 0x00),
-    DATANUM(DATA_mariomot, 0x01),
-    DATANUM(DATA_mariomot, 0x02),
-    DATANUM(DATA_mariomot, 0x20),
-    DATANUM(DATA_mario, 0x2C),
-    DATANUM(DATA_mario, 0x2B),
-    DATANUM(DATA_mariomot, 0x06),
-    DATANUM(DATA_mariomot, 0x07),
-    0,
-};
-
-/* The boss's motions */
-unsigned int lbl_1_data_6C[4] = {
-    DATANUM(DATA_m607, 0x01),
-    DATANUM(DATA_m607, 0x02),
-    DATANUM(DATA_m607, 0x03),
-    DATANUM(DATA_m607, 0x04),
-};
-
-unsigned int lbl_1_data_7C[5] = {
-    DATANUM(DATA_m607, 0x0F),
-    DATANUM(DATA_m607, 0x10),
-    DATANUM(DATA_m607, 0x11),
-    DATANUM(DATA_m607, 0x12),
-    DATANUM(DATA_m607, 0x13),
-};
-
-unsigned int lbl_1_data_90[5] = {
-    DATANUM(DATA_m607, 0x14),
-    DATANUM(DATA_m607, 0x15),
-    DATANUM(DATA_m607, 0x16),
-    DATANUM(DATA_m607, 0x17),
-    DATANUM(DATA_m607, 0x18),
-};
-
-/* Start positions */
-HuVecF lbl_1_data_A4[M607_PLAYER_MAX] = {
-    { -300.0f, 0.0f, -300.0f },
-    { 300.0f, 0.0f, -300.0f },
-    { -300.0f, 0.0f, 300.0f },
-    { 300.0f, 0.0f, 300.0f },
-};
-
-/* Score box positions */
-HuVecF lbl_1_data_D4[M607_PLAYER_MAX] = {
-    { 55.0f, 59.0f, 0.0f },
-    { 175.0f, 59.0f, 0.0f },
-    { 401.0f, 59.0f, 0.0f },
-    { 521.0f, 59.0f, 0.0f },
-};
-
-HuVecF lbl_1_data_104 = { 0.0f, 0.0f, -300.0f };
-
-/* Result positions */
-HuVecF lbl_1_data_110[M607_PLAYER_MAX] = {
-    { -300.0f, 0.0f, 0.0f },
-    { -100.0f, 0.0f, 0.0f },
-    { 100.0f, 0.0f, 0.0f },
-    { 300.0f, 0.0f, 0.0f },
-};
-
-/* Computer players, by difficulty: view angle, turning rate, speed */
-float lbl_1_data_140[4] = { 10.0f, 30.0f, 60.0f, 90.0f };
-float lbl_1_data_150[4] = { 0.04f, 0.06f, 0.09f, 0.12f };
-float lbl_1_data_160[4] = { 8.0f, 9.0f, 10.0f, 10.0f };
 
 /* @@PART1@@ */
 float fn_1_364(float x)
@@ -246,6 +150,92 @@ float fn_1_884(HuVecF *point, HuVecF *start, HuVecF *end)
     return fn_1_540(&diff);
 }
 
+/* .bss comes out in reverse definition order */
+M607_PLAYER *lbl_1_bss_4C[M607_PLAYER_MAX];
+M607_NPC *lbl_1_bss_24[M607_NPC_MAX];
+M607_BOSS *lbl_1_bss_20;
+s32 lbl_1_bss_10[M607_PLAYER_MAX]; /* result: 1 won, -1 lost, 0 nobody scored */
+s32 lbl_1_bss_C; /* 1 once the opening camera has stopped */
+s32 lbl_1_bss_8; /* what the result scene waits for: 6 when all is done */
+
+/* The boss's motion speeds */
+const float lbl_1_rodata_84[4] = { 1.0f, 2.2f, 1.0f, 1.0f };
+
+const HuVecF lbl_1_rodata_94 = { -898.0f, 167.0f, -656.0f };
+
+/* Day and night */
+unsigned int lbl_1_data_28[2][4] = {
+    { DATANUM(DATA_m607, 0x05), DATANUM(DATA_m607, 0x06), DATANUM(DATA_m607, 0x09), DATANUM(DATA_m607, 0x0A) },
+    { DATANUM(DATA_m607, 0x07), DATANUM(DATA_m607, 0x08), DATANUM(DATA_m607, 0x09), DATANUM(DATA_m607, 0x0A) },
+};
+
+unsigned int lbl_1_data_48[M607_PLAYER_MOT_MAX] = {
+    DATANUM(DATA_mariomot, 0x00),
+    DATANUM(DATA_mariomot, 0x01),
+    DATANUM(DATA_mariomot, 0x02),
+    DATANUM(DATA_mariomot, 0x20),
+    DATANUM(DATA_mario, 0x2C),
+    DATANUM(DATA_mario, 0x2B),
+    DATANUM(DATA_mariomot, 0x06),
+    DATANUM(DATA_mariomot, 0x07),
+    0,
+};
+
+/* The boss's motions */
+unsigned int lbl_1_data_6C[4] = {
+    DATANUM(DATA_m607, 0x01),
+    DATANUM(DATA_m607, 0x02),
+    DATANUM(DATA_m607, 0x03),
+    DATANUM(DATA_m607, 0x04),
+};
+
+unsigned int lbl_1_data_7C[5] = {
+    DATANUM(DATA_m607, 0x0F),
+    DATANUM(DATA_m607, 0x10),
+    DATANUM(DATA_m607, 0x11),
+    DATANUM(DATA_m607, 0x12),
+    DATANUM(DATA_m607, 0x13),
+};
+
+unsigned int lbl_1_data_90[5] = {
+    DATANUM(DATA_m607, 0x14),
+    DATANUM(DATA_m607, 0x15),
+    DATANUM(DATA_m607, 0x16),
+    DATANUM(DATA_m607, 0x17),
+    DATANUM(DATA_m607, 0x18),
+};
+
+/* Start positions */
+HuVecF lbl_1_data_A4[M607_PLAYER_MAX] = {
+    { -300.0f, 0.0f, -300.0f },
+    { 300.0f, 0.0f, -300.0f },
+    { -300.0f, 0.0f, 300.0f },
+    { 300.0f, 0.0f, 300.0f },
+};
+
+/* Score box positions */
+HuVecF lbl_1_data_D4[M607_PLAYER_MAX] = {
+    { 55.0f, 59.0f, 0.0f },
+    { 175.0f, 59.0f, 0.0f },
+    { 401.0f, 59.0f, 0.0f },
+    { 521.0f, 59.0f, 0.0f },
+};
+
+HuVecF lbl_1_data_104 = { 0.0f, 0.0f, -300.0f };
+
+/* Result positions */
+HuVecF lbl_1_data_110[M607_PLAYER_MAX] = {
+    { -300.0f, 0.0f, 0.0f },
+    { -100.0f, 0.0f, 0.0f },
+    { 100.0f, 0.0f, 0.0f },
+    { 300.0f, 0.0f, 0.0f },
+};
+
+/* Computer players, by difficulty: view angle, turning rate, speed */
+float lbl_1_data_140[4] = { 10.0f, 30.0f, 60.0f, 90.0f };
+float lbl_1_data_150[4] = { 0.04f, 0.06f, 0.09f, 0.12f };
+float lbl_1_data_160[4] = { 8.0f, 9.0f, 10.0f, 10.0f };
+
 M607_NPC *fn_1_9FC(s32 no)
 {
     return lbl_1_bss_24[no];
@@ -312,7 +302,7 @@ void fn_1_D7C(OMOBJ *obj)
     if (work->seNo == -1 && MgSeqModeGet() == 2) {
         s32 seId[2] = { 0x653, 0x654 };
 
-        work->seNo = HuAudFXPlay(seId[M607TimeGet() ? 1 : 0]);
+        work->seNo = HuAudFXPlay(seId[(M607TimeGet() == 0) ? 0 : 1]);
     }
     if (work->seNo != -1 && (GameMesStatGet(MgSeqGameMesIdGet()) & 1)) {
         HuAudFXFadeOut(work->seNo, 500);
@@ -349,9 +339,7 @@ void fn_1_EB4(OMOBJ *obj)
         }
         for (i = 0; i < M607_PLAYER_MAX; i++) {
             if (lbl_1_bss_10[i] == 1) {
-                s16 charNo = fn_1_A14(i)->charNo;
-
-                winner[work->winnerNum++] = charNo;
+                winner[work->winnerNum++] = fn_1_A14(i)->charNo;
                 if (!_CheckFlag(FLAG_MG_PRACTICE)) {
                     GwPlayer[i].mgCoinBonus = 10;
                 }
@@ -395,7 +383,7 @@ void fn_1_1180(OMOBJ *obj)
 
     work->obj = omAddObjEx(lbl_1_bss_4, 0x7FDA, 4, 0, OM_GRP_NONE, NULL);
     for (i = 0; i < 4; i++) {
-        work->obj->mdlId[i] = Hu3DModelCreateData(lbl_1_data_28[M607TimeGet() ? 1 : 0][i]);
+        work->obj->mdlId[i] = Hu3DModelCreateData(lbl_1_data_28[(M607TimeGet() == 0) ? 0 : 1][i]);
     }
     Hu3DModelLightInfoSet(work->obj->mdlId[0], TRUE);
     Hu3DModelShadowMapSet(work->obj->mdlId[1]);
@@ -425,9 +413,9 @@ void fn_1_12CC(OMOBJ *obj)
 void fn_1_1354(OMOBJ *obj)
 {
     M607_CAMERA *work = obj->data;
+    HuVecF target;
     HuVecF pos;
     HuVecF up;
-    HuVecF target;
 
     work->endMotId = Hu3DMotionCreateData(DATANUM(DATA_m607, 0x0C));
     work->motId = Hu3DMotionCreateData(DATANUM(DATA_m607, 0x0B));
@@ -529,16 +517,12 @@ void fn_1_18B4(s32 playerNo)
 
 s32 fn_1_1974(s32 playerNo)
 {
-    M607_PLAYER *player = fn_1_A14(playerNo);
-
-    return player->state;
+    return fn_1_A14(playerNo)->state;
 }
 
 M607_NPC *fn_1_19A0(s32 playerNo)
 {
-    M607_PLAYER *player = fn_1_A14(playerNo);
-
-    return player->npc;
+    return fn_1_A14(playerNo)->npc;
 }
 
 /* The players' body contact hook */
@@ -548,16 +532,16 @@ int fn_1_19CC(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b)
         s32 npcNo = b->paramB - M607_PARAM_NPC;
         s32 playerNo = a->paramB;
 
-        if (fn_1_D630(npcNo) == 2 && fn_1_1974(playerNo) == 0 && fn_1_19A0(playerNo) == NULL) {
+        if (fn_1_D630(npcNo) == 2 && fn_1_1974(playerNo) == 0 && !fn_1_19A0(playerNo)) {
             fn_1_184C(playerNo, npcNo);
             fn_1_D468(npcNo, playerNo);
         }
-        return TRUE;
+        return FALSE;
     }
     if (b->paramB == M607_PARAM_BOSS) {
         s32 playerNo = a->paramB;
 
-        if (fn_1_19A0(playerNo) != NULL && fn_1_84C8() && fn_1_1974(playerNo) == 0) {
+        if (fn_1_19A0(playerNo) && fn_1_84C8() && fn_1_1974(playerNo) == 0) {
             HuVecF pos;
             HuVecF pos2D;
             float pan;
@@ -569,7 +553,7 @@ int fn_1_19CC(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b)
             pan = 64.0f * (pos2D.x / 576.0f);
             pan = (pan < 0.0f) ? 0.0f : ((pan > 64.0f) ? 64.0f : pan);
             pan += 32.0f;
-            if (fn_1_19A0(playerNo)->no == 0 || fn_1_19A0(playerNo)->no == 1) {
+            if (fn_1_A14(playerNo)->npc->no == 0 || fn_1_A14(playerNo)->npc->no == 1) {
                 HuAudFXPlayPan(0x656, pan);
             } else {
                 HuAudFXPlayPan(0x655, pan);
@@ -591,16 +575,10 @@ void fn_1_1D80(M607_PLAYER *player, s32 motNo, float shift, u32 attr)
             player->ovlF = FALSE;
         }
         CharMotionShiftSet(player->charNo, player->player->omObj->mtnId[motNo], 0.0f, shift, attr);
-        if (player->npc != NULL) {
-            switch (motNo) {
-                case 0:
-                case 1:
-                case 2:
-                    Hu3DMotionOverlaySet(player->player->actor->mdlId, player->player->omObj->mtnId[5]);
-                    Hu3DModelAttrSet(player->player->actor->mdlId, HU3D_MOTATTR_OVL_LOOP);
-                    player->ovlF = TRUE;
-                    break;
-            }
+        if (player->npc && (motNo == 0 || motNo == 1 || motNo == 2)) {
+            Hu3DMotionOverlaySet(player->player->actor->mdlId, player->player->omObj->mtnId[5]);
+            Hu3DModelAttrSet(player->player->actor->mdlId, HU3D_MOTATTR_OVL_LOOP);
+            player->ovlF = TRUE;
         }
     }
 }
@@ -608,16 +586,18 @@ void fn_1_1D80(M607_PLAYER *player, s32 motNo, float shift, u32 attr)
 /* Turns a player towards an angle and walks */
 void fn_1_1E90(M607_PLAYER *player, float angle, float speed)
 {
-    float rate = lbl_1_data_150[GwPlayerConf[player->no].comDif];
-    float rot = M_PI * (player->player->actor->rotY / 180.0f);
     HuVecF goal;
     HuVecF dir;
+    float newRot;
+    float rot;
     float diff;
     float cross;
-    float newRot;
+    float rate;
 
-    fn_1_410(&goal, sinf(angle), 0.0f, cosf(angle));
-    fn_1_410(&dir, sinf(rot), 0.0f, cosf(rot));
+    rate = lbl_1_data_150[GwPlayerConf[player->no].comDif];
+    rot = M_PI * (player->player->actor->rotY / 180.0f);
+    fn_1_410(&goal, sin(angle), 0.0f, cos(angle));
+    fn_1_410(&dir, sin(rot), 0.0f, cos(rot));
     diff = fn_1_364(fn_1_570(&goal, &dir));
     cross = (goal.x * dir.z) - (goal.z * dir.x);
     newRot = rot;
@@ -645,12 +625,13 @@ BOOL fn_1_21F8(M607_PLAYER *player, float viewAngle, M607_NPC **npc)
     HuVecF front;
     HuVecF otherPos;
     HuVecF bossPos;
-    M607_NPC *best = NULL;
-    float bestDist = 10000.0f;
     float rot;
+    float bestDist = 10000.0f;
+    M607_NPC *best = NULL;
     float dist;
     float angle;
     s32 i;
+    u32 sec;
     s32 j;
     s32 firstF;
     s32 blockF;
@@ -658,12 +639,8 @@ BOOL fn_1_21F8(M607_PLAYER *player, float viewAngle, M607_NPC **npc)
     MgActorPosGet(player->player->actor, &pos);
     rot = M_PI * (player->player->actor->rotY / 180.0f);
     if (GwPlayerConf[player->no].comDif == 3) {
-        u32 sec = (u32)MgSeqTimerValueGet() / 60;
-
-        if (sec < 18 && sec > 15 && player->npc == NULL) {
-            return FALSE;
-        }
-        if (sec < 8 && sec > 5 && player->npc == NULL && fn_1_9FC(0)->state != 2) {
+        sec = (u32)MgSeqTimerValueGet() / 60;
+        if ((sec < 18 && sec > 15 && !player->npc) || (sec < 8 && sec > 5 && !player->npc && fn_1_9FC(0)->state != 2)) {
             return FALSE;
         }
     }
@@ -679,8 +656,8 @@ BOOL fn_1_21F8(M607_PLAYER *player, float viewAngle, M607_NPC **npc)
         npcPos.y = 0.0f;
         fn_1_610(&dir, &npcPos, &pos);
         dist = fn_1_648(&dir, &dir);
-        front.x = sinf(rot);
-        front.z = cosf(rot);
+        front.x = sin(rot);
+        front.z = cos(rot);
         front.y = 0.0f;
         fn_1_648(&front, &front);
         angle = fn_1_364(fn_1_570(&front, &dir));
@@ -736,8 +713,8 @@ float fn_1_2BEC(M607_PLAYER *player, float angle)
     s32 i;
 
     MgActorPosGet(player->player->actor, &pos);
-    front.x = sinf(angle);
-    front.z = cosf(angle);
+    front.x = sin(angle);
+    front.z = cos(angle);
     front.y = 0.0f;
     for (i = 0; i < M607_PLAYER_MAX; i++) {
         M607_PLAYER *other = fn_1_A14(i);
@@ -749,7 +726,8 @@ float fn_1_2BEC(M607_PLAYER *player, float angle)
             fn_1_610(&dir, &otherPos, &pos);
             dist = fn_1_648(&dir, &dir);
             if (dist < 100.0f) {
-                float diff = fn_1_364(fn_1_570(&dir, &front));
+                float dot = fn_1_570(&dir, &front);
+                float diff = fn_1_364(dot);
                 float cross = (front.x * dir.z) - (front.z * dir.x);
 
                 if (cross >= 0.0f) {
@@ -868,7 +846,7 @@ void fn_1_4878(M607_PLAYER *player)
         return;
     }
     MgActorPosGet(player->player->actor, &pos);
-    if (player->npc == NULL) {
+    if (!player->npc) {
         M607_NPC *npc;
 
         if (fn_1_21F8(player, player->viewAngle, &npc)) {
@@ -910,9 +888,9 @@ void fn_1_4878(M607_PLAYER *player)
             fn_1_610(&dir, &bossPos, &pos);
             dist = fn_1_648(&dir, &dir);
             rot = M_PI * (boss->actor->rotY / 180.0f);
-            front.x = sinf(rot);
+            front.x = sin(rot);
             front.y = 0.0f;
-            front.z = cosf(rot);
+            front.z = cos(rot);
             fn_1_828(&front, &front, dist);
             fn_1_5D8(&goal, &bossPos, &front);
             fn_1_610(&goalDir, &goal, &pos);
@@ -1145,7 +1123,7 @@ void fn_1_74DC(OMOBJ *obj)
 {
     M607_PLAYER *work = obj->data;
 
-    if (work->npc != NULL) {
+    if (work->npc) {
         Hu3DModelDispOff(work->npc->obj->mdlId[0]);
         work->npc = NULL;
         work->motNo = -1;
@@ -1174,6 +1152,7 @@ void fn_1_7740(OMOBJ *obj)
     HuVecF pos;
     HuVecF dir;
     float dist;
+    float speed;
     s32 i;
 
     if (lbl_1_bss_10[work->no] == 1) {
@@ -1197,11 +1176,13 @@ void fn_1_7740(OMOBJ *obj)
             HuVecF away;
             HuVecF otherDir;
             float otherDist;
+            float len;
 
             MgActorPosGet(other->player->actor, &otherPos);
             fn_1_610(&otherDir, &lbl_1_data_110[work->posNo], &otherPos);
             fn_1_610(&away, &otherPos, &pos);
-            if (fn_1_420(&away) > dist) {
+            len = fn_1_420(&away);
+            if (len > dist) {
                 continue;
             }
             otherDist = fn_1_648(&away, &away);
@@ -1221,10 +1202,9 @@ void fn_1_7740(OMOBJ *obj)
         float diff;
         float cross;
         float newRot;
-        float speed;
 
-        fn_1_410(&goalDir, sinf(angle), 0.0f, cosf(angle));
-        fn_1_410(&front, sinf(rot), 0.0f, cosf(rot));
+        fn_1_410(&goalDir, sin(angle), 0.0f, cos(angle));
+        fn_1_410(&front, sin(rot), 0.0f, cos(rot));
         diff = fn_1_364(fn_1_570(&goalDir, &front));
         cross = (goalDir.x * front.z) - (goalDir.z * front.x);
         newRot = rot;
