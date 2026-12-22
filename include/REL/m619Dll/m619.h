@@ -7,6 +7,7 @@
 #include "game/flag.h"
 #include "game/frand.h"
 #include "game/gamework.h"
+#include "game/hsfex.h"
 #include "game/hu3d.h"
 #include "game/memory.h"
 #include "game/object.h"
@@ -313,11 +314,11 @@ void fn_1_4278(M619_GESSO *gesso);
 void fn_1_449C(M619_GESSO *gesso, s32 type);
 void fn_1_47A8(M619_WORK *work);
 void fn_1_4900(M619_CAMERA *camera);
-void fn_1_4B44(M619_WORK *work);
+s32 fn_1_4B44(M619_WORK *work);
 void fn_1_51EC(M619_RIPPLE *ripple, HuVecF *posP);
 void fn_1_52E0(M619_RIPPLE *ripple);
 void fn_1_535C(M619_WORK *work);
-void fn_1_55BC(M619_RIPPLE *ripple, s32 type, float scale);
+void fn_1_55BC(M619_RIPPLE *ripple, float scale, s32 type);
 void fn_1_5774(M619_RIPPLE *ripple);
 void fn_1_5780(M619_RIPPLE *ripple);
 void fn_1_5794(HuVecF *pos);

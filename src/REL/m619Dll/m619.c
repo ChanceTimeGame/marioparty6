@@ -10,9 +10,13 @@ extern const VoidFunc _ctors[];
 extern const VoidFunc _dtors[];
 
 /* The model, created once and linked after that */
-#define ModelGet(work, no) \
-    ((work)->mdlId[no] < 0 ? ((work)->mdlId[no] = Hu3DModelCreate(HuDataSelHeapReadNum(lbl_1_data_28[no], HU_MEMNUM_OVL, HEAP_MODEL))) \
-                           : Hu3DModelLink((work)->mdlId[no]))
+#define ModelGet(id, work, no) \
+    if ((work)->mdlId[no] < 0) { \
+        id = (work)->mdlId[no] = Hu3DModelCreate(HuDataSelHeapReadNum(lbl_1_data_28[no], HU_MEMNUM_OVL, HEAP_MODEL)); \
+    } \
+    else { \
+        id = Hu3DModelLink((work)->mdlId[no]); \
+    }
 
 #define RandF() ((s32)frandmod(10001) / 10000.0f)
 
@@ -125,13 +129,13 @@ void fn_1_1E8(s16 mode, s16 frameNo)
 
 void fn_1_250(s16 mode, s16 frameNo)
 {
-    M619_WORK *work = lbl_1_bss_0->data;
     HuVecF camPos[2] = { { 0.0f, 730.0f, 2500.0f }, { 0.0f, 1432.89f, 1666.75f } };
     HuVecF camTarget[2] = { { 0.0f, -30.0f, -425.0f }, { 0.0f, -180.0f, -40.0f } };
     HuVecF splashPos = { 0.0f, 0.0f, 0.0f };
     HuVecF lightPos = { 0.0f, 450.0f, 1000.0f };
     HuVecF lightDir;
     GXColor color = { 255, 255, 255, 255 };
+    M619_WORK *work = lbl_1_bss_0->data;
     s32 i;
     M619_PLAYER *player;
     HSF_DATA *hsf;
@@ -151,25 +155,45 @@ void fn_1_250(s16 mode, s16 frameNo)
                 CharLightInfinitytSet();
             }
             work->flowF = 1;
-            hsf = work->nightF ? Hu3DData[work->mdlId[27]].hsf : Hu3DData[work->mdlId[0]].hsf;
+            if (work->nightF) {
+                hsf = Hu3DData[work->mdlId[27]].hsf;
+            }
+            else {
+                hsf = Hu3DData[work->mdlId[0]].hsf;
+            }
             num = hsf->materialNum;
             mat = hsf->material;
             for (i = 0; i < num; i++, mat++) {
                 work->alpha[0][i] = mat->invAlpha;
             }
-            hsf = work->nightF ? Hu3DData[work->mdlId[28]].hsf : Hu3DData[work->mdlId[1]].hsf;
+            if (work->nightF) {
+                hsf = Hu3DData[work->mdlId[28]].hsf;
+            }
+            else {
+                hsf = Hu3DData[work->mdlId[1]].hsf;
+            }
             num = hsf->materialNum;
             mat = hsf->material;
             for (i = 0; i < num; i++, mat++) {
                 work->alpha[1][i] = mat->invAlpha;
             }
-            hsf = work->nightF ? Hu3DData[work->mdlId[31]].hsf : Hu3DData[work->mdlId[19]].hsf;
+            if (work->nightF) {
+                hsf = Hu3DData[work->mdlId[31]].hsf;
+            }
+            else {
+                hsf = Hu3DData[work->mdlId[19]].hsf;
+            }
             num = hsf->materialNum;
             mat = hsf->material;
             for (i = 0; i < num; i++, mat++) {
                 work->alpha[2][i] = mat->invAlpha;
             }
-            hsf = work->nightF ? Hu3DData[work->mdlId[32]].hsf : Hu3DData[work->mdlId[20]].hsf;
+            if (work->nightF) {
+                hsf = Hu3DData[work->mdlId[32]].hsf;
+            }
+            else {
+                hsf = Hu3DData[work->mdlId[20]].hsf;
+            }
             num = hsf->materialNum;
             mat = hsf->material;
             for (i = 0; i < num; i++, mat++) {
@@ -242,7 +266,12 @@ void fn_1_250(s16 mode, s16 frameNo)
             work->camera.target.y = camTarget[0].y * (1.0f - t) + camTarget[1].y * t;
             work->camera.target.z = camTarget[0].z * (1.0f - t) + camTarget[1].z * t;
             work->camera.quake = 90.0f * (1.0f - t);
-            hsf = work->nightF ? Hu3DData[work->mdlId[32]].hsf : Hu3DData[work->mdlId[20]].hsf;
+            if (work->nightF) {
+                hsf = Hu3DData[work->mdlId[32]].hsf;
+            }
+            else {
+                hsf = Hu3DData[work->mdlId[20]].hsf;
+            }
             mat = hsf->material;
             num = hsf->materialNum;
             for (i = 0; i < num; i++, mat++) {
@@ -596,7 +625,12 @@ void fn_1_182C(M619_WORK *work)
 {
     HU3D_MODELID mdlId;
 
-    mdlId = work->nightF ? ModelGet(work, 28) : ModelGet(work, 1);
+    if (work->nightF) {
+        ModelGet(mdlId, work, 28);
+    }
+    else {
+        ModelGet(mdlId, work, 1);
+    }
     Hu3DModelAttrReset(mdlId, HU3D_MOTATTR_PAUSE);
     Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
     Hu3DModelLayerSet(mdlId, 5);
@@ -604,7 +638,12 @@ void fn_1_182C(M619_WORK *work)
     Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
     Hu3DModelAttrSet(mdlId, HU3D_ATTR_DISPOFF);
     Hu3DMotionSpeedSet(mdlId, 0.2f);
-    mdlId = work->nightF ? ModelGet(work, 27) : ModelGet(work, 0);
+    if (work->nightF) {
+        ModelGet(mdlId, work, 27);
+    }
+    else {
+        ModelGet(mdlId, work, 0);
+    }
     Hu3DModelAttrReset(mdlId, HU3D_MOTATTR_PAUSE);
     Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
     Hu3DModelLayerSet(mdlId, 5);
@@ -612,7 +651,12 @@ void fn_1_182C(M619_WORK *work)
     Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
     Hu3DModelAttrSet(mdlId, HU3D_ATTR_DISPOFF);
     Hu3DMotionSpeedSet(mdlId, 0.2f);
-    mdlId = work->nightF ? ModelGet(work, 29) : ModelGet(work, 2);
+    if (work->nightF) {
+        ModelGet(mdlId, work, 29);
+    }
+    else {
+        ModelGet(mdlId, work, 2);
+    }
     Hu3DModelAttrReset(mdlId, HU3D_MOTATTR_PAUSE);
     Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
     Hu3DModelLayerSet(mdlId, 0);
@@ -620,20 +664,35 @@ void fn_1_182C(M619_WORK *work)
     Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
     Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
     Hu3DMotionSpeedSet(mdlId, 0.5f);
-    mdlId = work->nightF ? ModelGet(work, 30) : ModelGet(work, 18);
+    if (work->nightF) {
+        ModelGet(mdlId, work, 30);
+    }
+    else {
+        ModelGet(mdlId, work, 18);
+    }
     Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
     Hu3DModelLayerSet(mdlId, 0);
     Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
     Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
     Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
-    mdlId = work->nightF ? ModelGet(work, 31) : ModelGet(work, 19);
+    if (work->nightF) {
+        ModelGet(mdlId, work, 31);
+    }
+    else {
+        ModelGet(mdlId, work, 19);
+    }
     Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
     Hu3DModelLayerSet(mdlId, 7);
     Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
     Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
     Hu3DModelAttrSet(mdlId, HU3D_ATTR_DISPOFF);
     Hu3DMotionSpeedSet(mdlId, 0.04f);
-    mdlId = work->nightF ? ModelGet(work, 32) : ModelGet(work, 20);
+    if (work->nightF) {
+        ModelGet(mdlId, work, 32);
+    }
+    else {
+        ModelGet(mdlId, work, 20);
+    }
     Hu3DModelAttrReset(mdlId, HU3D_MOTATTR_PAUSE);
     Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
     Hu3DModelLayerSet(mdlId, 7);
@@ -650,7 +709,7 @@ void fn_1_1F60(M619_GESSO *gesso, M619_WORK *work)
     M619_CATCH *catch;
     M619_LEG *leg;
 
-    mdlId = ModelGet(work, 7);
+    ModelGet(mdlId, work, 7);
     gesso->mdlId = mdlId;
     Hu3DModelAttrReset(mdlId, HU3D_MOTATTR_PAUSE);
     Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
@@ -663,7 +722,7 @@ void fn_1_1F60(M619_GESSO *gesso, M619_WORK *work)
     gesso->time = 0;
     for (i = 0; i < 4; i++) {
         catch = &gesso->catch[i];
-        mdlId = ModelGet(work, 15);
+        ModelGet(mdlId, work, 15);
         catch->mdlId[0] = mdlId;
         Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
         Hu3DModelLayerSet(mdlId, 3);
@@ -672,7 +731,7 @@ void fn_1_1F60(M619_GESSO *gesso, M619_WORK *work)
         Hu3DModelAttrSet(mdlId, HU3D_ATTR_DISPOFF);
         Hu3DModelScaleSet(mdlId, 1.0f, 1.0f, 1.0f);
         Hu3DMotionSpeedSet(mdlId, 2.0f);
-        mdlId = ModelGet(work, 17);
+        ModelGet(mdlId, work, 17);
         catch->mdlId[1] = mdlId;
         Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
         Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
@@ -694,7 +753,7 @@ void fn_1_1F60(M619_GESSO *gesso, M619_WORK *work)
     }
     for (i = 0; i < 4; i++) {
         leg = &gesso->leg[i];
-        mdlId = ModelGet(work, 14);
+        ModelGet(mdlId, work, 14);
         leg->mdlId[0] = mdlId;
         Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
         Hu3DModelLayerSet(mdlId, 3);
@@ -702,7 +761,7 @@ void fn_1_1F60(M619_GESSO *gesso, M619_WORK *work)
         Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 0.0f);
         Hu3DModelAttrSet(mdlId, HU3D_ATTR_DISPOFF);
         Hu3DMotionSpeedSet(mdlId, 0.5f);
-        mdlId = ModelGet(work, 16);
+        ModelGet(mdlId, work, 16);
         leg->mdlId[1] = mdlId;
         Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
         Hu3DModelLayerSet(mdlId, 3);
@@ -720,7 +779,7 @@ void fn_1_1F60(M619_GESSO *gesso, M619_WORK *work)
         leg->rot.z = 0.0f;
         leg->mode = 102;
         leg->angle = 90.0f * i;
-        fn_1_55BC(&leg->ripple, 1, 2.0f);
+        fn_1_55BC(&leg->ripple, 2.0f, 1);
         fn_1_51EC(&leg->ripple, &leg->pos);
         fn_1_9EEC(&leg->splash, 0);
         leg->endF = 0;
@@ -731,7 +790,7 @@ void fn_1_1F60(M619_GESSO *gesso, M619_WORK *work)
     gesso->unk574 = 0;
     gesso->scale = 1.0f;
     gesso->type[0] = frandmod(3);
-    gesso->type[1] = (gesso->type[0] + (s32)(frandmod(2) + 1)) % 3;
+    gesso->type[1] = (gesso->type[0] + ((s32)frandmod(2) + 1)) % 3;
     fn_1_9EEC(&gesso->splash, 1);
     fn_1_D9EC(&gesso->effect[0], NULL, NULL);
     fn_1_D9EC(&gesso->effect[1], NULL, NULL);
@@ -745,9 +804,9 @@ void fn_1_2724(void *arg)
     float angle;
     float dx;
     float dz;
-    float pan;
+    float t2D;
+    s16 pan;
     HuVecF pos2D;
-    HuVecF splashPos;
 
     switch (leg->mode) {
         case 0:
@@ -803,9 +862,10 @@ void fn_1_2724(void *arg)
             leg->time++;
             if (leg->time >= 60) {
                 Hu3D3Dto2D(&leg->pos, lbl_1_rodata_10[0], &pos2D);
-                pan = pos2D.x / 576.0f;
-                if (pan >= 0.0f && pan <= 1.0f) {
-                    HuAudFXPlayPan(0x6E6, (s32)(64.0f * pan) + 32);
+                t2D = pos2D.x / 576.0f;
+                if (t2D >= 0.0f && t2D <= 1.0f) {
+                    pan = (s32)(64.0f * t2D) + 32;
+                    HuAudFXPlayPan(0x6E6, pan);
                 }
                 leg->time = 0;
                 leg->mode++;
@@ -813,15 +873,14 @@ void fn_1_2724(void *arg)
             break;
         case 3:
             leg->time++;
-            t = leg->time / 15.0f;
-            Hu3DModelScaleSet(leg->mdlId[0], 1.0f, 0.1f + 0.9f * t, 1.0f);
+            t = 0.1f + 0.9f * (leg->time / 15.0f);
+            Hu3DModelScaleSet(leg->mdlId[0], 1.0f, t, 1.0f);
             if (leg->time == 8) {
                 if (!leg->endF) {
                     leg->coll.type = 1;
                 }
                 fn_1_5774(&leg->ripple);
-                splashPos = leg->pos;
-                fn_1_A124(&leg->splash, splashPos);
+                fn_1_A124(&leg->splash, leg->pos);
             }
             if (leg->time >= 15) {
                 if (leg->endF) {
@@ -883,6 +942,8 @@ void fn_1_2724(void *arg)
                 leg->mode++;
             }
             break;
+        case 102:
+            break;
         case 200:
             if (leg->endF) {
                 leg->mode = 100;
@@ -908,7 +969,6 @@ void fn_1_2724(void *arg)
             break;
         case 201:
             leg->time++;
-            t = leg->time / 30.0f;
             if (!leg->player->outF) {
                 dx = leg->player->pos.x - leg->pos.x;
                 dz = leg->player->pos.z - leg->pos.z;
@@ -921,6 +981,7 @@ void fn_1_2724(void *arg)
                     leg->mode = 101;
                 }
             }
+            t = leg->time / 30.0f;
             leg->pos.y = -250.0f * t - 130.0f;
             if (leg->time == 10) {
                 leg->coll.type = 2;
@@ -1070,10 +1131,11 @@ void fn_1_3C70(M619_WORK *work)
 
 s32 fn_1_3CBC(void *arg)
 {
-    M619_CATCH *catch = arg;
     s32 result = 0;
+    M619_CATCH *catch = arg;
     float t;
-    float pan;
+    float t2D;
+    s16 pan;
     HuVecF pos2D;
 
     switch (catch->mode) {
@@ -1096,9 +1158,10 @@ s32 fn_1_3CBC(void *arg)
             break;
         case 2:
             Hu3D3Dto2D(&catch->pos, lbl_1_rodata_10[0], &pos2D);
-            pan = pos2D.x / 576.0f;
-            if (pan >= 0.0f && pan <= 1.0f) {
-                HuAudFXPlayPan(0x6E6, (s32)(64.0f * pan) + 32);
+            t2D = pos2D.x / 576.0f;
+            if (t2D >= 0.0f && t2D <= 1.0f) {
+                pan = (s32)(64.0f * t2D) + 32;
+                HuAudFXPlayPan(0x6E6, pan);
             }
             Hu3DModelAttrReset(catch->mdlId[0], HU3D_ATTR_DISPOFF);
             Hu3DModelAttrReset(catch->mdlId[0], HU3D_MOTATTR_PAUSE);
@@ -1168,12 +1231,18 @@ s32 fn_1_3CBC(void *arg)
 void fn_1_4278(M619_GESSO *gesso)
 {
     float t;
+    float time;
+    float y;
+    float scale;
 
     gesso->time++;
     gesso->time %= 300;
-    t = 0.5 * (1.0 + sin(2.0 * (M_PI * (gesso->time / 299.0f))));
-    Hu3DModelPosSet(gesso->mdlId, 0.0f, 100.0f * t + gesso->posY, 0.0f);
-    Hu3DModelScaleSet(gesso->mdlId, gesso->scale, (0.75f + 0.25f * t) * gesso->scale, gesso->scale);
+    time = gesso->time / 299.0f;
+    t = 0.5 * (1.0 + sin(2.0 * (M_PI * time)));
+    y = 100.0f * t + gesso->posY;
+    Hu3DModelPosSet(gesso->mdlId, 0.0f, y, 0.0f);
+    scale = (0.75f + 0.25f * t) * gesso->scale;
+    Hu3DModelScaleSet(gesso->mdlId, gesso->scale, scale, gesso->scale);
     switch (gesso->mode) {
         case 0:
             if (gesso->mainTime >= 600.0f) {
@@ -1186,6 +1255,8 @@ void fn_1_4278(M619_GESSO *gesso)
                 fn_1_449C(gesso, gesso->type[1]);
                 gesso->mode++;
             }
+            break;
+        case 2:
             break;
     }
 }
@@ -1227,14 +1298,12 @@ void fn_1_449C(M619_GESSO *gesso, s32 type)
 
 void fn_1_47A8(M619_WORK *work)
 {
-    M619_PLAYER *player;
     s32 i;
     HU3D_MODELID mdlId;
 
     for (i = 0; i < 4; i++) {
-        player = work->player[i];
-        mdlId = ModelGet(work, 3);
-        player->ring.mdlId = mdlId;
+        ModelGet(mdlId, work, 3);
+        work->player[i]->ring.mdlId = mdlId;
         Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
         Hu3DModelLayerSet(mdlId, 4);
         Hu3DModelPosSet(mdlId, 0.0f, 0.0f, 0.0f);
@@ -1273,7 +1342,7 @@ void fn_1_4900(M619_CAMERA *camera)
     Hu3DCameraPosSet(lbl_1_rodata_10[0], pos.x, pos.y, pos.z, camUp.x, camUp.y, camUp.z, target.x, target.y, target.z);
 }
 
-void fn_1_4B44(M619_WORK *work)
+s32 fn_1_4B44(M619_WORK *work)
 {
     M619_PLAYER *player;
     M619_COM *com;
@@ -1324,7 +1393,8 @@ void fn_1_4B44(M619_WORK *work)
         for (j = 0; j < 8; j++) {
             obj = &work->spawn.obj[i][j];
             if (obj->activeF) {
-                if (obj->pos.x * obj->pos.x + obj->pos.z * obj->pos.z < (130.0f + obj->radius) * (130.0f + obj->radius)) {
+                distSq = obj->pos.x * obj->pos.x + obj->pos.z * obj->pos.z;
+                if (distSq < (130.0f + obj->radius) * (130.0f + obj->radius)) {
                     fn_1_74E0(obj);
                     fn_1_E4A4(&obj->coll);
                 }
@@ -1334,7 +1404,8 @@ void fn_1_4B44(M619_WORK *work)
     for (i = 0; i < 4; i++) {
         leg = &work->gesso.leg[i];
         if (leg->mode != 102) {
-            if (leg->pos.x * leg->pos.x + leg->pos.z * leg->pos.z < 40000.0f) {
+            distSq = leg->pos.x * leg->pos.x + leg->pos.z * leg->pos.z;
+            if (distSq < 40000.0f) {
                 angle = AngleGet(leg->pos.x, leg->pos.z);
                 leg->pos.x = 200.0 * sin(angle);
                 leg->pos.z = 200.0 * cos(angle);
@@ -1387,6 +1458,7 @@ void fn_1_535C(M619_WORK *work)
 {
     M619_RIPPLE *ripple;
     s32 i;
+    float distSq;
 
     for (ripple = work->ripple; ripple; ripple = ripple->next) {
         if (ripple->activeF) {
@@ -1412,22 +1484,25 @@ void fn_1_535C(M619_WORK *work)
                     Hu3DModelAttrSet(ripple->mdlId[i], HU3D_ATTR_DISPOFF);
                 }
             }
-            else if (ripple->pos[i].x * ripple->pos[i].x + ripple->pos[i].z * ripple->pos[i].z < 378225.0f) {
-                fn_1_5794(&ripple->pos[i]);
+            else {
+                distSq = ripple->pos[i].x * ripple->pos[i].x + ripple->pos[i].z * ripple->pos[i].z;
+                if (distSq < 378225.0f) {
+                    fn_1_5794(&ripple->pos[i]);
+                }
             }
             Hu3DModelPosSetV(ripple->mdlId[i], &ripple->pos[i]);
         }
     }
 }
 
-void fn_1_55BC(M619_RIPPLE *ripple, s32 type, float scale)
+void fn_1_55BC(M619_RIPPLE *ripple, float scale, s32 type)
 {
     M619_WORK *work = lbl_1_bss_0->data;
     s32 i;
     HU3D_MODELID mdlId;
 
     for (i = 0; i < 3; i++) {
-        mdlId = ModelGet(work, type + 5);
+        ModelGet(mdlId, work, type + 5);
         ripple->mdlId[i] = mdlId;
         Hu3DModelAttrReset(mdlId, HU3D_MOTATTR_PAUSE);
         Hu3DModelLayerSet(mdlId, 6);
@@ -1475,7 +1550,7 @@ void fn_1_5A80(M619_OBJ *obj, s32 type)
     float speed[2] = { 0.6f, 0.9f };
 
     bigF = type == 2;
-    mdlId = ModelGet(work, bigF + 10);
+    ModelGet(mdlId, work, bigF + 10);
     obj->mdlId[0] = mdlId;
     Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
     Hu3DModelLayerSet(mdlId, 3);
@@ -1485,7 +1560,7 @@ void fn_1_5A80(M619_OBJ *obj, s32 type)
     if (bigF) {
         Hu3DModelScaleSet(mdlId, 0.75f, 0.75f, 0.75f);
     }
-    mdlId = ModelGet(work, bigF + 12);
+    ModelGet(mdlId, work, bigF + 12);
     obj->mdlId[1] = mdlId;
     Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_PAUSE);
     Hu3DModelLayerSet(mdlId, 3);
@@ -1499,7 +1574,12 @@ void fn_1_5A80(M619_OBJ *obj, s32 type)
     else {
         Hu3DMotionSpeedSet(mdlId, 0.25f);
     }
-    mdlId = bigF ? ModelGet(work, 3) : ModelGet(work, 4);
+    if (bigF) {
+        ModelGet(mdlId, work, 3);
+    }
+    else {
+        ModelGet(mdlId, work, 4);
+    }
     obj->mdlId[2] = mdlId;
     Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
     Hu3DModelLayerSet(mdlId, 4);
@@ -1515,7 +1595,7 @@ void fn_1_5A80(M619_OBJ *obj, s32 type)
     obj->speed = speed[bigF];
     obj->unkDC = 0;
     obj->radius = radius[bigF];
-    fn_1_55BC(&obj->ripple, 1, 2.0f * (obj->radius / 50.0f));
+    fn_1_55BC(&obj->ripple, 2.0f * (obj->radius / 50.0f), 1);
     fn_1_51EC(&obj->ripple, &obj->pos);
 }
 
@@ -1577,8 +1657,9 @@ void fn_1_6290(M619_SPAWN *spawn)
 
 void fn_1_6344(M619_SPAWN *spawn)
 {
+    s32 type = spawn->type[spawn->typeNo];
     s32 dir = spawn->dir[spawn->dirNo];
-    M619_OBJ *obj = spawn->obj[spawn->type[spawn->typeNo]];
+    M619_OBJ *obj = spawn->obj[type];
     s32 i;
     float angle;
 
@@ -1672,7 +1753,6 @@ void fn_1_6A8C(void *arg)
     float angle;
     float distSq;
     float speed;
-    float t;
 
     angle = AngleGet(obj->pos.x, obj->pos.z);
     distSq = obj->pos.x * obj->pos.x + obj->pos.z * obj->pos.z;
@@ -1696,7 +1776,7 @@ void fn_1_6A8C(void *arg)
     }
     obj->rot.y -= 360.0f * obj->rand / 600.0f;
     obj->angle += obj->angleV;
-    while (obj->angle > (float)M_PI) {
+    while (obj->angle > M_PI) {
         obj->angle -= 2.0 * M_PI;
     }
     if (obj->type == 2) {
@@ -1707,8 +1787,8 @@ void fn_1_6A8C(void *arg)
     }
     if (obj->time > 0) {
         obj->time--;
-        t = obj->time / 60.0f;
-        obj->rot.y -= 5.0f * (t * t);
+        speed = obj->time / 60.0f;
+        obj->rot.y -= 5.0f * (speed * speed);
     }
     obj->rotV *= 0.98f;
     if (obj->rotV > 10.0f) {
