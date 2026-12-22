@@ -52,13 +52,11 @@ bool CSparkLine::update()
     Vec old[2];
     for (int i = 0; i < 2; i++) {
         Vec &pos = m_pos[i];
-        old[i].x = pos.x;
-        old[i].y = pos.y;
-        old[i].z = pos.z;
+        Copy(old[i], pos);
         m_move[i].x *= 1.0 + CRandom::frandom(-0.2f, 0.2f);
         m_move[i].y *= 1.0 + CRandom::frandom(-0.1f, 0.1f);
         m_move[i].z *= 1.0 + CRandom::frandom(-0.2f, 0.2f);
-        PSVECAdd(&m_move[i], &pos, &pos);
+        AddTo(m_move[i], pos);
         pos.y -= s_gravity;
     }
     Vec dir;

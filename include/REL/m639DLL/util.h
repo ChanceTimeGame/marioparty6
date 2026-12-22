@@ -51,6 +51,18 @@ inline float Length(const Vec &v)
     return PSVECMag(&v);
 }
 
+inline void Copy(Vec &out, const Vec &in)
+{
+    out.x = in.x;
+    out.y = in.y;
+    out.z = in.z;
+}
+
+inline void AddTo(const Vec &move, Vec &pos)
+{
+    PSVECAdd(&move, &pos, &pos);
+}
+
 /* out = a - b */
 inline Vec &Subtract(const Vec &a, const Vec &b, Vec &out)
 {
