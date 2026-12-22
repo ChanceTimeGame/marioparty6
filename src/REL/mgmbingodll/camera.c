@@ -6,6 +6,7 @@
 double sin(double x);
 #include "REL/mgmbingodll/mgmbingo.h"
 #include "humath.h"
+#include "game/hsfex.h"
 
 #define CAMERA_VIEW_MAX 6
 

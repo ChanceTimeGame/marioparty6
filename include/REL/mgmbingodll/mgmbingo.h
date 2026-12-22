@@ -75,8 +75,6 @@ void fn_1_108C(s16 viewNo, s16 time);
 void fn_1_10CC(OMOBJ *obj);
 void fn_1_1214(HU3D_CAMERA *cameraP, HuVecF *posStart, HuVecF *targetStart, HuVecF *posEnd, HuVecF *targetEnd, float maxTime, float time);
 
-float InterpolateBMLine(float *value, float *time, float t);
-
 /* window.c */
 extern BINGO_WIN lbl_1_bss_C8[2];
 void fn_1_14B8(HUWINID winId, s16 insertNo);
