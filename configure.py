@@ -1867,7 +1867,7 @@ config.libs = [
             Object(NonMatching, "REL/m671DLL/field.cpp"),
             Object(NonMatching, "REL/m671DLL/boss.cpp"),
             Object(NonMatching, "REL/m671DLL/objectsetup.cpp"),
-            Object(NonMatching, "REL/m671DLL/camera_obj.cpp"),
+            Object(Matching, "REL/m671DLL/camera_obj.cpp"),
             Object(NonMatching, "REL/m671DLL/sky.cpp"),
             Object(NonMatching, "REL/m671DLL/player.cpp"),
             Object(Matching, "REL/m671DLL/sound3d.cpp"),
