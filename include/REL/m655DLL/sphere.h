@@ -9,6 +9,13 @@ public:
     CSphere() {}
     CSphere(const Vec &pos, float radius) : m_pos(pos), m_radius(radius) {}
     float radius() const { return m_radius; }
+    void setRadius(float radius) { m_radius = radius; }
+    void setPos(const Vec &pos)
+    {
+        m_pos.x = pos.x;
+        m_pos.y = pos.y;
+        m_pos.z = pos.z;
+    }
 
     Vec m_pos;      /* 0x0 */
     float m_radius; /* 0xC */

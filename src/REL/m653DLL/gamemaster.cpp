@@ -1,5 +1,8 @@
 #include "REL/m653DLL/gamemaster.h"
-#include "REL/m653DLL/game_classes.h"
+#include "REL/m653DLL/camera_obj.h"
+#include "REL/m653DLL/cart.h"
+#include "REL/m653DLL/hit.h"
+#include "REL/m653DLL/player.h"
 #include "REL/m653DLL/ctrl_point.h"
 #include "REL/m653DLL/field.h"
 #include "REL/m653DLL/game_object_man.h"
@@ -87,7 +90,7 @@ void CGameMaster::on_setup(HUPROCESS *om)
     new CSceneShadow(1, &s_shadowDir, 12.0f, 100);
 }
 
-static void HitProc(int typeA, CHitObj *a, int typeB, CHitObj *b);
+static void HitProc(int typeA, void *a, int typeB, void *b);
 
 void CGameMaster::on_update()
 {
@@ -95,17 +98,17 @@ void CGameMaster::on_update()
     CEventManager::Update();
     CGameObjMan::Update();
     if (g_playF) {
-        HitCheck(HitProc);
+        CHitObj::Check(HitProc);
     }
     FieldUpdate();
 }
 
-static void HitProc(int typeA, CHitObj *a, int typeB, CHitObj *b)
+static void HitProc(int typeA, void *a, int typeB, void *b)
 {
     switch (typeA) {
         case 0:
             if (typeB == 0) {
-                HitPlayer(a, b);
+                ((CCart *)a)->hit((CCart *)b);
                 PlaySe(0x815);
                 return;
             }

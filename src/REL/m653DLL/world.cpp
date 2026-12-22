@@ -1,6 +1,8 @@
 /* world.cpp -- creates the game's objects */
 #include "REL/m653DLL/world.h"
-#include "REL/m653DLL/game_classes.h"
+#include "REL/m653DLL/camera_obj.h"
+#include "REL/m653DLL/dossun.h"
+#include "REL/m653DLL/player.h"
 #include "REL/m653DLL/effect.h"
 #include "REL/m653DLL/m653.h"
 #include "REL/m653DLL/player_table_1vs1.h"
@@ -58,7 +60,7 @@ CWorld::CWorld()
         m_model[i]->setAttr(HU3D_ATTR_DISPOFF);
     }
     listen(1);
-    HitInit();
+    PlayerInit();
 }
 
 CWorld::~CWorld()
@@ -71,7 +73,7 @@ CPlayer *CWorld::createPlayer(int team)
 {
     unsigned int dataNum = 0x70000D;
     CModel *body = new CModel(dataNum + team);
-    CPlayer *player = new CPlayer(body, new CModel(0x700011), 0, new CPlayerInfo(s_playerTable[team]), createSmoke());
+    CPlayer *player = new CPlayer(body, new CModel(0x700011), NULL, new CPlayerInfo(s_playerTable[team]), createSmoke());
     g_player[team] = player;
     body->setShadow();
     return player;
