@@ -1894,7 +1894,7 @@ config.libs = [
         "m672DLL",
         objects={
             Object(Matching, "REL/m672DLL/hit.cpp"),
-            Object(Matching, "REL/m672DLL/com.cpp"),
+            Object(NonMatching, "REL/m672DLL/com.cpp"),
             Object(Matching, "REL/m672DLL/effect.cpp"),
             Object(Matching, "REL/m672DLL/world.cpp"),
             Object(Matching, "REL/m672DLL/gamemaster.cpp"),
@@ -1905,7 +1905,7 @@ config.libs = [
             Object(NonMatching, "REL/m672DLL/objectsetup.cpp"),
             Object(Matching, "REL/m672DLL/camera_obj.cpp"),
             Object(Matching, "REL/m672DLL/gate.cpp"),
-            Object(NonMatching, "REL/m672DLL/player.cpp"),
+            Object(Matching, "REL/m672DLL/player.cpp"),
             Object(Matching, "REL/m672DLL/dust.cpp"),
             Object(Matching, "REL/m672DLL/sound3d.cpp"),
             Object(Matching, "REL/m672DLL/heap.cpp"),

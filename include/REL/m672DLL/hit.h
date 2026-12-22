@@ -11,6 +11,8 @@ namespace m672 {
 /* Size 0x24. The data comes before the virtual functions, so the table's pointer is the last word. */
 class CHit {
 public:
+    enum { TYPE_STATUE = 1, TYPE_GAS = 2 };
+
     Vec m_pos;  /* 0x00 */
     int m_0C;   /* 0x0C */
     int m_10;   /* 0x10 */
@@ -26,6 +28,8 @@ public:
         Vec *dst = &m_pos;
         SetVec(dst, pos);
     }
+    int getType() const { return m_type; }
+    const bool isOn() const { return m_onF; }
     void on() { m_onF = true; }
     void off() { m_onF = false; }
 };
@@ -38,6 +42,7 @@ public:
 
     static std::vector<CHitSphere *> s_list;
 
+    float getRadius() const { return m_radius; }
     void setRadius(float radius) { m_radius = radius; }
 
     float m_radius; /* 0x24 */

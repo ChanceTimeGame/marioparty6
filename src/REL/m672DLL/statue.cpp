@@ -13,7 +13,7 @@ CStatue::CStatue(unsigned int dataNum, Vec pos, ANIMDATA *anim2, int num2, int t
 {
     m_hit.setPos(pos);
     m_hit.on();
-    m_hit.m_type = 1;
+    m_hit.m_type = CHit::TYPE_STATUE;
     m_gas->setOfs(getGasPos(no));
     setShadow();
     setLayer(3);
