@@ -94,11 +94,14 @@ void CScore::on_new_mode(int mode)
 {
     m_execFlags &= ~(1 << mode);
     switch (mode) {
+        case 0:
+        case 1:
+            break;
         case 2:
             m_disp = true;
             break;
-        case 0:
-        case 5:
+        case 3:
+        case 4:
             break;
     }
 }

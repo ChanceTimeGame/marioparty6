@@ -1247,7 +1247,7 @@ config.libs = [
             Object(Matching, "REL/m622DLL/effect.cpp"),
             Object(Matching, "REL/m622DLL/stage.cpp"),
             Object(Matching, "REL/m622DLL/player.cpp"),
-            Object(NonMatching, "REL/m622DLL/score.cpp"),
+            Object(Matching, "REL/m622DLL/score.cpp"),
             Object(Matching, "REL/m622DLL/water.cpp"),
             Object(Matching, "REL/m622DLL/sound3d.cpp"),
             Object(Matching, "REL/m622DLL/heap.cpp"),
