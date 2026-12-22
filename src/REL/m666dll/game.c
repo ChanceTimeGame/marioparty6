@@ -23,12 +23,17 @@ extern inline float sqrtf(float x)
     }
     return x;
 }
+
+extern inline double fabs(double x)
+{
+    return __fabs(x);
+}
 #pragma cplusplus reset
 
 /* .bss comes out in reverse definition order */
 s16 lbl_1_bss_EA0[9];
 HuVecF lbl_1_bss_E94;
-MGPLAYER *lbl_1_bss_E90;
+s32 lbl_1_bss_E90;
 M666_OBJE3C lbl_1_bss_E3C[3];
 s16 lbl_1_bss_E38;
 float lbl_1_bss_E14[9];
@@ -104,67 +109,55 @@ HuVecF lbl_1_data_210[9] = {
     { -2350.0f, 200.0f, -300.0f },
 };
 float lbl_1_data_27C[9] = { -90.0f, -90.0f, -90.0f, 90.0f, 90.0f, 90.0f, 90.0f, 90.0f, 90.0f };
-M666_ENEMYDEF lbl_1_data_2A0[6][8] = {
-    {
-        { { -300.0f, 60.0f, -1820.0f }, 0.0f, 1 },
-        { { -300.0f, 60.0f, -2040.0f }, 0.0f, 1 },
-        { { -300.0f, 60.0f, -2260.0f }, 0.0f, 1 },
-        { { -300.0f, 60.0f, -2480.0f }, 0.0f, 1 },
-        { { -300.0f, 60.0f, -2700.0f }, 0.0f, 1 },
-        { { -300.0f, 60.0f, -2920.0f }, 0.0f, 1 },
-        { { -300.0f, 60.0f, -3140.0f }, 0.0f, 1 },
-        { { -300.0f, 60.0f, -3360.0f }, 0.0f, 1 },
-    },
-    {
-        { { 0.0f, 60.0f, -1820.0f }, 0.0f, 2 },
-        { { 0.0f, 60.0f, -2040.0f }, 0.0f, 2 },
-        { { 0.0f, 60.0f, -2260.0f }, 0.0f, 2 },
-        { { 0.0f, 60.0f, -2480.0f }, 0.0f, 2 },
-        { { 0.0f, 60.0f, -2700.0f }, 0.0f, 2 },
-        { { 0.0f, 60.0f, -2920.0f }, 0.0f, 2 },
-        { { 0.0f, 60.0f, -3140.0f }, 0.0f, 2 },
-        { { 0.0f, 60.0f, -3360.0f }, 0.0f, 2 },
-    },
-    {
-        { { 300.0f, 60.0f, -1820.0f }, 0.0f, 3 },
-        { { 300.0f, 60.0f, -2040.0f }, 0.0f, 3 },
-        { { 300.0f, 60.0f, -2260.0f }, 0.0f, 3 },
-        { { 300.0f, 60.0f, -2480.0f }, 0.0f, 3 },
-        { { 300.0f, 60.0f, -2700.0f }, 0.0f, 3 },
-        { { 300.0f, 60.0f, -2920.0f }, 0.0f, 3 },
-        { { 300.0f, 60.0f, -3140.0f }, 0.0f, 3 },
-        { { 300.0f, 60.0f, -3360.0f }, 0.0f, 3 },
-    },
-    {
-        { { 300.0f, 60.0f, 1820.0f }, 180.0f, 5 },
-        { { 300.0f, 60.0f, 2040.0f }, 180.0f, 5 },
-        { { 300.0f, 60.0f, 2260.0f }, 180.0f, 5 },
-        { { 300.0f, 60.0f, 2480.0f }, 180.0f, 5 },
-        { { 300.0f, 60.0f, 2700.0f }, 180.0f, 5 },
-        { { 300.0f, 60.0f, 2920.0f }, 180.0f, 5 },
-        { { 300.0f, 60.0f, 3140.0f }, 180.0f, 5 },
-        { { 300.0f, 60.0f, 3360.0f }, 180.0f, 5 },
-    },
-    {
-        { { 0.0f, 60.0f, 1820.0f }, 180.0f, 6 },
-        { { 0.0f, 60.0f, 2040.0f }, 180.0f, 6 },
-        { { 0.0f, 60.0f, 2260.0f }, 180.0f, 6 },
-        { { 0.0f, 60.0f, 2480.0f }, 180.0f, 6 },
-        { { 0.0f, 60.0f, 2700.0f }, 180.0f, 6 },
-        { { 0.0f, 60.0f, 2920.0f }, 180.0f, 6 },
-        { { 0.0f, 60.0f, 3140.0f }, 180.0f, 6 },
-        { { 0.0f, 60.0f, 3360.0f }, 180.0f, 6 },
-    },
-    {
-        { { -300.0f, 60.0f, 1820.0f }, 180.0f, 7 },
-        { { -300.0f, 60.0f, 2040.0f }, 180.0f, 7 },
-        { { -300.0f, 60.0f, 2260.0f }, 180.0f, 7 },
-        { { -300.0f, 60.0f, 2480.0f }, 180.0f, 7 },
-        { { -300.0f, 60.0f, 2700.0f }, 180.0f, 7 },
-        { { -300.0f, 60.0f, 2920.0f }, 180.0f, 7 },
-        { { -300.0f, 60.0f, 3140.0f }, 180.0f, 7 },
-        { { -300.0f, 60.0f, 3360.0f }, 180.0f, 7 },
-    },
+M666_ENEMYDEF lbl_1_data_2A0[48] = {
+    { { -300.0f, 60.0f, -1820.0f }, 0.0f, 1 },
+    { { -300.0f, 60.0f, -2040.0f }, 0.0f, 1 },
+    { { -300.0f, 60.0f, -2260.0f }, 0.0f, 1 },
+    { { -300.0f, 60.0f, -2480.0f }, 0.0f, 1 },
+    { { -300.0f, 60.0f, -2700.0f }, 0.0f, 1 },
+    { { -300.0f, 60.0f, -2920.0f }, 0.0f, 1 },
+    { { -300.0f, 60.0f, -3140.0f }, 0.0f, 1 },
+    { { -300.0f, 60.0f, -3360.0f }, 0.0f, 1 },
+    { { 0.0f, 60.0f, -1820.0f }, 0.0f, 2 },
+    { { 0.0f, 60.0f, -2040.0f }, 0.0f, 2 },
+    { { 0.0f, 60.0f, -2260.0f }, 0.0f, 2 },
+    { { 0.0f, 60.0f, -2480.0f }, 0.0f, 2 },
+    { { 0.0f, 60.0f, -2700.0f }, 0.0f, 2 },
+    { { 0.0f, 60.0f, -2920.0f }, 0.0f, 2 },
+    { { 0.0f, 60.0f, -3140.0f }, 0.0f, 2 },
+    { { 0.0f, 60.0f, -3360.0f }, 0.0f, 2 },
+    { { 300.0f, 60.0f, -1820.0f }, 0.0f, 3 },
+    { { 300.0f, 60.0f, -2040.0f }, 0.0f, 3 },
+    { { 300.0f, 60.0f, -2260.0f }, 0.0f, 3 },
+    { { 300.0f, 60.0f, -2480.0f }, 0.0f, 3 },
+    { { 300.0f, 60.0f, -2700.0f }, 0.0f, 3 },
+    { { 300.0f, 60.0f, -2920.0f }, 0.0f, 3 },
+    { { 300.0f, 60.0f, -3140.0f }, 0.0f, 3 },
+    { { 300.0f, 60.0f, -3360.0f }, 0.0f, 3 },
+    { { 300.0f, 60.0f, 1820.0f }, 180.0f, 5 },
+    { { 300.0f, 60.0f, 2040.0f }, 180.0f, 5 },
+    { { 300.0f, 60.0f, 2260.0f }, 180.0f, 5 },
+    { { 300.0f, 60.0f, 2480.0f }, 180.0f, 5 },
+    { { 300.0f, 60.0f, 2700.0f }, 180.0f, 5 },
+    { { 300.0f, 60.0f, 2920.0f }, 180.0f, 5 },
+    { { 300.0f, 60.0f, 3140.0f }, 180.0f, 5 },
+    { { 300.0f, 60.0f, 3360.0f }, 180.0f, 5 },
+    { { 0.0f, 60.0f, 1820.0f }, 180.0f, 6 },
+    { { 0.0f, 60.0f, 2040.0f }, 180.0f, 6 },
+    { { 0.0f, 60.0f, 2260.0f }, 180.0f, 6 },
+    { { 0.0f, 60.0f, 2480.0f }, 180.0f, 6 },
+    { { 0.0f, 60.0f, 2700.0f }, 180.0f, 6 },
+    { { 0.0f, 60.0f, 2920.0f }, 180.0f, 6 },
+    { { 0.0f, 60.0f, 3140.0f }, 180.0f, 6 },
+    { { 0.0f, 60.0f, 3360.0f }, 180.0f, 6 },
+    { { -300.0f, 60.0f, 1820.0f }, 180.0f, 7 },
+    { { -300.0f, 60.0f, 2040.0f }, 180.0f, 7 },
+    { { -300.0f, 60.0f, 2260.0f }, 180.0f, 7 },
+    { { -300.0f, 60.0f, 2480.0f }, 180.0f, 7 },
+    { { -300.0f, 60.0f, 2700.0f }, 180.0f, 7 },
+    { { -300.0f, 60.0f, 2920.0f }, 180.0f, 7 },
+    { { -300.0f, 60.0f, 3140.0f }, 180.0f, 7 },
+    { { -300.0f, 60.0f, 3360.0f }, 180.0f, 7 },
 };
 M666_FILE lbl_1_data_660[4] = {
     { DATANUM(DATA_m666, 0x23), HU3D_MOTATTR_LOOP },
@@ -1589,4 +1582,1387 @@ void fn_1_6030(int no)
 }
 
 /* @@PART2@@ */
+#include "game/printfunc.h"
+
+s16 fn_1_CB8C(s16 placeNo, s16 no);
+void fn_1_CBE8(s16 no);
+
+/* A guard runs to its switch. */
+void fn_1_6D70(s16 no)
+{
+    M666_OBJD84 *heiho = &lbl_1_bss_D84[no];
+    HuVecF pos;
+
+    Hu3DModelPosGet(heiho->mdlId, &pos);
+    switch (heiho->unk14) {
+        case 0:
+        case 1:
+        case 2:
+            if (heiho->unk20 == 180.0f) {
+                pos.z -= 2.5f;
+                if (pos.z <= lbl_1_data_728[0].pos.z) {
+                    pos.z = lbl_1_data_728[0].pos.z;
+                    fn_1_5264(no);
+                }
+            } else if (heiho->unk20 >= 0.0f && heiho->unk20 <= 180.0f) {
+                heiho->unk20 += 5.0f;
+            } else {
+                heiho->unk20 -= 5.0f;
+            }
+            break;
+        case 3:
+            if (heiho->unk20 == 90.0f) {
+                pos.x += 2.5f;
+                if (pos.x >= lbl_1_data_728[3].pos.x) {
+                    pos.x = lbl_1_data_728[3].pos.x;
+                    fn_1_5264(no);
+                }
+            } else if (heiho->unk20 <= 90.0f && heiho->unk20 >= -90.0f) {
+                heiho->unk20 += 5.0f;
+            } else {
+                heiho->unk20 -= 5.0f;
+            }
+            break;
+        case 4:
+        case 5:
+        case 6:
+            if (heiho->unk20 == 0.0f) {
+                pos.z += 2.5f;
+                if (pos.z >= lbl_1_data_728[4].pos.z) {
+                    pos.z = lbl_1_data_728[4].pos.z;
+                    fn_1_5264(no);
+                }
+            } else if (heiho->unk20 >= 0.0f && heiho->unk20 <= 180.0f) {
+                heiho->unk20 -= 5.0f;
+            } else {
+                heiho->unk20 += 5.0f;
+            }
+            break;
+        case 7:
+        case 8:
+            if (heiho->unk20 == -90.0f) {
+                pos.x -= 2.5f;
+                if (pos.x <= lbl_1_data_728[7].pos.x) {
+                    pos.x = lbl_1_data_728[7].pos.x;
+                    fn_1_5264(no);
+                }
+            } else if (heiho->unk20 <= 90.0f && heiho->unk20 >= -90.0f) {
+                heiho->unk20 -= 5.0f;
+            } else {
+                heiho->unk20 += 5.0f;
+            }
+            break;
+    }
+    while (heiho->unk20 > 180.0f) {
+        heiho->unk20 -= 360.0f;
+    }
+    while (heiho->unk20 <= -180.0f) {
+        heiho->unk20 += 360.0f;
+    }
+    Hu3DModelPosSetV(heiho->mdlId, &pos);
+    Hu3DModelRotSet(heiho->mdlId, 0.0f, heiho->unk20, 0.0f);
+}
+
+/* A guard turns back to the field after the switch. */
+void fn_1_7348(s16 no)
+{
+    M666_OBJD84 *heiho = &lbl_1_bss_D84[no];
+    HuVecF pos;
+
+    Hu3DModelPosGet(heiho->mdlId, &pos);
+    switch (heiho->unk14) {
+        case 0:
+        case 1:
+        case 2:
+            if (heiho->unk20 == 0.0f) {
+                fn_1_51F4(no);
+            } else if (heiho->unk20 >= 0.0f && heiho->unk20 <= 180.0f) {
+                heiho->unk20 -= 5.0f;
+            } else {
+                heiho->unk20 += 5.0f;
+            }
+            break;
+        case 3:
+            if (heiho->unk20 == -90.0f) {
+                fn_1_51F4(no);
+            } else if (heiho->unk20 <= 90.0f && heiho->unk20 >= -90.0f) {
+                heiho->unk20 -= 5.0f;
+            } else {
+                heiho->unk20 += 5.0f;
+            }
+            break;
+        case 4:
+        case 5:
+        case 6:
+            if (heiho->unk20 == 180.0f) {
+                fn_1_51F4(no);
+            } else if (heiho->unk20 >= 0.0f && heiho->unk20 <= 180.0f) {
+                heiho->unk20 += 5.0f;
+            } else {
+                heiho->unk20 -= 5.0f;
+            }
+            break;
+        case 7:
+        case 8:
+            if (heiho->unk20 == 90.0f) {
+                fn_1_51F4(no);
+            } else if (heiho->unk20 <= 90.0f && heiho->unk20 >= -90.0f) {
+                heiho->unk20 += 5.0f;
+            } else {
+                heiho->unk20 -= 5.0f;
+            }
+            break;
+    }
+    while (heiho->unk20 > 180.0f) {
+        heiho->unk20 -= 360.0f;
+    }
+    while (heiho->unk20 <= -180.0f) {
+        heiho->unk20 += 360.0f;
+    }
+    Hu3DModelPosSetV(heiho->mdlId, &pos);
+    Hu3DModelRotSet(heiho->mdlId, 0.0f, heiho->unk20, 0.0f);
+}
+
+/* The guards' frame update. */
+void fn_1_77B0(void)
+{
+    int i;
+    int j;
+    M666_OBJD84 *heiho;
+    HuVecF pos;
+    HuVecF pos2D;
+
+    for (i = 0; i < 3; i++) {
+        heiho = &lbl_1_bss_D84[i];
+        switch (heiho->unk12) {
+            case 1:
+                fn_1_6030(i);
+                break;
+            case 2:
+                fn_1_6D70(i);
+                break;
+            case 3:
+                if (Hu3DMotionTimeGet(heiho->mdlId) >= Hu3DMotionMaxTimeGet(heiho->mdlId)) {
+                    fn_1_CBE8(heiho->unk14);
+                    heiho->unk12 = 4;
+                    Hu3DMotionShiftSet(heiho->mdlId, heiho->motId[1], 0.0f, 8.0f, HU3D_MOTATTR_LOOP);
+                    for (j = 0; j < 10; j++) {
+                        HuSprAttrSet(heiho->unk10, j, HUSPR_ATTR_DISPOFF);
+                    }
+                }
+                if (Hu3DMotionTimeGet(heiho->mdlId) == 18.0f) {
+                    HuAudFXPlay(0x882);
+                }
+                break;
+            case 4:
+                fn_1_7348(i);
+                break;
+            case 6:
+                if (heiho->unk1A-- == 0) {
+                    heiho->unk12 = 0;
+                    HuSprAttrSet(heiho->unk10, 9, HUSPR_ATTR_DISPOFF);
+                    Hu3DMotionShiftSet(heiho->mdlId, heiho->motId[0], 0.0f, 8.0f, HU3D_MOTATTR_LOOP);
+                }
+                break;
+        }
+        Hu3DModelPosGet(heiho->mdlId, &pos);
+        Hu3D3Dto2D(&pos, HU3D_CAM0, &pos2D);
+        HuSprGrpPosSet(heiho->unk10, pos2D.x, pos2D.y - 50.0f);
+    }
+    fn_1_5A78();
+}
+
+void fn_1_79B4(void)
+{
+    int i;
+    int j;
+    M666_OBJD84 *heiho;
+
+    for (i = 0; i < 3; i++) {
+        heiho = &lbl_1_bss_D84[i];
+        heiho->unk12 = 5;
+        Hu3DMotionShiftSet(heiho->mdlId, heiho->motId[5], 0.0f, 8.0f, HU3D_MOTATTR_LOOP);
+        for (j = 0; j < 10; j++) {
+            HuSprAttrSet(heiho->unk10, j, HUSPR_ATTR_DISPOFF);
+        }
+    }
+}
+
+void fn_1_7A64(void)
+{
+    int i;
+    int j;
+    M666_OBJD84 *heiho;
+    HuVecF pos;
+
+    for (i = 0; i < 3; i++) {
+        heiho = &lbl_1_bss_D84[i];
+        if (heiho->unk12 == 5) {
+            Hu3DMotionShiftSet(heiho->mdlId, heiho->motId[0], 0.0f, 8.0f, HU3D_MOTATTR_LOOP);
+            heiho->unk12 = 0;
+            Hu3DModelPosGet(heiho->mdlId, &pos);
+            for (j = 0; j < 9; j++) {
+                if (heiho->unk14 == j && sqrtf(VECSquareDistance(&pos, &lbl_1_data_728[j].pos)) > 100.0f) {
+                    lbl_1_bss_DC[j].unk02 = 0;
+                    if (lbl_1_bss_DC[j].unk08 != -1) {
+                        HuAudFXStop(lbl_1_bss_DC[j].unk08);
+                        lbl_1_bss_DC[j].unk08 = -1;
+                    }
+                }
+            }
+        }
+    }
+}
+
+void fn_1_7CA0(void)
+{
+    int i;
+
+    for (i = 0; i < 3; i++) {
+        Hu3DMotionShiftSet(lbl_1_bss_D84[i].mdlId, lbl_1_bss_D84[i].motId[3], 0.0f, 8.0f, HU3D_MOTATTR_LOOP);
+    }
+}
+
+void fn_1_7D24(void)
+{
+    int i;
+
+    for (i = 0; i < 3; i++) {
+        Hu3DMotionShiftSet(lbl_1_bss_D84[i].mdlId, lbl_1_bss_D84[i].motId[0], 0.0f, 8.0f, HU3D_MOTATTR_LOOP);
+    }
+}
+
+void fn_1_7DA8(void)
+{
+    int i;
+    int j;
+
+    for (i = 0; i < 3; i++) {
+        if (lbl_1_bss_D84[i].unk12 == 1) {
+            lbl_1_bss_D84[i].unk12 = 0;
+            Hu3DMotionShiftSet(lbl_1_bss_D84[i].mdlId, lbl_1_bss_D84[i].motId[0], 0.0f, 8.0f, HU3D_MOTATTR_LOOP);
+            for (j = 0; j < 10; j++) {
+                HuSprAttrSet(lbl_1_bss_D84[i].unk10, j, HUSPR_ATTR_DISPOFF);
+            }
+        }
+    }
+}
+
+void fn_1_7E9C(void)
+{
+    int i;
+    M666_OBJD84 *heiho;
+
+    for (i = 0; i < 3; i++) {
+        heiho = &lbl_1_bss_D84[i];
+        if (heiho->unk12 != 7) {
+            heiho->unk12 = 7;
+            Hu3DMotionShiftSet(heiho->mdlId, heiho->motId[1], 0.0f, 8.0f, HU3D_MOTATTR_LOOP);
+        }
+        if (heiho->unk20 < 45.0f && heiho->unk20 > -135.0f) {
+            heiho->unk20 += 5.0f;
+            if (heiho->unk20 > 45.0f) {
+                heiho->unk20 = 45.0f;
+                Hu3DMotionShiftSet(heiho->mdlId, heiho->motId[0], 0.0f, 8.0f, HU3D_MOTATTR_LOOP);
+            }
+        } else if (heiho->unk20 != 45.0f) {
+            heiho->unk20 -= 5.0f;
+            if (heiho->unk20 < 45.0f) {
+                heiho->unk20 = 45.0f;
+                Hu3DMotionShiftSet(heiho->mdlId, heiho->motId[0], 0.0f, 8.0f, HU3D_MOTATTR_LOOP);
+            }
+        }
+        while (heiho->unk20 > 180.0f) {
+            heiho->unk20 -= 360.0f;
+        }
+        while (heiho->unk20 <= -180.0f) {
+            heiho->unk20 += 360.0f;
+        }
+        Hu3DModelRotSet(heiho->mdlId, 0.0f, heiho->unk20, 0.0f);
+    }
+}
+
+void fn_1_80E0(void)
+{
+    int i;
+
+    for (i = 0; i < 3; i++) {
+        Hu3DMotionShiftSet(lbl_1_bss_D84[i].mdlId, lbl_1_bss_D84[i].motId[3], 0.0f, 8.0f, HU3D_MOTATTR_LOOP);
+    }
+}
+
+void fn_1_8164(void)
+{
+    int i;
+
+    for (i = 0; i < 3; i++) {
+        Hu3DMotionShiftSet(lbl_1_bss_D84[i].mdlId, lbl_1_bss_D84[i].motId[6], 0.0f, 8.0f, HU3D_MOTATTR_NONE);
+    }
+}
+
+/* Create the six queues of bombs. */
+void fn_1_81E4(void)
+{
+    int i;
+    int j;
+    int k;
+    s16 srcMdlId;
+    s16 mdlId;
+    s16 motId;
+
+    for (i = 0; i < 6; i++) {
+        for (j = 0; j < 8; j++) {
+            if (i == 0 && j == 0) {
+                mdlId = srcMdlId = Hu3DModelCreateData(DATANUM(DATA_m666, 0x22));
+            } else {
+                mdlId = Hu3DModelLink(srcMdlId);
+            }
+            Hu3DModelPosSetV(mdlId, &lbl_1_data_2A0[(i * 8) + j].pos);
+            Hu3DModelRotSet(mdlId, 0.0f, lbl_1_data_2A0[(i * 8) + j].rotY, 0.0f);
+            lbl_1_bss_604[i][j].mdlId = mdlId;
+            Hu3DModelShadowSet(mdlId);
+            for (k = 0; k < 4; k++) {
+                motId = Hu3DJointMotionData(mdlId, lbl_1_data_660[k].dataNum);
+                lbl_1_bss_604[i][j].motId[k] = motId;
+            }
+            Hu3DMotionSet(mdlId, lbl_1_bss_604[i][j].motId[1]);
+            Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
+            lbl_1_bss_604[i][j].unk16 = j;
+            lbl_1_bss_604[i][j].unk18 = 0;
+            lbl_1_bss_580[i].unk02[j] = j;
+            mdlId = Hu3DModelCreateData(DATANUM(DATA_m666, 0x2D));
+            Hu3DMotionSpeedSet(mdlId, 0.0f);
+            Hu3DModelAttrSet(mdlId, HU3D_ATTR_DISPOFF);
+            lbl_1_bss_604[i][j].unk14 = mdlId;
+            lbl_1_bss_604[i][j].actor = lbl_1_bss_604[i][j].blastActor = NULL;
+            mdlId = Hu3DModelLink(srcMdlId);
+            Hu3DModelShadowSet(mdlId);
+            Hu3DModelAttrSet(mdlId, HU3D_ATTR_DISPOFF);
+            lbl_1_bss_604[i][j].unk0A = mdlId;
+        }
+    }
+}
+
+void fn_1_84C4(void)
+{
+    int i;
+    int j;
+
+    for (i = 0; i < 6; i++) {
+        for (j = 0; j < 8; j++) {
+            if (lbl_1_bss_604[i][j].unk18 == 4) {
+                lbl_1_bss_604[i][j].unk1A = 180;
+            }
+        }
+    }
+}
+
+/* Give a bomb its walking actor. */
+void fn_1_854C(s16 no, s16 bomNo)
+{
+    MGACTOR_PARAM param;
+    HuVecF pos;
+
+    if (!lbl_1_bss_604[no][bomNo].actor) {
+        Hu3DModelPosGet(lbl_1_bss_604[no][bomNo].mdlId, &pos);
+        param.height = 100.0f;
+        param.radius = 50.0f;
+        param.param = 4 + (no * 8) + bomNo;
+        param.type = 1;
+        param.attr = 0;
+        param.narrowHook = fn_1_4378;
+        param.correctHook = NULL;
+        lbl_1_bss_604[no][bomNo].actor = MgActorCreate(&param, lbl_1_bss_604[no][bomNo].mdlId);
+        MgActorPosSet(lbl_1_bss_604[no][bomNo].actor, &pos);
+        if (no >= 3) {
+            MgActorRotYSet(lbl_1_bss_604[no][bomNo].actor, 180.0f);
+            lbl_1_bss_604[no][bomNo].unk24 = 180.0f;
+        }
+    }
+}
+
+/* Give a bomb the actor of its blast. */
+void fn_1_8720(s16 no, s16 bomNo)
+{
+    MGACTOR_PARAM param;
+    HuVecF pos;
+
+    if (!lbl_1_bss_604[no][bomNo].blastActor) {
+        Hu3DModelPosGet(lbl_1_bss_604[no][bomNo].unk14, &pos);
+        param.height = 200.0f;
+        param.radius = 100.0f;
+        param.param = 0x34 + (no * 8) + bomNo;
+        param.type = 2;
+        param.attr = 2;
+        param.narrowHook = NULL;
+        param.correctHook = NULL;
+        lbl_1_bss_604[no][bomNo].blastActor = MgActorCreate(&param, lbl_1_bss_604[no][bomNo].unk14);
+        MgActorPosSet(lbl_1_bss_604[no][bomNo].blastActor, &pos);
+        MgActorGravitySet(lbl_1_bss_604[no][bomNo].blastActor, 0.0f);
+    }
+}
+
+void fn_1_88B4(s16 no, s16 bomNo)
+{
+    if (lbl_1_bss_604[no][bomNo].actor) {
+        MgActorKill(lbl_1_bss_604[no][bomNo].actor);
+        lbl_1_bss_604[no][bomNo].actor = NULL;
+    }
+}
+
+void fn_1_8964(s16 no, s16 bomNo)
+{
+    if (lbl_1_bss_604[no][bomNo].blastActor) {
+        MgActorKill(lbl_1_bss_604[no][bomNo].blastActor);
+        lbl_1_bss_604[no][bomNo].blastActor = NULL;
+    }
+}
+
+/* Put a used bomb back at the end of its queue. */
+void fn_1_8A14(s16 no, s16 bomNo)
+{
+    M666_GROUP *launcher = &lbl_1_bss_580[no];
+    M666_ENEMY *bom = &lbl_1_bss_604[no][bomNo];
+
+    launcher->unk02[launcher->unk12] = bomNo;
+    lbl_1_bss_604[no][bomNo].unk16 = launcher->unk12;
+    launcher->unk12++;
+    Hu3DModelPosSetV(bom->mdlId, &lbl_1_data_2A0[(no * 8) + 7].pos);
+    Hu3DModelRotSet(bom->mdlId, 0.0f, lbl_1_data_2A0[(no * 8) + 7].rotY, 0.0f);
+    Hu3DModelAttrReset(bom->mdlId, HU3D_ATTR_DISPOFF);
+    bom->unk18 = 1;
+    Hu3DMotionShiftSet(bom->mdlId, bom->motId[2], 0.0f, 8.0f, HU3D_MOTATTR_LOOP);
+    Hu3DMotionSpeedSet(bom->mdlId, 1.0f);
+}
+
+/* A walking bomb chases the player it saw nearest on frame 5. */
+void fn_1_8B88(int no, int bomNo)
+{
+    M666_ENEMY *bom = &lbl_1_bss_604[no][bomNo];
+    MGACTOR *actor = bom->actor;
+    MGPLAYER *playerP;
+    MGACTOR *playerActor;
+    HuVecF vel;
+    HuVecF pos;
+    HuVecF playerPos;
+    HuVecF areaPos;
+    int i;
+    s16 nearNo;
+    int areaX;
+    int areaZ;
+    float nearDist;
+    float dist;
+    float angle;
+    float diff;
+
+    if (bom->unk1A == 5) {
+        nearDist = 10000.0f;
+        nearNo = -1;
+        MgActorPosGet(bom->actor, &pos);
+        for (i = 0; i < 3; i++) {
+            if (lbl_1_bss_8[i].unk10 == 0) {
+                playerP = lbl_1_bss_8[i].player;
+                playerActor = playerP->actor;
+                MgActorPosGet(playerActor, &playerPos);
+                dist = sqrtf(VECSquareDistance(&pos, &playerPos));
+                if (nearDist >= dist) {
+                    nearDist = dist;
+                    nearNo = i;
+                }
+            }
+        }
+        bom->unk1C = nearNo;
+    }
+    if (bom->unk1C != -1) {
+        playerP = lbl_1_bss_8[bom->unk1C].player;
+        playerActor = playerP->actor;
+        MgActorPosGet(playerActor, &playerPos);
+        MgActorPosGet(bom->actor, &pos);
+        vel.x = playerPos.x - pos.x;
+        vel.y = 0.0f;
+        vel.z = playerPos.z - pos.z;
+        angle = HuAtan(vel.x, vel.z);
+        diff = angle - bom->unk24;
+        while (diff > 180.0f) {
+            diff -= 360.0f;
+        }
+        while (diff <= -180.0f) {
+            diff += 360.0f;
+        }
+        if (fabs(diff) < 5.0) {
+            bom->unk24 = angle;
+        } else if (diff > 0.0f) {
+            bom->unk24 += 5.0f;
+        } else {
+            bom->unk24 -= 5.0f;
+        }
+    }
+    MgActorRotYSet(bom->actor, bom->unk24);
+    vel.x = 0.0f;
+    vel.y = 0.0f;
+    vel.z = 5.0f;
+    MgActorPushSet(actor, &vel);
+    MgActorPosGet(bom->actor, &areaPos);
+    if (areaPos.x <= -150.0f) {
+        areaX = 0;
+    } else if (areaPos.x >= 150.0f) {
+        areaX = 2;
+    } else {
+        areaX = 1;
+    }
+    if (areaPos.z <= -150.0f) {
+        areaZ = 0;
+    } else if (areaPos.z >= 150.0f) {
+        areaZ = 2;
+    } else {
+        areaZ = 1;
+    }
+    bom->unk1E = areaX + (areaZ * 3);
+}
+
+/* Explode a bomb. */
+void fn_1_901C(int no, int bomNo)
+{
+    M666_ENEMY *bom = &lbl_1_bss_604[no][bomNo];
+    HuVecF pos;
+
+    Hu3DModelAttrSet(bom->unk0A, HU3D_ATTR_DISPOFF);
+    Hu3DModelAttrReset(bom->mdlId, HU3D_ATTR_DISPOFF);
+    Hu3DModelPosGet(bom->mdlId, &pos);
+    bom->unk18 = 6;
+    bom->unk1A = 0;
+    Hu3DModelPosSetV(bom->unk14, &pos);
+    Hu3DModelAttrReset(bom->unk14, HU3D_ATTR_DISPOFF);
+    Hu3DModelAttrSet(bom->mdlId, HU3D_ATTR_DISPOFF);
+    Hu3DMotionSpeedSet(bom->unk14, 1.0f);
+    Hu3DMotionTimeSet(bom->unk14, 0.0f);
+    fn_1_88B4(no, bomNo);
+    fn_1_1858(0);
+    fn_1_1198(0);
+    HuAudFXPlayPan(0x883, 64.0 - (32.0 * HuSin(pos.x)));
+}
+
+float lbl_1_data_810[8] = {
+    820.0f, 1040.0f, 1260.0f, 1480.0f, 1700.0f, 1700.0f, 1700.0f, 1700.0f,
+};
+
+/* The bombs' frame update. */
+void fn_1_9260(void)
+{
+    int i;
+    int j;
+    M666_ENEMY *bom;
+    HuVecF pos;
+    float rotY;
+
+    lbl_1_bss_E90 = 0;
+    lbl_1_bss_E94.x = lbl_1_bss_E94.y = lbl_1_bss_E94.z = 0.0f;
+    for (i = 0; i < 6; i++) {
+        for (j = 0; j < 8; j++) {
+            bom = &lbl_1_bss_604[i][j];
+            Hu3DModelPosGet(bom->mdlId, &pos);
+            switch (bom->unk18) {
+                case 1:
+                    if (fabs(pos.z) > lbl_1_data_810[bom->unk16]) {
+                        pos.z += (i < 3) ? 5.0f : -5.0f;
+                    } else {
+                        Hu3DMotionShiftSet(bom->mdlId, bom->motId[0], 0.0f, 8.0f, HU3D_MOTATTR_LOOP);
+                        bom->unk18 = 0;
+                    }
+                    break;
+                case 2:
+                    break;
+                case 3:
+                    Hu3DModelPosGet(bom->mdlId, &pos);
+                    pos.y += bom->unk20;
+                    pos.z += (i < 3) ? 5.0f : -5.0f;
+                    bom->unk20 -= 1.0f;
+                    if (pos.y <= 0.0f) {
+                        Hu3DMotionShiftSet(bom->mdlId, bom->motId[1], 0.0f, 8.0f, HU3D_MOTATTR_LOOP);
+                        fn_1_854C(i, j);
+                        pos.y = 0.0f;
+                        bom->unk18 = 4;
+                        if (MgSeqModeGet() == MGSEQ_MODE_MAIN) {
+                            bom->unk1A = 0;
+                        } else {
+                            bom->unk1A = 180;
+                        }
+                        bom->unk1C = -1;
+                    }
+                    Hu3DModelPosSetV(bom->mdlId, &pos);
+                    break;
+                case 4:
+                    fn_1_8B88(i, j);
+                    if (bom->unk1A++ >= 180) {
+                        bom->unk18 = 5;
+                        MgActorPosGet(bom->actor, &pos);
+                        Hu3DModelPosSetV(bom->unk0A, &pos);
+                        Hu3DModelAttrSet(bom->mdlId, HU3D_ATTR_DISPOFF);
+                        Hu3DModelAttrReset(bom->unk0A, HU3D_ATTR_DISPOFF);
+                        Hu3DMotionSet(bom->unk0A, bom->motId[3]);
+                        MgActorRotYGet(bom->actor, &rotY);
+                        Hu3DModelRotSet(bom->unk0A, 0.0f, rotY, 0.0f);
+                        HuAudFXPlayPan(0x3A1, 64.0 - (32.0 * HuSin(pos.x)));
+                        bom->unk1A = 0;
+                    }
+                    break;
+                case 5:
+                    if (bom->unk1A++ >= 60) {
+                        fn_1_901C(i, j);
+                    }
+                    break;
+                case 6:
+                    if (Hu3DMotionTimeGet(bom->unk14) >= Hu3DMotionMaxTimeGet(bom->unk14)) {
+                        fn_1_8A14(i, j);
+                        return;
+                    }
+                    break;
+            }
+            Hu3DModelPosSetV(bom->mdlId, &pos);
+            if (Hu3DMotionTimeGet(bom->unk14) >= Hu3DMotionMaxTimeGet(bom->unk14)) {
+                Hu3DModelAttrSet(bom->unk14, HU3D_ATTR_DISPOFF);
+                fn_1_8964(i, j);
+            }
+            if (bom->unk18 >= 3) {
+                if (bom->unk18 <= 5) {
+                    Hu3DModelPosGet(bom->mdlId, &pos);
+                } else {
+                    Hu3DModelPosGet(bom->unk14, &pos);
+                }
+                lbl_1_bss_E94.x += pos.x;
+                lbl_1_bss_E94.z += pos.z;
+                lbl_1_bss_E90++;
+            }
+        }
+    }
+    if (lbl_1_bss_E90 != 0) {
+        lbl_1_bss_E94.x /= lbl_1_bss_E90;
+        lbl_1_bss_E94.z /= lbl_1_bss_E90;
+    }
+}
+
+/* Fire the first bomb of a launcher. */
+void fn_1_9D3C(s16 no)
+{
+    M666_ENEMY *bom;
+
+    if (lbl_1_bss_580[no].unk14 == 0) {
+        lbl_1_bss_580[no].unk14 = 1;
+        bom = &lbl_1_bss_604[no][lbl_1_bss_580[no].unk02[0]];
+        Hu3DModelHookSet(lbl_1_bss_580[no].mdlId, "itemhook_bom", bom->mdlId);
+        Hu3DModelPosSet(bom->mdlId, 0.0f, 0.0f, 0.0f);
+        Hu3DModelRotSet(bom->mdlId, 0.0f, 0.0f, 0.0f);
+        Hu3DMotionSpeedSet(lbl_1_bss_580[no].mdlId, 1.0f);
+        Hu3DMotionTimeSet(lbl_1_bss_580[no].mdlId, 0.0f);
+        Hu3DModelAttrReset(lbl_1_bss_580[no].mdlId, HU3D_MOTATTR_REV);
+        HuAudFXPlay(0x87E);
+    }
+}
+
+void fn_1_9ED8(void)
+{
+    int i;
+    int j;
+
+    for (i = 0; i < 6; i++) {
+        for (j = 0; j < 8; j++) {
+            lbl_1_bss_604[i][j].unk18 = 1;
+        }
+    }
+}
+
+/* The launchers' frame update. */
+void fn_1_9F3C(void)
+{
+    int i;
+    int j;
+    M666_GROUP *launcher;
+    M666_ENEMY *bom;
+    HuVecF pos;
+
+    for (i = 0; i < 6; i++) {
+        launcher = &lbl_1_bss_580[i];
+        switch (launcher->unk14) {
+            case 1:
+                if (Hu3DMotionTimeGet(launcher->mdlId) >= Hu3DMotionMaxTimeGet(launcher->mdlId)) {
+                    bom = &lbl_1_bss_604[i][launcher->unk02[0]];
+                    Hu3DModelObjPosGet(launcher->mdlId, "itemhook_bom", &pos);
+                    Hu3DModelHookReset(launcher->mdlId);
+                    Hu3DModelPosSetV(bom->mdlId, &pos);
+                    if (i >= 3) {
+                        Hu3DModelRotSet(bom->mdlId, 0.0f, 180.0f, 0.0f);
+                    }
+                    Hu3DModelAttrSet(launcher->mdlId, HU3D_MOTATTR_REV);
+                    bom->unk18 = 3;
+                    bom->unk20 = 8.0f;
+                    launcher->unk14 = 2;
+                }
+                break;
+            case 2:
+                if (Hu3DMotionTimeGet(launcher->mdlId) < 10.0f) {
+                    launcher->unk14 = 3;
+                    if (launcher->unk12 > 1) {
+                        for (j = 0; j < launcher->unk12 - 1; j++) {
+                            launcher->unk02[j] = launcher->unk02[j + 1];
+                            bom = &lbl_1_bss_604[i][launcher->unk02[j]];
+                            bom->unk18 = 1;
+                            bom->unk16--;
+                            Hu3DMotionShiftSet(bom->mdlId, bom->motId[2], 0.0f, 8.0f, HU3D_MOTATTR_LOOP);
+                        }
+                        launcher->unk12--;
+                    } else {
+                        launcher->unk02[0] = -1;
+                        launcher->unk12 = 0;
+                    }
+                }
+                break;
+            case 3:
+                if (launcher->unk12 != 0 && lbl_1_bss_604[i][launcher->unk02[0]].unk18 == 0) {
+                    launcher->unk14 = 0;
+                }
+                break;
+        }
+    }
+}
+
+/* Create the three lanes of killers and their smoke. */
+void fn_1_A1CC(void)
+{
+    int i;
+    int j;
+    int k;
+    s16 srcMdlId;
+    s16 mdlId;
+
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 3; j++) {
+            if (i == 0 && j == 0) {
+                mdlId = srcMdlId = Hu3DModelCreateData(DATANUM(DATA_m666, 0x2B));
+            } else {
+                mdlId = Hu3DModelLink(srcMdlId);
+            }
+            Hu3DModelPosSetV(mdlId, &lbl_1_data_210[(i * 3) + j]);
+            Hu3DModelRotSet(mdlId, 0.0f, lbl_1_data_27C[(i * 3) + j], 0.0f);
+            Hu3DModelScaleSet(mdlId, 0.5f, 0.5f, 0.5f);
+            Hu3DModelShadowSet(mdlId);
+            lbl_1_bss_148[i][j].mdlId = mdlId;
+            lbl_1_bss_148[i][j].unk6A = j;
+            lbl_1_bss_148[i][j].unk74 = 1.0f;
+            for (k = 0; k < 8; k++) {
+                mdlId = Hu3DModelCreateData(DATANUM(DATA_m666, 0x2C));
+                Hu3DModelAttrSet(mdlId, HU3D_ATTR_DISPOFF);
+                lbl_1_bss_148[i][j].unk08[k].unk00 = mdlId;
+                lbl_1_bss_148[i][j].unk08[k].unk02 = FALSE;
+                lbl_1_bss_148[i][j].unk08[k].unk04 = lbl_1_bss_148[i][j].unk08[k].unk08 = 0.0f;
+            }
+        }
+    }
+}
+
+/* Start one puff of smoke behind a killer. */
+void fn_1_A430(s16 no, s16 killerNo)
+{
+    int i;
+    HuVecF pos;
+
+    for (i = 0; i < 8; i++) {
+        if (lbl_1_bss_148[no][killerNo].unk08[i].unk02 == FALSE) {
+            Hu3DModelPosGet(lbl_1_bss_148[no][killerNo].mdlId, &pos);
+            pos.x += (no == 0) ? 200.0f : -200.0f;
+            pos.x += -30.0f + (s32)frandmod(60);
+            pos.y += -30.0f + (s32)frandmod(60);
+            pos.z += -30.0f + (s32)frandmod(60);
+            Hu3DModelPosSetV(lbl_1_bss_148[no][killerNo].unk08[i].unk00, &pos);
+            Hu3DModelAttrReset(lbl_1_bss_148[no][killerNo].unk08[i].unk00, HU3D_ATTR_DISPOFF);
+            Hu3DModelTPLvlSet(lbl_1_bss_148[no][killerNo].unk08[i].unk00, 1.0f);
+            Hu3DModelScaleSet(lbl_1_bss_148[no][killerNo].unk08[i].unk00, 1.0f, 1.0f, 1.0f);
+            lbl_1_bss_148[no][killerNo].unk08[i].unk02 = TRUE;
+            lbl_1_bss_148[no][killerNo].unk08[i].unk08 = 1.0f;
+            lbl_1_bss_148[no][killerNo].unk08[i].unk04 = 1.0f;
+            break;
+        }
+    }
+}
+
+float lbl_1_data_830[3] = {
+    720.0f, 1100.0f, 1380.0f,
+};
+
+/* The killers' frame update. */
+void fn_1_A798(void)
+{
+    int i;
+    int j;
+    int k;
+    M666_OBJ148 *killer;
+    M666_OBJ148SUB *smoke;
+    HuVecF pos;
+
+    for (i = 0; i < 9; i++) {
+        lbl_1_bss_EA0[i] = 0;
+    }
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 3; j++) {
+            killer = &lbl_1_bss_148[i][j];
+            Hu3DModelPosGet(killer->mdlId, &pos);
+            switch (killer->unk68) {
+                case 1:
+                    if (fabs(pos.x) != lbl_1_data_830[killer->unk6A]) {
+                        killer->unk68 = 2;
+                    }
+                    break;
+                case 2:
+                    Hu3DModelTPLvlSet(killer->mdlId, 1.0f);
+                    if (fabs(pos.x) > lbl_1_data_830[killer->unk6A]) {
+                        pos.x += (i == 0) ? -5.0f : 5.0f;
+                    } else {
+                        pos.x = (i == 0) ? lbl_1_data_830[killer->unk6A] : -lbl_1_data_830[killer->unk6A];
+                        killer->unk68 = 1;
+                    }
+                    break;
+                case 3:
+                    if (killer->unk70 < 800.0f / 60.0f) {
+                        killer->unk70 += 40.0f / 60.0f;
+                    }
+                    if (i == 0) {
+                        pos.x -= killer->unk70;
+                    } else {
+                        pos.x += killer->unk70;
+                    }
+                    if (fabs(pos.x) < 300.0) {
+                        for (k = 0; k < 3; k++) {
+                            if (k != j) {
+                                lbl_1_bss_148[i][k].unk6A--;
+                            }
+                        }
+                        HuAudFXPlay(0x87F);
+                        killer->unk68 = 4;
+                    }
+                    break;
+                case 4:
+                    if (killer->unk70 < 800.0f / 60.0f) {
+                        killer->unk70 += 40.0f / 60.0f;
+                    }
+                    if (i == 0) {
+                        pos.x -= killer->unk70;
+                    } else {
+                        pos.x += killer->unk70;
+                    }
+                    if (fabs(pos.x) > 2000.0) {
+                        killer->unk70 = 0.0f;
+                        killer->unk68 = 2;
+                        pos.x = (i == 0) ? lbl_1_data_830[2] : -lbl_1_data_830[2];
+                    }
+                    break;
+            }
+            Hu3DModelPosSetV(lbl_1_bss_148[i][j].mdlId, &pos);
+            if (killer->unk68 == 3 || killer->unk68 == 4) {
+                if (MgSeqModeGet() >= MGSEQ_MODE_FINISH) {
+                    killer->unk74 -= 0.02f;
+                    if (killer->unk74 < 0.0f) {
+                        killer->unk74 = 0.0f;
+                    }
+                    Hu3DModelTPLvlSet(killer->mdlId, killer->unk74);
+                } else if (killer->unk6C++ > 12) {
+                    killer->unk6C = 0;
+                    fn_1_A430(i, j);
+                }
+                switch (i) {
+                    case 0:
+                        if (pos.x <= -500.0f) {
+                            break;
+                        }
+                        if (pos.x <= -300.0f) {
+                            lbl_1_bss_EA0[3] = 1;
+                        } else if (pos.x <= -150.0f) {
+                            lbl_1_bss_EA0[3] = lbl_1_bss_EA0[4] = 1;
+                        } else {
+                            lbl_1_bss_EA0[3] = lbl_1_bss_EA0[4] = lbl_1_bss_EA0[5] = 1;
+                        }
+                        break;
+                    case 1:
+                        if (pos.x >= 500.0f) {
+                            break;
+                        }
+                        if (pos.x >= 300.0f) {
+                            lbl_1_bss_EA0[8] = 1;
+                        } else if (pos.x >= 150.0f) {
+                            lbl_1_bss_EA0[8] = lbl_1_bss_EA0[7] = 1;
+                        } else {
+                            lbl_1_bss_EA0[8] = lbl_1_bss_EA0[7] = lbl_1_bss_EA0[6] = 1;
+                        }
+                        break;
+                    case 2:
+                        if (pos.x >= 500.0f) {
+                            break;
+                        }
+                        if (pos.x >= 300.0f) {
+                            lbl_1_bss_EA0[2] = 1;
+                        } else if (pos.x >= 150.0f) {
+                            lbl_1_bss_EA0[2] = lbl_1_bss_EA0[1] = 1;
+                        } else {
+                            lbl_1_bss_EA0[2] = lbl_1_bss_EA0[1] = lbl_1_bss_EA0[0] = 1;
+                        }
+                        break;
+                }
+            }
+            for (k = 0; k < 8; k++) {
+                smoke = &lbl_1_bss_148[i][j].unk08[k];
+                if (smoke->unk02) {
+                    smoke->unk04 += 0.01 + ((s32)frandmod(100) / 10000.0f);
+                    smoke->unk08 -= 0.01;
+                    if (smoke->unk08 <= 0.0f) {
+                        smoke->unk08 = 0.0f;
+                        smoke->unk02 = FALSE;
+                        Hu3DModelAttrSet(smoke->unk00, HU3D_ATTR_DISPOFF);
+                    }
+                    Hu3DModelTPLvlSet(smoke->unk00, smoke->unk08);
+                    Hu3DModelScaleSet(smoke->unk00, smoke->unk04, smoke->unk04, smoke->unk04);
+                }
+            }
+        }
+    }
+}
+
+void fn_1_B30C(void)
+{
+    int i;
+    int j;
+
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 3; j++) {
+            lbl_1_bss_148[i][j].unk68 = 2;
+        }
+    }
+}
+
+/* Launch the first killer of a lane. */
+void fn_1_B370(s16 no)
+{
+    int i;
+
+    for (i = 0; i < 3; i++) {
+        if (lbl_1_bss_148[no][i].unk6A == 0) {
+            break;
+        }
+    }
+    if (i != 3 && lbl_1_bss_148[no][i].unk68 == 1) {
+        lbl_1_bss_148[no][i].unk6A = 2;
+        lbl_1_bss_148[no][i].unk68 = 3;
+        fn_1_1858(1);
+        fn_1_1198(1);
+        HuAudFXPlay(0x880);
+    }
+}
+
+/* Leftover: fills the parameters of a killer's actor and never creates it. */
+void fn_1_B4F4(s16 no, s16 killerNo)
+{
+    MGACTOR_PARAM param;
+
+    param.height = 100.0f;
+    param.radius = 50.0f;
+    param.param = 0x64 + (no * 3) + killerNo;
+    param.type = 3;
+    param.attr = 0;
+    param.narrowHook = NULL;
+    param.correctHook = NULL;
+}
+
+void fn_1_B558(void)
+{
+}
+
+/* Create the three falling balls. */
+void fn_1_B55C(void)
+{
+    int i;
+    s16 srcMdlId;
+    s16 mdlId;
+
+    for (i = 0; i < 3; i++) {
+        if (i == 0) {
+            mdlId = srcMdlId = Hu3DModelCreateData(DATANUM(DATA_m666, 0x29));
+        } else {
+            mdlId = Hu3DModelLink(srcMdlId);
+        }
+        Hu3DModelShadowSet(mdlId);
+        Hu3DModelAttrSet(mdlId, HU3D_ATTR_DISPOFF);
+        lbl_1_bss_E3C[i].mdlId = mdlId;
+        mdlId = Hu3DModelCreateData(DATANUM(DATA_m666, 0x2A));
+        Hu3DModelAttrSet(mdlId, HU3D_ATTR_DISPOFF);
+        Hu3DMotionSpeedSet(mdlId, 0.0f);
+        lbl_1_bss_E3C[i].unk06 = mdlId;
+    }
+}
+
+void fn_1_B654(s16 no)
+{
+    MGACTOR_PARAM param;
+    HuVecF pos;
+
+    if (!lbl_1_bss_E3C[no].actor && MgSeqModeGet() == MGSEQ_MODE_MAIN) {
+        Hu3DModelPosGet(lbl_1_bss_E3C[no].mdlId, &pos);
+        param.height = 100.0f;
+        param.radius = 120.0f;
+        param.param = no + 0x6D;
+        param.type = 4;
+        param.attr = 0;
+        param.narrowHook = NULL;
+        param.correctHook = NULL;
+        lbl_1_bss_E3C[no].actor = MgActorCreate(&param, lbl_1_bss_E3C[no].mdlId);
+        MgActorPosSet(lbl_1_bss_E3C[no].actor, &pos);
+        MgActorGravitySet(lbl_1_bss_E3C[no].actor, 0.0f);
+    }
+}
+
+void fn_1_B794(s16 no)
+{
+    HuVecF pos;
+
+    if (lbl_1_bss_E3C[no].actor) {
+        MgActorPosGet(lbl_1_bss_E3C[no].actor, &pos);
+        MgActorKill(lbl_1_bss_E3C[no].actor);
+        lbl_1_bss_E3C[no].actor = NULL;
+        Hu3DModelPosSetV(lbl_1_bss_E3C[no].mdlId, &pos);
+    }
+}
+
+/* The balls' frame update. */
+void fn_1_B854(void)
+{
+    s16 mode = MgSeqModeGet();
+    int i;
+    int j;
+    int k;
+    M666_OBJE3C *ball;
+    HuVecF pos;
+    HuVecF bomPos;
+
+    for (i = 0; i < 3; i++) {
+        ball = &lbl_1_bss_E3C[i];
+        if (ball->unk08 == 0) {
+            continue;
+        }
+        Hu3DModelPosGet(ball->mdlId, &pos);
+        switch (ball->unk08) {
+            case 1:
+                if (ball->unk0C > 0) {
+                    if (mode != MGSEQ_MODE_MAIN) {
+                        ball->unk08 = 0;
+                    }
+                    ball->unk0C--;
+                    continue;
+                }
+                if (mode != MGSEQ_MODE_MAIN && ball->unk10 == 0) {
+                    ball->unk14 -= 0.1;
+                    if (ball->unk14 < 0.0f) {
+                        ball->unk14 = 0.0f;
+                    }
+                    Hu3DModelTPLvlSet(ball->unk06, ball->unk14);
+                }
+                Hu3DModelAttrReset(ball->mdlId, HU3D_ATTR_DISPOFF);
+                Hu3DModelTPLvlSet(ball->mdlId, ball->unk14);
+                ball->unk18 += 2.5f;
+                pos.y -= ball->unk18;
+                if (pos.y <= 0.0f) {
+                    if (ball->unk0E == FALSE) {
+                        HuAudFXPlayPan(0x3AB, 64.0 - (32.0 * HuSin(pos.x)));
+                        HuAudFXPlayPan(0x3AA, 64.0 - (32.0 * HuSin(pos.x)));
+                        Hu3DModelAttrReset(ball->unk06, HU3D_ATTR_DISPOFF);
+                        Hu3DMotionTimeSet(ball->unk06, 0.0f);
+                        Hu3DMotionSpeedSet(ball->unk06, 1.0f);
+                        fn_1_1858(1);
+                        fn_1_1198(1);
+                        ball->unk0E = TRUE;
+                    }
+                    pos.y = 0.0f;
+                    ball->unk18 *= -0.2;
+                    if (fabs(ball->unk18) < 1.0) {
+                        fn_1_B654(i);
+                        ball->unk08 = 2;
+                        if (i < 2) {
+                            lbl_1_bss_E3C[i + 1].unk08 = 1;
+                            lbl_1_bss_E3C[i + 1].unk0C = frandmod(15) + 5;
+                        } else {
+                            for (j = 0; j < 3; j++) {
+                                lbl_1_bss_E3C[j].unk08 = 3;
+                                if (MgSeqModeGet() == MGSEQ_MODE_MAIN) {
+                                    lbl_1_bss_E3C[j].unk0C = 60;
+                                }
+                            }
+                        }
+                    }
+                }
+                if (pos.y <= 100.0f) {
+                    for (j = 0; j < 6; j++) {
+                        for (k = 0; k < 8; k++) {
+                            if (lbl_1_bss_604[j][k].unk18 == 4 || lbl_1_bss_604[j][k].unk18 == 5) {
+                                if (lbl_1_bss_604[j][k].actor) {
+                                    MgActorPosGet(lbl_1_bss_604[j][k].actor, &bomPos);
+                                    if (50.0f + bomPos.x > pos.x - 100.0f && bomPos.x - 50.0f < 100.0f + pos.x
+                                        && 50.0f + bomPos.z > pos.z - 100.0f && bomPos.z - 50.0f < 100.0f + pos.z) {
+                                        fn_1_901C(j, k);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                break;
+            case 2:
+                if (mode != MGSEQ_MODE_MAIN) {
+                    ball->unk08 = 3;
+                }
+                break;
+            case 3:
+                if (ball->unk0C > 0) {
+                    ball->unk0C--;
+                    continue;
+                }
+                if (lbl_1_bss_E3C[i].actor) {
+                    MgActorPosGet(lbl_1_bss_E3C[i].actor, &pos);
+                }
+                pos.y += 2000.0f / 60.0f;
+                if (ball->unk14 >= 1.0f - (pos.y / 1000.0f)) {
+                    ball->unk14 = 1.0f - (pos.y / 1000.0f);
+                } else {
+                    ball->unk14 -= 0.1;
+                }
+                if (ball->unk14 < 0.0f) {
+                    ball->unk14 = 0.0f;
+                }
+                Hu3DModelTPLvlSet(ball->mdlId, ball->unk14);
+                if (pos.y > 1000.0f) {
+                    fn_1_B794(i);
+                    Hu3DModelAttrSet(ball->unk06, HU3D_ATTR_DISPOFF);
+                    Hu3DModelAttrSet(ball->mdlId, HU3D_ATTR_DISPOFF);
+                    ball->unk08 = 0;
+                    fn_1_7A64();
+                    lbl_1_bss_E38 = 0;
+                    ball->unk0E = FALSE;
+                }
+                if (pos.y > 100.0f) {
+                    for (j = 0; j < 3; j++) {
+                        if (lbl_1_bss_8[j].unk10 == 1) {
+                            lbl_1_bss_8[j].unk10 = 2;
+                            lbl_1_bss_8[j].unk12 = 0;
+                            HuAudFXPlay(0x884);
+                        }
+                    }
+                }
+                if (lbl_1_bss_E3C[i].actor) {
+                    MgActorPosSetRaw(lbl_1_bss_E3C[i].actor, &pos);
+                }
+                break;
+        }
+        Hu3DModelPosSetV(ball->mdlId, &pos);
+    }
+}
+
+/* Start the three balls over random places. */
+void fn_1_C630(void)
+{
+    HuVecF posTbl[9] = {
+        { -300.0f, 1000.0f, -300.0f }, { 0.0f, 1000.0f, -300.0f }, { 300.0f, 1000.0f, -300.0f },
+        { -300.0f, 1000.0f, 0.0f }, { 0.0f, 1000.0f, 0.0f }, { 300.0f, 1000.0f, 0.0f },
+        { -300.0f, 1000.0f, 300.0f }, { 0.0f, 1000.0f, 300.0f }, { 300.0f, 1000.0f, 300.0f },
+    };
+    HuVecF pos;
+    int i;
+    int j;
+    s16 posNo;
+
+    if (lbl_1_bss_E3C[0].unk08 == 0) {
+        fn_1_79B4();
+        lbl_1_bss_E3C[0].unk08 = 1;
+        lbl_1_bss_E3C[0].unk0C = 60;
+        for (i = 0; i < 3; i++) {
+            do {
+                posNo = frandmod(9);
+                if (i == 0) {
+                    break;
+                }
+                for (j = 0; j < i; j++) {
+                    if (posNo == lbl_1_bss_E3C[j].unk0A) {
+                        break;
+                    }
+                }
+            } while (j != i);
+            lbl_1_bss_E3C[i].unk0A = posNo;
+            pos.x = posTbl[posNo].x;
+            pos.y = 1000.0f;
+            pos.z = posTbl[posNo].z;
+            pos.x += -50.0f + (s32)frandmod(100);
+            pos.z += -50.0f + (s32)frandmod(100);
+            if (pos.x < -300.0f) {
+                pos.x = -300.0f;
+            }
+            if (pos.x > 300.0f) {
+                pos.x = 300.0f;
+            }
+            if (pos.z < -300.0f) {
+                pos.z = -300.0f;
+            }
+            if (pos.z > 300.0f) {
+                pos.z = 300.0f;
+            }
+            Hu3DModelPosSetV(lbl_1_bss_E3C[i].mdlId, &pos);
+            Hu3DModelPosSet(lbl_1_bss_E3C[i].unk06, pos.x, 0.0f, pos.z);
+            lbl_1_bss_E3C[i].unk14 = 1.0f;
+            lbl_1_bss_E3C[i].unk10 = 0;
+        }
+        lbl_1_bss_E38 = 1;
+        for (i = 0; i < 9; i++) {
+            lbl_1_bss_DC[i].unk02 = 0;
+            if (lbl_1_bss_DC[i].unk08 != -1) {
+                HuAudFXStop(lbl_1_bss_DC[i].unk08);
+                lbl_1_bss_DC[i].unk08 = -1;
+            }
+        }
+    }
+}
+
+/* The switches' frame update. */
+void fn_1_CA2C(void)
+{
+    int i;
+    HuVecF rot;
+
+    for (i = 0; i < 9; i++) {
+        Hu3DModelRotGet(lbl_1_bss_DC[i].mdlId, &rot);
+        if (lbl_1_bss_DC[i].unk02 == 1) {
+            rot.y += 5.0f;
+        } else if (rot.y != 0.0f) {
+            rot.y += 5.0f;
+        } else if (lbl_1_bss_DC[i].unk08 != -1) {
+            HuAudFXStop(lbl_1_bss_DC[i].unk08);
+            lbl_1_bss_DC[i].unk08 = -1;
+        }
+        while (rot.y >= 360.0f) {
+            rot.y -= 360.0f;
+        }
+        Hu3DModelRotSetV(lbl_1_bss_DC[i].mdlId, &rot);
+    }
+}
+
+s16 fn_1_CB8C(s16 no, s16 heihoNo)
+{
+    if (lbl_1_bss_DC[no].unk02 == 0) {
+        return FALSE;
+    }
+    if (lbl_1_bss_DC[no].unk04 == heihoNo) {
+        return FALSE;
+    }
+    return TRUE;
+}
+
+/* A switch goes off: launch the bomb or the killer behind it. */
+void fn_1_CBE8(s16 no)
+{
+    switch (no) {
+        case 0:
+            fn_1_9D3C(0);
+            break;
+        case 1:
+            fn_1_9D3C(1);
+            break;
+        case 2:
+            fn_1_9D3C(2);
+            break;
+        case 3:
+            fn_1_B370(0);
+            break;
+        case 4:
+            fn_1_9D3C(3);
+            break;
+        case 5:
+            fn_1_9D3C(4);
+            break;
+        case 6:
+            fn_1_9D3C(5);
+            break;
+        case 7:
+            fn_1_B370(1);
+            break;
+        case 8:
+            fn_1_B370(2);
+            break;
+    }
+}
+
+void fn_1_D620(OMOBJ *obj)
+{
+    fn_1_A798();
+    fn_1_9260();
+    fn_1_9F3C();
+    fn_1_77B0();
+    fn_1_B854();
+    fn_1_CA2C();
+}
+
+void fn_1_D794(void)
+{
+    OMOBJ *obj;
+
+    obj = omAddObjEx(lbl_1_bss_4, 80, 0, 0, OM_GRP_NONE, fn_1_D620);
+}
+
+/* TRUE once no player is left. */
+s16 fn_1_D7DC(void)
+{
+    int i;
+
+    for (i = 0; i < 3; i++) {
+        if (lbl_1_bss_8[i].unk10 == 0) {
+            return FALSE;
+        }
+    }
+    lbl_1_bss_DF0.unk1C = TRUE;
+    return TRUE;
+}
+
+/* Leftover: a debug camera on pad 1, never called. */
+void fn_1_D83C(void)
+{
+    if (HuPadBtn[0] & 0x4000) {
+        if (HuPadBtn[0] & PAD_BUTTON_X) {
+            CZoom += 5.0f;
+        }
+        if (HuPadBtn[0] & PAD_BUTTON_Y) {
+            CZoom -= 5.0f;
+        }
+        if (HuPadSubStkY[0] > 32) {
+            CRot.x += 1.0f;
+        }
+        if (HuPadSubStkY[0] < -32) {
+            CRot.x -= 1.0f;
+        }
+        if (HuPadSubStkX[0] > 32) {
+            CRot.y += 1.0f;
+        }
+        if (HuPadSubStkX[0] < -32) {
+            CRot.y -= 1.0f;
+        }
+        if (HuPadStkX[0] > 5 || HuPadStkX[0] < -5) {
+            Center.x += HuPadStkX[0];
+        }
+        if (HuPadStkY[0] > 5 || HuPadStkY[0] < -5) {
+            Center.z -= HuPadStkY[0];
+        }
+        if (HuPadBtn[0] & PAD_BUTTON_UP) {
+            Center.y += 5.0f;
+        }
+        if (HuPadBtn[0] & PAD_BUTTON_DOWN) {
+            Center.y -= 5.0f;
+        }
+        print8(100, 300, 1.8f, "CnrX:%f", Center.x);
+        print8(100, 316, 1.8f, "CnrY:%f", Center.y);
+        print8(100, 332, 1.8f, "CnrZ:%f", Center.z);
+        print8(100, 348, 1.8f, "RotZ:%f", CRot.x);
+        print8(100, 364, 1.8f, "RotY:%f", CRot.y);
+        print8(100, 380, 1.8f, "RotZ:%f", CRot.z);
+        print8(100, 396, 1.8f, "Zoom:%f", CZoom);
+    }
+}
 /* @@END@@ */
