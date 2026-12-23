@@ -291,7 +291,7 @@ int CComInfo::findRoute(const Vec *pos, int *route, int *index, int no)
         min = dist;
         end = i;
     }
-    int unused = 0;
+    int unused = 0; /* set here and never read */
     for (int i = 0; i < ROUTE_NUM; i++) {
         int num = m_route[i].size();
         int count = 0;
