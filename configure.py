@@ -2019,7 +2019,7 @@ config.libs = [
         objects={
             Object(Matching, "REL/mgmbattledll/movie.c"),
             Object(Matching, "REL/mgmbattledll/window.c"),
-            Object(NonMatching, "REL/mgmbattledll/stage.c"),
+            Object(Matching, "REL/mgmbattledll/stage.c"),
             Object(NonMatching, "REL/mgmbattledll/player.c"),
             Object(NonMatching, "REL/mgmbattledll/main.c"),
         },

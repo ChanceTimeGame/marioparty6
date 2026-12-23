@@ -68,7 +68,7 @@ HuVecF lbl_1_data_224[STAGE_MODEL_MAX] = {
 
 void fn_1_317C(void)
 {
-    s16 i;
+    s32 i;
     HU3D_MODELID modelId;
     HuVecF pos;
 
@@ -542,7 +542,7 @@ void fn_1_45E4(OMOBJ *obj)
     if (obj->work[2] >= 360) {
         obj->work[2] -= 360;
     }
-    work->pos.y += 2.0 * HuSin(obj->work[2]);
+    work->pos.y += 2.0 * HuSin((float)obj->work[2]);
     Hu3DModelRotSetV(obj->mdlId[0], &rot);
     Hu3DModelPosSetV(obj->mdlId[0], &work->pos);
     if (obj->work[1] != 0) {
@@ -595,7 +595,7 @@ HuVecF lbl_1_data_2D0[4] = {
 
 void fn_1_5510(void)
 {
-    s16 i;
+    s32 i;
 
     for (i = 0; i < 4; i++) {
         lbl_1_bss_364[i] = omAddObjEx(lbl_1_bss_674, 0x1400, 1, 1, -1, fn_1_5EAC);
@@ -631,8 +631,8 @@ void fn_1_5808(s16 playerNo, HU3D_MODELID modelId)
 {
     HuVecF pos;
     s16 posNo = 0;
-    s16 num = 0;
     s16 i;
+    s16 num = 0;
 
     Hu3DModelPosGet(lbl_1_bss_3DC->mdlId[1], &pos);
     for (i = 0; i < 4; i++) {
@@ -976,7 +976,7 @@ void fn_1_6C48(void)
                 if (lbl_1_bss_354[i]->work[2] == lbl_1_bss_354[j]->work[2]) {
                     lbl_1_bss_354[j]->work[2]++;
                     if (lbl_1_bss_354[j]->work[2] >= BATTLE_ITEM_MAX) {
-                        lbl_1_bss_354[j]->work[2] -= BATTLE_ITEM_MAX;
+                        lbl_1_bss_354[j]->work[2] = lbl_1_bss_354[j]->work[2] - BATTLE_ITEM_MAX;
                     }
                     if (lbl_1_bss_354[j]->work[2] == 0) {
                         lbl_1_bss_354[j]->work[2] = 1;
@@ -1032,7 +1032,7 @@ void fn_1_73B8(OMOBJ *obj)
 
     switch (obj->work[1]) {
         case 0:
-            return;
+            break;
         case 1:
             Hu3DModelAttrReset(obj->mdlId[10], HU3D_ATTR_DISPOFF);
             Hu3DModelScaleSet(obj->mdlId[10], 1.0f, 1.0f, 1.0f);
@@ -1697,7 +1697,7 @@ void fn_1_A0E4(OMOBJ *obj)
                     if (scale.x >= 1.0f) {
                         scale.x = scale.y = scale.z = 1.0f;
                     }
-                    work->vel.x -= 0.015f * work->vel.x;
+                    work->vel.x = work->vel.x - 0.015f * work->vel.x;
                     work->vel.y -= 1.0f;
                     if (work->vel.y <= -4.0f) {
                         work->vel.y = -4.0f;
@@ -1741,7 +1741,7 @@ void fn_1_A0E4(OMOBJ *obj)
                     if (scale.x >= 1.0f) {
                         scale.x = scale.y = scale.z = 1.0f;
                     }
-                    lbl_1_bss_100[i].x -= 0.015f * lbl_1_bss_100[i].x;
+                    lbl_1_bss_100[i].x = lbl_1_bss_100[i].x - 0.015f * lbl_1_bss_100[i].x;
                     lbl_1_bss_100[i].y -= 1.0f;
                     if (lbl_1_bss_100[i].y <= -4.5f) {
                         lbl_1_bss_100[i].y = -4.5f;
