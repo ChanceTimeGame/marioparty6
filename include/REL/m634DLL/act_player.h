@@ -71,6 +71,7 @@ public:
 
     int getNo() const { return m_no; }
     int getPlayerNo() const { return m_playerNo; }
+    int getCharNo() const { return m_charNo; }
     MGPLAYER *getPlayer() const { return m_player; }
     Vec getPos() const { return m_pos; }
     float getRotY() const { return m_rotY; }
@@ -80,7 +81,7 @@ public:
         m_touchF = false;
         m_touchNum = 0;
     }
-    s16 &getMotion(unsigned int no) { return m_motion.at(no); }
+    s16 &getMotion(unsigned int no) { return m_motion_id.at(no); }
     void setProc(ProcFunc proc) { m_proc = proc; }
 
     Vec m_pos;                           /* 0x10 */
@@ -115,7 +116,7 @@ public:
     CEventHM m_event;                    /* 0xE8 of channel 0 */
     ProcFunc m_proc;                     /* 0xF0 */
     unsigned int m_motionNo;             /* 0xFC */
-    std::vector<s16> m_motion;           /* 0x100 */
+    std::vector<s16> m_motion_id;        /* 0x100 */
 };
 
 CInput *CreateInput(CActPlayer *player, int playerNo, int team);

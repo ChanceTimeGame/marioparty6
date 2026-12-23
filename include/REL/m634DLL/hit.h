@@ -5,6 +5,7 @@
 
 #include "REL/m634DLL/game_object2.h"
 #include "REL/m634DLL/util.h"
+#include <vector>
 
 namespace m634 {
 
@@ -29,6 +30,8 @@ public:
     void setType(int type) { m_type = type; }
     int getType() const { return m_type; }
     const bool isEnable() const { return m_enable; }
+
+    static std::vector<CHitObj *> s_list; /* all of them */
 
     Vec m_pos;     /* 0x00 */
     int m_shape;   /* 0x0C */
