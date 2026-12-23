@@ -1985,9 +1985,10 @@ config.libs = [
     Rel(
         "m634DLL",
         objects={
-            Object(NonMatching, "REL/m634DLL/tu_0000.cpp"),
-            Object(NonMatching, "REL/m634DLL/tu_4BC4.cpp"),
-            Object(NonMatching, "REL/m634DLL/tu_6410.cpp"),
+            Object(Matching, "REL/m634DLL/act_player.cpp"),
+            Object(Matching, "REL/m634DLL/hit.cpp"),
+            Object(Matching, "REL/m634DLL/com.cpp"),
+            Object(Matching, "REL/m634DLL/screen.cpp"),
             Object(NonMatching, "REL/m634DLL/tu_9C24.cpp"),
             Object(NonMatching, "REL/m634DLL/tu_DD30.cpp"),
             Object(NonMatching, "REL/m634DLL/tu_1097C.cpp"),
