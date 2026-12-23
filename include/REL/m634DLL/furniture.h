@@ -37,8 +37,8 @@ public:
     void procDirty();
     void procIdle();
 
-    bool isClean() const { return m_cleanF; }
-    int getLevel() const { return m_level; }
+    const bool isClean() const { return m_cleanF; }
+    Vec getPos() const { return m_hit.m_pos; }
 
 private:
     void setProc(ProcFunc proc) { m_proc = proc; }
