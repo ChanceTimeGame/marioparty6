@@ -5,3 +5,144 @@ Sections:
 	.rodata     type:rodata align:32
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/m634DLL/tu_0000.cpp:
+	.text       start:0x00000000 end:0x00004BC4
+	.ctors      start:0x00000000 end:0x00000004
+
+REL/m634DLL/tu_4BC4.cpp:
+	.text       start:0x00004BC4 end:0x00006410
+	.ctors      start:0x00000004 end:0x00000008
+
+REL/m634DLL/tu_6410.cpp:
+	.text       start:0x00006410 end:0x00009C24
+	.ctors      start:0x00000008 end:0x0000000C
+
+REL/m634DLL/tu_9C24.cpp:
+	.text       start:0x00009C24 end:0x0000DD30
+	.ctors      start:0x0000000C end:0x00000010
+
+REL/m634DLL/tu_DD30.cpp:
+	.text       start:0x0000DD30 end:0x0001097C
+	.ctors      start:0x00000010 end:0x00000014
+
+REL/m634DLL/tu_1097C.cpp:
+	.text       start:0x0001097C end:0x000133E8
+	.ctors      start:0x00000014 end:0x00000018
+
+REL/m634DLL/sound3d.cpp:
+	.text       start:0x000133E8 end:0x000157C4
+	.rodata     start:0x00000940 end:0x00000978
+	.data       start:0x00000940 end:0x00000A10
+
+REL/m634DLL/heap.cpp:
+	.text       start:0x000157C4 end:0x00015944
+	.rodata     start:0x00000978 end:0x000009B0
+	.data       start:0x00000A10 end:0x00000A30
+	.bss        start:0x00000080 end:0x00000084
+
+REL/global_destructor_chain.c:
+	.text       start:0x00015944 end:0x000159CC
+	.dtors      start:0x00000000 end:0x00000004
+	.bss        start:0x00000088 end:0x0000008C
+
+REL/ptmf.c:
+	.text       start:0x000159CC end:0x00015B14
+	.rodata     start:0x000009B0 end:0x000009BC
+
+REL/m634DLL/new.cpp:
+	.text       start:0x00015B14 end:0x00015CDC
+	.rodata     start:0x000009C0 end:0x000009F8
+	.data       start:0x00000A30 end:0x00000A58
+
+REL/m634DLL/com_pad.cpp:
+	.text       start:0x00015CDC end:0x00016798
+	.rodata     start:0x000009F8 end:0x00000A50
+
+REL/m634DLL/camera.cpp:
+	.text       start:0x00016798 end:0x00016FA4
+	.rodata     start:0x00000A50 end:0x00000AC0
+
+REL/m634DLL/event.cpp:
+	.text       start:0x00016FA4 end:0x0001CBE4
+	.rodata     start:0x00000AC0 end:0x00000B20
+	.data       start:0x00000A58 end:0x00000B38
+	.bss        start:0x00000090 end:0x00000094
+
+REL/m634DLL/event_hm.cpp:
+	.text       start:0x0001CBE4 end:0x0001D8B4
+	.rodata     start:0x00000B20 end:0x00000B58
+	.data       start:0x00000B38 end:0x00000B80
+
+REL/m634DLL/game_object.cpp:
+	.text       start:0x0001D8B4 end:0x0001DA2C
+	.rodata     start:0x00000B58 end:0x00000B98
+	.data       start:0x00000B80 end:0x00000BA8
+
+REL/m634DLL/game_object2.cpp:
+	.text       start:0x0001DA2C end:0x0001DB5C
+	.rodata     start:0x00000B98 end:0x00000BD8
+	.data       start:0x00000BA8 end:0x00000BC0
+
+REL/m634DLL/game_object_man.cpp:
+	.text       start:0x0001DB5C end:0x0001FFD4
+	.rodata     start:0x00000BD8 end:0x00000C18
+	.data       start:0x00000BC0 end:0x00000C48
+
+REL/m634DLL/divide.cpp:
+	.text       start:0x0001FFD4 end:0x000200B8
+
+REL/m634DLL/free.cpp:
+	.text       start:0x000200B8 end:0x0002037C
+	.data       start:0x00000C48 end:0x00000C68
+
+REL/m634DLL/linknode.cpp:
+	.text       start:0x0002037C end:0x00020D58
+	.rodata     start:0x00000C18 end:0x00000C58
+
+REL/m634DLL/minigame_core.cpp:
+	.text       start:0x00020D58 end:0x000218D4
+	.ctors      start:0x00000018 end:0x0000001C
+	.rodata     start:0x00000C58 end:0x00000CB0
+	.data       start:0x00000C68 end:0x00000CA0
+	.bss        start:0x00000098 end:0x000000A4
+
+REL/m634DLL/model.cpp:
+	.text       start:0x000218D4 end:0x00022D64
+	.rodata     start:0x00000CB0 end:0x00000CB8
+	.data       start:0x00000CA0 end:0x00000CC0
+	.bss        start:0x000000A8 end:0x000000AA
+
+REL/m634DLL/mt19937.cpp:
+	.text       start:0x00022D64 end:0x00023D64
+	.rodata     start:0x00000CB8 end:0x00000D28
+
+REL/m634DLL/random.cpp:
+	.text       start:0x00023D64 end:0x00023EF4
+	.ctors      start:0x0000001C end:0x00000020
+	.rodata     start:0x00000D28 end:0x00000D68
+	.bss        start:0x000000B0 end:0x00000A78
+
+REL/runtime.c:
+	.text       start:0x00023EF4 end:0x00024938
+	.rodata     start:0x00000D68 end:0x00000D80
+
+REL/m634DLL/startup.cpp:
+	.text       start:0x00024938 end:0x000249E0
+	.rodata     start:0x00000D80 end:0x00000DC0
+
+REL/m634DLL/subthread.cpp:
+	.text       start:0x000249E0 end:0x00024CCC
+	.rodata     start:0x00000DC0 end:0x00000E00
+	.data       start:0x00000CC0 end:0x00000D20
+
+REL/m634DLL/thread.cpp:
+	.text       start:0x00024CCC end:0x00025144
+	.rodata     start:0x00000E00 end:0x00000E50
+	.data       start:0x00000D20 end:0x00000DCC
+	.bss        start:0x00000A78 end:0x00000A79
+
+REL/m634DLL/timer.cpp:
+	.text       start:0x00025144 end:0x00025590
+	.rodata     start:0x00000E50 end:0x00000E8D
+	.data       start:0x00000DD0 end:0x00000DED
