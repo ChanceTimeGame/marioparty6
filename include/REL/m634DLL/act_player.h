@@ -97,7 +97,7 @@ public:
     std::vector<GXColor> m_itemColor;    /* 0x90 */
     MGPLAYER *m_player;                  /* 0x9C */
     std::auto_ptr<CInput> m_input;       /* 0xA0 */
-    bool m_endF;                         /* 0xA4 only set */
+    bool m_endF;                         /* 0xA4 set by procEnd(), read by CGameMaster::isReadyAll() */
     HU3D_MODELID m_model;                /* 0xA6 */
     s16 m_charNo;                        /* 0xA8 */
     float m_rotY;                        /* 0xAC the actor's */

@@ -22,7 +22,7 @@ public:
     virtual void thread_exec(int param);
     bool checkEnd(); /* a room is clean, or the time is up */
     void playLoseVoice(); /* never called */
-    bool isReadyAll(); /* every player has ended its motion after the finish */
+    bool isReadyAll(); /* every player is in procEnd() */
     virtual void on_close();
 
 private:
