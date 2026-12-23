@@ -7,10 +7,22 @@ Sections:
 	.bss        type:bss align:8
 
 REL/mgmbattledll/mgmbattle.c:
-	.text       start:0x00000000 end:0x0001CCF8
-	.rodata     start:0x00000000 end:0x000004C0
-	.data       start:0x00000000 end:0x00000950
-	.bss        start:0x00000000 end:0x0000067C
+	.text       start:0x00000000 end:0x0000AB04
+	.rodata     start:0x00000000 end:0x00000248
+	.data       start:0x00000000 end:0x000003F8
+	.bss        start:0x00000000 end:0x000003E8
+
+REL/mgmbattledll/player.c:
+	.text       start:0x0000AB04 end:0x0001A088
+	.rodata     start:0x00000248 end:0x00000398
+	.data       start:0x000003F8 end:0x000008D8
+	.bss        start:0x000003E8 end:0x00000668
+
+REL/mgmbattledll/main.c:
+	.text       start:0x0001A088 end:0x0001CCF8
+	.rodata     start:0x00000398 end:0x000004C0
+	.data       start:0x000008D8 end:0x00000950
+	.bss        start:0x00000668 end:0x0000067C
 
 REL/runtime.c:
 	.text       start:0x0001CCF8 end:0x0001D73C
