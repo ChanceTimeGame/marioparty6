@@ -18,17 +18,57 @@ REL/m634DLL/tu_6410.cpp:
 	.text       start:0x00006410 end:0x00009C24
 	.ctors      start:0x00000008 end:0x0000000C
 
-REL/m634DLL/tu_9C24.cpp:
-	.text       start:0x00009C24 end:0x0000DD30
+REL/m634DLL/sparkle.cpp:
+	.text       start:0x00009C24 end:0x0000B90C
+	.rodata     start:0x000001D8 end:0x00000270
+	.data       start:0x00000540 end:0x00000610
+
+REL/m634DLL/world.cpp:
+	.text       start:0x0000B90C end:0x0000CFF4
+	.rodata     start:0x00000270 end:0x00000438
+	.data       start:0x00000610 end:0x00000710
+	.bss        start:0x00000048 end:0x00000050
+
+REL/m634DLL/gamemaster.cpp:
+	.text       start:0x0000CFF4 end:0x0000DD40
 	.ctors      start:0x0000000C end:0x00000010
+	.rodata     start:0x00000438 end:0x00000468
+	.data       start:0x00000710 end:0x00000758
+	.bss        start:0x00000050 end:0x00000060
 
-REL/m634DLL/tu_DD30.cpp:
-	.text       start:0x0000DD30 end:0x0001097C
+REL/m634DLL/com_info.cpp:
+	.text       start:0x0000DD40 end:0x000100C0
+	.rodata     start:0x00000468 end:0x00000780
+	.data       start:0x00000758 end:0x000007D8
+
+REL/m634DLL/furniture.cpp:
+	.text       start:0x000100C0 end:0x000108A4
+	.rodata     start:0x00000780 end:0x000007A0
+	.data       start:0x000007D8 end:0x00000800
+	.bss        start:0x00000060 end:0x00000068
+
+REL/m634DLL/objectsetup.cpp:
+	.text       start:0x000108A4 end:0x0001097C
 	.ctors      start:0x00000010 end:0x00000014
+	.rodata     start:0x000007A0 end:0x000007B8
+	.bss        start:0x00000068 end:0x00000078
 
-REL/m634DLL/tu_1097C.cpp:
-	.text       start:0x0001097C end:0x000133E8
+REL/m634DLL/camera_obj.cpp:
+	.text       start:0x0001097C end:0x0001143C
+	.rodata     start:0x000007B8 end:0x00000858
+	.data       start:0x00000800 end:0x00000860
+
+REL/m634DLL/door.cpp:
+	.text       start:0x0001143C end:0x00011730
+	.rodata     start:0x00000858 end:0x00000870
+	.data       start:0x00000860 end:0x00000888
+
+REL/m634DLL/dust.cpp:
+	.text       start:0x00011730 end:0x000133E8
 	.ctors      start:0x00000014 end:0x00000018
+	.rodata     start:0x00000870 end:0x00000940
+	.data       start:0x00000888 end:0x00000940
+	.bss        start:0x00000078 end:0x00000080
 
 REL/m634DLL/sound3d.cpp:
 	.text       start:0x000133E8 end:0x000157C4
