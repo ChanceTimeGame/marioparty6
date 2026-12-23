@@ -52,14 +52,14 @@ typedef struct BattleMotion_s {
     BOOL voiceF; //0x0C
 } BATTLE_MOTION; //size 0x10
 
-s16 fn_1_3840(void);
-s16 fn_1_394C(void);
+void fn_1_3840(void);
+s32 fn_1_394C(void);
 void fn_1_3B78(HuVecF *pos);
 void fn_1_4548(u16 onF);
 void fn_1_72E4(s16 no, HuVecF *pos, float *height);
 s32 fn_1_1AF5C(HuVecF *src, HuVecF *dst);
 void fn_1_1B0AC(float rotX, float rotY, float rotZ, HuVecF src, HuVecF *dst);
-float fn_1_1B16C(HuVecF a, HuVecF b);
+double fn_1_1B16C(HuVecF a, HuVecF b);
 
 /* .bss comes out in reverse definition order */
 BATTLE_PLAYER lbl_1_bss_4D4[4];
@@ -191,7 +191,8 @@ void fn_1_B414(void)
     s16 num;
     s16 coin;
 
-    for (i = 0, num = 0; i < 4; i++) {
+    num = 0;
+    for (i = 0; i < 4; i++) {
         lbl_1_bss_4D4[i].pos.x = MgModeWorkFloat[i];
         lbl_1_bss_4D4[i].pos.y = MgModeWorkFloat[i + 4];
         lbl_1_bss_4D4[i].pos.z = MgModeWorkFloat[i + 8];
@@ -241,7 +242,7 @@ float fn_1_B85C(void)
     s16 i;
     float x;
 
-    x = 10000.0f;
+    x = 60000.0f;
     for (i = 0; i < 4; i++) {
         if (x > lbl_1_bss_4D4[i].pos.x) {
             x = lbl_1_bss_4D4[i].pos.x;
@@ -255,7 +256,7 @@ float fn_1_B8E0(void)
     s16 i;
     float x;
 
-    x = -10000.0f;
+    x = -60000.0f;
     for (i = 0; i < 4; i++) {
         if (x < lbl_1_bss_4D4[i].pos.x) {
             x = lbl_1_bss_4D4[i].pos.x;
@@ -398,9 +399,9 @@ s16 fn_1_BC74(s16 playerNo)
             if (VECMag(&dir) > 7.0f) {
                 fn_1_1AF5C(&dir, &dir);
                 VECScale(&dir, &dir, 7.0f);
-                lbl_1_bss_4D4[playerNo].pos.x += dir.x;
+                lbl_1_bss_4D4[playerNo].pos.x = dir.x + lbl_1_bss_4D4[playerNo].pos.x;
                 lbl_1_bss_4D4[playerNo].pos.y = 5.0f;
-                lbl_1_bss_4D4[playerNo].pos.z += dir.z;
+                lbl_1_bss_4D4[playerNo].pos.z = dir.z + lbl_1_bss_4D4[playerNo].pos.z;
             } else {
                 lbl_1_bss_4D4[playerNo].pos = lbl_1_bss_4D4[playerNo].targetPos;
                 lbl_1_bss_4D4[playerNo].pos.y = 5.0f;
@@ -458,7 +459,7 @@ s16 fn_1_CA1C(s16 playerNo, s16 winF)
     s16 result = winF;
 
     if (winF < 0) {
-        return result;
+        return -1;
     }
     if (winF > 0) {
         switch (lbl_1_bss_4D4[playerNo].mode) {
@@ -589,7 +590,7 @@ s16 fn_1_E770(s16 playerNo, s16 winF)
     s16 result = winF;
 
     if (winF < 0) {
-        return result;
+        return -1;
     }
     switch (lbl_1_bss_4D4[playerNo].mode) {
         case 2:
@@ -676,7 +677,9 @@ void fn_1_F464(void)
     s16 loseNum;
     s16 temp;
 
-    for (i = 0, winNum = 0, loseNum = 0; i < 4; i++) {
+    winNum = 0;
+    loseNum = 0;
+    for (i = 0; i < 4; i++) {
         charNo[i] = fn_1_BAEC(i);
         if (charNo[i] >= 0) {
             winNum++;
@@ -802,9 +805,9 @@ s16 fn_1_FA3C(s16 playerNo)
             if (VECMag(&dir) > 7.0f) {
                 fn_1_1AF5C(&dir, &dir);
                 VECScale(&dir, &dir, 7.0f);
-                lbl_1_bss_4D4[playerNo].pos.x += dir.x;
+                lbl_1_bss_4D4[playerNo].pos.x = dir.x + lbl_1_bss_4D4[playerNo].pos.x;
                 lbl_1_bss_4D4[playerNo].pos.y = 5.0f;
-                lbl_1_bss_4D4[playerNo].pos.z += dir.z;
+                lbl_1_bss_4D4[playerNo].pos.z = dir.z + lbl_1_bss_4D4[playerNo].pos.z;
             } else {
                 lbl_1_bss_4D4[playerNo].pos = lbl_1_bss_4D4[playerNo].targetPos;
                 lbl_1_bss_4D4[playerNo].pos.y = 5.0f;
@@ -1109,9 +1112,8 @@ HuVecF lbl_1_data_84C[2][4] = {
 /* the sprites and the players' panels */
 void fn_1_125A0(void)
 {
+    HuVecF ofs;
     float baseX;
-    float w;
-    float h;
     float x;
     float y;
     s16 i;
@@ -1211,8 +1213,7 @@ void fn_1_125A0(void)
         Hu3DModelAmbSet(lbl_1_bss_43C[i], 2.0f, 2.0f, 2.0f);
         Hu3DModelAttrSet(lbl_1_bss_43C[i], HU3D_ATTR_DISPOFF);
         Hu3DModelPosSetV(lbl_1_bss_43C[i], &lbl_1_data_7D4[0][i]);
-        anim = HuSprAnimDataRead(DATANUM(DATA_mgmbattle, 50));
-        Hu3DAnimCreate(anim, lbl_1_bss_43C[i], "icon");
+        Hu3DAnimCreate(HuSprAnimDataRead(DATANUM(DATA_mgmbattle, 50)), lbl_1_bss_43C[i], "icon");
         anim = HuSprAnimDataRead(DATANUM(DATA_mgmbattle, 51));
         lbl_1_bss_432[i] = HuSprCreate(anim, 2, i);
         HuSprGrpMemberSet(lbl_1_bss_43A, i, lbl_1_bss_432[i]);
@@ -1247,22 +1248,22 @@ void fn_1_125A0(void)
     HuSprPosSet(lbl_1_bss_42A[0], 3, lbl_1_data_6CC.x, lbl_1_data_6CC.y);
     if (MgGameNo == 3) {
         baseX = 230.0f;
-        w = 180.0f;
+        ofs.x = 180.0f;
     } else if (MgGameNo == 5) {
         baseX = 230.0f;
-        w = 216.0f;
+        ofs.x = 216.0f;
     } else {
         baseX = 230.0f;
-        w = 250.0f;
+        ofs.x = 250.0f;
     }
-    h = 85.0f;
+    ofs.y = 85.0f;
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 7; j++) {
-            lbl_1_bss_3EA[i * 7 + j + 4] = HuSprCreate(lbl_1_bss_494[15], 50, 0);
-            HuSprGrpMemberSet(lbl_1_bss_42A[0], i * 7 + j + 4, lbl_1_bss_3EA[i * 7 + j + 4]);
-            x = baseX + (j * 35 + 17) - w;
-            y = (i * 33 + 32) - h;
-            HuSprPosSet(lbl_1_bss_42A[0], i * 7 + j + 4, x, y);
+            lbl_1_bss_3EA[4 + i * 7 + j] = HuSprCreate(lbl_1_bss_494[15], 50, 0);
+            HuSprGrpMemberSet(lbl_1_bss_42A[0], 4 + i * 7 + j, lbl_1_bss_3EA[4 + i * 7 + j]);
+            x = baseX + (j * 35 + 17) - ofs.x;
+            y = (i * 33 + 32) - ofs.y;
+            HuSprPosSet(lbl_1_bss_42A[0], 4 + i * 7 + j, x, y);
         }
     }
     HuSprGrpPosSet(lbl_1_bss_42A[0], lbl_1_data_6D8.x, lbl_1_data_6D8.y);
