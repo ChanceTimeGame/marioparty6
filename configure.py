@@ -2018,6 +2018,8 @@ config.libs = [
         "mgmbattledll",
         objects={
             Object(NonMatching, "REL/mgmbattledll/mgmbattle.c"),
+            Object(NonMatching, "REL/mgmbattledll/player.c"),
+            Object(Matching, "REL/mgmbattledll/main.c"),
         },
     ),
     Rel(
