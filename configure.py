@@ -1992,7 +1992,7 @@ config.libs = [
             Object(NonMatching, "REL/m634DLL/world.cpp"),
             Object(NonMatching, "REL/m634DLL/gamemaster.cpp"),
             Object(NonMatching, "REL/m634DLL/com_info.cpp"),
-            Object(NonMatching, "REL/m634DLL/furniture.cpp"),
+            Object(Matching, "REL/m634DLL/furniture.cpp"),
             Object(NonMatching, "REL/m634DLL/objectsetup.cpp"),
             Object(Matching, "REL/m634DLL/camera_obj.cpp"),
             Object(Matching, "REL/m634DLL/door.cpp"),
