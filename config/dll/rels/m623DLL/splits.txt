@@ -5,3 +5,227 @@ Sections:
 	.rodata     type:rodata align:32
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/m623DLL/tu_0000.cpp:
+	.text       start:0x00000000 end:0x000000E0
+	.ctors      start:0x00000000 end:0x00000004
+
+REL/m623DLL/tu_00E0.cpp:
+	.text       start:0x000000E0 end:0x00001F88
+	.ctors      start:0x00000004 end:0x00000008
+
+REL/m623DLL/tu_1F88.cpp:
+	.text       start:0x00001F88 end:0x000059D4
+	.ctors      start:0x00000008 end:0x0000000C
+
+REL/m623DLL/tu_59D4.cpp:
+	.text       start:0x000059D4 end:0x00006488
+	.ctors      start:0x0000000C end:0x00000010
+
+REL/m623DLL/tu_6488.cpp:
+	.text       start:0x00006488 end:0x000084B4
+	.ctors      start:0x00000010 end:0x00000014
+
+REL/m623DLL/tu_84B4.cpp:
+	.text       start:0x000084B4 end:0x0000A07C
+	.ctors      start:0x00000014 end:0x00000018
+
+REL/m623DLL/tu_A07C.cpp:
+	.text       start:0x0000A07C end:0x0000E724
+
+REL/m623DLL/sound3d.cpp:
+	.text       start:0x0000E724 end:0x00010B00
+	.rodata     start:0x000005E0 end:0x00000618
+	.data       start:0x000006E0 end:0x000007B0
+
+REL/m623DLL/heap.cpp:
+	.text       start:0x00010B00 end:0x00010C80
+	.rodata     start:0x00000618 end:0x00000650
+	.data       start:0x000007B0 end:0x000007D0
+	.bss        start:0x00000798 end:0x0000079C
+
+REL/global_destructor_chain.c:
+	.text       start:0x00010C80 end:0x00010D08
+	.dtors      start:0x00000000 end:0x00000004
+	.bss        start:0x000007A0 end:0x000007A4
+
+REL/ptmf.c:
+	.text       start:0x00010D08 end:0x00010E50
+	.rodata     start:0x00000650 end:0x0000065C
+
+REL/m623DLL/new.cpp:
+	.text       start:0x00010E50 end:0x00011018
+	.rodata     start:0x00000660 end:0x00000698
+	.data       start:0x000007D0 end:0x000007F8
+
+REL/m623DLL/camera.cpp:
+	.text       start:0x00011018 end:0x00011824
+	.rodata     start:0x00000698 end:0x00000708
+
+REL/m623DLL/camera_ut0.cpp:
+	.text       start:0x00011824 end:0x00013780
+	.rodata     start:0x00000708 end:0x00000768
+	.data       start:0x000007F8 end:0x00000850
+
+REL/m623DLL/camera_ut1.cpp:
+	.text       start:0x00013780 end:0x00013B04
+	.rodata     start:0x00000768 end:0x000007B0
+
+REL/m623DLL/ctrl_point.cpp:
+	.text       start:0x00013B04 end:0x00014040
+	.rodata     start:0x000007B0 end:0x000007B8
+	.data       start:0x00000850 end:0x00000888
+	.bss        start:0x000007A8 end:0x000007B0
+
+REL/m623DLL/chara.cpp:
+	.text       start:0x00014040 end:0x000141D4
+	.rodata     start:0x000007B8 end:0x000007F0
+
+REL/m623DLL/chara_motion.cpp:
+	.text       start:0x000141D4 end:0x00015174
+	.rodata     start:0x000007F0 end:0x00000830
+	.data       start:0x00000888 end:0x00001590
+
+REL/m623DLL/tu_15174.cpp:
+	.text       start:0x00015174 end:0x00019724
+
+REL/m623DLL/debug.cpp:
+	.text       start:0x00019724 end:0x0001996C
+	.rodata     start:0x00000858 end:0x000008B0
+
+REL/m623DLL/event.cpp:
+	.text       start:0x0001996C end:0x0001F604
+	.rodata     start:0x000008B0 end:0x00000910
+	.data       start:0x00001638 end:0x00001728
+	.bss        start:0x000007B0 end:0x000007B4
+
+REL/m623DLL/game_object.cpp:
+	.text       start:0x0001F604 end:0x0001F77C
+	.rodata     start:0x00000910 end:0x00000950
+	.data       start:0x00001728 end:0x00001750
+
+REL/m623DLL/game_object_man.cpp:
+	.text       start:0x0001F77C end:0x00021BF4
+	.rodata     start:0x00000950 end:0x00000990
+	.data       start:0x00001750 end:0x000017D8
+
+REL/m623DLL/tu_21BF4.cpp:
+	.text       start:0x00021BF4 end:0x00022838
+
+REL/m623DLL/hu_archive.cpp:
+	.text       start:0x00022838 end:0x00022E64
+	.rodata     start:0x000009C8 end:0x00000A08
+	.data       start:0x00001848 end:0x00001890
+
+REL/m623DLL/divide.cpp:
+	.text       start:0x00022E64 end:0x00022F48
+
+REL/m623DLL/free.cpp:
+	.text       start:0x00022F48 end:0x0002320C
+	.data       start:0x00001890 end:0x000018B0
+
+REL/m623DLL/linknode.cpp:
+	.text       start:0x0002320C end:0x00023BE8
+	.rodata     start:0x00000A08 end:0x00000A48
+
+REL/m623DLL/gameobject.cpp:
+	.text       start:0x00023BE8 end:0x00023F04
+	.ctors      start:0x00000018 end:0x0000001C
+	.bss        start:0x000007B8 end:0x000007D0
+
+REL/m623DLL/minigame_core.cpp:
+	.text       start:0x00023F04 end:0x00024A80
+	.ctors      start:0x0000001C end:0x00000020
+	.rodata     start:0x00000A48 end:0x00000AA0
+	.data       start:0x000018B0 end:0x000018E8
+	.bss        start:0x000007D0 end:0x000007DC
+
+REL/m623DLL/misc_diff_deg.cpp:
+	.text       start:0x00024A80 end:0x00024C9C
+	.rodata     start:0x00000AA0 end:0x00000AF8
+
+REL/m623DLL/misc_rotarc.cpp:
+	.text       start:0x00024C9C end:0x00024FF8
+	.rodata     start:0x00000AF8 end:0x00000B60
+
+REL/m623DLL/model.cpp:
+	.text       start:0x00024FF8 end:0x00026488
+	.rodata     start:0x00000B60 end:0x00000B68
+	.data       start:0x000018E8 end:0x00001908
+	.bss        start:0x000007E0 end:0x000007E2
+
+REL/m623DLL/mt19937.cpp:
+	.text       start:0x00026488 end:0x00027488
+	.rodata     start:0x00000B68 end:0x00000BD8
+
+REL/m623DLL/octtree.cpp:
+	.text       start:0x00027488 end:0x0002778C
+	.rodata     start:0x00000BD8 end:0x00000C18
+	.data       start:0x00001908 end:0x00001920
+
+REL/m623DLL/octtree_debug.cpp:
+	.text       start:0x0002778C end:0x00028848
+	.rodata     start:0x00000C20 end:0x00000CA8
+	.data       start:0x00001920 end:0x00001968
+
+REL/m623DLL/octtree_man.cpp:
+	.text       start:0x00028848 end:0x00028B74
+	.rodata     start:0x00000CA8 end:0x00000CE8
+	.data       start:0x00001968 end:0x000019D0
+
+REL/m623DLL/particle.cpp:
+	.text       start:0x00028B74 end:0x00028E58
+	.rodata     start:0x00000CE8 end:0x00000D20
+
+REL/m623DLL/plane.cpp:
+	.text       start:0x00028E58 end:0x00028F38
+	.rodata     start:0x00000D20 end:0x00000D58
+
+REL/m623DLL/p_chara.cpp:
+	.text       start:0x00028F38 end:0x00028FF8
+
+REL/m623DLL/p_info.cpp:
+	.text       start:0x00028FF8 end:0x0002A468
+	.rodata     start:0x00000D58 end:0x00000D70
+	.data       start:0x000019D0 end:0x00001A58
+
+REL/m623DLL/random.cpp:
+	.text       start:0x0002A468 end:0x0002A5F8
+	.ctors      start:0x00000020 end:0x00000024
+	.rodata     start:0x00000D70 end:0x00000DB0
+	.bss        start:0x000007E8 end:0x000011B0
+
+REL/runtime.c:
+	.text       start:0x0002A5F8 end:0x0002B03C
+	.rodata     start:0x00000DB0 end:0x00000DC8
+
+REL/m623DLL/scene_shadow.cpp:
+	.text       start:0x0002B03C end:0x0002CE74
+	.rodata     start:0x00000DC8 end:0x00000E48
+	.data       start:0x00001A58 end:0x00001AC0
+	.bss        start:0x000011B0 end:0x000011B8
+
+REL/m623DLL/sphere.cpp:
+	.text       start:0x0002CE74 end:0x0002D39C
+	.rodata     start:0x00000E48 end:0x00000EB0
+
+REL/m623DLL/startup.cpp:
+	.text       start:0x0002D39C end:0x0002D444
+	.rodata     start:0x00000EB0 end:0x00000EF0
+
+REL/m623DLL/subthread.cpp:
+	.text       start:0x0002D444 end:0x0002D730
+	.rodata     start:0x00000EF0 end:0x00000F30
+	.data       start:0x00001AC0 end:0x00001B20
+
+REL/m623DLL/thread.cpp:
+	.text       start:0x0002D730 end:0x0002DBA8
+	.rodata     start:0x00000F30 end:0x00000F80
+	.data       start:0x00001B20 end:0x00001BCC
+	.bss        start:0x000011B8 end:0x000011B9
+
+REL/m623DLL/tri_colli.cpp:
+	.text       start:0x0002DBA8 end:0x00030CEC
+	.rodata     start:0x00000F80 end:0x00000FD8
+	.data       start:0x00001BD0 end:0x00001C3D
+	.bss        start:0x000011C0 end:0x000011D1

@@ -5,3 +5,210 @@ Sections:
 	.rodata     type:rodata align:32
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/m610DLL/tu_0000.cpp:
+	.text       start:0x00000000 end:0x0000DDB4
+	.ctors      start:0x00000000 end:0x00000004
+
+REL/m610DLL/tu_DDB4.cpp:
+	.text       start:0x0000DDB4 end:0x0000FDD8
+	.ctors      start:0x00000004 end:0x00000008
+
+REL/m610DLL/tu_FDD8.cpp:
+	.text       start:0x0000FDD8 end:0x00010EB0
+	.ctors      start:0x00000008 end:0x0000000C
+
+REL/m610DLL/tu_10EB0.cpp:
+	.text       start:0x00010EB0 end:0x00012460
+	.ctors      start:0x0000000C end:0x00000010
+
+REL/m610DLL/tu_12460.cpp:
+	.text       start:0x00012460 end:0x00013CF0
+	.ctors      start:0x00000010 end:0x00000014
+
+REL/m610DLL/sound3d.cpp:
+	.text       start:0x00013CF0 end:0x000160CC
+	.rodata     start:0x000006E8 end:0x00000720
+	.data       start:0x000004C8 end:0x00000598
+
+REL/m610DLL/heap.cpp:
+	.text       start:0x000160CC end:0x0001624C
+	.rodata     start:0x00000720 end:0x00000758
+	.data       start:0x00000598 end:0x000005B8
+	.bss        start:0x00000088 end:0x0000008C
+
+REL/ptmf.c:
+	.text       start:0x0001624C end:0x00016394
+	.rodata     start:0x00000758 end:0x00000764
+
+REL/m610DLL/new.cpp:
+	.text       start:0x00016394 end:0x0001655C
+	.rodata     start:0x00000768 end:0x000007A0
+	.data       start:0x000005B8 end:0x000005E0
+
+REL/m610DLL/camera.cpp:
+	.text       start:0x0001655C end:0x00016D68
+	.rodata     start:0x000007A0 end:0x00000810
+
+REL/m610DLL/camera_ut0.cpp:
+	.text       start:0x00016D68 end:0x0001890C
+	.rodata     start:0x00000810 end:0x00000870
+	.data       start:0x000005E0 end:0x00000638
+
+REL/m610DLL/camera_ut1.cpp:
+	.text       start:0x0001890C end:0x00018C90
+	.rodata     start:0x00000870 end:0x000008B8
+
+REL/m610DLL/ctrl_point.cpp:
+	.text       start:0x00018C90 end:0x000191CC
+	.rodata     start:0x000008B8 end:0x000008C0
+	.data       start:0x00000638 end:0x00000670
+	.bss        start:0x00000090 end:0x00000098
+
+REL/m610DLL/chara.cpp:
+	.text       start:0x000191CC end:0x00019360
+	.rodata     start:0x000008C0 end:0x000008F8
+
+REL/m610DLL/chara_motion.cpp:
+	.text       start:0x00019360 end:0x0001A300
+	.rodata     start:0x000008F8 end:0x00000938
+	.data       start:0x00000670 end:0x00001378
+
+REL/m610DLL/tu_1A300.cpp:
+	.text       start:0x0001A300 end:0x0001E8B0
+
+REL/m610DLL/debug.cpp:
+	.text       start:0x0001E8B0 end:0x0001EAF8
+	.rodata     start:0x00000960 end:0x000009B8
+
+REL/m610DLL/event.cpp:
+	.text       start:0x0001EAF8 end:0x00024168
+	.rodata     start:0x000009B8 end:0x00000A18
+	.data       start:0x00001420 end:0x00001500
+	.bss        start:0x00000098 end:0x0000009C
+
+REL/m610DLL/event_hm.cpp:
+	.text       start:0x00024168 end:0x00024E38
+	.rodata     start:0x00000A18 end:0x00000A50
+	.data       start:0x00001500 end:0x00001548
+
+REL/m610DLL/game_object.cpp:
+	.text       start:0x00024E38 end:0x00024FB0
+	.rodata     start:0x00000A50 end:0x00000A90
+	.data       start:0x00001548 end:0x00001570
+
+REL/m610DLL/game_object_man.cpp:
+	.text       start:0x00024FB0 end:0x00027428
+	.rodata     start:0x00000A90 end:0x00000AD0
+	.data       start:0x00001570 end:0x000015F8
+
+REL/m610DLL/tu_27428.cpp:
+	.text       start:0x00027428 end:0x0002806C
+
+REL/m610DLL/hu_archive.cpp:
+	.text       start:0x0002806C end:0x00028698
+	.rodata     start:0x00000B08 end:0x00000B48
+	.data       start:0x00001668 end:0x000016B0
+
+REL/m610DLL/divide.cpp:
+	.text       start:0x00028698 end:0x0002877C
+
+REL/m610DLL/free.cpp:
+	.text       start:0x0002877C end:0x00028A40
+	.data       start:0x000016B0 end:0x000016D0
+
+REL/m610DLL/linknode.cpp:
+	.text       start:0x00028A40 end:0x0002941C
+	.rodata     start:0x00000B48 end:0x00000B88
+
+REL/m610DLL/minigame_core.cpp:
+	.text       start:0x0002941C end:0x00029F98
+	.ctors      start:0x00000014 end:0x00000018
+	.rodata     start:0x00000B88 end:0x00000BE0
+	.data       start:0x000016D0 end:0x00001708
+	.bss        start:0x000000A0 end:0x000000AC
+
+REL/m610DLL/misc_rotarc.cpp:
+	.text       start:0x00029F98 end:0x0002A2F4
+	.rodata     start:0x00000BE0 end:0x00000C48
+
+REL/m610DLL/model.cpp:
+	.text       start:0x0002A2F4 end:0x0002B784
+	.rodata     start:0x00000C48 end:0x00000C50
+	.data       start:0x00001708 end:0x00001728
+	.bss        start:0x000000B0 end:0x000000B2
+
+REL/m610DLL/mt19937.cpp:
+	.text       start:0x0002B784 end:0x0002C784
+	.rodata     start:0x00000C50 end:0x00000CC0
+
+REL/m610DLL/octtree.cpp:
+	.text       start:0x0002C784 end:0x0002CA88
+	.rodata     start:0x00000CC0 end:0x00000D00
+	.data       start:0x00001728 end:0x00001740
+
+REL/m610DLL/octtree_debug.cpp:
+	.text       start:0x0002CA88 end:0x0002DB44
+	.rodata     start:0x00000D00 end:0x00000D88
+	.data       start:0x00001740 end:0x00001788
+
+REL/m610DLL/octtree_man.cpp:
+	.text       start:0x0002DB44 end:0x0002DE70
+	.rodata     start:0x00000D88 end:0x00000DC8
+	.data       start:0x00001788 end:0x000017F0
+
+REL/m610DLL/particle.cpp:
+	.text       start:0x0002DE70 end:0x0002E154
+	.rodata     start:0x00000DC8 end:0x00000E00
+
+REL/m610DLL/plane.cpp:
+	.text       start:0x0002E154 end:0x0002E234
+	.rodata     start:0x00000E00 end:0x00000E38
+
+REL/m610DLL/p_chara.cpp:
+	.text       start:0x0002E234 end:0x0002E2F4
+
+REL/m610DLL/p_info.cpp:
+	.text       start:0x0002E2F4 end:0x0002F764
+	.rodata     start:0x00000E38 end:0x00000E50
+	.data       start:0x000017F0 end:0x00001878
+
+REL/m610DLL/random.cpp:
+	.text       start:0x0002F764 end:0x0002F8F4
+	.ctors      start:0x00000018 end:0x0000001C
+	.rodata     start:0x00000E50 end:0x00000E90
+	.bss        start:0x000000B8 end:0x00000A80
+
+REL/runtime.c:
+	.text       start:0x0002F8F4 end:0x00030338
+	.rodata     start:0x00000E90 end:0x00000EA8
+
+REL/m610DLL/sphere.cpp:
+	.text       start:0x00030338 end:0x00030860
+	.rodata     start:0x00000EA8 end:0x00000F10
+
+REL/m610DLL/startup.cpp:
+	.text       start:0x00030860 end:0x00030908
+	.rodata     start:0x00000F10 end:0x00000F50
+
+REL/m610DLL/subthread.cpp:
+	.text       start:0x00030908 end:0x00030BF4
+	.rodata     start:0x00000F50 end:0x00000F90
+	.data       start:0x00001878 end:0x000018D8
+
+REL/m610DLL/thread.cpp:
+	.text       start:0x00030BF4 end:0x0003106C
+	.rodata     start:0x00000F90 end:0x00000FE0
+	.data       start:0x000018D8 end:0x00001984
+	.bss        start:0x00000A80 end:0x00000A81
+
+REL/m610DLL/timer.cpp:
+	.text       start:0x0003106C end:0x000314B8
+	.rodata     start:0x00000FE0 end:0x0000101D
+	.data       start:0x00001988 end:0x000019A5
+
+REL/m610DLL/tri_colli.cpp:
+	.text       start:0x000314B8 end:0x000345FC
+	.rodata     start:0x00001020 end:0x00001078
+	.data       start:0x000019A8 end:0x00001A15
+	.bss        start:0x00000A88 end:0x00000A99
