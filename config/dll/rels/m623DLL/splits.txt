@@ -19,13 +19,25 @@ REL/m623DLL/gamemaster.cpp:
 	.data       start:0x00000000 end:0x00000070
 	.bss        start:0x00000018 end:0x00000090
 
-REL/m623DLL/tu_1F88.cpp:
-	.text       start:0x00001FA8 end:0x000059D4
-	.ctors      start:0x00000008 end:0x0000000C
+REL/m623DLL/stage.cpp:
+	.text       start:0x00001FA8 end:0x00003FF8
+	.rodata     start:0x00000088 end:0x00000190
+	.data       start:0x00000070 end:0x00000100
+	.bss        start:0x00000090 end:0x00000480
 
-REL/m623DLL/tu_59D4.cpp:
-	.text       start:0x000059D4 end:0x00006488
+REL/m623DLL/effect.cpp:
+	.text       start:0x00003FF8 end:0x00005ADC
+	.ctors      start:0x00000008 end:0x0000000C
+	.rodata     start:0x00000190 end:0x00000280
+	.data       start:0x00000100 end:0x00000138
+	.bss        start:0x00000480 end:0x000004C8
+
+REL/m623DLL/torch.cpp:
+	.text       start:0x00005ADC end:0x00006488
 	.ctors      start:0x0000000C end:0x00000010
+	.rodata     start:0x00000280 end:0x000002C8
+	.data       start:0x00000138 end:0x00000150
+	.bss        start:0x000004C8 end:0x000004D0
 
 REL/m623DLL/tu_6488.cpp:
 	.text       start:0x00006488 end:0x000084B4
