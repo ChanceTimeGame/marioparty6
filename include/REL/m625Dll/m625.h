@@ -187,7 +187,7 @@ HuVecF fn_1_1398(HuVecF pos, f32 z);
 void fn_1_15C8(void);
 void fn_1_1BAC(void);
 void fn_1_1BB0(HuVecF *pos);
-void fn_1_1C58(f32 posX, f32 velX);
+f32 fn_1_1C58(f32 posX, f32 velX);
 void fn_1_1E80(void);
 void fn_1_1FEC(HuVecF pos);
 void fn_1_20AC(void);

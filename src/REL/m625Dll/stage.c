@@ -104,10 +104,10 @@ void fn_1_1BB0(HuVecF *pos)
     fn_1_1FEC(*pos);
 }
 
-void fn_1_1C58(f32 posX, f32 velX)
+f32 fn_1_1C58(f32 posX, f32 velX)
 {
     f32 dist;
-    f32 unused = 0.0f;
+    f32 result = 0.0f;
     f32 time;
     s16 i;
 
@@ -128,19 +128,17 @@ void fn_1_1C58(f32 posX, f32 velX)
             Hu3DModelAttrSet(lbl_1_bss_194.plantMdlId[i], HU3D_MOTATTR_LOOP);
         }
     }
+    return result;
 }
 
 void fn_1_1E80(void)
 {
-    s16 nightF;
-
     lbl_1_bss_0.mdlId = Hu3DModelCreateData(M625_FILE(8));
     Hu3DModelLayerSet(lbl_1_bss_0.mdlId, 6);
     Hu3DModelMatHookSet(lbl_1_bss_0.mdlId, fn_1_2528);
     lbl_1_bss_0.texBuf = HuMemDirectMallocNum(HEAP_MODEL, GXGetTexBufferSize(640, 480, GX_TF_RGB565, GX_FALSE, 0), HU_MEMNUM_OVL);
     lbl_1_bss_0.indAnim = HuSprAnimDataRead(EFFECT_ANM_water_bump);
-    nightF = GWMgTimeGet();
-    if (nightF == 0) {
+    if (GWMgTimeGet() == 0) {
         lbl_1_bss_0.anim = HuSprAnimDataRead(M625_FILE(14));
     } else {
         lbl_1_bss_0.anim = HuSprAnimDataRead(M625_FILE(15));

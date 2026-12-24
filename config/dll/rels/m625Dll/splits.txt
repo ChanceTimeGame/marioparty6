@@ -20,12 +20,13 @@ REL/m625Dll/stage.c:
 REL/m625Dll/player.c:
 	.text       start:0x0000296C end:0x00011040
 	.rodata     start:0x000000E0 end:0x00000290
-	.data       start:0x000001E8 end:0x00000410
+	.data       start:0x000001E8 end:0x000003F0
 	.bss        start:0x000001C8 end:0x000004B8
 
 REL/m625Dll/ball.c:
 	.text       start:0x00011040 end:0x0001284C
 	.rodata     start:0x00000290 end:0x000002D0
+	.data       start:0x000003F0 end:0x00000410
 	.bss        start:0x000004B8 end:0x000007C8
 
 REL/m625Dll/gauge.c:
@@ -35,11 +36,11 @@ REL/m625Dll/gauge.c:
 	.bss        start:0x000007C8 end:0x00000810
 
 REL/m625Dll/vec.c:
-	.text       start:0x00013318 end:0x00013AA8
+	.text       start:0x00013318 end:0x00013AE8
 	.rodata     start:0x000002E0 end:0x00000300
 
 REL/m625Dll/main.c:
-	.text       start:0x00013AA8 end:0x00014034
+	.text       start:0x00013AE8 end:0x00014034
 	.rodata     start:0x00000300 end:0x00000338
 	.data       start:0x00000448 end:0x00000470
 	.bss        start:0x00000810 end:0x0000081C
