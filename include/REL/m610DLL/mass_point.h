@@ -23,6 +23,7 @@ public:
     void move();
     void update();
 
+    const CVector3 &getPos() const { return m_pos; }
     real getMass() const { return m_mass; }
     void push(const CVector3 &way)
     {

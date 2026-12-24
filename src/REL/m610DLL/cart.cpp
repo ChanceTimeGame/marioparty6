@@ -101,16 +101,15 @@ bool HitCapsule(const Vec *a, const Vec *b, float radius, const Vec *center, flo
         return true;
     }
     PSVECScale(&diff, &diff, radius / len);
-    const Vec *end = t < ta ? a : b;
-    PSVECAdd(end, &diff, &near);
+    PSVECAdd(t < ta ? a : b, &diff, &near);
     Vec rest;
     PSVECSubtract(center, &near, &rest);
-    len = PSVECMag(&rest);
-    if (len > centerRadius) {
+    float restLen = VecMag(&rest);
+    if (restLen > centerRadius) {
         return false;
     }
-    if (len != 0.0f) {
-        PSVECScale(&rest, way, (centerRadius - len) / len);
+    if (restLen != 0.0f) {
+        PSVECScale(&rest, way, (centerRadius - restLen) / restLen);
     }
     return true;
 }
@@ -448,8 +447,11 @@ void GetSwing(float t, float *width, float *height)
 
 void CCart::getMtx(Mtx mtx)
 {
-    CVector3 up = m_point[4].m_pos - m_point[0].m_pos;
-    CVector3 back = m_point[2].m_pos - m_point[0].m_pos;
+    const CVector3 &base = m_point[0].getPos();
+    const CVector3 &upper = m_point[4].getPos();
+    const CVector3 &rear = m_point[2].getPos();
+    CVector3 up = upper - base;
+    CVector3 back = rear - base;
     Vec pos;
 
     pos.x = 0.0f;
@@ -483,7 +485,7 @@ void CCart::getMtx(Mtx mtx)
 /* on the ground */
 void CCart::getPos(Vec *pos)
 {
-    *(CVector3 *)pos = Scale(Add(m_point[0].m_pos, m_point[3].m_pos), 0.5f);
+    *(CVector3 *)pos = Scale(Add(m_point[0].getPos(), m_point[3].getPos()), 0.5f);
     pos->y -= HEIGHT;
 }
 
