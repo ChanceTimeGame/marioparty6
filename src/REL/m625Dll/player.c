@@ -95,13 +95,11 @@ void fn_1_296C(s16 no, s16 motNo)
 }
 
 /* The player's rotation with the lean of the swimming motions added */
-HuVecF fn_1_2C60(s16 no)
+void fn_1_2C60(s16 no, HuVecF *dst)
 {
     HuVecF rot = lbl_1_bss_1D8[no].rot;
 
     switch (lbl_1_bss_1D8[no].motNo) {
-        case 6:
-            break;
         case 7:
             rot.x = 90.0f + lbl_1_bss_1D8[no].rot.x;
             break;
@@ -111,12 +109,12 @@ HuVecF fn_1_2C60(s16 no)
             rot.x = lbl_1_bss_1D8[no].rot.x - 90.0f;
             break;
     }
-    return rot;
+    *dst = rot;
 }
 
 void fn_1_2D48(void)
 {
-    s16 i;
+    s32 i;
     s16 groupNo;
     s32 j;
     s16 nightF = GWMgTimeGet();
@@ -233,9 +231,9 @@ void fn_1_2D48(void)
 u8 fn_1_3E8C(s16 time)
 {
     s16 i;
-    s16 unused = 0;
+    s16 unused;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0, unused = 0; i < 4; i++) {
         if (lbl_1_bss_1D8[i].grpNo == 0) {
             fn_1_3F6C(i, time);
         } else {
@@ -429,7 +427,6 @@ void fn_1_4E80(void)
 
 void fn_1_5108(void)
 {
-    s16 hitF[4][4] = { { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 } };
     HuVecF pos;
     HuVecF vel;
     HuVecF rot;
@@ -470,18 +467,19 @@ void fn_1_5108(void)
             && lbl_1_bss_1D8[i].mode != 16) {
             pos = lbl_1_bss_1D8[i].pos;
             vel = lbl_1_bss_1D8[i].vel;
-            rot = fn_1_2C60(i);
+            fn_1_2C60(i, &rot);
             pos.z = vel.z = 0.0f;
             for (j = i; j < 4; j++) {
                 if (i != j && lbl_1_bss_1D8[j].grpNo != 0 && lbl_1_bss_1D8[j].mode != 14 && lbl_1_bss_1D8[j].mode != 15
                     && lbl_1_bss_1D8[j].mode != 16) {
                     pos2 = lbl_1_bss_1D8[j].pos;
                     vel2 = lbl_1_bss_1D8[j].vel;
-                    rot2 = fn_1_2C60(j);
+                    fn_1_2C60(j, &rot2);
                     pos2.z = vel2.z = 0.0f;
-                    if (fn_1_137DC(pos, rot, &vel, pos2, rot2, &vel2, lbl_1_bss_1D8[i].radius, lbl_1_bss_1D8[i].height, lbl_1_bss_1D8[j].radius,
-                            lbl_1_bss_1D8[j].height)) {
-                        vel2.z = vel.z = 0.0f;
+                    if (fn_1_137DC(pos, rot, &vel, lbl_1_bss_1D8[i].radius, lbl_1_bss_1D8[i].height, pos2, rot2, &vel2,
+                            lbl_1_bss_1D8[j].radius, lbl_1_bss_1D8[j].height)) {
+                        vel.z = 0.0f;
+                        vel2.z = 0.0f;
                         lbl_1_bss_1D8[i].vel = vel;
                         lbl_1_bss_1D8[j].vel = vel2;
                     }
@@ -494,18 +492,19 @@ void fn_1_5108(void)
             && lbl_1_bss_1D8[i].mode != 16) {
             pos = lbl_1_bss_1D8[i].pos;
             vel = lbl_1_bss_1D8[i].vel;
-            rot = fn_1_2C60(i);
+            fn_1_2C60(i, &rot);
             pos.z = vel.z = 0.0f;
             for (j = i; j >= 0; j--) {
                 if (i != j && lbl_1_bss_1D8[j].grpNo != 0 && lbl_1_bss_1D8[j].mode != 14 && lbl_1_bss_1D8[j].mode != 15
                     && lbl_1_bss_1D8[j].mode != 16) {
                     pos2 = lbl_1_bss_1D8[j].pos;
                     vel2 = lbl_1_bss_1D8[j].vel;
-                    rot2 = fn_1_2C60(j);
+                    fn_1_2C60(j, &rot2);
                     pos2.z = vel2.z = 0.0f;
-                    if (fn_1_137DC(pos, rot, &vel, pos2, rot2, &vel2, lbl_1_bss_1D8[i].radius, lbl_1_bss_1D8[i].height, lbl_1_bss_1D8[j].radius,
-                            lbl_1_bss_1D8[j].height)) {
-                        vel2.z = vel.z = 0.0f;
+                    if (fn_1_137DC(pos, rot, &vel, lbl_1_bss_1D8[i].radius, lbl_1_bss_1D8[i].height, pos2, rot2, &vel2,
+                            lbl_1_bss_1D8[j].radius, lbl_1_bss_1D8[j].height)) {
+                        vel.z = 0.0f;
+                        vel2.z = 0.0f;
                         lbl_1_bss_1D8[i].vel = vel;
                         lbl_1_bss_1D8[j].vel = vel2;
                     }
@@ -513,91 +512,95 @@ void fn_1_5108(void)
             }
         }
     }
-    if (lbl_1_bss_1D4 != 0) {
-        for (i = 0; i < 4; i++) {
-            if (lbl_1_bss_1D8[i].grpNo != 0 && lbl_1_bss_1D8[i].mode != 14 && lbl_1_bss_1D8[i].mode != 15
-                && lbl_1_bss_1D8[i].mode != 16) {
-                pos = lbl_1_bss_1D8[i].pos;
-                PSVECAdd(&pos, &lbl_1_bss_1D8[i].vel, &pos);
-                radius = 5.0f + 0.5f * lbl_1_bss_1D8[i].height;
-                for (j = 0; j < 4; j++) {
-                    if (i != j && lbl_1_bss_1D8[j].grpNo != 0 && lbl_1_bss_1D8[j].mode != 14 && lbl_1_bss_1D8[j].mode != 15
-                        && lbl_1_bss_1D8[j].mode != 16) {
-                        pos2 = lbl_1_bss_1D8[j].pos;
-                        PSVECAdd(&pos2, &lbl_1_bss_1D8[j].vel, &pos2);
-                        radius2 = 5.0f + 0.5f * lbl_1_bss_1D8[j].height;
-                        if (fn_1_13318(pos, radius, pos2, radius2)) {
-                            hitF[i][j] = 1;
+    {
+        s16 hitF[4][4] = { { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 } };
+
+        if (lbl_1_bss_1D4 != 0) {
+            for (i = 0; i < 4; i++) {
+                if (lbl_1_bss_1D8[i].grpNo != 0 && lbl_1_bss_1D8[i].mode != 14 && lbl_1_bss_1D8[i].mode != 15
+                    && lbl_1_bss_1D8[i].mode != 16) {
+                    pos = lbl_1_bss_1D8[i].pos;
+                    PSVECAdd(&pos, &lbl_1_bss_1D8[i].vel, &pos);
+                    radius = 5.0f + 0.5f * lbl_1_bss_1D8[i].height;
+                    for (j = 0; j < 4; j++) {
+                        if (i != j && lbl_1_bss_1D8[j].grpNo != 0 && lbl_1_bss_1D8[j].mode != 14 && lbl_1_bss_1D8[j].mode != 15
+                            && lbl_1_bss_1D8[j].mode != 16) {
+                            pos2 = lbl_1_bss_1D8[j].pos;
+                            PSVECAdd(&pos2, &lbl_1_bss_1D8[j].vel, &pos2);
+                            radius2 = 5.0f + 0.5f * lbl_1_bss_1D8[j].height;
+                            if (fn_1_13318(pos, radius, pos2, radius2)) {
+                                hitF[i][j] = 1;
+                            }
                         }
                     }
                 }
             }
-        }
-        playerNum = 0;
-        hitTotal = 0;
-        for (i = 0; i < 4; i++) {
-            if (lbl_1_bss_1D8[i].grpNo != 0 && lbl_1_bss_1D8[i].mode != 14 && lbl_1_bss_1D8[i].mode != 15
-                && lbl_1_bss_1D8[i].mode != 16) {
-                playerNum++;
-                hitNum = 0;
-                for (j = 0; j < 4; j++) {
-                    if (i != j && lbl_1_bss_1D8[j].grpNo != 0 && lbl_1_bss_1D8[j].mode != 14 && lbl_1_bss_1D8[j].mode != 15
-                        && lbl_1_bss_1D8[j].mode != 16 && hitF[i][j] != 0) {
-                        hitNum++;
-                        hitTotal++;
+            playerNum = 0;
+            hitTotal = 0;
+            for (i = 0; i < 4; i++) {
+                if (lbl_1_bss_1D8[i].grpNo != 0 && lbl_1_bss_1D8[i].mode != 14 && lbl_1_bss_1D8[i].mode != 15
+                    && lbl_1_bss_1D8[i].mode != 16) {
+                    playerNum++;
+                    hitNum = 0;
+                    for (j = 0; j < 4; j++) {
+                        if (i != j && lbl_1_bss_1D8[j].grpNo != 0 && lbl_1_bss_1D8[j].mode != 14 && lbl_1_bss_1D8[j].mode != 15
+                            && lbl_1_bss_1D8[j].mode != 16 && hitF[i][j] != 0) {
+                            hitNum++;
+                            hitTotal++;
+                        }
                     }
-                }
-                if (hitNum >= 2) {
-                    for (i = 0; i < 4; i++) {
-                        if (lbl_1_bss_1D8[i].grpNo != 0 && lbl_1_bss_1D8[i].mode != 14 && lbl_1_bss_1D8[i].mode != 15
-                            && lbl_1_bss_1D8[i].mode != 16) {
-                            pos = lbl_1_bss_1D8[i].pos;
-                            for (j = 0; j < 4; j++) {
-                                if (i != j && lbl_1_bss_1D8[j].grpNo != 0 && lbl_1_bss_1D8[j].mode != 14 && lbl_1_bss_1D8[j].mode != 15
-                                    && lbl_1_bss_1D8[j].mode != 16) {
-                                    pos2 = lbl_1_bss_1D8[j].pos;
-                                    radius = lbl_1_bss_1D8[j].pos.x - lbl_1_bss_1D8[i].pos.x;
-                                    if (radius > 0.0f) {
-                                        lbl_1_bss_1D8[j].vel.x += 1.0f;
-                                    } else if (radius < 0.0f) {
-                                        lbl_1_bss_1D8[j].vel.x -= 1.0f;
+                    if (hitNum >= 2) {
+                        for (i = 0; i < 4; i++) {
+                            if (lbl_1_bss_1D8[i].grpNo != 0 && lbl_1_bss_1D8[i].mode != 14 && lbl_1_bss_1D8[i].mode != 15
+                                && lbl_1_bss_1D8[i].mode != 16) {
+                                pos = lbl_1_bss_1D8[i].pos;
+                                for (j = 0; j < 4; j++) {
+                                    if (i != j && lbl_1_bss_1D8[j].grpNo != 0 && lbl_1_bss_1D8[j].mode != 14 && lbl_1_bss_1D8[j].mode != 15
+                                        && lbl_1_bss_1D8[j].mode != 16) {
+                                        pos2 = lbl_1_bss_1D8[j].pos;
+                                        radius = lbl_1_bss_1D8[j].pos.x - lbl_1_bss_1D8[i].pos.x;
+                                        if (radius > 0.0f) {
+                                            lbl_1_bss_1D8[j].vel.x += 1.0f;
+                                        } else if (radius < 0.0f) {
+                                            lbl_1_bss_1D8[j].vel.x -= 1.0f;
+                                        }
                                     }
                                 }
                             }
                         }
+                        break;
                     }
-                    break;
-                }
-                if (playerNum == 3 && hitTotal == 2) {
-                    j = -1;
-                    for (i = 0; i < 3; i++) {
-                        if (lbl_1_bss_1D8[i].grpNo != 0 && lbl_1_bss_1D8[i].mode != 14 && lbl_1_bss_1D8[i].mode != 15
-                            && lbl_1_bss_1D8[i].mode != 16) {
-                            if (j >= 0 && (hitF[i][0] != 0 || hitF[i][1] != 0 || hitF[i][2] != 0 || hitF[i][3] != 0)) {
-                                break;
-                            }
-                            if (j < 0 && (hitF[i][0] != 0 || hitF[i][1] != 0 || hitF[i][2] != 0 || hitF[i][3] != 0)) {
-                                j = i;
+                    if (playerNum == 3 && hitTotal == 2) {
+                        j = -1;
+                        for (i = 0; i < 3; i++) {
+                            if (lbl_1_bss_1D8[i].grpNo != 0 && lbl_1_bss_1D8[i].mode != 14 && lbl_1_bss_1D8[i].mode != 15
+                                && lbl_1_bss_1D8[i].mode != 16) {
+                                if (j >= 0 && (hitF[i][0] != 0 || hitF[i][1] != 0 || hitF[i][2] != 0 || hitF[i][3] != 0)) {
+                                    break;
+                                }
+                                if (j < 0 && (hitF[i][0] != 0 || hitF[i][1] != 0 || hitF[i][2] != 0 || hitF[i][3] != 0)) {
+                                    j = i;
+                                }
                             }
                         }
+                        radius = lbl_1_bss_1D8[j].pos.x - lbl_1_bss_1D8[i].pos.x;
+                        radius2 = lbl_1_bss_1D8[i].pos.x - lbl_1_bss_1D8[j].pos.x;
+                        if (radius > 0.0f) {
+                            lbl_1_bss_1D8[j].vel.x += 1.0f;
+                        } else if (radius < 0.0f) {
+                            lbl_1_bss_1D8[j].vel.x -= 1.0f;
+                        } else {
+                            lbl_1_bss_1D8[j].vel.x += 1.0f;
+                        }
+                        if (radius2 > 0.0f) {
+                            lbl_1_bss_1D8[i].vel.x += 1.0f;
+                        } else if (radius2 < 0.0f) {
+                            lbl_1_bss_1D8[i].vel.x -= 1.0f;
+                        } else {
+                            lbl_1_bss_1D8[i].vel.x -= 1.0f;
+                        }
+                        break;
                     }
-                    radius = lbl_1_bss_1D8[j].pos.x - lbl_1_bss_1D8[i].pos.x;
-                    radius2 = lbl_1_bss_1D8[i].pos.x - lbl_1_bss_1D8[j].pos.x;
-                    if (radius > 0.0f) {
-                        lbl_1_bss_1D8[j].vel.x += 1.0f;
-                    } else if (radius < 0.0f) {
-                        lbl_1_bss_1D8[j].vel.x -= 1.0f;
-                    } else {
-                        lbl_1_bss_1D8[j].vel.x += 1.0f;
-                    }
-                    if (radius2 > 0.0f) {
-                        lbl_1_bss_1D8[i].vel.x += 1.0f;
-                    } else if (radius2 < 0.0f) {
-                        lbl_1_bss_1D8[i].vel.x -= 1.0f;
-                    } else {
-                        lbl_1_bss_1D8[i].vel.x -= 1.0f;
-                    }
-                    break;
                 }
             }
         }
@@ -607,12 +610,13 @@ void fn_1_5108(void)
             pos = lbl_1_bss_1D8[i].pos;
             vel = lbl_1_bss_1D8[i].vel;
             radius = lbl_1_bss_1D8[i].radius;
-            vel.z = pos.z = 0.0f;
+            pos.z = 0.0f;
+            vel.z = 0.0f;
             pos2.x = pos2.z = 0.0f;
             pos2.y = -550.0f;
             vel2.x = vel2.z = 0.0f;
             vel2.y = 1.0f;
-            if (fn_1_133A4(pos, &vel, pos2, vel2, radius, 0.0f)) {
+            if (fn_1_133A4(pos, &vel, radius, pos2, vel2, 0.0f)) {
                 vel.z = lbl_1_bss_1D8[i].vel.z;
                 lbl_1_bss_1D8[i].vel = vel;
             }
@@ -620,7 +624,7 @@ void fn_1_5108(void)
             pos2.x = -600.0f;
             vel2.y = vel2.z = 0.0f;
             vel2.x = 1.0f;
-            if (fn_1_133A4(pos, &vel, pos2, vel2, radius, 0.0f)) {
+            if (fn_1_133A4(pos, &vel, radius, pos2, vel2, 0.0f)) {
                 vel.z = lbl_1_bss_1D8[i].vel.z;
                 lbl_1_bss_1D8[i].vel = vel;
             }
@@ -628,7 +632,7 @@ void fn_1_5108(void)
             pos2.x = 600.0f;
             vel2.y = vel2.z = 0.0f;
             vel2.x = -1.0f;
-            if (fn_1_133A4(pos, &vel, pos2, vel2, radius, 0.0f)) {
+            if (fn_1_133A4(pos, &vel, radius, pos2, vel2, 0.0f)) {
                 vel.z = lbl_1_bss_1D8[i].vel.z;
                 lbl_1_bss_1D8[i].vel = vel;
             }
@@ -709,10 +713,10 @@ void fn_1_6CE0(s16 no)
                     fn_1_296C(no, 0);
                     lbl_1_bss_1D8[no].timer = 30;
                 }
-            }
-            lbl_1_bss_1D8[no].timer++;
-            if (lbl_1_bss_1D8[no].timer >= 20) {
-                lbl_1_bss_1D8[no].timer = 20;
+                lbl_1_bss_1D8[no].timer++;
+                if (lbl_1_bss_1D8[no].timer >= 20) {
+                    lbl_1_bss_1D8[no].timer = 20;
+                }
             }
             break;
         case 6:

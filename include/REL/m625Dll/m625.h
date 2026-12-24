@@ -195,7 +195,7 @@ void fn_1_2528(HU3D_DRAW_OBJ *drawObj, HSF_MATERIAL *material);
 
 /* player.c */
 void fn_1_296C(s16 no, s16 motNo);
-HuVecF fn_1_2C60(s16 no);
+void fn_1_2C60(s16 no, HuVecF *dst);
 void fn_1_2D48(void);
 u8 fn_1_3E8C(s16 time);
 void fn_1_3F6C(s16 no, s16 time);
@@ -240,8 +240,8 @@ void fn_1_12F98(s16 no, s16 value);
 
 /* vec.c */
 s32 fn_1_13318(HuVecF pos1, f32 radius1, HuVecF pos2, f32 radius2);
-s32 fn_1_133A4(HuVecF pos, HuVecF *vel, HuVecF planePos, HuVecF normal, f32 radius, f32 rate);
-s32 fn_1_137DC(HuVecF pos1, HuVecF rot1, HuVecF *vel1, HuVecF pos2, HuVecF rot2, HuVecF *vel2, f32 radius1, f32 height1,
+s32 fn_1_133A4(HuVecF pos, HuVecF *vel, f32 radius, HuVecF planePos, HuVecF normal, f32 rate);
+s32 fn_1_137DC(HuVecF pos1, HuVecF rot1, HuVecF *vel1, f32 radius1, f32 height1, HuVecF pos2, HuVecF rot2, HuVecF *vel2,
     f32 radius2, f32 height2);
 
 /* main.c */
