@@ -64,26 +64,41 @@ typedef struct M665Solo_s {
     u8 unk68[0x18]; /* 0x68 */
 } M665_SOLO;
 
+/* A propeller of a machine, which comes off when it is hit */
+typedef struct M665Prop_s {
+    s16 mdlId; /* 0x00 */
+    s16 mode; /* 0x02: 1 = hit, 2 = falling, 3 = gone */
+    s16 time; /* 0x04 */
+    HuVecF vel; /* 0x08 */
+} M665_PROP;
+
+/* A computer player's way of flying: writes the stick */
+typedef void (*M665_COMFUNC)(s16 no, s16 *stkX, s16 *stkY);
+
 /* One of the three in the group (M665_PLAYER.group; offsets are the player's) */
 typedef struct M665Group_s {
-    float unk14[3]; /* 0x14 */
+    HuVecF pos; /* 0x14 */
     s16 unk20[2]; /* 0x20 */
-    s16 unk24; /* 0x24 */
-    s16 unk26[15]; /* 0x26 */
-    s16 unk44; /* 0x44 */
-    s16 unk46[3]; /* 0x46 */
-    s16 unk4C[2]; /* 0x4C */
-    s16 unk50[8]; /* 0x50 */
+    M665_PROP prop[2]; /* 0x24 */
+    s16 objMotId[2]; /* 0x4C */
+    s16 hitNum; /* 0x50 */
+    s16 time; /* 0x52 */
+    s16 shotTime; /* 0x54 */
+    s16 unk56; /* 0x56 */
+    s16 boxId; /* 0x58: score box */
+    s16 lifeGrpId; /* 0x5A: sprites */
+    s16 unk5C; /* 0x5C */
+    s16 unk5E; /* 0x5E */
     s16 mode; /* 0x60: 1 = flying, 5 = out */
-    float unk64; /* 0x64 */
-    s32 unk68; /* 0x68 */
-    s16 unk6C; /* 0x6C */
-    s16 unk6E; /* 0x6E */
-    float unk70; /* 0x70 */
+    float velY; /* 0x64 */
+    M665_COMFUNC comFunc; /* 0x68 */
+    s16 comNo; /* 0x6C */
+    s16 comTime; /* 0x6E */
+    float comAngle; /* 0x70 */
     s16 unk74; /* 0x74 */
     s16 unk76; /* 0x76 */
     float unk78; /* 0x78 */
-    float unk7C; /* 0x7C */
+    float motSpeed; /* 0x7C */
 } M665_GROUP;
 
 /* A player (lbl_1_bss_10) */
@@ -172,17 +187,31 @@ typedef struct M665Laser_s {
     s16 time; /* 0x08 */
 } M665_LASER;
 
-/* A bullet of the gun */
+/* A bullet of the gun: flies up, falls and burns */
 typedef struct M665Gun_s {
-    s16 unk00; /* 0x00 */
-    s16 unk02; /* 0x02 */
-    s16 unk04; /* 0x04 */
-    s16 unk06; /* 0x06 */
-    s16 unk08; /* 0x08 */
-    float unk0C; /* 0x0C */
-    float unk10; /* 0x10 */
-    float unk14; /* 0x14 */
+    s16 mdlId; /* 0x00 */
+    s16 fireMdlId; /* 0x02 */
+    s16 blastMdlId; /* 0x04 */
+    s16 mode; /* 0x06 */
+    s16 time; /* 0x08 */
+    float velY; /* 0x0C */
+    float velX; /* 0x10 */
+    float scaleY; /* 0x14 */
 } M665_GUN;
+
+/* The way from a fire to the next (lbl_1_bss_280) */
+typedef struct M665GunLink_s {
+    HuVecF dir; /* 0x00 */
+    float dist; /* 0x0C */
+} M665_GUNLINK;
+
+/* A shot of the group (lbl_1_bss_CA8) */
+typedef struct M665GroupShot_s {
+    s16 mdlId; /* 0x00 */
+    s16 blastMdlId; /* 0x02 */
+    s16 no; /* 0x04: the player */
+    s16 mode; /* 0x06 */
+} M665_GROUPSHOT;
 
 /* A bomb, dropped in the machine's path */
 typedef struct M665Bomb_s {
@@ -195,10 +224,8 @@ typedef struct M665Bomb_s {
 typedef struct M665Bane_s {
     s16 mdlId; /* 0x00 */
     s16 mode; /* 0x02: 1 = start */
-    s16 unk04; /* 0x04 */
-    float unk08; /* 0x08 */
-    float unk0C; /* 0x0C */
-    float unk10; /* 0x10 */
+    s16 time; /* 0x04 */
+    HuVecF vel; /* 0x08 */
 } M665_BANE;
 
 /* The solo player's attacks (lbl_1_bss_2E8) */
@@ -238,6 +265,7 @@ extern s32 lbl_1_data_C0[2];
 extern s32 lbl_1_data_C8[2];
 
 /* machine.c */
+extern M665_GUNLINK lbl_1_bss_280[6];
 extern s16 lbl_1_bss_2E4;
 extern M665_ATTACK lbl_1_bss_2E8;
 extern s32 lbl_1_data_100[7];
@@ -280,7 +308,7 @@ void fn_1_4200(void);
 u16 fn_1_4538(M665_PLAYER *player);
 void fn_1_4768(void);
 s16 fn_1_4FA4(HuVecF *pos);
-s16 fn_1_50D4(void);
+s32 fn_1_50D4(s32 no);
 void fn_1_50DC(void);
 void fn_1_51F8(void);
 void fn_1_53C0(void);
@@ -305,10 +333,11 @@ void fn_1_8DA4(u16 word);
 void fn_1_8E90(void);
 void fn_1_8FC8(void);
 
-/* part 2 */
+/* machine.c: gun, laser and blades */
 void fn_1_9740(u16 word);
 void fn_1_98AC(void);
 void fn_1_9AE8(void);
+s32 fn_1_9BAC(s16 arg0);
 void fn_1_9CF0(void);
 void fn_1_AC94(u16 word);
 void fn_1_AD40(void);
@@ -317,21 +346,51 @@ void fn_1_AFF0(u16 word);
 void fn_1_B09C(void);
 void fn_1_B1E8(void);
 void fn_1_B5C4(u16 word);
+s32 fn_1_B66C(HuVecF *arg0);
 void fn_1_BFD8(void);
 void fn_1_C004(void);
+void fn_1_C090(void);
 void fn_1_C0E0(void);
+
+/* raider.c */
 void fn_1_C40C(void);
 void fn_1_C6B8(void);
 void fn_1_C778(void);
+void fn_1_C838(void);
+float fn_1_CA20(HuVecF *arg0, s16 arg1, s16 arg2, s16 arg3);
 void fn_1_D25C(void);
+s32 fn_1_D32C(M665_PLAYER *arg0);
+void fn_1_D3B4(s16 no, s16 *stkX, s16 *stkY);
+void fn_1_D3C8(s16 no, s16 *stkX, s16 *stkY);
+void fn_1_D620(s16 no, s16 *stkX, s16 *stkY);
+void fn_1_DA0C(s16 no, s16 *stkX, s16 *stkY);
+void fn_1_DEAC(s16 no, s16 *stkX, s16 *stkY);
+void fn_1_E57C(s16 no, s16 *stkX);
+void fn_1_E728(s16 no, s16 *stkX, s16 *stkY);
+void fn_1_F610(s16 no, s16 *stkX);
+void fn_1_F7BC(s16 no, s16 *stkX, s16 *stkY);
+void fn_1_1005C(s16 no, s16 *stkX, s16 *stkY);
+void fn_1_10394(s16 no, s16 *stkX, s16 *stkY);
+void fn_1_109AC(s16 no, s16 *stkX, s16 *stkY);
+void fn_1_10CE8(s16 arg0);
+void fn_1_10F18(s16 no, s16 *stkX, s16 *stkY);
+void fn_1_112C0(s16 arg0);
+void fn_1_11920(s16 arg0);
 void fn_1_11C04(void);
-void fn_1_11D98(s16 groupIdx, s16 motNo, float shift);
+void fn_1_11D98(s16 arg0, s16 arg1, float farg1);
 void fn_1_11DE4(void);
 void fn_1_11E4C(void);
 s16 fn_1_11E50(void);
-void fn_1_11FD0(M665_PLAYER *player);
+void fn_1_11FD0(M665_PLAYER *arg0);
 void fn_1_12228(void);
 void fn_1_1247C(void);
 void fn_1_12720(void);
+void fn_1_12948(void);
+s16 fn_1_12AD4(HuVecF *arg0);
+s16 fn_1_12BF8(HuVecF *arg0);
+void fn_1_12E4C(s16 arg0);
+void fn_1_12FA0(s16 arg0);
+void fn_1_13024(void);
+void fn_1_13A44(s16 arg0);
 
 #endif

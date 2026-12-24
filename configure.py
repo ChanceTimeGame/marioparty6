@@ -2318,8 +2318,8 @@ config.libs = [
         objects={
             Object(Matching, "REL/m665dll/m665.c"),
             Object(Matching, "REL/m665dll/stage.c"),
-            Object(NonMatching, "REL/m665dll/machine.c"),
-            Object(NonMatching, "REL/m665dll/raider.c"),
+            Object(Matching, "REL/m665dll/machine.c"),
+            Object(Matching, "REL/m665dll/raider.c"),
         },
     ),
     Rel(
