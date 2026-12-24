@@ -176,12 +176,14 @@ void fn_1_AAFC(void)
             if (!quizWork->difficulty) {
                 quizWork->difficulty = 0;
             }
+            break;
         case 5:
             quizWork->prevDifficulty = quizWork->difficulty;
             quizWork->difficulty++;
             if (quizWork->difficulty >= 4) {
                 quizWork->difficulty = 4;
             }
+            break;
     }
 }
 
@@ -1210,7 +1212,7 @@ s16 fn_1_EF58(void)
     mqFn_1CD0(1);
     mqFn_1BAC(0x1C0003, 1, 1);
     mqFn_1DF0();
-    return HuWinChoiceGet(mqBss_86, -1);
+    return mqFn_1E30(-1);
 }
 
 s16 fn_1_F084(void)
@@ -1218,7 +1220,7 @@ s16 fn_1_F084(void)
     mqFn_1CD0(1);
     mqFn_1BAC(0x1C003B, 1, 1);
     mqFn_1DF0();
-    return HuWinChoiceGet(mqBss_86, -1);
+    return mqFn_1E30(-1);
 }
 
 void fn_1_F1B0(void)
