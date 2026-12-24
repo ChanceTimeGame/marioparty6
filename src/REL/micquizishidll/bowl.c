@@ -4,7 +4,7 @@
 
 
 /* .bss comes out in reverse definition order */
-s32 lbl_1_bss_18CA;
+s16 lbl_1_bss_18CA;
 HU3D_MODELID lbl_1_bss_18C6[2];
 HU3D_MODELID lbl_1_bss_18C2[2];
 HU3D_MODELID lbl_1_bss_18C0;

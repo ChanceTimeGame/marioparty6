@@ -1,7 +1,12 @@
 /* Memory quiz: the fruit around the character */
 /* Retail keeps include/math.h out of this file: its .rodata has no sqrtf statics */
 #define _MATH_H
+/* and these two are called unprototyped */
+#define mqFn_261C mqFn_261C_proto
+#define fn_1_2670 fn_1_2670_proto
 #include "REL/micquizishidll/ishi.h"
+#undef mqFn_261C
+#undef fn_1_2670
 
 #define M_PI 3.141592653589793
 
@@ -354,7 +359,7 @@ void fn_1_2DA80(void)
 {
     float angle;
     float angle2;
-    float value;
+    double value;
     HuVecF camPos;
     HuVecF center;
     GXColor color;

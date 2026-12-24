@@ -26,20 +26,20 @@
 #include "game/wipe.h"
 #include "humath.h"
 
-/* The shared quiz code (REL/micquiz/micquiz.h, which only ishi.c includes). mqFn_12B68 and mqFn_B4A0 are called unprototyped */
+/* The shared quiz code (REL/micquiz/micquiz.h, which only ishi.c includes). mqFn_935C, mqFn_128BC, mqFn_12B68 and mqFn_B4A0 are
+   called unprototyped */
 void mqFn_122C(s32 arg0);
 void mqFn_123C(void);
 void mqFn_1250(void);
 s32 mqFn_1294(void);
+void mqFn_261C(HUPROCESS *process);
 void mqFn_1BAC(u32 mess, s16 speed, u8 no);
 void mqFn_1CD0(s32 no);
 void mqFn_1DF0(void);
 void mqFn_1FC0(s32 no);
-void mqFn_261C(HUPROCESS *process);
 u8 mqFn_90D4(void);
 s32 mqFn_9134(void);
 void mqFn_92D4(void);
-void mqFn_935C(void);
 void mqFn_B60C(void);
 void mqFn_B638(void);
 void mqFn_B664(s32 mode);
@@ -52,7 +52,6 @@ void mqFn_10FD0(void);
 s32 mqFn_11198(void);
 s32 mqFn_11308(s32 min, s32 max);
 s32 mqFn_12238(void);
-void mqFn_128BC(void);
 void mqFn_129C8(s32 no, float time, u32 attr);
 void mqFn_12A80(s32 playerNo);
 void mqFn_12C7C(void);
