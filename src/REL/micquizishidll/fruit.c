@@ -94,7 +94,7 @@ void fn_1_2C624(void)
     Hu3DCameraViewportSet(1, 0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
     Hu3DCameraScissorSet(1, 0, 0, 640, 480);
     omCameraViewSetMulti(1, &lbl_1_data_1EA4);
-    lbl_1_bss_A8 = omAddObjEx(lbl_1_bss_114, 0x7fda, 0, 0, -1, omOutViewMulti);
+    lbl_1_bss_A8 = omAddObjEx(lbl_1_bss_114, 0x7FDA, 0, 0, -1, omOutViewMulti);
     lbl_1_bss_A8->work[0] = 1;
     Hu3DLighInit();
     lbl_1_bss_110 = Hu3DGLightCreate(0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0);
@@ -106,11 +106,11 @@ void fn_1_2C624(void)
     Hu3DShadowColSet(64, 64, 64);
     Hu3DShadowPosSet(&lbl_1_data_1EC0, &lbl_1_data_1ECC, &lbl_1_data_1ED8);
     Hu3DShadowTPLvlSet(0.3f);
-    lbl_1_bss_1BDC = Hu3DModelCreate(HuDataSelHeapReadNum(0xa40072, HU_MEMNUM_OVL, HEAP_MODEL));
+    lbl_1_bss_1BDC = Hu3DModelCreate(HuDataSelHeapReadNum(0xA40072, HU_MEMNUM_OVL, HEAP_MODEL));
     Hu3DModelAttrSet(lbl_1_bss_1BDC, HU3D_MOTATTR_LOOP);
     Hu3DModelShadowMapSet(lbl_1_bss_1BDC);
     Hu3DModelLayerSet(lbl_1_bss_1BDC, 0);
-    lbl_1_bss_1BD4 = Hu3DModelCreate(HuDataSelHeapReadNum(0xa40074, HU_MEMNUM_OVL, HEAP_MODEL));
+    lbl_1_bss_1BD4 = Hu3DModelCreate(HuDataSelHeapReadNum(0xA40074, HU_MEMNUM_OVL, HEAP_MODEL));
     Hu3DModelAttrSet(lbl_1_bss_1BD4, HU3D_ATTR_DISPOFF);
     for (i = 0; i < lbl_1_bss_1BE0; i++) {
         pos.x = lbl_1_data_1F2C[lbl_1_bss_100][i].x;
@@ -120,7 +120,7 @@ void fn_1_2C624(void)
         Hu3DModelAttrReset(lbl_1_bss_1BC4[i], HU3D_ATTR_DISPOFF);
         Hu3DModelPosSet(lbl_1_bss_1BC4[i], pos.x, pos.y, pos.z);
         Hu3DModelShadowMapSet(lbl_1_bss_1BC4[i]);
-        lbl_1_bss_1BB4[i] = Hu3DModelCreate(HuDataSelHeapReadNum(0xa40078, HU_MEMNUM_OVL, HEAP_MODEL));
+        lbl_1_bss_1BB4[i] = Hu3DModelCreate(HuDataSelHeapReadNum(0xA40078, HU_MEMNUM_OVL, HEAP_MODEL));
         Hu3DModelAttrSet(lbl_1_bss_1BB4[i], HU3D_MOTATTR_LOOP);
         Hu3DModelAttrSet(lbl_1_bss_1BB4[i], HU3D_ATTR_DISPOFF);
         Hu3DModelPosSet(lbl_1_bss_1BB4[i], pos.x, pos.y, 40.0f + pos.z);
@@ -129,16 +129,16 @@ void fn_1_2C624(void)
         Hu3DModelShadowSet(mqBss_258[i].mdlId);
     }
     mqFn_128BC();
-    lbl_1_bss_1BB2 = Hu3DModelCreate(HuDataSelHeapReadNum(0xa40073, HU_MEMNUM_OVL, HEAP_MODEL));
+    lbl_1_bss_1BB2 = Hu3DModelCreate(HuDataSelHeapReadNum(0xA40073, HU_MEMNUM_OVL, HEAP_MODEL));
     Hu3DModelAttrSet(lbl_1_bss_1BB2, HU3D_MOTATTR_LOOP);
     Hu3DModelAttrSet(lbl_1_bss_1BB2, HU3D_ATTR_DISPOFF);
-    lbl_1_bss_1BB0 = Hu3DModelCreate(HuDataSelHeapReadNum(0xa40075, HU_MEMNUM_OVL, HEAP_MODEL));
-    lbl_1_bss_1BAC[0] = Hu3DModelCreate(HuDataSelHeapReadNum(0xa40076, HU_MEMNUM_OVL, HEAP_MODEL));
-    lbl_1_bss_1BAC[1] = Hu3DModelCreate(HuDataSelHeapReadNum(0xa40077, HU_MEMNUM_OVL, HEAP_MODEL));
+    lbl_1_bss_1BB0 = Hu3DModelCreate(HuDataSelHeapReadNum(0xA40075, HU_MEMNUM_OVL, HEAP_MODEL));
+    lbl_1_bss_1BAC[0] = Hu3DModelCreate(HuDataSelHeapReadNum(0xA40076, HU_MEMNUM_OVL, HEAP_MODEL));
+    lbl_1_bss_1BAC[1] = Hu3DModelCreate(HuDataSelHeapReadNum(0xA40077, HU_MEMNUM_OVL, HEAP_MODEL));
     Hu3DModelLayerSet(lbl_1_bss_1BB0, 3);
     Hu3DModelLayerSet(lbl_1_bss_1BAC[0], 2);
     Hu3DModelLayerSet(lbl_1_bss_1BAC[1], 2);
-    HuDataDirClose(0xa40000);
+    HuDataDirClose(0xA40000);
     mqFn_10FD0();
     mqFn_12B68(mqFn_9134());
     mqFn_261C(lbl_1_bss_114);
@@ -154,8 +154,8 @@ void fn_1_2CE80(void)
 
 void fn_1_2CEA4(OMOBJ *obj)
 {
-    float value;
-    float value2;
+    float rotY;
+    float angle;
     HuVecF camPos;
     HuVecF itemPos;
     HuVecF dir;
@@ -210,15 +210,15 @@ void fn_1_2CEA4(OMOBJ *obj)
             dir.y = 0.0f;
             dir.z = itemPos.z - camPos.z;
             PSVECNormalize(&dir, &dir);
-            value2 = 180.0 * (atan2(dir.x, dir.z) / M_PI);
-            value = fmod(value2, 360.0);
-            if (0.0f > value) {
-                value += 360.0f;
+            angle = 180.0 * (atan2(dir.x, dir.z) / M_PI);
+            rotY = fmod(angle, 360.0);
+            if (0.0f > rotY) {
+                rotY += 360.0f;
             }
-            if (180.0f < value) {
-                value -= 360.0f;
+            if (180.0f < rotY) {
+                rotY -= 360.0f;
             }
-            lbl_1_bss_1B90 = value / 90.0f;
+            lbl_1_bss_1B90 = rotY / 90.0f;
             lbl_1_bss_1B94 = 0.0f;
             mqFn_129C8(2, 8.0f, HU3D_MOTATTR_LOOP);
             lbl_1_bss_FC = 7;
@@ -421,7 +421,7 @@ void fn_1_2E074(void)
 void fn_1_2E138(void)
 {
     s32 i;
-    s32 temp;
+    s32 fruit;
 
     for (i = 0; i < 8; i++) {
         mqBss_258[i].no = -1;
@@ -431,9 +431,9 @@ void fn_1_2E138(void)
     }
     for (i = 0; i < lbl_1_bss_1BE0; i++) {
         do {
-            temp = frandmod(8);
-        } while (fn_1_2E240(temp) == 0);
-        mqBss_258[i].no = temp;
+            fruit = frandmod(8);
+        } while (fn_1_2E240(fruit) == 0);
+        mqBss_258[i].no = fruit;
         mqBss_258[i].usedF = 0;
     }
 }
@@ -464,12 +464,12 @@ s32 fn_1_2E29C(s32 itemNo)
 
 void fn_1_2E2EC(void)
 {
-    s32 temp;
+    s32 itemNo;
     s32 j;
     float angle;
-    float value;
-    float value2;
-    float value3;
+    float scale;
+    float rotY;
+    float dirRot;
     HuVecF hookPos;
     HuVecF headPos;
     HuVecF dir;
@@ -477,32 +477,32 @@ void fn_1_2E2EC(void)
     HuVecF dist;
     HuVecF vel;
 
-    value2 = 0.0f;
+    rotY = 0.0f;
     if (lbl_1_bss_1B98 != 0) {
-        temp = lbl_1_bss_1BA4;
+        itemNo = lbl_1_bss_1BA4;
     } else {
-        temp = fn_1_2E29C(lbl_1_bss_1BA8);
+        itemNo = fn_1_2E29C(lbl_1_bss_1BA8);
     }
     fn_1_2D18(mqBss_82, "g000m0-itemhook_M", &hookPos);
     fn_1_2D18(mqBss_82, "g000m0-ns_hed", &headPos);
     PSVECSubtract(&hookPos, &headPos, &dir);
-    value3 = 180.0 * (atan2(dir.x, dir.z) / M_PI);
+    dirRot = 180.0 * (atan2(dir.x, dir.z) / M_PI);
     Hu3DModelPosSet(lbl_1_bss_1BB2, hookPos.x, hookPos.y, hookPos.z);
-    Hu3DModelRotSet(lbl_1_bss_1BB2, 15.0f, value3, 0.0f);
+    Hu3DModelRotSet(lbl_1_bss_1BB2, 15.0f, dirRot, 0.0f);
     Hu3DModelScaleSet(lbl_1_bss_1BB2, 0.0f, 0.0f, 0.0f);
     Hu3DModelAttrReset(lbl_1_bss_1BB2, HU3D_ATTR_DISPOFF);
     angle = 0.0f;
     HuAudFXPlay(1332);
     do {
         HuPrcVSleep();
-        value = sin(M_PI * angle / 180.0);
-        Hu3DModelScaleSet(lbl_1_bss_1BB2, value, value, value);
+        scale = sin(M_PI * angle / 180.0);
+        Hu3DModelScaleSet(lbl_1_bss_1BB2, scale, scale, scale);
         angle += 3.0f;
     } while (!(angle >= 90.0f));
     Hu3DModelScaleSet(lbl_1_bss_1BB2, 1.0f, 1.0f, 1.0f);
-    itemPos.x = lbl_1_data_1F2C[lbl_1_bss_100][temp].x;
-    itemPos.y = lbl_1_data_1F2C[lbl_1_bss_100][temp].y;
-    itemPos.z = lbl_1_data_1F2C[lbl_1_bss_100][temp].z;
+    itemPos.x = lbl_1_data_1F2C[lbl_1_bss_100][itemNo].x;
+    itemPos.y = lbl_1_data_1F2C[lbl_1_bss_100][itemNo].y;
+    itemPos.z = lbl_1_data_1F2C[lbl_1_bss_100][itemNo].z;
     PSVECSubtract(&hookPos, &itemPos, &dist);
     vel.x = dist.x / 120.0f;
     vel.y = dist.y / 120.0f;
@@ -510,24 +510,24 @@ void fn_1_2E2EC(void)
     angle = 90.0f;
     for (j = 0; j < 120; j++) {
         HuPrcVSleep();
-        value = sin(M_PI * angle / 180.0);
+        scale = sin(M_PI * angle / 180.0);
         itemPos.x += vel.x;
         itemPos.y += vel.y;
         itemPos.z += vel.z;
         angle += 0.75f;
-        Hu3DModelPosSet(mqBss_258[temp].mdlId, itemPos.x, itemPos.y, itemPos.z);
-        Hu3DModelScaleSet(mqBss_258[temp].mdlId, value, value, value);
-        Hu3DModelRotSet(mqBss_258[temp].mdlId, 0.0f, value2, 0.0f);
-        value2 += 10.0f;
+        Hu3DModelPosSet(mqBss_258[itemNo].mdlId, itemPos.x, itemPos.y, itemPos.z);
+        Hu3DModelScaleSet(mqBss_258[itemNo].mdlId, scale, scale, scale);
+        Hu3DModelRotSet(mqBss_258[itemNo].mdlId, 0.0f, rotY, 0.0f);
+        rotY += 10.0f;
     }
     HuAudFXPlay(1333);
-    mqBss_258[temp].usedF = 1;
-    Hu3DModelAttrSet(mqBss_258[temp].mdlId, HU3D_ATTR_DISPOFF);
+    mqBss_258[itemNo].usedF = 1;
+    Hu3DModelAttrSet(mqBss_258[itemNo].mdlId, HU3D_ATTR_DISPOFF);
     angle = 90.0f;
     do {
         HuPrcVSleep();
-        value = sin(M_PI * angle / 180.0);
-        Hu3DModelScaleSet(lbl_1_bss_1BB2, value, value, value);
+        scale = sin(M_PI * angle / 180.0);
+        Hu3DModelScaleSet(lbl_1_bss_1BB2, scale, scale, scale);
         angle += 3.0f;
     } while (!(angle >= 180.0f));
     Hu3DModelScaleSet(lbl_1_bss_1BB2, 0.0f, 0.0f, 0.0f);
@@ -546,60 +546,60 @@ void fn_1_2E85C(void)
 void fn_1_2E89C(void)
 {
     s32 i;
-    s32 temp;
-    s32 temp2;
+    s32 hintNum;
+    s32 itemNo;
     s32 j;
     float angle;
-    float value;
-    float value2;
+    float scale;
+    float scaleMax;
     s32 no[5];
 
-    temp = lbl_1_data_1F18[lbl_1_bss_100];
-    for (i = 0; i < temp; i++) {
+    hintNum = lbl_1_data_1F18[lbl_1_bss_100];
+    for (i = 0; i < hintNum; i++) {
         do {
-            temp2 = frandmod(lbl_1_bss_1BE0);
-        } while (temp2 == lbl_1_bss_1BA0 || mqBss_258[temp2].hintF != 0);
-        no[i] = temp2;
-        mqBss_258[temp2].hintF = 1;
+            itemNo = frandmod(lbl_1_bss_1BE0);
+        } while (itemNo == lbl_1_bss_1BA0 || mqBss_258[itemNo].hintF != 0);
+        no[i] = itemNo;
+        mqBss_258[itemNo].hintF = 1;
     }
-    for (i = 0; i < temp; i++) {
+    for (i = 0; i < hintNum; i++) {
         Hu3DModelAttrReset(lbl_1_bss_1BB4[no[i]], HU3D_ATTR_DISPOFF);
         Hu3DModelScaleSet(lbl_1_bss_1BB4[no[i]], 0.0f, 0.0f, 0.0f);
     }
     angle = 0.0f;
-    value = 0.0f;
+    scale = 0.0f;
     do {
         HuPrcVSleep();
-        value = 2.0 * sin(M_PI * angle / 180.0);
-        for (i = 0; i < temp; i++) {
-            Hu3DModelScaleSet(lbl_1_bss_1BB4[no[i]], value, value, value);
+        scale = 2.0 * sin(M_PI * angle / 180.0);
+        for (i = 0; i < hintNum; i++) {
+            Hu3DModelScaleSet(lbl_1_bss_1BB4[no[i]], scale, scale, scale);
         }
         angle += 4.5f;
     } while (!(angle >= 90.0f));
     angle = 90.0f;
-    value = 2.0f;
+    scale = 2.0f;
     do {
         HuPrcVSleep();
-        value = 2.0 * sin(M_PI * angle / 180.0);
-        for (i = 0; i < temp; i++) {
-            Hu3DModelScaleSet(lbl_1_bss_1BB4[no[i]], value, value, value);
+        scale = 2.0 * sin(M_PI * angle / 180.0);
+        for (i = 0; i < hintNum; i++) {
+            Hu3DModelScaleSet(lbl_1_bss_1BB4[no[i]], scale, scale, scale);
         }
         angle += 2.0f;
     } while (!(angle >= 150.0f));
     HuPrcSleep(60);
     for (j = 0; j < 60; j++) {
         HuPrcVSleep();
-        for (i = 0; i < temp; i++) {
+        for (i = 0; i < hintNum; i++) {
             fn_1_2EC80(mqBss_258[no[i]].mdlId);
         }
     }
-    value2 = value;
+    scaleMax = scale;
     angle = 90.0f;
     do {
         HuPrcVSleep();
-        value = value2 * sin(M_PI * angle / 180.0);
-        for (i = 0; i < temp; i++) {
-            Hu3DModelScaleSet(lbl_1_bss_1BB4[no[i]], value, value, value);
+        scale = scaleMax * sin(M_PI * angle / 180.0);
+        for (i = 0; i < hintNum; i++) {
+            Hu3DModelScaleSet(lbl_1_bss_1BB4[no[i]], scale, scale, scale);
         }
         angle += 3.0f;
     } while (!(angle >= 180.0f));
@@ -613,13 +613,13 @@ void fn_1_2EC80(HU3D_MODELID modelId)
 {
     HSF_MATERIAL *material;
     HSF_DATA *hsf;
-    s32 temp;
+    s32 i;
     HU3D_MODEL *modelP;
 
     modelP = &Hu3DData[(s16)modelId];
     hsf = modelP->hsf;
     material = hsf->material;
-    for (temp = 0; temp < hsf->materialNum; temp++, material++) {
+    for (i = 0; i < hsf->materialNum; i++, material++) {
         material->color[0] *= 0.9f;
         material->color[1] *= 0.9f;
         material->color[2] *= 0.9f;

@@ -82,7 +82,7 @@ void fn_1_2F890(void)
     Hu3DCameraViewportSet(1, 0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
     Hu3DCameraScissorSet(1, 0, 0, 640, 480);
     omCameraViewSetMulti(1, &lbl_1_data_25A0);
-    lbl_1_bss_A8 = omAddObjEx(lbl_1_bss_114, 0x7fda, 0, 0, -1, omOutViewMulti);
+    lbl_1_bss_A8 = omAddObjEx(lbl_1_bss_114, 0x7FDA, 0, 0, -1, omOutViewMulti);
     lbl_1_bss_A8->work[0] = 1;
     Hu3DLighInit();
     lbl_1_bss_110 = Hu3DGLightCreate(0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0);
@@ -94,12 +94,12 @@ void fn_1_2F890(void)
     Hu3DShadowColSet(16, 16, 16);
     Hu3DShadowPosSet(&lbl_1_data_257C, &lbl_1_data_2588, &lbl_1_data_2594);
     Hu3DShadowTPLvlSet(0.3f);
-    lbl_1_bss_A4 = Hu3DModelCreate(HuDataSelHeapReadNum(0xa40022, HU_MEMNUM_OVL, HEAP_MODEL));
-    lbl_1_bss_A2 = Hu3DModelCreate(HuDataSelHeapReadNum(0xa40081, HU_MEMNUM_OVL, HEAP_MODEL));
+    lbl_1_bss_A4 = Hu3DModelCreate(HuDataSelHeapReadNum(0xA40022, HU_MEMNUM_OVL, HEAP_MODEL));
+    lbl_1_bss_A2 = Hu3DModelCreate(HuDataSelHeapReadNum(0xA40081, HU_MEMNUM_OVL, HEAP_MODEL));
     Hu3DModelShadowMapSet(lbl_1_bss_A4);
-    lbl_1_bss_A0 = Hu3DModelCreate(HuDataSelHeapReadNum(0xa4002b, HU_MEMNUM_OVL, HEAP_MODEL));
-    lbl_1_bss_9C[0] = Hu3DModelCreate(HuDataSelHeapReadNum(0xa4002c, HU_MEMNUM_OVL, HEAP_MODEL));
-    lbl_1_bss_9C[1] = Hu3DModelCreate(HuDataSelHeapReadNum(0xa4002d, HU_MEMNUM_OVL, HEAP_MODEL));
+    lbl_1_bss_A0 = Hu3DModelCreate(HuDataSelHeapReadNum(0xA4002B, HU_MEMNUM_OVL, HEAP_MODEL));
+    lbl_1_bss_9C[0] = Hu3DModelCreate(HuDataSelHeapReadNum(0xA4002C, HU_MEMNUM_OVL, HEAP_MODEL));
+    lbl_1_bss_9C[1] = Hu3DModelCreate(HuDataSelHeapReadNum(0xA4002D, HU_MEMNUM_OVL, HEAP_MODEL));
     lbl_1_bss_1CC4 = 0;
     for (i = 0; i < 10; i++) {
         lbl_1_bss_1CB0[i] = -1;
@@ -112,7 +112,7 @@ void fn_1_2F890(void)
     HuMCInit(0);
     HuMCSelWinCreate(-10000.0f, 88.0f);
     lbl_1_bss_1C16 = HuMCContextCreate("/mic/ctx/micquiz_mix");
-    HuMCSelWinItemSet(0x21004e, 3, 0);
+    HuMCSelWinItemSet(0x21004E, 3, 0);
     lbl_1_bss_FC = 0;
     lbl_1_bss_1C12[0] = HuWinCreate(148.0f, 150.0f, 121, 33, 1);
     winP = &winData[lbl_1_bss_1C12[0]];
@@ -244,26 +244,26 @@ void fn_1_302A0(void)
 void fn_1_3066C(s32 dispF, s32 dir)
 {
     s32 k;
-    s16 temp;
+    s16 charNo;
     s32 i;
-    s32 temp2;
+    s32 charNum;
     s32 j;
-    s32 temp3;
-    float value;
+    s32 ofs;
+    float posX;
     float speed;
     float speed2;
     HuVecF pos;
 
     lbl_1_bss_1C08 = 0;
     if (lbl_1_bss_1CC4 == 0) {
-        temp2 = 2;
-        temp3 = 0;
+        charNum = 2;
+        ofs = 0;
     } else if (lbl_1_bss_1CC4 == 3) {
-        temp2 = 2;
-        temp3 = 1;
+        charNum = 2;
+        ofs = 1;
     } else {
-        temp2 = 3;
-        temp3 = 1;
+        charNum = 3;
+        ofs = 1;
     }
     if (dispF != 0) {
         for (i = 0; i < 3; i++) {
@@ -273,26 +273,26 @@ void fn_1_3066C(s32 dispF, s32 dir)
             HuWinDispOff(lbl_1_bss_1C12[i]);
         }
     }
-    value = 0.0f;
+    posX = 0.0f;
     speed = 9.0f;
     for (j = 0; (float)j < 10.0f; j++) {
         HuPrcVSleep();
         if (dir != 0) {
-            value += speed;
+            posX += speed;
         } else {
-            value -= speed;
+            posX -= speed;
         }
         if (lbl_1_bss_1CC4 <= 3) {
-            for (k = 0; k < temp2; k++) {
-                temp = k + lbl_1_bss_1CC4 * 3 - temp3;
-                fn_1_31C50(temp, 1, 8.0f, HU3D_MOTATTR_LOOP);
-                Hu3DModelRotSet(lbl_1_bss_1CB0[temp], 0.0f, value, 0.0f);
+            for (k = 0; k < charNum; k++) {
+                charNo = k + lbl_1_bss_1CC4 * 3 - ofs;
+                fn_1_31C50(charNo, 1, 8.0f, HU3D_MOTATTR_LOOP);
+                Hu3DModelRotSet(lbl_1_bss_1CB0[charNo], 0.0f, posX, 0.0f);
             }
         } else {
-            for (k = 0; k < temp2; k++) {
-                temp = k + (lbl_1_bss_1CC4 - 4) * 3;
-                fn_1_31D20(temp, 1, 8.0f, HU3D_MOTATTR_LOOP);
-                Hu3DModelRotSet(lbl_1_bss_1C54[temp], 0.0f, value, 0.0f);
+            for (k = 0; k < charNum; k++) {
+                charNo = k + (lbl_1_bss_1CC4 - 4) * 3;
+                fn_1_31D20(charNo, 1, 8.0f, HU3D_MOTATTR_LOOP);
+                Hu3DModelRotSet(lbl_1_bss_1C54[charNo], 0.0f, posX, 0.0f);
             }
         }
     }
@@ -300,37 +300,37 @@ void fn_1_3066C(s32 dispF, s32 dir)
     for (j = 0; (float)j < 70.0f; j++) {
         HuPrcVSleep();
         if (lbl_1_bss_1CC4 <= 3) {
-            for (k = 0; k < temp2; k++) {
-                temp = k + lbl_1_bss_1CC4 * 3 - temp3;
-                fn_1_31C50(temp, 2, 16.0f, HU3D_MOTATTR_LOOP);
-                Hu3DModelPosGet(lbl_1_bss_1CB0[temp], &pos);
+            for (k = 0; k < charNum; k++) {
+                charNo = k + lbl_1_bss_1CC4 * 3 - ofs;
+                fn_1_31C50(charNo, 2, 16.0f, HU3D_MOTATTR_LOOP);
+                Hu3DModelPosGet(lbl_1_bss_1CB0[charNo], &pos);
                 if (dir != 0) {
                     pos.x += speed2;
                 } else {
                     pos.x -= speed2;
                 }
-                Hu3DModelPosSet(lbl_1_bss_1CB0[temp], pos.x, pos.y, pos.z);
+                Hu3DModelPosSet(lbl_1_bss_1CB0[charNo], pos.x, pos.y, pos.z);
                 if (dir != 0) {
-                    Hu3DModelRotSet(lbl_1_bss_1CB0[temp], 0.0f, 90.0f, 0.0f);
+                    Hu3DModelRotSet(lbl_1_bss_1CB0[charNo], 0.0f, 90.0f, 0.0f);
                 } else {
-                    Hu3DModelRotSet(lbl_1_bss_1CB0[temp], 0.0f, -90.0f, 0.0f);
+                    Hu3DModelRotSet(lbl_1_bss_1CB0[charNo], 0.0f, -90.0f, 0.0f);
                 }
             }
         } else {
-            for (k = 0; k < temp2; k++) {
-                temp = k + (lbl_1_bss_1CC4 - 4) * 3;
-                fn_1_31D20(temp, 2, 16.0f, HU3D_MOTATTR_LOOP);
-                Hu3DModelPosGet(lbl_1_bss_1C54[temp], &pos);
+            for (k = 0; k < charNum; k++) {
+                charNo = k + (lbl_1_bss_1CC4 - 4) * 3;
+                fn_1_31D20(charNo, 2, 16.0f, HU3D_MOTATTR_LOOP);
+                Hu3DModelPosGet(lbl_1_bss_1C54[charNo], &pos);
                 if (dir != 0) {
                     pos.x += speed2;
                 } else {
                     pos.x -= speed2;
                 }
-                Hu3DModelPosSet(lbl_1_bss_1C54[temp], pos.x, pos.y, pos.z);
+                Hu3DModelPosSet(lbl_1_bss_1C54[charNo], pos.x, pos.y, pos.z);
                 if (dir != 0) {
-                    Hu3DModelRotSet(lbl_1_bss_1C54[temp], 0.0f, 90.0f, 0.0f);
+                    Hu3DModelRotSet(lbl_1_bss_1C54[charNo], 0.0f, 90.0f, 0.0f);
                 } else {
-                    Hu3DModelRotSet(lbl_1_bss_1C54[temp], 0.0f, -90.0f, 0.0f);
+                    Hu3DModelRotSet(lbl_1_bss_1C54[charNo], 0.0f, -90.0f, 0.0f);
                 }
             }
         }
@@ -339,33 +339,33 @@ void fn_1_3066C(s32 dispF, s32 dir)
     for (j = 0; (float)j < 10.0f; j++) {
         HuPrcVSleep();
         if (dir != 0) {
-            value -= speed;
+            posX -= speed;
         } else {
-            value += speed;
+            posX += speed;
         }
         if (lbl_1_bss_1CC4 <= 3) {
-            for (k = 0; k < temp2; k++) {
-                temp = k + lbl_1_bss_1CC4 * 3 - temp3;
-                fn_1_31C50(temp, 1, 8.0f, HU3D_MOTATTR_LOOP);
-                Hu3DModelRotSet(lbl_1_bss_1CB0[temp], 0.0f, value, 0.0f);
+            for (k = 0; k < charNum; k++) {
+                charNo = k + lbl_1_bss_1CC4 * 3 - ofs;
+                fn_1_31C50(charNo, 1, 8.0f, HU3D_MOTATTR_LOOP);
+                Hu3DModelRotSet(lbl_1_bss_1CB0[charNo], 0.0f, posX, 0.0f);
             }
         } else {
-            for (k = 0; k < temp2; k++) {
-                temp = k + (lbl_1_bss_1CC4 - 4) * 3;
-                fn_1_31D20(temp, 1, 8.0f, HU3D_MOTATTR_LOOP);
-                Hu3DModelRotSet(lbl_1_bss_1C54[temp], 0.0f, value, 0.0f);
+            for (k = 0; k < charNum; k++) {
+                charNo = k + (lbl_1_bss_1CC4 - 4) * 3;
+                fn_1_31D20(charNo, 1, 8.0f, HU3D_MOTATTR_LOOP);
+                Hu3DModelRotSet(lbl_1_bss_1C54[charNo], 0.0f, posX, 0.0f);
             }
         }
     }
     if (lbl_1_bss_1CC4 <= 3) {
-        for (k = 0; k < temp2; k++) {
-            temp = k + lbl_1_bss_1CC4 * 3 - temp3;
-            fn_1_31C50(temp, 0, 8.0f, HU3D_MOTATTR_LOOP);
+        for (k = 0; k < charNum; k++) {
+            charNo = k + lbl_1_bss_1CC4 * 3 - ofs;
+            fn_1_31C50(charNo, 0, 8.0f, HU3D_MOTATTR_LOOP);
         }
     } else {
-        for (k = 0; k < temp2; k++) {
-            temp = k + (lbl_1_bss_1CC4 - 4) * 3;
-            fn_1_31D20(temp, 0, 8.0f, HU3D_MOTATTR_LOOP);
+        for (k = 0; k < charNum; k++) {
+            charNo = k + (lbl_1_bss_1CC4 - 4) * 3;
+            fn_1_31D20(charNo, 0, 8.0f, HU3D_MOTATTR_LOOP);
         }
     }
     if (dispF != 0) {
@@ -375,7 +375,7 @@ void fn_1_3066C(s32 dispF, s32 dir)
         for (i = 0; i < 2; i++) {
             HuWinDispOff(lbl_1_bss_1C12[i]);
         }
-        for (k = 0; k < temp2; k++) {
+        for (k = 0; k < charNum; k++) {
             if (lbl_1_bss_1CC4 == 0 || lbl_1_bss_1CC4 == 3) {
                 HuWinDispOn(lbl_1_bss_1C12[k]);
                 HuWinMesSet(lbl_1_bss_1C12[k], lbl_1_data_238C[lbl_1_bss_1C18[k]]);
@@ -392,51 +392,51 @@ void fn_1_3066C(s32 dispF, s32 dir)
 void fn_1_30FD8(s32 dir)
 {
     s32 i;
-    s16 temp;
-    s32 temp2;
-    s32 temp3;
-    float value;
+    s16 charNo;
+    s32 charNum;
+    s32 ofs;
+    float posX;
 
     if (dir != 0) {
-        value = -650.0f;
+        posX = -650.0f;
     } else {
-        value = 650.0f;
+        posX = 650.0f;
     }
     if (lbl_1_bss_1CC4 == 0) {
-        temp2 = 2;
-        temp3 = 0;
+        charNum = 2;
+        ofs = 0;
     } else if (lbl_1_bss_1CC4 == 3) {
-        temp2 = 2;
-        temp3 = 1;
+        charNum = 2;
+        ofs = 1;
     } else {
-        temp2 = 3;
-        temp3 = 1;
+        charNum = 3;
+        ofs = 1;
     }
     for (i = 0; i < 3; i++) {
         lbl_1_bss_1C18[i] = -1;
     }
     if (lbl_1_bss_1CC4 <= 3) {
-        for (i = 0; i < temp2; i++) {
+        for (i = 0; i < charNum; i++) {
             if (lbl_1_bss_1CC4 == 0) {
                 lbl_1_bss_1C18[i] = i + lbl_1_bss_1CC4 * 3;
             } else {
                 lbl_1_bss_1C18[i] = i + lbl_1_bss_1CC4 * 3 - 1;
             }
-            temp = i + lbl_1_bss_1CC4 * 3 - temp3;
-            Hu3DModelAttrReset(lbl_1_bss_1CB0[temp], HU3D_ATTR_DISPOFF);
-            Hu3DModelPosSet(lbl_1_bss_1CB0[temp], value + lbl_1_data_25BC[lbl_1_bss_1CC4][i].x, lbl_1_data_25BC[lbl_1_bss_1CC4][i].y, lbl_1_data_25BC[lbl_1_bss_1CC4][i].z);
-            fn_1_31C50(i + lbl_1_bss_1CC4 * 3 - temp3, 2, 16.0f, HU3D_MOTATTR_LOOP);
+            charNo = i + lbl_1_bss_1CC4 * 3 - ofs;
+            Hu3DModelAttrReset(lbl_1_bss_1CB0[charNo], HU3D_ATTR_DISPOFF);
+            Hu3DModelPosSet(lbl_1_bss_1CB0[charNo], posX + lbl_1_data_25BC[lbl_1_bss_1CC4][i].x, lbl_1_data_25BC[lbl_1_bss_1CC4][i].y, lbl_1_data_25BC[lbl_1_bss_1CC4][i].z);
+            fn_1_31C50(i + lbl_1_bss_1CC4 * 3 - ofs, 2, 16.0f, HU3D_MOTATTR_LOOP);
         }
     } else {
-        for (i = 0; i < temp2; i++) {
+        for (i = 0; i < charNum; i++) {
             if (lbl_1_bss_1CC4 == 0 || lbl_1_bss_1CC4 == 3) {
                 lbl_1_bss_1C18[i] = i + lbl_1_bss_1CC4 * 3;
             } else {
                 lbl_1_bss_1C18[i] = i + lbl_1_bss_1CC4 * 3 - 2;
             }
-            temp = i + (lbl_1_bss_1CC4 - 4) * 3;
-            Hu3DModelAttrReset(lbl_1_bss_1C54[temp], HU3D_ATTR_DISPOFF);
-            Hu3DModelPosSet(lbl_1_bss_1C54[temp], value + lbl_1_data_25BC[lbl_1_bss_1CC4][i].x, lbl_1_data_25BC[lbl_1_bss_1CC4][i].y, lbl_1_data_25BC[lbl_1_bss_1CC4][i].z);
+            charNo = i + (lbl_1_bss_1CC4 - 4) * 3;
+            Hu3DModelAttrReset(lbl_1_bss_1C54[charNo], HU3D_ATTR_DISPOFF);
+            Hu3DModelPosSet(lbl_1_bss_1C54[charNo], posX + lbl_1_data_25BC[lbl_1_bss_1CC4][i].x, lbl_1_data_25BC[lbl_1_bss_1CC4][i].y, lbl_1_data_25BC[lbl_1_bss_1CC4][i].z);
             fn_1_31D20(i + (lbl_1_bss_1CC4 - 4) * 3, 2, 16.0f, HU3D_MOTATTR_LOOP);
         }
     }
@@ -448,76 +448,77 @@ void fn_1_30FD8(s32 dir)
 void fn_1_31430(void)
 {
     s32 i;
-    s32 temp;
-    s32 temp2;
+    s32 charNum;
+    s32 ofs;
 
     if (lbl_1_bss_1CC4 == 0 || lbl_1_bss_1CC4 == 3) {
-        temp = 2;
-        temp2 = 0;
+        charNum = 2;
+        ofs = 0;
     } else {
-        temp = 3;
-        temp2 = 1;
+        charNum = 3;
+        ofs = 1;
     }
     if (lbl_1_bss_1CC4 <= 3) {
-        for (i = 0; i < temp; i++) {
-            Hu3DModelAttrSet(lbl_1_bss_1CB0[i + lbl_1_bss_1CC4 * 3 - temp2], HU3D_ATTR_DISPOFF);
+        for (i = 0; i < charNum; i++) {
+            Hu3DModelAttrSet(lbl_1_bss_1CB0[i + lbl_1_bss_1CC4 * 3 - ofs], HU3D_ATTR_DISPOFF);
         }
     } else {
-        for (i = 0; i < temp; i++) {
+        for (i = 0; i < charNum; i++) {
             Hu3DModelAttrSet(lbl_1_bss_1C54[i + (lbl_1_bss_1CC4 - 4) * 3], HU3D_ATTR_DISPOFF);
         }
     }
 }
 
+/* declared with a result, but returns none */
 s32 fn_1_31548(s32 no)
 {
-    s32 temp;
+    s32 charNo;
     s32 j;
     s32 i;
-    s32 temp2;
-    s32 temp3;
+    s32 charNum;
+    s32 ofs;
 
     if (no == 0) {
-        temp2 = 2;
-        temp3 = 0;
+        charNum = 2;
+        ofs = 0;
     } else if (no == 3) {
-        temp2 = 2;
-        temp3 = 1;
+        charNum = 2;
+        ofs = 1;
     } else {
-        temp2 = 3;
-        temp3 = 1;
+        charNum = 3;
+        ofs = 1;
     }
     if (lbl_1_bss_1CC4 <= 3) {
-        for (i = 0; i < temp2; i++) {
-            temp = i + no * 3 - temp3;
-            if (lbl_1_bss_1CB0[temp] == -1) {
-                lbl_1_bss_1CB0[temp] = Hu3DModelCreate(HuDataSelHeapReadNum(lbl_1_data_241C[temp], HU_MEMNUM_OVL, HEAP_MODEL));
-                HuDataDirClose(lbl_1_data_23CC[temp]);
+        for (i = 0; i < charNum; i++) {
+            charNo = i + no * 3 - ofs;
+            if (lbl_1_bss_1CB0[charNo] == -1) {
+                lbl_1_bss_1CB0[charNo] = Hu3DModelCreate(HuDataSelHeapReadNum(lbl_1_data_241C[charNo], HU_MEMNUM_OVL, HEAP_MODEL));
+                HuDataDirClose(lbl_1_data_23CC[charNo]);
                 for (j = 0; j < 4; j++) {
-                    lbl_1_bss_1C60[temp][j] = Hu3DJointMotion(lbl_1_bss_1CB0[temp], HuDataSelHeapReadNum(lbl_1_data_2444[temp][j], HU_MEMNUM_OVL, HEAP_MODEL));
+                    lbl_1_bss_1C60[charNo][j] = Hu3DJointMotion(lbl_1_bss_1CB0[charNo], HuDataSelHeapReadNum(lbl_1_data_2444[charNo][j], HU_MEMNUM_OVL, HEAP_MODEL));
                 }
-                HuDataDirClose(lbl_1_data_23F4[temp]);
-                Hu3DModelAttrSet(lbl_1_bss_1CB0[temp], HU3D_MOTATTR_LOOP);
-                Hu3DModelAttrSet(lbl_1_bss_1CB0[temp], HU3D_ATTR_DISPOFF);
-                Hu3DMotionSet(lbl_1_bss_1CB0[temp], lbl_1_bss_1C60[temp][0]);
-                Hu3DModelShadowSet(lbl_1_bss_1CB0[temp]);
+                HuDataDirClose(lbl_1_data_23F4[charNo]);
+                Hu3DModelAttrSet(lbl_1_bss_1CB0[charNo], HU3D_MOTATTR_LOOP);
+                Hu3DModelAttrSet(lbl_1_bss_1CB0[charNo], HU3D_ATTR_DISPOFF);
+                Hu3DMotionSet(lbl_1_bss_1CB0[charNo], lbl_1_bss_1C60[charNo][0]);
+                Hu3DModelShadowSet(lbl_1_bss_1CB0[charNo]);
             }
         }
     } else {
-        for (i = 0; i < temp2; i++) {
-            temp = i + (no - 4) * 3;
-            if (lbl_1_bss_1C54[temp] == -1) {
-                lbl_1_bss_1C54[temp] = Hu3DModelCreate(HuDataSelHeapReadNum(lbl_1_data_2544[temp], HU_MEMNUM_OVL, HEAP_MODEL));
-                if (temp == 4) {
-                    Hu3DModelScaleSet(lbl_1_bss_1C54[temp], 0.5f, 0.5f, 0.5f);
+        for (i = 0; i < charNum; i++) {
+            charNo = i + (no - 4) * 3;
+            if (lbl_1_bss_1C54[charNo] == -1) {
+                lbl_1_bss_1C54[charNo] = Hu3DModelCreate(HuDataSelHeapReadNum(lbl_1_data_2544[charNo], HU_MEMNUM_OVL, HEAP_MODEL));
+                if (charNo == 4) {
+                    Hu3DModelScaleSet(lbl_1_bss_1C54[charNo], 0.5f, 0.5f, 0.5f);
                 }
                 for (j = 0; j < 4; j++) {
-                    lbl_1_bss_1C24[temp][j] = Hu3DJointMotion(lbl_1_bss_1C54[temp], HuDataSelHeapReadNum(lbl_1_data_24E4[temp][j], HU_MEMNUM_OVL, HEAP_MODEL));
+                    lbl_1_bss_1C24[charNo][j] = Hu3DJointMotion(lbl_1_bss_1C54[charNo], HuDataSelHeapReadNum(lbl_1_data_24E4[charNo][j], HU_MEMNUM_OVL, HEAP_MODEL));
                 }
-                Hu3DModelAttrSet(lbl_1_bss_1C54[temp], HU3D_MOTATTR_LOOP);
-                Hu3DModelAttrSet(lbl_1_bss_1C54[temp], HU3D_ATTR_DISPOFF);
-                Hu3DMotionSet(lbl_1_bss_1C54[temp], lbl_1_bss_1C24[temp][0]);
-                Hu3DModelShadowSet(lbl_1_bss_1C54[temp]);
+                Hu3DModelAttrSet(lbl_1_bss_1C54[charNo], HU3D_MOTATTR_LOOP);
+                Hu3DModelAttrSet(lbl_1_bss_1C54[charNo], HU3D_ATTR_DISPOFF);
+                Hu3DMotionSet(lbl_1_bss_1C54[charNo], lbl_1_bss_1C24[charNo][0]);
+                Hu3DModelShadowSet(lbl_1_bss_1C54[charNo]);
             }
         }
     }
@@ -564,43 +565,43 @@ void fn_1_31AA0(void)
 
 void fn_1_31C50(s32 no, s32 motNo, float time, u32 attr)
 {
-    s16 temp;
+    s16 motId;
 
-    temp = Hu3DMotionIDGet(lbl_1_bss_1CB0[no]);
-    if (temp != lbl_1_bss_1C60[no][motNo]) {
+    motId = Hu3DMotionIDGet(lbl_1_bss_1CB0[no]);
+    if (motId != lbl_1_bss_1C60[no][motNo]) {
         Hu3DMotionShiftSet(lbl_1_bss_1CB0[no], lbl_1_bss_1C60[no][motNo], 0.0f, time, attr);
     }
 }
 
 void fn_1_31D20(s32 no, s32 motNo, float time, u32 attr)
 {
-    s16 temp;
+    s16 motId;
 
-    temp = Hu3DMotionIDGet(lbl_1_bss_1C54[no]);
-    if (temp != lbl_1_bss_1C24[no][motNo]) {
+    motId = Hu3DMotionIDGet(lbl_1_bss_1C54[no]);
+    if (motId != lbl_1_bss_1C24[no][motNo]) {
         Hu3DMotionShiftSet(lbl_1_bss_1C54[no], lbl_1_bss_1C24[no][motNo], 0.0f, time, attr);
     }
 }
 
 void fn_1_31DF0(void)
 {
-    s32 temp;
+    s32 result;
 
     while (1) {
         HuPrcVSleep();
-        temp = fn_1_3232C();
+        result = fn_1_3232C();
         if (HuMCSelWinCheck() != 0) {
-            if (temp == 1) {
+            if (result == 1) {
                 mqFn_E8A4(0);
                 fn_1_325D8();
                 continue;
             }
-            if (temp == 2) {
+            if (result == 2) {
                 mqFn_E8A4(0);
                 fn_1_32664();
                 continue;
             }
-            if (temp != 3) {
+            if (result != 3) {
                 continue;
             }
             mqFn_E8A4(0);
@@ -608,29 +609,29 @@ void fn_1_31DF0(void)
             lbl_1_bss_FC = 5;
             break;
         }
-        if (temp == -2) {
+        if (result == -2) {
             mqFn_E8A4(0);
             HuPrcSleep(60);
-        } else if (temp == -3) {
+        } else if (result == -3) {
             mqFn_E8A4(0);
             HuPrcSleep(60);
-        } else if (temp == -4) {
+        } else if (result == -4) {
             mqFn_E8A4(0);
             HuPrcSleep(60);
-        } else if (temp == 0) {
+        } else if (result == 0) {
             mqFn_E8A4(0);
             fn_1_325D8();
-        } else if (temp == 1) {
+        } else if (result == 1) {
             mqFn_E8A4(0);
             fn_1_32664();
         } else {
-            if (temp == 2) {
+            if (result == 2) {
                 mqFn_E8A4(0);
                 WipeCreate(WIPE_MODE_OUT, WIPE_TYPE_NORMAL, 20);
                 lbl_1_bss_FC = 5;
                 break;
             }
-            fn_1_31FA0(temp - 3);
+            fn_1_31FA0(result - 3);
         }
     }
     HuPrcEnd();
@@ -654,38 +655,38 @@ void fn_1_31F4C(void)
 
 void fn_1_31FA0(s32 no)
 {
-    s32 temp;
+    s32 npcNo;
     s32 i;
-    s32 temp2;
+    s32 npcF;
 
-    temp2 = 0;
+    npcF = 0;
     OSReport("plnum:%d\n", no);
     for (i = 0; i < 3; i++) {
         if (no == lbl_1_bss_1C18[i]) {
             if (no >= 10) {
-                temp2 = 1;
+                npcF = 1;
             }
             mqFn_E8A4(0);
-            if (temp2 != 0) {
-                temp = no - 10;
-                OSReport("ActNpc:%d\n", temp);
+            if (npcF != 0) {
+                npcNo = no - 10;
+                OSReport("ActNpc:%d\n", npcNo);
                 HuAudFXPlay(lbl_1_data_255C[no]);
-                fn_1_31D20(temp, 3, 8.0f, 0);
+                fn_1_31D20(npcNo, 3, 8.0f, 0);
             } else {
-                temp = no;
-                OSReport("ActPl:%d\n", temp);
+                npcNo = no;
+                OSReport("ActPl:%d\n", npcNo);
                 HuAudFXPlay(lbl_1_data_255C[no]);
                 fn_1_31C50(no, 3, 0.0f, 0);
             }
             HuPrcSleep(8);
                 while (1) {
                 HuPrcVSleep();
-                if (temp2 != 0) {
-                    if (Hu3DMotionEndCheck(lbl_1_bss_1C54[temp]) != 0) {
-                        fn_1_31D20(temp, 0, 8.0f, HU3D_MOTATTR_LOOP);
+                if (npcF != 0) {
+                    if (Hu3DMotionEndCheck(lbl_1_bss_1C54[npcNo]) != 0) {
+                        fn_1_31D20(npcNo, 0, 8.0f, HU3D_MOTATTR_LOOP);
                         return;
                     }
-                } else if (Hu3DMotionEndCheck(lbl_1_bss_1CB0[temp]) != 0) {
+                } else if (Hu3DMotionEndCheck(lbl_1_bss_1CB0[npcNo]) != 0) {
                     fn_1_31C50(no, 0, 0.0f, HU3D_MOTATTR_LOOP);
                     return;
                 }
@@ -700,7 +701,7 @@ void fn_1_31FA0(s32 no)
 s32 fn_1_3232C(void)
 {
     HUPROCESS *proc;
-    s32 temp;
+    s32 result;
     s32 sp8;
 
     proc = 0;
@@ -712,7 +713,7 @@ s32 fn_1_3232C(void)
     HuPrcKill(proc);
     lbl_1_bss_1C00 = HuMCCurResponseGet();
     if (lbl_1_bss_1C00->result == 0) {
-        temp = lbl_1_bss_1C00->val;
+        result = lbl_1_bss_1C00->val;
     } else {
         if (lbl_1_bss_1C00->result == -1) {
             return -2;
@@ -724,26 +725,26 @@ s32 fn_1_3232C(void)
             return -3;
         }
     }
-    OSReport("MIC RET:%d \n", temp);
-    return temp;
+    OSReport("MIC RET:%d \n", result);
+    return result;
 }
 
 void fn_1_32470(void)
 {
-    s32 temp;
+    s32 doneF;
 
-    temp = 0;
+    doneF = 0;
     while (1) {
         HuPrcVSleep();
         if (HuMCSelWinCheck() != 0) {
             if (HuMCSelModeGet() == 1) {
-                if (temp == 0) {
+                if (doneF == 0) {
                     mqFn_EB68();
                     mqFn_E8A4(3);
-                    temp = 1;
+                    doneF = 1;
                 }
             } else {
-                temp = 0;
+                doneF = 0;
             }
         } else {
             if (HuMCButtonGet() != 0) {
@@ -756,7 +757,7 @@ void fn_1_32470(void)
                 mqFn_EB68();
                 mqFn_E8A4(3);
             } else {
-                temp = 0;
+                doneF = 0;
             }
         }
     }
@@ -767,12 +768,12 @@ void fn_1_3250C(void)
     s32 winId;
     HuVec2f size;
 
-    HuWinMesMaxSizeGet(1, &size, 0x1c003a);
+    HuWinMesMaxSizeGet(1, &size, 0x1C003A);
     winId = HuWinExCreateFrame(-10000.0f, 200.0f, size.x, size.y, -1, 0);
     HuWinExOpen(winId);
     HuWinMesSpeedSet(winId, 0);
     HuWinAttrSet(winId, 2048);
-    HuWinMesSet(winId, 0x1c003a);
+    HuWinMesSet(winId, 0x1C003A);
     HuPrcSleep(60);
     HuWinExClose(winId);
     HuWinKill(winId);
@@ -831,13 +832,13 @@ void fn_1_3275C(void)
 void fn_1_32798(void)
 {
     mqFn_1CD0(2);
-    mqFn_1BAC(0x1c0030, 1, 2);
+    mqFn_1BAC(0x1C0030, 1, 2);
     mqFn_1DF0();
 }
 
 void fn_1_327D4(void)
 {
     mqFn_1CD0(2);
-    mqFn_1BAC(0x1c0037, 1, 2);
+    mqFn_1BAC(0x1C0037, 1, 2);
     mqFn_1DF0();
 }

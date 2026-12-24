@@ -50,9 +50,9 @@ float lbl_1_data_1D98[5][2] = {
 
 void fn_1_2A164(void)
 {
-    s32 temp;
-    s32 temp2;
-    s32 temp3;
+    s32 colorNo;
+    s32 charNo;
+    s32 texSize;
     GXColor color[4] = { { 255, 0, 0, 0 }, { 0, 255, 0, 0 }, { 0, 255, 0, 0 }, { 0, 255, 255, 0 } };
 
     Hu3DCameraCreate(3);
@@ -64,7 +64,7 @@ void fn_1_2A164(void)
     Hu3DCameraScissorSet(2, 0, 0, 640, 480);
     omCameraViewSetMulti(1, &lbl_1_data_1D50);
     omCameraViewSetMulti(2, &lbl_1_data_1D34);
-    lbl_1_bss_1B8C = omAddObjEx(lbl_1_bss_114, 0x7fda, 0, 0, -1, omOutViewMulti);
+    lbl_1_bss_1B8C = omAddObjEx(lbl_1_bss_114, 0x7FDA, 0, 0, -1, omOutViewMulti);
     lbl_1_bss_1B8C->work[0] = 2;
     Hu3DLighInit();
     lbl_1_bss_110 = Hu3DGLightCreate(0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0);
@@ -72,34 +72,34 @@ void fn_1_2A164(void)
     Hu3DGLightStaticSet(lbl_1_bss_110, 1);
     Hu3DGLightInfinitytSet(lbl_1_bss_110);
     Hu3DGLightColorSet(lbl_1_bss_110, lbl_1_data_488.r, lbl_1_data_488.g, lbl_1_data_488.b, lbl_1_data_488.a);
-    lbl_1_bss_1B7E = Hu3DModelCreate(HuDataSelHeapReadNum(0xa40032, HU_MEMNUM_OVL, HEAP_MODEL));
+    lbl_1_bss_1B7E = Hu3DModelCreate(HuDataSelHeapReadNum(0xA40032, HU_MEMNUM_OVL, HEAP_MODEL));
     Hu3DModelAttrSet(lbl_1_bss_1B7E, HU3D_ATTR_DISPOFF);
-    lbl_1_bss_1B8A = Hu3DModelCreate(HuDataSelHeapReadNum(0xa40034, HU_MEMNUM_OVL, HEAP_MODEL));
-    lbl_1_bss_1B88 = Hu3DModelCreate(HuDataSelHeapReadNum(0xa40035, HU_MEMNUM_OVL, HEAP_MODEL));
+    lbl_1_bss_1B8A = Hu3DModelCreate(HuDataSelHeapReadNum(0xA40034, HU_MEMNUM_OVL, HEAP_MODEL));
+    lbl_1_bss_1B88 = Hu3DModelCreate(HuDataSelHeapReadNum(0xA40035, HU_MEMNUM_OVL, HEAP_MODEL));
     Hu3DModelLayerSet(lbl_1_bss_1B8A, 0);
     Hu3DModelLayerSet(lbl_1_bss_1B88, 0);
     Hu3DModelCameraSet(lbl_1_bss_1B8A, 2);
     Hu3DModelCameraSet(lbl_1_bss_1B88, 2);
-    lbl_1_bss_1B84 = Hu3DModelCreate(HuDataSelHeapReadNum(0xa4002b, HU_MEMNUM_OVL, HEAP_MODEL));
-    lbl_1_bss_1B80[0] = Hu3DModelCreate(HuDataSelHeapReadNum(0xa4002c, HU_MEMNUM_OVL, HEAP_MODEL));
-    lbl_1_bss_1B80[1] = Hu3DModelCreate(HuDataSelHeapReadNum(0xa4002d, HU_MEMNUM_OVL, HEAP_MODEL));
+    lbl_1_bss_1B84 = Hu3DModelCreate(HuDataSelHeapReadNum(0xA4002B, HU_MEMNUM_OVL, HEAP_MODEL));
+    lbl_1_bss_1B80[0] = Hu3DModelCreate(HuDataSelHeapReadNum(0xA4002C, HU_MEMNUM_OVL, HEAP_MODEL));
+    lbl_1_bss_1B80[1] = Hu3DModelCreate(HuDataSelHeapReadNum(0xA4002D, HU_MEMNUM_OVL, HEAP_MODEL));
     Hu3DModelCameraSet(lbl_1_bss_1B84, 2);
     Hu3DModelCameraSet(lbl_1_bss_1B80[0], 2);
     Hu3DModelCameraSet(lbl_1_bss_1B80[1], 2);
     Hu3DModelLayerSet(lbl_1_bss_1B84, 1);
     Hu3DModelLayerSet(lbl_1_bss_1B80[0], 1);
     Hu3DModelLayerSet(lbl_1_bss_1B80[1], 1);
-    lbl_1_bss_1B86 = Hu3DModelCreate(HuDataSelHeapReadNum(0xa40033, HU_MEMNUM_OVL, HEAP_MODEL));
+    lbl_1_bss_1B86 = Hu3DModelCreate(HuDataSelHeapReadNum(0xA40033, HU_MEMNUM_OVL, HEAP_MODEL));
     Hu3DModelAttrSet(lbl_1_bss_1B86, HU3D_MOTATTR_LOOP);
     Hu3DModelPosSet(lbl_1_bss_1B86, 0.0f, 0.0f, -20.0f);
     Hu3DModelCameraSet(lbl_1_bss_1B86, 2);
     Hu3DModelLayerSet(lbl_1_bss_1B86, 0);
-    lbl_1_bss_1B7C = Hu3DModelCreate(HuDataSelHeapReadNum(0xa40031, HU_MEMNUM_OVL, HEAP_MODEL));
+    lbl_1_bss_1B7C = Hu3DModelCreate(HuDataSelHeapReadNum(0xA40031, HU_MEMNUM_OVL, HEAP_MODEL));
     do {
-        temp2 = frandmod(11);
-    } while (temp2 == 8);
-    lbl_1_bss_1B6C = HuSprAnimRead(HuDataSelHeapReadNum(lbl_1_data_1D6C[temp2], HU_MEMNUM_OVL, HEAP_MODEL));
-    mqFn_122C(temp2);
+        charNo = frandmod(11);
+    } while (charNo == 8);
+    lbl_1_bss_1B6C = HuSprAnimRead(HuDataSelHeapReadNum(lbl_1_data_1D6C[charNo], HU_MEMNUM_OVL, HEAP_MODEL));
+    mqFn_122C(charNo);
     Hu3DModelCameraSet(lbl_1_bss_1B7C, 1);
     Hu3DModelLayerSet(lbl_1_bss_1B7C, 1);
     lbl_1_bss_1B7A = HuSprGrpCreate(1);
@@ -110,8 +110,8 @@ void fn_1_2A164(void)
     Hu3DModelTPLvlSet(lbl_1_bss_1B7C, 1.0f);
     lbl_1_bss_1B68 = Hu3DAnimCreate(lbl_1_bss_1B6C, lbl_1_bss_1B7C, "mari02");
     Hu3DAnimBankSet(lbl_1_bss_1B68, 0);
-    temp = frandmod(4);
-    fn_1_2BDE0(lbl_1_bss_1B7C, (float)color[temp].r, (float)color[temp].g, (float)color[temp].b);
+    colorNo = frandmod(4);
+    fn_1_2BDE0(lbl_1_bss_1B7C, (float)color[colorNo].r, (float)color[colorNo].g, (float)color[colorNo].b);
     lbl_1_bss_1B64 = 0.0f;
     lbl_1_bss_1B74 = Hu3DModelLink(lbl_1_bss_1B7E);
     Hu3DModelCameraSet(lbl_1_bss_1B74, 1);
@@ -135,8 +135,8 @@ void fn_1_2A164(void)
     HuMemMemoryNumSet(lbl_1_bss_1B28 = HuSprAnimMake(256, 256, 0), HU_MEMNUM_OVL);
     lbl_1_bss_1B28->bmp->palData = 0;
     lbl_1_bss_1B28->bmp->palNum = 0;
-    temp3 = GXGetTexBufferSize(256, 256, 6, 0, 0);
-    lbl_1_bss_1B28->bmp->data = HuMemDirectMallocNum(HEAP_MODEL, temp3, HU_MEMNUM_OVL);
+    texSize = GXGetTexBufferSize(256, 256, 6, 0, 0);
+    lbl_1_bss_1B28->bmp->data = HuMemDirectMallocNum(HEAP_MODEL, texSize, HU_MEMNUM_OVL);
     lbl_1_bss_1B60 = Hu3DAnimCreate(lbl_1_bss_1B28, lbl_1_bss_1B86, "mari02");
     Hu3DCameraLayerHookSet(2, 0, fn_1_2AEBC);
     lbl_1_bss_100 = mqFn_90D4();
@@ -186,12 +186,12 @@ void fn_1_2AF08(s16 x, s16 y, s32 w, s32 h, s32 format, void *buf)
 void fn_1_2AF88(void)
 {
     s32 i;
-    s32 temp;
-    float value;
+    s32 waitF;
+    float dist;
     HuVecF pos[2];
 
-    temp = 1;
-    value = 0.0f;
+    waitF = 1;
+    dist = 0.0f;
     lbl_1_bss_1B50 = 0.0f;
     for (i = 0; i < 2; i++) {
         Hu3DModelPosGet(lbl_1_bss_1B76[i], &pos[i]);
@@ -199,26 +199,26 @@ void fn_1_2AF88(void)
     while (1) {
         HuPrcVSleep();
         if (lbl_1_bss_1B5C != 1) {
-            value += lbl_1_bss_1B50;
-            if (temp != 0) {
-                if (value >= 50.0f) {
+            dist += lbl_1_bss_1B50;
+            if (waitF != 0) {
+                if (dist >= 50.0f) {
                     HuAudFXPlay(1326);
-                    temp = 0;
-                    value = 50.0f;
+                    waitF = 0;
+                    dist = 50.0f;
                     lbl_1_bss_1B50 = -lbl_1_bss_1B54;
                 } else {
                     lbl_1_bss_1B50 = lbl_1_bss_1B54;
                 }
-            } else if (value <= -50.0f) {
+            } else if (dist <= -50.0f) {
                 HuAudFXPlay(1326);
-                temp = 1;
-                value = -50.0f;
+                waitF = 1;
+                dist = -50.0f;
                 lbl_1_bss_1B50 = lbl_1_bss_1B54;
             } else {
                 lbl_1_bss_1B50 = -lbl_1_bss_1B54;
             }
-            pos[0].x = value - (50.0f + lbl_1_bss_1B58);
-            pos[1].x = value + (50.0f + lbl_1_bss_1B58);
+            pos[0].x = dist - (50.0f + lbl_1_bss_1B58);
+            pos[1].x = dist + (50.0f + lbl_1_bss_1B58);
             if (lbl_1_bss_1B5C == 2) {
                 lbl_1_bss_1B50 = 0.0f;
             }
@@ -246,11 +246,11 @@ void fn_1_2B26C(void)
 void fn_1_2B290(OMOBJ *obj)
 {
     s32 i;
-    s32 temp;
-    float value;
+    s32 result;
+    float tpLvl;
     HuVecF pos[2];
 
-    temp = mqFn_11198();
+    result = mqFn_11198();
     switch (lbl_1_bss_FC) {
         case 0:
             lbl_1_bss_18C = GameMesCreate(2, 0);
@@ -287,9 +287,9 @@ void fn_1_2B290(OMOBJ *obj)
             } else if (mqFn_1294() == 2) {
                 lbl_1_bss_FC = 4;
             }
-            if (temp == 1) {
+            if (result == 1) {
                 lbl_1_bss_1B5C = 1;
-            } else if (temp == 0) {
+            } else if (result == 0) {
                 lbl_1_bss_1B5C = 0;
             }
             break;
@@ -302,8 +302,8 @@ void fn_1_2B290(OMOBJ *obj)
                 lbl_1_bss_104 = 0.0f;
                 OSReport("LED_HINT_EFF\n");
             } else {
-                value = sin(M_PI * (3.0f * lbl_1_bss_104) / 180.0);
-                Hu3DModelTPLvlSet(lbl_1_bss_1B74, value);
+                tpLvl = sin(M_PI * (3.0f * lbl_1_bss_104) / 180.0);
+                Hu3DModelTPLvlSet(lbl_1_bss_1B74, tpLvl);
             }
             break;
         case 5:
@@ -345,8 +345,8 @@ void fn_1_2B290(OMOBJ *obj)
                 mqFn_1250();
                 lbl_1_bss_1B5C = 0;
             } else {
-                value = sin(M_PI * (3.0f * lbl_1_bss_104) / 180.0);
-                Hu3DModelTPLvlSet(lbl_1_bss_1B74, value);
+                tpLvl = sin(M_PI * (3.0f * lbl_1_bss_104) / 180.0);
+                Hu3DModelTPLvlSet(lbl_1_bss_1B74, tpLvl);
             }
             break;
         case 9:
@@ -407,13 +407,13 @@ void fn_1_2BD60(HU3D_MODELID modelId)
 {
     HSF_MATERIAL *material;
     HSF_DATA *hsf;
-    s32 temp;
+    s32 i;
     HU3D_MODEL *modelP;
 
     modelP = &Hu3DData[(s16)modelId];
     hsf = modelP->hsf;
     material = hsf->material;
-    for (temp = 0; temp < hsf->materialNum; temp++, material++) {
+    for (i = 0; i < hsf->materialNum; i++, material++) {
         material->color[0] = 0;
         material->color[1] = 0;
         material->color[2] = 0;
@@ -425,7 +425,7 @@ void fn_1_2BDE0(HU3D_MODELID modelId, float r, float g, float b)
     HSF_MATERIAL *material;
     HSF_DATA *hsf;
     s32 i;
-    s32 temp;
+    s32 matNo;
     HU3D_MODEL *modelP;
     HSF_ATTRIBUTE *attr;
 
@@ -433,7 +433,7 @@ void fn_1_2BDE0(HU3D_MODELID modelId, float r, float g, float b)
     hsf = modelP->hsf;
     material = hsf->material;
     Hu3DModelAmbSet(modelId, r, g, b);
-    for (temp = 0; temp < hsf->materialNum; temp++, material++) {
+    for (matNo = 0; matNo < hsf->materialNum; matNo++, material++) {
         for (i = 0; i < material->attrNum; i++) {
             attr = &hsf->attribute[material->attr[i]];
             strcmp("vq_kao", attr->bitmap->name);

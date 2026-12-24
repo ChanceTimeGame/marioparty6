@@ -35,7 +35,7 @@ void fn_1_2EDB4(void)
     Hu3DCameraViewportSet(1, 0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
     Hu3DCameraScissorSet(1, 0, 0, 640, 480);
     omCameraViewSetMulti(1, &lbl_1_data_2350);
-    lbl_1_bss_A8 = omAddObjEx(lbl_1_bss_114, 0x7fda, 0, 0, -1, omOutViewMulti);
+    lbl_1_bss_A8 = omAddObjEx(lbl_1_bss_114, 0x7FDA, 0, 0, -1, omOutViewMulti);
     lbl_1_bss_A8->work[0] = 1;
     Hu3DLighInit();
     lbl_1_bss_110 = Hu3DGLightCreate(0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0);
@@ -47,15 +47,15 @@ void fn_1_2EDB4(void)
     Hu3DShadowColSet(16, 16, 16);
     Hu3DShadowPosSet(&lbl_1_data_232C, &lbl_1_data_2338, &lbl_1_data_2344);
     Hu3DShadowTPLvlSet(0.3f);
-    lbl_1_bss_A4 = Hu3DModelCreate(HuDataSelHeapReadNum(0xa40022, HU_MEMNUM_OVL, HEAP_MODEL));
-    lbl_1_bss_A2 = Hu3DModelCreate(HuDataSelHeapReadNum(0xa40081, HU_MEMNUM_OVL, HEAP_MODEL));
+    lbl_1_bss_A4 = Hu3DModelCreate(HuDataSelHeapReadNum(0xA40022, HU_MEMNUM_OVL, HEAP_MODEL));
+    lbl_1_bss_A2 = Hu3DModelCreate(HuDataSelHeapReadNum(0xA40081, HU_MEMNUM_OVL, HEAP_MODEL));
     Hu3DModelShadowMapSet(lbl_1_bss_A4);
-    lbl_1_bss_A0 = Hu3DModelCreate(HuDataSelHeapReadNum(0xa4002b, HU_MEMNUM_OVL, HEAP_MODEL));
-    lbl_1_bss_9C[0] = Hu3DModelCreate(HuDataSelHeapReadNum(0xa4002c, HU_MEMNUM_OVL, HEAP_MODEL));
-    lbl_1_bss_9C[1] = Hu3DModelCreate(HuDataSelHeapReadNum(0xa4002d, HU_MEMNUM_OVL, HEAP_MODEL));
+    lbl_1_bss_A0 = Hu3DModelCreate(HuDataSelHeapReadNum(0xA4002B, HU_MEMNUM_OVL, HEAP_MODEL));
+    lbl_1_bss_9C[0] = Hu3DModelCreate(HuDataSelHeapReadNum(0xA4002C, HU_MEMNUM_OVL, HEAP_MODEL));
+    lbl_1_bss_9C[1] = Hu3DModelCreate(HuDataSelHeapReadNum(0xA4002D, HU_MEMNUM_OVL, HEAP_MODEL));
     Hu3DModelPosSet(lbl_1_bss_9C[0], -500.0f, 0.0f, 0.0f);
     Hu3DModelPosSet(lbl_1_bss_9C[1], 500.0f, 0.0f, 0.0f);
-    lbl_1_bss_1BF8 = HuSprAnimRead(HuDataSelHeapReadNum(0xa20032, HU_MEMNUM_OVL, HEAP_MODEL));
+    lbl_1_bss_1BF8 = HuSprAnimRead(HuDataSelHeapReadNum(0xA20032, HU_MEMNUM_OVL, HEAP_MODEL));
     lbl_1_bss_1BF4 = HuSprGrpCreate(1);
     HuSprGrpMemberSet(lbl_1_bss_1BF4, 0, HuSprCreate(lbl_1_bss_1BF8, 48, 2));
     HuSprAttrSet(lbl_1_bss_1BF4, 0, HUSPR_ATTR_DISPOFF);
@@ -112,22 +112,22 @@ void fn_1_2F368(void)
 
 void fn_1_2F3E4(void)
 {
-    float value;
+    float height;
     float angle;
 
     angle = 0.0f;
     while (1) {
         HuPrcVSleep();
-        value = 5.0 * sin(M_PI * angle / 180.0);
+        height = 5.0 * sin(M_PI * angle / 180.0);
         if (lbl_1_bss_1BE8 == 0) {
             HuSprBankSet(lbl_1_bss_1BF4, 0, 0);
-            HuSprPosSet(lbl_1_bss_1BF4, 0, lbl_1_bss_1BEC.x, lbl_1_bss_1BEC.y - value);
+            HuSprPosSet(lbl_1_bss_1BF4, 0, lbl_1_bss_1BEC.x, lbl_1_bss_1BEC.y - height);
         } else if (lbl_1_bss_1BE8 == 1) {
             HuSprBankSet(lbl_1_bss_1BF4, 0, 1);
-            HuSprPosSet(lbl_1_bss_1BF4, 0, lbl_1_bss_1BEC.x, lbl_1_bss_1BEC.y + value);
+            HuSprPosSet(lbl_1_bss_1BF4, 0, lbl_1_bss_1BEC.x, lbl_1_bss_1BEC.y + height);
         } else if (lbl_1_bss_1BE8 == 2) {
             HuSprBankSet(lbl_1_bss_1BF4, 0, 2);
-            HuSprPosSet(lbl_1_bss_1BF4, 0, lbl_1_bss_1BEC.x + value, lbl_1_bss_1BEC.y - value);
+            HuSprPosSet(lbl_1_bss_1BF4, 0, lbl_1_bss_1BEC.x + height, lbl_1_bss_1BEC.y - height);
         }
         angle += 18.0f;
     }
@@ -136,49 +136,49 @@ void fn_1_2F3E4(void)
 void fn_1_2F57C(void)
 {
     mqFn_1CD0(0);
-    mqFn_1BAC(0x1f001e, 1, 0);
+    mqFn_1BAC(0x1F001E, 1, 0);
     mqFn_1DF0();
     lbl_1_bss_1BE8 = 0;
     fn_1_2F7F8(0);
     HuSprAttrReset(lbl_1_bss_1BF4, 0, HUSPR_ATTR_DISPOFF);
     mqFn_1CD0(1);
-    mqFn_1BAC(0x1f001f, 1, 1);
+    mqFn_1BAC(0x1F001F, 1, 1);
     mqFn_1DF0();
     lbl_1_bss_1BE8 = 0;
     fn_1_2F7F8(1);
     mqFn_1CD0(0);
-    mqFn_1BAC(0x1f0020, 1, 0);
+    mqFn_1BAC(0x1F0020, 1, 0);
     mqFn_1DF0();
     lbl_1_bss_1BE8 = 0;
     fn_1_2F7F8(2);
     mqFn_1CD0(1);
-    mqFn_1BAC(0x1f0021, 1, 1);
+    mqFn_1BAC(0x1F0021, 1, 1);
     mqFn_1DF0();
     lbl_1_bss_1BE8 = 0;
     fn_1_2F7F8(3);
     mqFn_1CD0(0);
-    mqFn_1BAC(0x1f0023, 1, 0);
+    mqFn_1BAC(0x1F0023, 1, 0);
     mqFn_1DF0();
     lbl_1_bss_1BE8 = 1;
     fn_1_2F7F8(4);
     mqFn_1CD0(2);
-    mqFn_1BAC(0x1f0028, 1, 2);
+    mqFn_1BAC(0x1F0028, 1, 2);
     mqFn_1DF0();
     lbl_1_bss_1BE8 = 1;
     fn_1_2F7F8(4);
     mqFn_1CD0(2);
-    mqFn_1BAC(0x1f0029, 1, 2);
+    mqFn_1BAC(0x1F0029, 1, 2);
     mqFn_1DF0();
     lbl_1_bss_1BE8 = 1;
     mqFn_E8A4(1);
     fn_1_2F7F8(4);
     mqFn_1CD0(2);
-    mqFn_1BAC(0x1f002a, 1, 2);
+    mqFn_1BAC(0x1F002A, 1, 2);
     mqFn_1DF0();
     lbl_1_bss_1BE8 = 1;
     fn_1_2F7F8(5);
     mqFn_1CD0(2);
-    mqFn_1BAC(0x1f002b, 1, 2);
+    mqFn_1BAC(0x1F002B, 1, 2);
     mqFn_1DF0();
     mqFn_E8A4(0);
     HuPrcVSleep();
@@ -186,10 +186,10 @@ void fn_1_2F57C(void)
     mqFn_E8A4(2);
     mqFn_12A80(0);
     mqFn_1CD0(2);
-    mqFn_1BAC(0x1f002c, 1, 2);
+    mqFn_1BAC(0x1F002C, 1, 2);
     mqFn_1DF0();
     mqFn_1CD0(2);
-    mqFn_1BAC(0x1f002d, 1, 2);
+    mqFn_1BAC(0x1F002D, 1, 2);
     mqFn_1DF0();
 }
 
