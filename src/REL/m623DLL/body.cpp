@@ -45,7 +45,8 @@ void CBody::setPos(const Vec *pos)
 
 void CBody::on_update()
 {
-    double frameSq = FRAME_TIME * FRAME_TIME;
+    double frameSq = FRAME_TIME;
+    frameSq *= FRAME_TIME;
     m_vel.y -= 2940.0 * frameSq;
     if (m_jumpF && m_vel.y < 0.0f) {
         return;
