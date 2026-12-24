@@ -109,8 +109,10 @@ REL/m623DLL/game_object_man.cpp:
 	.rodata     start:0x00000950 end:0x00000990
 	.data       start:0x00001750 end:0x000017D8
 
-REL/m623DLL/tu_21BF4.cpp:
+REL/m623DLL/gxdl.cpp:
 	.text       start:0x00021BF4 end:0x00022838
+	.rodata     start:0x00000990 end:0x000009C8
+	.data       start:0x000017D8 end:0x00001848
 
 REL/m623DLL/hu_archive.cpp:
 	.text       start:0x00022838 end:0x00022E64

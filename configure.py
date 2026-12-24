@@ -2196,7 +2196,7 @@ config.libs = [
             Object(NonMatching, "REL/m623DLL/event.cpp"),
             Object(Matching, "REL/m623DLL/game_object.cpp"),
             Object(NonMatching, "REL/m623DLL/game_object_man.cpp"),
-            Object(NonMatching, "REL/m623DLL/tu_21BF4.cpp"),
+            Object(Matching, "REL/m623DLL/gxdl.cpp"),
             Object(Matching, "REL/m623DLL/hu_archive.cpp"),
             Object(Matching, "REL/m623DLL/divide.cpp"),
             Object(Matching, "REL/m623DLL/free.cpp"),
