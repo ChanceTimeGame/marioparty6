@@ -1,5 +1,11 @@
 #include "REL/micquizseldll/micquizsel_part2.h"
 
+void fn_1_90CC(void) {
+}
+
+void fn_1_90D0(void) {
+}
+
 u8 fn_1_90D4(void) {
     return lbl_1_bss_1E4->unk1E;
 }
