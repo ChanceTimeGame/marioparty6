@@ -1,3 +1,4 @@
+/* player.h -- m628::CPlayer: a player of the team; only what com.cpp reads. The names are guesses. */
 #ifndef M628DLL_PLAYER_H
 #define M628DLL_PLAYER_H
 #include "REL/m628DLL/game.h"

@@ -1,3 +1,5 @@
+/* hit_obj.h -- m628::CHitObj, CHitSphere and CHitCylinder: what the light and the players touch, on one global list. The
+ * names are guesses. */
 #ifndef M628DLL_HIT_OBJ_H
 #define M628DLL_HIT_OBJ_H
 #include "REL/m628DLL/game.h"

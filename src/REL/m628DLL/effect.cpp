@@ -14,6 +14,7 @@ extern "C" void HuSprTexLoad(ANIMDATA *anim, s16 bmpNo, s16 texMapId, GXTexWrapM
 namespace m628 {
 
 #define FRAME_TIME (1.0 / 60.0)
+#define METER(m) (100.0f * (m))
 
 /* cm per second squared, and per frame squared; neither is used here */
 static float s_gravity = 980.665f;
@@ -55,7 +56,7 @@ void CSceneCopy::draw(Mtx *mtx)
     GXCopyTex(m_tex, GX_FALSE);
 }
 
-CBolt::CBolt() : m_hit(MeterToCm(0.3f), MeterToCm(12.0f)), m_event(0)
+CBolt::CBolt() : m_hit(METER(0.3f), METER(12.0f)), m_event(0)
 {
     PSMTXIdentity(m_mtx);
     m_hit.m_mtx = &m_mtx;
@@ -71,25 +72,22 @@ void CBolt::init()
 
     for (int i = 0; i < POINT_NUM; i++) {
         Vec pos;
-        SetVec(&pos, CRandom::frandom(-MeterToCm(0.3f), MeterToCm(0.3f)), CRandom::frandom(-MeterToCm(0.3f), MeterToCm(0.3f)),
-            MeterToCm(0.88f * i) - MeterToCm(6.6f));
+        SetVec(&pos, CRandom::frandom(-METER(0.3f), METER(0.3f)), CRandom::frandom(-METER(0.3f), METER(0.3f)),
+            METER(0.88f * i) - METER(6.6f));
         if (i == 0 || i == POINT_NUM - 1) {
             pos.y = 0.0f;
         }
         m_point.push_back(pos);
     }
     m_hit.m_pos.x = 0.0f;
-    m_hit.m_pos.y = MeterToCm(0.3f);
+    m_hit.m_pos.y = METER(0.3f);
     m_hit.m_pos.z = 0.0f;
     m_rot.x = 0.0f;
     m_rot.y = 0.0f;
     m_rot.z = 0.0f;
     m_rotSpeed = 0.0f;
     m_frame = 0;
-    m_color.r = s_color.r;
-    m_color.g = s_color.g;
-    m_color.b = s_color.b;
-    m_color.a = s_color.a;
+    m_color = s_color;
     m_time = 0.0f;
     m_98 = 0;
     m_alpha = 0.0f;
@@ -104,7 +102,7 @@ void CBolt::on_update()
         (this->*m_proc)();
     }
     m_rot.z += m_rotSpeed;
-    float half = MeterToCm(6.6f);
+    float half = METER(6.6f);
     Mtx trans, rot;
     PSMTXTrans(trans, m_hit.m_pos.x, m_hit.m_pos.y, m_hit.m_pos.z - half);
     MTXRotDeg(rot, 'y', m_rot.y);
@@ -180,7 +178,7 @@ void CBolt::draw(Mtx *mtx)
     for (int i = 0; i < num - 2; i++) {
         int no = (i + m_frame / 2) % (num - 2) + 1;
         CopyVec(pos, getPoint(no));
-        pos.z = MeterToCm(0.88f * (i + 1)) - MeterToCm(6.6f);
+        pos.z = METER(0.88f * (i + 1)) - METER(6.6f);
         GXPosition3f32(pos.x, pos.y, pos.z);
     }
     CopyVec(pos, getPoint(num - 1));
@@ -224,7 +222,8 @@ void CBolt::procBlink()
 void CBolt::procEnd()
 {
     m_alpha -= 0.01f;
-    HuAudFXVolSet(m_se, 127.0f * m_alpha);
+    int vol = 127.0f * m_alpha;
+    HuAudFXVolSet(m_se, vol);
     if (m_alpha > 0.0f) {
         return;
     }
@@ -263,15 +262,12 @@ void CRays::init()
         m_ray.push_back(ray);
     }
     m_pos.x = 0.0f;
-    m_pos.y = MeterToCm(0.5f);
+    m_pos.y = METER(0.5f);
     m_pos.z = 0.0f;
     m_rot.x = 0.0f;
     m_rot.y = 0.0f;
     m_rot.z = 0.0f;
-    m_color.r = s_color.r;
-    m_color.g = s_color.g;
-    m_color.b = s_color.b;
-    m_color.a = s_color.a;
+    m_color = s_color;
     m_frame = 0;
     m_time = 0.0f;
     m_48 = 0;
@@ -380,7 +376,7 @@ void CRays::draw(Mtx *mtx)
     GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
     GXSetNumTexGens(1);
     GXSetTexCoordGen(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY);
-    GXSetZMode(GX_TRUE, GX_ALWAYS, GX_FALSE);
+    GXSetZMode(GX_FALSE, GX_ALWAYS, GX_FALSE);
     GXSetNumChans(1);
     GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_REG, 0, GX_DF_NONE, GX_AF_NONE);
     GXClearVtxDesc();
@@ -410,11 +406,11 @@ void CRays::draw(Mtx *mtx)
         GXPosition3f32(-w, -h, 0.0f);
         GXTexCoord2f32(0.0f, 0.0f);
         GXPosition3f32(w, -h, 0.0f);
-        GXTexCoord2f32(1.0f, 0.0f);
+        GXTexCoord2f32(0.0f, 1.0f);
         GXPosition3f32(w, h, 0.0f);
         GXTexCoord2f32(1.0f, 1.0f);
         GXPosition3f32(-w, h, 0.0f);
-        GXTexCoord2f32(0.0f, 1.0f);
+        GXTexCoord2f32(1.0f, 0.0f);
     }
 }
 
@@ -478,12 +474,9 @@ void CArcs::init()
         m_arc.push_back(arc);
     }
     m_pos.x = 0.0f;
-    m_pos.y = MeterToCm(0.3f);
+    m_pos.y = METER(0.3f);
     m_pos.z = 0.0f;
-    m_color.r = s_color.r;
-    m_color.g = s_color.g;
-    m_color.b = s_color.b;
-    m_color.a = s_color.a;
+    m_color = s_color;
     m_frame = 0;
     m_time = 0.0f;
     m_38 = 0;
@@ -497,8 +490,8 @@ void CArcs::initArc(Arc *arc)
     for (int i = 0; i < POINT_NUM; i++) {
         Point *point = &arc->point[i];
         point->pos.x = CRandom::frandom(-10.0f, 10.0f);
-        point->pos.y = MeterToCm(1.1f * sin(M_PI * (10.0f * i) / 180.0));
-        point->pos.z = MeterToCm(1.1f * cos(M_PI * (10.0f * i) / 180.0));
+        point->pos.y = 100.0 * (1.1f * sin(M_PI * (10.0f * i) / 180.0));
+        point->pos.z = 100.0 * (1.1f * cos(M_PI * (10.0f * i) / 180.0));
         if (i == 0 || i == POINT_NUM - 1) {
             point->alpha = 0.0f;
         } else {
@@ -630,9 +623,9 @@ void CArcs::draw(Mtx *mtx)
         GXLoadPosMtxImm(m, GX_PNMTX0);
         GXBegin(GX_LINESTRIP, GX_VTXFMT0, POINT_NUM);
         for (int j = 0; j < POINT_NUM; j++) {
+            Vec pos;
             Point point = arc.point[j];
             u8 alpha = point.alpha * m_alpha;
-            Vec pos;
             CopyVec(pos, point.pos);
             GXPosition3f32(pos.x, pos.y, pos.z);
             GXColor4u8(color.r, color.g, color.b, alpha);
@@ -696,12 +689,12 @@ void CSpark::initData(HU3D_PARTICLE_DATA *data)
     data->pos.x = m_pos.x;
     data->pos.y = m_pos.y;
     data->pos.z = m_pos.z;
-    data->vel.x = SpeedToFrame(4.0f * CRandom::frandom(-200.0f, 200.0f));
-    data->vel.y = SpeedToFrame(4.0f * CRandom::frandom(-200.0f, 200.0f));
-    data->vel.z = SpeedToFrame(4.0f * CRandom::frandom(-200.0f, 200.0f));
+    data->vel.x = FRAME_TIME * (4.0f * CRandom::frandom(-200.0f, 200.0f));
+    data->vel.y = FRAME_TIME * (4.0f * CRandom::frandom(-200.0f, 200.0f));
+    data->vel.z = FRAME_TIME * (4.0f * CRandom::frandom(-200.0f, 200.0f));
     data->color = s_color[CRandom::irandom() & 1];
     data->color.a = 255;
-    data->scale = MeterToCm(0.1f + CRandom::frandom(0.1f));
+    data->scale = METER(0.1f + CRandom::frandom(0.1f));
     data->zRot = MTXDegToRad(CRandom::frandom(360.0f));
 }
 
@@ -837,10 +830,7 @@ void CGlow::init()
     m_rot.x = 0.0f;
     m_rot.y = 0.0f;
     m_rot.z = 0.0f;
-    m_color.r = s_color.r;
-    m_color.g = s_color.g;
-    m_color.b = s_color.b;
-    m_color.a = s_color.a;
+    m_color = s_color;
     m_frame = 0;
     m_time = 0.0f;
     m_3C = 0;
@@ -893,7 +883,7 @@ void CGlow::draw(Mtx *mtx)
     GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
     GXSetNumTexGens(1);
     GXSetTexCoordGen(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY);
-    GXSetZMode(GX_TRUE, GX_ALWAYS, GX_FALSE);
+    GXSetZMode(GX_FALSE, GX_ALWAYS, GX_FALSE);
     GXSetNumChans(1);
     GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_REG, 0, GX_DF_NONE, GX_AF_NONE);
     GXClearVtxDesc();
@@ -901,17 +891,17 @@ void CGlow::draw(Mtx *mtx)
     GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
-    float w = MeterToCm(1.2f);
-    float h = MeterToCm(5.2f);
+    float w = METER(1.2f);
+    float h = METER(5.2f);
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     GXPosition3f32(-w, 0.0f, -h);
     GXTexCoord2f32(0.0f, 0.0f);
     GXPosition3f32(w, 0.0f, -h);
-    GXTexCoord2f32(1.0f, 0.0f);
+    GXTexCoord2f32(0.0f, 1.0f);
     GXPosition3f32(w, 0.0f, h);
     GXTexCoord2f32(1.0f, 1.0f);
     GXPosition3f32(-w, 0.0f, h);
-    GXTexCoord2f32(0.0f, 1.0f);
+    GXTexCoord2f32(1.0f, 0.0f);
 }
 
 void CGlow::procIdle() {}
@@ -965,7 +955,7 @@ int CSource::initData(HU3D_PARTICLE_DATA *data)
     data->pos.x = CRandom::frandom(-20.0f, 20.0f);
     data->pos.y = CRandom::frandom(-20.0f, 20.0f);
     data->pos.z = CRandom::frandom(-20.0f, 20.0f);
-    data->scale = MeterToCm(0.6f + CRandom::frandom(0.4f));
+    data->scale = METER(0.6f + CRandom::frandom(0.4f));
     data->zRot = MTXDegToRad(CRandom::frandom(360.0f));
     data->color.a = 0;
     return 0;
@@ -1143,7 +1133,8 @@ void CBall::on_update()
     for (int i = 0; i < HALO_NUM; i++) {
         m_haloWave[i] = sin(M_PI * (0.5f * (360.0f * m_time) * (0.5f * i)) / 180.0);
     }
-    m_model->setScale(m_scale + 0.1f * m_wave);
+    float scale = m_scale + 0.1f * m_wave;
+    m_model->setScale(scale);
     m_haloRot += 1.0 / 60.0 * 10.0;
     m_time += FRAME_TIME;
 }
@@ -1217,7 +1208,7 @@ void CBall::drawHalo(Mtx *mtx)
     GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
     GXSetNumTexGens(1);
     GXSetTexCoordGen(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY);
-    GXSetZMode(GX_TRUE, GX_ALWAYS, GX_FALSE);
+    GXSetZMode(GX_FALSE, GX_ALWAYS, GX_FALSE);
     GXSetNumChans(1);
     GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_REG, 0, GX_DF_NONE, GX_AF_NONE);
     GXSetCullMode(GX_CULL_NONE);
@@ -1239,12 +1230,12 @@ void CBall::drawHalo(Mtx *mtx)
         GXBegin(GX_QUADS, GX_VTXFMT0, 4);
         GXPosition3f32(-size, -size, 0.0f);
         GXTexCoord2f32(0.0f, 0.0f);
-        GXPosition3f32(size, -size, 0.0f);
-        GXTexCoord2f32(1.0f, 0.0f);
-        GXPosition3f32(size, size, 0.0f);
-        GXTexCoord2f32(1.0f, 1.0f);
         GXPosition3f32(-size, size, 0.0f);
         GXTexCoord2f32(0.0f, 1.0f);
+        GXPosition3f32(size, size, 0.0f);
+        GXTexCoord2f32(1.0f, 1.0f);
+        GXPosition3f32(size, -size, 0.0f);
+        GXTexCoord2f32(1.0f, 0.0f);
     }
 }
 
@@ -1272,7 +1263,7 @@ void CBall::drawCore(Mtx *mtx)
     GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
     GXSetNumTexGens(1);
     GXSetTexCoordGen(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY);
-    GXSetZMode(GX_TRUE, GX_ALWAYS, GX_FALSE);
+    GXSetZMode(GX_FALSE, GX_ALWAYS, GX_FALSE);
     GXSetNumChans(1);
     GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_REG, 0, GX_DF_NONE, GX_AF_NONE);
     GXClearVtxDesc();
@@ -1286,12 +1277,12 @@ void CBall::drawCore(Mtx *mtx)
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     GXPosition3f32(-size, -size, 0.0f);
     GXTexCoord2f32(0.0f, 0.0f);
-    GXPosition3f32(size, -size, 0.0f);
-    GXTexCoord2f32(1.0f, 0.0f);
-    GXPosition3f32(size, size, 0.0f);
-    GXTexCoord2f32(1.0f, 1.0f);
     GXPosition3f32(-size, size, 0.0f);
     GXTexCoord2f32(0.0f, 1.0f);
+    GXPosition3f32(size, size, 0.0f);
+    GXTexCoord2f32(1.0f, 1.0f);
+    GXPosition3f32(size, -size, 0.0f);
+    GXTexCoord2f32(1.0f, 0.0f);
 }
 
 void CBall::procIdle() {}

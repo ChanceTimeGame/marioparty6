@@ -1,3 +1,4 @@
+/* com_info.h -- m628::CComInfo: where everyone is, for the computer players. Size 0xA4. The names are guesses. */
 #ifndef M628DLL_COM_INFO_H
 #define M628DLL_COM_INFO_H
 #include "REL/m628DLL/game.h"
