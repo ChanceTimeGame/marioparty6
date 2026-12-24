@@ -2078,7 +2078,7 @@ config.libs = [
             Object(Matching, "REL/m605DLL/gamemaster.cpp"),
             Object(Matching, "REL/m605DLL/ball.cpp"),
             Object(Matching, "REL/m605DLL/camera_obj.cpp"),
-            Object(NonMatching, "REL/m605DLL/effect.cpp"),
+            Object(Matching, "REL/m605DLL/effect.cpp"),
             Object(NonMatching, "REL/m605DLL/stage.cpp"),
             Object(NonMatching, "REL/m605DLL/obstacle.cpp"),
             Object(NonMatching, "REL/m605DLL/state.cpp"),
