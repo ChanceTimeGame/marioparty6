@@ -2311,6 +2311,7 @@ config.libs = [
         "micquizohdedll",
         objects={
             Object(NonMatching, "REL/micquizohdedll/ohde.c"),
+            Object(NonMatching, "REL/micquizohdedll/game.c"),
         },
     ),
     Rel(
