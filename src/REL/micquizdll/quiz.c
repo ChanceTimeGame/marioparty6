@@ -65,7 +65,7 @@ HU3D_MODELID lbl_1_bss_1F8;
 HU3D_MODELID lbl_1_bss_1F0[4];
 HU3D_MODELID lbl_1_bss_1EC[2];
 ANIMDATA *lbl_1_bss_1E8;
-/* 0x1E4 */
+HU3D_PARMANID lbl_1_bss_1E4[2]; /* the effects at the pipes */
 HU3D_MOTIONID lbl_1_bss_1E2;
 HU3D_MOTIONID lbl_1_bss_1E0;
 HU3D_MOTIONID lbl_1_bss_1DE;
@@ -89,7 +89,10 @@ HU3D_ANIMID lbl_1_bss_B4[4][3]; /* the digits of the scores */
 /* 0xB2 */
 HUMC_CONTEXTID lbl_1_bss_B0;
 HUMC_CONTEXTID lbl_1_bss_AE;
-/* 0xAC-0x8C */
+/* 0xAC-0xA8 */
+s32 lbl_1_bss_9C[3]; /* the players who can be chosen */
+s32 lbl_1_bss_90[3]; /* and their characters */
+s32 lbl_1_bss_8C; /* the spoken answer */
 s32 lbl_1_bss_7C[4]; /* the winners */
 s32 lbl_1_bss_78;
 s32 lbl_1_bss_74;
@@ -111,7 +114,7 @@ OMOBJ *lbl_1_bss_2C;
 /* 0x28 */
 OMOBJ *lbl_1_bss_24;
 OMOBJ *lbl_1_bss_20;
-/* 0x1C */
+s32 lbl_1_bss_1C; /* whether the microphone is listened to */
 
 /* The shared code: before this overlay's functions, which inline parts of it, although retail has it behind them */
 #include "REL/micquiz/micquiz.inc"
@@ -120,9 +123,10 @@ s32 lbl_1_data_384 = -1; /* unused */
 s16 lbl_1_data_388[11] = { 839, 833, 869, 893, 881, 815, 887, 821, 875, 857, 827 };
 s16 lbl_1_data_39E[11] = { 837, 831, 867, 891, 879, 813, 885, 819, 873, 855, 825 };
 s16 lbl_1_data_3B4[11] = { 579, 555, 699, 795, 747, 483, 771, 507, 723, 651, 531 };
-/* 0x3CA */
+s16 lbl_1_data_3CA[11] = { 579, 555, 699, 795, 747, 483, 771, 507, 723, 651, 531 };
 s16 lbl_1_data_3E0[11] = { 838, 832, 868, 892, 880, 814, 886, 820, 874, 856, 826 };
-/* 0x3F8, 0x40C */
+u32 lbl_1_data_3F8[5] = { 0x230000, 0x230001, 0x230002, 0x230003, 0x230004 };
+u32 lbl_1_data_40C[5] = { 0x23000A, 0x23000B, 0x23000C, 0x23000D, 0x23000E };
 unsigned int lbl_1_data_420[10] = { 0x930000, 0x930006, 0x930028, 0x93001E, 0x930017, 0x930057, 0x930015, 0x930024, 0x930025, 0 };
 u32 lbl_1_data_448[2][4] = { { 0xA20003, 0xA20004, 0xA20005, 0xA20006 }, { 0xA20007, 0xA20008, 0xA20009, 0xA2000A } };
 u32 lbl_1_data_468[4] = { 0xA2000C, 0xA2000D, 0xA2000E, 0xA2000F };
@@ -166,7 +170,7 @@ u32 lbl_1_data_82C[4] = { 0xA20052, 0xA20053, 0xA20054, 0xA20055 };
 HuVecF lbl_1_data_83C[4] = { { 422.3543f, 0.0f, -289.778f }, { 474.1181f, 0.0f, -96.5926f }, { 525.8814f, 0.0f, 96.5926f }, { 577.6457f, 0.0f, 289.778f } };
 char *lbl_1_data_888[3] = { "vq_math", "vq_math2", "vq_math3" };
 u16 lbl_1_data_894[6] = { 105, 103, 103, 103, 103, 103 };
-/* 0x8A0 */
+u32 lbl_1_data_8A0[4] = { 0x1C0074, 0x1C0075, 0x1C0076, 0x1C0077 };
 
 int _prolog(void)
 {
@@ -2154,3 +2158,4 @@ void fn_1_A4CC(s32 motNo, float time, u32 attr)
     }
 }
 
+#include "src/REL/micquizdll/quiz_part2.c"
