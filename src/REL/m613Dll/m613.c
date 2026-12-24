@@ -5,21 +5,19 @@
 s16 lbl_1_bss_0;
 s32 lbl_1_bss_4;
 
-s32 fn_1_0(HuVecF *pos1, HuVecF *pos2, f32 radius1, f32 radius2)
+s32 fn_1_0(HuVecF *pos1, f32 radius1, HuVecF *pos2, f32 radius2)
 {
-    f32 radius = radius1 + radius2;
-    f32 dist;
-
-    radius *= radius;
+    radius1 += radius2;
+    radius1 *= radius1;
     PSVECSubtract(pos1, pos2, pos1);
-    dist = PSVECSquareMag(pos1);
-    if (dist < radius) {
+    radius2 = PSVECSquareMag(pos1);
+    if (radius2 < radius1) {
         return 1;
     }
     return 0;
 }
 
-s32 fn_1_8C(HuVecF *pos, HuVecF *vel, HuVecF *center, f32 radius1, f32 radius2, f32 rate)
+s32 fn_1_8C(HuVecF *pos, HuVecF *vel, f32 radius1, HuVecF *center, f32 radius2, f32 rate)
 {
     HuVecF dir;
     HuVecF pos1;
@@ -32,13 +30,9 @@ s32 fn_1_8C(HuVecF *pos, HuVecF *vel, HuVecF *center, f32 radius1, f32 radius2, 
     if (pos->z == center->z) {
         pos->z += 0.001f;
     }
-    pos1.x = pos->x;
-    pos1.y = pos->y;
-    pos1.z = pos->z;
-    pos2.x = center->x;
-    pos2.y = center->y;
-    pos2.z = center->z;
-    if (fn_1_0(&pos1, &pos2, radius1, radius2)) {
+    pos1 = *pos;
+    pos2 = *center;
+    if (fn_1_0(&pos1, radius1, &pos2, radius2)) {
         PSVECSubtract(pos, center, &dir);
         fn_1_10C5C(&dir, &dir);
         dot = PSVECDotProduct(&dir, vel);
@@ -56,7 +50,7 @@ s32 fn_1_8C(HuVecF *pos, HuVecF *vel, HuVecF *center, f32 radius1, f32 radius2, 
     return 0;
 }
 
-s32 fn_1_28C(HuVecF *pos1, HuVecF *vel1, HuVecF *pos2, HuVecF *vel2, f32 radius1, f32 radius2)
+s32 fn_1_28C(HuVecF *pos1, HuVecF *vel1, f32 radius1, HuVecF *pos2, HuVecF *vel2, f32 radius2)
 {
     HuVecF work;
     HuVecF move1;
@@ -65,10 +59,8 @@ s32 fn_1_28C(HuVecF *pos1, HuVecF *vel1, HuVecF *pos2, HuVecF *vel2, f32 radius1
     f32 t;
     f32 mag;
     f32 rate;
-    f32 a;
-    f32 b;
 
-    if (!fn_1_E8C(pos1, vel1, pos2, vel2, &t, radius1, radius2)) {
+    if (!fn_1_E8C(pos1, vel1, radius1, pos2, vel2, radius2, &t)) {
         PSVECSubtract(pos1, pos2, &work);
         mag = PSVECSquareMag(&work);
         if (mag > (radius1 + radius2) * (radius1 + radius2)) {
@@ -78,9 +70,9 @@ s32 fn_1_28C(HuVecF *pos1, HuVecF *vel1, HuVecF *pos2, HuVecF *vel2, f32 radius1
             t = 0.0f;
         }
     }
-    a = (-0.0001f <= t && t <= 0.0f) ? (t = 0.0f) : 0.0f;
-    b = (1.0001f >= t && t >= 1.0f) ? (t = 1.0f) : 0.0f;
-    if (t < 0.0f || t > 1.0f) {
+    (-0.0001f <= t && t <= 0.0f) ? (t = 0.0f) : 0.0f;
+    (1.0001f >= t && t >= 1.0f) ? (t = 1.0f) : 0.0f;
+    if (!(0.0f <= t && t <= 1.0f)) {
         PSVECSubtract(pos1, pos2, &work);
         mag = PSVECSquareMag(&work);
         if (mag > (radius1 + radius2) * (radius1 + radius2)) {
@@ -91,24 +83,18 @@ s32 fn_1_28C(HuVecF *pos1, HuVecF *vel1, HuVecF *pos2, HuVecF *vel2, f32 radius1
         }
     }
     rate = 0.5f;
-    move1.x = vel1->x;
-    move1.y = vel1->y;
-    move1.z = vel1->z;
+    move1 = *vel1;
     PSVECScale(vel1, vel1, t);
     PSVECScale(&move1, &move1, 1.0f - t);
     PSVECAdd(pos1, vel1, pos1);
-    move2.x = vel2->x;
-    move2.y = vel2->y;
-    move2.z = vel2->z;
+    move2 = *vel2;
     PSVECScale(vel2, vel2, t);
     PSVECScale(&move2, &move2, 1.0f - t);
     PSVECAdd(pos2, vel2, pos2);
     PSVECSubtract(pos1, pos2, &dir);
     fn_1_10C5C(&dir, &dir);
     mag = PSVECDotProduct(&dir, &move1);
-    work.x = dir.x;
-    work.y = dir.y;
-    work.z = dir.z;
+    work = dir;
     PSVECScale(&work, &work, mag);
     PSVECSubtract(&move1, &work, &work);
     if (mag >= 0.0f) {
@@ -120,9 +106,7 @@ s32 fn_1_28C(HuVecF *pos1, HuVecF *vel1, HuVecF *pos2, HuVecF *vel2, f32 radius1
     }
     PSVECScale(&dir, &dir, -1.0f);
     mag = PSVECDotProduct(&dir, &move2);
-    work.x = dir.x;
-    work.y = dir.y;
-    work.z = dir.z;
+    work = dir;
     PSVECScale(&work, &work, mag);
     PSVECSubtract(&move2, &work, &work);
     if (mag >= 0.0f) {
@@ -135,26 +119,14 @@ s32 fn_1_28C(HuVecF *pos1, HuVecF *vel1, HuVecF *pos2, HuVecF *vel2, f32 radius1
     return 1;
 }
 
-s32 fn_1_70C(HuVecF *pos1, HuVecF *vel1, HuVecF *pos2, HuVecF *vel2, f32 angle, f32 radius1, f32 radius2)
+s32 fn_1_70C(HuVecF *pos1, f32 angle, f32 radius1, HuVecF *vel1, HuVecF *pos2, f32 radius2, HuVecF *vel2)
 {
     HuVecF work;
     HuVecF dir;
-    HuVecF axisZ = { 0.0f, 0.0f, 1.0f };
-    HuVecF axisX = { 1.0f, 0.0f, 0.0f };
-    HuVecF hit1;
-    HuVecF hit2;
-    HuVecF move;
-    HuVecF src1;
-    HuVecF src2;
-    HuVecF src3;
     f32 t;
     f32 mag;
-    f32 rate;
-    f32 a;
-    f32 b;
-    f32 dotX;
 
-    if (!fn_1_E8C(pos1, vel1, pos2, vel2, &t, radius1, radius2)) {
+    if (!fn_1_E8C(pos1, vel1, radius1, pos2, vel2, radius2, &t)) {
         PSVECSubtract(pos1, pos2, &work);
         mag = PSVECSquareMag(&work);
         if (mag > (radius1 + radius2) * (radius1 + radius2)) {
@@ -164,9 +136,9 @@ s32 fn_1_70C(HuVecF *pos1, HuVecF *vel1, HuVecF *pos2, HuVecF *vel2, f32 angle, 
             t = 0.0f;
         }
     }
-    a = (-0.0001f <= t && t <= 0.0f) ? (t = 0.0f) : 0.0f;
-    b = (1.0001f >= t && t >= 1.0f) ? (t = 1.0f) : 0.0f;
-    if (t < 0.0f || t > 1.0f) {
+    (-0.0001f <= t && t <= 0.0f) ? (t = 0.0f) : 0.0f;
+    (1.0001f >= t && t >= 1.0f) ? (t = 1.0f) : 0.0f;
+    if (!(0.0f <= t && t <= 1.0f)) {
         PSVECSubtract(pos1, pos2, &work);
         mag = PSVECSquareMag(&work);
         if (mag > (radius1 + radius2) * (radius1 + radius2)) {
@@ -176,49 +148,53 @@ s32 fn_1_70C(HuVecF *pos1, HuVecF *vel1, HuVecF *pos2, HuVecF *vel2, f32 angle, 
             t = 0.0f;
         }
     }
-    rate = lbl_1_bss_0;
-    PSVECScale(vel1, vel1, t);
-    PSVECAdd(pos1, vel1, &hit1);
-    move.x = vel2->x;
-    move.y = vel2->y;
-    move.z = vel2->z;
-    PSVECScale(vel2, vel2, t);
-    PSVECScale(&move, &move, 1.0f - t);
-    PSVECAdd(pos2, vel2, &hit2);
-    PSVECSubtract(&hit2, &hit1, &dir);
-    fn_1_10C5C(&dir, &dir);
-    src1 = axisZ;
-    fn_1_1138(&src1, &axisZ, 0.0f, 45.0f + angle, 0.0f);
-    src2 = axisX;
-    fn_1_1138(&src2, &axisX, 0.0f, 45.0f + angle, 0.0f);
-    mag = PSVECDotProduct(&axisZ, &dir);
-    dotX = PSVECDotProduct(&axisX, &dir);
-    dir.x = dir.y = dir.z = 0.0f;
-    if (mag > 0.0f && dotX < 0.0f) {
-        dir.z = 1.0f;
+    {
+        HuVecF axisZ = { 0.0f, 0.0f, 1.0f };
+        HuVecF axisX = { 1.0f, 0.0f, 0.0f };
+        HuVecF hit1;
+        HuVecF hit2;
+        HuVecF move;
+        f32 dotX;
+        f32 rate = lbl_1_bss_0;
+
+        PSVECScale(vel1, vel1, t);
+        PSVECAdd(pos1, vel1, &hit1);
+        move = *vel2;
+        PSVECScale(vel2, vel2, t);
+        PSVECScale(&move, &move, 1.0f - t);
+        PSVECAdd(pos2, vel2, &hit2);
+        PSVECSubtract(&hit2, &hit1, &dir);
+        fn_1_10C5C(&dir, &dir);
+        fn_1_1138(0.0f, 45.0f + angle, 0.0f, axisZ, &axisZ);
+        fn_1_1138(0.0f, 45.0f + angle, 0.0f, axisX, &axisX);
+        mag = PSVECDotProduct(&axisZ, &dir);
+        dotX = PSVECDotProduct(&axisX, &dir);
+        dir.x = dir.y = dir.z = 0.0f;
+        if (mag > 0.0f && dotX < 0.0f) {
+            dir.z = 1.0f;
+        }
+        else if (mag > 0.0f && dotX > 0.0f) {
+            dir.x = 1.0f;
+        }
+        else if (mag < 0.0f && dotX < 0.0f) {
+            dir.x = -1.0f;
+        }
+        else {
+            dir.z = -1.0f;
+        }
+        fn_1_1138(0.0f, angle, 0.0f, dir, &dir);
+        t = PSVECDotProduct(&dir, &move);
+        PSVECScale(&dir, &dir, t);
+        PSVECSubtract(&move, &dir, &dir);
+        if (t >= 0.0f) {
+            PSVECAdd(vel2, &move, vel2);
+        }
+        else {
+            PSVECScale(&dir, &dir, rate);
+            PSVECAdd(vel2, &dir, vel2);
+        }
+        return 1;
     }
-    else if (mag > 0.0f && dotX > 0.0f) {
-        dir.x = 1.0f;
-    }
-    else if (mag < 0.0f && dotX < 0.0f) {
-        dir.x = -1.0f;
-    }
-    else {
-        dir.z = -1.0f;
-    }
-    src3 = dir;
-    fn_1_1138(&src3, &dir, 0.0f, angle, 0.0f);
-    t = PSVECDotProduct(&dir, &move);
-    PSVECScale(&dir, &dir, t);
-    PSVECSubtract(&move, &dir, &dir);
-    if (t >= 0.0f) {
-        PSVECAdd(vel2, &move, vel2);
-    }
-    else {
-        PSVECScale(&dir, &dir, rate);
-        PSVECAdd(vel2, &dir, vel2);
-    }
-    return 1;
 }
 
 s32 fn_1_CFC(HuVecF *pos1, HuVecF *dir1, HuVecF *pos2, HuVecF *dir2, f32 *t1, f32 *t2)
@@ -246,7 +222,7 @@ s32 fn_1_CFC(HuVecF *pos1, HuVecF *dir1, HuVecF *pos2, HuVecF *dir2, f32 *t1, f3
     return 1;
 }
 
-s32 fn_1_E8C(HuVecF *pos1, HuVecF *vel1, HuVecF *pos2, HuVecF *vel2, f32 *t, f32 radius1, f32 radius2)
+s32 fn_1_E8C(HuVecF *pos1, HuVecF *vel1, f32 radius1, HuVecF *pos2, HuVecF *vel2, f32 radius2, f32 *t)
 {
     HuVecF pos;
     HuVecF vel;
@@ -255,7 +231,7 @@ s32 fn_1_E8C(HuVecF *pos1, HuVecF *vel1, HuVecF *pos2, HuVecF *vel2, f32 *t, f32
     f32 c;
     f32 d;
 
-    PSVECSubtract(pos1, pos2, &pos);
+    PSVECSubtract((HuVecF *)&pos1, (HuVecF *)&pos2, &pos);
     PSVECSubtract(vel1, vel2, &vel);
     b = PSVECDotProduct(&pos, &vel);
     a = PSVECSquareMag(&vel);
@@ -272,7 +248,7 @@ s32 fn_1_E8C(HuVecF *pos1, HuVecF *vel1, HuVecF *pos2, HuVecF *vel2, f32 *t, f32
     return 1;
 }
 
-void fn_1_1138(HuVecF *src, HuVecF *dst, f32 rotX, f32 rotY, f32 rotZ)
+void fn_1_1138(f32 rotX, f32 rotY, f32 rotZ, HuVecF src, HuVecF *dst)
 {
     Mtx rot;
     Mtx temp;
@@ -282,7 +258,7 @@ void fn_1_1138(HuVecF *src, HuVecF *dst, f32 rotX, f32 rotY, f32 rotZ)
     PSMTXConcat(temp, rot, rot);
     PSMTXRotRad(temp, 'z', MTXDegToRad(rotZ));
     PSMTXConcat(temp, rot, rot);
-    PSMTXMultVecSR(rot, src, dst);
+    PSMTXMultVecSR(rot, &src, dst);
 }
 
 M613LIGHT lbl_1_data_0[2] = {
@@ -303,7 +279,7 @@ void fn_1_11F8(void)
     HSF_BITMAP *bitmap;
     s16 i;
     s16 j;
-    s16 count;
+    s32 count;
 
     if (mgTime == 0) {
         lbl_1_data_0[0].lightId = Hu3DGLightCreateV(&lbl_1_data_0[0].pos, &lbl_1_data_0[0].dir, &lbl_1_data_0[0].color);
@@ -351,24 +327,24 @@ void fn_1_11F8(void)
     for (i = 0; i < hsf->attributeNum; i++) {
         bitmap = hsf->attribute[i].bitmap;
         if (mgTime == 0) {
-            if (strcmp(bitmap->name, "m613glass") == 0 && lbl_1_bss_18 == NULL) {
+            if (strcmp(bitmap->name, "m613glass") == 0 && !lbl_1_bss_18) {
                 lbl_1_bss_18 = bitmap;
             }
-            else if (strcmp(bitmap->name, "m613glassG") == 0 && lbl_1_bss_14 == NULL) {
+            else if (strcmp(bitmap->name, "m613glassG") == 0 && !lbl_1_bss_14) {
                 lbl_1_bss_14 = bitmap;
             }
-            else if (strcmp(bitmap->name, "m613wm") == 0 && lbl_1_bss_10 == NULL) {
+            else if (strcmp(bitmap->name, "m613wm") == 0 && !lbl_1_bss_10) {
                 lbl_1_bss_10 = bitmap;
             }
         }
         else {
-            if (strcmp(bitmap->name, "m613Nglass") == 0 && lbl_1_bss_18 == NULL) {
+            if (strcmp(bitmap->name, "m613Nglass") == 0 && !lbl_1_bss_18) {
                 lbl_1_bss_18 = bitmap;
             }
-            else if (strcmp(bitmap->name, "m613NglassG") == 0 && lbl_1_bss_14 == NULL) {
+            else if (strcmp(bitmap->name, "m613NglassG") == 0 && !lbl_1_bss_14) {
                 lbl_1_bss_14 = bitmap;
             }
-            else if (strcmp(bitmap->name, "m613wm") == 0 && lbl_1_bss_10 == NULL) {
+            else if (strcmp(bitmap->name, "m613wm") == 0 && !lbl_1_bss_10) {
                 lbl_1_bss_10 = bitmap;
             }
         }
@@ -473,8 +449,9 @@ s16 fn_1_1D8C(f32 z)
     }
     z *= -1.0f;
     z = 128.0f + z / scale;
-    z = 255.0f - z;
-    return z / 25.6f;
+    z = 255 - (s16)z;
+    z /= 25.6f;
+    return z;
 }
 
 s16 fn_1_1E64(f32 x)
@@ -489,7 +466,8 @@ s16 fn_1_1E64(f32 x)
         x = -max;
     }
     x = 128.0f + x / scale;
-    return x / 25.6f;
+    x /= 25.6f;
+    return x;
 }
 
 s16 fn_1_1EF4(s16 row, s16 col)
@@ -513,7 +491,7 @@ void fn_1_1F54(s16 row, s16 col, HuVecF *pos)
     pos->z = 255.0f - pos->z;
     pos->z = pos->z - 128.0f;
     pos->z = pos->z * scaleZ;
-    pos->z = pos->z * -1.0f;
+    pos->z *= -1.0f;
     pos->x += 12.8f;
     pos->z += 12.8f;
 }
@@ -551,10 +529,8 @@ s32 fn_1_20D0(HuVecF *pos1, HuVecF *pos2, HuVecF *pos3, HuVecF *pos4)
     dir.y = yb - ya;                                                                                       \
     dir.z = 0.0f;                                                                                          \
     fn_1_10C5C(&dir, &dir);                                                                                \
-    while (pos.x < xb - 1 || pos.x > xb + 1 || pos.y < yb - 1 || pos.y > yb + 1) {                         \
-        dot.x = pos.x;                                                                                     \
-        dot.y = pos.y;                                                                                     \
-        dot.z = pos.z;                                                                                     \
+    while (xb - 1 > (s32)pos.x || (s32)pos.x > xb + 1 || yb - 1 > (s32)pos.y || (s32)pos.y > yb + 1) {     \
+        dot = pos;                                                                                           \
         if (dot.x < 0.0f) {                                                                                \
             dot.x = 0.0f;                                                                                  \
         }                                                                                                  \
@@ -604,19 +580,23 @@ s32 fn_1_2434(HSF_BITMAP *bitmap, s16 x1, s16 y1, s16 x2, s16 y2, s16 x3, s16 y3
 
 s32 fn_1_3578(HSF_BITMAP *bitmap, s16 x, s16 y, s16 mode)
 {
-    s16 w = bitmap->sizeX;
-    s16 h = bitmap->sizeY;
+    s32 w = bitmap->sizeX;
+    s32 h = bitmap->sizeY;
     u8 *data = bitmap->data;
-    s32 block;
     s32 ofs;
+    s32 block;
 
     if (x >= 0 && x < w && y >= 0 && y < h) {
         if (mode == 0) {
             block = (x >> 2) + (y >> 2) * (w >> 2);
             ofs = ((y & 3) << 2) + (x & 3);
-            ofs += block * 16;
+            ofs = (block << 4) + ofs;
             ofs *= 2;
-            if (data[ofs] != 0) {
+            if (data[ofs] == 0) {
+                data[ofs] = 0;
+                data[ofs + 1] = 0;
+            }
+            else {
                 data[ofs] = 0;
                 data[ofs + 1] = 0;
                 if (bitmap == lbl_1_bss_14) {
@@ -624,27 +604,29 @@ s32 fn_1_3578(HSF_BITMAP *bitmap, s16 x, s16 y, s16 mode)
                 }
                 return 1;
             }
-            data[ofs] = 0;
-            data[ofs + 1] = 0;
         }
         if (mode == 1) {
             block = (x >> 3) + (y >> 3) * (w >> 3);
             ofs = ((y & 7) << 3) + (x & 7);
-            ofs += block * 64;
+            ofs = (block << 6) + ofs;
             block = ofs >> 1;
             if (ofs & 1) {
-                if ((data[block] & 0xF) != 0) {
-                    data[block] &= 0xF0;
+                if ((data[block] & 0xF) == 0) {
+                    data[block] = data[block] & 0xF0;
+                }
+                else {
+                    data[block] = data[block] & 0xF0;
                     return 1;
                 }
-                data[block] &= 0xF0;
             }
             else {
-                if ((data[block] & 0xF0) != 0) {
-                    data[block] &= 0xF;
+                if ((data[block] & 0xF0) == 0) {
+                    data[block] = data[block] & 0xF;
+                }
+                else {
+                    data[block] = data[block] & 0xF;
                     return 1;
                 }
-                data[block] &= 0xF;
             }
         }
     }
@@ -658,8 +640,8 @@ s32 fn_1_3894(HSF_BITMAP *bitmap, s16 mode)
     s16 maxY = fn_1_3A9C();
     s16 minX;
     s16 maxX;
-    s16 i;
-    s16 j;
+    s32 i;
+    s32 j;
 
     for (i = minY; i <= maxY; i++) {
         minX = fn_1_3B28(i);
@@ -686,7 +668,7 @@ void fn_1_3984(void)
 
 void fn_1_3998(s16 x, s16 y)
 {
-    if (lbl_1_bss_C != NULL) {
+    if (lbl_1_bss_C) {
         lbl_1_bss_C[lbl_1_bss_8].x = x;
         lbl_1_bss_C[lbl_1_bss_8].y = y;
         lbl_1_bss_8++;
@@ -798,13 +780,20 @@ void fn_1_3C80(s16 playerNo, s16 motNo)
 void fn_1_3EB0(s16 playerNo)
 {
     HuVecF pos;
+    Mtx rot;
+    Mtx temp;
 
-    fn_1_3FFC(&lbl_1_bss_11C[playerNo].hookPos, &pos, lbl_1_bss_11C[playerNo].rot.x, lbl_1_bss_11C[playerNo].rot.y, lbl_1_bss_11C[playerNo].rot.z);
+    PSMTXRotRad(rot, 'x', MTXDegToRad(lbl_1_bss_11C[playerNo].rot.x));
+    PSMTXRotRad(temp, 'y', MTXDegToRad(lbl_1_bss_11C[playerNo].rot.y));
+    PSMTXConcat(temp, rot, rot);
+    PSMTXRotRad(temp, 'z', MTXDegToRad(lbl_1_bss_11C[playerNo].rot.z));
+    PSMTXConcat(temp, rot, rot);
+    PSMTXMultVecSR(rot, &lbl_1_bss_11C[playerNo].hookPos, &pos);
     PSVECAdd(&lbl_1_bss_11C[playerNo].pos, &pos, &pos);
     Hu3DModelPosSetV(lbl_1_bss_11C[playerNo].modelId, &pos);
 }
 
-void fn_1_3FFC(HuVecF *src, HuVecF *dst, f32 rotX, f32 rotY, f32 rotZ)
+void fn_1_3FFC(f32 rotX, f32 rotY, f32 rotZ, HuVecF src, HuVecF *dst)
 {
     Mtx rot;
     Mtx temp;
@@ -814,7 +803,7 @@ void fn_1_3FFC(HuVecF *src, HuVecF *dst, f32 rotX, f32 rotY, f32 rotZ)
     PSMTXConcat(temp, rot, rot);
     PSMTXRotRad(temp, 'z', MTXDegToRad(rotZ));
     PSMTXConcat(temp, rot, rot);
-    PSMTXMultVecSR(rot, src, dst);
+    PSMTXMultVecSR(rot, &src, dst);
 }
 
 void fn_1_40BC(HuVecF *pos1, HuVecF *pos2, HuVecF *unused, HuVecF *pos3, HuVecF *out)
@@ -838,8 +827,8 @@ void fn_1_40BC(HuVecF *pos1, HuVecF *pos2, HuVecF *unused, HuVecF *pos3, HuVecF 
 void fn_1_4208(void)
 {
     s16 mgTime = GWMgTimeGet();
-    s16 i;
-    s16 j;
+    s32 i;
+    s32 j;
     HuVecF hookPos;
     Mtx mtx;
 
@@ -901,8 +890,7 @@ void fn_1_4208(void)
         Hu3DModelPosSetV(lbl_1_bss_11C[i].cartMdlId2, &lbl_1_bss_11C[i].pos);
         Hu3DModelRotSetV(lbl_1_bss_11C[i].cartMdlId2, &lbl_1_bss_11C[i].rot);
         Hu3DModelObjPosGet(lbl_1_bss_11C[i].modelId, CharModelItemHookGet(lbl_1_bss_11C[i].charNo, 4, 0), &lbl_1_bss_11C[i].hookPos);
-        lbl_1_bss_11C[i].hookPos.x = lbl_1_bss_11C[i].hookPos.y = 0.0f;
-        hookPos.x = hookPos.y = 0.0f;
+        hookPos.x = hookPos.y = lbl_1_bss_11C[i].hookPos.x = lbl_1_bss_11C[i].hookPos.y = 0.0f;
         if (lbl_1_bss_11C[i].hookPos.z > 0.0f) {
             lbl_1_bss_11C[i].hookPos.z *= -1.0f;
         }
@@ -915,10 +903,19 @@ void fn_1_4208(void)
     }
     CharEffectLayerSet(3);
     if (mgTime == 0) {
-        HuVecF pos = { 0.0f, 3000.0f, 0.0f };
-        HuVecF dir = { 0.0f, -1.0f, 0.0f };
-        GXColor color = { 0xFF, 0xFF, 0xFF, 0xFF };
-        s16 lightId = CharLightCreateV(&pos, &dir, &color);
+        HuVecF pos;
+        HuVecF dir;
+        GXColor color;
+        s16 lightId;
+
+        pos.x = 0.0f;
+        pos.y = 3000.0f;
+        pos.z = 0.0f;
+        dir.x = 0.0f;
+        dir.y = -1.0f;
+        dir.z = 0.0f;
+        color.r = color.g = color.b = color.a = 0xFF;
+        lightId = CharLightCreateV(&pos, &dir, &color);
     }
     fn_1_DAE8();
 }
@@ -926,10 +923,10 @@ void fn_1_4208(void)
 s32 fn_1_4D38(s16 frameNo)
 {
     s16 i;
-    s16 unused = 0;
+    s16 unused;
     f32 pan;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0, unused = 0; i < 4; i++) {
         switch (lbl_1_bss_11C[i].state) {
             case 7:
                 if (frameNo == 0 && i == 0) {
@@ -960,6 +957,7 @@ s32 fn_1_4D38(s16 frameNo)
                     lbl_1_bss_11C[i].state = 11;
                 }
                 break;
+            case 11:
             default:
                 lbl_1_bss_11C[i].state = 11;
                 break;
