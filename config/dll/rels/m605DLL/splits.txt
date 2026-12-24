@@ -6,17 +6,56 @@ Sections:
 	.data       type:data align:8
 	.bss        type:bss align:8
 
-REL/m605DLL/tu_0000.cpp:
-	.text       start:0x00000000 end:0x000000E0
+REL/m605DLL/objectsetup.cpp:
+	.text       start:0x00000000 end:0x000000FC
 	.ctors      start:0x00000000 end:0x00000004
+	.rodata     start:0x00000000 end:0x00000028
+	.bss        start:0x00000000 end:0x0000000C
 
-REL/m605DLL/tu_00E0.cpp:
-	.text       start:0x000000E0 end:0x00000F88
+REL/m605DLL/world.cpp:
+	.text       start:0x000000FC end:0x00000834
+	.data       start:0x00000000 end:0x00000030
+
+REL/m605DLL/gamemaster.cpp:
+	.text       start:0x00000834 end:0x00000FA8
 	.ctors      start:0x00000004 end:0x00000008
+	.rodata     start:0x00000028 end:0x00000070
+	.data       start:0x00000030 end:0x00000088
+	.bss        start:0x00000018 end:0x00000050
 
-REL/m605DLL/tu_0F88.cpp:
-	.text       start:0x00000F88 end:0x00007200
+REL/m605DLL/ball.cpp:
+	.text       start:0x00000FA8 end:0x0000201C
+	.rodata     start:0x00000070 end:0x000000D8
+	.data       start:0x00000088 end:0x000000E0
+	.bss        start:0x00000050 end:0x00000060
+
+REL/m605DLL/camera_obj.cpp:
+	.text       start:0x0000201C end:0x00002FD4
+	.rodata     start:0x000000D8 end:0x00000188
+	.data       start:0x000000E0 end:0x00000140
+
+REL/m605DLL/effect.cpp:
+	.text       start:0x00002FD4 end:0x00003AEC
+	.rodata     start:0x00000188 end:0x00000228
+	.data       start:0x00000140 end:0x00000160
+
+REL/m605DLL/stage.cpp:
+	.text       start:0x00003AEC end:0x00005554
+	.rodata     start:0x00000228 end:0x000002A8
+	.data       start:0x00000160 end:0x00000268
+	.bss        start:0x00000060 end:0x00000070
+
+REL/m605DLL/obstacle.cpp:
+	.text       start:0x00005554 end:0x00005BF8
+	.rodata     start:0x000002A8 end:0x000002C0
+	.data       start:0x00000268 end:0x00000298
+
+REL/m605DLL/state.cpp:
+	.text       start:0x00005BF8 end:0x00007200
 	.ctors      start:0x00000008 end:0x0000000C
+	.rodata     start:0x000002C0 end:0x00000338
+	.data       start:0x00000298 end:0x00000478
+	.bss        start:0x00000070 end:0x00000080
 
 REL/m605DLL/tu_7200.cpp:
 	.text       start:0x00007200 end:0x0000A7D8
