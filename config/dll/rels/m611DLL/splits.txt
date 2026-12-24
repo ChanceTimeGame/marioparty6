@@ -27,19 +27,30 @@ REL/m611DLL/tu_2A2C.cpp:
 	.ctors      start:0x0000000C end:0x00000010
 
 REL/m611DLL/tu_2B64.cpp:
-	.text       start:0x00002B64 end:0x0000A550
+	.text       start:0x00002B64 end:0x0000A658
 	.ctors      start:0x00000010 end:0x00000014
 
-REL/m611DLL/tu_A550.cpp:
-	.text       start:0x0000A550 end:0x0000B988
-	.ctors      start:0x00000014 end:0x00000018
+REL/m611DLL/stage.cpp:
+	.text       start:0x0000A658 end:0x0000ADA8
+	.rodata     start:0x00000620 end:0x00000690
+	.data       start:0x00000198 end:0x000001C8
 
-REL/m611DLL/tu_B988.cpp:
-	.text       start:0x0000B988 end:0x00011F58
+REL/m611DLL/effect.cpp:
+	.text       start:0x0000ADA8 end:0x0000B9E0
+	.ctors      start:0x00000014 end:0x00000018
+	.rodata     start:0x00000690 end:0x00000700
+	.data       start:0x000001C8 end:0x000001F8
+	.bss        start:0x00000178 end:0x000001A0
+
+REL/m611DLL/player.cpp:
+	.text       start:0x0000B9E0 end:0x00011FB0
 	.ctors      start:0x00000018 end:0x0000001C
+	.rodata     start:0x00000700 end:0x000009F0
+	.data       start:0x000001F8 end:0x00000360
+	.bss        start:0x000001A0 end:0x000001C8
 
 REL/m611DLL/tu_11F58.cpp:
-	.text       start:0x00011F58 end:0x0001568C
+	.text       start:0x00011FB0 end:0x0001568C
 	.ctors      start:0x0000001C end:0x00000020
 
 REL/m611DLL/sound3d.cpp:
