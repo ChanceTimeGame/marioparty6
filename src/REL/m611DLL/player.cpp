@@ -752,8 +752,7 @@ void CPlayer::hitCheck()
 void CPlayer::setMotion(int no, bool once)
 {
     HU3D_MODELID id = m_model.id();
-    s16 &ref = m_mot_id.at(no);
-    s16 motion = ref;
+    s16 motion = getMotion(no);
     if (m_motion != no) {
         Hu3DModelAttrReset(id, HU3D_MOTATTR_PAUSE);
         CharMotionShiftSet(m_charNo, motion, 0.0f, 8.0f, !once ? HU3D_MOTATTR_LOOP : 0);

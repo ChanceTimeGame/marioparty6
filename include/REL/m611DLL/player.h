@@ -65,6 +65,7 @@ public:
     bool clampArea();
     float getRingAngle();
     bool checkRumble();
+    s16 &getMotion(int no) { return m_mot_id.at(no); }
     void setProc(ProcFunc proc) { m_proc = proc; }
 
     static TLinkList<CPlayer> list;
