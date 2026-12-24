@@ -1,6 +1,29 @@
 /* The memory quiz: the characters hide behind the boxes */
+/* Retail keeps include/math.h out of this file: its .rodata has no sqrtf statics */
+#define _MATH_H
 #include "REL/micquizishidll/ishi.h"
-#include "math.h"
+
+#define M_PI 3.141592653589793
+
+double sin(double x);
+double cos(double x);
+double atan2(double y, double x);
+
+#pragma cplusplus on
+extern inline float sqrtf(float x)
+{
+    volatile float y;
+    if (x > 0.0f) {
+        double guess = __frsqrte((double)x);
+        guess = .5 * guess * (3.0 - guess * guess * x);
+        guess = .5 * guess * (3.0 - guess * guess * x);
+        guess = .5 * guess * (3.0 - guess * guess * x);
+        y = (float)(x * guess);
+        return y;
+    }
+    return x;
+}
+#pragma cplusplus reset
 
 /* .bss comes out in reverse definition order */
 OMOBJ *lbl_1_bss_DFC[15]; /* the characters */
@@ -580,11 +603,8 @@ void fn_1_1B2A4(OMOBJ *obj)
     s32 i;
     float value;
     float value2;
-    float value3;
-    float value4;
-    float value5;
+    float dist;
     HuVecF pos;
-    float sp8;
 
     work = obj->data;
     for (i = 0; i < lbl_1_bss_D50; i++) {
@@ -594,20 +614,10 @@ void fn_1_1B2A4(OMOBJ *obj)
             pos.z = lbl_1_data_A70[lbl_1_bss_100][i].z;
             value = work->pos.x - lbl_1_data_A70[lbl_1_bss_100][i].x;
             value2 = work->pos.z - lbl_1_data_A70[lbl_1_bss_100][i].z;
-            if (value * value + value2 * value2 > 0.0f) {
-                value3 = frsqrte(value * value + value2 * value2);
-                value3 = 0.5 * value3 * (3.0 - (value * value + value2 * value2) * (value3 * value3));
-                value3 = 0.5 * value3 * (3.0 - (value * value + value2 * value2) * (value3 * value3));
-                value3 = 0.5 * value3 * (3.0 - (value * value + value2 * value2) * (value3 * value3));
-                sp8 = (value * value + value2 * value2) * value3;
-                value5 = sp8;
-            } else {
-                value5 = value * value + value2 * value2;
-            }
-            value4 = value5;
+            dist = sqrtf(value * value + value2 * value2);
             if (fn_1_2A18(&pos, 125.0f, &work->pos, 50.0f)) {
-                value /= value4;
-                value2 /= value4;
+                value /= dist;
+                value2 /= dist;
                 work->pos.x = 175.0f * value + lbl_1_data_A70[lbl_1_bss_100][i].x;
                 work->pos.z = 175.0f * value2 + lbl_1_data_A70[lbl_1_bss_100][i].z;
             }

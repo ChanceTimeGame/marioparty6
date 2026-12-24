@@ -1,4 +1,5 @@
 #include "REL/micquizishidll/ishi.h"
+#include "REL/micquiz/micquiz.h"
 #include "math.h"
 
 typedef void (*VoidFunc)(void);

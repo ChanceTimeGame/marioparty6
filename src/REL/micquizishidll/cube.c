@@ -1,6 +1,12 @@
 /* The variety quiz with the turning cubes, which show an object together */
+/* Retail keeps include/math.h out of this file: its .rodata has no sqrtf statics */
+#define _MATH_H
 #include "REL/micquizishidll/ishi.h"
-#include "math.h"
+
+#define M_PI 3.141592653589793
+
+double sin(double x);
+double cos(double x);
 
 /* .bss comes out in reverse definition order */
 s32 lbl_1_bss_1594; /* the state of the cubes */
@@ -147,8 +153,7 @@ void fn_1_1C210(void)
     Hu3DModelCameraSet(lbl_1_bss_9C[1], 2);
     lbl_1_bss_E3C = 100.0f * lbl_1_data_1348[lbl_1_bss_100];
     for (i = 0; i < lbl_1_bss_1230 * lbl_1_bss_1230; i++) {
-        lbl_1_bss_1194[i] = HuSprAnimMake(lbl_1_bss_106C, lbl_1_bss_106C, 0);
-        HuMemMemoryNumSet(HuSprAnimMake(lbl_1_bss_106C, lbl_1_bss_106C, 0), HU_MEMNUM_OVL);
+        HuMemMemoryNumSet(lbl_1_bss_1194[i] = HuSprAnimMake(lbl_1_bss_106C, lbl_1_bss_106C, 0), HU_MEMNUM_OVL);
         lbl_1_bss_1194[i]->bmp->palData = 0;
         lbl_1_bss_1194[i]->bmp->palNum = 0;
         temp4 = GXGetTexBufferSize(lbl_1_bss_106C, lbl_1_bss_106C, 6, 0, 0);
@@ -616,11 +621,11 @@ void fn_1_1E6B8(void)
     }
 }
 
-float fn_1_1F644(float value, s32 time)
+float fn_1_1F644(float angle, s32 time)
 {
-    float value2;
+    float value;
 
-    value2 = -value / (float)time;
+    value = -angle / (float)time;
     return value;
 }
 

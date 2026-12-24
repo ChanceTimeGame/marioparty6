@@ -1,6 +1,7 @@
 /* Counting quiz 1: the objects run past */
+/* Retail keeps include/math.h out of this file: its .rodata has no sqrtf statics */
+#define _MATH_H
 #include "REL/micquizishidll/ishi.h"
-#include "math.h"
 
 /* .bss comes out in reverse definition order */
 float lbl_1_bss_880[8];
@@ -417,6 +418,7 @@ void fn_1_164B8(HU3D_MODELID modelId, float speed, s32 kind)
         } else {
             Hu3DMotionSpeedSet(modelId, 2.0f);
         }
+        return;
     }
 }
 

@@ -1,8 +1,40 @@
 #ifndef _REL_ISHI_H
 #define _REL_ISHI_H
 
-#include "REL/micquiz/micquiz.h"
+#include "dolphin.h"
+#include "game/audio.h"
+#include "game/data.h"
+#include "game/disp.h"
+#include "game/flag.h"
+#include "game/frand.h"
+#include "game/gamemes.h"
+#include "game/gamework.h"
+#include "game/hu3d.h"
+#include "game/init.h"
+#include "game/main.h"
+#include "game/memory.h"
+#include "game/mgdata.h"
+#include "game/mgscore.h"
+#include "game/mic.h"
+#include "game/object.h"
+#include "game/pad.h"
+#include "game/printfunc.h"
+#include "game/process.h"
+#include "game/sprite.h"
+#include "game/window.h"
+#include "game/wipe.h"
 #include "humath.h"
+
+/* The shared quiz code (REL/micquiz/micquiz.h, which only ishi.c includes). mqFn_12B68 and mqFn_B4A0 are called unprototyped */
+void mqFn_122C(s32 arg0);
+void mqFn_123C(void);
+void mqFn_1250(void);
+s32 mqFn_1294(void);
+void mqFn_261C(HUPROCESS *process);
+u8 mqFn_90D4(void);
+s32 mqFn_9134(void);
+void mqFn_10FD0(void);
+s32 mqFn_11308(s32 min, s32 max);
 
 /* A place where an object of the counting quizzes can stand */
 typedef struct IshiCell_s {
@@ -118,7 +150,6 @@ extern HuVecF lbl_1_data_470;
 extern HuVecF lbl_1_data_47C;
 extern GXColor lbl_1_data_488;
 extern u32 mqData_5C[17];
-extern MICQUIZ_WORK *mqBss_1E4;
 /* end */
 
 int _prolog(void);
@@ -249,7 +280,7 @@ void fn_1_1E524(s16 layerNo);
 void fn_1_1E600(s16 x, s16 y, s32 w, s32 h, s32 format, void *buf);
 s32 fn_1_1E680(float value);
 void fn_1_1E6B8(void);
-float fn_1_1F644(float value, s32 time);
+float fn_1_1F644(float angle, s32 time);
 void fn_1_1F690(void);
 
 /* Comparison quiz 1: the two wheels */

@@ -1,6 +1,12 @@
 /* Comparison quiz 1: the two wheels with objects */
+/* Retail keeps include/math.h out of this file: its .rodata has no sqrtf statics */
+#define _MATH_H
 #include "REL/micquizishidll/ishi.h"
-#include "math.h"
+
+#define M_PI 3.141592653589793
+
+double sin(double x);
+double cos(double x);
 
 /* .bss comes out in reverse definition order */
 OMOBJ *lbl_1_bss_1768[2][23];
@@ -293,12 +299,12 @@ void fn_1_20B70(void)
     temp2 = 1;
     for (j = 0; j < temp5; j++) {
         HuAudFXPlay(1325);
-        if (lbl_1_bss_1768[0][j]) {
+        if (lbl_1_bss_1768[0][j] != NULL) {
             fn_1_211C4(temp2, 0);
             work = lbl_1_bss_1768[0][j]->data;
             work->mode = 4;
         }
-        if (lbl_1_bss_1768[1][j]) {
+        if (lbl_1_bss_1768[1][j] != NULL) {
             fn_1_211C4(temp2, 1);
             work2 = lbl_1_bss_1768[1][j]->data;
             work2->mode = 4;
@@ -350,14 +356,14 @@ void fn_1_21230(void)
     s16 temp3;
     s32 temp4;
     HUPROCESS *proc;
-    u16 temp5;
+    u32 temp5;
     s32 temp6;
     u16 temp7;
     s16 temp8;
     s32 digit1;
     float angle;
-    float value;
     float value2;
+    float value;
     float value3;
     float speed;
     HuVecF pos;
@@ -368,8 +374,7 @@ void fn_1_21230(void)
     temp2 = temp5 >> 16;
     temp7 = temp5;
     sp8 = 178.0f;
-    value2 = 0.0f;
-    value = value2;
+    value = value2 = 0.0f;
     value3 = 1.0f;
     speed = 2.2222223f;
     temp4 = 0;
@@ -675,9 +680,7 @@ void fn_1_22458(void)
     float value2;
     float sp8;
 
-    value2 = 0.0f;
-    sp8 = value2;
-    value = value2;
+    value = sp8 = value2 = 0.0f;
     while (1) {
         HuPrcVSleep();
         if (lbl_1_bss_15A4 == 0) {
