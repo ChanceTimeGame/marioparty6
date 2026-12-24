@@ -28,3 +28,5 @@ void _epilog(void)
 }
 
 #include "REL/micquiz/micquiz.inc"
+#include "REL/micquizdll/ext_tmp.h"
+#include "src/REL/micquizdll/quiz_part2.c"
