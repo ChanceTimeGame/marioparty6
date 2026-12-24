@@ -627,326 +627,318 @@ void fn_1_4660(s16 side, s16 hole, s16 kind)
     else {
         dir = 1.0f;
     }
-    switch (kind) {
-        case M641_KIND_TARGET:
-            switch (lbl_1_bss_84[side].targetState[hole]) {
-                case M641_STATE_NONE:
-                    break;
-                case M641_STATE_START:
-                    Hu3DModelAttrReset(lbl_1_bss_84[side].targetMdlId[hole], HU3D_ATTR_DISPOFF);
+    if (kind == M641_KIND_TARGET) {
+        switch (lbl_1_bss_84[side].targetState[hole]) {
+            case M641_STATE_START:
+                Hu3DModelAttrReset(lbl_1_bss_84[side].targetMdlId[hole], HU3D_ATTR_DISPOFF);
+                Hu3DModelPosGet(lbl_1_bss_84[side].targetMdlId[hole], &pos);
+                pos.y = lbl_1_bss_558 - (100.0f * dir);
+                Hu3DModelPosSetV(lbl_1_bss_84[side].targetMdlId[hole], &pos);
+                lbl_1_bss_84[side].targetState[hole] = M641_STATE_APPEAR;
+                Hu3DMotionSet(lbl_1_bss_84[side].targetMdlId[hole], lbl_1_bss_84[side].targetMotId[hole][0]);
+                Hu3DModelAttrReset(lbl_1_bss_84[side].targetMdlId[hole], Hu3DModelMotionAttrGet(lbl_1_bss_84[side].targetMdlId[hole]) | HU3D_MOTATTR);
+                Hu3DModelAttrSet(lbl_1_bss_84[side].targetMdlId[hole], HU3D_MOTATTR_LOOP);
+                lbl_1_bss_84[side].targetHitF[hole] = FALSE;
+                if (lbl_1_data_240 < 0) {
                     Hu3DModelPosGet(lbl_1_bss_84[side].targetMdlId[hole], &pos);
-                    pos.y = lbl_1_bss_558 - (100.0f * dir);
-                    Hu3DModelPosSetV(lbl_1_bss_84[side].targetMdlId[hole], &pos);
-                    lbl_1_bss_84[side].targetState[hole] = M641_STATE_APPEAR;
+                    pan = 600.0f - -600.0f;
+                    pan = (pos.x - -600.0f) / pan;
+                    pan = 32.0f + (64.0f * pan);
+                    lbl_1_data_240 = HuAudFXPlay(1936);
+                }
+                break;
+            case M641_STATE_APPEAR:
+                Hu3DModelPosGet(lbl_1_bss_84[side].targetMdlId[hole], &pos);
+                pos.y += 5.0f * dir;
+                Hu3DModelPosSetV(lbl_1_bss_84[side].targetMdlId[hole], &pos);
+                stop.y = lbl_1_bss_558 - (50.0f * dir);
+                if (dir < 0.0f) {
+                    if (pos.y <= stop.y) {
+                        stop.x = pos.x;
+                        stop.z = pos.z;
+                        Hu3DModelPosSetV(lbl_1_bss_84[side].targetMdlId[hole], &stop);
+                        lbl_1_bss_84[side].targetState[hole] = M641_STATE_WAIT;
+                    }
+                }
+                else {
+                    if (pos.y >= stop.y) {
+                        stop.x = pos.x;
+                        stop.z = pos.z;
+                        Hu3DModelPosSetV(lbl_1_bss_84[side].targetMdlId[hole], &stop);
+                        lbl_1_bss_84[side].targetState[hole] = M641_STATE_WAIT;
+                    }
+                }
+                break;
+            case M641_STATE_WAIT:
+                lbl_1_bss_84[side].targetTime[hole]--;
+                if (lbl_1_bss_84[side].targetTime[hole] <= 0) {
+                    lbl_1_bss_84[side].targetState[hole] = M641_STATE_LEAVE;
+                }
+                if (Hu3DMotionShiftIDGet(lbl_1_bss_84[side].targetMdlId[hole]) < 0) {
+                    maxTime = Hu3DMotionMaxTimeGet(lbl_1_bss_84[side].targetMdlId[hole]);
+                    if (Hu3DMotionTimeGet(lbl_1_bss_84[side].targetMdlId[hole]) + Hu3DData[lbl_1_bss_84[side].targetMdlId[hole]].motWork.speed >= maxTime) {
+                        Hu3DMotionSet(lbl_1_bss_84[side].targetMdlId[hole], lbl_1_bss_84[side].targetMotId[hole][1]);
+                    }
+                }
+                break;
+            case M641_STATE_LEAVE:
+                Hu3DModelPosGet(lbl_1_bss_84[side].targetMdlId[hole], &pos);
+                pos.y -= 5.0f * dir;
+                Hu3DModelPosSetV(lbl_1_bss_84[side].targetMdlId[hole], &pos);
+                stop.y = lbl_1_bss_558 - (100.0f * dir);
+                if (dir < 0.0f) {
+                    if (pos.y >= stop.y) {
+                        stop.x = pos.x;
+                        stop.z = pos.z;
+                        Hu3DModelPosSetV(lbl_1_bss_84[side].targetMdlId[hole], &stop);
+                        lbl_1_bss_84[side].targetState[hole] = M641_STATE_END;
+                    }
+                }
+                else {
+                    if (pos.y <= stop.y) {
+                        stop.x = pos.x;
+                        stop.z = pos.z;
+                        Hu3DModelPosSetV(lbl_1_bss_84[side].targetMdlId[hole], &stop);
+                        lbl_1_bss_84[side].targetState[hole] = M641_STATE_END;
+                    }
+                }
+                if (lbl_1_bss_84[side].targetMotId[hole][0] == Hu3DMotionIDGet(lbl_1_bss_84[side].targetMdlId[hole]) && Hu3DMotionTimeGet(lbl_1_bss_84[side].targetMdlId[hole]) <= 9.0f) {
+                    Hu3DModelAttrSet(lbl_1_bss_84[side].targetMdlId[hole], HU3D_MOTATTR_PAUSE);
+                }
+                else if (lbl_1_bss_84[side].targetMotId[hole][0] == Hu3DMotionIDGet(lbl_1_bss_84[side].targetMdlId[hole]) && (Hu3DModelMotionAttrGet(lbl_1_bss_84[side].targetMdlId[hole]) & HU3D_MOTATTR_REV) == 0) {
+                    Hu3DModelAttrReset(lbl_1_bss_84[side].targetMdlId[hole], HU3D_MOTATTR_PAUSE);
+                    Hu3DModelAttrSet(lbl_1_bss_84[side].targetMdlId[hole], HU3D_MOTATTR_REV);
+                }
+                else if (lbl_1_bss_84[side].targetMotId[hole][1] == Hu3DMotionIDGet(lbl_1_bss_84[side].targetMdlId[hole])) {
+                    Hu3DModelAttrReset(lbl_1_bss_84[side].targetMdlId[hole], HU3D_MOTATTR_PAUSE);
                     Hu3DMotionSet(lbl_1_bss_84[side].targetMdlId[hole], lbl_1_bss_84[side].targetMotId[hole][0]);
-                    Hu3DModelAttrReset(lbl_1_bss_84[side].targetMdlId[hole], Hu3DModelMotionAttrGet(lbl_1_bss_84[side].targetMdlId[hole]) | HU3D_MOTATTR);
-                    Hu3DModelAttrSet(lbl_1_bss_84[side].targetMdlId[hole], HU3D_MOTATTR_LOOP);
-                    lbl_1_bss_84[side].targetHitF[hole] = FALSE;
-                    if (lbl_1_data_240 < 0) {
-                        Hu3DModelPosGet(lbl_1_bss_84[side].targetMdlId[hole], &pos);
-                        pan = 600.0f - -600.0f;
-                        pan = (pos.x - -600.0f) / pan;
-                        pan = 32.0f + (64.0f * pan);
-                        lbl_1_data_240 = HuAudFXPlay(1936);
+                    Hu3DMotionTimeSet(lbl_1_bss_84[side].targetMdlId[hole], Hu3DMotionMaxTimeGet(lbl_1_bss_84[side].targetMdlId[hole]) - 2.0f);
+                    Hu3DModelAttrSet(lbl_1_bss_84[side].targetMdlId[hole], HU3D_MOTATTR_REV);
+                }
+                break;
+            case M641_STATE_END:
+                Hu3DModelAttrSet(lbl_1_bss_84[side].targetMdlId[hole], HU3D_ATTR_DISPOFF);
+                Hu3DModelAttrReset(lbl_1_bss_84[side].targetMdlId[hole], HU3D_MOTATTR_LOOP | HU3D_MOTATTR_PAUSE);
+                Hu3DModelAttrSet(lbl_1_bss_84[side].targetMdlId[hole], HU3D_MOTATTR_LOOP);
+                lbl_1_bss_84[side].targetState[hole] = M641_STATE_NONE;
+                break;
+            case M641_STATE_SHOW:
+                Hu3DModelAttrReset(lbl_1_bss_84[side].targetMdlId[hole], HU3D_ATTR_DISPOFF);
+                Hu3DModelPosGet(lbl_1_bss_84[side].targetMdlId[hole], &pos);
+                pos.y = lbl_1_bss_558 - (50.0f * dir);
+                Hu3DModelPosSetV(lbl_1_bss_84[side].targetMdlId[hole], &pos);
+                lbl_1_bss_84[side].targetState[hole] = M641_STATE_WAIT;
+                Hu3DMotionSet(lbl_1_bss_84[side].targetMdlId[hole], lbl_1_bss_84[side].targetMotId[hole][1]);
+                Hu3DModelAttrReset(lbl_1_bss_84[side].targetMdlId[hole], Hu3DModelMotionAttrGet(lbl_1_bss_84[side].targetMdlId[hole]) | HU3D_MOTATTR);
+                Hu3DModelAttrSet(lbl_1_bss_84[side].targetMdlId[hole], HU3D_MOTATTR_LOOP);
+                break;
+        }
+    }
+    else if (kind == M641_KIND_TRAP) {
+        switch (lbl_1_bss_84[side].trapState[hole]) {
+            case M641_STATE_START:
+                Hu3DModelAttrReset(lbl_1_bss_84[side].trapMdlId[hole], HU3D_ATTR_DISPOFF);
+                Hu3DModelAttrSet(lbl_1_bss_84[side].trapMdlId[hole], HU3D_MOTATTR_PAUSE);
+                Hu3DMotionTimeSet(lbl_1_bss_84[side].trapMdlId[hole], 0.0f);
+                Hu3DModelRotGet(lbl_1_bss_84[side].trapMdlId[hole], &pos);
+                Hu3DModelRotSet(lbl_1_bss_84[side].trapMdlId[hole], pos.x, 0.0f, pos.z);
+                Hu3DModelPosGet(lbl_1_bss_84[side].trapMdlId[hole], &pos);
+                pos.y = lbl_1_bss_558 - (350.0f * dir);
+                Hu3DModelPosSetV(lbl_1_bss_84[side].trapMdlId[hole], &pos);
+                lbl_1_bss_84[side].trapState[hole] = M641_STATE_APPEAR;
+                for (i = 0; i < 4; i++) {
+                    lbl_1_bss_84[side].trapHitF[hole][i] = FALSE;
+                }
+                if (lbl_1_data_244 < 0) {
+                    Hu3DModelPosGet(lbl_1_bss_84[side].trapMdlId[hole], &pos);
+                    pan = 600.0f - -600.0f;
+                    pan = (pos.x - -600.0f) / pan;
+                    pan = 32.0f + (64.0f * pan);
+                    lbl_1_data_244 = HuAudFXPlay(1937);
+                }
+                break;
+            case M641_STATE_APPEAR:
+                Hu3DModelPosGet(lbl_1_bss_84[side].trapMdlId[hole], &pos);
+                pos.y += 9.583333f * dir;
+                Hu3DModelPosSetV(lbl_1_bss_84[side].trapMdlId[hole], &pos);
+                stop.y = lbl_1_bss_558 - (230.0f * dir);
+                if (dir < 0.0f) {
+                    if (pos.y <= stop.y) {
+                        stop.x = pos.x;
+                        stop.z = pos.z;
+                        Hu3DModelPosSetV(lbl_1_bss_84[side].trapMdlId[hole], &stop);
+                        lbl_1_bss_84[side].trapState[hole] = M641_STATE_WAIT;
                     }
-                    break;
-                case M641_STATE_APPEAR:
-                    Hu3DModelPosGet(lbl_1_bss_84[side].targetMdlId[hole], &pos);
-                    pos.y += 5.0f * dir;
-                    Hu3DModelPosSetV(lbl_1_bss_84[side].targetMdlId[hole], &pos);
-                    stop.y = lbl_1_bss_558 - (50.0f * dir);
-                    if (dir < 0.0f) {
-                        if (pos.y <= stop.y) {
-                            stop.x = pos.x;
-                            stop.z = pos.z;
-                            Hu3DModelPosSetV(lbl_1_bss_84[side].targetMdlId[hole], &stop);
-                            lbl_1_bss_84[side].targetState[hole] = M641_STATE_WAIT;
-                        }
+                }
+                else {
+                    if (pos.y >= stop.y) {
+                        stop.x = pos.x;
+                        stop.z = pos.z;
+                        Hu3DModelPosSetV(lbl_1_bss_84[side].trapMdlId[hole], &stop);
+                        lbl_1_bss_84[side].trapState[hole] = M641_STATE_WAIT;
                     }
-                    else {
-                        if (pos.y >= stop.y) {
-                            stop.x = pos.x;
-                            stop.z = pos.z;
-                            Hu3DModelPosSetV(lbl_1_bss_84[side].targetMdlId[hole], &stop);
-                            lbl_1_bss_84[side].targetState[hole] = M641_STATE_WAIT;
-                        }
-                    }
-                    break;
-                case M641_STATE_WAIT:
-                    lbl_1_bss_84[side].targetTime[hole]--;
-                    if (lbl_1_bss_84[side].targetTime[hole] <= 0) {
-                        lbl_1_bss_84[side].targetState[hole] = M641_STATE_LEAVE;
-                    }
-                    if (Hu3DMotionShiftIDGet(lbl_1_bss_84[side].targetMdlId[hole]) < 0) {
-                        maxTime = Hu3DMotionMaxTimeGet(lbl_1_bss_84[side].targetMdlId[hole]);
-                        if (Hu3DMotionTimeGet(lbl_1_bss_84[side].targetMdlId[hole]) + Hu3DData[lbl_1_bss_84[side].targetMdlId[hole]].motWork.speed >= maxTime) {
-                            Hu3DMotionSet(lbl_1_bss_84[side].targetMdlId[hole], lbl_1_bss_84[side].targetMotId[hole][1]);
-                        }
-                    }
-                    break;
-                case M641_STATE_LEAVE:
-                    Hu3DModelPosGet(lbl_1_bss_84[side].targetMdlId[hole], &pos);
-                    pos.y -= 5.0f * dir;
-                    Hu3DModelPosSetV(lbl_1_bss_84[side].targetMdlId[hole], &pos);
-                    stop.y = lbl_1_bss_558 - (100.0f * dir);
-                    if (dir < 0.0f) {
-                        if (pos.y >= stop.y) {
-                            stop.x = pos.x;
-                            stop.z = pos.z;
-                            Hu3DModelPosSetV(lbl_1_bss_84[side].targetMdlId[hole], &stop);
-                            lbl_1_bss_84[side].targetState[hole] = M641_STATE_END;
-                        }
-                    }
-                    else {
-                        if (pos.y <= stop.y) {
-                            stop.x = pos.x;
-                            stop.z = pos.z;
-                            Hu3DModelPosSetV(lbl_1_bss_84[side].targetMdlId[hole], &stop);
-                            lbl_1_bss_84[side].targetState[hole] = M641_STATE_END;
-                        }
-                    }
-                    if (lbl_1_bss_84[side].targetMotId[hole][0] == Hu3DMotionIDGet(lbl_1_bss_84[side].targetMdlId[hole]) && Hu3DMotionTimeGet(lbl_1_bss_84[side].targetMdlId[hole]) <= 9.0f) {
-                        Hu3DModelAttrSet(lbl_1_bss_84[side].targetMdlId[hole], HU3D_MOTATTR_PAUSE);
-                    }
-                    else if (lbl_1_bss_84[side].targetMotId[hole][0] == Hu3DMotionIDGet(lbl_1_bss_84[side].targetMdlId[hole]) && (Hu3DModelMotionAttrGet(lbl_1_bss_84[side].targetMdlId[hole]) & HU3D_MOTATTR_REV) == 0) {
-                        Hu3DModelAttrReset(lbl_1_bss_84[side].targetMdlId[hole], HU3D_MOTATTR_PAUSE);
-                        Hu3DModelAttrSet(lbl_1_bss_84[side].targetMdlId[hole], HU3D_MOTATTR_REV);
-                    }
-                    else if (lbl_1_bss_84[side].targetMotId[hole][1] == Hu3DMotionIDGet(lbl_1_bss_84[side].targetMdlId[hole])) {
-                        Hu3DModelAttrReset(lbl_1_bss_84[side].targetMdlId[hole], HU3D_MOTATTR_PAUSE);
-                        Hu3DMotionSet(lbl_1_bss_84[side].targetMdlId[hole], lbl_1_bss_84[side].targetMotId[hole][0]);
-                        Hu3DMotionTimeSet(lbl_1_bss_84[side].targetMdlId[hole], Hu3DMotionMaxTimeGet(lbl_1_bss_84[side].targetMdlId[hole]) - 2.0f);
-                        Hu3DModelAttrSet(lbl_1_bss_84[side].targetMdlId[hole], HU3D_MOTATTR_REV);
-                    }
-                    break;
-                case M641_STATE_END:
-                    Hu3DModelAttrSet(lbl_1_bss_84[side].targetMdlId[hole], HU3D_ATTR_DISPOFF);
-                    Hu3DModelAttrReset(lbl_1_bss_84[side].targetMdlId[hole], HU3D_MOTATTR_LOOP | HU3D_MOTATTR_PAUSE);
-                    Hu3DModelAttrSet(lbl_1_bss_84[side].targetMdlId[hole], HU3D_MOTATTR_LOOP);
-                    lbl_1_bss_84[side].targetState[hole] = M641_STATE_NONE;
-                    break;
-                case M641_STATE_SHOW:
-                    Hu3DModelAttrReset(lbl_1_bss_84[side].targetMdlId[hole], HU3D_ATTR_DISPOFF);
-                    Hu3DModelPosGet(lbl_1_bss_84[side].targetMdlId[hole], &pos);
-                    pos.y = lbl_1_bss_558 - (50.0f * dir);
-                    Hu3DModelPosSetV(lbl_1_bss_84[side].targetMdlId[hole], &pos);
-                    lbl_1_bss_84[side].targetState[hole] = M641_STATE_WAIT;
-                    Hu3DMotionSet(lbl_1_bss_84[side].targetMdlId[hole], lbl_1_bss_84[side].targetMotId[hole][1]);
-                    Hu3DModelAttrReset(lbl_1_bss_84[side].targetMdlId[hole], Hu3DModelMotionAttrGet(lbl_1_bss_84[side].targetMdlId[hole]) | HU3D_MOTATTR);
-                    Hu3DModelAttrSet(lbl_1_bss_84[side].targetMdlId[hole], HU3D_MOTATTR_LOOP);
-                    break;
-            }
-            break;
-        case M641_KIND_TRAP:
-            switch (lbl_1_bss_84[side].trapState[hole]) {
-                case M641_STATE_NONE:
-                    break;
-                case M641_STATE_START:
-                    Hu3DModelAttrReset(lbl_1_bss_84[side].trapMdlId[hole], HU3D_ATTR_DISPOFF);
+                }
+                break;
+            case M641_STATE_WAIT:
+                if (lbl_1_bss_84[side].trapSeNo[hole] < 0) {
+                    Hu3DModelPosGet(lbl_1_bss_84[side].trapMdlId[hole], &pos);
+                    pan = 600.0f - -600.0f;
+                    pan = (pos.x - -600.0f) / pan;
+                    pan = 32.0f + (64.0f * pan);
+                    lbl_1_bss_84[side].trapSeNo[hole] = HuAudFXPlay(1938);
+                    HuAudFXPanning(lbl_1_bss_84[side].trapSeNo[hole], pan);
+                }
+                Hu3DModelAttrReset(lbl_1_bss_84[side].trapMdlId[hole], HU3D_MOTATTR_PAUSE);
+                lbl_1_bss_84[side].trapTime[hole]--;
+                if (lbl_1_bss_84[side].trapTime[hole] <= 0) {
+                    lbl_1_bss_84[side].trapState[hole] = M641_STATE_LEAVE;
                     Hu3DModelAttrSet(lbl_1_bss_84[side].trapMdlId[hole], HU3D_MOTATTR_PAUSE);
-                    Hu3DMotionTimeSet(lbl_1_bss_84[side].trapMdlId[hole], 0.0f);
-                    Hu3DModelRotGet(lbl_1_bss_84[side].trapMdlId[hole], &pos);
-                    Hu3DModelRotSet(lbl_1_bss_84[side].trapMdlId[hole], pos.x, 0.0f, pos.z);
-                    Hu3DModelPosGet(lbl_1_bss_84[side].trapMdlId[hole], &pos);
-                    pos.y = lbl_1_bss_558 - (350.0f * dir);
-                    Hu3DModelPosSetV(lbl_1_bss_84[side].trapMdlId[hole], &pos);
-                    lbl_1_bss_84[side].trapState[hole] = M641_STATE_APPEAR;
-                    for (i = 0; i < 4; i++) {
-                        lbl_1_bss_84[side].trapHitF[hole][i] = FALSE;
+                }
+                break;
+            case M641_STATE_LEAVE:
+                Hu3DModelPosGet(lbl_1_bss_84[side].trapMdlId[hole], &pos);
+                pos.y -= 9.583333f * dir;
+                Hu3DModelPosSetV(lbl_1_bss_84[side].trapMdlId[hole], &pos);
+                stop.y = lbl_1_bss_558 - (350.0f * dir);
+                if (dir < 0.0f) {
+                    if (pos.y >= stop.y) {
+                        stop.x = pos.x;
+                        stop.z = pos.z;
+                        Hu3DModelPosSetV(lbl_1_bss_84[side].trapMdlId[hole], &stop);
+                        lbl_1_bss_84[side].trapState[hole] = M641_STATE_END;
                     }
-                    if (lbl_1_data_244 < 0) {
-                        Hu3DModelPosGet(lbl_1_bss_84[side].trapMdlId[hole], &pos);
-                        pan = 600.0f - -600.0f;
-                        pan = (pos.x - -600.0f) / pan;
-                        pan = 32.0f + (64.0f * pan);
-                        lbl_1_data_244 = HuAudFXPlay(1937);
+                }
+                else {
+                    if (pos.y <= stop.y) {
+                        stop.x = pos.x;
+                        stop.z = pos.z;
+                        Hu3DModelPosSetV(lbl_1_bss_84[side].trapMdlId[hole], &stop);
+                        lbl_1_bss_84[side].trapState[hole] = M641_STATE_END;
                     }
-                    break;
-                case M641_STATE_APPEAR:
-                    Hu3DModelPosGet(lbl_1_bss_84[side].trapMdlId[hole], &pos);
-                    pos.y += 9.583333f * dir;
-                    Hu3DModelPosSetV(lbl_1_bss_84[side].trapMdlId[hole], &pos);
-                    stop.y = lbl_1_bss_558 - (230.0f * dir);
-                    if (dir < 0.0f) {
-                        if (pos.y <= stop.y) {
-                            stop.x = pos.x;
-                            stop.z = pos.z;
-                            Hu3DModelPosSetV(lbl_1_bss_84[side].trapMdlId[hole], &stop);
-                            lbl_1_bss_84[side].trapState[hole] = M641_STATE_WAIT;
-                        }
+                }
+                lbl_1_bss_84[side].trapSeNo[hole] = -1;
+                break;
+            case M641_STATE_END:
+                Hu3DModelAttrSet(lbl_1_bss_84[side].trapMdlId[hole], HU3D_ATTR_DISPOFF);
+                lbl_1_bss_84[side].trapState[hole] = M641_STATE_NONE;
+                break;
+            case M641_STATE_SHOW:
+                Hu3DModelAttrReset(lbl_1_bss_84[side].trapMdlId[hole], HU3D_ATTR_DISPOFF);
+                Hu3DModelPosGet(lbl_1_bss_84[side].trapMdlId[hole], &pos);
+                pos.y = lbl_1_bss_558 - (230.0f * dir);
+                Hu3DModelPosSetV(lbl_1_bss_84[side].trapMdlId[hole], &pos);
+                lbl_1_bss_84[side].trapState[hole] = M641_STATE_WAIT;
+                break;
+        }
+    }
+    else if (kind == M641_KIND_BONUS) {
+        switch (lbl_1_bss_84[side].bonusState) {
+            case M641_STATE_START:
+                Hu3DModelAttrReset(lbl_1_bss_84[side].bonusMdlId, HU3D_ATTR_DISPOFF);
+                Hu3DModelAttrReset(lbl_1_bss_84[side].bonusEffMdlId, HU3D_ATTR_DISPOFF);
+                pos = lbl_1_data_180[0][lbl_1_bss_84[side].bonusHole];
+                pos.y = lbl_1_bss_558 - (100.0f * dir);
+                Hu3DModelPosSetV(lbl_1_bss_84[side].bonusMdlId, &pos);
+                Hu3DModelPosSetV(lbl_1_bss_84[side].bonusEffMdlId, &pos);
+                lbl_1_bss_84[side].bonusState = M641_STATE_APPEAR;
+                Hu3DMotionSet(lbl_1_bss_84[side].bonusMdlId, lbl_1_bss_84[side].bonusMotId[0]);
+                Hu3DModelAttrReset(lbl_1_bss_84[side].bonusMdlId, Hu3DModelMotionAttrGet(lbl_1_bss_84[side].bonusMdlId) | HU3D_MOTATTR);
+                Hu3DModelAttrSet(lbl_1_bss_84[side].bonusMdlId, HU3D_MOTATTR_LOOP);
+                lbl_1_bss_84[side].bonusHitF = FALSE;
+                if (lbl_1_data_248 < 0) {
+                    Hu3DModelPosGet(lbl_1_bss_84[side].bonusMdlId, &pos);
+                    pan = 600.0f - -600.0f;
+                    pan = (pos.x - -600.0f) / pan;
+                    pan = 32.0f + (64.0f * pan);
+                    lbl_1_data_248 = HuAudFXPlay(1939);
+                }
+                break;
+            case M641_STATE_APPEAR:
+                Hu3DModelPosGet(lbl_1_bss_84[side].bonusMdlId, &pos);
+                pos.y += 5.0f * dir;
+                Hu3DModelPosSetV(lbl_1_bss_84[side].bonusMdlId, &pos);
+                Hu3DModelPosSetV(lbl_1_bss_84[side].bonusEffMdlId, &pos);
+                stop.y = lbl_1_bss_558 - (50.0f * dir);
+                if (dir < 0.0f) {
+                    if (pos.y <= stop.y) {
+                        stop.x = pos.x;
+                        stop.z = pos.z;
+                        Hu3DModelPosSetV(lbl_1_bss_84[side].bonusMdlId, &stop);
+                        Hu3DModelPosSetV(lbl_1_bss_84[side].bonusEffMdlId, &stop);
+                        lbl_1_bss_84[side].bonusState = M641_STATE_WAIT;
                     }
-                    else {
-                        if (pos.y >= stop.y) {
-                            stop.x = pos.x;
-                            stop.z = pos.z;
-                            Hu3DModelPosSetV(lbl_1_bss_84[side].trapMdlId[hole], &stop);
-                            lbl_1_bss_84[side].trapState[hole] = M641_STATE_WAIT;
-                        }
+                }
+                else {
+                    if (pos.y >= stop.y) {
+                        stop.x = pos.x;
+                        stop.z = pos.z;
+                        Hu3DModelPosSetV(lbl_1_bss_84[side].bonusMdlId, &stop);
+                        Hu3DModelPosSetV(lbl_1_bss_84[side].bonusEffMdlId, &stop);
+                        lbl_1_bss_84[side].bonusState = M641_STATE_WAIT;
                     }
-                    break;
-                case M641_STATE_WAIT:
-                    if (lbl_1_bss_84[side].trapSeNo[hole] < 0) {
-                        Hu3DModelPosGet(lbl_1_bss_84[side].trapMdlId[hole], &pos);
-                        pan = 600.0f - -600.0f;
-                        pan = (pos.x - -600.0f) / pan;
-                        pan = 32.0f + (64.0f * pan);
-                        lbl_1_bss_84[side].trapSeNo[hole] = HuAudFXPlay(1938);
-                        HuAudFXPanning(lbl_1_bss_84[side].trapSeNo[hole], pan);
+                }
+                break;
+            case M641_STATE_WAIT:
+                lbl_1_bss_84[side].bonusTime--;
+                if (lbl_1_bss_84[side].bonusTime <= 0) {
+                    lbl_1_bss_84[side].bonusState = M641_STATE_LEAVE;
+                }
+                if (Hu3DMotionShiftIDGet(lbl_1_bss_84[side].bonusMdlId) < 0) {
+                    maxTime = Hu3DMotionMaxTimeGet(lbl_1_bss_84[side].bonusMdlId);
+                    if (Hu3DMotionTimeGet(lbl_1_bss_84[side].bonusMdlId) + Hu3DData[lbl_1_bss_84[side].bonusMdlId].motWork.speed >= maxTime) {
+                        Hu3DMotionSet(lbl_1_bss_84[side].bonusMdlId, lbl_1_bss_84[side].bonusMotId[1]);
                     }
-                    Hu3DModelAttrReset(lbl_1_bss_84[side].trapMdlId[hole], HU3D_MOTATTR_PAUSE);
-                    lbl_1_bss_84[side].trapTime[hole]--;
-                    if (lbl_1_bss_84[side].trapTime[hole] <= 0) {
-                        lbl_1_bss_84[side].trapState[hole] = M641_STATE_LEAVE;
-                        Hu3DModelAttrSet(lbl_1_bss_84[side].trapMdlId[hole], HU3D_MOTATTR_PAUSE);
+                }
+                break;
+            case M641_STATE_LEAVE:
+                Hu3DModelPosGet(lbl_1_bss_84[side].bonusMdlId, &pos);
+                pos.y -= 5.0f * dir;
+                Hu3DModelPosSetV(lbl_1_bss_84[side].bonusMdlId, &pos);
+                Hu3DModelPosSetV(lbl_1_bss_84[side].bonusEffMdlId, &pos);
+                stop.y = lbl_1_bss_558 - (100.0f * dir);
+                if (dir < 0.0f) {
+                    if (pos.y >= stop.y) {
+                        stop.x = pos.x;
+                        stop.z = pos.z;
+                        Hu3DModelPosSetV(lbl_1_bss_84[side].bonusMdlId, &stop);
+                        Hu3DModelPosSetV(lbl_1_bss_84[side].bonusEffMdlId, &stop);
+                        lbl_1_bss_84[side].bonusState = M641_STATE_END;
                     }
-                    break;
-                case M641_STATE_LEAVE:
-                    Hu3DModelPosGet(lbl_1_bss_84[side].trapMdlId[hole], &pos);
-                    pos.y -= 9.583333f * dir;
-                    Hu3DModelPosSetV(lbl_1_bss_84[side].trapMdlId[hole], &pos);
-                    stop.y = lbl_1_bss_558 - (350.0f * dir);
-                    if (dir < 0.0f) {
-                        if (pos.y >= stop.y) {
-                            stop.x = pos.x;
-                            stop.z = pos.z;
-                            Hu3DModelPosSetV(lbl_1_bss_84[side].trapMdlId[hole], &stop);
-                            lbl_1_bss_84[side].trapState[hole] = M641_STATE_END;
-                        }
+                }
+                else {
+                    if (pos.y <= stop.y) {
+                        stop.x = pos.x;
+                        stop.z = pos.z;
+                        Hu3DModelPosSetV(lbl_1_bss_84[side].bonusMdlId, &stop);
+                        Hu3DModelPosSetV(lbl_1_bss_84[side].bonusEffMdlId, &stop);
+                        lbl_1_bss_84[side].bonusState = M641_STATE_END;
                     }
-                    else {
-                        if (pos.y <= stop.y) {
-                            stop.x = pos.x;
-                            stop.z = pos.z;
-                            Hu3DModelPosSetV(lbl_1_bss_84[side].trapMdlId[hole], &stop);
-                            lbl_1_bss_84[side].trapState[hole] = M641_STATE_END;
-                        }
-                    }
-                    lbl_1_bss_84[side].trapSeNo[hole] = -1;
-                    break;
-                case M641_STATE_END:
-                    Hu3DModelAttrSet(lbl_1_bss_84[side].trapMdlId[hole], HU3D_ATTR_DISPOFF);
-                    lbl_1_bss_84[side].trapState[hole] = M641_STATE_NONE;
-                    break;
-                case M641_STATE_SHOW:
-                    Hu3DModelAttrReset(lbl_1_bss_84[side].trapMdlId[hole], HU3D_ATTR_DISPOFF);
-                    Hu3DModelPosGet(lbl_1_bss_84[side].trapMdlId[hole], &pos);
-                    pos.y = lbl_1_bss_558 - (230.0f * dir);
-                    Hu3DModelPosSetV(lbl_1_bss_84[side].trapMdlId[hole], &pos);
-                    lbl_1_bss_84[side].trapState[hole] = M641_STATE_WAIT;
-                    break;
-            }
-            break;
-        case M641_KIND_BONUS:
-            switch (lbl_1_bss_84[side].bonusState) {
-                case M641_STATE_NONE:
-                    break;
-                case M641_STATE_START:
-                    Hu3DModelAttrReset(lbl_1_bss_84[side].bonusMdlId, HU3D_ATTR_DISPOFF);
-                    Hu3DModelAttrReset(lbl_1_bss_84[side].bonusEffMdlId, HU3D_ATTR_DISPOFF);
-                    pos = lbl_1_data_180[0][lbl_1_bss_84[side].bonusHole];
-                    pos.y = lbl_1_bss_558 - (100.0f * dir);
-                    Hu3DModelPosSetV(lbl_1_bss_84[side].bonusMdlId, &pos);
-                    Hu3DModelPosSetV(lbl_1_bss_84[side].bonusEffMdlId, &pos);
-                    lbl_1_bss_84[side].bonusState = M641_STATE_APPEAR;
+                }
+                if (lbl_1_bss_84[side].bonusMotId[0] == Hu3DMotionIDGet(lbl_1_bss_84[side].bonusMdlId) && Hu3DMotionTimeGet(lbl_1_bss_84[side].bonusMdlId) <= 9.0f) {
+                    Hu3DModelAttrSet(lbl_1_bss_84[side].bonusMdlId, HU3D_MOTATTR_PAUSE);
+                }
+                else if (lbl_1_bss_84[side].bonusMotId[0] == Hu3DMotionIDGet(lbl_1_bss_84[side].bonusMdlId) && (Hu3DModelMotionAttrGet(lbl_1_bss_84[side].bonusMdlId) & HU3D_MOTATTR_REV) == 0) {
+                    Hu3DModelAttrReset(lbl_1_bss_84[side].bonusMdlId, HU3D_MOTATTR_PAUSE);
+                    Hu3DModelAttrSet(lbl_1_bss_84[side].bonusMdlId, HU3D_MOTATTR_REV);
+                }
+                else if (lbl_1_bss_84[side].bonusMotId[1] == Hu3DMotionIDGet(lbl_1_bss_84[side].bonusMdlId)) {
+                    Hu3DModelAttrReset(lbl_1_bss_84[side].bonusMdlId, HU3D_MOTATTR_PAUSE);
                     Hu3DMotionSet(lbl_1_bss_84[side].bonusMdlId, lbl_1_bss_84[side].bonusMotId[0]);
-                    Hu3DModelAttrReset(lbl_1_bss_84[side].bonusMdlId, Hu3DModelMotionAttrGet(lbl_1_bss_84[side].bonusMdlId) | HU3D_MOTATTR);
-                    Hu3DModelAttrSet(lbl_1_bss_84[side].bonusMdlId, HU3D_MOTATTR_LOOP);
-                    lbl_1_bss_84[side].bonusHitF = FALSE;
-                    if (lbl_1_data_248 < 0) {
-                        Hu3DModelPosGet(lbl_1_bss_84[side].bonusMdlId, &pos);
-                        pan = 600.0f - -600.0f;
-                        pan = (pos.x - -600.0f) / pan;
-                        pan = 32.0f + (64.0f * pan);
-                        lbl_1_data_248 = HuAudFXPlay(1939);
-                    }
-                    break;
-                case M641_STATE_APPEAR:
-                    Hu3DModelPosGet(lbl_1_bss_84[side].bonusMdlId, &pos);
-                    pos.y += 5.0f * dir;
-                    Hu3DModelPosSetV(lbl_1_bss_84[side].bonusMdlId, &pos);
-                    Hu3DModelPosSetV(lbl_1_bss_84[side].bonusEffMdlId, &pos);
-                    stop.y = lbl_1_bss_558 - (50.0f * dir);
-                    if (dir < 0.0f) {
-                        if (pos.y <= stop.y) {
-                            stop.x = pos.x;
-                            stop.z = pos.z;
-                            Hu3DModelPosSetV(lbl_1_bss_84[side].bonusMdlId, &stop);
-                            Hu3DModelPosSetV(lbl_1_bss_84[side].bonusEffMdlId, &stop);
-                            lbl_1_bss_84[side].bonusState = M641_STATE_WAIT;
-                        }
-                    }
-                    else {
-                        if (pos.y >= stop.y) {
-                            stop.x = pos.x;
-                            stop.z = pos.z;
-                            Hu3DModelPosSetV(lbl_1_bss_84[side].bonusMdlId, &stop);
-                            Hu3DModelPosSetV(lbl_1_bss_84[side].bonusEffMdlId, &stop);
-                            lbl_1_bss_84[side].bonusState = M641_STATE_WAIT;
-                        }
-                    }
-                    break;
-                case M641_STATE_WAIT:
-                    lbl_1_bss_84[side].bonusTime--;
-                    if (lbl_1_bss_84[side].bonusTime <= 0) {
-                        lbl_1_bss_84[side].bonusState = M641_STATE_LEAVE;
-                    }
-                    if (Hu3DMotionShiftIDGet(lbl_1_bss_84[side].bonusMdlId) < 0) {
-                        maxTime = Hu3DMotionMaxTimeGet(lbl_1_bss_84[side].bonusMdlId);
-                        if (Hu3DMotionTimeGet(lbl_1_bss_84[side].bonusMdlId) + Hu3DData[lbl_1_bss_84[side].bonusMdlId].motWork.speed >= maxTime) {
-                            Hu3DMotionSet(lbl_1_bss_84[side].bonusMdlId, lbl_1_bss_84[side].bonusMotId[1]);
-                        }
-                    }
-                    break;
-                case M641_STATE_LEAVE:
-                    Hu3DModelPosGet(lbl_1_bss_84[side].bonusMdlId, &pos);
-                    pos.y -= 5.0f * dir;
-                    Hu3DModelPosSetV(lbl_1_bss_84[side].bonusMdlId, &pos);
-                    Hu3DModelPosSetV(lbl_1_bss_84[side].bonusEffMdlId, &pos);
-                    stop.y = lbl_1_bss_558 - (100.0f * dir);
-                    if (dir < 0.0f) {
-                        if (pos.y >= stop.y) {
-                            stop.x = pos.x;
-                            stop.z = pos.z;
-                            Hu3DModelPosSetV(lbl_1_bss_84[side].bonusMdlId, &stop);
-                            Hu3DModelPosSetV(lbl_1_bss_84[side].bonusEffMdlId, &stop);
-                            lbl_1_bss_84[side].bonusState = M641_STATE_END;
-                        }
-                    }
-                    else {
-                        if (pos.y <= stop.y) {
-                            stop.x = pos.x;
-                            stop.z = pos.z;
-                            Hu3DModelPosSetV(lbl_1_bss_84[side].bonusMdlId, &stop);
-                            Hu3DModelPosSetV(lbl_1_bss_84[side].bonusEffMdlId, &stop);
-                            lbl_1_bss_84[side].bonusState = M641_STATE_END;
-                        }
-                    }
-                    if (lbl_1_bss_84[side].bonusMotId[0] == Hu3DMotionIDGet(lbl_1_bss_84[side].bonusMdlId) && Hu3DMotionTimeGet(lbl_1_bss_84[side].bonusMdlId) <= 9.0f) {
-                        Hu3DModelAttrSet(lbl_1_bss_84[side].bonusMdlId, HU3D_MOTATTR_PAUSE);
-                    }
-                    else if (lbl_1_bss_84[side].bonusMotId[0] == Hu3DMotionIDGet(lbl_1_bss_84[side].bonusMdlId) && (Hu3DModelMotionAttrGet(lbl_1_bss_84[side].bonusMdlId) & HU3D_MOTATTR_REV) == 0) {
-                        Hu3DModelAttrReset(lbl_1_bss_84[side].bonusMdlId, HU3D_MOTATTR_PAUSE);
-                        Hu3DModelAttrSet(lbl_1_bss_84[side].bonusMdlId, HU3D_MOTATTR_REV);
-                    }
-                    else if (lbl_1_bss_84[side].bonusMotId[1] == Hu3DMotionIDGet(lbl_1_bss_84[side].bonusMdlId)) {
-                        Hu3DModelAttrReset(lbl_1_bss_84[side].bonusMdlId, HU3D_MOTATTR_PAUSE);
-                        Hu3DMotionSet(lbl_1_bss_84[side].bonusMdlId, lbl_1_bss_84[side].bonusMotId[0]);
-                        Hu3DMotionTimeSet(lbl_1_bss_84[side].bonusMdlId, Hu3DMotionMaxTimeGet(lbl_1_bss_84[side].bonusMdlId) - 2.0f);
-                        Hu3DModelAttrSet(lbl_1_bss_84[side].bonusMdlId, HU3D_MOTATTR_REV);
-                    }
-                    break;
-                case M641_STATE_END:
-                    Hu3DModelAttrSet(lbl_1_bss_84[side].bonusMdlId, HU3D_ATTR_DISPOFF);
-                    Hu3DModelAttrSet(lbl_1_bss_84[side].bonusEffMdlId, HU3D_ATTR_DISPOFF);
-                    Hu3DModelAttrReset(lbl_1_bss_84[side].bonusMdlId, HU3D_MOTATTR_LOOP | HU3D_MOTATTR_PAUSE);
-                    Hu3DModelAttrSet(lbl_1_bss_84[side].bonusMdlId, HU3D_MOTATTR_LOOP);
-                    lbl_1_bss_84[side].bonusState = M641_STATE_NONE;
-                    break;
-                case M641_STATE_SHOW:
-                    lbl_1_bss_84[side].bonusState = M641_STATE_END;
-                    break;
-            }
-            break;
+                    Hu3DMotionTimeSet(lbl_1_bss_84[side].bonusMdlId, Hu3DMotionMaxTimeGet(lbl_1_bss_84[side].bonusMdlId) - 2.0f);
+                    Hu3DModelAttrSet(lbl_1_bss_84[side].bonusMdlId, HU3D_MOTATTR_REV);
+                }
+                break;
+            case M641_STATE_END:
+                Hu3DModelAttrSet(lbl_1_bss_84[side].bonusMdlId, HU3D_ATTR_DISPOFF);
+                Hu3DModelAttrSet(lbl_1_bss_84[side].bonusEffMdlId, HU3D_ATTR_DISPOFF);
+                Hu3DModelAttrReset(lbl_1_bss_84[side].bonusMdlId, HU3D_MOTATTR_LOOP | HU3D_MOTATTR_PAUSE);
+                Hu3DModelAttrSet(lbl_1_bss_84[side].bonusMdlId, HU3D_MOTATTR_LOOP);
+                lbl_1_bss_84[side].bonusState = M641_STATE_NONE;
+                break;
+            case M641_STATE_SHOW:
+                lbl_1_bss_84[side].bonusState = M641_STATE_END;
+                break;
+        }
     }
 }
 
@@ -959,7 +951,7 @@ void fn_1_682C(s16 frameNo)
     s16 j;
     s16 hole;
     s16 num;
-    s32 time;
+    s16 time;
     HuVecF pos;
     s16 useF[M641_HOLE_MAX];
 
@@ -1037,13 +1029,13 @@ void fn_1_682C(s16 frameNo)
             for (j = 0; j < lbl_1_bss_84[i].waitNum; j++) {
                 type = lbl_1_bss_84[i].waitType[j];
                 if (type == 5) {
-                    hole = 0;
                     for (k = 0, num = 0; k < M641_HOLE_MAX; k++) {
                         useF[k] = fn_1_9C24(i, k);
                         if (useF[k] == 0) {
                             num++;
                         }
                     }
+                    hole = 0;
                     if (num > 0) {
                         num = frandmod(num) + 1;
                         for (k = 0; k < M641_HOLE_MAX; k++) {
@@ -1091,13 +1083,13 @@ void fn_1_682C(s16 frameNo)
             for (j = 0; j < lbl_1_bss_84[i].waitNum; j++) {
                 type = lbl_1_bss_84[i].waitType[j];
                 if (type == 0 || type == 1 || type == 2) {
-                    hole = 0;
                     for (k = 0, num = 0; k < M641_HOLE_MAX; k++) {
                         useF[k] = fn_1_9C24(i, k);
                         if (useF[k] == 0) {
                             num++;
                         }
                     }
+                    hole = 0;
                     if (num > 0) {
                         num = frandmod(num) + 1;
                         for (k = 0; k < M641_HOLE_MAX; k++) {
@@ -1145,13 +1137,13 @@ void fn_1_682C(s16 frameNo)
             for (j = 0; j < lbl_1_bss_84[i].waitNum; j++) {
                 type = lbl_1_bss_84[i].waitType[j];
                 if (type == 3 || type == 4) {
-                    hole = 0;
                     for (k = 0, num = 0; k < M641_HOLE_MAX; k++) {
                         useF[k] = fn_1_9C24(i, k);
                         if (useF[k] == 0) {
                             num++;
                         }
                     }
+                    hole = 0;
                     if (num > 0) {
                         num = frandmod(num) + 1;
                         for (k = 0; k < M641_HOLE_MAX; k++) {
@@ -1206,12 +1198,12 @@ void fn_1_682C(s16 frameNo)
     fn_1_15FC();
 }
 
-/* Show the targets before the game; FALSE when all holes are empty */
-s32 fn_1_820C(s16 mode)
+/* Show the targets before the game; TRUE when all holes are empty */
+u8 fn_1_820C(s16 mode)
 {
     s16 i;
     s16 j;
-    s32 activeF;
+    u8 activeF;
 
     if (lbl_1_bss_7DC == 0) {
         if (mode == 0) {
@@ -1242,10 +1234,10 @@ s32 fn_1_820C(s16 mode)
             }
         }
     }
-    return activeF;
+    return !activeF;
 }
 
-/* Test a player's capsule against one side; the score is 1 for a target, 3 for the bonus */
+/* Test a player's capsule against one side; what was hit (-1: nothing), 1 point for a target and 3 for the bonus */
 s32 fn_1_8400(s16 side, s16 playerNo, HuVecF *pos, HuVecF *vel, f32 radius, f32 height, s16 *score, HuVecF *hitPos)
 {
     HuVecF mdlPos;
@@ -1269,7 +1261,7 @@ s32 fn_1_8400(s16 side, s16 playerNo, HuVecF *pos, HuVecF *vel, f32 radius, f32 
                 lbl_1_bss_84[side].targetHitF[i] = TRUE;
                 *score = 1;
                 *hitPos = lbl_1_bss_C;
-                return TRUE;
+                return M641_KIND_TARGET;
             }
         }
         if ((lbl_1_bss_84[side].trapState[i] == M641_STATE_APPEAR || lbl_1_bss_84[side].trapState[i] == M641_STATE_WAIT || lbl_1_bss_84[side].trapState[i] == M641_STATE_LEAVE) && lbl_1_bss_84[side].trapHitF[i][playerNo] == FALSE) {
@@ -1286,7 +1278,7 @@ s32 fn_1_8400(s16 side, s16 playerNo, HuVecF *pos, HuVecF *vel, f32 radius, f32 
                 lbl_1_bss_84[side].trapHitF[i][playerNo] = TRUE;
                 *score = 0;
                 *hitPos = lbl_1_bss_C;
-                return TRUE;
+                return M641_KIND_TRAP;
             }
         }
     }
@@ -1303,10 +1295,10 @@ s32 fn_1_8400(s16 side, s16 playerNo, HuVecF *pos, HuVecF *vel, f32 radius, f32 
             lbl_1_bss_84[side].bonusHitF = TRUE;
             *score = 3;
             *hitPos = lbl_1_bss_C;
-            return TRUE;
+            return M641_KIND_BONUS;
         }
     }
-    return FALSE;
+    return -1;
 }
 
 /* Send everything away */

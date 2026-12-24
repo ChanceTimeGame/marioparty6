@@ -99,7 +99,7 @@ s32 fn_1_540(HuVecF pos1, f32 radius1, f32 height1, HuVecF *vel1, HuVecF pos2, f
     center1 = pos1;
     center2 = pos2;
     center2.y += height2;
-    y = (center1.y + center2.y) * 0.5f;
+    y = (center1.y + center2.y) / 2.0f;
     center1.y = center2.y = y;
     if (pos1.y + radius1 > y) {
         center1.y = pos1.y + radius1;
@@ -120,7 +120,7 @@ s32 fn_1_540(HuVecF pos1, f32 radius1, f32 height1, HuVecF *vel1, HuVecF pos2, f
     center1 = pos1;
     center2 = pos2;
     center1.y += height1;
-    y = (center1.y + center2.y) * 0.5f;
+    y = (center1.y + center2.y) / 2.0f;
     center1.y = center2.y = y;
     if (pos1.y + radius1 > y) {
         center1.y = pos1.y + radius1;
@@ -150,7 +150,7 @@ s32 fn_1_8C8(HuVecF pos1, f32 radius1, f32 height1, HuVecF pos2, f32 radius2, f3
     center1 = pos1;
     center2 = pos2;
     center2.y += height2;
-    y = (center1.y + center2.y) * 0.5f;
+    y = (center1.y + center2.y) / 2.0f;
     center1.y = center2.y = y;
     if (pos1.y + radius1 > y) {
         center1.y = pos1.y + radius1;
@@ -170,7 +170,7 @@ s32 fn_1_8C8(HuVecF pos1, f32 radius1, f32 height1, HuVecF pos2, f32 radius2, f3
     center1 = pos1;
     center2 = pos2;
     center1.y += height1;
-    y = (center1.y + center2.y) * 0.5f;
+    y = (center1.y + center2.y) / 2.0f;
     center1.y = center2.y = y;
     if (pos1.y + radius1 > y) {
         center1.y = pos1.y + radius1;

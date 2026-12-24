@@ -131,7 +131,7 @@ void fn_1_3F64(s16 side, s16 hole);
 void fn_1_43C8(s16 side, s16 hole);
 void fn_1_4660(s16 side, s16 hole, s16 kind);
 void fn_1_682C(s16 time);
-s32 fn_1_820C(s16 mode);
+u8 fn_1_820C(s16 mode);
 s32 fn_1_8400(s16 side, s16 playerNo, HuVecF *pos, HuVecF *vel, f32 radius, f32 height, s16 *score, HuVecF *hitPos);
 void fn_1_8A7C(void);
 void fn_1_8D9C(s16 side);
