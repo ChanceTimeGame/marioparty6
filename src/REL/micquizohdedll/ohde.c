@@ -20,6 +20,11 @@ HU3D_MODELID lbl_1_bss_24;
 s32 lbl_1_bss_20;
 HUMC_RESPONSE *lbl_1_bss_1C;
 
+/* The shared code comes first: ObjectSetup inlines a part of it, and its constants and strings precede the ones below. Only .text has the
+   functions of this file in front of it. */
+#include "REL/micquiz/micquiz.inc"
+
+s32 lbl_1_data_384 = -1;
 s32 lbl_1_data_388 = 1;
 HuVecF lbl_1_data_38C[14] = { 0 };
 s32 lbl_1_data_434[11] = { DATA_mario, DATA_luigi, DATA_peach, DATA_yoshi, DATA_wario, DATA_daisy, DATA_waluigi, DATA_kinopio, DATA_teresa, DATA_minikoopa, DATA_kinopiko };
@@ -105,7 +110,7 @@ void fn_1_558(OMOBJ *obj)
     }
     switch (obj->work[0]) {
         case 0:
-            if (!mqBss_1E4->type) {
+            if (mqFn_90E8() == 0) {
                 obj->work[0] = 2;
             } else {
                 obj->work[0] = 2;
@@ -173,4 +178,3 @@ HUMC_CONTEXTID fn_1_778(char *path)
     return contextId;
 }
 
-#include "REL/micquiz/micquiz.inc"

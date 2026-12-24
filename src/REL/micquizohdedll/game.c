@@ -1,6 +1,11 @@
+/* math.h stays out of this file: its inline functions would put their constants in front of the ones below */
+#define _MATH_H
 #include "REL/micquizohdedll/ohde.h"
-#include "math.h"
-#include "humath.h"
+
+#define M_PI 3.141592653589793
+
+double sin(double x);
+double cos(double x);
 
 /* .bss comes out in reverse definition order */
 ANIMDATA *lbl_1_bss_590;
@@ -40,6 +45,21 @@ OHDE_EFFECT lbl_1_bss_414[8];
 GXTexObj lbl_1_bss_3F4;
 GXTexObj lbl_1_bss_3D4;
 GXTexObj lbl_1_bss_3B4;
+s32 lbl_1_bss_38C[10];
+s32 lbl_1_bss_388;
+f32 lbl_1_bss_384;
+/* The effects of the distorted picture: the strength of the frame before, their angles and their noise */
+f32 lbl_1_bss_380;
+f32 lbl_1_bss_370[4]; /* only the first is used */
+s32 lbl_1_bss_36C;
+s32 lbl_1_bss_368;
+s32 lbl_1_bss_364; /* whether the noise texture is made */
+f32 lbl_1_bss_360;
+f32 lbl_1_bss_35C;
+s32 lbl_1_bss_358;
+f32 lbl_1_bss_354;
+f32 lbl_1_bss_350;
+s32 lbl_1_bss_33C[5];
 s32 lbl_1_bss_338;
 s32 lbl_1_bss_334; /* never set: the hardest quiz when it is not 0 */
 s32 lbl_1_bss_330;
@@ -156,6 +176,7 @@ void fn_1_12A84(f32 level)
     }
 }
 
+/* Chooses the quiz and creates everything it shows */
 void fn_1_12D08(void)
 {
     s32 i;
@@ -202,10 +223,10 @@ void fn_1_12D08(void)
     if (lbl_1_bss_540 == 8) {
         lbl_1_data_530 = 0.625f;
     }
-    omCameraViewSetMulti(HU3D_CAM0, &lbl_1_data_53C[(lbl_1_bss_584 == 0 ? 0 : 1)]);
-    omCameraViewSetMulti(HU3D_CAM1, &lbl_1_data_53C[(lbl_1_bss_584 == 0 ? 0 : 1)]);
-    Hu3DCameraPerspectiveSet(HU3D_CAM0, (lbl_1_bss_584 == 0 ? 45.0f : 45.0f), 10.0f, 20000.0f, 1.2f);
-    Hu3DCameraPerspectiveSet(HU3D_CAM1, (lbl_1_bss_584 == 0 ? 45.0f : 45.0f), 10.0f, 20000.0f, 1.2f);
+    omCameraViewSetMulti(HU3D_CAM0, &lbl_1_data_53C[lbl_1_bss_584 == 0 ? 0 : 1]);
+    omCameraViewSetMulti(HU3D_CAM1, &lbl_1_data_53C[lbl_1_bss_584 == 0 ? 0 : 1]);
+    Hu3DCameraPerspectiveSet(HU3D_CAM0, lbl_1_bss_584 == 0 ? 45.0f : 45.0f, 10.0f, 20000.0f, 1.2f);
+    Hu3DCameraPerspectiveSet(HU3D_CAM1, lbl_1_bss_584 == 0 ? 45.0f : 45.0f, 10.0f, 20000.0f, 1.2f);
     Hu3DShadowCreate(5.0f, 7000.0f, 9000.0f);
     Hu3DShadowColSet(16, 16, 16);
     Hu3DShadowPosSet(&shadowPos, &shadowUp, &shadowTarget);
@@ -214,7 +235,7 @@ void fn_1_12D08(void)
     Hu3DModelCameraSet(lbl_1_bss_526, HU3D_CAM1);
     Hu3DModelLayerSet(lbl_1_bss_526, 1);
     Hu3DModelAttrSet(lbl_1_bss_526, HU3D_MOTATTR_LOOP);
-    Hu3DModelPosSet(lbl_1_bss_526, 0.0f, (float)(lbl_1_bss_584 == 0 ? 0 : -20), 5.0f);
+    Hu3DModelPosSet(lbl_1_bss_526, 0.0f, (f32)(lbl_1_bss_584 == 0 ? 0 : -20), 5.0f);
     lbl_1_bss_524 = Hu3DModelCreateData(DATANUM(DATA_micquizohde, 1));
     Hu3DModelCameraSet(lbl_1_bss_524, HU3D_CAM1);
     Hu3DModelLayerSet(lbl_1_bss_524, 1);
@@ -250,6 +271,7 @@ void fn_1_12D08(void)
     lbl_1_data_4BC = HuAudSStreamPlay(100);
 }
 
+/* Creates the background, the items and the drawing hooks */
 void fn_1_138E0(void)
 {
     static char hookName[2][16] = { "chara_hook", "wario_hook" };
@@ -304,7 +326,7 @@ void fn_1_138E0(void)
                         Hu3DModelAttrSet(modelId, HU3D_MOTATTR_PAUSE);
                         Hu3DModelCameraSet(modelId, HU3D_CAM0);
                         Hu3DModelPosSet(modelId, scale * ofs[i].x, scale * ofs[i].y, ofsZ + scale * ofs[i].z);
-                        Hu3DModelRotSet(modelId, 0.0f, (float)(i >= 3 ? 180 : 0), 0.0f);
+                        Hu3DModelRotSet(modelId, 0.0f, (f32)(i >= 3 ? 180 : 0), 0.0f);
                         Hu3DModelScaleSet(modelId, scale, scale, scale);
                         Hu3DModelShadowSet(modelId);
                     }
@@ -372,6 +394,7 @@ void fn_1_138E0(void)
     }
 }
 
+/* Creates the character of the picture */
 void fn_1_144B0(void)
 {
     static char hookName[2][16] = { "chara_hook", "wario_hook" };
@@ -411,7 +434,7 @@ void fn_1_144B0(void)
                     ofsZ = 65.0f;
                     Hu3DModelScaleSet(lbl_1_bss_24, scale, scale, scale);
                     Hu3DModelAttrSet(lbl_1_bss_24, HU3D_MOTATTR_PAUSE);
-                    Hu3DModelPosSet(lbl_1_bss_24, 0.0f, 75.0f * scale + (float)((lbl_1_bss_540 == 7 || lbl_1_bss_540 == 10) ? 20 : 0), 22.0f * scale + ofsZ);
+                    Hu3DModelPosSet(lbl_1_bss_24, 0.0f, 75.0f * scale + (f32)((lbl_1_bss_540 == 7 || lbl_1_bss_540 == 10) ? 20 : 0), 22.0f * scale + ofsZ);
                     scale *= (lbl_1_bss_540 == 9 ? 0.92f : 1.0f);
                     if (lbl_1_bss_540 == 4 || lbl_1_bss_540 == 6 || lbl_1_bss_540 == 9) {
                         Hu3DModelScaleSet(lbl_1_bss_24, 0.95f * scale, 0.95f * scale, 0.95f * scale);
@@ -460,6 +483,7 @@ void fn_1_144B0(void)
     }
 }
 
+/* Shifts copies of the picture to the sides */
 void fn_1_14F00(s32 x, s32 y, s32 w, s32 h, s32 format, f32 level)
 {
     s32 i;
@@ -497,9 +521,9 @@ void fn_1_14F00(s32 x, s32 y, s32 w, s32 h, s32 format, f32 level)
             f32 ofs[5] = { 1.0f, 2.0f, 4.0f, 8.0f, -16.0f };
             s32 vtxX[4] = { 0, 1, 1, 0 };
             s32 vtxY[4] = { 0, 0, 1, 1 };
-            GXPosition3f32((float)(x + w * vtxX[j]) / 640.0f, (float)(y + h * vtxY[j]) / 480.0f, 0.0f);
+            GXPosition3f32((f32)(x + w * vtxX[j]) / 640.0f, (f32)(y + h * vtxY[j]) / 480.0f, 0.0f);
             GXColor4u8(255, 255, 255, 128);
-            GXTexCoord2f32((float)vtxX[j] + level * (6.0f * ofs[i] / (float)w), (float)vtxY[j]);
+            GXTexCoord2f32((f32)vtxX[j] + level * (6.0f * ofs[i] / (f32)w), (f32)vtxY[j]);
         }
     }
     total = 255;
@@ -521,21 +545,21 @@ void fn_1_14F00(s32 x, s32 y, s32 w, s32 h, s32 format, f32 level)
         total += alpha[i];
         GXBegin(GX_QUADS, GX_VTXFMT0, 4);
         for (j = 0; j < 4; j++) {
-            GXPosition3f32((float)(x + w * vtxX[j]) / 640.0f, (float)(y + h * vtxY[j]) / 480.0f, 0.0f);
-            GXColor4u8(255, 255, 255, (255.0f * (float)alpha[i] / (float)total));
-            GXTexCoord2f32((float)vtxX[j] + level * (16.0f * ofs[i] / (float)w), (float)vtxY[j]);
+            GXPosition3f32((f32)(x + w * vtxX[j]) / 640.0f, (f32)(y + h * vtxY[j]) / 480.0f, 0.0f);
+            GXColor4u8(255, 255, 255, (255.0f * (f32)alpha[i] / (f32)total));
+            GXTexCoord2f32((f32)vtxX[j] + level * (16.0f * ofs[i] / (f32)w), (f32)vtxY[j]);
         }
     }
 }
 
+/* Turns copies of the picture around its middle */
 void fn_1_157F8(s32 x, s32 y, s32 w, s32 h, s32 format, f32 level)
 {
-    static f32 rot;
     s32 j;
     s32 i;
     s32 size;
     void *buf;
-    f32 rotPrev = rot;
+    f32 rotPrev = lbl_1_bss_350;
     f32 rotSpeed;
     f32 angle;
     f32 dy;
@@ -548,15 +572,15 @@ void fn_1_157F8(s32 x, s32 y, s32 w, s32 h, s32 format, f32 level)
     GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_RASA);
     GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
     GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_NOOP);
-    rot = rot + (2.0f + 62.0f * level);
-    rot = rot - (float)(rot >= 360.0f ? 360 : 0);
-    if (0.0f == level && (rot < rotPrev || 0.0f == rotPrev)) {
-        rot = 0.0f;
+    lbl_1_bss_350 = lbl_1_bss_350 + (2.0f + 62.0f * level);
+    lbl_1_bss_350 = lbl_1_bss_350 - (f32)(lbl_1_bss_350 >= 360.0f ? 360 : 0);
+    if (0.0f == level && (lbl_1_bss_350 < rotPrev || 0.0f == rotPrev)) {
+        lbl_1_bss_350 = 0.0f;
     }
-    rotSpeed = rot - rotPrev;
-    rotSpeed += (float)(rotSpeed < 0.0f ? 360 : 0);
+    rotSpeed = lbl_1_bss_350 - rotPrev;
+    rotSpeed += (f32)(rotSpeed < 0.0f ? 360 : 0);
     if (omPauseChk()) {
-        rot = rotPrev;
+        lbl_1_bss_350 = rotPrev;
     }
     w = h * 2;
     x = 320 - w / 2;
@@ -578,12 +602,12 @@ void fn_1_157F8(s32 x, s32 y, s32 w, s32 h, s32 format, f32 level)
             f32 speed[9] = { 0.0f, 1.0f, 2.0f, 4.0f, 8.0f, 16.0f, 32.0f, 64.0f, 128.0f };
             s32 vtxX[4] = { 0, 1, 1, 0 };
             s32 vtxY[4] = { 0, 0, 1, 1 };
-            angle = 135.0f + ((i == 0 ? rotPrev : 0.0f) + rotSpeed * speed[i] / 128.0f * (level > 0.25f ? 2.0f : 2.0f * (level / 0.25f))) - (float)(j * 90);
-            dy = HuSin(angle);
-            dx = HuCos(angle);
+            angle = 135.0f + ((i == 0 ? rotPrev : 0.0f) + rotSpeed * speed[i] / 128.0f * (level > 0.25f ? 2.0f : 2.0f * (level / 0.25f))) - (f32)(j * 90);
+            dy = sin(M_PI * angle / 180.0);
+            dx = cos(M_PI * angle / 180.0);
             texX = 0.5 + 0.5 * (dx / cos(0.7853981633974483));
             texY = 0.5 + 0.5 * (-dy / sin(0.7853981633974483));
-            GXPosition3f32((float)(x + w * vtxX[j]) / 640.0f, (float)(y + h * vtxY[j]) / 480.0f, 0.0f);
+            GXPosition3f32((f32)(x + w * vtxX[j]) / 640.0f, (f32)(y + h * vtxY[j]) / 480.0f, 0.0f);
             GXColor4u8(255, 255, 255, i == 0 ? 255 : 128);
             GXTexCoord2f32(texX, texY);
         }
@@ -591,17 +615,16 @@ void fn_1_157F8(s32 x, s32 y, s32 w, s32 h, s32 format, f32 level)
     }
 }
 
+/* Shrinks the picture and draws it large again, as a mosaic */
 void fn_1_15F60(s32 x, s32 y, s32 w, s32 h, s32 format, f32 level)
 {
-    static f32 rot;
-    static s32 frame;
     s32 i;
     s32 j;
     s32 k;
     s32 size;
     void *buf;
     s32 alpha;
-    f32 rotPrev = rot;
+    f32 rotPrev = lbl_1_bss_354;
     f32 rotSpeed;
     f32 smallW;
     f32 smallH;
@@ -611,30 +634,30 @@ void fn_1_15F60(s32 x, s32 y, s32 w, s32 h, s32 format, f32 level)
     f32 ofsY;
 
 
-    frame++;
-    frame %= 0x1000000;
+    lbl_1_bss_358++;
+    lbl_1_bss_358 %= 0x1000000;
     GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_TEXC, GX_CC_RASC, GX_CC_ZERO);
     GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
     GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_RASA);
     GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
     GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_NOOP);
-    rot = rot + (2.0f + 62.0f * level);
-    rot = rot - (float)(rot >= 360.0f ? 360 : 0);
-    if (0.0f == level && (rot < rotPrev || 0.0f == rotPrev)) {
-        rot = 0.0f;
+    lbl_1_bss_354 = lbl_1_bss_354 + (2.0f + 62.0f * level);
+    lbl_1_bss_354 = lbl_1_bss_354 - (f32)(lbl_1_bss_354 >= 360.0f ? 360 : 0);
+    if (0.0f == level && (lbl_1_bss_354 < rotPrev || 0.0f == rotPrev)) {
+        lbl_1_bss_354 = 0.0f;
     }
-    rotSpeed = rot - rotPrev;
-    rotSpeed += (float)(rotSpeed < 0.0f ? 360 : 0);
+    rotSpeed = lbl_1_bss_354 - rotPrev;
+    rotSpeed += (f32)(rotSpeed < 0.0f ? 360 : 0);
     if (omPauseChk()) {
-        rot = rotPrev;
+        lbl_1_bss_354 = rotPrev;
     }
     scale = 1.0f + 47.0f * level;
-    smallW = (float)w / scale;
-    smallH = (float)h / scale;
+    smallW = (f32)w / scale;
+    smallH = (f32)h / scale;
     for (i = 0; i < 2; i++) {
         if (i == 0) {
-            sizeW = (float)w;
-            sizeH = (float)h;
+            sizeW = (f32)w;
+            sizeH = (f32)h;
         } else {
             sizeW = smallW;
             sizeH = smallH;
@@ -656,8 +679,8 @@ void fn_1_15F60(s32 x, s32 y, s32 w, s32 h, s32 format, f32 level)
         GXLoadTexObj(&lbl_1_bss_3B4, GX_TEXMAP0);
         GXPixModeSync();
         if (i != 0) {
-            sizeW = (float)w;
-            sizeH = (float)h;
+            sizeW = (f32)w;
+            sizeH = (f32)h;
         } else {
             sizeW = smallW;
             sizeH = smallH;
@@ -665,7 +688,7 @@ void fn_1_15F60(s32 x, s32 y, s32 w, s32 h, s32 format, f32 level)
         for (k = 0; k < (i == 0 ? 2 : 1); k++) {
             ofsY = 0.0f;
             alpha = 255;
-            if (frame % 2 != 0 && i == 0 && k == 1) {
+            if (lbl_1_bss_358 % 2 != 0 && i == 0 && k == 1) {
                 ofsY = 0.01f / sizeH;
                 alpha = 128;
             }
@@ -673,18 +696,18 @@ void fn_1_15F60(s32 x, s32 y, s32 w, s32 h, s32 format, f32 level)
             for (j = 0; j < 4; j++) {
                 s32 vtxX[4] = { 0, 1, 1, 0 };
                 s32 vtxY[4] = { 0, 0, 1, 1 };
-                GXPosition3f32(((float)x + sizeW * (float)vtxX[j]) / 640.0f, ((float)y + sizeH * (float)vtxY[j]) / 480.0f, 0.0f);
+                GXPosition3f32(((f32)x + sizeW * (f32)vtxX[j]) / 640.0f, ((f32)y + sizeH * (f32)vtxY[j]) / 480.0f, 0.0f);
                 GXColor4u8(255, 255, 255, alpha);
-                GXTexCoord2f32((float)vtxX[j], ofsY + (float)vtxY[j]);
+                GXTexCoord2f32((f32)vtxX[j], ofsY + (f32)vtxY[j]);
             }
         }
         GXPixModeSync();
     }
 }
 
+/* Bends the picture through an indirect texture of stripes */
 void fn_1_16804(s32 x, s32 y, s32 w, s32 h, s32 format, f32 level)
 {
-    static f32 levelOld;
     s32 i;
     s32 j;
     s32 k;
@@ -693,7 +716,7 @@ void fn_1_16804(s32 x, s32 y, s32 w, s32 h, s32 format, f32 level)
     f32 lineNum;
     f32 pos;
     GXTexObj texObj[2];
-    f32 levelPrev = levelOld;
+    f32 levelPrev = lbl_1_bss_35C;
 
     if (0.0f != level) {
         texW = w;
@@ -714,18 +737,18 @@ void fn_1_16804(s32 x, s32 y, s32 w, s32 h, s32 format, f32 level)
         GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_RASA);
         for (i = 0; i < 2; i++) {
             lineNum = 1.0f + 15.0f * level;
-            for (j = 0; (float)j <= lineNum; j++) {
+            for (j = 0; (f32)j <= lineNum; j++) {
                 GXBegin(GX_QUADS, GX_VTXFMT0, 4);
                 for (k = 0; k < 4; k++) {
                     s32 vtxX[4] = { 0, 1, 1, 0 };
                     s32 vtxY[4] = { 0, 0, 1, 1 };
                     if (i == 0) {
-                        pos = (float)(j + vtxX[k]) / lineNum;
-                        GXPosition3f32(((float)x + (float)texW * pos) / 640.0f, (float)(y + texH * vtxY[k]) / 480.0f, 0.0f);
+                        pos = (f32)(j + vtxX[k]) / lineNum;
+                        GXPosition3f32(((f32)x + (f32)texW * pos) / 640.0f, (f32)(y + texH * vtxY[k]) / 480.0f, 0.0f);
                         GXColor4u8(0, vtxX[k] * 255, 0, 255);
                     } else {
-                        pos = (float)(j + vtxY[k]) / lineNum;
-                        GXPosition3f32((float)(x + texW * vtxX[k]) / 640.0f, ((float)y + (float)texH * pos) / 480.0f, 0.0f);
+                        pos = (f32)(j + vtxY[k]) / lineNum;
+                        GXPosition3f32((f32)(x + texW * vtxX[k]) / 640.0f, ((f32)y + (f32)texH * pos) / 480.0f, 0.0f);
                         GXColor4u8(0, 0, vtxY[k] * 255, 255);
                     }
                 }
@@ -767,8 +790,8 @@ void fn_1_16804(s32 x, s32 y, s32 w, s32 h, s32 format, f32 level)
         GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_RASA);
         {
             f32 indMtx[2][3] = { { 0.0f, 1.0f, 0.0f }, { 1.0f, 0.0f, 0.0f } };
-            indMtx[0][1] *= (float)w / 254.0f / 2.0f;
-            indMtx[1][0] *= (float)h / 254.0f / 2.0f;
+            indMtx[0][1] *= (f32)w / 254.0f / 2.0f;
+            indMtx[1][0] *= (f32)h / 254.0f / 2.0f;
             GXSetNumTexGens(2);
             GXSetTexCoordGen2(GX_TEXCOORD1, GX_TG_MTX2x4, GX_TG_TEX1, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
             GXSetTevOrder(GX_TEVSTAGE1, GX_TEXCOORD1, GX_TEXMAP1, GX_COLOR0A0);
@@ -783,7 +806,7 @@ void fn_1_16804(s32 x, s32 y, s32 w, s32 h, s32 format, f32 level)
         for (k = 0; k < 4; k++) {
             f32 vtxX[4] = { 0.0f, 1.0f, 1.0f, 0.0f };
             f32 vtxY[4] = { 0.0f, 0.0f, 1.0f, 1.0f };
-            GXPosition3f32(((float)x + (float)w * vtxX[k]) / 640.0f, ((float)y + (float)h * vtxY[k]) / 480.0f, 0.0f);
+            GXPosition3f32(((f32)x + (f32)w * vtxX[k]) / 640.0f, ((f32)y + (f32)h * vtxY[k]) / 480.0f, 0.0f);
             GXColor4u8(255, 255, 255, 255);
             GXColor4u8(255, 0, 0, 128);
             GXTexCoord2f32(vtxX[k], vtxY[k]);
@@ -795,21 +818,18 @@ void fn_1_16804(s32 x, s32 y, s32 w, s32 h, s32 format, f32 level)
     }
 }
 
+/* Scatters the picture through an indirect texture of noise */
 void fn_1_17478(s32 x, s32 y, s32 w, s32 h, s32 format, f32 level)
 {
-    static f32 levelOld;
-    static s32 noiseF;
-    static s32 noiseX;
-    static s32 noiseY;
     s32 i;
     s32 j;
     GXTexObj texObj[2];
-    f32 levelPrev = levelOld;
+    f32 levelPrev = lbl_1_bss_360;
 
     if (0.0f != level) {
         GXSetScissor(x, y, w, h);
         GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
-        if (noiseF == 0) {
+        if (lbl_1_bss_364 == 0) {
             for (i = 0; i < 512; i++) {
                 for (j = 0; j < 512; j++) {
                     u16 *dst = &((u16 *)lbl_1_bss_564)[j + i * 512];
@@ -817,7 +837,7 @@ void fn_1_17478(s32 x, s32 y, s32 w, s32 h, s32 format, f32 level)
                 }
             }
             DCFlushRange(lbl_1_bss_564, 0x80000);
-            noiseF = 1;
+            lbl_1_bss_364 = 1;
         }
         GXSetTexCopySrc(x, y, w, h);
         GXSetTexCopyDst(w, h, format, GX_FALSE);
@@ -855,8 +875,8 @@ void fn_1_17478(s32 x, s32 y, s32 w, s32 h, s32 format, f32 level)
         GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_RASA);
         {
             f32 indMtx[2][3] = { { 0.0f, 1.0f, 0.0f }, { 1.0f, 0.0f, 0.0f } };
-            indMtx[0][1] *= (float)w / 254.0f / 2.0f * level / 3.0f;
-            indMtx[1][0] *= (float)h / 254.0f / 2.0f * level / 3.0f;
+            indMtx[0][1] *= (f32)w / 254.0f / 2.0f * level / 3.0f;
+            indMtx[1][0] *= (f32)h / 254.0f / 2.0f * level / 3.0f;
             GXSetNumTexGens(2);
             GXSetTexCoordGen2(GX_TEXCOORD1, GX_TG_MTX2x4, GX_TG_TEX1, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
             GXSetTevOrder(GX_TEVSTAGE1, GX_TEXCOORD1, GX_TEXMAP1, GX_COLOR0A0);
@@ -868,18 +888,18 @@ void fn_1_17478(s32 x, s32 y, s32 w, s32 h, s32 format, f32 level)
         }
         GXPixModeSync();
         if (!omPauseChk()) {
-            noiseX = rand8() * 2 + rand8() % 2;
-            noiseY = rand8() * 2 + rand8() % 2;
+            lbl_1_bss_368 = rand8() * 2 + rand8() % 2;
+            lbl_1_bss_36C = rand8() * 2 + rand8() % 2;
         }
         GXBegin(GX_QUADS, GX_VTXFMT0, 4);
         for (j = 0; j < 4; j++) {
             f32 vtxX[4] = { 0.0f, 1.0f, 1.0f, 0.0f };
             f32 vtxY[4] = { 0.0f, 0.0f, 1.0f, 1.0f };
-            GXPosition3f32(((float)x + (float)w * vtxX[j]) / 640.0f, ((float)y + (float)h * vtxY[j]) / 480.0f, 0.0f);
+            GXPosition3f32(((f32)x + (f32)w * vtxX[j]) / 640.0f, ((f32)y + (f32)h * vtxY[j]) / 480.0f, 0.0f);
             GXColor4u8(255, 255, 255, 255);
             GXColor4u8(255, 0, 0, 128);
             GXTexCoord2f32(vtxX[j], vtxY[j]);
-            GXTexCoord2f32((float)w * (((float)noiseX + vtxX[j]) / 512.0f), (float)h * (((float)noiseY + vtxY[j]) / 512.0f));
+            GXTexCoord2f32((f32)w * (((f32)lbl_1_bss_368 + vtxX[j]) / 512.0f), (f32)h * (((f32)lbl_1_bss_36C + vtxY[j]) / 512.0f));
         }
         GXPixModeSync();
         GXSetNumIndStages(0);
@@ -887,10 +907,9 @@ void fn_1_17478(s32 x, s32 y, s32 w, s32 h, s32 format, f32 level)
     }
 }
 
+/* Twists the picture into a whirl; not used */
 void fn_1_17E20(s32 x, s32 y, s32 w, s32 h, s32 format, f32 level)
 {
-    static f32 levelOld;
-    static s32 unused[3];
     s32 i;
     s32 j;
     s32 k;
@@ -907,7 +926,7 @@ void fn_1_17E20(s32 x, s32 y, s32 w, s32 h, s32 format, f32 level)
     f32 sinTbl[48];
     f32 cosTbl[48];
     GXTexObj texObj[2];
-    f32 levelPrev = levelOld;
+    f32 levelPrev = lbl_1_bss_370[0];
 
     if (0.0f != level) {
         GXSetScissor(x, y, w, h);
@@ -925,26 +944,26 @@ void fn_1_17E20(s32 x, s32 y, s32 w, s32 h, s32 format, f32 level)
         GXLoadTexObj(&texObj[0], GX_TEXMAP0);
         divNum = 48.0f;
         ringNum = 24.0f;
-        for (i = 0; (float)i < divNum; i++) {
-            sinTbl[i] = HuSin((360.0f * ((float)i / divNum)));
-            cosTbl[i] = (float)HuCos((360.0f * ((float)i / divNum)));
+        for (i = 0; (f32)i < divNum; i++) {
+            sinTbl[i] = sin(M_PI * (360.0f * ((f32)i / divNum)) / 180.0);
+            cosTbl[i] = (f32)cos(M_PI * (360.0f * ((f32)i / divNum)) / 180.0);
         }
-        for (j = 0; (float)j < 1.0f + ringNum; j++) {
-            for (i = 0; (float)i < divNum; i++) {
-                px = 0.5f + 0.5f * ((float)j * sinTbl[i] / ringNum);
-                py = 0.5f + 0.5f * ((float)j * cosTbl[i] / ringNum);
-                posX[i][j] = ((float)x + (float)w * px) / 640.0f;
-                posY[i][j] = ((float)y + (float)h * py) / 480.0f;
-                texX[i][j] = 0.5 + 0.5 * ((double)j * HuSin((360.0f * ((float)i / divNum) + level * (90.0f * (ringNum - (float)j)))) / ringNum);
-                texY[i][j] = 0.5 + 0.5 * ((double)j * HuCos((360.0f * ((float)i / divNum) + level * (90.0f * (ringNum - (float)j)))) / ringNum);
+        for (j = 0; (f32)j < 1.0f + ringNum; j++) {
+            for (i = 0; (f32)i < divNum; i++) {
+                px = 0.5f + 0.5f * ((f32)j * sinTbl[i] / ringNum);
+                py = 0.5f + 0.5f * ((f32)j * cosTbl[i] / ringNum);
+                posX[i][j] = ((f32)x + (f32)w * px) / 640.0f;
+                posY[i][j] = ((f32)y + (f32)h * py) / 480.0f;
+                texX[i][j] = 0.5 + 0.5 * ((double)j * sin(M_PI * (360.0f * ((f32)i / divNum) + level * (90.0f * (ringNum - (f32)j))) / 180.0) / ringNum);
+                texY[i][j] = 0.5 + 0.5 * ((double)j * cos(M_PI * (360.0f * ((f32)i / divNum) + level * (90.0f * (ringNum - (f32)j))) / 180.0) / ringNum);
             }
         }
-        for (j = 0; (float)j < ringNum; j++) {
+        for (j = 0; (f32)j < ringNum; j++) {
             GXBegin(GX_TRIANGLESTRIP, GX_VTXFMT0, (2.0f + 2.0f * divNum));
-            for (i = 0; (float)i < 1.0f + divNum; i++) {
+            for (i = 0; (f32)i < 1.0f + divNum; i++) {
                 for (k = 1; k >= 0; k--) {
                     idx = k + j;
-                    no = (float)i == divNum ? 0 : i;
+                    no = (f32)i == divNum ? 0 : i;
                     GXPosition3f32(posX[no][idx], posY[no][idx], 0.0f);
                     GXColor4u8(255, 255, 255, 255);
                     GXTexCoord2f32(texX[no][idx], texY[no][idx]);
@@ -954,13 +973,13 @@ void fn_1_17E20(s32 x, s32 y, s32 w, s32 h, s32 format, f32 level)
     }
 }
 
+/* Bends the picture through an indirect texture of waves */
 void fn_1_187F0(s32 x, s32 y, s32 w, s32 h, s32 format, f32 level)
 {
-    static f32 levelOld;
     s32 i;
     s32 j;
     GXTexObj texObj[2];
-    f32 levelPrev = levelOld;
+    f32 levelPrev = lbl_1_bss_380;
     s32 size = 128;
 
     if (0.0f != level) {
@@ -982,16 +1001,16 @@ void fn_1_187F0(s32 x, s32 y, s32 w, s32 h, s32 format, f32 level)
         GXBegin(GX_TRIANGLESTRIP, GX_VTXFMT0, 34);
         for (i = 0; i < 17; i++) {
             for (j = 0; j < 2; j++) {
-                GXPosition3f32((float)(x + size * j) / 640.0f, ((float)y + (float)(size * i) / 16.0f) / 480.0f, 0.0f);
-                GXColor4u8(0, (128.0 + 127.0 * HuSin((360.0f * ((float)i / 16.0f)))), 0, 255);
+                GXPosition3f32((f32)(x + size * j) / 640.0f, ((f32)y + (f32)(size * i) / 16.0f) / 480.0f, 0.0f);
+                GXColor4u8(0, (128.0 + 127.0 * sin(M_PI * (360.0f * ((f32)i / 16.0f)) / 180.0)), 0, 255);
             }
         }
         GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_ONE, GX_LO_NOOP);
         GXBegin(GX_TRIANGLESTRIP, GX_VTXFMT0, 34);
         for (i = 0; i < 17; i++) {
             for (j = 0; j < 2; j++) {
-                GXPosition3f32(((float)x + (float)(size * i) / 16.0f) / 640.0f, (float)(y + size * (1 - j)) / 480.0f, 0.0f);
-                GXColor4u8(0, 0, (128.0 + 127.0 * HuSin((125.0f + 360.0f * ((float)i / 16.0f)))), 255);
+                GXPosition3f32(((f32)x + (f32)(size * i) / 16.0f) / 640.0f, (f32)(y + size * (1 - j)) / 480.0f, 0.0f);
+                GXColor4u8(0, 0, (128.0 + 127.0 * sin(M_PI * (125.0f + 360.0f * ((f32)i / 16.0f)) / 180.0)), 255);
             }
         }
         GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_NOOP);
@@ -1037,17 +1056,17 @@ void fn_1_187F0(s32 x, s32 y, s32 w, s32 h, s32 format, f32 level)
         GXPixModeSync();
         for (j = 0; j < 1; j++) {
             f32 indMtx[2][3] = { { 0.0f, 0.5f, 0.0f }, { 0.5f, 0.0f, 0.0f } };
-            indMtx[0][1] *= 0.5f * level + (float)j * (level > 0.5f ? (level - 0.5f) / 0.5f : 0.0f) / 8.0f;
-            indMtx[1][0] *= 0.5f * level + (float)j * (level > 0.5f ? (level - 0.5f) / 0.5f : 0.0f) / 8.0f;
+            indMtx[0][1] *= 0.5f * level + (f32)j * (level > 0.5f ? (level - 0.5f) / 0.5f : 0.0f) / 8.0f;
+            indMtx[1][0] *= 0.5f * level + (f32)j * (level > 0.5f ? (level - 0.5f) / 0.5f : 0.0f) / 8.0f;
             GXSetIndTexMtx(1, indMtx, 2);
             GXBegin(GX_QUADS, GX_VTXFMT0, 4);
             for (i = 0; i < 4; i++) {
                 f32 vtxX[4] = { 0.0f, 1.0f, 1.0f, 0.0f };
                 f32 vtxY[4] = { 0.0f, 0.0f, 1.0f, 1.0f };
-                GXPosition3f32(((float)x + (float)w * vtxX[i]) / 640.0f, ((float)y + (float)h * vtxY[i]) / 480.0f, 0.0f);
-                GXColor4u8(255, 255, 255, (255.0f / (float)(j + 1)));
+                GXPosition3f32(((f32)x + (f32)w * vtxX[i]) / 640.0f, ((f32)y + (f32)h * vtxY[i]) / 480.0f, 0.0f);
+                GXColor4u8(255, 255, 255, (255.0f / (f32)(j + 1)));
                 GXTexCoord2f32(vtxX[i], vtxY[i]);
-                GXTexCoord2f32((float)w * (vtxX[i] - 0.5f) / (96.0f - 48.0f * level), (float)h * (vtxY[i] - 0.5f) / (96.0f - 48.0f * level));
+                GXTexCoord2f32((f32)w * (vtxX[i] - 0.5f) / (96.0f - 48.0f * level), (f32)h * (vtxY[i] - 0.5f) / (96.0f - 48.0f * level));
             }
         }
         GXPixModeSync();
