@@ -2305,6 +2305,7 @@ config.libs = [
         "micquizdll",
         objects={
             Object(NonMatching, "REL/micquizdll/quiz.c"),
+            Object(Matching, "REL/micquizdll/confetti.c"),
         },
     ),
     Rel(
