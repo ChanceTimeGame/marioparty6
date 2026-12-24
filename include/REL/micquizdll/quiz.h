@@ -64,7 +64,7 @@ void fn_1_62C8(void);
 s32 fn_1_632C(void);
 s32 fn_1_639C(void);
 s32 fn_1_640C(void);
-u8 fn_1_6478(void);
+s32 fn_1_6478(void);
 void fn_1_6514(void);
 void fn_1_6628(void);
 void fn_1_69D0(s32 no);
@@ -88,13 +88,13 @@ void fn_1_A18C(s32 playerNo, s32 score);
 void fn_1_A290(OMOBJ *obj);
 void fn_1_A308(void);
 void fn_1_A348(OMOBJ *obj);
-void fn_1_A3B4(s32 no, s32 motNo, u32 attr, float time);
+void fn_1_A3B4(s32 no, s32 motNo, float time, u32 attr);
 void fn_1_A484(s32 no);
-void fn_1_A4CC(s32 motNo, u32 attr, float time);
+void fn_1_A4CC(s32 motNo, float time, u32 attr);
 
 /* Parts 2 and 3 */
 void fn_1_A570(void);
-void fn_1_A678(s32 playerNo, s32 motNo, u32 attr, float time);
+void fn_1_A678(s32 playerNo, s32 motNo, float time, u32 attr);
 void fn_1_A748(s32 playerNo);
 void fn_1_A790(s32 type, s32 time);
 void fn_1_A838(OM_CAMERA_VIEW view, s32 time, s32 cameraBit);

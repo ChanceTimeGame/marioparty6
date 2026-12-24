@@ -109,6 +109,9 @@ OMOBJ *lbl_1_bss_24;
 OMOBJ *lbl_1_bss_20;
 /* 0x1C */
 
+/* The shared code: before this overlay's functions, which inline parts of it, although retail has it behind them */
+#include "REL/micquiz/micquiz.inc"
+
 s32 lbl_1_data_384 = -1; /* unused */
 s16 lbl_1_data_388[11] = { 839, 833, 869, 893, 881, 815, 887, 821, 875, 857, 827 };
 s16 lbl_1_data_39E[11] = { 837, 831, 867, 891, 879, 813, 885, 819, 873, 855, 825 };
@@ -158,7 +161,7 @@ HuVecF lbl_1_data_820 = { 0.0f, 58.75f, 0.0f };
 u32 lbl_1_data_82C[4] = { 0xA20052, 0xA20053, 0xA20054, 0xA20055 };
 HuVecF lbl_1_data_83C[4] = { { 422.3543f, 0.0f, -289.778f }, { 474.1181f, 0.0f, -96.5926f }, { 525.8814f, 0.0f, 96.5926f }, { 577.6457f, 0.0f, 289.778f } };
 char *lbl_1_data_888[3] = { "vq_math", "vq_math2", "vq_math3" };
-s16 lbl_1_data_894[6] = { 105, 103, 103, 103, 103, 103 };
+u16 lbl_1_data_894[6] = { 105, 103, 103, 103, 103, 103 };
 /* 0x8A0 */
 
 int _prolog(void)
@@ -734,7 +737,7 @@ void fn_1_3E7C(void)
     if (quizWork->unk50 == 0) {
         Hu3DModelAttrSet(lbl_1_bss_294, HU3D_ATTR_DISPOFF);
     }
-    fn_1_A4CC(0, HU3D_MOTATTR_LOOP, 0.0f);
+    fn_1_A4CC(0, 0.0f, HU3D_MOTATTR_LOOP);
     Hu3DModelPosSet(lbl_1_bss_294, lbl_1_data_814.x, lbl_1_data_814.y, lbl_1_data_814.z);
     Hu3DModelRotSet(lbl_1_bss_294, lbl_1_data_820.x, lbl_1_data_820.y, lbl_1_data_820.z);
     Hu3DModelCameraSet(lbl_1_bss_294, HU3D_CAM2);
@@ -766,11 +769,11 @@ void fn_1_40FC(void)
     HuAudSStreamFadeOut(mqBss_1F4, 1000);
     fn_1_1AFC4(30, 200);
     HuPrcSleep(30);
-    fn_1_A3B4(0, 3, HU3D_MOTATTR_LOOP, 8.0f);
-    fn_1_A3B4(1, 3, HU3D_MOTATTR_LOOP, 8.0f);
+    fn_1_A3B4(0, 3, 8.0f, HU3D_MOTATTR_LOOP);
+    fn_1_A3B4(1, 3, 8.0f, HU3D_MOTATTR_LOOP);
     for (i = 0; i < 4; i++) {
         if (quizWork->playerF[i] != 0) {
-            fn_1_A678(i, 4, HU3D_MOTATTR_LOOP, 8.0f);
+            fn_1_A678(i, 4, 8.0f, HU3D_MOTATTR_LOOP);
         }
     }
     HuPrcSleep(45);
@@ -829,18 +832,18 @@ void fn_1_40FC(void)
     HuPrcSleep(30);
     fn_1_1E3F8(60, 25.0f, 0.85f, 90.0f);
     HuAudFXPlay(1119);
-    fn_1_A3B4(0, 2, 0, 8.0f);
-    fn_1_A3B4(1, 2, 0, 8.0f);
+    fn_1_A3B4(0, 2, 8.0f, 0);
+    fn_1_A3B4(1, 2, 8.0f, 0);
     HuPrcSleep(8);
     HuPrcChildCreate(fn_1_4B00, 100, 0x1000, 0, lbl_1_bss_288);
     HuPrcChildCreate(fn_1_4CB8, 100, 0x1000, 0, lbl_1_bss_288);
     HuPrcSleep(70);
     for (i = 0; i < 4; i++) {
         if (quizWork->playerF[i] != 0) {
-            fn_1_A678(i, 0, HU3D_MOTATTR_LOOP, 8.0f);
+            fn_1_A678(i, 0, 8.0f, HU3D_MOTATTR_LOOP);
         }
     }
-    fn_1_A4CC(0, HU3D_MOTATTR_LOOP, 8.0f);
+    fn_1_A4CC(0, 8.0f, HU3D_MOTATTR_LOOP);
     HuPrcSleep(8);
     Hu3DModelAttrSet(lbl_1_bss_1F8, HU3D_ATTR_DISPOFF);
 }
@@ -884,16 +887,12 @@ void fn_1_4868(void)
 void fn_1_48D8(void)
 {
     s32 i;
-    float tpLvl;
+    double tpLvl;
 
     HuAudFXPlay(1107);
     HuSprAttrReset(mqBss_1F8[0], 0, HUSPR_ATTR_DISPOFF);
     for (i = 0; i < 360; i += 2) {
-        if (HuSin(fn_1_4A68((float)i)) < 0.0) {
-            tpLvl = -HuSin(fn_1_4A68((float)i));
-        } else {
-            tpLvl = HuSin(fn_1_4A68((float)i));
-        }
+        tpLvl = HuAbs(HuSin(fn_1_4A68(i)));
         HuSprTPLvlSet(mqBss_1F8[0], 0, tpLvl);
         HuPrcVSleep();
     }
@@ -1144,7 +1143,7 @@ s32 fn_1_4E70(void)
         HuPrcChildCreate(fn_1_6514, 100, 0x1000, 0, lbl_1_bss_288);
         for (j = 0; j < 4; j++) {
             if (lbl_1_bss_7C[j] != -1) {
-                fn_1_A678(lbl_1_bss_7C[j], 1, 0, 8.0f);
+                fn_1_A678(lbl_1_bss_7C[j], 1, 8.0f, 0);
             }
         }
         HuPrcSleep(180);
@@ -1158,14 +1157,14 @@ s32 fn_1_4E70(void)
                 if (quizWork->playerF[j] != 0 && quizWork->rank[j] == lastRank) {
                     Hu3DModelAttrReset(lbl_1_bss_1F0[j], HU3D_ATTR_DISPOFF);
                     HuAudFXPlay(1290);
-                    fn_1_A678(j, 3, 0, 16.0f);
+                    fn_1_A678(j, 3, 16.0f, 0);
                 }
             }
             HuPrcSleep(93);
             for (j = 0; j < 4; j++) {
                 if (quizWork->playerF[j] != 0 && quizWork->rank[j] == lastRank) {
                     Hu3DModelAttrSet(lbl_1_bss_1F0[j], HU3D_ATTR_DISPOFF);
-                    fn_1_A678(j, 6, HU3D_MOTATTR_LOOP, 8.0f);
+                    fn_1_A678(j, 6, 8.0f, HU3D_MOTATTR_LOOP);
                 }
             }
         }
@@ -1210,6 +1209,14 @@ void fn_1_5B74(void)
 
 void fn_1_5EDC(void)
 {
+    lbl_1_bss_284 = lbl_1_data_4F8.r;
+    lbl_1_bss_280 = lbl_1_data_4F8.g;
+    lbl_1_bss_27C = lbl_1_data_4F8.b;
+    lbl_1_bss_278 = lbl_1_data_4F8.a;
+    lbl_1_bss_274 = 2.0f;
+    lbl_1_bss_270 = 2.0f;
+    lbl_1_bss_26C = 2.0f;
+    lbl_1_bss_268 = 2.0f;
 }
 
 void fn_1_5FA0(void)
@@ -1288,7 +1295,7 @@ s32 fn_1_640C(void)
     return 1;
 }
 
-u8 fn_1_6478(void)
+s32 fn_1_6478(void)
 {
     u8 i;
     u8 lastRank;
@@ -1484,7 +1491,7 @@ void fn_1_7688(void)
             fn_1_E91C();
         }
         if (omovlevtno == 0 && fn_1_EF58() == 0) {
-            fn_1_A3B4(1, 0, HU3D_MOTATTR_LOOP, 8.0f);
+            fn_1_A3B4(1, 0, 8.0f, HU3D_MOTATTR_LOOP);
             quizWork->pauseEnableF = 0;
             fn_1_1B9D4();
             quizWork->pauseEnableF = 1;
@@ -1514,7 +1521,7 @@ void fn_1_7688(void)
         }
         mqFn_1C80();
         omOvlHisChg(0, 102, 1, his->stat);
-        fn_1_A3B4(1, 0, HU3D_MOTATTR_LOOP, 8.0f);
+        fn_1_A3B4(1, 0, 8.0f, HU3D_MOTATTR_LOOP);
         fn_1_F1B0();
         for (i = 0; i < 4; i++) {
             if (quizWork->playerF[i] != 0) {
@@ -1525,12 +1532,12 @@ void fn_1_7688(void)
                 }
                 HuAudFXPlay(lbl_1_data_388[quizWork->charNo[i]]);
                 fn_1_3A8C(i, 1);
-                fn_1_A678(i, 5, 0, 8.0f);
+                fn_1_A678(i, 5, 8.0f, 0);
                 fn_1_F3CC(i);
                 HuPrcSleep(8);
                 fn_1_A748(i);
                 mqFn_1C80();
-                fn_1_A678(i, 0, HU3D_MOTATTR_LOOP, 16.0f);
+                fn_1_A678(i, 0, 16.0f, HU3D_MOTATTR_LOOP);
                 fn_1_3A8C(i, 0);
             }
         }
@@ -1726,15 +1733,15 @@ s32 fn_1_8590(void)
                 process->property = (void *)quizWork->unk16[0];
                 fn_1_1153C();
                 HuPrcSleep(185);
-                fn_1_A678(quizWork->unk16[0], 0, HU3D_MOTATTR_LOOP, 16.0f);
+                fn_1_A678(quizWork->unk16[0], 0, 16.0f, HU3D_MOTATTR_LOOP);
             } else {
                 HuAudFXPlay(lbl_1_data_3E0[quizWork->charNo[quizWork->unk16[0]]]);
-                fn_1_A678(quizWork->unk16[0], 8, 0, 8.0f);
+                fn_1_A678(quizWork->unk16[0], 8, 8.0f, 0);
                 HuPrcSleep(8);
                 fn_1_A748(quizWork->unk16[0]);
                 fn_1_1065C(quizWork->unk16[0]);
                 HuPrcSleep(120);
-                fn_1_A678(quizWork->unk16[0], 0, HU3D_MOTATTR_LOOP, 16.0f);
+                fn_1_A678(quizWork->unk16[0], 0, 16.0f, HU3D_MOTATTR_LOOP);
             }
         }
     } else if (quizWork->unk14[0] == 1 && quizWork->unk14[1] == 0) {
@@ -1760,7 +1767,7 @@ s32 fn_1_8590(void)
                 process->property = (void *)quizWork->unk16[0];
                 fn_1_112B0();
                 HuPrcSleep(185);
-                fn_1_A678(quizWork->unk16[0], 0, HU3D_MOTATTR_LOOP, 16.0f);
+                fn_1_A678(quizWork->unk16[0], 0, 16.0f, HU3D_MOTATTR_LOOP);
             }
         }
     } else if (quizWork->unk14[0] == 0) {
@@ -1780,15 +1787,15 @@ s32 fn_1_8590(void)
             process->property = (void *)quizWork->unk16[0];
             fn_1_11424();
             HuPrcSleep(185);
-            fn_1_A678(quizWork->unk16[0], 0, HU3D_MOTATTR_LOOP, 16.0f);
+            fn_1_A678(quizWork->unk16[0], 0, 16.0f, HU3D_MOTATTR_LOOP);
         } else {
             HuAudFXPlay(lbl_1_data_3E0[quizWork->charNo[quizWork->unk16[0]]]);
-            fn_1_A678(quizWork->unk16[0], 8, 0, 8.0f);
+            fn_1_A678(quizWork->unk16[0], 8, 8.0f, 0);
             HuPrcSleep(8);
             fn_1_A748(quizWork->unk16[0]);
             fn_1_1042C();
             HuPrcSleep(120);
-            fn_1_A678(quizWork->unk16[0], 0, HU3D_MOTATTR_LOOP, 16.0f);
+            fn_1_A678(quizWork->unk16[0], 0, 16.0f, HU3D_MOTATTR_LOOP);
         }
     } else if (quizWork->unk14[0] == 1 && quizWork->unk14[1] == 1) {
         fn_1_DF9C(0);
@@ -1802,19 +1809,19 @@ s32 fn_1_8590(void)
             process->property = (void *)quizWork->unk16[1];
             fn_1_1153C();
             HuPrcSleep(185);
-            fn_1_A678(quizWork->unk16[0], 0, HU3D_MOTATTR_LOOP, 16.0f);
-            fn_1_A678(quizWork->unk16[1], 0, HU3D_MOTATTR_LOOP, 16.0f);
+            fn_1_A678(quizWork->unk16[0], 0, 16.0f, HU3D_MOTATTR_LOOP);
+            fn_1_A678(quizWork->unk16[1], 0, 16.0f, HU3D_MOTATTR_LOOP);
         } else {
             HuAudFXPlay(lbl_1_data_3E0[quizWork->charNo[quizWork->unk16[0]]]);
-            fn_1_A678(quizWork->unk16[0], 8, 0, 8.0f);
+            fn_1_A678(quizWork->unk16[0], 8, 8.0f, 0);
             HuAudFXPlay(lbl_1_data_3E0[quizWork->charNo[quizWork->unk16[1]]]);
-            fn_1_A678(quizWork->unk16[1], 8, 0, 8.0f);
+            fn_1_A678(quizWork->unk16[1], 8, 8.0f, 0);
             HuPrcSleep(8);
             fn_1_A748(quizWork->unk16[0]);
             fn_1_1065C(quizWork->unk16[0]);
             fn_1_10934(quizWork->unk16[1]);
-            fn_1_A678(quizWork->unk16[0], 0, HU3D_MOTATTR_LOOP, 16.0f);
-            fn_1_A678(quizWork->unk16[1], 0, HU3D_MOTATTR_LOOP, 16.0f);
+            fn_1_A678(quizWork->unk16[0], 0, 16.0f, HU3D_MOTATTR_LOOP);
+            fn_1_A678(quizWork->unk16[1], 0, 16.0f, HU3D_MOTATTR_LOOP);
         }
     } else if (quizWork->unk14[0] == 1 && quizWork->unk14[1] == 2) {
         fn_1_DF9C(0);
@@ -1826,14 +1833,14 @@ s32 fn_1_8590(void)
             process->property = (void *)quizWork->unk16[0];
             fn_1_11424();
             HuPrcSleep(185);
-            fn_1_A678(quizWork->unk16[0], 0, HU3D_MOTATTR_LOOP, 16.0f);
+            fn_1_A678(quizWork->unk16[0], 0, 16.0f, HU3D_MOTATTR_LOOP);
         } else {
             HuAudFXPlay(lbl_1_data_3E0[quizWork->charNo[quizWork->unk16[0]]]);
-            fn_1_A678(quizWork->unk16[0], 8, 0, 8.0f);
+            fn_1_A678(quizWork->unk16[0], 8, 8.0f, 0);
             HuPrcSleep(8);
             fn_1_10E28();
             HuPrcSleep(120);
-            fn_1_A678(quizWork->unk16[0], 0, HU3D_MOTATTR_LOOP, 16.0f);
+            fn_1_A678(quizWork->unk16[0], 0, 16.0f, HU3D_MOTATTR_LOOP);
         }
     }
     return result;
@@ -1846,9 +1853,9 @@ void fn_1_9284(s32 no)
         fn_1_9934(0, quizWork->unk16[no]);
         HuAudFXPlay(lbl_1_data_3B4[quizWork->charNo[quizWork->unk16[no]]]);
         CharMotionVoiceOnSet(quizWork->charNo[quizWork->unk16[no]], lbl_1_data_420[7], 0);
-        fn_1_A678(quizWork->unk16[no], 7, 0, 8.0f);
+        fn_1_A678(quizWork->unk16[no], 7, 8.0f, 0);
         fn_1_A748(quizWork->unk16[no]);
-        fn_1_A678(quizWork->unk16[no], 0, HU3D_MOTATTR_LOOP, 8.0f);
+        fn_1_A678(quizWork->unk16[no], 0, 8.0f, HU3D_MOTATTR_LOOP);
         fn_1_A088(quizWork->winPlayer, quizWork->unk1C * 2);
     } else {
         if (mqFn_9330() == 1) {
@@ -1856,9 +1863,9 @@ void fn_1_9284(s32 no)
             fn_1_9934(1, quizWork->unk16[no]);
             HuAudFXPlay(lbl_1_data_3B4[quizWork->charNo[quizWork->unk16[no]]]);
             CharMotionVoiceOnSet(quizWork->charNo[quizWork->unk16[no]], lbl_1_data_420[7], 0);
-            fn_1_A678(quizWork->unk16[no], 7, 0, 8.0f);
+            fn_1_A678(quizWork->unk16[no], 7, 8.0f, 0);
             fn_1_A748(quizWork->unk16[no]);
-            fn_1_A678(quizWork->unk16[no], 0, HU3D_MOTATTR_LOOP, 8.0f);
+            fn_1_A678(quizWork->unk16[no], 0, 8.0f, HU3D_MOTATTR_LOOP);
             fn_1_A088(quizWork->winPlayer, quizWork->unk1C * 3);
         } else {
             if (mqFn_9330() == 6) {
@@ -1868,9 +1875,9 @@ void fn_1_9284(s32 no)
                 fn_1_100BC();
                 HuAudFXPlay(lbl_1_data_3B4[quizWork->charNo[quizWork->unk16[no]]]);
                 CharMotionVoiceOnSet(quizWork->charNo[quizWork->unk16[no]], lbl_1_data_420[7], 0);
-                fn_1_A678(quizWork->unk16[no], 7, 0, 8.0f);
+                fn_1_A678(quizWork->unk16[no], 7, 8.0f, 0);
                 fn_1_A748(quizWork->unk16[no]);
-                fn_1_A678(quizWork->unk16[no], 0, HU3D_MOTATTR_LOOP, 8.0f);
+                fn_1_A678(quizWork->unk16[no], 0, 8.0f, HU3D_MOTATTR_LOOP);
                 fn_1_A088(quizWork->winPlayer, quizWork->unk1C);
             }
         }
@@ -1889,13 +1896,13 @@ void fn_1_9860(void)
     playerNo = (s32)proc->property;
     Hu3DModelAttrReset(lbl_1_bss_1F0[playerNo], HU3D_ATTR_DISPOFF);
     HuAudFXPlay(1289);
-    fn_1_A678(playerNo, 3, 0, 16.0f);
+    fn_1_A678(playerNo, 3, 16.0f, 0);
     HuPrcSleep(16);
     do {
         HuPrcVSleep();
     } while (Hu3DMotionEndCheck(lbl_1_bss_2FC[playerNo]) == 0);
     Hu3DModelAttrSet(lbl_1_bss_1F0[playerNo], HU3D_ATTR_DISPOFF);
-    fn_1_A678(playerNo, 6, HU3D_MOTATTR_LOOP, 16.0f);
+    fn_1_A678(playerNo, 6, 16.0f, HU3D_MOTATTR_LOOP);
     HuPrcEnd();
     while (1) {
         HuPrcVSleep();
@@ -1976,7 +1983,7 @@ void fn_1_9DB8(s32 playerNo, s32 score)
 
     proc = 0;
     proc = HuPrcChildCreate(fn_1_9E28, 100, 0x1800, 0, lbl_1_bss_288);
-    proc->property = (void *)(playerNo * 0x10000 | (u16)score);
+    proc->property = (void *)((playerNo << 16) | (u16)score);
 }
 
 void fn_1_9E28(void)
@@ -2018,7 +2025,7 @@ void fn_1_9F38(s32 playerNo, s32 score)
 
     proc = 0;
     proc = HuPrcChildCreate(fn_1_9FA8, 100, 0x1800, 0, lbl_1_bss_288);
-    proc->property = (void *)(playerNo * 0x10000 | (u16)score);
+    proc->property = (void *)((playerNo << 16) | (u16)score);
 }
 
 void fn_1_9FA8(void)
@@ -2135,10 +2142,11 @@ void fn_1_A348(OMOBJ *obj)
     if (omSysExitReq != 0) {
         HuAudSStreamFadeOut(mqBss_1F4, 600);
         WipeCreate(WIPE_MODE_OUT, WIPE_TYPE_NORMAL, 60);
+        obj->objFunc = fn_1_A290;
     }
 }
 
-void fn_1_A3B4(s32 no, s32 motNo, u32 attr, float time)
+void fn_1_A3B4(s32 no, s32 motNo, float time, u32 attr)
 {
     s16 motId;
 
@@ -2148,7 +2156,6 @@ void fn_1_A3B4(s32 no, s32 motNo, u32 attr, float time)
     }
 }
 
-
 void fn_1_A484(s32 no)
 {
     do {
@@ -2156,7 +2163,7 @@ void fn_1_A484(s32 no)
     } while (Hu3DMotionEndCheck(lbl_1_bss_2A6[no]) == 0);
 }
 
-void fn_1_A4CC(s32 motNo, u32 attr, float time)
+void fn_1_A4CC(s32 motNo, float time, u32 attr)
 {
     s16 motId;
 
@@ -2166,4 +2173,3 @@ void fn_1_A4CC(s32 motNo, u32 attr, float time)
     }
 }
 
-#include "REL/micquiz/micquiz.inc"
