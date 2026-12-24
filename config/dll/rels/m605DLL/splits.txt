@@ -57,13 +57,23 @@ REL/m605DLL/state.cpp:
 	.data       start:0x00000298 end:0x00000478
 	.bss        start:0x00000070 end:0x00000080
 
-REL/m605DLL/tu_7200.cpp:
+REL/m605DLL/player.cpp:
 	.text       start:0x00007200 end:0x0000A7D8
 	.ctors      start:0x0000000C end:0x00000010
+	.rodata     start:0x00000338 end:0x00000408
+	.data       start:0x00000478 end:0x00000528
+	.bss        start:0x00000080 end:0x00000098
 
-REL/m605DLL/tu_A7D8.cpp:
-	.text       start:0x0000A7D8 end:0x0000BDD8
+REL/m605DLL/com.cpp:
+	.text       start:0x0000A7D8 end:0x0000B42C
+	.rodata     start:0x00000408 end:0x00000468
+
+REL/m605DLL/torch.cpp:
+	.text       start:0x0000B42C end:0x0000BDD8
 	.ctors      start:0x00000010 end:0x00000014
+	.rodata     start:0x00000468 end:0x000004B0
+	.data       start:0x00000528 end:0x00000540
+	.bss        start:0x00000098 end:0x000000A0
 
 REL/m605DLL/sound3d.cpp:
 	.text       start:0x0000BDD8 end:0x0000E1B4

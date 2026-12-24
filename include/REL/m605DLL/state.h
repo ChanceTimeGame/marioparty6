@@ -33,6 +33,10 @@ public:
     virtual void update(CPlayer *player) {}
     virtual void end(CPlayer *player) {}
     const char *getName();
+    void begin(CPlayer *player) { start(player); }
+    void run(CPlayer *player) { update(player); }
+    void finish(CPlayer *player) { end(player); }
+    int getNo() const { return m_no; }
 
     int m_no; /* 0x4 */
 };
@@ -47,14 +51,14 @@ public:
 /* looks around */
 class CStateKyoro : public CStateIdle {
 public:
-    CStateKyoro() : CStateIdle(STATE_KYORO) {}
+    CStateKyoro() {} /* its number stays STATE_IDLE */
     virtual void start(CPlayer *player);
 };
 
 /* the ball has come down */
 class CStateBikkuri : public CStateIdle {
 public:
-    CStateBikkuri() : CStateIdle(STATE_BIKKURI) {}
+    CStateBikkuri() {} /* the same */
     virtual void start(CPlayer *player);
 };
 

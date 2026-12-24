@@ -25,6 +25,8 @@ public:
     void checkSphere(const Vec *from, const Vec *to, float radius, std::vector<CTriHit> *hit);
 
     u16 getAttr() const { return m_attr; }
+    const CPlane &getPlane() const { return m_plane; }
+    float getTime() const { return m_time; }
 
     CPlane m_plane;     /* 0x00 of the nearest hit */
     u16 m_attr;         /* 0x10 */

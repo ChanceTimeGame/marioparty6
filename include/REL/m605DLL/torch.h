@@ -12,6 +12,8 @@ public:
     CTorch(ANIMDATA *anim);
     virtual ~CTorch();
     virtual void on_update();
+    static void Hook(HU3D_MODEL *modelP, HU3D_PARTICLE *particle, Mtx mtx);
+    void hook(HU3D_MODEL *modelP, HU3D_PARTICLE *particle, Mtx mtx);
 };
 
 } // namespace m605

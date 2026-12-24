@@ -105,6 +105,16 @@ inline void SetCenter(CSphere *sphere, const Vec &v)
     CopyVec(*pos, v);
 }
 
+/* a vector made in place */
+struct CVec3 : public Vec {
+    CVec3(float px, float py, float pz)
+    {
+        x = px;
+        y = py;
+        z = pz;
+    }
+};
+
 inline float Length(const Vec &v)
 {
     return PSVECMag(&v);
