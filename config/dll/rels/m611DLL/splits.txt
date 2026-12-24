@@ -5,3 +5,177 @@ Sections:
 	.rodata     type:rodata align:32
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/m611DLL/angle.cpp:
+	.text       start:0x00000000 end:0x0000021C
+	.rodata     start:0x00000000 end:0x00000018
+
+REL/m611DLL/tu_021C.cpp:
+	.text       start:0x0000021C end:0x000015FC
+	.ctors      start:0x00000000 end:0x00000004
+
+REL/m611DLL/tu_15FC.cpp:
+	.text       start:0x000015FC end:0x00001CD0
+	.ctors      start:0x00000004 end:0x00000008
+
+REL/m611DLL/tu_1CD0.cpp:
+	.text       start:0x00001CD0 end:0x00002A2C
+	.ctors      start:0x00000008 end:0x0000000C
+
+REL/m611DLL/tu_2A2C.cpp:
+	.text       start:0x00002A2C end:0x00002B64
+	.ctors      start:0x0000000C end:0x00000010
+
+REL/m611DLL/tu_2B64.cpp:
+	.text       start:0x00002B64 end:0x0000A550
+	.ctors      start:0x00000010 end:0x00000014
+
+REL/m611DLL/tu_A550.cpp:
+	.text       start:0x0000A550 end:0x0000B988
+	.ctors      start:0x00000014 end:0x00000018
+
+REL/m611DLL/tu_B988.cpp:
+	.text       start:0x0000B988 end:0x00011F58
+	.ctors      start:0x00000018 end:0x0000001C
+
+REL/m611DLL/tu_11F58.cpp:
+	.text       start:0x00011F58 end:0x0001568C
+	.ctors      start:0x0000001C end:0x00000020
+
+REL/m611DLL/sound3d.cpp:
+	.text       start:0x0001568C end:0x00017A68
+	.rodata     start:0x00000E18 end:0x00000E50
+	.data       start:0x00000438 end:0x00000508
+
+REL/m611DLL/heap.cpp:
+	.text       start:0x00017A68 end:0x00017BE8
+	.rodata     start:0x00000E50 end:0x00000E88
+	.data       start:0x00000508 end:0x00000528
+	.bss        start:0x00000200 end:0x00000204
+
+REL/global_destructor_chain.c:
+	.text       start:0x00017BE8 end:0x00017C70
+	.dtors      start:0x00000000 end:0x00000004
+	.bss        start:0x00000208 end:0x0000020C
+
+REL/ptmf.c:
+	.text       start:0x00017C70 end:0x00017DB8
+	.rodata     start:0x00000E88 end:0x00000E94
+
+REL/m611DLL/new.cpp:
+	.text       start:0x00017DB8 end:0x00017F80
+	.rodata     start:0x00000EA0 end:0x00000ED8
+	.data       start:0x00000528 end:0x00000550
+
+REL/m611DLL/camera.cpp:
+	.text       start:0x00017F80 end:0x0001878C
+	.rodata     start:0x00000ED8 end:0x00000F48
+
+REL/m611DLL/camera_ut0.cpp:
+	.text       start:0x0001878C end:0x0001A330
+	.rodata     start:0x00000F48 end:0x00000FA8
+	.data       start:0x00000550 end:0x000005A8
+
+REL/m611DLL/camera_ut1.cpp:
+	.text       start:0x0001A330 end:0x0001A6B4
+	.rodata     start:0x00000FA8 end:0x00000FF0
+
+REL/m611DLL/ctrl_point.cpp:
+	.text       start:0x0001A6B4 end:0x0001ABF0
+	.rodata     start:0x00000FF0 end:0x00000FF8
+	.data       start:0x000005A8 end:0x000005E0
+	.bss        start:0x00000210 end:0x00000218
+
+REL/m611DLL/debug.cpp:
+	.text       start:0x0001ABF0 end:0x0001AE38
+	.rodata     start:0x00000FF8 end:0x00001050
+
+REL/m611DLL/event.cpp:
+	.text       start:0x0001AE38 end:0x00020AD0
+	.rodata     start:0x00001050 end:0x000010B0
+	.data       start:0x000005E0 end:0x000006D0
+	.bss        start:0x00000218 end:0x0000021C
+
+REL/m611DLL/game_object.cpp:
+	.text       start:0x00020AD0 end:0x00020C48
+	.rodata     start:0x000010B0 end:0x000010F0
+	.data       start:0x000006D0 end:0x000006F8
+
+REL/m611DLL/game_object_man.cpp:
+	.text       start:0x00020C48 end:0x000230C0
+	.rodata     start:0x000010F0 end:0x00001130
+	.data       start:0x000006F8 end:0x00000780
+
+REL/m611DLL/divide.cpp:
+	.text       start:0x000230C0 end:0x000231A4
+
+REL/m611DLL/free.cpp:
+	.text       start:0x000231A4 end:0x00023468
+	.data       start:0x00000780 end:0x000007A0
+
+REL/m611DLL/linknode.cpp:
+	.text       start:0x00023468 end:0x00023E44
+	.rodata     start:0x00001130 end:0x00001170
+
+REL/m611DLL/gameobject.cpp:
+	.text       start:0x00023E44 end:0x00024160
+	.ctors      start:0x00000020 end:0x00000024
+	.bss        start:0x00000228 end:0x00000240
+
+REL/m611DLL/minigame_core.cpp:
+	.text       start:0x00024160 end:0x00024CDC
+	.ctors      start:0x00000024 end:0x00000028
+	.rodata     start:0x00001170 end:0x000011C8
+	.data       start:0x000007A0 end:0x000007D8
+	.bss        start:0x00000240 end:0x0000024C
+
+REL/m611DLL/model.cpp:
+	.text       start:0x00024CDC end:0x0002616C
+	.rodata     start:0x000011C8 end:0x000011D0
+	.data       start:0x000007D8 end:0x000007F8
+	.bss        start:0x00000250 end:0x00000252
+
+REL/m611DLL/mt19937.cpp:
+	.text       start:0x0002616C end:0x0002716C
+	.rodata     start:0x000011D0 end:0x00001240
+
+REL/m611DLL/p_info.cpp:
+	.text       start:0x0002716C end:0x00028088
+	.rodata     start:0x00001240 end:0x00001258
+	.data       start:0x000007F8 end:0x00000880
+
+REL/m611DLL/random.cpp:
+	.text       start:0x00028088 end:0x00028218
+	.ctors      start:0x00000028 end:0x0000002C
+	.rodata     start:0x00001258 end:0x00001298
+	.bss        start:0x00000258 end:0x00000C20
+
+REL/runtime.c:
+	.text       start:0x00028218 end:0x00028C5C
+	.rodata     start:0x00001298 end:0x000012B0
+
+REL/m611DLL/scene_shadow.cpp:
+	.text       start:0x00028C5C end:0x0002ABB4
+	.rodata     start:0x000012B0 end:0x00001330
+	.data       start:0x00000880 end:0x000008E8
+	.bss        start:0x00000C20 end:0x00000C28
+
+REL/m611DLL/startup.cpp:
+	.text       start:0x0002ABB4 end:0x0002AC5C
+	.rodata     start:0x00001330 end:0x00001370
+
+REL/m611DLL/subthread.cpp:
+	.text       start:0x0002AC5C end:0x0002AF48
+	.rodata     start:0x00001370 end:0x000013B0
+	.data       start:0x000008E8 end:0x00000948
+
+REL/m611DLL/thread.cpp:
+	.text       start:0x0002AF48 end:0x0002B3C0
+	.rodata     start:0x000013B0 end:0x00001400
+	.data       start:0x00000948 end:0x000009F4
+	.bss        start:0x00000C28 end:0x00000C29
+
+REL/m611DLL/timer.cpp:
+	.text       start:0x0002B3C0 end:0x0002B80C
+	.rodata     start:0x00001400 end:0x0000143D
+	.data       start:0x000009F8 end:0x00000A15

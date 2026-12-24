@@ -5,3 +5,161 @@ Sections:
 	.rodata     type:rodata align:32
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/m628DLL/tu_0000.cpp:
+	.text       start:0x00000000 end:0x0000452C
+	.ctors      start:0x00000000 end:0x00000004
+
+REL/m628DLL/tu_452C.cpp:
+	.text       start:0x0000452C end:0x00004D4C
+	.ctors      start:0x00000004 end:0x00000008
+
+REL/m628DLL/tu_4D4C.cpp:
+	.text       start:0x00004D4C end:0x0000FE08
+	.ctors      start:0x00000008 end:0x0000000C
+
+REL/m628DLL/tu_FE08.cpp:
+	.text       start:0x0000FE08 end:0x00011FB8
+	.ctors      start:0x0000000C end:0x00000010
+
+REL/m628DLL/tu_11FB8.cpp:
+	.text       start:0x00011FB8 end:0x00013500
+	.ctors      start:0x00000010 end:0x00000014
+
+REL/m628DLL/tu_13500.cpp:
+	.text       start:0x00013500 end:0x00015AE0
+	.ctors      start:0x00000014 end:0x00000018
+
+REL/m628DLL/sound3d.cpp:
+	.text       start:0x00015AE0 end:0x00017EBC
+	.rodata     start:0x00000478 end:0x000004B0
+	.data       start:0x00000970 end:0x00000A40
+
+REL/m628DLL/heap.cpp:
+	.text       start:0x00017EBC end:0x0001803C
+	.rodata     start:0x000004B0 end:0x000004E8
+	.data       start:0x00000A40 end:0x00000A60
+	.bss        start:0x00000080 end:0x00000084
+
+REL/global_destructor_chain.c:
+	.text       start:0x0001803C end:0x000180C4
+	.dtors      start:0x00000000 end:0x00000004
+	.bss        start:0x00000088 end:0x0000008C
+
+REL/ptmf.c:
+	.text       start:0x000180C4 end:0x0001820C
+	.rodata     start:0x000004E8 end:0x000004F4
+
+REL/m628DLL/new.cpp:
+	.text       start:0x0001820C end:0x000183D4
+	.rodata     start:0x000004F8 end:0x00000530
+	.data       start:0x00000A60 end:0x00000A88
+
+REL/m628DLL/com_pad.cpp:
+	.text       start:0x000183D4 end:0x00018E90
+	.rodata     start:0x00000530 end:0x00000588
+
+REL/m628DLL/camera.cpp:
+	.text       start:0x00018E90 end:0x0001969C
+	.rodata     start:0x00000588 end:0x000005F8
+
+REL/m628DLL/chara.cpp:
+	.text       start:0x0001969C end:0x00019830
+	.rodata     start:0x000005F8 end:0x00000630
+
+REL/m628DLL/chara_motion.cpp:
+	.text       start:0x00019830 end:0x0001A7D0
+	.rodata     start:0x00000630 end:0x00000670
+	.data       start:0x00000A88 end:0x00001790
+
+REL/m628DLL/event.cpp:
+	.text       start:0x0001A7D0 end:0x00020410
+	.rodata     start:0x00000670 end:0x000006D0
+	.data       start:0x00001790 end:0x00001870
+	.bss        start:0x00000090 end:0x00000094
+
+REL/m628DLL/event_hm.cpp:
+	.text       start:0x00020410 end:0x000210E0
+	.rodata     start:0x000006D0 end:0x00000708
+	.data       start:0x00001870 end:0x000018B8
+
+REL/m628DLL/game_object.cpp:
+	.text       start:0x000210E0 end:0x00021258
+	.rodata     start:0x00000708 end:0x00000748
+	.data       start:0x000018B8 end:0x000018E0
+
+REL/m628DLL/game_object2.cpp:
+	.text       start:0x00021258 end:0x00021388
+	.rodata     start:0x00000748 end:0x00000788
+	.data       start:0x000018E0 end:0x000018F8
+
+REL/m628DLL/game_object_man.cpp:
+	.text       start:0x00021388 end:0x00023800
+	.rodata     start:0x00000788 end:0x000007C8
+	.data       start:0x000018F8 end:0x00001980
+
+REL/m628DLL/divide.cpp:
+	.text       start:0x00023800 end:0x000238E4
+
+REL/m628DLL/free.cpp:
+	.text       start:0x000238E4 end:0x00023BA8
+	.data       start:0x00001980 end:0x000019A0
+
+REL/m628DLL/linknode.cpp:
+	.text       start:0x00023BA8 end:0x00024584
+	.rodata     start:0x000007C8 end:0x00000808
+
+REL/m628DLL/minigame_core.cpp:
+	.text       start:0x00024584 end:0x00025100
+	.ctors      start:0x00000018 end:0x0000001C
+	.rodata     start:0x00000808 end:0x00000860
+	.data       start:0x000019A0 end:0x000019D8
+	.bss        start:0x00000098 end:0x000000A4
+
+REL/m628DLL/model.cpp:
+	.text       start:0x00025100 end:0x00026590
+	.rodata     start:0x00000860 end:0x00000868
+	.data       start:0x000019D8 end:0x000019F8
+	.bss        start:0x000000A8 end:0x000000AA
+
+REL/m628DLL/mt19937.cpp:
+	.text       start:0x00026590 end:0x00027590
+	.rodata     start:0x00000868 end:0x000008D8
+
+REL/m628DLL/p_chara.cpp:
+	.text       start:0x00027590 end:0x00027650
+
+REL/m628DLL/p_info.cpp:
+	.text       start:0x00027650 end:0x0002856C
+	.rodata     start:0x000008D8 end:0x000008F0
+	.data       start:0x000019F8 end:0x00001A80
+
+REL/m628DLL/random.cpp:
+	.text       start:0x0002856C end:0x000286FC
+	.ctors      start:0x0000001C end:0x00000020
+	.rodata     start:0x000008F0 end:0x00000930
+	.bss        start:0x000000B0 end:0x00000A78
+
+REL/runtime.c:
+	.text       start:0x000286FC end:0x00029140
+	.rodata     start:0x00000930 end:0x00000948
+
+REL/m628DLL/startup.cpp:
+	.text       start:0x00029140 end:0x000291E8
+	.rodata     start:0x00000948 end:0x00000988
+
+REL/m628DLL/subthread.cpp:
+	.text       start:0x000291E8 end:0x000294D4
+	.rodata     start:0x00000988 end:0x000009C8
+	.data       start:0x00001A80 end:0x00001AE0
+
+REL/m628DLL/thread.cpp:
+	.text       start:0x000294D4 end:0x0002994C
+	.rodata     start:0x000009C8 end:0x00000A18
+	.data       start:0x00001AE0 end:0x00001B8C
+	.bss        start:0x00000A78 end:0x00000A79
+
+REL/m628DLL/timer.cpp:
+	.text       start:0x0002994C end:0x00029D98
+	.rodata     start:0x00000A18 end:0x00000A55
+	.data       start:0x00001B90 end:0x00001BAD
