@@ -250,7 +250,7 @@ void fn_1_131BC(s16 no, f32 tpLvl);
 s32 fn_1_13318(HuVecF pos1, f32 radius1, HuVecF pos2, f32 radius2);
 s32 fn_1_133A4(HuVecF pos, HuVecF *vel, f32 radius, HuVecF planePos, HuVecF normal, f32 rate);
 s32 fn_1_137DC(HuVecF pos1, HuVecF prev1, HuVecF *vel1, f32 radius1, f32 height1, HuVecF pos2, HuVecF prev2, HuVecF *vel2, f32 radius2, f32 height2);
-s32 fn_1_13AA8(HuVecF pos, f32 top, f32 bottom, f32 left, f32 right);
+s32 fn_1_13AA8(f32 top, f32 bottom, f32 left, f32 right, HuVecF pos);
 
 /* main.c */
 void fn_1_13B88(void);

@@ -95,7 +95,7 @@ s32 fn_1_137DC(HuVecF pos1, HuVecF prev1, HuVecF *vel1, f32 radius1, f32 height1
     return 0;
 }
 
-s32 fn_1_13AA8(HuVecF pos, f32 top, f32 bottom, f32 left, f32 right)
+s32 fn_1_13AA8(f32 top, f32 bottom, f32 left, f32 right, HuVecF pos)
 {
     if (left < pos.x && pos.x < right && bottom < pos.y && pos.y < top) {
         return 1;
