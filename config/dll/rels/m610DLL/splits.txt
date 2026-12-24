@@ -31,9 +31,23 @@ REL/m610DLL/cart.cpp:
 	.rodata     start:0x00000360 end:0x000003E0
 	.data       start:0x00000188 end:0x000001F8
 
-REL/m610DLL/tu_B858.cpp:
-	.text       start:0x0000B858 end:0x0000DDB4
+REL/m610DLL/hit.cpp:
+	.text       start:0x0000B858 end:0x0000BF90
+	.rodata     start:0x000003E0 end:0x000003E8
+	.data       start:0x000001F8 end:0x00000230
+	.bss        start:0x00000018 end:0x00000020
+
+REL/m610DLL/winner.cpp:
+	.text       start:0x0000BF90 end:0x0000C6E4
+	.rodata     start:0x000003E8 end:0x00000458
+	.data       start:0x00000230 end:0x00000240
+
+REL/m610DLL/obstacle.cpp:
+	.text       start:0x0000C6E4 end:0x0000DDB4
 	.ctors      start:0x00000000 end:0x00000004
+	.rodata     start:0x00000458 end:0x00000518
+	.data       start:0x00000240 end:0x00000338
+	.bss        start:0x00000020 end:0x00000038
 
 REL/m610DLL/world.cpp:
 	.text       start:0x0000DDB4 end:0x0000F42C

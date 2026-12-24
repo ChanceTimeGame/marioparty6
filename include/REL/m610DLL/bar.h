@@ -1,4 +1,4 @@
-/* bar.h -- m610::CBar (bar.cpp): the turning bars and what they touch. The names are guesses. */
+/* bar.h -- m610::CBar (obstacle.cpp): the turning bars and what they touch. The names are guesses. */
 #ifndef M610DLL_BAR_H
 #define M610DLL_BAR_H
 
@@ -10,12 +10,13 @@
 namespace m610 {
 
 /* a bar that a cart can touch. Size 0x38 */
-class CBarHit : public CHitObj {
+class CBarHit {
 public:
-    CBarHit() : CHitObj(HIT_BAR, this) {}
+    CBarHit() : m_hit(HIT_BAR, this) {}
 
-    Vec m_start; /* 0x20 */
-    Vec m_end;   /* 0x2C */
+    CHitObj m_hit; /* 0x00 */
+    Vec m_start;   /* 0x20 */
+    Vec m_end;     /* 0x2C */
 };
 
 /* Size 0x28 */
@@ -28,7 +29,7 @@ public:
 private:
     enum { BAR_MAX = 5 };
 
-    std::auto_ptr<CModel> m_model;        /* 0x10 */
+    std::auto_ptr<CModel> m_model;         /* 0x10 */
     std::auto_ptr<CBarHit> m_hit[BAR_MAX]; /* 0x14 */
 };
 

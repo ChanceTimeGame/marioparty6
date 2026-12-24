@@ -1,4 +1,4 @@
-/* battan.h -- m610::CBattan (battan.cpp): a flier over the course. The names are guesses. */
+/* battan.h -- m610::CBattan (obstacle.cpp): a flier over the course. The names are guesses. */
 #ifndef M610DLL_BATTAN_H
 #define M610DLL_BATTAN_H
 
