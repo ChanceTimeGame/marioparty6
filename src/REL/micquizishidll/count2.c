@@ -1,6 +1,16 @@
 /* Counting quiz 2: the objects stand in the dark, a search light goes over them */
+/* Retail keeps include/math.h out of this file: its .rodata has no sqrtf statics */
+#define _MATH_H
+/* and it calls Hu3DGLightSpotSet(lightId, cutoff, spotFunc) with another order of the arguments than its definition has */
+#define Hu3DGLightSpotSet Hu3DGLightSpotSet_proto
 #include "REL/micquizishidll/ishi.h"
-#include "math.h"
+#undef Hu3DGLightSpotSet
+void Hu3DGLightSpotSet(HU3D_LIGHTID lightId, float cutoff, GXSpotFn spotFunc);
+
+#define M_PI 3.141592653589793
+
+double sin(double x);
+double cos(double x);
 
 /* .bss comes out in reverse definition order */
 s32 lbl_1_bss_D4C; /* unused */
@@ -68,7 +78,7 @@ void fn_1_1706C(void)
     Hu3DGLightPosAimSetV(lbl_1_bss_D40, &lbl_1_data_850, &lbl_1_data_85C);
     Hu3DGLightColorSet(lbl_1_bss_D40, lbl_1_data_880.r, lbl_1_data_880.g, lbl_1_data_880.b, lbl_1_data_880.a);
     lbl_1_bss_8AC = lbl_1_bss_8A8 = lbl_1_bss_8A4 = lbl_1_bss_8A0 = 0;
-    Hu3DGLightSpotSet(lbl_1_bss_D40, 2, lbl_1_data_898[lbl_1_bss_100]);
+    Hu3DGLightSpotSet(lbl_1_bss_D40, lbl_1_data_898[lbl_1_bss_100], GX_SP_COS);
     Hu3DGLightStaticSet(lbl_1_bss_D40, 1);
     Hu3DShadowCreate(20.0f, 10.0f, 8000.0f);
     Hu3DShadowColSet(16, 16, 16);
