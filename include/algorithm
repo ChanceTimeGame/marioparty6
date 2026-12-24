@@ -90,6 +90,17 @@ inline const T& min(const T& a, const T& b)
 	return b < a ? b : a;
 }
 
+// count_if (m605 player.cpp)
+template <class InputIterator, class Predicate>
+inline int count_if(InputIterator first, InputIterator last, Predicate pred)
+{
+	int n = 0;
+	for (; first != last; ++first)
+		if (pred(*first))
+			++n;
+	return n;
+}
+
 // max (m537 player <deque>: cdeque::push_back/insert `max(capacity, size_type(1))`): `(a < b) ? b : a` by reference.
 template <class T>
 inline const T& max(const T& a, const T& b)

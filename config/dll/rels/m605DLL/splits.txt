@@ -6,25 +6,74 @@ Sections:
 	.data       type:data align:8
 	.bss        type:bss align:8
 
-REL/m605DLL/tu_0000.cpp:
-	.text       start:0x00000000 end:0x000000E0
+REL/m605DLL/objectsetup.cpp:
+	.text       start:0x00000000 end:0x000000FC
 	.ctors      start:0x00000000 end:0x00000004
+	.rodata     start:0x00000000 end:0x00000028
+	.bss        start:0x00000000 end:0x0000000C
 
-REL/m605DLL/tu_00E0.cpp:
-	.text       start:0x000000E0 end:0x00000F88
+REL/m605DLL/world.cpp:
+	.text       start:0x000000FC end:0x00000834
+	.data       start:0x00000000 end:0x00000030
+
+REL/m605DLL/gamemaster.cpp:
+	.text       start:0x00000834 end:0x00000FA8
 	.ctors      start:0x00000004 end:0x00000008
+	.rodata     start:0x00000028 end:0x00000070
+	.data       start:0x00000030 end:0x00000088
+	.bss        start:0x00000018 end:0x00000050
 
-REL/m605DLL/tu_0F88.cpp:
-	.text       start:0x00000F88 end:0x00007200
+REL/m605DLL/ball.cpp:
+	.text       start:0x00000FA8 end:0x0000201C
+	.rodata     start:0x00000070 end:0x000000D8
+	.data       start:0x00000088 end:0x000000E0
+	.bss        start:0x00000050 end:0x00000060
+
+REL/m605DLL/camera_obj.cpp:
+	.text       start:0x0000201C end:0x00002FD4
+	.rodata     start:0x000000D8 end:0x00000188
+	.data       start:0x000000E0 end:0x00000140
+
+REL/m605DLL/effect.cpp:
+	.text       start:0x00002FD4 end:0x00003AEC
+	.rodata     start:0x00000188 end:0x00000228
+	.data       start:0x00000140 end:0x00000160
+
+REL/m605DLL/stage.cpp:
+	.text       start:0x00003AEC end:0x00005554
+	.rodata     start:0x00000228 end:0x000002A8
+	.data       start:0x00000160 end:0x00000268
+	.bss        start:0x00000060 end:0x00000070
+
+REL/m605DLL/obstacle.cpp:
+	.text       start:0x00005554 end:0x00005BF8
+	.rodata     start:0x000002A8 end:0x000002C0
+	.data       start:0x00000268 end:0x00000298
+
+REL/m605DLL/state.cpp:
+	.text       start:0x00005BF8 end:0x00007200
 	.ctors      start:0x00000008 end:0x0000000C
+	.rodata     start:0x000002C0 end:0x00000338
+	.data       start:0x00000298 end:0x00000478
+	.bss        start:0x00000070 end:0x00000080
 
-REL/m605DLL/tu_7200.cpp:
+REL/m605DLL/player.cpp:
 	.text       start:0x00007200 end:0x0000A7D8
 	.ctors      start:0x0000000C end:0x00000010
+	.rodata     start:0x00000338 end:0x00000408
+	.data       start:0x00000478 end:0x00000528
+	.bss        start:0x00000080 end:0x00000098
 
-REL/m605DLL/tu_A7D8.cpp:
-	.text       start:0x0000A7D8 end:0x0000BDD8
+REL/m605DLL/com.cpp:
+	.text       start:0x0000A7D8 end:0x0000B42C
+	.rodata     start:0x00000408 end:0x00000468
+
+REL/m605DLL/torch.cpp:
+	.text       start:0x0000B42C end:0x0000BDD8
 	.ctors      start:0x00000010 end:0x00000014
+	.rodata     start:0x00000468 end:0x000004B0
+	.data       start:0x00000528 end:0x00000540
+	.bss        start:0x00000098 end:0x000000A0
 
 REL/m605DLL/sound3d.cpp:
 	.text       start:0x0000BDD8 end:0x0000E1B4
@@ -104,8 +153,10 @@ REL/m605DLL/game_object_man.cpp:
 	.rodata     start:0x00000830 end:0x00000870
 	.data       start:0x00001540 end:0x000015C8
 
-REL/m605DLL/tu_1B5A0.cpp:
+REL/m605DLL/hu_archive.cpp:
 	.text       start:0x0001B5A0 end:0x0001BBCC
+	.rodata     start:0x00000870 end:0x000008B0
+	.data       start:0x000015C8 end:0x00001610
 
 REL/m605DLL/divide.cpp:
 	.text       start:0x0001BBCC end:0x0001BCB0
@@ -130,8 +181,13 @@ REL/m605DLL/minigame_core.cpp:
 	.data       start:0x00001630 end:0x00001668
 	.bss        start:0x000000D8 end:0x000000E4
 
-REL/m605DLL/tu_1D7E8.cpp:
-	.text       start:0x0001D7E8 end:0x0001DD60
+REL/m605DLL/misc_diff_deg.cpp:
+	.text       start:0x0001D7E8 end:0x0001DA04
+	.rodata     start:0x00000948 end:0x000009A0
+
+REL/m605DLL/misc_rotarc.cpp:
+	.text       start:0x0001DA04 end:0x0001DD60
+	.rodata     start:0x000009A0 end:0x00000A08
 
 REL/m605DLL/model.cpp:
 	.text       start:0x0001DD60 end:0x0001F1F0
@@ -143,8 +199,20 @@ REL/m605DLL/mt19937.cpp:
 	.text       start:0x0001F1F0 end:0x000201F0
 	.rodata     start:0x00000A10 end:0x00000A80
 
-REL/m605DLL/tu_201F0.cpp:
-	.text       start:0x000201F0 end:0x00021930
+REL/m605DLL/octtree.cpp:
+	.text       start:0x000201F0 end:0x000204F4
+	.rodata     start:0x00000A80 end:0x00000AC0
+	.data       start:0x00001688 end:0x000016A0
+
+REL/m605DLL/octtree_debug.cpp:
+	.text       start:0x000204F4 end:0x000215B0
+	.rodata     start:0x00000AC0 end:0x00000B48
+	.data       start:0x000016A0 end:0x000016E8
+
+REL/m605DLL/octtree_man.cpp:
+	.text       start:0x000215B0 end:0x00021930
+	.rodata     start:0x00000B48 end:0x00000B88
+	.data       start:0x000016E8 end:0x00001750
 
 REL/m605DLL/particle.cpp:
 	.text       start:0x00021930 end:0x00021C14
@@ -197,6 +265,8 @@ REL/m605DLL/thread.cpp:
 	.data       start:0x000018A0 end:0x0000194C
 	.bss        start:0x00000AC0 end:0x00000AC1
 
-REL/m605DLL/tu_26A84.cpp:
+REL/m605DLL/tri_colli.cpp:
 	.text       start:0x00026A84 end:0x00029BC8
+	.rodata     start:0x00000E20 end:0x00000E78
+	.data       start:0x00001950 end:0x000019BD
 	.bss        start:0x00000AC8 end:0x00000AD9

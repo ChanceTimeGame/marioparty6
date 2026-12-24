@@ -28,6 +28,7 @@ public:
     void deactivate();
     void activate();
     float getW() const { return w; }
+    void setW(float value) { w = value; }
 
     float x;            /* 0x00 */
     float y;            /* 0x04 */

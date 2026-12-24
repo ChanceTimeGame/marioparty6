@@ -382,6 +382,7 @@ public:
 	void erase(iterator position);
 	pair<iterator, bool> insert_unique(const value_type& x);
 	iterator insert_multi(const value_type& x);
+	void clear();
 	// map::operator[]: the value at x, inserted with a default second when absent
 	template <class K> reference find_or_insert(const K& x);
 
@@ -477,6 +478,19 @@ __tree<T, Compare, Allocator>::destroy(node_base* x)
 		destroy(x->right_);
 	value_alloc().destroy(&((node*)x)->data_);
 	node_alloc().deallocate((node*)x, 1);
+}
+
+// m605 octtree_debug.cpp
+template <class T, class Compare, class Allocator>
+void
+__tree<T, Compare, Allocator>::clear()
+{
+	if (root()) {
+		destroy(root());
+		size_.first() = 0;
+		root() = 0;
+		begin_node() = end_node();
+	}
 }
 
 template <class T, class Compare, class Allocator>
