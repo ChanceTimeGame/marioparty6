@@ -31,6 +31,13 @@ struct less
 };
 
 template <class T>
+struct equal_to
+	: public binary_function<T, T, bool>
+{
+	bool operator()(const T& x, const T& y) const { return static_cast<bool>(x == y); }
+};
+
+template <class T>
 struct greater
 	: public binary_function<T, T, bool>
 {
