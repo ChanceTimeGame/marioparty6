@@ -2178,7 +2178,7 @@ config.libs = [
             Object(Matching, "REL/m623DLL/objectsetup.cpp"),
             Object(Matching, "REL/m623DLL/gamemaster.cpp"),
             Object(NonMatching, "REL/m623DLL/stage.cpp"),
-            Object(NonMatching, "REL/m623DLL/effect.cpp"),
+            Object(Matching, "REL/m623DLL/effect.cpp"),
             Object(Matching, "REL/m623DLL/torch.cpp"),
             Object(NonMatching, "REL/m623DLL/tu_6488.cpp"),
             Object(NonMatching, "REL/m623DLL/tu_84B4.cpp"),
