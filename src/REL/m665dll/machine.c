@@ -1651,31 +1651,31 @@ void fn_1_8FC8(void)
 
 void fn_1_9740(u16 word)
 {
-    s16 temp2 = lbl_1_bss_250.soloNo;
-    M665_PLAYER *player = &lbl_1_bss_10[temp2];
-    s16 tbl[3] = { 2, 5, 10 };
-    s16 tbl2[3] = { 10, 70, 100 };
+    s16 no = lbl_1_bss_250.soloNo;
+    M665_PLAYER *player = &lbl_1_bss_10[no];
+    s16 rate[3] = { 2, 5, 10 };
+    s16 num[3] = { 10, 70, 100 };
     s32 i;
-    s16 temp;
+    s16 sel;
     s16 rand;
-    s16 temp3;
+    s16 soloNo;
 
     if (player->solo.mode == 0 && (word & M665_WORD_BOMB) != 0) {
-        temp3 = lbl_1_bss_250.soloNo;
-        fn_1_170C(temp3, 2, 8.0f);
+        soloNo = lbl_1_bss_250.soloNo;
+        fn_1_170C(soloNo, 2, 8.0f);
         player->solo.mode = 28;
         player->solo.attack = 6;
         rand = frandmod(100);
         for (i = 0; i < 3; i++) {
-            if (rand < tbl2[i]) {
-                temp = i;
+            if (rand < num[i]) {
+                sel = i;
                 break;
             }
         }
         if (i == 3) {
-            temp = 0;
+            sel = 0;
         }
-        lbl_1_bss_2E8.bombNum = tbl[temp];
+        lbl_1_bss_2E8.bombNum = rate[sel];
         lbl_1_bss_2E8.bombTimer = lbl_1_bss_2E8.bombNum * 10;
         fn_1_D25C();
     }
@@ -1685,15 +1685,15 @@ void fn_1_98AC(void)
 {
     s32 i;
     s16 mdlId;
-    s16 temp;
+    s16 baseMdlId;
 
     lbl_1_bss_2E4 = frandmod(7);
     for (i = 0; i < 7; i++) {
         if (i == 0) {
             mdlId = Hu3DModelCreate(HuDataSelHeapReadNum(DATANUM(DATA_m665, 0x1B), HU_MEMNUM_OVL, HEAP_MODEL));
-            temp = mdlId;
+            baseMdlId = mdlId;
         } else {
-            mdlId = Hu3DModelLink(temp);
+            mdlId = Hu3DModelLink(baseMdlId);
         }
         Hu3DModelAttrSet(mdlId, HU3D_ATTR_DISPOFF);
         Hu3DModelRotSet(mdlId, 0.0f, (float)frandmod(360), 0.0f);
@@ -1703,9 +1703,9 @@ void fn_1_98AC(void)
     for (i = 0; i < 7; i++) {
         if (i == 0) {
             mdlId = Hu3DModelCreate(HuDataSelHeapReadNum(DATANUM(DATA_m665, 0x1C), HU_MEMNUM_OVL, HEAP_MODEL));
-            temp = mdlId;
+            baseMdlId = mdlId;
         } else {
-            mdlId = Hu3DModelLink(temp);
+            mdlId = Hu3DModelLink(baseMdlId);
         }
         Hu3DModelAttrSet(mdlId, HU3D_ATTR_DISPOFF);
         Hu3DMotionSpeedSet(mdlId, 0.0f);
@@ -1714,9 +1714,9 @@ void fn_1_98AC(void)
     for (i = 0; i < 7; i++) {
         if (i == 0) {
             mdlId = Hu3DModelCreate(HuDataSelHeapReadNum(DATANUM(DATA_m665, 0x20), HU_MEMNUM_OVL, HEAP_MODEL));
-            temp = mdlId;
+            baseMdlId = mdlId;
         } else {
-            mdlId = Hu3DModelLink(temp);
+            mdlId = Hu3DModelLink(baseMdlId);
         }
         Hu3DModelAttrSet(mdlId, HU3D_ATTR_DISPOFF);
         Hu3DMotionSpeedSet(mdlId, 0.0f);
@@ -1729,32 +1729,32 @@ void fn_1_98AC(void)
 void fn_1_9AE8(void)
 {
     M665_GUN *gun;
-    s32 temp;
+    s32 i;
 
-    temp = 0;
-    while (temp < 7) {
+    i = 0;
+    while (i < 7) {
         gun = &lbl_1_bss_2E8.gun[lbl_1_bss_2E4];
         if (gun->mode == 0) {
             HuAudFXPlay(0x875);
             gun->mode = 1;
             break;
         }
-        temp++;
+        i++;
         lbl_1_bss_2E4 = (lbl_1_bss_2E4 + 2) % 7;
     }
 }
 
-s32 fn_1_9BAC(s16 arg0)
+s32 fn_1_9BAC(s16 no)
 {
     HuVecF pos;
 
-    Hu3DModelPosGet(lbl_1_bss_2E8.gun[arg0].mdlId, &pos);
-    Hu3DModelPosSetV(lbl_1_bss_2E8.gun[arg0].blastMdlId, &pos);
-    Hu3DModelAttrReset(lbl_1_bss_2E8.gun[arg0].blastMdlId, HU3D_ATTR_DISPOFF);
-    Hu3DModelAttrSet(lbl_1_bss_2E8.gun[arg0].mdlId, HU3D_ATTR_DISPOFF);
-    Hu3DMotionSpeedSet(lbl_1_bss_2E8.gun[arg0].blastMdlId, 1.0f);
-    Hu3DMotionTimeSet(lbl_1_bss_2E8.gun[arg0].blastMdlId, 0.0f);
-    lbl_1_bss_2E8.gun[arg0].mode = 5;
+    Hu3DModelPosGet(lbl_1_bss_2E8.gun[no].mdlId, &pos);
+    Hu3DModelPosSetV(lbl_1_bss_2E8.gun[no].blastMdlId, &pos);
+    Hu3DModelAttrReset(lbl_1_bss_2E8.gun[no].blastMdlId, HU3D_ATTR_DISPOFF);
+    Hu3DModelAttrSet(lbl_1_bss_2E8.gun[no].mdlId, HU3D_ATTR_DISPOFF);
+    Hu3DMotionSpeedSet(lbl_1_bss_2E8.gun[no].blastMdlId, 1.0f);
+    Hu3DMotionTimeSet(lbl_1_bss_2E8.gun[no].blastMdlId, 0.0f);
+    lbl_1_bss_2E8.gun[no].mode = 5;
     return HuAudFXPlayPan(0x878, (s16)((int)(pos.x / 40.0f) + 64));
 }
 
@@ -1925,14 +1925,14 @@ void fn_1_9CF0(void)
 void fn_1_AC94(u16 word)
 {
     M665_PLAYER *player;
-    s16 temp;
-    s16 temp2;
+    s16 no;
+    s16 soloNo;
 
-    temp = lbl_1_bss_250.soloNo;
-    player = &lbl_1_bss_10[temp];
+    no = lbl_1_bss_250.soloNo;
+    player = &lbl_1_bss_10[no];
     if (player->solo.mode == 0 && (word & M665_WORD_GUN) != 0) {
-        temp2 = lbl_1_bss_250.soloNo;
-        fn_1_170C(temp2, 2, 8.0f);
+        soloNo = lbl_1_bss_250.soloNo;
+        fn_1_170C(soloNo, 2, 8.0f);
         player->solo.mode = 17;
         player->solo.attack = 5;
         fn_1_D25C();
@@ -1941,8 +1941,8 @@ void fn_1_AC94(u16 word)
 
 void fn_1_AD40(void)
 {
-    M665_PLAYER *local = &lbl_1_bss_10[lbl_1_bss_250.soloNo];
-    char *tbl[2] = { "itemhook_laser1", "itemhook_laser2" };
+    M665_PLAYER *player = &lbl_1_bss_10[lbl_1_bss_250.soloNo];
+    char *hook[2] = { "itemhook_laser1", "itemhook_laser2" };
     s32 i;
     s16 mdlId;
 
@@ -1987,15 +1987,15 @@ void fn_1_AE24(void)
 void fn_1_AFF0(u16 word)
 {
     M665_PLAYER *player;
-    s16 temp;
-    s16 temp2;
+    s16 no;
+    s16 soloNo;
 
-    temp = lbl_1_bss_250.soloNo;
-    player = &lbl_1_bss_10[temp];
+    no = lbl_1_bss_250.soloNo;
+    player = &lbl_1_bss_10[no];
     if (player->solo.mode == 0 && (word & M665_WORD_LASER) != 0) {
         player->solo.mode = 8;
-        temp2 = lbl_1_bss_250.soloNo;
-        fn_1_170C(temp2, 2, 8.0f);
+        soloNo = lbl_1_bss_250.soloNo;
+        fn_1_170C(soloNo, 2, 8.0f);
         player->solo.attack = 4;
         fn_1_D25C();
     }
@@ -2003,20 +2003,20 @@ void fn_1_AFF0(u16 word)
 
 void fn_1_B09C(void)
 {
-    M665_PLAYER *local = &lbl_1_bss_10[lbl_1_bss_250.soloNo];
-    s32 tbl[3] = { DATANUM(DATA_m665, 0x1D), DATANUM(DATA_m665, 0x1E), DATANUM(DATA_m665, 0x1F) };
+    M665_PLAYER *player = &lbl_1_bss_10[lbl_1_bss_250.soloNo];
+    s32 dataNum[3] = { DATANUM(DATA_m665, 0x1D), DATANUM(DATA_m665, 0x1E), DATANUM(DATA_m665, 0x1F) };
     s32 i;
     s16 mdlId;
-    s16 temp;
+    s16 kind;
 
     for (i = 0; i < 6; i++) {
-        temp = (i + frandmod(3)) % 3;
-        mdlId = Hu3DModelCreate(HuDataSelHeapReadNum(tbl[temp], HU_MEMNUM_OVL, HEAP_MODEL));
+        kind = (i + frandmod(3)) % 3;
+        mdlId = Hu3DModelCreate(HuDataSelHeapReadNum(dataNum[kind], HU_MEMNUM_OVL, HEAP_MODEL));
         lbl_1_bss_2E8.bane[i].mdlId = mdlId;
         Hu3DModelAttrSet(mdlId, HU3D_ATTR_DISPOFF);
         Hu3DModelShadowSet(mdlId);
         lbl_1_bss_2E8.bane[i].mode = 0;
-        if (temp == 0) {
+        if (kind == 0) {
             Hu3DModelRotSet(mdlId, 0.0f, 0.0f, 90.0f);
         }
     }
@@ -2024,9 +2024,9 @@ void fn_1_B09C(void)
 
 void fn_1_B1E8(void)
 {
-    s16 temp = lbl_1_bss_250.soloNo;
-    M665_PLAYER *player = &lbl_1_bss_10[temp];
-    char *tbl[6] = { "itemhook_bane1", "itemhook_bane2", "itemhook_bane3", "itemhook_bane4", "itemhook_bane5", "itemhook_bane6" };
+    s16 no = lbl_1_bss_250.soloNo;
+    M665_PLAYER *player = &lbl_1_bss_10[no];
+    char *hook[6] = { "itemhook_bane1", "itemhook_bane2", "itemhook_bane3", "itemhook_bane4", "itemhook_bane5", "itemhook_bane6" };
     M665_BANE *bane;
     s32 i;
     s16 rand;
@@ -2037,7 +2037,7 @@ void fn_1_B1E8(void)
         switch (bane->mode) {
             case 1:
                 rand = frandmod(90) - 45;
-                Hu3DModelObjPosGet(player->objMdlId, tbl[i], &pos);
+                Hu3DModelObjPosGet(player->objMdlId, hook[i], &pos);
                 Hu3DModelAttrReset(bane->mdlId, HU3D_ATTR_DISPOFF);
                 Hu3DModelPosSetV(bane->mdlId, &pos);
                 bane->mode = 2;
@@ -2093,25 +2093,25 @@ void fn_1_B1E8(void)
 void fn_1_B5C4(u16 word)
 {
     M665_PLAYER *player;
-    s16 temp;
-    s16 temp2;
+    s16 no;
+    s16 soloNo;
 
-    temp = lbl_1_bss_250.soloNo;
-    player = &lbl_1_bss_10[temp];
+    no = lbl_1_bss_250.soloNo;
+    player = &lbl_1_bss_10[no];
     if ((word & M665_WORD_LOW) != 0 && player->solo.mode == 0) {
-        temp2 = lbl_1_bss_250.soloNo;
-        fn_1_170C(temp2, 3, 8.0f);
+        soloNo = lbl_1_bss_250.soloNo;
+        fn_1_170C(soloNo, 3, 8.0f);
         player->solo.mode = 33;
         player->solo.attack = 7;
     }
 }
 
-s32 fn_1_B66C(HuVecF *arg0)
+s32 fn_1_B66C(HuVecF *pos)
 {
     s32 i;
     M665_PLAYER *player;
-    HuVecF pos;
     HuVecF pos2;
+    HuVecF rot;
 
     player = &lbl_1_bss_10[lbl_1_bss_250.soloNo];
     switch (player->solo.attack) {
@@ -2119,12 +2119,12 @@ s32 fn_1_B66C(HuVecF *arg0)
             for (i = 0; i < 6; i++) {
                 switch (lbl_1_bss_2E8.missile[i].mode) {
                     case 2:
-                        Hu3DModelPosGet(lbl_1_bss_2E8.missile[i].mdlId, &pos);
-                        Hu3DModelRotGet(lbl_1_bss_2E8.missile[i].mdlId, &pos2);
-                        if (arg0->x <= 25.0 + (pos.x + fabs(80.0 * sin(M_PI * pos2.y / 180.0)))) {
-                            if (arg0->x >= pos.x - fabs(80.0 * sin(M_PI * pos2.y / 180.0)) - 25.0) {
-                                if (arg0->z <= 25.0 + (pos.z + fabs(80.0 * cos(M_PI * pos2.y / 180.0)))) {
-                                    if (arg0->z >= pos.z - fabs(80.0 * cos(M_PI * pos2.y / 180.0)) - 25.0) {
+                        Hu3DModelPosGet(lbl_1_bss_2E8.missile[i].mdlId, &pos2);
+                        Hu3DModelRotGet(lbl_1_bss_2E8.missile[i].mdlId, &rot);
+                        if (pos->x <= 25.0 + (pos2.x + fabs(80.0 * sin(M_PI * rot.y / 180.0)))) {
+                            if (pos->x >= pos2.x - fabs(80.0 * sin(M_PI * rot.y / 180.0)) - 25.0) {
+                                if (pos->z <= 25.0 + (pos2.z + fabs(80.0 * cos(M_PI * rot.y / 180.0)))) {
+                                    if (pos->z >= pos2.z - fabs(80.0 * cos(M_PI * rot.y / 180.0)) - 25.0) {
                                         return 1;
                                     }
                                 }
@@ -2135,16 +2135,16 @@ s32 fn_1_B66C(HuVecF *arg0)
             break;
         case 3:
             for (i = 0; i < 3; i++) {
-                Hu3DModelPosGet(lbl_1_bss_2E8.killer[i].mdlId, &pos);
-                if (sqrtf(PSVECSquareDistance(&pos, arg0)) <= 55.0f) {
+                Hu3DModelPosGet(lbl_1_bss_2E8.killer[i].mdlId, &pos2);
+                if (sqrtf(PSVECSquareDistance(&pos2, pos)) <= 55.0f) {
                     return 1;
                 }
             }
             break;
         case 4:
             for (i = 0; i < 2; i++) {
-                Hu3DModelPosGet(lbl_1_bss_2E8.laser.mdlId[i], &pos);
-                if (arg0->x <= pos.x + 100.0f * lbl_1_bss_2E8.laser.scale && arg0->x >= pos.x - 100.0f * lbl_1_bss_2E8.laser.scale && pos.z <= arg0->z + 2500.0f * lbl_1_bss_2E8.laser.scale) {
+                Hu3DModelPosGet(lbl_1_bss_2E8.laser.mdlId[i], &pos2);
+                if (pos->x <= pos2.x + 100.0f * lbl_1_bss_2E8.laser.scale && pos->x >= pos2.x - 100.0f * lbl_1_bss_2E8.laser.scale && pos2.z <= pos->z + 2500.0f * lbl_1_bss_2E8.laser.scale) {
                     return 1;
                 }
             }
@@ -2153,14 +2153,14 @@ s32 fn_1_B66C(HuVecF *arg0)
             for (i = 0; i < 7; i++) {
                 switch (lbl_1_bss_2E8.gun[i].mode) {
                     case 3:
-                        Hu3DModelPosGet(lbl_1_bss_2E8.gun[i].mdlId, &pos);
-                        if (sqrtf(PSVECSquareDistance(&pos, arg0)) <= 64.0f) {
+                        Hu3DModelPosGet(lbl_1_bss_2E8.gun[i].mdlId, &pos2);
+                        if (sqrtf(PSVECSquareDistance(&pos2, pos)) <= 64.0f) {
                             return 1;
                         }
                         break;
                     case 4:
-                        Hu3DModelPosGet(lbl_1_bss_2E8.gun[i].fireMdlId, &pos);
-                        if (arg0->x <= 64.0f + pos.x && arg0->x >= pos.x - 64.0f && arg0->z <= 64.0f + pos.z && arg0->z >= pos.z - 64.0f) {
+                        Hu3DModelPosGet(lbl_1_bss_2E8.gun[i].fireMdlId, &pos2);
+                        if (pos->x <= 64.0f + pos2.x && pos->x >= pos2.x - 64.0f && pos->z <= 64.0f + pos2.z && pos->z >= pos2.z - 64.0f) {
                             return 1;
                         }
                 }
@@ -2169,11 +2169,11 @@ s32 fn_1_B66C(HuVecF *arg0)
         case 6:
             for (i = 0; i < 10; i++) {
                 if (lbl_1_bss_2E8.bomb[i].mode == 2) {
-                    Hu3DModelRotGet(lbl_1_bss_2E8.bomb[i].mdlId, &pos2);
-                    Hu3DModelPosGet(lbl_1_bss_2E8.bomb[i].mdlId, &pos);
-                    pos.y = pos.y - 50.0 * cos(M_PI * pos2.x / 180.0);
-                    pos.z = pos.z + 50.0 * sin(M_PI * pos2.x / 180.0);
-                    if (sqrtf(PSVECSquareDistance(&pos, arg0)) <= 50.0f) {
+                    Hu3DModelRotGet(lbl_1_bss_2E8.bomb[i].mdlId, &rot);
+                    Hu3DModelPosGet(lbl_1_bss_2E8.bomb[i].mdlId, &pos2);
+                    pos2.y = pos2.y - 50.0 * cos(M_PI * rot.x / 180.0);
+                    pos2.z = pos2.z + 50.0 * sin(M_PI * rot.x / 180.0);
+                    if (sqrtf(PSVECSquareDistance(&pos2, pos)) <= 50.0f) {
                         return 1;
                     }
                 }
@@ -2185,22 +2185,22 @@ s32 fn_1_B66C(HuVecF *arg0)
 
 void fn_1_BFD8(void)
 {
-    M665_PLAYER *local;
+    M665_PLAYER *player;
 
-    local = &lbl_1_bss_10[lbl_1_bss_250.soloNo];
+    player = &lbl_1_bss_10[lbl_1_bss_250.soloNo];
 }
 
 void fn_1_C004(void)
 {
     M665_PLAYER *player;
-    s16 temp;
-    s16 temp2;
+    s16 no;
+    s16 soloNo;
 
-    temp = lbl_1_bss_250.soloNo;
-    player = &lbl_1_bss_10[temp];
+    no = lbl_1_bss_250.soloNo;
+    player = &lbl_1_bss_10[no];
     if (player->solo.mode == 0) {
-        temp2 = lbl_1_bss_250.soloNo;
-        fn_1_170C(temp2, 2, 8.0f);
+        soloNo = lbl_1_bss_250.soloNo;
+        fn_1_170C(soloNo, 2, 8.0f);
         player->solo.mode = 1;
     }
 }
