@@ -2228,7 +2228,7 @@ config.libs = [
         objects={
             Object(Matching, "REL/m610DLL/sea.cpp"),
             Object(Matching, "REL/m610DLL/camera_obj.cpp"),
-            Object(NonMatching, "REL/m610DLL/player.cpp"),
+            Object(Matching, "REL/m610DLL/player.cpp"),
             Object(NonMatching, "REL/m610DLL/com.cpp"),
             Object(NonMatching, "REL/m610DLL/cart.cpp"),
             Object(NonMatching, "REL/m610DLL/tu_B858.cpp"),
