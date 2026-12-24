@@ -42,11 +42,41 @@ REL/micquizishidll/wheel.c:
 	.data       start:0x000014A8 end:0x000016F7
 	.bss        start:0x00001598 end:0x00001820
 
-REL/micquizishidll/rest.c:
-	.text       start:0x000229E0 end:0x00032810
-	.rodata     start:0x000005F8 end:0x00000A20
-	.data       start:0x000016F8 end:0x000027C2
-	.bss        start:0x00001820 end:0x00001CC8
+REL/micquizishidll/bowl.c:
+	.text       start:0x000229E0 end:0x00026810
+	.rodata     start:0x000005F8 end:0x00000750
+	.data       start:0x000016F8 end:0x0000199C
+	.bss        start:0x00001820 end:0x000018D0
+
+REL/micquizishidll/panel.c:
+	.text       start:0x00026810 end:0x0002A164
+	.rodata     start:0x00000750 end:0x000007E0
+	.data       start:0x000019A0 end:0x00001D14
+	.bss        start:0x000018D0 end:0x00001B28
+
+REL/micquizishidll/gap.c:
+	.text       start:0x0002A164 end:0x0002C624
+	.rodata     start:0x000007E0 end:0x00000880
+	.data       start:0x00001D18 end:0x00001E87
+	.bss        start:0x00001B28 end:0x00001B90
+
+REL/micquizishidll/fruit.c:
+	.text       start:0x0002C624 end:0x0002EDB4
+	.rodata     start:0x00000880 end:0x00000940
+	.data       start:0x00001E88 end:0x000022DC
+	.bss        start:0x00001B90 end:0x00001BE8
+
+REL/micquizishidll/tutorial.c:
+	.text       start:0x0002EDB4 end:0x0002F890
+	.rodata     start:0x00000940 end:0x00000990
+	.data       start:0x000022E0 end:0x0000236C
+	.bss        start:0x00001BE8 end:0x00001C00
+
+REL/micquizishidll/intro.c:
+	.text       start:0x0002F890 end:0x00032810
+	.rodata     start:0x00000990 end:0x00000A20
+	.data       start:0x00002370 end:0x000027C2
+	.bss        start:0x00001C00 end:0x00001CC8
 
 REL/runtime.c:
 	.text       start:0x00032810 end:0x00033254

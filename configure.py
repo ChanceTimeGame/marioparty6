@@ -2355,7 +2355,12 @@ config.libs = [
             Object(NonMatching, "REL/micquizishidll/memory.c"),
             Object(NonMatching, "REL/micquizishidll/cube.c"),
             Object(NonMatching, "REL/micquizishidll/wheel.c"),
-            Object(NonMatching, "REL/micquizishidll/rest.c"),
+            Object(NonMatching, "REL/micquizishidll/bowl.c"),
+            Object(NonMatching, "REL/micquizishidll/panel.c"),
+            Object(NonMatching, "REL/micquizishidll/gap.c"),
+            Object(NonMatching, "REL/micquizishidll/fruit.c"),
+            Object(NonMatching, "REL/micquizishidll/tutorial.c"),
+            Object(NonMatching, "REL/micquizishidll/intro.c"),
         },
     ),
     Rel(
