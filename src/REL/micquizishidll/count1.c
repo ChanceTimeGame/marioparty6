@@ -157,7 +157,7 @@ void fn_1_15968(void)
     mqFn_B664(0);
 }
 
-void fn_1_1598C(void)
+void fn_1_1598C(OMOBJ *obj)
 {
     mqFn_11198();
     switch (lbl_1_bss_FC) {
@@ -174,7 +174,7 @@ void fn_1_1598C(void)
             }
             break;
         case 2:
-            lbl_1_bss_104 = lbl_1_bss_104 + 1.0f;
+            lbl_1_bss_104 += 1.0f;
             if (lbl_1_bss_104 >= 45.0f) {
                 lbl_1_bss_104 = 0.0f;
                 lbl_1_bss_FC = 3;
@@ -223,7 +223,7 @@ void fn_1_1598C(void)
             lbl_1_bss_104 = 0.0f;
             break;
         case 7:
-            lbl_1_bss_104 = lbl_1_bss_104 + 1.0f;
+            lbl_1_bss_104 += 1.0f;
             if (lbl_1_bss_104 >= 45.0f) {
                 lbl_1_bss_104 = 0.0f;
                 lbl_1_bss_FC = 8;
@@ -251,7 +251,7 @@ void fn_1_1598C(void)
                 lbl_1_bss_FC = 11;
                 lbl_1_bss_8C = 11.111111f;
             } else {
-                lbl_1_bss_104 = lbl_1_bss_104 + 1.0f;
+                lbl_1_bss_104 += 1.0f;
                 fn_1_16E38();
             }
             break;
@@ -262,7 +262,7 @@ void fn_1_1598C(void)
                 WipeCreate(WIPE_MODE_OUT, WIPE_TYPE_NORMAL, 20);
                 HuAudSStreamFadeOut(lbl_1_bss_20, 500);
             } else {
-                lbl_1_bss_104 = lbl_1_bss_104 + 1.0f;
+                lbl_1_bss_104 += 1.0f;
             }
             break;
         case 12:
@@ -295,8 +295,7 @@ void fn_1_15F94(OMOBJ *obj)
     work->motNo = 0;
     work->kind = obj->work[0];
     work->no = obj->work[1];
-    work->rot.z = 0.0f;
-    work->rot.x = 0.0f;
+    work->rot.x = work->rot.z = 0.0f;
     work->rot.y = -90.0f;
     work->mode = 0;
     Hu3DModelShadowSet(work->mdlId);
@@ -354,11 +353,11 @@ void fn_1_162F8(OMOBJ *obj)
         case 1:
             if (work->wait <= 0) {
                 work->mode = 2;
-                fn_1_164B8(work->mdlId, work->kind, work->speed);
+                fn_1_164B8(work->mdlId, work->speed, work->kind);
                 if (work->speed > 4.95f) {
-                    fn_1_2788(obj, 2);
+                    fn_1_2788(obj, 2, 8.0f, HU3D_MOTATTR_LOOP);
                 } else {
-                    fn_1_2788(obj, 1);
+                    fn_1_2788(obj, 1, 8.0f, HU3D_MOTATTR_LOOP);
                 }
             } else {
                 work->wait--;
@@ -375,15 +374,17 @@ void fn_1_162F8(OMOBJ *obj)
             if (work->pos.x < -600.0f) {
                 work->mode = 3;
                 Hu3DMotionSpeedSet(work->mdlId, 1.0f);
-                fn_1_2788(obj, 0);
+                fn_1_2788(obj, 0, 8.0f, HU3D_MOTATTR_LOOP);
             }
+            break;
+        case 3:
             break;
     }
     Hu3DModelPosSet(work->mdlId, work->pos.x, work->pos.y, work->pos.z);
     Hu3DModelRotSet(work->mdlId, work->rot.x, work->rot.y, work->rot.z);
 }
 
-void fn_1_164B8(HU3D_MODELID modelId, s32 kind, float speed)
+void fn_1_164B8(HU3D_MODELID modelId, float speed, s32 kind)
 {
     float value;
     float value2;
@@ -400,13 +401,17 @@ void fn_1_164B8(HU3D_MODELID modelId, s32 kind, float speed)
         } else {
             Hu3DMotionSpeedSet(modelId, 4.0f);
         }
-    } else if (value > 4.4f) {
+        return;
+    }
+    if (value > 4.4f) {
         if (kind != 4) {
             Hu3DMotionSpeedSet(modelId, 1.5f);
         } else {
             Hu3DMotionSpeedSet(modelId, 3.0f);
         }
-    } else if (value > 3.3f) {
+        return;
+    }
+    if (value > 3.3f) {
         if (kind != 4) {
             Hu3DMotionSpeedSet(modelId, 1.0f);
         } else {
@@ -517,7 +522,7 @@ void fn_1_16960(void)
                 }
                 break;
         }
-        fn_1_2788(lbl_1_bss_AC[i], 3);
+        fn_1_2788(lbl_1_bss_AC[i], 3, 8.0f, HU3D_MOTATTR_LOOP);
     }
 }
 
@@ -607,8 +612,7 @@ s32 fn_1_16EFC(s32 speed)
         pos[0].x += (float)speed;
         pos[1].x -= (float)speed;
         if (pos[0].x >= 0.0f) {
-            pos[1].x = 0.0f;
-            pos[0].x = 0.0f;
+            pos[0].x = pos[1].x = 0.0f;
             temp = 1;
         }
     }

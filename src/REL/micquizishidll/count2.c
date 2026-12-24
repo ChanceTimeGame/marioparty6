@@ -7,7 +7,7 @@ s32 lbl_1_bss_D4C; /* unused */
 HU3D_MOTIONID lbl_1_bss_D4A;
 HU3D_MOTIONID lbl_1_bss_D46[2];
 HU3D_MOTIONID lbl_1_bss_D44;
-HU3D_LIGHTID lbl_1_bss_D40;
+s32 lbl_1_bss_D40; /* the search light */
 s32 lbl_1_bss_D30[4]; /* unused */
 ISHI_CELL lbl_1_bss_BB0[8][4];
 ISHI_CELL lbl_1_bss_8B0[8][8];
@@ -67,10 +67,7 @@ void fn_1_1706C(void)
     lbl_1_bss_D40 = Hu3DGLightCreate(0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0);
     Hu3DGLightPosAimSetV(lbl_1_bss_D40, &lbl_1_data_850, &lbl_1_data_85C);
     Hu3DGLightColorSet(lbl_1_bss_D40, lbl_1_data_880.r, lbl_1_data_880.g, lbl_1_data_880.b, lbl_1_data_880.a);
-    lbl_1_bss_8A0 = 0;
-    lbl_1_bss_8A4 = 0;
-    lbl_1_bss_8A8 = 0;
-    lbl_1_bss_8AC = 0;
+    lbl_1_bss_8AC = lbl_1_bss_8A8 = lbl_1_bss_8A4 = lbl_1_bss_8A0 = 0;
     Hu3DGLightSpotSet(lbl_1_bss_D40, 2, lbl_1_data_898[lbl_1_bss_100]);
     Hu3DGLightStaticSet(lbl_1_bss_D40, 1);
     Hu3DShadowCreate(20.0f, 10.0f, 8000.0f);
@@ -185,7 +182,7 @@ void fn_1_17BC8(void)
     mqFn_B664(0);
 }
 
-void fn_1_17BEC(void)
+void fn_1_17BEC(OMOBJ *obj)
 {
     s32 i;
     ISHI_COUNT_WORK *work;
@@ -199,14 +196,14 @@ void fn_1_17BEC(void)
             lbl_1_bss_104 = 0.0f;
             break;
         case 4:
-            lbl_1_bss_104 = lbl_1_bss_104 + 1.0f;
+            lbl_1_bss_104 += 1.0f;
             if (lbl_1_bss_104 >= 40.0f) {
                 lbl_1_bss_FC = 5;
                 lbl_1_bss_104 = 0.0f;
             }
             break;
         case 5:
-            lbl_1_bss_104 = lbl_1_bss_104 + 1.0f;
+            lbl_1_bss_104 += 1.0f;
             if (lbl_1_bss_104 >= 44.0f) {
                 lbl_1_bss_104 = 0.0f;
                 lbl_1_bss_FC = 6;
@@ -246,10 +243,7 @@ void fn_1_17BEC(void)
                 Hu3DModelAttrSet(lbl_1_bss_A0, HU3D_MOTATTR_REV);
                 Hu3DModelAttrSet(lbl_1_bss_9C[0], HU3D_MOTATTR_REV);
                 Hu3DModelAttrSet(lbl_1_bss_9C[1], HU3D_MOTATTR_REV);
-                lbl_1_bss_8A0 = 0;
-                lbl_1_bss_8A4 = 0;
-                lbl_1_bss_8A8 = 0;
-                lbl_1_bss_8AC = 0;
+                lbl_1_bss_8AC = lbl_1_bss_8A8 = lbl_1_bss_8A4 = lbl_1_bss_8A0 = 0;
                 Hu3DGLightPosAimSetV(lbl_1_bss_D40, &lbl_1_data_868, &lbl_1_data_874);
                 Hu3DModelAmbSet(lbl_1_bss_A4, 1.0f, 1.0f, 1.0f);
                 Hu3DModelAmbSet(lbl_1_bss_A2, 1.0f, 1.0f, 1.0f);
@@ -304,7 +298,7 @@ void fn_1_17BEC(void)
                 WipeCreate(WIPE_MODE_OUT, WIPE_TYPE_NORMAL, 20);
                 HuAudSStreamFadeOut(lbl_1_bss_20, 100);
             } else {
-                lbl_1_bss_104 = lbl_1_bss_104 + 1.0f;
+                lbl_1_bss_104 += 1.0f;
             }
             break;
         case 14:
@@ -337,8 +331,7 @@ void fn_1_1833C(OMOBJ *obj)
     work->motNo = 0;
     work->kind = obj->work[0];
     work->no = obj->work[1];
-    work->rot.z = 0.0f;
-    work->rot.x = 0.0f;
+    work->rot.x = work->rot.z = 0.0f;
     work->rot.y = 0.0f;
     work->mode = 0;
     Hu3DModelShadowSet(work->mdlId);
@@ -402,7 +395,7 @@ s32 fn_1_18670(HuVecF *pos, s32 kind, s32 no)
             temp3 = 0;
         }
     } while (temp3 == 0);
-    if ((temp & 1 ^ temp >> 31) - (temp >> 31) == 0) {
+    if (temp % 2 == 0) {
         value = 50.0f;
     } else {
         value = -50.0f;
@@ -439,7 +432,7 @@ void fn_1_18858(void)
                 }
                 break;
         }
-        fn_1_2788(lbl_1_bss_AC[i], 3);
+        fn_1_2788(lbl_1_bss_AC[i], 3, 8.0f, HU3D_MOTATTR_LOOP);
     }
 }
 
@@ -461,10 +454,10 @@ void fn_1_18998(void)
 s32 fn_1_18A5C(void)
 {
     float value;
-    s32 sp8;
-    float spC;
-    float sp10;
     float sp14;
+    float sp10;
+    float spC;
+    s32 sp8;
 
     sp8 = 0;
     value = 6.0f;
@@ -498,10 +491,10 @@ s32 fn_1_18A5C(void)
 s32 fn_1_18D3C(void)
 {
     float value;
-    s32 sp8;
-    float spC;
-    float sp10;
     float sp14;
+    float sp10;
+    float spC;
+    s32 sp8;
 
     sp8 = 0;
     value = 6.0f;
@@ -534,7 +527,7 @@ s32 fn_1_18D3C(void)
 
 void fn_1_1901C(void)
 {
-    lbl_1_data_85C.x = lbl_1_data_85C.x + 2.0f * ((float)HuPadSubStkX[1] / 44.0f);
+    lbl_1_data_85C.x += 2.0f * ((float)HuPadSubStkX[1] / 44.0f);
     lbl_1_data_85C.z -= 2.0f * ((float)HuPadSubStkY[1] / 44.0f);
     if (HuPadBtn[1] & PAD_BUTTON_DOWN) {
         lbl_1_data_850.y -= 5.0f;
@@ -554,10 +547,10 @@ void fn_1_1901C(void)
 s32 fn_1_19280(void)
 {
     float value;
-    s32 sp8;
-    float spC;
-    float sp10;
     float sp14;
+    float sp10;
+    float spC;
+    s32 sp8;
 
     sp8 = 0;
     value = 6.0f;
@@ -598,9 +591,9 @@ void fn_1_19560(void)
     float value4;
     float value5;
     float value6;
-    HuVecF dir;
-    HuVecF pos;
     HuVecF endPos;
+    HuVecF pos;
+    HuVecF dir;
 
     angle = 0.0f;
     value = 0.0f;
@@ -625,7 +618,7 @@ void fn_1_19560(void)
     PSVECSubtract(&endPos, &pos, &dir);
     while (1) {
         HuPrcVSleep();
-        lbl_1_data_85C.x = lbl_1_data_85C.x + dir.x / 60.0f;
+        lbl_1_data_85C.x += dir.x / 60.0f;
         lbl_1_data_85C.z += dir.z / 60.0f;
         temp++;
         if (temp >= 60) {

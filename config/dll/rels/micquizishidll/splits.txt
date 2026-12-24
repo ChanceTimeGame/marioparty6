@@ -26,7 +26,7 @@ REL/micquizishidll/count2.c:
 
 REL/micquizishidll/memory.c:
 	.text       start:0x000197D4 end:0x0001C210
-	.rodata     start:0x00000400 end:0x000004A8
+	.rodata     start:0x00000400 end:0x000004B0
 	.data       start:0x000009E0 end:0x00001188
 	.bss        start:0x00000D50 end:0x00000E38
 

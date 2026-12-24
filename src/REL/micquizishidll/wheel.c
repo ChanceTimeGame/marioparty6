@@ -117,7 +117,7 @@ void fn_1_1FB04(void)
         lbl_1_bss_15A8[1]--;
         lbl_1_bss_1764 = 0;
     } else {
-        lbl_1_bss_15A8[0] = lbl_1_bss_15A8[0] - 1;
+        lbl_1_bss_15A8[0] -= 1;
         lbl_1_bss_1764 = 1;
     }
     mqFn_122C(lbl_1_bss_1764);
@@ -155,7 +155,7 @@ void fn_1_1FB04(void)
     lbl_1_bss_20 = HuAudSStreamPlay(103);
 }
 
-void fn_1_20804(void)
+void fn_1_20804(OMOBJ *obj)
 {
     mqFn_11198();
     switch (lbl_1_bss_FC) {
@@ -176,7 +176,7 @@ void fn_1_20804(void)
                 lbl_1_bss_FC = 4;
                 mqFn_123C();
             } else {
-                lbl_1_bss_104 = lbl_1_bss_104 + 1.0f;
+                lbl_1_bss_104 += 1.0f;
                 fn_1_216A0();
             }
         case 4:
@@ -186,8 +186,7 @@ void fn_1_20804(void)
                 HuPrcChildCreate(fn_1_20B70, 100, 0x1800, 0, HuPrcCurrentGet());
             } else if (mqFn_1294() == 2) {
                 lbl_1_bss_FC = 5;
-            } else {
-                mqFn_1294();
+            } else if (mqFn_1294() == 0) {
             }
             break;
         case 5:
@@ -201,7 +200,7 @@ void fn_1_20804(void)
                 fn_1_21604();
                 mqFn_1250();
             } else {
-                lbl_1_bss_104 = lbl_1_bss_104 + 1.0f;
+                lbl_1_bss_104 += 1.0f;
             }
             break;
         case 7:
@@ -216,7 +215,7 @@ void fn_1_20804(void)
                 WipeCreate(WIPE_MODE_OUT, WIPE_TYPE_NORMAL, 20);
                 HuAudSStreamFadeOut(lbl_1_bss_20, 500);
             } else {
-                lbl_1_bss_104 = lbl_1_bss_104 + 1.0f;
+                lbl_1_bss_104 += 1.0f;
             }
             break;
         case 9:
@@ -243,8 +242,8 @@ void fn_1_20B70(void)
     s32 temp5;
     s32 temp6;
     float value;
-    HuVecF rot1;
     HuVecF rot2;
+    HuVecF rot1;
 
     temp3 = lbl_1_bss_1758[0];
     temp4 = lbl_1_bss_1758[1];
@@ -279,7 +278,7 @@ void fn_1_20B70(void)
     while (1) {
         HuPrcVSleep();
         value = HuSin((double)temp);
-        temp = (s32)((float)temp + 1.0f);
+        temp += 1.0f;
         if ((float)temp >= 90.0f) {
             break;
         }
@@ -312,7 +311,7 @@ void fn_1_20B70(void)
     while (1) {
         HuPrcVSleep();
         value = HuSin((double)temp);
-        temp = (s32)((float)temp - 1.0f);
+        temp -= 1.0f;
         if ((float)temp <= 0.0f) {
             break;
         }
@@ -341,7 +340,7 @@ void fn_1_211C4(u8 value, u8 side)
 
     proc = 0;
     proc = HuPrcChildCreate(fn_1_21230, 100, 0x1800, 0, HuPrcCurrentGet());
-    proc->jump.regs[7] = value * 0x10000 | (u16)side;
+    proc->property = (void *)((value << 16) | (side & 0xFFFF));
 }
 
 void fn_1_21230(void)
@@ -365,7 +364,7 @@ void fn_1_21230(void)
     float sp8;
 
     proc = HuPrcCurrentGet();
-    temp5 = proc->jump.regs[7];
+    temp5 = (u32)proc->property;
     temp2 = temp5 >> 16;
     temp7 = temp5;
     sp8 = 178.0f;
@@ -487,20 +486,12 @@ void fn_1_21764(OMOBJ *obj)
     fn_1_225AC(lbl_1_bss_1760[work->side], lbl_1_data_1584[work->hookNo], &work->hookPos);
     Hu3DModelAttrSet(work->mdlId, HU3D_MOTATTR_LOOP);
     if (work->kind == 4) {
-        work->scale.z = 0.5f;
-        work->scale.y = 0.5f;
-        work->scale.x = 0.5f;
+        work->scale.x = work->scale.y = work->scale.z = 0.5f;
     } else {
-        work->scale.z = 1.0f;
-        work->scale.y = 1.0f;
-        work->scale.x = 1.0f;
+        work->scale.x = work->scale.y = work->scale.z = 1.0f;
     }
-    work->pos.z = 0.0f;
-    work->pos.y = 0.0f;
-    work->pos.x = 0.0f;
-    work->rot.z = 0.0f;
-    work->rot.y = 0.0f;
-    work->rot.x = 0.0f;
+    work->pos.x = work->pos.y = work->pos.z = 0.0f;
+    work->rot.x = work->rot.y = work->rot.z = 0.0f;
     work->time = 0;
     if (work->side == 0) {
         work->vel.x = (-350.0f - work->hookPos.x) / 90.0f;
@@ -511,9 +502,8 @@ void fn_1_21764(OMOBJ *obj)
         work->vel.y = (450.0f - work->hookPos.y) / 90.0f;
         work->vel.z = (-450.0f - work->hookPos.z) / 90.0f;
     }
-    work->hintVel.z = 0.0f;
-    work->hintVel.x = 0.0f;
-    work->hintVel.y = (450.0f - work->hookPos.y) * 0.5f / 60.0f;
+    work->hintVel.x = work->hintVel.z = 0.0f;
+    work->hintVel.y = (450.0f - work->hookPos.y) / 2.0f / 60.0f;
     if (work->kind == 4) {
         work->scaleSpeed = 0.0055555557f;
     } else {
@@ -538,8 +528,8 @@ void fn_1_21B14(OMOBJ *obj)
         work->scale.x = work->scale.x - work->scaleSpeed;
         work->scale.y = work->scale.y - work->scaleSpeed;
         work->scale.z = work->scale.z - work->scaleSpeed;
-        work->rot.y = work->rot.y + 5.0f;
-        work->time = work->time + 1;
+        work->rot.y += 5.0f;
+        work->time += 1;
         if ((float)work->time >= 90.0f) {
             Hu3DModelAttrSet(work->mdlId, HU3D_ATTR_DISPOFF);
             work->mode = 0;
@@ -550,12 +540,12 @@ void fn_1_21B14(OMOBJ *obj)
             work->time = 0;
             work->mode = 3;
         } else {
-            work->pos.y = work->pos.y + work->hintVel.y;
-            work->rot.y = work->rot.y + 5.0f;
-            work->scale.x = work->scale.x - 0.01f;
-            work->scale.y = work->scale.y - 0.01f;
-            work->scale.z = work->scale.z - 0.01f;
-            work->time = work->time + 1;
+            work->pos.y += work->hintVel.y;
+            work->rot.y += 5.0f;
+            work->scale.x -= 0.01f;
+            work->scale.y -= 0.01f;
+            work->scale.z -= 0.01f;
+            work->time += 1;
         }
     } else if (work->mode == 2) {
         if (work->time >= 60) {
@@ -563,15 +553,15 @@ void fn_1_21B14(OMOBJ *obj)
             work->time = 0;
             work->mode = 0;
         } else {
-            work->pos.y = work->pos.y - work->hintVel.y;
-            work->rot.y = work->rot.y + 5.0f;
-            work->scale.x = work->scale.x + 0.01f;
-            work->scale.y = work->scale.y + 0.01f;
-            work->scale.z = work->scale.z + 0.01f;
-            work->time = work->time + 1;
+            work->pos.y -= work->hintVel.y;
+            work->rot.y += 5.0f;
+            work->scale.x += 0.01f;
+            work->scale.y += 0.01f;
+            work->scale.z += 0.01f;
+            work->time += 1;
         }
     } else if (work->mode == 3) {
-        work->rot.y = work->rot.y + 5.0f;
+        work->rot.y += 5.0f;
     }
     Hu3DModelScaleSet(work->mdlId, work->scale.x, work->scale.y, work->scale.z);
     Hu3DModelPosSet(work->mdlId, work->pos.x, work->pos.y, work->pos.z);
@@ -599,9 +589,8 @@ void fn_1_21E00(void)
                 work->vel.y = (450.0f - work->hookPos.y) / 90.0f;
                 work->vel.z = (-450.0f - work->hookPos.z) / 90.0f;
             }
-            work->hintVel.z = 0.0f;
-            work->hintVel.x = 0.0f;
-            work->hintVel.y = (450.0f - work->hookPos.y) * 0.5f / 60.0f;
+            work->hintVel.x = work->hintVel.z = 0.0f;
+            work->hintVel.y = (450.0f - work->hookPos.y) / 2.0f / 60.0f;
             Hu3DModelPosSet(work->mdlId, work->pos.x, work->pos.y, work->pos.z);
         }
     }
@@ -621,8 +610,7 @@ void fn_1_22058(void)
     }
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 23; j++) {
-            lbl_1_bss_15B0[i][j] = -1;
-            lbl_1_bss_1668[i][j] = -1;
+            lbl_1_bss_1668[i][j] = lbl_1_bss_15B0[i][j] = -1;
         }
     }
     for (i = 0; i < 2; i++) {
@@ -727,8 +715,8 @@ void fn_1_22604(void)
     color.g = 0;
     color.b = 144;
     color.a = 192;
-    CZoomM[0] = CZoomM[0] + (float)(HuPadTrigL[0] / 5);
-    CZoomM[0] = CZoomM[0] - (float)(HuPadTrigR[0] / 5);
+    CZoomM[0] += (float)(HuPadTrigL[0] / 5);
+    CZoomM[0] -= (float)(HuPadTrigR[0] / 5);
     if (HuPadBtn[0] & PAD_BUTTON_DOWN) {
         CenterM[0].y -= 5.0f;
     }
@@ -736,12 +724,12 @@ void fn_1_22604(void)
         CenterM[0].y += 5.0f;
     }
     if (HuPadBtn[0] & PAD_BUTTON_LEFT) {
-        CenterM[0].x = CenterM[0].x - 5.0f;
+        CenterM[0].x -= 5.0f;
     }
     if (HuPadBtn[0] & PAD_BUTTON_RIGHT) {
-        CenterM[0].x = CenterM[0].x + 5.0f;
+        CenterM[0].x += 5.0f;
     }
-    CRotM[0].x = CRotM[0].x + 5.0f * ((float)HuPadSubStkY[0] / 44.0f);
+    CRotM[0].x += 5.0f * ((float)HuPadSubStkY[0] / 44.0f);
     CRotM[0].y -= 5.0f * ((float)HuPadSubStkX[0] / 44.0f);
     if (HuPadBtnDown[0] & PAD_BUTTON_Y) {
         omCameraViewSetMulti(1, &lbl_1_data_150C);

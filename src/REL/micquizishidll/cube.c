@@ -182,7 +182,7 @@ void fn_1_1C210(void)
     value = 60.0f * lbl_1_data_1348[lbl_1_bss_100];
     for (i = 0; i < lbl_1_bss_1230; i++) {
         for (j = 0; j < lbl_1_bss_1230; j++) {
-            value5 = lbl_1_bss_E3C * 0.5f + ((float)j * (lbl_1_bss_E3C + value) - (lbl_1_bss_E3C * (float)lbl_1_bss_1230 + value * (float)(lbl_1_bss_1230 - 1)) * 0.5f);
+            value5 = lbl_1_bss_E3C / 2.0f + ((float)j * (lbl_1_bss_E3C + value) - (lbl_1_bss_E3C * (float)lbl_1_bss_1230 + value * (float)(lbl_1_bss_1230 - 1)) / 2.0f);
             value6 = (float)(lbl_1_bss_1230 - i) * (lbl_1_bss_E3C + value);
             value7 = -200.0f - lbl_1_bss_E3C;
             temp3 = frandmod(2);
@@ -233,8 +233,8 @@ void fn_1_1D578(void)
     s32 i;
     s32 j;
     s32 temp;
-    s32 sp8;
     s32 spC;
+    s32 sp8;
 
     spC = lbl_1_bss_1230 * lbl_1_bss_1230;
     temp = lbl_1_bss_1230;
@@ -243,8 +243,7 @@ void fn_1_1D578(void)
         for (j = 0; j < lbl_1_bss_1230; j++) {
             lbl_1_bss_1070[j + i * temp].x = j * lbl_1_bss_106C - 128;
             lbl_1_bss_1070[j + i * temp].y = i * lbl_1_bss_106C - 128;
-            lbl_1_bss_1070[j + i * temp].h = lbl_1_bss_106C;
-            lbl_1_bss_1070[j + i * temp].w = lbl_1_bss_106C;
+            lbl_1_bss_1070[j + i * temp].w = lbl_1_bss_1070[j + i * temp].h = lbl_1_bss_106C;
         }
     }
 }
@@ -325,7 +324,7 @@ void fn_1_1DB98(void)
     mqFn_B664(4);
 }
 
-void fn_1_1DBBC(void)
+void fn_1_1DBBC(OMOBJ *obj)
 {
     ISHI_CUBE_WORK *work;
     s32 i;
@@ -351,7 +350,7 @@ void fn_1_1DBBC(void)
                 fn_1_192C();
                 mqFn_123C();
             } else {
-                lbl_1_bss_104 = lbl_1_bss_104 + 1.0f;
+                lbl_1_bss_104 += 1.0f;
                 fn_1_1E460();
             }
             break;
@@ -371,7 +370,7 @@ void fn_1_1DBBC(void)
                 mqFn_1250();
                 lbl_1_bss_1594 = 0;
             } else {
-                lbl_1_bss_104 = lbl_1_bss_104 + 1.0f;
+                lbl_1_bss_104 += 1.0f;
                 lbl_1_bss_1594 = 2;
             }
             break;
@@ -380,7 +379,7 @@ void fn_1_1DBBC(void)
                 lbl_1_bss_104 = 0.0f;
                 lbl_1_bss_FC = 10;
             } else {
-                lbl_1_bss_104 = lbl_1_bss_104 + 1.0f;
+                lbl_1_bss_104 += 1.0f;
             }
             break;
         case 10:
@@ -395,7 +394,7 @@ void fn_1_1DBBC(void)
             } else {
                 value = HuSin(0.75f * lbl_1_bss_104);
                 Hu3DModelTPLvlSet(lbl_1_bss_E70, value);
-                lbl_1_bss_104 = lbl_1_bss_104 + 1.0f;
+                lbl_1_bss_104 += 1.0f;
             }
             break;
         case 12:
@@ -414,7 +413,7 @@ void fn_1_1DBBC(void)
                 HuAudFXPlay(lbl_1_data_11A4[lbl_1_bss_E58][1]);
             } else {
                 lbl_1_bss_E64.z += 2.0f;
-                lbl_1_bss_104 = lbl_1_bss_104 + 1.0f;
+                lbl_1_bss_104 += 1.0f;
                 Hu3DModelPosSet(lbl_1_bss_E62, lbl_1_bss_E64.x, lbl_1_bss_E64.y, lbl_1_bss_E64.z);
             }
             break;
@@ -423,7 +422,7 @@ void fn_1_1DBBC(void)
                 lbl_1_bss_104 = 0.0f;
                 lbl_1_bss_FC = 14;
             } else {
-                lbl_1_bss_104 = lbl_1_bss_104 + 1.0f;
+                lbl_1_bss_104 += 1.0f;
             }
         case 15:
             if (lbl_1_bss_104 >= 120.0f) {
@@ -432,7 +431,7 @@ void fn_1_1DBBC(void)
                 HuAudSStreamFadeOut(lbl_1_bss_20, 500);
                 WipeCreate(WIPE_MODE_OUT, WIPE_TYPE_NORMAL, 20);
             } else {
-                lbl_1_bss_104 = lbl_1_bss_104 + 1.0f;
+                lbl_1_bss_104 += 1.0f;
             }
             break;
         case 16:
@@ -571,7 +570,7 @@ void fn_1_1E6B8(void)
                 HuPrcVSleep();
                 for (i = 0; i < lbl_1_bss_1230; i++) {
                     for (j = 0; j < lbl_1_bss_1230; j++) {
-                        value3 = lbl_1_bss_E3C * 0.5f + ((float)j * (lbl_1_bss_E3C + value) - (lbl_1_bss_E3C * (float)lbl_1_bss_1230 + value * (float)(lbl_1_bss_1230 - 1)) * 0.5f);
+                        value3 = lbl_1_bss_E3C / 2.0f + ((float)j * (lbl_1_bss_E3C + value) - (lbl_1_bss_E3C * (float)lbl_1_bss_1230 + value * (float)(lbl_1_bss_1230 - 1)) / 2.0f);
                         value4 = value2 * (float)k + (float)(lbl_1_bss_1230 - i) * (lbl_1_bss_E3C + value) - 2.3333333f * (float)k;
                         value5 = -200.0f - lbl_1_bss_E3C + value2 * (float)k;
                         Hu3DModelPosSet(lbl_1_bss_1024[j + i * lbl_1_bss_1230], value3, value4, value5);
@@ -582,7 +581,7 @@ void fn_1_1E6B8(void)
             value = 0.0f;
             for (i = 0; i < lbl_1_bss_1230; i++) {
                 for (j = 0; j < lbl_1_bss_1230; j++) {
-                    value3 = lbl_1_bss_E3C * 0.5f + ((float)j * (lbl_1_bss_E3C + value) - (lbl_1_bss_E3C * (float)lbl_1_bss_1230 + value * (float)(lbl_1_bss_1230 - 1)) * 0.5f);
+                    value3 = lbl_1_bss_E3C / 2.0f + ((float)j * (lbl_1_bss_E3C + value) - (lbl_1_bss_E3C * (float)lbl_1_bss_1230 + value * (float)(lbl_1_bss_1230 - 1)) / 2.0f);
                     value4 = value2 * (float)k + (float)(lbl_1_bss_1230 - i) * (lbl_1_bss_E3C + value) - 140.0f;
                     value5 = -200.0f - lbl_1_bss_E3C + value2 * (float)k;
                     Hu3DModelPosSet(lbl_1_bss_1024[j + i * lbl_1_bss_1230], value3, value4, value5);
@@ -617,7 +616,7 @@ void fn_1_1E6B8(void)
     }
 }
 
-float fn_1_1F644(s32 time, float value)
+float fn_1_1F644(float value, s32 time)
 {
     float value2;
 

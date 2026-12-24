@@ -223,7 +223,7 @@ void fn_1_19FB4(void)
     mqFn_B664(3);
 }
 
-void fn_1_19FD8(void)
+void fn_1_19FD8(OMOBJ *obj)
 {
     ISHI_MEMORY_WORK *work;
     s32 i;
@@ -249,7 +249,7 @@ void fn_1_19FD8(void)
                 lbl_1_bss_FC = 2;
             } else {
                 fn_1_1C14C();
-                lbl_1_bss_104 = lbl_1_bss_104 + 1.0f;
+                lbl_1_bss_104 += 1.0f;
             }
             break;
         case 2:
@@ -258,7 +258,7 @@ void fn_1_19FD8(void)
                 lbl_1_bss_FC = 6;
                 fn_1_1BABC();
             } else {
-                lbl_1_bss_104 = lbl_1_bss_104 + 1.0f;
+                lbl_1_bss_104 += 1.0f;
             }
             break;
         case 6:
@@ -308,7 +308,7 @@ void fn_1_19FD8(void)
                 WipeCreate(WIPE_MODE_OUT, WIPE_TYPE_NORMAL, 20);
                 HuAudSStreamFadeOut(lbl_1_bss_20, 500);
             } else {
-                lbl_1_bss_104 = lbl_1_bss_104 + 1.0f;
+                lbl_1_bss_104 += 1.0f;
             }
             break;
         case 11:
@@ -349,9 +349,7 @@ void fn_1_1A4F8(OMOBJ *obj)
     work->motNo = 0;
     work->charNo = obj->work[0];
     work->no = obj->work[1];
-    work->rot.z = 0.0f;
-    work->rot.y = 0.0f;
-    work->rot.x = 0.0f;
+    work->rot.x = work->rot.y = work->rot.z = 0.0f;
     work->mode = 0;
     work->time = 0;
     if (frandmod(2)) {
@@ -383,7 +381,7 @@ void fn_1_1A708(OMOBJ *obj)
             if (Hu3DMotionEndCheck(work->mdlId)) {
                 work->mode = 2;
                 work->time = 0;
-                fn_1_1B5FC(obj, 0, HU3D_MOTATTR_LOOP, 32.0f);
+                fn_1_1B5FC(obj, 0, 32.0f, HU3D_MOTATTR_LOOP);
             }
             break;
         case 2:
@@ -391,11 +389,11 @@ void fn_1_1A708(OMOBJ *obj)
                 work->time = 0;
                 work->mode = 3;
             } else {
-                work->time = work->time + 1;
+                work->time += 1;
             }
             break;
         case 3:
-            fn_1_1B5FC(obj, 2, HU3D_MOTATTR_LOOP, 8.0f);
+            fn_1_1B5FC(obj, 2, 8.0f, HU3D_MOTATTR_LOOP);
             if (fn_1_1AE10(obj, pos.x, pos.y, pos.z, 175.0f, 50.0f)) {
                 if (work->pos.z < pos.z) {
                     work->mode = 5;
@@ -419,7 +417,7 @@ void fn_1_1A708(OMOBJ *obj)
                 work->mode = 13;
                 work->pos.z = pos.z - 100.0f;
                 work->rot.y = 0.0f;
-                fn_1_1B5FC(obj, 0, HU3D_MOTATTR_LOOP, 8.0f);
+                fn_1_1B5FC(obj, 0, 8.0f, HU3D_MOTATTR_LOOP);
             }
             break;
         case 7:
@@ -427,11 +425,11 @@ void fn_1_1A708(OMOBJ *obj)
                 work->time = 0;
                 work->mode = 8;
             } else {
-                work->time = work->time + 1;
+                work->time += 1;
             }
             break;
         case 8:
-            fn_1_1B5FC(obj, 1, HU3D_MOTATTR_LOOP, 8.0f);
+            fn_1_1B5FC(obj, 1, 8.0f, HU3D_MOTATTR_LOOP);
             if (fn_1_1AE10(obj, pos.x + work->sideX, pos.y, pos.z - 150.0f, 5.0f, 5.0f)) {
                 work->mode = 9;
             }
@@ -447,9 +445,9 @@ void fn_1_1A708(OMOBJ *obj)
                 work->rot.y = 0.0f;
                 if (work->no == lbl_1_bss_D60) {
                     HuAudFXPlay(lbl_1_data_458[work->charNo]);
-                    fn_1_1B5FC(obj, 3, HU3D_MOTATTR_NONE, 8.0f);
+                    fn_1_1B5FC(obj, 3, 8.0f, 0);
                 } else {
-                    fn_1_1B5FC(obj, 0, HU3D_MOTATTR_LOOP, 8.0f);
+                    fn_1_1B5FC(obj, 0, 8.0f, HU3D_MOTATTR_LOOP);
                 }
             }
             break;
@@ -464,20 +462,20 @@ void fn_1_1A708(OMOBJ *obj)
             }
             break;
         case 15:
-            fn_1_1B5FC(obj, 1, HU3D_MOTATTR_LOOP, 8.0f);
+            fn_1_1B5FC(obj, 1, 8.0f, HU3D_MOTATTR_LOOP);
             if (fn_1_1AE10(obj, 200.0f + pos.x, pos.y, pos.z - 150.0f, 5.0f, 5.0f)) {
                 work->mode = 16;
             }
             break;
         case 16:
-            fn_1_1B5FC(obj, 0, HU3D_MOTATTR_LOOP, 8.0f);
+            fn_1_1B5FC(obj, 0, 8.0f, HU3D_MOTATTR_LOOP);
             work->rot.y = fn_1_2AD8(work->rot.y, 0.0f, 0.05f);
             if (work->time >= 120) {
                 work->time = 0;
                 work->mode = 17;
-                fn_1_1B5FC(obj, 1, HU3D_MOTATTR_LOOP, 8.0f);
+                fn_1_1B5FC(obj, 1, 8.0f, HU3D_MOTATTR_LOOP);
             } else {
-                work->time = work->time + 1;
+                work->time += 1;
             }
             break;
         case 17:
@@ -487,7 +485,7 @@ void fn_1_1A708(OMOBJ *obj)
                 lbl_1_bss_FC = 5;
                 work->pos.z = pos.z - 100.0f;
                 work->rot.y = 0.0f;
-                fn_1_1B5FC(obj, 0, HU3D_MOTATTR_LOOP, 8.0f);
+                fn_1_1B5FC(obj, 0, 8.0f, HU3D_MOTATTR_LOOP);
                 mqFn_1250();
             }
             break;
@@ -516,7 +514,7 @@ s32 fn_1_1AE10(OMOBJ *obj, float x, float y, float z, float r1, float r2)
     PSVECAdd(&work->pos, &work->vel, &work->pos);
     fn_1_1B2A4(obj);
     fn_1_1AFC8(obj);
-    if (fn_1_2A18(&pos, &work->pos, r1, r2)) {
+    if (fn_1_2A18(&pos, r1, &work->pos, r2)) {
         return 1;
     } else {
         return 0;
@@ -532,10 +530,10 @@ void fn_1_1AFC8(OMOBJ *obj)
     float value2;
     float value3;
     float value4;
-    HuVecF pos2;
-    HuVecF pos1;
-    HuVecF dir;
     HuVecF vel;
+    HuVecF dir;
+    HuVecF pos1;
+    HuVecF pos2;
 
     work = obj->data;
     PSVECSubtract(&work->pos, &work->prevPos, &vel);
@@ -555,16 +553,16 @@ void fn_1_1AFC8(OMOBJ *obj)
                     pos2.y = 0.0f;
                     PSVECSubtract(&pos1, &pos2, &vel);
                     value = PSVECMag(&vel);
-                    if (value < 99.5f) {
+                    if (!(value >= 99.5f)) {
                         PSVECSubtract(&work2->pos, &work2->prevPos, &vel);
                         value4 = PSVECMag(&vel);
                         PSVECSubtract(&pos1, &pos2, &dir);
                         PSVECNormalize(&dir, &dir);
                         value = 100.0f - value;
                         value2 = (0.6f * value4 + 0.4f * value3) / (value3 + value4);
-                        work->pos.x = work->pos.x + value2 * (value * dir.x);
-                        work->pos.y = work->pos.y + value2 * (value * dir.y);
-                        work->pos.z = work->pos.z + value2 * (value * dir.z);
+                        work->pos.x += value2 * (value * dir.x);
+                        work->pos.y += value2 * (value * dir.y);
+                        work->pos.z += value2 * (value * dir.z);
                         value2 = (0.6f * value3 + 0.4f * value3) / (value3 + value4);
                         work2->pos.x = work2->pos.x + value2 * (value * -dir.x);
                         work2->pos.y = work2->pos.y + value2 * (value * -dir.y);
@@ -607,7 +605,7 @@ void fn_1_1B2A4(OMOBJ *obj)
                 value5 = value * value + value2 * value2;
             }
             value4 = value5;
-            if (fn_1_2A18(&pos, &work->pos, 125.0f, 50.0f)) {
+            if (fn_1_2A18(&pos, 125.0f, &work->pos, 50.0f)) {
                 value /= value4;
                 value2 /= value4;
                 work->pos.x = 175.0f * value + lbl_1_data_A70[lbl_1_bss_100][i].x;
@@ -617,7 +615,7 @@ void fn_1_1B2A4(OMOBJ *obj)
     }
 }
 
-void fn_1_1B5FC(OMOBJ *obj, s32 motNo, u32 attr, float time)
+void fn_1_1B5FC(OMOBJ *obj, s32 motNo, float time, u32 attr)
 {
     ISHI_MEMORY_WORK *work;
 
@@ -628,7 +626,7 @@ void fn_1_1B5FC(OMOBJ *obj, s32 motNo, u32 attr, float time)
     }
 }
 
-void fn_1_1B67C(OMOBJ *obj, s32 motNo, u32 attr, float time)
+void fn_1_1B67C(OMOBJ *obj, s32 motNo, float time, u32 attr)
 {
     ISHI_MEMORY_WORK *work;
 
@@ -645,8 +643,8 @@ void fn_1_1B6F0(void)
     color.g = 0;
     color.b = 144;
     color.a = 192;
-    CZoomM[0] = CZoomM[0] + (float)(HuPadTrigL[0] / 5);
-    CZoomM[0] = CZoomM[0] - (float)(HuPadTrigR[0] / 5);
+    CZoomM[0] += (float)(HuPadTrigL[0] / 5);
+    CZoomM[0] -= (float)(HuPadTrigR[0] / 5);
     if (HuPadBtn[0] & PAD_BUTTON_DOWN) {
         CenterM[0].y -= 5.0f;
     }
@@ -659,7 +657,7 @@ void fn_1_1B6F0(void)
     if (HuPadBtn[0] & PAD_BUTTON_RIGHT) {
         CenterM[0].z += 5.0f;
     }
-    CRotM[0].x = CRotM[0].x + 5.0f * ((float)HuPadSubStkY[0] / 44.0f);
+    CRotM[0].x += 5.0f * ((float)HuPadSubStkY[0] / 44.0f);
     CRotM[0].y -= 5.0f * ((float)HuPadSubStkX[0] / 44.0f);
     if (HuPadBtnDown[0] & PAD_BUTTON_Y) {
         omCameraViewSetMulti(1, &lbl_1_data_9FC);

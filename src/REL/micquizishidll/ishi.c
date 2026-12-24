@@ -10,7 +10,7 @@ extern const VoidFunc _dtors[];
 /* .bss comes out in reverse definition order */
 GAMEMESID lbl_1_bss_18C; /* the start message */
 OMOBJMAN *lbl_1_bss_114;
-HU3D_LIGHTID lbl_1_bss_110;
+s32 lbl_1_bss_110; /* the light */
 s32 lbl_1_bss_10C; /* unused */
 OMOBJ *lbl_1_bss_108;
 float lbl_1_bss_104; /* timer of the quiz state */
@@ -83,15 +83,14 @@ HuVecF lbl_1_data_4C0 = { 0.0f, 0.0f, 0.0f }; /* unused */
 
 void ObjectSetup(void)
 {
-    OMOBJ *sp8;
+    OMOBJ *obj;
 
     OSReport("******* Ishi ObjectSetup *********\n");
     lbl_1_bss_114 = omInitObjMan(200, 0x2000);
     OSReport("                ISHI:%p\n", lbl_1_bss_114);
     omGameSysInit(lbl_1_bss_114);
     lbl_1_bss_104 = 0.0f;
-    sp8 = omAddObjEx(lbl_1_bss_114, 101, 0, 0, OM_GRP_NONE, fn_1_224);
-    lbl_1_bss_108 = omAddObjEx(lbl_1_bss_114, 101, 0, 0, OM_GRP_NONE, fn_1_224);
+    lbl_1_bss_108 = obj = omAddObjEx(lbl_1_bss_114, 101, 0, 0, OM_GRP_NONE, fn_1_224);
     lbl_1_bss_108->work[0] = 0;
     mqBss_1E4 = (MICQUIZ_WORK *)MgModeWork;
     if (mqBss_1E4->type == 6) {
@@ -200,7 +199,7 @@ void fn_1_234(OMOBJ *obj)
             break;
         case 3:
             if (!WipeCheck()) {
-                fn_1_1598C();
+                fn_1_1598C(obj);
             }
             break;
         case 4:
@@ -211,7 +210,7 @@ void fn_1_234(OMOBJ *obj)
             break;
         case 5:
             if (!WipeCheck()) {
-                fn_1_17BEC();
+                fn_1_17BEC(obj);
             }
             break;
         case 6:
@@ -222,7 +221,7 @@ void fn_1_234(OMOBJ *obj)
             break;
         case 7:
             if (!WipeCheck()) {
-                fn_1_19FD8();
+                fn_1_19FD8(obj);
             }
             break;
         case 8:
@@ -233,7 +232,7 @@ void fn_1_234(OMOBJ *obj)
             break;
         case 9:
             if (!WipeCheck()) {
-                fn_1_2B290();
+                fn_1_2B290(obj);
             }
             break;
         case 10:
@@ -244,7 +243,7 @@ void fn_1_234(OMOBJ *obj)
             break;
         case 11:
             if (!WipeCheck()) {
-                fn_1_1DBBC();
+                fn_1_1DBBC(obj);
             }
             break;
         case 12:
@@ -255,7 +254,7 @@ void fn_1_234(OMOBJ *obj)
             break;
         case 13:
             if (!WipeCheck()) {
-                fn_1_27CA0();
+                fn_1_27CA0(obj);
             }
             break;
         case 14:
@@ -266,7 +265,7 @@ void fn_1_234(OMOBJ *obj)
             break;
         case 15:
             if (!WipeCheck()) {
-                fn_1_20804();
+                fn_1_20804(obj);
             }
             break;
         case 16:
@@ -277,7 +276,7 @@ void fn_1_234(OMOBJ *obj)
             break;
         case 17:
             if (!WipeCheck()) {
-                fn_1_24B40();
+                fn_1_24B40(obj);
             }
             break;
         case 18:
@@ -288,7 +287,7 @@ void fn_1_234(OMOBJ *obj)
             break;
         case 19:
             if (!WipeCheck()) {
-                fn_1_2CEA4();
+                fn_1_2CEA4(obj);
             }
             break;
         case 20:
@@ -299,7 +298,7 @@ void fn_1_234(OMOBJ *obj)
             break;
         case 21:
             if (!WipeCheck()) {
-                fn_1_2F2B8();
+                fn_1_2F2B8(obj);
             }
             break;
         case 22:
@@ -310,7 +309,7 @@ void fn_1_234(OMOBJ *obj)
             break;
         case 23:
             if (!WipeCheck()) {
-                fn_1_2FFA4();
+                fn_1_2FFA4(obj);
             }
             break;
         case 24:
@@ -535,7 +534,7 @@ void fn_1_2670(void)
     mqFn_1DF0();
 }
 
-void fn_1_2788(OMOBJ *obj, s32 motNo)
+void fn_1_2788(OMOBJ *obj, s32 motNo, float time, u32 attr)
 {
     ISHI_COUNT_WORK *work;
 
@@ -586,7 +585,7 @@ s32 fn_1_29AC(s32 kind)
     return 1;
 }
 
-s32 fn_1_2A18(HuVecF *pos1, HuVecF *pos2, float r1, float r2)
+s32 fn_1_2A18(HuVecF *pos1, float r1, HuVecF *pos2, float r2)
 {
     if ((pos2->x - pos1->x) * (pos2->x - pos1->x) + (pos2->z - pos1->z) * (pos2->z - pos1->z) < (r1 + r2) * (r1 + r2)) {
         return 1;
@@ -595,7 +594,7 @@ s32 fn_1_2A18(HuVecF *pos1, HuVecF *pos2, float r1, float r2)
     }
 }
 
-s32 fn_1_2A78(HuVecF *pos1, HuVecF *pos2, float r1, float r2)
+s32 fn_1_2A78(HuVecF *pos1, float r1, HuVecF *pos2, float r2)
 {
     if ((pos2->x - pos1->x) * (pos2->x - pos1->x) + (pos2->y - pos1->y) * (pos2->y - pos1->y) < (r1 + r2) * (r1 + r2)) {
         return 1;
@@ -623,7 +622,7 @@ float fn_1_2AD8(float start, float end, float weight)
     return value2;
 }
 
-float fn_1_2BDC(s32 time, float start, float end)
+float fn_1_2BDC(float start, float end, s32 time)
 {
     float value;
     float value2;
@@ -662,8 +661,8 @@ void fn_1_2D70(void)
     color.g = 0;
     color.b = 144;
     color.a = 192;
-    CZoomM[0] = CZoomM[0] + (float)(HuPadTrigL[0] / 5);
-    CZoomM[0] = CZoomM[0] - (float)(HuPadTrigR[0] / 5);
+    CZoomM[0] += (float)(HuPadTrigL[0] / 5);
+    CZoomM[0] -= (float)(HuPadTrigR[0] / 5);
     if (HuPadBtn[0] & PAD_BUTTON_DOWN) {
         CenterM[0].y -= 5.0f;
     }
@@ -676,7 +675,7 @@ void fn_1_2D70(void)
     if (HuPadBtn[0] & PAD_BUTTON_RIGHT) {
         CenterM[0].z += 5.0f;
     }
-    CRotM[0].x = CRotM[0].x + 5.0f * ((float)HuPadSubStkY[0] / 44.0f);
+    CRotM[0].x += 5.0f * ((float)HuPadSubStkY[0] / 44.0f);
     CRotM[0].y -= 5.0f * ((float)HuPadSubStkX[0] / 44.0f);
     if (HuPadBtnDown[0] & PAD_BUTTON_Y) {
         omCameraViewSetMulti(1, &lbl_1_data_388);
