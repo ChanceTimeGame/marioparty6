@@ -204,6 +204,24 @@ inline mem_fun1_t<S, T, A> mem_fun(S (T::*f)(A))
 	return mem_fun1_t<S, T, A>(f);
 }
 
+// m605 octtree_debug.cpp: the argument by value
+template <class S, class T, class A>
+class const_mem_fun1_t
+	: public binary_function<const T*, A, S>
+{
+public:
+	explicit const_mem_fun1_t(S (T::*p)(A) const) : ptr_(p) {}
+	S operator()(const T* p, A x) const { return (p->*ptr_)(x); }
+private:
+	S (T::*ptr_)(A) const;
+};
+
+template <class S, class T, class A>
+inline const_mem_fun1_t<S, T, A> mem_fun(S (T::*f)(A) const)
+{
+	return const_mem_fun1_t<S, T, A>(f);
+}
+
 } // namespace std
 
 #endif

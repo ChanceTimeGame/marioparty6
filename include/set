@@ -40,6 +40,7 @@ public:
 	size_type size() const { return tree_.size(); }
 	bool empty() const { return tree_.empty(); }
 
+	void clear() { tree_.clear(); }
 	pair<iterator, bool> insert(const value_type& x) 
 	{
 		pair<typename tree_type::iterator, bool> r = tree_.insert_unique(x);
