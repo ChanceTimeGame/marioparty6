@@ -46,6 +46,8 @@ M641LIGHT lbl_1_data_24C[2] = {
 /* CodeWarrior emits .bss in reverse definition order. */
 f32 lbl_1_bss_558;
 
+s32 lbl_1_bss_53C[M641_HOLE_MAX]; /* unused */
+
 M641SIDE lbl_1_bss_84[M641_SIDE_MAX];
 
 HuVecF lbl_1_bss_30[M641_HOLE_MAX];
@@ -176,6 +178,8 @@ void fn_1_1798(void)
     }
     fn_1_1DD4();
 }
+
+s32 lbl_1_data_2A0[2] = { 0, 0 }; /* unused */
 
 void fn_1_1D7C(void)
 {
@@ -1238,7 +1242,7 @@ u8 fn_1_820C(s16 mode)
 }
 
 /* Test a player's capsule against one side; what was hit (-1: nothing), 1 point for a target and 3 for the bonus */
-s32 fn_1_8400(s16 side, s16 playerNo, HuVecF *pos, HuVecF *vel, f32 radius, f32 height, s16 *score, HuVecF *hitPos)
+s16 fn_1_8400(s16 side, s16 playerNo, HuVecF pos, HuVecF *vel, f32 radius, f32 height, s16 *score, HuVecF *hitPos)
 {
     HuVecF mdlPos;
     HuVecF mdlVel;
@@ -1256,7 +1260,7 @@ s32 fn_1_8400(s16 side, s16 playerNo, HuVecF *pos, HuVecF *vel, f32 radius, f32 
             if (lbl_1_bss_7DC == 0) {
                 mdlPos.y -= mdlHeight;
             }
-            if (fn_1_540(*pos, radius, height, vel, mdlPos, mdlRadius, mdlHeight, &mdlVel)) {
+            if (fn_1_540(pos, radius, height, vel, mdlPos, mdlRadius, mdlHeight, &mdlVel)) {
                 fn_1_3F64(side, i);
                 lbl_1_bss_84[side].targetHitF[i] = TRUE;
                 *score = 1;
@@ -1273,7 +1277,7 @@ s32 fn_1_8400(s16 side, s16 playerNo, HuVecF *pos, HuVecF *vel, f32 radius, f32 
                 mdlHeight = 300.0f;
                 mdlPos.y -= mdlHeight;
             }
-            if (fn_1_540(*pos, radius, height, vel, mdlPos, mdlRadius, mdlHeight, &mdlVel)) {
+            if (fn_1_540(pos, radius, height, vel, mdlPos, mdlRadius, mdlHeight, &mdlVel)) {
                 fn_1_3F64(side, i);
                 lbl_1_bss_84[side].trapHitF[i][playerNo] = TRUE;
                 *score = 0;
@@ -1290,7 +1294,7 @@ s32 fn_1_8400(s16 side, s16 playerNo, HuVecF *pos, HuVecF *vel, f32 radius, f32 
         if (lbl_1_bss_7DC == 0) {
             mdlPos.y -= mdlHeight;
         }
-        if (fn_1_540(*pos, radius, height, vel, mdlPos, mdlRadius, mdlHeight, &mdlVel)) {
+        if (fn_1_540(pos, radius, height, vel, mdlPos, mdlRadius, mdlHeight, &mdlVel)) {
             fn_1_3F64(side, lbl_1_bss_84[side].bonusHole);
             lbl_1_bss_84[side].bonusHitF = TRUE;
             *score = 3;
@@ -1415,10 +1419,10 @@ s16 fn_1_9ABC(s16 type)
 }
 
 /* Targets still to come on a side */
-s32 fn_1_9B30(s16 side)
+s16 fn_1_9B30(s16 side)
 {
     s16 i;
-    s32 num;
+    s16 num;
 
     for (i = 0, num = 0; i < M641_EVENT_MAX; i++) {
         if (lbl_1_bss_84[side].eventType[i] == 0 || lbl_1_bss_84[side].eventType[i] == 1) {
@@ -1467,7 +1471,7 @@ void fn_1_9CD0(s16 side, s16 hole, HuVecF *pos, s16 *kind)
     }
 }
 
-void fn_1_9EC8(s16 side, HuVecF *pos)
+void fn_1_9EC8(s16 side, HuVecF pos)
 {
     HuVecF rot;
     s16 cameraBit;
@@ -1486,5 +1490,5 @@ void fn_1_9EC8(s16 side, HuVecF *pos)
         rot.x = 80.0f;
         rot.y = rot.z = 0.0f;
     }
-    CharEffectHitCreate(cameraBit, pos, &rot);
+    CharEffectHitCreate(cameraBit, &pos, &rot);
 }

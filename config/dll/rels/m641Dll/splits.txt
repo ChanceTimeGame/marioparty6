@@ -23,10 +23,25 @@ REL/m641Dll/stage.c:
 	.bss        start:0x00000018 end:0x00000560
 
 REL/m641Dll/player.c:
-	.text       start:0x00009F7C end:0x00014AB8
-	.rodata     start:0x00000120 end:0x00000220
-	.data       start:0x000002A8 end:0x000004D8
-	.bss        start:0x00000560 end:0x000007E8
+	.text       start:0x00009F7C end:0x00013D10
+	.rodata     start:0x00000120 end:0x000001C0
+	.data       start:0x000002A8 end:0x00000480
+	.bss        start:0x00000560 end:0x000007C0
+
+REL/m641Dll/score.c:
+	.text       start:0x00013D10 end:0x00014220
+	.rodata     start:0x000001C0 end:0x000001C8
+	.data       start:0x00000480 end:0x000004B0
+	.bss        start:0x000007C0 end:0x000007D8
+
+REL/m641Dll/main.c:
+	.text       start:0x00014220 end:0x000146B8
+	.data       start:0x000004B0 end:0x000004D8
+	.bss        start:0x000007D8 end:0x000007E8
+
+REL/m641Dll/vec.c:
+	.text       start:0x000146B8 end:0x00014AB8
+	.rodata     start:0x000001C8 end:0x00000220
 
 REL/runtime.c:
 	.text       start:0x00014AB8 end:0x000154FC

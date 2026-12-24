@@ -2364,7 +2364,10 @@ config.libs = [
             Object(Matching, "REL/m641Dll/m641.c"),
             Object(Matching, "REL/m641Dll/camera.c"),
             Object(NonMatching, "REL/m641Dll/stage.c"),
-            Object(NonMatching, "REL/m641Dll/player.c"),
+            Object(Matching, "REL/m641Dll/player.c"),
+            Object(Matching, "REL/m641Dll/score.c"),
+            Object(Matching, "REL/m641Dll/main.c"),
+            Object(Matching, "REL/m641Dll/vec.c"),
         },
     ),
     Rel(
