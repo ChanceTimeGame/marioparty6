@@ -1,3 +1,6 @@
+#ifndef REL_M613DLL_H
+#define REL_M613DLL_H
+
 #include "game/hu3d.h"
 #include "game/charman.h"
 #include "game/gamework.h"
@@ -10,8 +13,6 @@
 #include "game/data.h"
 #include "game/memory.h"
 #include "game/objdll.h"
-#include "math.h"
-#include "humath.h"
 
 #define PLAYER_MAX 4
 
@@ -99,11 +100,12 @@ extern s32 lbl_1_bss_10C[PLAYER_MAX];
 extern M613_PLAYER lbl_1_bss_11C[PLAYER_MAX];
 extern HuVecF lbl_1_data_BC[PLAYER_MAX];
 extern M613_MOTION lbl_1_data_FC[6];
+extern HuVecF lbl_1_data_210[PLAYER_MAX];
 extern s16 lbl_1_bss_125C;
 extern s16 lbl_1_bss_125E;
 
 /* Part 1's functions */
-BOOL fn_1_0(HuVecF a, HuVecF b, f32 radiusA, f32 radiusB);
+BOOL fn_1_0(HuVecF a, f32 radiusA, HuVecF b, f32 radiusB);
 void fn_1_11F8(void);
 void fn_1_18FC(void);
 void fn_1_1A7C(void);
@@ -113,7 +115,7 @@ s16 fn_1_1EF4(s16 x, s16 z);
 void fn_1_1F54(s16 x, s16 z, HuVecF *pos);
 s32 fn_1_20D0(HuVecF a, HuVecF b, HuVecF c, HuVecF d);
 void fn_1_4208(void);
-BOOL fn_1_4D38(s16 time);
+u8 fn_1_4D38(s16 time);
 void fn_1_5038(void);
 void fn_1_5058(void);
 
@@ -121,11 +123,11 @@ void fn_1_5058(void);
 void fn_1_B4A8(void);
 void fn_1_C2AC(void);
 void fn_1_C4E4(s16 winF);
-BOOL fn_1_C850(s16 time);
+u8 fn_1_C850(s16 time);
 void fn_1_D0C8(void);
 void fn_1_DE20(s16 no);
 void fn_1_F048(void);
-BOOL fn_1_F23C(s16 time);
+u8 fn_1_F23C(s16 time);
 void fn_1_F2A0(void);
 void fn_1_F2A4(void);
 void fn_1_F3C4(void);
@@ -134,7 +136,7 @@ void fn_1_F620(s16 no, s32 value);
 void fn_1_F6E0(s16 no, HuVecF *pos);
 void fn_1_F84C(void);
 void fn_1_F850(void);
-u8 fn_1_FA48(void);
+s16 fn_1_FA48(void);
 void fn_1_FC40(void);
 void fn_1_FE58(void);
 void fn_1_10104(HU3D_MODEL *modelP, HU3D_PARTICLE *particleP, Mtx mtx);
@@ -152,77 +154,7 @@ void fn_1_10BE0(s16 mode, s16 frameNo);
 void fn_1_10C14(s16 mode, s16 frameNo);
 void fn_1_10C48(s16 mode, s16 frameNo);
 BOOL fn_1_10C5C(HuVecF *src, HuVecF *dst);
-BOOL fn_1_10DB4(f32 *dst, f32 a, f32 b);
+BOOL fn_1_10DB4(f32 a, f32 b, f32 *dst);
 f64 fn_1_10E3C(f64 x, f64 y);
 
-/* Part 1's bodies that this part inlines */
-void fn_1_3C80(s16 no, s16 motNo)
-{
-    s16 mot;
-
-    if (no < 0 || no >= PLAYER_MAX || motNo < 0 || motNo >= 6) {
-        return;
-    }
-    if (motNo != lbl_1_bss_11C[no].motNo) {
-        mot = lbl_1_data_FC[motNo].motNo;
-        if (mot != -1) {
-            if (lbl_1_data_FC[motNo].shift <= 1.0f) {
-                CharMotionSet(lbl_1_bss_11C[no].charNo, lbl_1_bss_11C[no].motId[mot]);
-                Hu3DModelAttrReset(lbl_1_bss_11C[no].mdlId, Hu3DModelMotionAttrGet(lbl_1_bss_11C[no].mdlId));
-                CharModelAttrSet(lbl_1_bss_11C[no].charNo, lbl_1_data_FC[motNo].attr);
-            } else {
-                CharMotionShiftSet(lbl_1_bss_11C[no].charNo, lbl_1_bss_11C[no].motId[mot], 0.0f, lbl_1_data_FC[motNo].shift,
-                    lbl_1_data_FC[motNo].attr);
-            }
-        }
-        lbl_1_bss_11C[no].motNo = motNo;
-    }
-}
-
-void fn_1_3EB0(s16 no)
-{
-    Mtx mtx;
-    Mtx rot;
-    HuVecF pos;
-
-    PSMTXRotRad(mtx, 'x', MTXDegToRad(lbl_1_bss_11C[no].rot.x));
-    PSMTXRotRad(rot, 'y', MTXDegToRad(lbl_1_bss_11C[no].rot.y));
-    PSMTXConcat(rot, mtx, mtx);
-    PSMTXRotRad(rot, 'z', MTXDegToRad(lbl_1_bss_11C[no].rot.z));
-    PSMTXConcat(rot, mtx, mtx);
-    PSMTXMultVecSR(mtx, &lbl_1_bss_11C[no].unk48, &pos);
-    PSVECAdd(&lbl_1_bss_11C[no].pos, &pos, &pos);
-    Hu3DModelPosSetV(lbl_1_bss_11C[no].mdlId, &pos);
-}
-
-void fn_1_3FFC(HuVecF src, HuVecF *dst, f32 rotX, f32 rotY, f32 rotZ)
-{
-    Mtx mtx;
-    Mtx rot;
-
-    PSMTXRotRad(mtx, 'x', MTXDegToRad(rotX));
-    PSMTXRotRad(rot, 'y', MTXDegToRad(rotY));
-    PSMTXConcat(rot, mtx, mtx);
-    PSMTXRotRad(rot, 'z', MTXDegToRad(rotZ));
-    PSMTXConcat(rot, mtx, mtx);
-    PSMTXMultVecSR(mtx, &src, dst);
-}
-
-void fn_1_40BC(HuVecF a, HuVecF b, HuVecF c, HuVecF d, HuVecF *dst)
-{
-    HuVecF ab;
-    HuVecF ad;
-    f32 u;
-    f32 v;
-
-    dst->x = dst->y = dst->z = 0.0f;
-    PSVECSubtract(&b, &a, &ab);
-    PSVECSubtract(&d, &a, &ad);
-    u = frandmod(10) / 10.0f;
-    v = frandmod(10) / 10.0f;
-    PSVECScale(&ab, &ab, u);
-    PSVECScale(&ad, &ad, v);
-    PSVECAdd(&a, &ab, &a);
-    PSVECAdd(&a, &ad, dst);
-}
-
+#endif
