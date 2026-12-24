@@ -1170,7 +1170,7 @@ public:
 
 	explicit deque(const Allocator& a = Allocator()) : base(a) {}
 
-	reference front() { return (reference)base::front(); }
+	reference front() { return base::front(); }
 	reference back() { return (reference)base::back(); }
 	void push_back(const value_type& x) { base::push_back(x); }
 	void pop_front() { base::pop_front(); }

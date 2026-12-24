@@ -1,44 +1,40 @@
-/* mass_point.h -- m610::CMassPoint: a point whose speed is what it moved by in the last frame; CSpring: holds two of
- * them at their first distance. The names are guesses. */
+/* mass_point.h -- m610::CMassPoint (mass_point.cpp): a point that moves by Verlet integration: its velocity is the way
+ * from its old place to its present one. Size 0x2C. The names are guesses. */
 #ifndef M610DLL_MASS_POINT_H
 #define M610DLL_MASS_POINT_H
 
-#include "REL/m610DLL/game.h"
+#include "REL/m610DLL/vector3.h"
 
 namespace m610 {
 
-/* Size 0x2C */
 class CMassPoint {
 public:
     CMassPoint() : m_mass(1.0f), m_invMass(1.0f) {}
-    void damp(float rate); /* takes that part of its speed */
-    Vec getMove() const;   /* since the last frame */
-    void stop();
-    void move();   /* by its speed */
-    void update(); /* its speed from its move */
-    void setMass(float mass)
+    void setMass(real mass)
     {
         m_mass = mass;
         m_invMass = 1.0f / mass;
     }
-
-    Vec m_pos;       /* 0x00 */
-    Vec m_prev;      /* 0x0C */
-    Vec m_vel;       /* 0x18 */
-    float m_mass;    /* 0x24 */
-    float m_invMass; /* 0x28 */
-};
-
-/* Size 0xC */
-class CSpring {
-public:
-    CSpring(CMassPoint *a, CMassPoint *b);
-    float getLength() const;
+    void setPos(const CVector3 &newPos);
+    void damp(real rate);
+    CVector3 getMove() const;
+    CVector3 getVel(real time) const;
+    void stop();
+    void move();
     void update();
 
-    CMassPoint *m_a; /* 0x0 */
-    CMassPoint *m_b; /* 0x4 */
-    float m_length;  /* 0x8 */
+    real getMass() const { return m_mass; }
+    void push(const CVector3 &way)
+    {
+        CVector3 &pos = m_pos;
+        pos += way * m_invMass;
+    }
+
+    CVector3 m_pos;   /* 0x00 */
+    CVector3 m_prev;   /* 0x0C */
+    CVector3 m_vel; /* 0x18 */
+    real m_mass;      /* 0x24 */
+    real m_invMass;     /* 0x28 1 divided by the mass */
 };
 
 } // namespace m610

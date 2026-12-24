@@ -6,6 +6,7 @@
 #include "REL/m610DLL/hit.h"
 #include "REL/m610DLL/lerp.h"
 #include "REL/m610DLL/mass_point.h"
+#include "REL/m610DLL/spring.h"
 #include "REL/m610DLL/p_info.h"
 #include "REL/m610DLL/tri_colli.h"
 #include <map>
@@ -34,7 +35,7 @@ public:
     void update();
     int checkFloor(const Vec *from, const Vec *to, Vec *push);
     void hitFloor();
-    void setSpeed(CMassPoint &point, const Vec &dir, float speed);
+    static void SetSpeed(CMassPoint &point, const CVector3 &dir, float speed);
     void addLeftSpeed(float speed);
     void addRightSpeed(float speed);
     void stop();
@@ -43,22 +44,22 @@ public:
     void playSe(int se);
     void setEngine(float pitch);
     void stopEngine();
-    void updateSwing();
+    bool isSpin() const { return m_spinF; }
     void getMtx(Mtx mtx);
     void getPos(Vec *pos);
 
     CMassPoint m_point[POINT_NUM];   /* 0x000 */
     bool m_groundF[GROUND_NUM];      /* 0x160 the point is off the ground */
-    volatile bool m_spinF;           /* 0x164 */
+    bool m_spinF;                    /* 0x164 */
     std::vector<CSpring> m_spring;   /* 0x168 */
     CTriColli *m_colli;              /* 0x174 */
     CPlayerInfo *m_info;             /* 0x178 */
     int m_rumble;                    /* 0x17C the wanted rumble, -1 for none */
     int m_rumbleOld;                 /* 0x180 */
     CHitObj m_hit;                   /* 0x184 */
-    Vec m_up;                        /* 0x1A4 */
-    Vec m_side;                      /* 0x1B0 */
-    Vec m_front;                     /* 0x1BC */
+    CVector3 m_side;                 /* 0x1A4 */
+    CVector3 m_up;                   /* 0x1B0 */
+    CVector3 m_front;                /* 0x1BC */
     float m_spin;                    /* 0x1C8 */
     CLerp<float> m_spinLerp;         /* 0x1CC */
     std::map<int, int> m_seList;     /* 0x1E0 the number of each sound effect that was played */
