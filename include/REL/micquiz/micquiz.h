@@ -94,7 +94,7 @@ void mqFn_1BAC(u32 mess, s16 speed, u8 no);
 void mqFn_1C80(void);
 void mqFn_1CD0(s32 no);
 void mqFn_1DF0(void);
-void mqFn_1E30(s16 choice);
+s16 mqFn_1E30(s16 choice);
 void mqFn_1E64(s32 no, u32 mess, s16 insertNo);
 void mqFn_1F18(void);
 void mqFn_1F44(void);
