@@ -391,7 +391,7 @@ void fn_1_818C(void)
         }
     }
     if (lbl_1_bss_1F4.unk12 == 0) {
-        if (--lbl_1_bss_1F4.unk84 < 0 && runF == 0) {
+        if (lbl_1_bss_1F4.unk84-- < 0 && runF == 0) {
             no = 0;
             do {
                 type = frandmod(3);
