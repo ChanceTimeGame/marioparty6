@@ -1,7 +1,33 @@
 #ifndef _REL_OHDE_H
 #define _REL_OHDE_H
 
-#include "REL/micquiz/micquiz.h"
+#include "dolphin.h"
+#include "game/audio.h"
+#include "game/data.h"
+#include "game/disp.h"
+#include "game/flag.h"
+#include "game/frand.h"
+#include "game/gamemes.h"
+#include "game/gamework.h"
+#include "game/hu3d.h"
+#include "game/init.h"
+#include "game/main.h"
+#include "game/memory.h"
+#include "game/mgdata.h"
+#include "game/mgscore.h"
+#include "game/mic.h"
+#include "game/object.h"
+#include "game/pad.h"
+#include "game/printfunc.h"
+#include "game/process.h"
+#include "game/sprite.h"
+#include "game/window.h"
+#include "game/wipe.h"
+
+/* The quiz code is called unprototyped from game.c, so REL/micquiz/micquiz.h stays out of this header and that file; only what does not
+   return an int has a prototype */
+u8 mqFn_90D4(void);
+float mqFn_9160(void);
 
 /* The two quizzes: the picture is distorted, or it is hidden */
 enum {
@@ -67,7 +93,8 @@ void fn_1_1D4AC(OMOBJ *obj);
 extern s32 lbl_1_data_388; /* whether the kind of quiz is random */
 extern s32 lbl_1_data_4BC; /* the stream that plays, -1 for none */
 extern OMOBJMAN *lbl_1_bss_60;
-extern s32 lbl_1_bss_28; /* the kind of quiz chosen in the select menu */
+extern s32 lbl_1_bss_28[5]; /* [0]: the kind of quiz chosen in the select menu */
+extern HUMC_RESPONSE *lbl_1_bss_1C; /* what the player said */
 extern HU3D_MODELID lbl_1_bss_24; /* the character of the picture */
 
 #endif
