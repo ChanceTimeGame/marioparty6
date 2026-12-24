@@ -107,11 +107,11 @@ typedef struct M625Player_s {
     /* 0x72 */ s16 ballMdlId;
     /* 0x74 */ f32 ballScale;
     /* 0x78 */ s16 air;
-    /* 0x7A */ s16 unk7A;
-    /* 0x7C */ HuVecF accel;
-    /* 0x88 */ f32 unk88;
-    /* 0x8C */ f32 unk8C;
-    /* 0x90 */ HuVecF unk90;
+    /* 0x7A */ s16 bubbleTime;
+    /* 0x7C */ HuVecF targetRot;
+    /* 0x88 */ f32 strokeDist;
+    /* 0x8C */ f32 swimSpeed;
+    /* 0x90 */ HuVecF prevVel;
     /* 0x9C */ s32 unk9C;
     /* 0xA0 */ HuVecF comPos;
     /* 0xAC */ s32 comMode;
@@ -146,34 +146,8 @@ typedef struct M625Gauge_s {
     /* 0x14 */ s16 air;
 } M625GAUGE; /* size 0x18 */
 
-extern M625CAMERA lbl_1_data_0;
-extern M625CAMERAPOS lbl_1_data_50;
-extern M625CAMERAPOS lbl_1_data_74[2];
-extern M625CAMERAPOS lbl_1_data_BC[2];
-extern M625PLANTDATA lbl_1_data_108[2][5];
-extern M625LIGHT lbl_1_data_180[2];
-extern GXColor lbl_1_data_1C0;
-extern f32 lbl_1_data_1C4[2][3];
-extern s32 lbl_1_data_1E8[12];
-extern HuVecF lbl_1_data_218[4];
-extern HuVecF lbl_1_data_248[4];
-extern M625LIGHT lbl_1_data_278[2];
-extern M625MOTION lbl_1_data_2B8[11];
-extern s16 lbl_1_data_36C[4];
-extern M625WATER lbl_1_bss_0;
-extern M625STAGE lbl_1_bss_194;
-extern s16 lbl_1_bss_1C8;
-extern s32 lbl_1_bss_1CC;
-extern s32 lbl_1_bss_1D0;
-extern s32 lbl_1_bss_1D4;
-extern M625PLAYER lbl_1_bss_1D8[4];
-extern M625BALL lbl_1_bss_4B8[13];
-extern s16 lbl_1_bss_7C4;
-extern M625GAUGE lbl_1_bss_7C8[3];
 extern OMOBJMAN *lbl_1_bss_810;
 extern s16 lbl_1_bss_814;
-extern s16 lbl_1_bss_816;
-extern s32 lbl_1_bss_818;
 
 /* camera.c */
 HuVecF fn_1_0(HuVecF start, HuVecF end, s16 maxTime, s16 time);
@@ -187,7 +161,7 @@ HuVecF fn_1_1398(HuVecF pos, f32 z);
 void fn_1_15C8(void);
 void fn_1_1BAC(void);
 void fn_1_1BB0(HuVecF pos);
-void fn_1_1C58(f32 posX, f32 velX);
+f32 fn_1_1C58(f32 posX, f32 velX);
 void fn_1_1E80(void);
 void fn_1_1FEC(HuVecF pos);
 void fn_1_20AC(void);
@@ -195,7 +169,7 @@ void fn_1_2528(HU3D_DRAW_OBJ *drawObj, HSF_MATERIAL *material);
 
 /* player.c */
 void fn_1_296C(s16 no, s16 motNo);
-HuVecF fn_1_2C60(s16 no);
+void fn_1_2C60(s16 no, HuVecF *dst);
 void fn_1_2D48(void);
 u8 fn_1_3E8C(s16 time);
 void fn_1_3F6C(s16 no, s16 time);
