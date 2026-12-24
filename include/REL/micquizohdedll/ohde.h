@@ -86,8 +86,10 @@ void fn_1_1AED4(s16 layerNo);
 void fn_1_1AED8(s16 layerNo);
 void fn_1_1BD68(HU3D_MODEL *modelP, Mtx *mtx);
 void fn_1_1C088(HU3D_MODEL *modelP, Mtx *mtx);
+void fn_1_1CB64(s16 layerNo);
 void fn_1_1D488(void);
 void fn_1_1D4AC(OMOBJ *obj);
+s32 fn_1_2086C(s32 padNo);
 
 /* ohde.c */
 extern s32 lbl_1_data_388; /* whether the kind of quiz is random */

@@ -12,7 +12,7 @@ ANIMDATA *lbl_1_bss_590;
 f32 lbl_1_bss_58C;
 s32 lbl_1_bss_588;
 s32 lbl_1_bss_584; /* OHDE_TYPE_* */
-HU3D_MOTIONID lbl_1_bss_580;
+HUMC_CONTEXTID lbl_1_bss_580;
 HU3D_MOTIONID lbl_1_bss_57E;
 HU3D_MOTIONID lbl_1_bss_57C;
 HU3D_MOTIONID lbl_1_bss_57A;
@@ -46,8 +46,8 @@ GXTexObj lbl_1_bss_3F4;
 GXTexObj lbl_1_bss_3D4;
 GXTexObj lbl_1_bss_3B4;
 s32 lbl_1_bss_38C[10];
-s32 lbl_1_bss_388;
-f32 lbl_1_bss_384;
+f32 lbl_1_bss_388;
+s32 lbl_1_bss_384;
 /* The effects of the distorted picture: the strength of the frame before, their angles and their noise */
 f32 lbl_1_bss_380;
 f32 lbl_1_bss_370[4]; /* only the first is used */
@@ -1073,4 +1073,1129 @@ void fn_1_187F0(s32 x, s32 y, s32 w, s32 h, s32 format, f32 level)
         GXSetNumIndStages(0);
         GXSetTevDirect(0);
     }
+}
+
+void fn_1_195DC(s16 layerNo)
+{
+    s32 temp;
+    s32 temp2;
+    s32 temp3;
+    s32 temp4;
+    s32 temp5;
+    void *buf;
+    f32 value;
+    Mtx sp3C;
+    Mtx spC;
+    s32 sp8;
+
+    value = lbl_1_bss_554;
+    value = value * (f32)(lbl_1_bss_544 + 2) / 6.0f;
+    C_MTXOrtho(spC, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f, -1.0f);
+    GXSetProjection(spC, GX_ORTHOGRAPHIC);
+    PSMTXIdentity(sp3C);
+    GXLoadPosMtxImm(sp3C, GX_PNMTX0);
+    GXSetNumTevStages(1);
+    GXSetNumTexGens(1);
+    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+    GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
+    GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_RASC, GX_CC_TEXC, GX_CC_ZERO);
+    GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_RASA);
+    GXSetNumChans(1);
+    GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_CLAMP, GX_AF_NONE);
+    GXSetZMode(GX_FALSE, GX_ALWAYS, GX_FALSE);
+    GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
+    GXSetZCompLoc(GX_FALSE);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_NOOP);
+    GXClearVtxDesc();
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+    GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
+    GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
+    GXSetCopyFilter(GX_FALSE, RenderMode->sample_pattern, GX_FALSE, RenderMode->vfilter);
+    temp4 = 134;
+    temp3 = 34;
+    temp2 = 372;
+    temp = 296;
+    temp4 &= 0xfffe;
+    temp3 &= 0xfffe;
+    temp2 &= 0xfffe;
+    temp &= 0xfffe;
+    temp5 = 1;
+    if (lbl_1_bss_534 == 0) {
+        temp4 = 0;
+        temp2 = 640;
+    }
+    GXSetScissor(0, 0, 640, temp3 + temp);
+    GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
+    GXSetTexCopySrc(temp4, temp3, temp2, temp);
+    GXSetTexCopyDst(temp2, temp, temp5, GX_FALSE);
+    sp8 = GXGetTexBufferSize(temp2, temp, temp5, GX_FALSE, 0);
+    buf = lbl_1_bss_568;
+    GXCopyTex(buf, GX_FALSE);
+    GXPixModeSync();
+    temp4 = 134;
+    temp3 = 34;
+    temp2 = 372;
+    temp = 296;
+    temp4 &= 0xfffe;
+    temp3 &= 0xfffe;
+    temp2 &= 0xfffe;
+    temp &= 0xfffe;
+    temp5 = 6;
+    GXSetScissor(0, 0, 640, temp3 + temp);
+    switch (lbl_1_bss_534) {
+        case 0:
+            fn_1_14F00(temp4, temp3, temp2, temp, temp5, value);
+            break;
+        case 1:
+            fn_1_15F60(temp4, temp3, temp2, temp, temp5, value);
+            break;
+        case 2:
+            fn_1_16804(temp4, temp3, temp2, temp, temp5, value);
+            break;
+        case 3:
+            fn_1_17478(temp4, temp3, temp2, temp, temp5, value);
+            break;
+        case 4:
+            fn_1_187F0(temp4, temp3, temp2, temp, temp5, value);
+            break;
+    }
+    GXSetCopyFilter(RenderMode->aa, RenderMode->sample_pattern, GX_TRUE, RenderMode->vfilter);
+    GXSetZCompLoc(GX_TRUE);
+}
+
+void fn_1_19AE4(s16 layerNo)
+{
+    GXPixModeSync();
+    GXSetPixelFmt(GX_PF_RGBA6_Z24, GX_ZC_LINEAR);
+    GXSetDstAlpha(GX_TRUE, 255);
+    GXSetAlphaUpdate(GX_TRUE);
+}
+
+void fn_1_19B24(s16 layerNo)
+{
+    s32 i;
+    s32 temp;
+    s32 temp2;
+    s32 temp3;
+    s32 temp4;
+    s32 temp5;
+    s32 temp7;
+    f32 value;
+    f32 value2;
+    Mtx sp80;
+    Mtx sp50;
+    GXTexObj sp30;
+    GXColor color = { 0, 0, 0, 0 };
+
+    value = lbl_1_bss_554;
+    C_MTXOrtho(sp50, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f, -1.0f);
+    GXSetProjection(sp50, GX_ORTHOGRAPHIC);
+    PSMTXIdentity(sp80);
+    GXLoadPosMtxImm(sp80, GX_PNMTX0);
+    GXSetNumTevStages(1);
+    GXSetNumTexGens(1);
+    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+    GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
+    GXSetNumChans(1);
+    GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_CLAMP, GX_AF_NONE);
+    GXSetZMode(GX_FALSE, GX_ALWAYS, GX_FALSE);
+    GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
+    GXSetZCompLoc(GX_FALSE);
+    GXSetCopyClear(color, 0xffffff);
+    GXSetDstAlpha(GX_FALSE, 0);
+    GXSetAlphaUpdate(GX_TRUE);
+    GXClearVtxDesc();
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+    GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
+    GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
+    temp3 = 80;
+    temp4 = 60;
+    temp = 480;
+    temp2 = 360;
+    GXInitTexObj(&sp30, lbl_1_bss_568, temp, temp2, GX_TF_RGBA8, GX_CLAMP, GX_CLAMP, GX_FALSE);
+    GXInitTexObjLOD(&sp30, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, GX_FALSE, GX_FALSE, GX_ANISO_1);
+    GXLoadTexObj(&sp30, GX_TEXMAP0);
+    if (lbl_1_bss_384 != 0) {
+        s32 sp20[4] = { 0, 1, 1, 0 };
+        s32 sp10[4] = { 0, 0, 1, 1 };
+        if (lbl_1_bss_328 > 2) {
+            value2 = (f32)((layerNo == 8) ? 255 : 0);
+        } else {
+            value2 = 255.0f / ((f32)(layerNo - 7) + ((lbl_1_bss_328 == 2) ? 1.0f - (f32)lbl_1_bss_32C / 50.0f : 1.0f) * ((f32)lbl_1_data_52C * ((value < 0.25f) ? 0.0f : ((value < 0.75f) ? (value - 0.25f) / 0.5f : 1.0f))));
+        }
+        temp5 = value2;
+        temp7 = 255 - temp5;
+        if (temp5 == 0) {
+            return;
+        }
+        GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+        GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO);
+        GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+        GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_RASA);
+        GXSetBlendMode(GX_BM_BLEND, GX_BL_ZERO, GX_BL_SRCALPHA, GX_LO_NOOP);
+        GXBegin(GX_QUADS, GX_VTXFMT0, 4);
+        for (i = 0; i < 4; i++) {
+            GXPosition3f32((f32)(temp3 + temp * sp20[i]) / 640.0f, (f32)(temp4 + temp2 * sp10[i]) / 480.0f, 0.0f);
+            GXColor4u8(255, 255, 255, temp5);
+            GXTexCoord2f32(0.0f, 0.0f);
+        }
+        GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+        GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_TEXC, GX_CC_RASA, GX_CC_ZERO);
+        GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+        GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_TEXA, GX_CA_RASA, GX_CA_ZERO);
+        GXSetBlendMode(GX_BM_BLEND, GX_BL_ONE, GX_BL_ONE, GX_LO_NOOP);
+        GXBegin(GX_QUADS, GX_VTXFMT0, 4);
+        for (i = 0; i < 4; i++) {
+            GXPosition3f32((f32)(temp3 + temp * sp20[i]) / 640.0f, (f32)(temp4 + temp2 * sp10[i]) / 480.0f, 0.0f);
+            GXColor4u8(255, 255, 255, temp7);
+            GXTexCoord2f32((f32)sp20[i], (f32)sp10[i]);
+        }
+    }
+    lbl_1_bss_384 = 1;
+    GXPixModeSync();
+    GXSetCopyFilter(GX_FALSE, RenderMode->sample_pattern, GX_FALSE, RenderMode->vfilter);
+    if (lbl_1_bss_328 < 3) {
+        GXSetZMode(GX_TRUE, GX_ALWAYS, GX_TRUE);
+    } else {
+        GXSetZMode(GX_FALSE, GX_ALWAYS, GX_FALSE);
+    }
+    GXSetTexCopySrc(temp3, temp4, temp, temp2);
+    GXSetTexCopyDst(temp, temp2, GX_TF_RGBA8, GX_FALSE);
+    GXCopyTex(lbl_1_bss_568, GX_TRUE);
+    GXPixModeSync();
+    GXSetPixelFmt(GX_PF_RGB8_Z24, GX_ZC_LINEAR);
+    GXSetCopyFilter(RenderMode->aa, RenderMode->sample_pattern, GX_TRUE, RenderMode->vfilter);
+}
+
+void fn_1_1A550(s16 layerNo)
+{
+    s32 i;
+    s32 temp;
+    s32 temp2;
+    s32 temp3;
+    s32 temp4;
+    Mtx sp78;
+    Mtx sp48;
+    GXTexObj sp28;
+
+    C_MTXOrtho(sp48, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f, -1.0f);
+    GXSetProjection(sp48, GX_ORTHOGRAPHIC);
+    PSMTXIdentity(sp78);
+    GXLoadPosMtxImm(sp78, GX_PNMTX0);
+    GXSetNumTevStages(1);
+    GXSetNumTexGens(1);
+    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+    GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
+    GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_RASC, GX_CC_TEXC, GX_CC_ZERO);
+    GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_RASA, GX_CA_TEXA, GX_CA_ZERO);
+    GXSetNumChans(1);
+    GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_CLAMP, GX_AF_NONE);
+    GXSetZMode(GX_FALSE, GX_ALWAYS, GX_FALSE);
+    GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
+    GXSetZCompLoc(GX_FALSE);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_ONE, GX_BL_INVSRCALPHA, GX_LO_NOOP);
+    GXClearVtxDesc();
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+    GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
+    GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
+    temp3 = 80;
+    temp4 = 60;
+    temp = 480;
+    temp2 = 360;
+    GXInitTexObj(&sp28, lbl_1_bss_568, temp, temp2, GX_TF_RGBA8, GX_CLAMP, GX_CLAMP, GX_FALSE);
+    GXInitTexObjLOD(&sp28, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, GX_FALSE, GX_FALSE, GX_ANISO_1);
+    GXLoadTexObj(&sp28, GX_TEXMAP0);
+    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
+    for (i = 0; i < 4; i++) {
+        s32 sp18[4] = { 0, 1, 1, 0 };
+        s32 sp8[4] = { 0, 0, 1, 1 };
+        GXPosition3f32((f32)(temp3 + temp * sp18[i]) / 640.0f, (f32)(temp4 + temp2 * sp8[i]) / 480.0f, 0.0f);
+        GXColor4u8(255, 255, 255, 255);
+        GXTexCoord2f32((f32)sp18[i], (f32)sp8[i]);
+    }
+}
+
+void fn_1_1AA0C(s16 layerNo)
+{
+    s32 i;
+    s32 temp;
+    s32 temp2;
+    s32 temp3;
+    s32 temp4;
+    Mtx sp58;
+    Mtx sp28;
+
+    temp = 80;
+    temp2 = 60;
+    temp3 = 480;
+    temp4 = 360;
+    C_MTXOrtho(sp28, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f, -1.0f);
+    GXSetProjection(sp28, GX_ORTHOGRAPHIC);
+    PSMTXIdentity(sp58);
+    GXLoadPosMtxImm(sp58, GX_PNMTX0);
+    GXSetNumTevStages(1);
+    GXSetNumTexGens(1);
+    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+    GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
+    GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_RASC);
+    GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_RASA);
+    GXSetNumChans(1);
+    GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_CLAMP, GX_AF_NONE);
+    GXSetZMode(GX_FALSE, GX_ALWAYS, GX_FALSE);
+    GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
+    GXSetZCompLoc(GX_FALSE);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_ONE, GX_BL_ZERO, GX_LO_NOOP);
+    GXClearVtxDesc();
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+    GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
+    temp = 80;
+    temp2 = 60;
+    temp3 = 480;
+    temp4 = 360;
+    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
+    for (i = 0; i < 4; i++) {
+        s32 sp18[4] = { 0, 1, 1, 0 };
+        s32 sp8[4] = { 0, 0, 1, 1 };
+        GXPosition3f32((f32)(temp + temp3 * sp18[i]) / 640.0f, (f32)(temp2 + temp4 * sp8[i]) / 480.0f, 0.0f);
+        GXColor4u8(128, 128, 128, 255);
+    }
+}
+
+void fn_1_1ADAC(s16 layerNo)
+{
+    s32 temp;
+    s32 temp2;
+    s32 temp3;
+    s32 temp4;
+
+    temp3 = 80;
+    temp4 = 60;
+    temp = 480;
+    temp2 = 360;
+    GXSetCopyFilter(GX_FALSE, RenderMode->sample_pattern, GX_FALSE, RenderMode->vfilter);
+    if (lbl_1_bss_328 < 3) {
+        GXSetZMode(GX_TRUE, GX_ALWAYS, GX_TRUE);
+    } else {
+        GXSetZMode(GX_FALSE, GX_ALWAYS, GX_FALSE);
+    }
+    GXSetTexCopySrc(temp3, temp4, temp, temp2);
+    GXSetTexCopyDst(temp, temp2, GX_CTF_GB8, GX_FALSE);
+    GXCopyTex(lbl_1_bss_564, GX_TRUE);
+    GXPixModeSync();
+    GXSetCopyFilter(RenderMode->aa, RenderMode->sample_pattern, GX_TRUE, RenderMode->vfilter);
+}
+
+void fn_1_1AED4(s16 layerNo)
+{
+}
+
+void fn_1_1AED8(s16 layerNo)
+{
+    s32 i;
+    s32 temp;
+    s32 temp2;
+    s32 temp3;
+    s32 temp4;
+    f32 value;
+    Mtx spE8;
+    Mtx spB8;
+    GXTexObj sp98;
+    GXTexObj sp78;
+
+    temp3 = 80;
+    temp4 = 60;
+    temp = 480;
+    temp2 = 360;
+    value = ((lbl_1_bss_328 <= 1) ? lbl_1_bss_554 : 0.0f);
+    C_MTXOrtho(spB8, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f, -1.0f);
+    GXSetProjection(spB8, GX_ORTHOGRAPHIC);
+    PSMTXIdentity(spE8);
+    GXLoadPosMtxImm(spE8, GX_PNMTX0);
+    GXSetCopyFilter(GX_FALSE, RenderMode->sample_pattern, GX_FALSE, RenderMode->vfilter);
+    GXSetZMode(GX_FALSE, GX_ALWAYS, GX_TRUE);
+    GXSetTexCopySrc(temp3, temp4, temp, temp2);
+    GXSetTexCopyDst(temp, temp2, GX_TF_RGBA8, GX_FALSE);
+    GXCopyTex(lbl_1_bss_568, GX_FALSE);
+    GXPixModeSync();
+    GXSetCopyFilter(RenderMode->aa, RenderMode->sample_pattern, GX_TRUE, RenderMode->vfilter);
+    GXClearVtxDesc();
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+    GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
+    GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
+    GXSetVtxDesc(GX_VA_TEX1, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX1, GX_TEX_ST, GX_F32, 0);
+    GXInvalidateTexAll();
+    GXInitTexObj(&sp78, lbl_1_bss_568, temp, temp2, GX_TF_RGBA8, GX_CLAMP, GX_CLAMP, GX_FALSE);
+    GXInitTexObjLOD(&sp78, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, GX_FALSE, GX_FALSE, GX_ANISO_1);
+    GXLoadTexObj(&sp78, GX_TEXMAP0);
+    GXInitTexObj(&sp98, lbl_1_bss_564, temp, temp2, GX_TF_IA8, GX_CLAMP, GX_CLAMP, GX_FALSE);
+    GXInitTexObjLOD(&sp98, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, GX_FALSE, GX_FALSE, GX_ANISO_1);
+    GXLoadTexObj(&sp98, GX_TEXMAP1);
+    GXSetNumTevStages(1);
+    GXSetNumTexGens(1);
+    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+    GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
+    GXSetNumChans(1);
+    GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_CLAMP, GX_AF_NONE);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_NOOP);
+    GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_RASC, GX_CC_TEXC, GX_CC_ZERO);
+    GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_RASA);
+    {
+        f32 indMtx[2][3] = { { 0.0f, 0.5f, 0.0f }, { 0.5f, 0.0f, 0.0f } };
+        indMtx[0][1] *= (0.375f - 0.2f * value) * lbl_1_data_530;
+        indMtx[1][0] *= (0.375f - 0.2f * value) * lbl_1_data_530;
+        indMtx[1][0] *= -1.0f;
+        GXSetNumTexGens(2);
+        GXSetTexCoordGen2(GX_TEXCOORD1, GX_TG_MTX2x4, GX_TG_TEX1, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
+        GXSetTevOrder(GX_TEVSTAGE1, GX_TEXCOORD1, GX_TEXMAP1, GX_COLOR0A0);
+        GXSetNumIndStages(1);
+        GXSetIndTexOrder(GX_INDTEXSTAGE0, GX_TEXCOORD1, GX_TEXMAP1);
+        GXSetIndTexCoordScale(GX_INDTEXSTAGE0, GX_ITS_1, GX_ITS_1);
+        GXSetIndTexMtx(GX_ITM_0, indMtx, 1);
+        GXSetTevIndWarp(GX_TEVSTAGE0, GX_INDTEXSTAGE0, GX_TRUE, GX_FALSE, GX_ITM_0);
+        GXPixModeSync();
+        GXBegin(GX_QUADS, GX_VTXFMT0, 4);
+        for (i = 0; i < 4; i++) {
+            f32 sp38[4] = { 0.0f, 1.0f, 1.0f, 0.0f };
+            f32 sp28[4] = { 0.0f, 0.0f, 1.0f, 1.0f };
+            GXPosition3f32(((f32)temp3 + (f32)temp * sp38[i]) / 640.0f, ((f32)temp4 + (f32)temp2 * sp28[i]) / 480.0f, 0.0f);
+            GXColor4u8(255, 255, 255, (s32)(255.0f - 128.0f * value));
+            GXTexCoord2f32(sp38[i], sp28[i]);
+            GXTexCoord2f32(sp38[i], sp28[i]);
+        }
+    }
+    GXClearVtxDesc();
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+    GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
+    GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
+    GXSetVtxDesc(GX_VA_TEX1, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX1, GX_TEX_ST, GX_F32, 0);
+    GXInvalidateTexAll();
+    GXInitTexObj(&sp78, lbl_1_bss_568, temp, temp2, GX_TF_RGBA8, GX_CLAMP, GX_CLAMP, GX_FALSE);
+    GXInitTexObjLOD(&sp78, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, GX_FALSE, GX_FALSE, GX_ANISO_1);
+    GXLoadTexObj(&sp78, GX_TEXMAP0);
+    HuSprTexLoad(lbl_1_bss_590, 0, 0, 0, 0, 1);
+    GXInitTexObj(&sp98, lbl_1_bss_564, temp, temp2, GX_TF_IA8, GX_CLAMP, GX_CLAMP, GX_FALSE);
+    GXInitTexObjLOD(&sp98, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, GX_FALSE, GX_FALSE, GX_ANISO_1);
+    GXLoadTexObj(&sp98, GX_TEXMAP1);
+    GXSetNumTevStages(1);
+    GXSetNumTexGens(1);
+    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+    GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
+    GXSetNumChans(1);
+    GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_CLAMP, GX_AF_NONE);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_NOOP);
+    GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_RASC, GX_CC_TEXC, GX_CC_ZERO);
+    GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_RASA);
+    GXPixModeSync();
+    {
+        f32 indMtx[2][3] = { { 0.0f, 0.5f, 0.0f }, { 0.5f, 0.0f, 0.0f } };
+        indMtx[0][1] *= 0.5f;
+        indMtx[1][0] *= 0.5f;
+        indMtx[0][1] *= -1.0f;
+        GXSetNumTexGens(2);
+        GXSetTexCoordGen2(GX_TEXCOORD1, GX_TG_MTX2x4, GX_TG_TEX1, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
+        GXSetTevOrder(GX_TEVSTAGE1, GX_TEXCOORD1, GX_TEXMAP1, GX_COLOR0A0);
+        GXSetNumIndStages(1);
+        GXSetIndTexOrder(GX_INDTEXSTAGE0, GX_TEXCOORD1, GX_TEXMAP1);
+        GXSetIndTexCoordScale(GX_INDTEXSTAGE0, GX_ITS_1, GX_ITS_1);
+        GXSetIndTexMtx(GX_ITM_0, indMtx, 1);
+        GXSetTevIndWarp(GX_TEVSTAGE0, GX_INDTEXSTAGE0, GX_TRUE, GX_FALSE, GX_ITM_0);
+        GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+        GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_RASC, GX_CC_TEXC, GX_CC_ZERO);
+        GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+        GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_RASA);
+        GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_ONE, GX_LO_NOOP);
+        GXBegin(GX_QUADS, GX_VTXFMT0, 4);
+        for (i = 0; i < 4; i++) {
+            f32 sp18[4] = { 0.0f, 1.0f, 1.0f, 0.0f };
+            f32 sp8[4] = { 0.0f, 0.0f, 1.0f, 1.0f };
+            GXPosition3f32(((f32)temp3 + (f32)temp * sp18[i]) / 640.0f, ((f32)temp4 + (f32)temp2 * sp8[i]) / 480.0f, 0.0f);
+            GXColor4u8(255, 255, 255, (s32)(255.0f - 192.0f * value));
+            GXTexCoord2f32(0.5f, 0.5f);
+            GXTexCoord2f32(sp18[i], sp8[i]);
+        }
+    }
+    GXPixModeSync();
+    GXSetNumIndStages(0);
+    GXSetTevDirect(GX_TEVSTAGE0);
+}
+
+void fn_1_1BD68(HU3D_MODEL *modelP, Mtx *mtx)
+{
+    s32 i;
+
+    GXLoadPosMtxImm(*mtx, GX_PNMTX0);
+    GXSetNumTevStages(1);
+    GXSetNumTexGens(1);
+    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+    GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ONE);
+    GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_KONST);
+    GXSetNumChans(1);
+    GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_CLAMP, GX_AF_NONE);
+    GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
+    GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
+    GXSetZCompLoc(GX_TRUE);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_ONE, GX_BL_ZERO, GX_LO_NOOP);
+    GXSetColorUpdate(GX_FALSE);
+    GXClearVtxDesc();
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+    GXBegin(GX_TRIANGLESTRIP, GX_VTXFMT0, 8);
+    for (i = 0; i < 8; i++) {
+        f32 sp4C[8] = { -1.0f, 1.0f, -1.0f, 1.0f, -1.0f, 1.0f, -1.0f, 1.0f };
+        f32 sp2C[8] = { 2.0f, 2.0f, 1.0f, 1.0f, 1.0f, 1.0f, -1.0f, -1.0f };
+        f32 spC[8] = { -1.0f, -1.0f, -1.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f };
+        GXPosition3f32(1000.0f * sp4C[i], 1000.0f * sp2C[i], 1000.0f * spC[i]);
+    }
+    GXSetCullMode(GX_CULL_BACK);
+    GXSetColorUpdate(GX_TRUE);
+}
+
+void fn_1_1C088(HU3D_MODEL *modelP, Mtx *mtx)
+{
+    s32 i;
+    s32 j;
+    s32 temp;
+    s32 temp2;
+    s32 temp3;
+    s32 temp4;
+    s32 temp5;
+    s32 temp6;
+    s32 temp7;
+    s32 temp9;
+    Mtx sp124;
+    Mtx spF4;
+    GXTexObj sp8C;
+
+    temp5 = 80;
+    temp9 = 60;
+    temp = 480;
+    temp2 = 360;
+    temp6 = temp5 + temp / 4;
+    temp7 = temp2 / 4;
+    temp3 = temp / 2;
+    temp4 = temp2 / 2;
+    GXSetScissor(temp5, temp9, temp, temp2);
+    GXLoadPosMtxImm(*mtx, GX_PNMTX0);
+    GXSetCopyFilter(GX_FALSE, RenderMode->sample_pattern, GX_FALSE, RenderMode->vfilter);
+    GXSetNumTevStages(1);
+    GXSetNumTexGens(1);
+    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+    GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_RASC);
+    GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_RASA);
+    GXSetNumChans(1);
+    GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_CLAMP, GX_AF_NONE);
+    GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
+    GXSetZCompLoc(GX_TRUE);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_ONE, GX_BL_ZERO, GX_LO_NOOP);
+    GXClearVtxDesc();
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+    GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
+    GXSetColorUpdate(GX_TRUE);
+    GXSetZMode(GX_TRUE, GX_LEQUAL, GX_FALSE);
+    GXSetCullMode(GX_CULL_NONE);
+    for (i = 0; i < 2; i++) {
+        s32 temp8 = ((i == 0) ? 255 : 0);
+        f32 sp6C[8] = { -1.0f, 1.0f, -1.0f, 1.0f, -1.0f, 1.0f, -1.0f, 1.0f };
+        f32 sp4C[8] = { 2.0f, 2.0f, 1.0f, 1.0f, 1.0f, 1.0f, -1.0f, -1.0f };
+        f32 sp2C[8] = { -1.0f, -1.0f, -1.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f };
+        GXBegin(GX_TRIANGLESTRIP, GX_VTXFMT0, 8);
+        for (j = 0; j < 8; j++) {
+            GXPosition3f32(1000.0f * sp6C[j], 1000.0f * sp4C[j] + (f32)(((i == 0) ? 1 : -1) * 4), 1000.0f * sp2C[j] + (f32)(((i == 0) ? 1 : -1) * 4));
+            GXColor4u8(temp8, temp8, temp8, 255);
+        }
+    }
+    GXSetCullMode(GX_CULL_BACK);
+    GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
+    GXSetTexCopySrc(temp5, temp9, temp, temp2);
+    GXSetTexCopyDst(temp, temp2, GX_CTF_R8, GX_FALSE);
+    GXCopyTex(lbl_1_bss_55C[0], GX_FALSE);
+    GXSetTexCopyDst(temp / 2, temp2 / 2, GX_CTF_R8, GX_TRUE);
+    GXCopyTex(lbl_1_bss_55C[1], GX_TRUE);
+    GXPixModeSync();
+    C_MTXOrtho(spF4, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f, -1.0f);
+    GXSetProjection(spF4, GX_ORTHOGRAPHIC);
+    PSMTXIdentity(sp124);
+    GXLoadPosMtxImm(sp124, GX_PNMTX0);
+    GXClearVtxDesc();
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+    GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
+    GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
+    GXSetZMode(GX_FALSE, GX_LEQUAL, GX_FALSE);
+    GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_RASC, GX_CC_TEXC, GX_CC_ZERO);
+    GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_RASA);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_NOOP);
+    GXSetScissor(temp6, temp7, temp3, temp4);
+    for (j = 0; j < 9; j++) {
+        s32 spD0[9] = { 0, 1, 2, 4, -8, 0, 0, 0, 0 };
+        s32 spAC[9] = { 0, 0, 0, 0, 0, 1, 2, 4, -8 };
+        s32 sp1C[4] = { 0, 1, 1, 0 };
+        s32 spC[4] = { 0, 0, 1, 1 };
+        GXInvalidateTexAll();
+        GXInitTexObj(&sp8C, lbl_1_bss_55C[1], temp3, temp4, GX_TF_I8, GX_CLAMP, GX_CLAMP, GX_FALSE);
+        GXInitTexObjLOD(&sp8C, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, GX_FALSE, GX_FALSE, GX_ANISO_1);
+        GXLoadTexObj(&sp8C, GX_TEXMAP0);
+        GXBegin(GX_QUADS, GX_VTXFMT0, 4);
+        for (i = 0; i < 4; i++) {
+            GXPosition3f32(((f32)spD0[j] + (f32)(temp6 + temp3 * sp1C[i])) / 640.0f, ((f32)spAC[j] + (f32)(temp7 + temp4 * spC[i])) / 480.0f, 0.0f);
+            GXColor4u8(255, 255, 255, ((j == 0) ? 255 : 128));
+            GXTexCoord2f32((f32)sp1C[i], (f32)spC[i]);
+        }
+        GXSetTexCopySrc(temp6, temp7, temp3, temp4);
+        GXSetTexCopyDst(temp3, temp4, GX_CTF_R8, GX_FALSE);
+        GXCopyTex(lbl_1_bss_55C[1], GX_FALSE);
+    }
+    GXSetCopyFilter(RenderMode->aa, RenderMode->sample_pattern, GX_TRUE, RenderMode->vfilter);
+}
+
+void fn_1_1CB64(s16 layerNo)
+{
+    s32 i;
+    s32 temp;
+    s32 temp2;
+    s32 temp3;
+    s32 temp4;
+    s32 temp5;
+    s32 temp6;
+    Mtx sp9C;
+    Mtx sp6C;
+    GXTexObj sp4C;
+
+    C_MTXOrtho(sp6C, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f, -1.0f);
+    GXSetProjection(sp6C, GX_ORTHOGRAPHIC);
+    PSMTXIdentity(sp9C);
+    GXLoadPosMtxImm(sp9C, GX_PNMTX0);
+    GXSetNumTevStages(1);
+    GXSetNumTexGens(1);
+    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+    GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
+    GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_RASC, GX_CC_TEXC, GX_CC_ZERO);
+    GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_TEXA);
+    GXSetNumChans(1);
+    GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_CLAMP, GX_AF_NONE);
+    GXSetZMode(GX_FALSE, GX_ALWAYS, GX_FALSE);
+    GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
+    GXSetZCompLoc(GX_FALSE);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_NOOP);
+    GXClearVtxDesc();
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+    GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
+    GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
+    temp5 = 80;
+    temp6 = 60;
+    temp = 480;
+    temp2 = 360;
+    GXInitTexObj(&sp4C, lbl_1_bss_55C[0], temp, temp2, GX_TF_I8, GX_CLAMP, GX_CLAMP, GX_FALSE);
+    GXInitTexObjLOD(&sp4C, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, GX_FALSE, GX_FALSE, GX_ANISO_1);
+    GXLoadTexObj(&sp4C, GX_TEXMAP0);
+    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
+    for (i = 0; i < 4; i++) {
+        s32 sp3C[4] = { 0, 1, 1, 0 };
+        s32 sp2C[4] = { 0, 0, 1, 1 };
+        s32 sp150[11][3] = { { 255, 0, 0 }, { 64, 255, 64 }, { 255, 192, 224 }, { 0, 255, 0 }, { 192, 0, 192 }, { 255, 255, 0 }, { 0, 0, 0 }, { 255, 255, 255 }, { 255, 255, 255 }, { 255, 255, 0 }, { 255, 80, 160 } };
+        temp3 = ((lbl_1_bss_540 >= 11) ? 9 : lbl_1_bss_540);
+        GXPosition3f32((f32)(temp5 + temp * sp3C[i]) / 640.0f, (f32)(temp6 + temp2 * sp2C[i]) / 480.0f, 0.0f);
+        GXColor4u8(sp150[temp3][0], sp150[temp3][1], sp150[temp3][2], 255);
+        GXTexCoord2f32((f32)sp3C[i], (f32)sp2C[i]);
+    }
+    GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_SUB, GX_TB_ZERO, GX_CS_SCALE_2, GX_TRUE, GX_TEVPREV);
+    GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ONE, GX_CC_RASC, GX_CC_TEXC);
+    GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_RASA);
+    GXSetBlendMode(((lbl_1_bss_540 == 6) ? 3 : 1), GX_BL_ONE, GX_BL_INVSRCALPHA, GX_LO_NOOP);
+    GXInitTexObj(&sp4C, lbl_1_bss_55C[1], temp / 2, temp2 / 2, GX_TF_I8, GX_CLAMP, GX_CLAMP, GX_FALSE);
+    GXInitTexObjLOD(&sp4C, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, GX_FALSE, GX_FALSE, GX_ANISO_1);
+    GXLoadTexObj(&sp4C, GX_TEXMAP0);
+    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
+    for (i = 0; i < 4; i++) {
+        s32 sp1C[4] = { 0, 1, 1, 0 };
+        s32 spC[4] = { 0, 0, 1, 1 };
+        s32 spCC[11][3] = { { 0, 128, 128 }, { 48, 0, 24 }, { 0, 48, 8 }, { 255, 0, 255 }, { 8, 56, 0 }, { 0, 16, 64 }, { 16, 0, 32 }, { 0, 18, 18 }, { 22, 22, 22 }, { 16, 0, 64 }, { 0, 48, 20 } };
+        temp4 = ((lbl_1_bss_540 >= 11) ? 9 : lbl_1_bss_540);
+        GXPosition3f32((f32)(temp5 + temp * sp1C[i]) / 640.0f, (f32)(temp6 + temp2 * spC[i]) / 480.0f, 0.0f);
+        GXColor4u8(spCC[temp4][0], spCC[temp4][1], spCC[temp4][2], 0);
+        GXTexCoord2f32((f32)sp1C[i], (f32)spC[i]);
+    }
+    Hu3DZClear();
+}
+
+void fn_1_1D488(void)
+{
+    mqFn_B664(3);
+}
+
+HuVecF lbl_1_data_744 = { 0.0f, 0.0f, 0.0f }; /* rotation of the spinning character */
+f32 lbl_1_data_750 = -128.0f; /* its height, -128 until it is chosen */
+s32 lbl_1_data_754 = 127; /* volume of the effect's sound */
+
+void fn_1_1D4AC(OMOBJ *obj)
+{
+    HU3D_MODEL *modelP3;
+    s32 j;
+    HU3D_MODEL *modelP4;
+    s32 k;
+    s32 i;
+    f32 value;
+    f32 value5;
+    f32 value9;
+    f32 value13;
+    Mtx sp228;
+    Mtx sp188;
+    Mtx sp158;
+    s32 spCC;
+    f32 spD0;
+    s32 spD4;
+
+    if (lbl_1_bss_584 == 0 && lbl_1_bss_538 != 0 && lbl_1_data_53A != -1) {
+        HU3D_MODEL *modelP = &Hu3DData[lbl_1_data_53A];
+        if (lbl_1_bss_328 <= 1) {
+            lbl_1_bss_388 += 0.75f;
+            lbl_1_bss_388 -= (f32)((lbl_1_bss_388 >= 360.0f) ? 360 : 0);
+        } else if (lbl_1_bss_328 >= 2) {
+            lbl_1_bss_388 += (0.0f == lbl_1_bss_388) ? 0.0f : 2.25f * (f32)((lbl_1_bss_388 >= 180.0f) ? 1 : -1);
+            lbl_1_bss_388 = ((lbl_1_bss_388 >= 360.0f || lbl_1_bss_388 < 0.0f) ? 0.0f : lbl_1_bss_388);
+        }
+        modelP->rot.y = lbl_1_bss_388;
+        if (lbl_1_bss_538 == 2) {
+            HuVecF ofs = { 0.0f, 75.0f, 22.0f };
+            if (lbl_1_bss_540 == 4 || lbl_1_bss_540 == 6) {
+                ofs.z = 12.0f;
+            }
+            PSMTXRotRad(sp228, 121, 0.017453292f * lbl_1_bss_388);
+            PSMTXMultVec(sp228, &ofs, &ofs);
+            for (i = 0; i < 6; i++) {
+                HuVecF starPos[6] = { { 84.0f, 40.0f, 98.0f }, { 84.0f, 40.0f, 6.0f }, { 84.0f, 40.0f, -82.0f }, { -84.0f, 40.0f, 98.0f }, { -84.0f, 40.0f, 6.0f }, { -84.0f, 40.0f, -82.0f } };
+                PSMTXMultVec(sp228, &starPos[i], &starPos[i]);
+                Hu3DModelPosSet(lbl_1_bss_516[i], modelP->pos.x + modelP->scale.x * starPos[i].x, modelP->pos.y + modelP->scale.y * starPos[i].y, modelP->pos.z + modelP->scale.z * starPos[i].z);
+                Hu3DModelRotSet(lbl_1_bss_516[i], 0.0f, lbl_1_bss_388 + (f32)((i >= 3) ? 180 : 0), 0.0f);
+            }
+            Hu3DModelPosSet(lbl_1_bss_24, modelP->pos.x + ofs.x * modelP->scale.x, modelP->pos.y + ofs.y * modelP->scale.y, modelP->pos.z + ofs.z * modelP->scale.z);
+            Hu3DModelRotSet(lbl_1_bss_24, 0.0f, lbl_1_bss_388, 0.0f);
+        }
+    }
+    if (lbl_1_bss_584 == 0) {
+        switch (lbl_1_bss_328) {
+            case 0:
+                lbl_1_bss_32C++;
+                break;
+            case 1:
+            case 2:
+                lbl_1_bss_32C++;
+                if (lbl_1_bss_328 == 2) {
+                    if (lbl_1_bss_32C == ((lbl_1_bss_53C != 0) ? 30 : 1)) {
+                        lbl_1_bss_328 = 3;
+                        lbl_1_bss_32C = 0;
+                        Hu3DZClearLayerSet(0);
+                        if (lbl_1_bss_53C != 0) {
+                            Hu3DMotionShiftSet(lbl_1_bss_24, lbl_1_bss_57E, 0.0f, 15.0f, 0x40000001);
+                        }
+                        Hu3DModelAttrReset(lbl_1_data_536, 0x40000002);
+                        if (lbl_1_bss_53C != 0 && lbl_1_bss_414[6].unk0 < 3) {
+                            lbl_1_bss_414[6].unk0++;
+                        }
+                    }
+                }
+                break;
+            case 3:
+                lbl_1_bss_32C++;
+                if (lbl_1_bss_32C == 1) {
+                    (void)obj;
+                }
+                if ((lbl_1_bss_53C == 0 && lbl_1_bss_538 == 0) || lbl_1_bss_53C != 0 && lbl_1_bss_32C >= 20 || lbl_1_bss_538 != 0 && 0.0f == lbl_1_bss_388) {
+                    lbl_1_bss_328 = 4;
+                    lbl_1_bss_32C = 0;
+                }
+                break;
+            case 4:
+                lbl_1_bss_32C++;
+                if (lbl_1_bss_33C[0] == 0 || lbl_1_bss_538 != 0 && lbl_1_bss_32C >= 60) {
+                    lbl_1_bss_328 = 5;
+                    lbl_1_bss_32C = 0;
+                } else if (lbl_1_bss_538 == 0) {
+                    if (lbl_1_bss_32C == 10) {
+                        if (lbl_1_bss_328 == 3) {
+                            lbl_1_bss_328 = 4;
+                        }
+                        Hu3DMotionShiftSet(lbl_1_bss_24, lbl_1_bss_578, 0.0f, 7.0f, 0);
+                        CharFXPlay(lbl_1_bss_540, 579);
+                    }
+                    if (lbl_1_bss_32C == 70) {
+                        Hu3DMotionShiftSet(lbl_1_bss_24, lbl_1_bss_57E, 0.0f, 20.0f, 0x40000001);
+                    }
+                    if (lbl_1_bss_32C == 80) {
+                        lbl_1_bss_328 = 5;
+                        lbl_1_bss_32C = 0;
+                    }
+                }
+                break;
+            case 5:
+                lbl_1_bss_32C++;
+                break;
+        }
+    }
+    if (lbl_1_bss_584 == 1) {
+        f32 sp1F0[14] = { 150.0f, 170.0f, 172.0f, 150.0f, 154.0f, 164.0f, 210.0f, 120.0f, 150.0f, 115.0f, 120.0f, 115.0f, 115.0f, 115.0f };
+        f32 sp1B8[14] = { 150.0f, 170.0f, 188.0f, 155.0f, 160.0f, 180.0f, 190.0f, 145.0f, 170.0f, 160.0f, 145.0f, 160.0f, 160.0f, 160.0f };
+        value9 = lbl_1_bss_554;
+        value9 = value9 * (f32)(lbl_1_bss_544 + 2) / 6.0f;
+        lbl_1_data_750 = ((lbl_1_bss_328 == 0 && -128.0f == lbl_1_data_750) ? (f32)(((lbl_1_bss_540 == 9) ? 10 : 0) + rand8() % 16) : lbl_1_data_750);
+        switch (lbl_1_bss_328) {
+            case 0:
+            case 1:
+            case 2:
+                lbl_1_bss_32C++;
+                if (lbl_1_bss_328 == 2 && lbl_1_bss_32C == 1) {
+                    spD4 = ((lbl_1_bss_33C[0] != 0) ? lbl_1_bss_57E : lbl_1_bss_57A);
+                    Hu3DMotionShiftSet(lbl_1_bss_24, spD4, 0.0f, 50.0f, 0x40000001);
+                    for (j = 0; j < lbl_1_data_52C; j++) {
+                        Hu3DMotionShiftSet(lbl_1_bss_570[j], spD4, 0.0f, 50.0f, 0x40000001);
+                    }
+                }
+                for (j = 0; j < lbl_1_data_52C + 1; j++) {
+                    HU3D_MODEL *modelP2 = &Hu3DData[((j == lbl_1_data_52C) ? lbl_1_bss_24 : lbl_1_bss_570[j])];
+                    HuVecF pos = { 0.0f, -60.0f, 0.0f };
+                    HuVecF base = { 0.0f, -60.0f, 0.0f };
+                    value13 = 1.125f * (150.0f / sp1B8[lbl_1_bss_540]);
+                    value5 = ((lbl_1_bss_328 == 2) ? (f32)lbl_1_bss_32C / 50.0f : 1.0f);
+                    spD0 = lbl_1_data_744.z;
+                    value5 = 1.0f - 0.5f * value5;
+                    modelP2->scale.x = modelP2->scale.y = modelP2->scale.z = value13;
+                    pos.y = base.y = value13 * (-sp1F0[lbl_1_bss_540] / 2.0f);
+                    pos.z = base.z = (lbl_1_bss_540 == 9) ? 10 : 0;
+                    if (lbl_1_bss_328 <= 1) {
+                        lbl_1_data_744.x += 0.0f / (f32)(lbl_1_data_52C + 1);
+                        lbl_1_data_744.y += 111.0f * value9 / (f32)(lbl_1_data_52C + 1);
+                        lbl_1_data_744.z += 83.0f * value9 / (f32)(lbl_1_data_52C + 1);
+                        if (lbl_1_bss_554 > 0.04f && (s32)(10.0f + spD0) / 360 != (s32)(10.0f + lbl_1_data_744.z) / 360 && (lbl_1_bss_38C[0] != 1 || lbl_1_bss_588 == 5 || lbl_1_bss_588 == 2)) {
+                            lbl_1_bss_414[5].unk1C = HuAudFXPlay(1309);
+                        }
+                        if (lbl_1_bss_414[5].unk1C != -1 && HuAudFXStatusGet(lbl_1_bss_414[5].unk1C) == 2) {
+                            HuAudFXPitchSet(lbl_1_bss_414[5].unk1C, (s32)(-1250.0f * (1.0f - value9)));
+                        }
+                    } else if (lbl_1_bss_328 == 2 && j == 0) {
+                        while (lbl_1_data_744.x < -180.0f || lbl_1_data_744.x >= 180.0f) {
+                            lbl_1_data_744.x += (f32)((lbl_1_data_744.x < -180.0f) ? 360 : ((lbl_1_data_744.x > 180.0f) ? -360 : 0));
+                        }
+                        while (lbl_1_data_744.y < -180.0f || lbl_1_data_744.y >= 180.0f) {
+                            lbl_1_data_744.y += (f32)((lbl_1_data_744.y < -180.0f) ? 360 : ((lbl_1_data_744.y > 180.0f) ? -360 : 0));
+                        }
+                        while (lbl_1_data_744.z < -180.0f || lbl_1_data_744.z >= 180.0f) {
+                            lbl_1_data_744.z += (f32)((lbl_1_data_744.z < -180.0f) ? 360 : ((lbl_1_data_744.z > 180.0f) ? -360 : 0));
+                        }
+                        lbl_1_data_744.x *= value5;
+                        lbl_1_data_744.y *= value5;
+                        lbl_1_data_744.z *= value5;
+                        lbl_1_data_750 *= value5;
+                    }
+                    PSMTXIdentity(sp188);
+                    PSMTXRotRad(sp158, 120, 0.017453292f * lbl_1_data_744.x);
+                    PSMTXConcat(sp158, sp188, sp188);
+                    PSMTXRotRad(sp158, 121, 0.017453292f * lbl_1_data_744.y);
+                    PSMTXConcat(sp158, sp188, sp188);
+                    PSMTXRotRad(sp158, 122, 0.017453292f * lbl_1_data_744.z);
+                    PSMTXConcat(sp158, sp188, sp188);
+                    PSMTXMultVec(sp188, &pos, &pos);
+                    modelP2->rot.x = lbl_1_data_744.x;
+                    modelP2->rot.y = lbl_1_data_744.y;
+                    modelP2->rot.z = lbl_1_data_744.z;
+                    modelP2->pos.x = pos.x;
+                    modelP2->pos.y = lbl_1_data_750 + (pos.y - base.y);
+                    modelP2->pos.z = 90.0f + (pos.z - base.z);
+                }
+                if (lbl_1_bss_328 == 2 && (f32)lbl_1_bss_32C >= 50.0f) {
+                    lbl_1_bss_328 = 3;
+                    lbl_1_bss_32C = 0;
+                    for (j = 0; j < lbl_1_data_52C; j++) {
+                        Hu3DModelAttrSet(lbl_1_bss_570[j], 1);
+                    }
+                    Hu3DModelAttrReset(lbl_1_bss_570[0], 1);
+                    fn_1_129A8(lbl_1_bss_24, 0);
+                    if (lbl_1_bss_534 == 0) {
+                        for (j = 0; j < lbl_1_data_52C + 1; j++) {
+                            Hu3DCameraLayerHookReset(1, j);
+                            Hu3DCameraLayerHookReset(1, j + 8);
+                        }
+                        Hu3DCameraLayerHookSet(1, 0, fn_1_19AE4);
+                        Hu3DCameraLayerHookSet(1, 8, fn_1_19B24);
+                        Hu3DCameraLayerHookReset(1, 14);
+                        Hu3DCameraLayerHookSet(1, 13, fn_1_1A550);
+                    }
+                    Hu3DModelLayerSet(lbl_1_bss_570[0], 0);
+                    Hu3DModelLayerSet(lbl_1_data_534, 4);
+                    Hu3DZClearLayerSet(5);
+                    Hu3DModelLayerSet(lbl_1_bss_24, 6);
+                    Hu3DModelLayerSet(lbl_1_bss_56E, 5);
+                    Hu3DModelRotSet(lbl_1_bss_56E, (f32)((lbl_1_bss_33C[0] != 0) ? -8 : 20), 8.0f, 0.0f);
+                    Hu3DModelRotSet(lbl_1_bss_56C, (f32)((lbl_1_bss_33C[0] != 0) ? -8 : 20), 8.0f, 0.0f);
+                    Hu3DCameraLayerHookSet(1, 14, fn_1_1CB64);
+                    Hu3DModelAttrReset(lbl_1_bss_56E, 1);
+                    Hu3DModelAttrReset(lbl_1_bss_56C, 1);
+                    modelP4 = &Hu3DData[lbl_1_bss_24];
+                    Hu3DModelPosSet(lbl_1_bss_570[0], modelP4->pos.x, modelP4->pos.y, modelP4->pos.z);
+                    Hu3DModelPosSet(lbl_1_bss_56E, modelP4->pos.x, modelP4->pos.y, 200.0f + modelP4->pos.z);
+                    Hu3DModelPosSet(lbl_1_bss_56C, modelP4->pos.x, modelP4->pos.y, 200.0f + modelP4->pos.z);
+                }
+                break;
+            case 3:
+            case 4:
+                lbl_1_bss_32C++;
+                modelP3 = &Hu3DData[lbl_1_bss_24];
+                if (lbl_1_bss_33C[0] != 0) {
+                    Hu3DModelPosSet(lbl_1_bss_56E, modelP3->pos.x, modelP3->pos.y, modelP3->pos.z - 1.25f * (f32)(lbl_1_bss_32C - 75));
+                    Hu3DModelPosSet(lbl_1_bss_56C, modelP3->pos.x, modelP3->pos.y, modelP3->pos.z - 1.25f * (f32)(lbl_1_bss_32C - 75));
+                } else {
+                    Hu3DModelPosSet(lbl_1_bss_56E, modelP3->pos.x, 30.0f + (modelP3->pos.y - 1000.0f) - 2.5f * (f32)(lbl_1_bss_32C - 75), modelP3->pos.z - 200.0f);
+                    Hu3DModelPosSet(lbl_1_bss_56C, modelP3->pos.x, 30.0f + (modelP3->pos.y - 1000.0f) - 2.5f * (f32)(lbl_1_bss_32C - 75), modelP3->pos.z - 200.0f);
+                }
+                if (lbl_1_bss_32C == 10 && lbl_1_bss_414[7].unk0 < 3) {
+                    lbl_1_bss_414[7].unk0++;
+                }
+                if (lbl_1_bss_32C >= 25 && lbl_1_bss_32C <= 125) {
+                    Hu3DModelShadowSet(lbl_1_bss_24);
+                    Hu3DShadowTPLvlSet(0.3f * (f32)(lbl_1_bss_32C - 25) / 100.0f);
+                }
+                if (lbl_1_bss_32C == 100 && lbl_1_bss_328 == 3) {
+                    lbl_1_bss_328 = 4;
+                    if (lbl_1_bss_33C[0] == 0) {
+                        lbl_1_bss_32C = 200;
+                    } else {
+                        Hu3DMotionShiftSet(lbl_1_bss_24, lbl_1_bss_578, 0.0f, 7.0f, 0);
+                        Hu3DMotionShiftSet(lbl_1_bss_570[0], lbl_1_bss_578, 0.0f, 7.0f, 0);
+                        CharFXPlay(lbl_1_bss_540, 579);
+                    }
+                }
+                if (lbl_1_bss_32C == 160) {
+                    Hu3DMotionShiftSet(lbl_1_bss_24, lbl_1_bss_57E, 0.0f, 20.0f, 0x40000001);
+                    Hu3DMotionShiftSet(lbl_1_bss_570[0], lbl_1_bss_57E, 0.0f, 20.0f, 0x40000001);
+                }
+                if (lbl_1_bss_32C >= 160) {
+                    lbl_1_bss_328 = 5;
+                    fn_1_129A8(lbl_1_bss_570[0], 0);
+                    Hu3DModelAttrSet(lbl_1_bss_570[0], 1);
+                    Hu3DModelAttrSet(lbl_1_bss_56E, 1);
+                    Hu3DModelAttrSet(lbl_1_bss_56C, 1);
+                    Hu3DCameraLayerHookReset(1, 14);
+                    if (lbl_1_bss_534 == 1) {
+                        Hu3DCameraLayerHookReset(1, 0);
+                        Hu3DCameraLayerHookReset(1, 8);
+                        Hu3DCameraLayerHookReset(1, 4);
+                        Hu3DCameraLayerHookReset(1, 12);
+                    }
+                }
+                break;
+            case 5:
+                lbl_1_bss_32C++;
+                break;
+        }
+    }
+    lbl_1_bss_38C[0] = mqFn_11198();
+    if (lbl_1_bss_584 == 0 && lbl_1_bss_414[lbl_1_bss_534].unk1C != -1) {
+        lbl_1_data_754 += (lbl_1_bss_38C[0] == 1 && lbl_1_bss_588 != 5 && lbl_1_bss_588 != 4 && lbl_1_bss_588 != 2) ? -48 : 12;
+        lbl_1_data_754 = ((lbl_1_data_754 < 0) ? 0 : ((lbl_1_data_754 > 127) ? 127 : lbl_1_data_754));
+        HuAudFXVolSet(lbl_1_bss_414[lbl_1_bss_534].unk1C, lbl_1_data_754);
+    }
+    if (lbl_1_bss_588 < 5) {
+        fn_1_12A84(mqFn_9160());
+        if (0.0f == mqFn_9160() && lbl_1_bss_414[lbl_1_bss_534].unk1C != -1) {
+            HuAudFXStop(lbl_1_bss_414[lbl_1_bss_534].unk1C);
+        }
+    }
+    switch (lbl_1_bss_588) {
+        case 0:
+            if (mqFn_931C() == 0) {
+                mqFn_1CD0(0);
+                mqFn_1BAC(0x1e0000, 1, 0);
+            } else {
+                mqFn_1CD0(3);
+                mqFn_1BAC(0x1e0028, 1, 3);
+            }
+            mqFn_1DF0();
+            lbl_1_bss_514 = GameMesCreate(2, 0);
+            lbl_1_bss_588 = 1;
+            break;
+        case 1:
+            if (!GameMesStatGet(lbl_1_bss_514)) {
+                lbl_1_bss_588 = 2;
+                mqFn_123C();
+                lbl_1_bss_58C = 0.0f;
+                if (lbl_1_bss_584 == 0 && lbl_1_bss_414[lbl_1_bss_534].unk0 < 3) {
+                    lbl_1_bss_414[lbl_1_bss_534].unk0++;
+                }
+            }
+            break;
+        case 2:
+            lbl_1_bss_58C += 1.0f;
+            k = (s32)(4.0f * lbl_1_bss_58C);
+            Hu3DModelPosSet(lbl_1_bss_524, (f32)-k, 0.0f, 0.0f);
+            Hu3DModelPosSet(lbl_1_bss_522, (f32)k, 0.0f, 0.0f);
+            if (lbl_1_bss_330 != 0) {
+                k = 145;
+            }
+            if (k >= 145) {
+                Hu3DModelPosSet(lbl_1_bss_524, -145.0f, 0.0f, 0.0f);
+                Hu3DModelPosSet(lbl_1_bss_522, 145.0f, 0.0f, 0.0f);
+                lbl_1_bss_588 = 3;
+                if (lbl_1_bss_584 == 0) {
+                    lbl_1_bss_328 = 1;
+                    lbl_1_bss_32C = 0;
+                    lbl_1_bss_58C = 0.0f;
+                }
+            }
+            break;
+        case 3:
+            if (mqFn_1294() == 3 || mqFn_1294() == 4) {
+                lbl_1_bss_588 = 5;
+                lbl_1_bss_33C[0] = ((mqFn_1294() == 3) ? 1 : 0);
+                lbl_1_bss_58C = 0.0f;
+            } else if (mqFn_1294() == 2) {
+                lbl_1_bss_550 = ((lbl_1_bss_584 == 0) ? 300 : 120);
+                lbl_1_bss_588 = 4;
+                lbl_1_bss_58C = 0.0f;
+            }
+            break;
+        case 4:
+            lbl_1_bss_58C += 1.0f;
+            lbl_1_bss_550 -= lbl_1_bss_550 > 0;
+            if (lbl_1_bss_550 <= 0) {
+                lbl_1_bss_588 = 3;
+                lbl_1_bss_58C = 0.0f;
+                lbl_1_bss_550 = 0;
+                mqFn_1250();
+            }
+            break;
+        case 5:
+            value = mqFn_9160();
+            value -= lbl_1_bss_58C / 120.0f;
+            value = ((value < 0.0f) ? 0.0f : value);
+            fn_1_12A84(value);
+            if (value <= 0.0f && lbl_1_bss_414[lbl_1_bss_534].unk1C != -1) {
+                HuAudFXStop(lbl_1_bss_414[lbl_1_bss_534].unk1C);
+            }
+            if (lbl_1_bss_328 < 2 && value <= 0.0f) {
+                lbl_1_bss_328 = 2;
+                lbl_1_bss_32C = 0;
+            }
+            if (lbl_1_bss_58C >= (f32)(((lbl_1_bss_584 == 1) ? 0 : ((lbl_1_bss_33C[0] != 0) ? -2 : 1)) * 30 + 60) && lbl_1_bss_328 > 3 && value <= 0.0f) {
+                lbl_1_bss_588 = 6;
+                lbl_1_bss_58C = 0.0f;
+            } else {
+                lbl_1_bss_58C += 1.0f;
+            }
+            break;
+        case 6:
+            fn_1_12A84(0.0f);
+            if (lbl_1_bss_414[lbl_1_bss_534].unk1C != -1) {
+                HuAudFXStop(lbl_1_bss_414[lbl_1_bss_534].unk1C);
+            }
+            if (lbl_1_bss_58C >= 60.0f && lbl_1_bss_328 > 4) {
+                lbl_1_bss_588 = 7;
+                if (lbl_1_data_4BC != -1) {
+                    HuAudSStreamFadeOut(lbl_1_data_4BC, 500);
+                    lbl_1_data_4BC = -1;
+                }
+                WipeCreate(2, 0, 20);
+                lbl_1_bss_58C = 0.0f;
+            } else {
+                lbl_1_bss_58C += (f32)(lbl_1_bss_328 == 5);
+            }
+            break;
+        case 7:
+            if (!WipeCheck()) {
+                HuMCListenerMQKill();
+                HuMCClose();
+                omOvlReturnEx(1, 1);
+            }
+            break;
+    }
+    for (k = 0; k < 8; k++) {
+        s32 sp138[8] = { 1303, 1304, 1305, 1306, 1307, 1309, 1310, 1312 };
+        if (lbl_1_bss_414[k].unk0 > 1) {
+            lbl_1_bss_414[k].unk0 = 1;
+        }
+        if (lbl_1_bss_414[k].unk0 > 0) {
+            if (sp138[k] != -1) {
+                spCC = HuAudFXPlay(sp138[k]);
+                lbl_1_bss_414[k].unk1C = spCC;
+            }
+            lbl_1_bss_414[k].unk0--;
+        }
+    }
+}
+
+s32 fn_1_2086C(s32 padNo)
+{
+    s32 temp;
+    s32 temp2;
+
+    HuMCSelWinItemRandSet(0x210001, 11, lbl_1_bss_540, 11, padNo);
+    HuMCListenerMQCreate(lbl_1_bss_580, 0, padNo);
+    HuMCListenerMQMaxTimeSet(30.0f);
+    HuMCListenerMQWait();
+    lbl_1_bss_1C = HuMCCurResponseGet();
+    HuMCListenerMQKill();
+    if (lbl_1_bss_1C->result == 0) {
+        temp = lbl_1_bss_1C->val;
+    } else if (lbl_1_bss_1C->result == -1) {
+        OSReport("HUMC_RESULT_EMPTY\n");
+    } else if (lbl_1_bss_1C->result == -2) {
+        OSReport("HUMC_RESULT_ERROR\n");
+    } else if (lbl_1_bss_1C->result == -3) {
+        mqFn_E8A4(0);
+        return -1;
+    }
+    temp2 = fn_1_760(temp - 1, lbl_1_bss_540);
+    return temp2;
 }
