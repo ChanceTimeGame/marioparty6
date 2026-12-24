@@ -12,8 +12,8 @@ public:
     static void Close();
     CPlayer(int no, int type, bool day);
     static void UpdateAll();
-    static void SetWinner();
     static void FinishAll();
+    static void StopAll();
     static void GetAllPos(Vec *pos); /* of the four players */
     static bool IsBusy();
     static bool ResultAll();

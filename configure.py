@@ -2040,7 +2040,7 @@ config.libs = [
             Object(Matching, "REL/m611DLL/bird.cpp"),
             Object(Matching, "REL/m611DLL/objectsetup.cpp"),
             Object(Matching, "REL/m611DLL/camera_obj.cpp"),
-            Object(NonMatching, "REL/m611DLL/water.cpp"),
+            Object(Matching, "REL/m611DLL/water.cpp"),
             Object(NonMatching, "REL/m611DLL/tu_A550.cpp"),
             Object(NonMatching, "REL/m611DLL/tu_B988.cpp"),
             Object(NonMatching, "REL/m611DLL/tu_11F58.cpp"),

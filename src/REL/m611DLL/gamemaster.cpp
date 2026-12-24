@@ -81,14 +81,14 @@ void CGameMaster::thread_exec(int param)
     }
     m_timer.stopTimer();
     HuAudSStreamFadeOut(bgm, 100);
-    CPlayer::FinishAll();
+    CPlayer::StopAll();
     CMinigameCore::StartFinishGameMes();
     while (CPlayer::IsBusy() || !CMinigameCore::CheckGameMes()) {
         sleepThread(0);
     }
 
     CGameObject::SetObjExecMode(3);
-    CPlayer::SetWinner();
+    CPlayer::FinishAll();
 
     CGameObject::SetObjExecMode(4);
     bool draw = CPlayer::ResultAll();
