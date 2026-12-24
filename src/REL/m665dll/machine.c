@@ -42,8 +42,8 @@ s32 lbl_1_data_100[7] = {
 
 void fn_1_1C60(void)
 {
-    char *propHook[6] = { "itemhook_lc1", "itemhook_lc2", "itemhook_lc3", "itemhook_lc4", "itemhook_lc5", "itemhook_lc6" };
-    char *lifeHook[2] = { "itemhook_propeller1", "itemhook_propeller2" };
+    char *lifeHook[6] = { "itemhook_lc1", "itemhook_lc2", "itemhook_lc3", "itemhook_lc4", "itemhook_lc5", "itemhook_lc6" };
+    char *propHook[2] = { "itemhook_propeller1", "itemhook_propeller2" };
     s16 comTime[4] = { 180, 120, 60, 30 };
     M665_PLAYER *player;
     s16 mdlId;
@@ -66,14 +66,14 @@ void fn_1_1C60(void)
     Hu3DModelHookSet(player->objMdlId, "itemhook", player->mdlId);
     for (i = 0; i < 2; i++) {
         mdlId = Hu3DModelCreate(HuDataSelHeapReadNum(DATANUM(DATA_m665, 0x0D), HU_MEMNUM_OVL, HEAP_MODEL));
-        Hu3DModelHookSet(player->objMdlId, lifeHook[i], mdlId);
+        Hu3DModelHookSet(player->objMdlId, propHook[i], mdlId);
         Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
         Hu3DModelShadowSet(mdlId);
         player->solo.propMdlId[i] = mdlId;
     }
     for (i = 0; i < 6; i++) {
         mdlId = Hu3DModelCreate(HuDataSelHeapReadNum(DATANUM(DATA_m665, 0x15), HU_MEMNUM_OVL, HEAP_MODEL));
-        Hu3DModelHookSet(player->objMdlId, propHook[i], mdlId);
+        Hu3DModelHookSet(player->objMdlId, lifeHook[i], mdlId);
         Hu3DMotionSpeedSet(mdlId, 0.0f);
         player->solo.lifeMdlId[i] = mdlId;
         mdlId = Hu3DModelCreate(HuDataSelHeapReadNum(DATANUM(DATA_m665, 0x16), HU_MEMNUM_OVL, HEAP_MODEL));
