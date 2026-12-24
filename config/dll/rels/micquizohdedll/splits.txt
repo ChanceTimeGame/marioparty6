@@ -7,10 +7,16 @@ Sections:
 	.bss        type:bss align:8
 
 REL/micquizohdedll/ohde.c:
-	.text       start:0x00000000 end:0x000209D4
-	.rodata     start:0x00000000 end:0x00000B78
-	.data       start:0x00000000 end:0x000007F2
-	.bss        start:0x00000000 end:0x00000594
+	.text       start:0x00000000 end:0x00012578
+	.rodata     start:0x00000000 end:0x000002BC
+	.data       start:0x00000000 end:0x00000500
+	.bss        start:0x00000000 end:0x00000328
+
+REL/micquizohdedll/game.c:
+	.text       start:0x00012578 end:0x000209D4
+	.rodata     start:0x000002C0 end:0x00000B78
+	.data       start:0x00000500 end:0x000007F2
+	.bss        start:0x00000328 end:0x00000594
 
 REL/runtime.c:
 	.text       start:0x000209D4 end:0x00021418
