@@ -21,6 +21,7 @@ HU3D_MODELID lbl_1_bss_1B7C;
 HUSPR_GROUPID lbl_1_bss_1B7A;
 HU3D_MODELID lbl_1_bss_1B76[2];
 HU3D_MODELID lbl_1_bss_1B74;
+s32 lbl_1_bss_1B70; /* unused */
 ANIMDATA *lbl_1_bss_1B6C;
 HU3D_ANIMID lbl_1_bss_1B68;
 float lbl_1_bss_1B64;

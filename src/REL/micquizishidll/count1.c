@@ -105,17 +105,17 @@ void fn_1_14EE0(void)
 
 s32 fn_1_15714(void)
 {
-    s32 temp;
+    s32 rand;
 
-    temp = frandmod(100);
-    OSReport("PLOB RAND%d\n", temp);
-    if (lbl_1_data_60C[lbl_1_bss_100][0] >= temp) {
+    rand = frandmod(100);
+    OSReport("PLOB RAND%d\n", rand);
+    if (lbl_1_data_60C[lbl_1_bss_100][0] >= rand) {
         OSReport("PROB_A\n");
         return 0;
-    } else if (lbl_1_data_60C[lbl_1_bss_100][1] >= temp) {
+    } else if (lbl_1_data_60C[lbl_1_bss_100][1] >= rand) {
         OSReport("PROB_B\n");
         return 1;
-    } else if (lbl_1_data_60C[lbl_1_bss_100][2] >= temp) {
+    } else if (lbl_1_data_60C[lbl_1_bss_100][2] >= rand) {
         OSReport("PROB_C\n");
         return 2;
     } else {
@@ -126,31 +126,31 @@ s32 fn_1_15714(void)
 void fn_1_15828(void)
 {
     s32 i;
-    s32 temp;
+    s32 answer;
 
-    temp = 0;
+    answer = 0;
     lbl_1_bss_94 = lbl_1_bss_74[0];
     switch (lbl_1_bss_98) {
         case 0:
             for (i = 0; i < lbl_1_bss_90; i++) {
                 if (lbl_1_bss_94 == lbl_1_bss_24[i]) {
-                    temp++;
+                    answer++;
                 }
             }
             break;
         case 1:
-            temp = lbl_1_bss_90;
+            answer = lbl_1_bss_90;
             break;
         case 2:
             for (i = 0; i < lbl_1_bss_90; i++) {
                 if (lbl_1_bss_94 != lbl_1_bss_24[i]) {
-                    temp++;
+                    answer++;
                 }
             }
             break;
     }
-    mqFn_122C(temp);
-    OSReport("----------------------------ANSER:%d\n", temp);
+    mqFn_122C(answer);
+    OSReport("----------------------------ANSER:%d\n", answer);
 }
 
 void fn_1_15968(void)
@@ -282,7 +282,7 @@ void fn_1_15F94(OMOBJ *obj)
 {
     ISHI_COUNT_WORK *work;
     s32 i;
-    s32 temp;
+    s32 row;
 
     work = obj->data;
     work->mdlId = Hu3DModelCreateData(lbl_1_data_404[obj->work[0]]);
@@ -302,9 +302,9 @@ void fn_1_15F94(OMOBJ *obj)
     Hu3DModelShadowSet(work->mdlId);
     Hu3DModelAttrSet(work->mdlId, HU3D_MOTATTR_LOOP);
     Hu3DModelAttrSet(work->mdlId, HU3D_ATTR_DISPOFF);
-    temp = fn_1_166D4(&work->pos, obj->work[0], work->no);
-    work->speed = lbl_1_bss_880[temp];
-    work->wait = lbl_1_bss_860[temp];
+    row = fn_1_166D4(&work->pos, obj->work[0], work->no);
+    work->speed = lbl_1_bss_880[row];
+    work->wait = lbl_1_bss_860[row];
     if (work->kind == 4) {
         Hu3DModelScaleSet(work->mdlId, 0.5f, 0.5f, 0.5f);
         work->rot.y = 0.0f;
@@ -387,16 +387,16 @@ void fn_1_162F8(OMOBJ *obj)
 
 void fn_1_164B8(HU3D_MODELID modelId, float speed, s32 kind)
 {
-    float value;
-    float value2;
+    float absSpeed;
+    float speedAbs;
 
     if (speed < 0.0f) {
-        value2 = -speed;
+        speedAbs = -speed;
     } else {
-        value2 = speed;
+        speedAbs = speed;
     }
-    value = value2;
-    if (value > 5.5f) {
+    absSpeed = speedAbs;
+    if (absSpeed > 5.5f) {
         if (kind != 4) {
             Hu3DMotionSpeedSet(modelId, 2.0f);
         } else {
@@ -404,7 +404,7 @@ void fn_1_164B8(HU3D_MODELID modelId, float speed, s32 kind)
         }
         return;
     }
-    if (value > 4.4f) {
+    if (absSpeed > 4.4f) {
         if (kind != 4) {
             Hu3DMotionSpeedSet(modelId, 1.5f);
         } else {
@@ -412,7 +412,7 @@ void fn_1_164B8(HU3D_MODELID modelId, float speed, s32 kind)
         }
         return;
     }
-    if (value > 3.3f) {
+    if (absSpeed > 3.3f) {
         if (kind != 4) {
             Hu3DMotionSpeedSet(modelId, 1.0f);
         } else {
@@ -424,12 +424,12 @@ void fn_1_164B8(HU3D_MODELID modelId, float speed, s32 kind)
 
 s32 fn_1_16628(float x)
 {
-    float value;
-    float value2;
+    float left;
+    float right;
 
-    value = -lbl_1_data_66C[lbl_1_bss_100] - 100.0f;
-    value2 = 100.0f + lbl_1_data_66C[lbl_1_bss_100];
-    if (value2 > x && value < x) {
+    left = -lbl_1_data_66C[lbl_1_bss_100] - 100.0f;
+    right = 100.0f + lbl_1_data_66C[lbl_1_bss_100];
+    if (right > x && left < x) {
         return 1;
     } else {
         return 0;
@@ -438,26 +438,26 @@ s32 fn_1_16628(float x)
 
 s32 fn_1_166D4(HuVecF *pos, s32 kind, s32 no)
 {
-    s32 temp;
-    s32 temp2;
-    s32 temp3;
+    s32 row;
+    s32 col;
+    s32 endF;
 
     do {
-        temp = frandmod(8);
-        temp2 = frandmod(4);
-        if (lbl_1_bss_6E0[temp][temp2].kind == -1) {
-            lbl_1_bss_6E0[temp][temp2].kind = kind;
-            lbl_1_bss_6E0[temp][temp2].no = no;
-            lbl_1_bss_6E0[temp][temp2].useF = 1;
-            temp3 = 1;
+        row = frandmod(8);
+        col = frandmod(4);
+        if (lbl_1_bss_6E0[row][col].kind == -1) {
+            lbl_1_bss_6E0[row][col].kind = kind;
+            lbl_1_bss_6E0[row][col].no = no;
+            lbl_1_bss_6E0[row][col].useF = 1;
+            endF = 1;
         } else {
-            temp3 = 0;
+            endF = 0;
         }
-    } while (temp3 == 0);
-    pos->x = 500.0f + 200.0f * (float)temp2;
+    } while (endF == 0);
+    pos->x = 500.0f + 200.0f * (float)col;
     pos->y = 0.0f;
-    pos->z = -(118.75f * (float)temp) - 200.0f;
-    return temp;
+    pos->z = -(118.75f * (float)row) - 200.0f;
+    return row;
 }
 
 void fn_1_16874(void)
@@ -490,19 +490,19 @@ void fn_1_16960(void)
 {
     ISHI_COUNT_WORK *work;
     s32 i;
-    s32 temp;
-    s32 temp2;
+    s32 row;
+    s32 col;
     HuVecF pos;
 
     for (i = 0; i < lbl_1_bss_90; i++) {
         work = lbl_1_bss_AC[i]->data;
         do {
-            temp = frandmod(8);
-            temp2 = frandmod(8);
-        } while (fn_1_16BA8(temp, temp2, work->no) == 0);
-        pos.x = 100.0f * (float)temp2 - 400.0f;
+            row = frandmod(8);
+            col = frandmod(8);
+        } while (fn_1_16BA8(row, col, work->no) == 0);
+        pos.x = 100.0f * (float)col - 400.0f;
         pos.y = 0.0f;
-        pos.z = 100.0f * (float)temp - 1000.0f;
+        pos.z = 100.0f * (float)row - 1000.0f;
         work->pos = pos;
         work->rot.y = 0.0f;
         switch (lbl_1_bss_98) {
@@ -530,31 +530,31 @@ void fn_1_16960(void)
 
 s32 fn_1_16BA8(s32 row, s32 col, s32 no)
 {
-    s32 temp;
-    s32 temp2;
-    s32 temp3;
-    s32 temp4;
+    s32 rowPrev;
+    s32 colPrev;
+    s32 rowNext;
+    s32 colNext;
 
-    temp = row - 1;
-    if (temp < 0) {
-        temp = row;
+    rowPrev = row - 1;
+    if (rowPrev < 0) {
+        rowPrev = row;
     }
-    temp3 = row + 1;
-    if (temp >= 8) {
-        temp3 = row;
+    rowNext = row + 1;
+    if (rowPrev >= 8) {
+        rowNext = row;
     }
-    temp2 = col - 1;
-    if (temp2 < 0) {
-        temp2 = col;
+    colPrev = col - 1;
+    if (colPrev < 0) {
+        colPrev = col;
     }
-    temp4 = col + 1;
-    if (temp2 >= 8) {
-        temp4 = col;
+    colNext = col + 1;
+    if (colPrev >= 8) {
+        colNext = col;
     }
     if (lbl_1_bss_90 < 8 && (row < 1 || row > 6 || col < 1 || col > 6)) {
         return 0;
     } else if (lbl_1_bss_3E0[row][col].no == -1) {
-        if (lbl_1_bss_3E0[temp][col].no == -1 && lbl_1_bss_3E0[temp3][col].no == -1 && lbl_1_bss_3E0[row][temp2].no == -1 && lbl_1_bss_3E0[row][temp4].no == -1) {
+        if (lbl_1_bss_3E0[rowPrev][col].no == -1 && lbl_1_bss_3E0[rowNext][col].no == -1 && lbl_1_bss_3E0[row][colPrev].no == -1 && lbl_1_bss_3E0[row][colNext].no == -1) {
             lbl_1_bss_3E0[row][col].kind = -1;
             lbl_1_bss_3E0[row][col].no = no;
             lbl_1_bss_3E0[row][col].useF = 1;
@@ -600,10 +600,10 @@ void fn_1_16E38(void)
 s32 fn_1_16EFC(s32 speed)
 {
     s32 i;
-    s32 temp;
+    s32 doneF;
     HuVecF pos[2];
 
-    temp = 0;
+    doneF = 0;
     for (i = 0; i < 2; i++) {
         Hu3DModelPosGet(lbl_1_bss_9C[i], &pos[i]);
     }
@@ -615,11 +615,11 @@ s32 fn_1_16EFC(s32 speed)
         pos[1].x -= (float)speed;
         if (pos[0].x >= 0.0f) {
             pos[0].x = pos[1].x = 0.0f;
-            temp = 1;
+            doneF = 1;
         }
     }
     for (i = 0; i < 2; i++) {
         Hu3DModelPosSetV(lbl_1_bss_9C[i], &pos[i]);
     }
-    return temp;
+    return doneF;
 }

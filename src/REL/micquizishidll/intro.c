@@ -420,7 +420,7 @@ void fn_1_30FD8(s32 dir)
             if (lbl_1_bss_1CC4 == 0) {
                 lbl_1_bss_1C18[i] = i + lbl_1_bss_1CC4 * 3;
             } else {
-                lbl_1_bss_1C18[i] = i + ((lbl_1_bss_1CC4 - 1) * 3 + 2);
+                lbl_1_bss_1C18[i] = i + lbl_1_bss_1CC4 * 3 - 1;
             }
             temp = i + lbl_1_bss_1CC4 * 3 - temp3;
             Hu3DModelAttrReset(lbl_1_bss_1CB0[temp], HU3D_ATTR_DISPOFF);
@@ -432,7 +432,7 @@ void fn_1_30FD8(s32 dir)
             if (lbl_1_bss_1CC4 == 0 || lbl_1_bss_1CC4 == 3) {
                 lbl_1_bss_1C18[i] = i + lbl_1_bss_1CC4 * 3;
             } else {
-                lbl_1_bss_1C18[i] = i + ((lbl_1_bss_1CC4 - 4) * 3 + 10);
+                lbl_1_bss_1C18[i] = i + lbl_1_bss_1CC4 * 3 - 2;
             }
             temp = i + (lbl_1_bss_1CC4 - 4) * 3;
             Hu3DModelAttrReset(lbl_1_bss_1C54[temp], HU3D_ATTR_DISPOFF);
@@ -469,7 +469,7 @@ void fn_1_31430(void)
     }
 }
 
-void fn_1_31548(s32 no)
+s32 fn_1_31548(s32 no)
 {
     s32 temp;
     s32 j;

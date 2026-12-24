@@ -1,11 +1,9 @@
 /* Memory quiz: the fruit around the character */
 /* Retail keeps include/math.h out of this file: its .rodata has no sqrtf statics */
 #define _MATH_H
-/* and these two are called unprototyped */
-#define mqFn_261C mqFn_261C_proto
+/* and fn_1_2670 is called unprototyped */
 #define fn_1_2670 fn_1_2670_proto
 #include "REL/micquizishidll/ishi.h"
-#undef mqFn_261C
 #undef fn_1_2670
 
 #define M_PI 3.141592653589793
@@ -359,7 +357,6 @@ void fn_1_2DA80(void)
 {
     float angle;
     float angle2;
-    double value;
     HuVecF camPos;
     HuVecF center;
     GXColor color;
@@ -396,11 +393,9 @@ void fn_1_2DA80(void)
     angle = CRotM[0].x;
     angle2 = CRotM[0].y;
     rotZ = CRotM[0].z;
-    value = cos(M_PI * angle / 180.0);
-    camPos.x = CenterM[0].x + CZoomM[0] * (sin(M_PI * angle2 / 180.0) * value);
+    camPos.x = CenterM[0].x + CZoomM[0] * (sin(M_PI * angle2 / 180.0) * cos(M_PI * angle / 180.0));
     camPos.y = CenterM[0].y + CZoomM[0] * -sin(M_PI * angle / 180.0);
-    value = cos(M_PI * angle / 180.0);
-    camPos.z = CenterM[0].z + CZoomM[0] * (cos(M_PI * angle2 / 180.0) * value);
+    camPos.z = CenterM[0].z + CZoomM[0] * (cos(M_PI * angle2 / 180.0) * cos(M_PI * angle / 180.0));
     center.x = CenterM[0].x;
     center.y = CenterM[0].y;
     center.z = CenterM[0].z;

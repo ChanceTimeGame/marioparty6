@@ -17,11 +17,14 @@ HU3D_MODELID lbl_1_bss_1B14;
 ANIMDATA *lbl_1_bss_1A74[ISHI_PANEL_MAX][2];
 HU3D_ANIMID lbl_1_bss_1A4C[ISHI_PANEL_MAX];
 s32 lbl_1_bss_1A48;
+s32 lbl_1_bss_1A44; /* unused */
 ISHI_PANEL lbl_1_bss_1954[ISHI_PANEL_MAX];
+s32 lbl_1_bss_1950; /* unused */
 HU3D_MODELID lbl_1_bss_1928[ISHI_PANEL_MAX];
 HU3D_MODELID lbl_1_bss_1900[ISHI_PANEL_MAX];
 HU3D_MODELID lbl_1_bss_18FC[2];
 HU3D_MODELID lbl_1_bss_18F8[2];
+s32 lbl_1_bss_18E4[5]; /* unused */
 s32 lbl_1_bss_18E0;
 HUPROCESS *lbl_1_bss_18DC;
 s32 lbl_1_bss_18D8;

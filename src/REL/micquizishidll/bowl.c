@@ -1,6 +1,51 @@
 /* Comparison quiz 2: the balls in the two bowls */
+/* Retail keeps include/math.h out of this file: its .rodata has no sqrtf statics */
+#define _MATH_H
 #include "REL/micquizishidll/ishi.h"
-#include "math.h"
+
+#define M_PI 3.141592653589793
+
+extern int __float_nan[];
+extern int __float_huge[];
+
+#define INFINITY (*(float *)__float_huge)
+#define NAN (*(float *)__float_nan)
+
+double sin(double x);
+double cos(double x);
+
+extern inline float sqrtf(float x)
+{
+    volatile float y;
+    if (x > 0.0f) {
+        double guess = __frsqrte((double)x);
+        guess = .5 * guess * (3.0 - guess * guess * x);
+        guess = .5 * guess * (3.0 - guess * guess * x);
+        guess = .5 * guess * (3.0 - guess * guess * x);
+        y = (float)(x * guess);
+        return y;
+    }
+    return x;
+}
+
+extern inline double sqrt(double x)
+{
+    if(x > 0.0)
+    {
+        double guess = __frsqrte(x);                   /* returns an approximation to    */
+        guess = .5*guess*(3.0 - guess*guess*x);      /* now have 8 sig bits            */
+        guess = .5*guess*(3.0 - guess*guess*x);      /* now have 16 sig bits            */
+        guess = .5*guess*(3.0 - guess*guess*x);      /* now have 32 sig bits            */
+        guess = .5*guess*(3.0 - guess*guess*x);      /* now have > 53 sig bits        */
+        return x*guess ;
+    }
+    else if ( x == 0 )
+        return 0;
+    else if ( x )
+        return NAN;
+
+    return INFINITY;
+}
 
 
 /* .bss comes out in reverse definition order */
@@ -17,8 +62,10 @@ HU3D_MODELID lbl_1_bss_18A6;
 HU3D_MODELID lbl_1_bss_18A4;
 OMOBJ *lbl_1_bss_1844[2][12];
 s32 lbl_1_bss_1840;
+s32 lbl_1_bss_1838[2]; /* unused */
 ANIMDATA *lbl_1_bss_1830[2];
 HU3D_MODELID lbl_1_bss_182A[2];
+s16 lbl_1_bss_1828; /* unused */
 s32 lbl_1_bss_1820[2];
 
 
@@ -44,16 +91,6 @@ HuVecF lbl_1_data_1754[12] = {
 u32 lbl_1_data_17E4[2] = { 0xA40068, 0xA40069 };
 s32 lbl_1_data_17EC[5] = { 4, 6, 8, 10, 12 }; /* number of balls, by difficulty */
 s32 lbl_1_data_1800[5] = { 1, 2, 3, 4, 5 };
-HU3D_PARMAN_PARAM lbl_1_data_18FC = {
-    30, 0, 3.3f, 120.0f, 7.0f, { 0.0f, -0.05f, 0.0f }, 2.0f, 1.0f, 30.0f, 0.98f, 2,
-    { { 255, 255, 255, 255 }, { 255, 255, 64, 255 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 } },
-    { { 255, 128, 128, 0 }, { 255, 64, 32, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 } }
-};
-HU3D_PARMAN_PARAM lbl_1_data_194C = {
-    30, 0, 3.3f, 120.0f, 7.0f, { 0.0f, -0.05f, 0.0f }, 2.0f, 1.0f, 30.0f, 0.98f, 2,
-    { { 0, 0, 0, 255 }, { 0, 0, 0, 255 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 } },
-    { { 64, 0, 64, 64 }, { 64, 0, 64, 64 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 } }
-};
 
 void fn_1_229E0(void)
 {
@@ -208,7 +245,6 @@ void fn_1_239D4(OMOBJ *obj)
     float angle;
     float value;
     float value2;
-    double value3;
 
     ball = obj->data;
     if (!obj->work[0]) {
@@ -234,12 +270,9 @@ void fn_1_239D4(OMOBJ *obj)
     ball->moveF = 1;
     ball->timer = 0;
     angle = 1.4117647f * (float)(u8)frand();
-    value3 = cos(M_PI * angle / 180.0);
-    ball->vel.x = sin(M_PI * angle / 180.0) * value3;
-    value3 = cos(M_PI * angle / 180.0);
-    ball->vel.z = cos(M_PI * angle / 180.0) * value3;
-    value3 = cos(M_PI * angle / 180.0);
-    ball->vel.y = cos(M_PI * angle / 180.0) * value3;
+    ball->vel.x = sin(M_PI * angle / 180.0) * cos(M_PI * angle / 180.0);
+    ball->vel.z = cos(M_PI * angle / 180.0) * cos(M_PI * angle / 180.0);
+    ball->vel.y = cos(M_PI * angle / 180.0) * cos(M_PI * angle / 180.0);
     ball->speed = 5.0f;
     PSVECNormalize(&ball->vel, &ball->vel);
     ball->vel.x *= ball->speed;
@@ -368,7 +401,6 @@ void fn_1_245FC(OMOBJ *obj, HuVecF *pos, HuVecF *vel, s32 side, float radius, fl
     ISHI_BALL *ball2;
     s32 i;
     s32 j;
-    double value3;
     float value4;
     float value5;
     float value6;
@@ -389,11 +421,10 @@ void fn_1_245FC(OMOBJ *obj, HuVecF *pos, HuVecF *vel, s32 side, float radius, fl
     }
     for (i = 0; i < 2; i++) {
         for (j = 0; j < lbl_1_bss_18AC[i]; j++) {
-            if (lbl_1_bss_1844[i][j] != obj && lbl_1_bss_1844[i][j]) {
+            if (lbl_1_bss_1844[i][j] != obj && lbl_1_bss_1844[i][j] != NULL) {
                 ball2 = lbl_1_bss_1844[i][j]->data;
-                if (fn_1_259E8(&ball->pos, &ball2->pos, 50.0f, 50.0f) != 0) {
-                    value3 = sqrt((ball->pos.z - ball2->pos.z) * (ball->pos.z - ball2->pos.z) + ((ball->pos.x - ball2->pos.x) * (ball->pos.x - ball2->pos.x) + (ball->pos.y - ball2->pos.y) * (ball->pos.y - ball2->pos.y)));
-                    value4 = (100.0 - value3) / speed;
+                if (fn_1_259E8(&ball->pos, 50.0f, &ball2->pos, 50.0f) != 0) {
+                    value4 = (100.0 - sqrt((ball->pos.z - ball2->pos.z) * (ball->pos.z - ball2->pos.z) + ((ball->pos.x - ball2->pos.x) * (ball->pos.x - ball2->pos.x) + (ball->pos.y - ball2->pos.y) * (ball->pos.y - ball2->pos.y)))) / speed;
                     ball->pos.x -= value4 * ball->vel.x;
                     ball->pos.y -= value4 * ball->vel.y;
                     ball->pos.z -= value4 * ball->vel.z;
@@ -552,7 +583,7 @@ void fn_1_24FA4(void)
     temp5 = (u32)proc->property;
     temp2 = temp5 >> 16;
     temp7 = temp5;
-    value = value2 = 0.0f;
+    value2 = value = 0.0f;
     value3 = 1.0f;
     speed = 2.2222223f;
     temp4 = 0;
@@ -582,17 +613,16 @@ void fn_1_24FA4(void)
         pos.z = -390.0f;
     }
     Hu3DModelPosSetV(temp, &pos);
-    Hu3DModelScaleSet(temp, value, value2, 1.0f);
+    Hu3DModelScaleSet(temp, value2, value, 1.0f);
     Hu3DModelTPLvlSet(temp, value3);
     do {
         HuPrcVSleep();
         pos.y += speed;
-        value2 = sin(M_PI * angle / 180.0);
-        value = value2;
+        value2 = value = sin(M_PI * angle / 180.0);
         value3 = sin(M_PI * angle / 180.0);
         angle += 2.0f;
         Hu3DModelPosSetV(temp, &pos);
-        Hu3DModelScaleSet(temp, value, value2, 1.0f);
+        Hu3DModelScaleSet(temp, value2, value, 1.0f);
         Hu3DModelTPLvlSet(temp, value3);
         temp4++;
     } while (!((float)temp4 >= 90.0f));
@@ -720,7 +750,7 @@ void fn_1_2560C(void)
     print8(16, 64, 1.0f, "CZoom:%.02f", CZoomM[0]);
 }
 
-s32 fn_1_259E8(HuVecF *posA, HuVecF *posB, float radiusA, float radiusB)
+s32 fn_1_259E8(HuVecF *posA, float radiusA, HuVecF *posB, float radiusB)
 {
     float value;
     float value2;
@@ -850,6 +880,17 @@ void fn_1_25DF4(void)
     }
 }
 
+HU3D_PARMAN_PARAM lbl_1_data_18FC = {
+    30, 0, 3.3f, 120.0f, 7.0f, { 0.0f, -0.05f, 0.0f }, 2.0f, 1.0f, 30.0f, 0.98f, 2,
+    { { 255, 255, 255, 255 }, { 255, 255, 64, 255 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 } },
+    { { 255, 128, 128, 0 }, { 255, 64, 32, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 } }
+};
+HU3D_PARMAN_PARAM lbl_1_data_194C = {
+    30, 0, 3.3f, 120.0f, 7.0f, { 0.0f, -0.05f, 0.0f }, 2.0f, 1.0f, 30.0f, 0.98f, 2,
+    { { 0, 0, 0, 255 }, { 0, 0, 0, 255 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 } },
+    { { 64, 0, 64, 64 }, { 64, 0, 64, 64 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 } }
+};
+
 HU3D_MODELID fn_1_26168(ANIMDATA *anim, s32 type, s32 no)
 {
     s16 temp;
@@ -882,7 +923,7 @@ HU3D_MODELID fn_1_26168(ANIMDATA *anim, s32 type, s32 no)
     return temp;
 }
 
-void fn_1_262D4(s32 no, s32 type)
+s32 fn_1_262D4(s32 no, s32 type)
 {
     HU3D_PARTICLE *particleP;
     s16 temp;

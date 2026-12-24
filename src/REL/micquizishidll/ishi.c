@@ -117,8 +117,8 @@ void fn_1_224(OMOBJ *obj)
 
 void fn_1_234(OMOBJ *obj)
 {
-    s32 temp;
-    u8 temp2;
+    s32 no;
+    u8 type;
 
     if (omSysExitReq != 0) {
         HuAudSStreamFadeOut(lbl_1_bss_20, 500);
@@ -127,13 +127,13 @@ void fn_1_234(OMOBJ *obj)
     }
     switch (obj->work[0]) {
         case 0:
-            temp2 = mqBss_1E4->type;
-            switch (temp2) {
+            type = mqBss_1E4->type;
+            switch (type) {
                 case 0:
                     if (mqBss_1E4->randF != 0) {
-                        temp = frandmod(2);
+                        no = frandmod(2);
                     }
-                    if (temp == 0) {
+                    if (no == 0) {
                         obj->work[0] = 2;
                     } else {
                         obj->work[0] = 4;
@@ -144,11 +144,11 @@ void fn_1_234(OMOBJ *obj)
                     break;
                 case 1:
                     if (mqBss_1E4->randF != 0) {
-                        temp = frandmod(2);
+                        no = frandmod(2);
                     } else {
-                        temp = mqBss_1E4->selCount;
+                        no = mqBss_1E4->selCount;
                     }
-                    if (temp == 0) {
+                    if (no == 0) {
                         obj->work[0] = 2;
                     } else {
                         obj->work[0] = 4;
@@ -156,11 +156,11 @@ void fn_1_234(OMOBJ *obj)
                     break;
                 case 3:
                     if (mqBss_1E4->randF != 0) {
-                        temp = frandmod(2);
+                        no = frandmod(2);
                     } else {
-                        temp = mqBss_1E4->selCompare;
+                        no = mqBss_1E4->selCompare;
                     }
-                    if (temp == 0) {
+                    if (no == 0) {
                         obj->work[0] = 14;
                     } else {
                         obj->work[0] = 16;
@@ -168,15 +168,15 @@ void fn_1_234(OMOBJ *obj)
                     break;
                 case 4:
                     if (mqBss_1E4->randF != 0) {
-                        temp = frandmod(3);
+                        no = frandmod(3);
                     } else {
-                        temp = mqBss_1E4->selVariety;
+                        no = mqBss_1E4->selVariety;
                     }
-                    if (temp == 0) {
+                    if (no == 0) {
                         obj->work[0] = 8;
-                    } else if (temp == 1) {
+                    } else if (no == 1) {
                         obj->work[0] = 10;
-                    } else if (temp == 2) {
+                    } else if (no == 2) {
                         obj->work[0] = 12;
                     }
                     break;
@@ -551,7 +551,7 @@ void fn_1_2788(OMOBJ *obj, s32 motNo, float time, u32 attr)
 void fn_1_2800(void)
 {
     s32 i;
-    s32 temp;
+    s32 kind;
 
     for (i = 0; i < 6; i++) {
         lbl_1_bss_74[i] = -1;
@@ -561,9 +561,9 @@ void fn_1_2800(void)
     }
     for (i = 0; i < lbl_1_data_41C[lbl_1_bss_100][0]; i++) {
         do {
-            temp = frandmod(6);
-        } while (fn_1_29AC(temp) == 0);
-        lbl_1_bss_74[i] = temp;
+            kind = frandmod(6);
+        } while (fn_1_29AC(kind) == 0);
+        lbl_1_bss_74[i] = kind;
     }
     for (i = 0; i < lbl_1_data_41C[lbl_1_bss_100][0]; i++) {
         lbl_1_bss_24[i] = lbl_1_bss_74[i];
@@ -606,42 +606,42 @@ s32 fn_1_2A78(HuVecF *pos1, float r1, HuVecF *pos2, float r2)
 
 float fn_1_2AD8(float start, float end, float weight)
 {
-    float value;
-    float value2;
+    float diff;
+    float angle;
 
-    value = fmod(end - start, 360.0);
-    if (0.0f > value) {
-        value += 360.0f;
+    diff = fmod(end - start, 360.0);
+    if (0.0f > diff) {
+        diff += 360.0f;
     }
-    if (180.0f < value) {
-        value -= 360.0f;
+    if (180.0f < diff) {
+        diff -= 360.0f;
     }
-    value2 = fmod(start + value * weight, 360.0);
-    if (0.0f > value2) {
-        value2 += 360.0f;
+    angle = fmod(start + diff * weight, 360.0);
+    if (0.0f > angle) {
+        angle += 360.0f;
     }
-    return value2;
+    return angle;
 }
 
 float fn_1_2BDC(float start, float end, s32 time)
 {
-    float value;
-    float value2;
-    float value3;
+    float diff;
+    float angle;
+    float weight;
 
-    value = fmod(end - start, 360.0);
-    if (0.0f > value) {
-        value += 360.0f;
+    diff = fmod(end - start, 360.0);
+    if (0.0f > diff) {
+        diff += 360.0f;
     }
-    if (180.0f < value) {
-        value -= 360.0f;
+    if (180.0f < diff) {
+        diff -= 360.0f;
     }
-    value3 = value / (float)time;
-    value2 = fmod(start + value * value3, 360.0);
-    if (0.0f > value2) {
-        value2 += 360.0f;
+    weight = diff / (float)time;
+    angle = fmod(start + diff * weight, 360.0);
+    if (0.0f > angle) {
+        angle += 360.0f;
     }
-    return value2;
+    return angle;
 }
 
 void fn_1_2D18(HU3D_MODELID modelId, char *objName, HuVecF *pos)
