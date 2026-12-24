@@ -364,7 +364,7 @@ void fn_1_B108(void)
     for (i = 0; i < 4; i++) {
         vel = lbl_1_bss_590[i].vel;
         k = fn_1_8400(lbl_1_bss_590[i].grpNo, i, lbl_1_bss_590[i].pos, &vel, lbl_1_bss_590[i].radius, lbl_1_bss_590[i].height, &j, &vel2);
-        if (k == 0) {
+        if (k == M641_KIND_TARGET) {
             lbl_1_bss_590[i].vel = vel;
             lbl_1_bss_590[i].accel.x = lbl_1_bss_590[i].accel.y = lbl_1_bss_590[i].accel.z = 0.0f;
             if (lbl_1_bss_7DC == 0) {
@@ -378,7 +378,7 @@ void fn_1_B108(void)
                 lbl_1_bss_590[i].mode = M641_MODE_HIT;
                 omVibrate(i, 20, 7, 3);
             }
-        } else if (k == 1) {
+        } else if (k == M641_KIND_TRAP) {
             lbl_1_bss_590[i].vel = vel;
             lbl_1_bss_590[i].accel.x = lbl_1_bss_590[i].accel.y = lbl_1_bss_590[i].accel.z = 0.0f;
             if (lbl_1_bss_7DC == 0) {
@@ -398,7 +398,7 @@ void fn_1_B108(void)
                 radius = 32.0f + 64.0f * radius;
                 CharFXPlayPan(lbl_1_bss_590[i].charNo, 582, radius);
             }
-        } else if (k == 2) {
+        } else if (k == M641_KIND_BONUS) {
             lbl_1_bss_590[i].vel = vel;
             lbl_1_bss_590[i].accel.x = lbl_1_bss_590[i].accel.y = lbl_1_bss_590[i].accel.z = 0.0f;
             if (lbl_1_bss_7DC == 0) {
@@ -960,13 +960,13 @@ void fn_1_11BAC(void)
     }
 }
 
-/* the blocks to hit in the whole game, by level; -1 until drawn */
+/* by day: how many the computer player aims to hit in the whole game, by level; -1 until drawn */
 s16 lbl_1_data_46C[4] = { -1, -1, -1, -1 };
 
 void fn_1_11C98(s16 playerNo)
 {
-    HuVecF pos[7];
-    s16 type[7];
+    HuVecF pos[M641_HOLE_MAX];
+    s16 type[M641_HOLE_MAX];
     s16 rareF[4];
     s16 i;
     s16 rate;
@@ -1005,17 +1005,17 @@ void fn_1_11C98(s16 playerNo)
     dist = 6000.0f;
     nearNo = -1;
     rareNo = -1;
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < M641_HOLE_MAX; i++) {
         fn_1_9CD0(lbl_1_bss_590[playerNo].grpNo, i, &pos[i], &type[i]);
         dist2 = pos[i].x - lbl_1_bss_590[playerNo].pos.x;
         if (dist2 < 0.0f) {
             dist2 *= -1.0f;
         }
-        if (dist > dist2 && type[i] == 0) {
+        if (dist > dist2 && type[i] == M641_KIND_TARGET) {
             nearNo = i;
             dist = dist2;
         }
-        if (type[i] == 2 && rareF[playerNo]) {
+        if (type[i] == M641_KIND_BONUS && rareF[playerNo]) {
             rareNo = i;
         }
     }
@@ -1108,8 +1108,10 @@ void fn_1_11C98(s16 playerNo)
         }
         lbl_1_bss_590[playerNo].comActTime = 0;
     }
-    for (i = 0; i < 7; i++) {
-        if (type[i] == 1 && lbl_1_bss_590[playerNo].pos.x - lbl_1_bss_590[playerNo].radius < pos[i].x && pos[i].x < lbl_1_bss_590[playerNo].pos.x + lbl_1_bss_590[playerNo].radius) {
+    for (i = 0; i < M641_HOLE_MAX; i++) {
+        if (type[i] == M641_KIND_TRAP
+            && lbl_1_bss_590[playerNo].pos.x - lbl_1_bss_590[playerNo].radius < pos[i].x
+            && pos[i].x < lbl_1_bss_590[playerNo].pos.x + lbl_1_bss_590[playerNo].radius) {
             lbl_1_bss_590[playerNo].comAct = 3;
             lbl_1_bss_590[playerNo].comActTime = 0;
         }
@@ -1142,8 +1144,10 @@ void fn_1_11C98(s16 playerNo)
         if (lbl_1_bss_590[playerNo].comActTime < 3) {
             lbl_1_bss_590[playerNo].btn |= PAD_BUTTON_A;
         }
-        for (i = 0; i < 7; i++) {
-            if (type[i] == 1 && lbl_1_bss_590[playerNo].pos.x - lbl_1_bss_590[playerNo].radius < pos[i].x && pos[i].x < lbl_1_bss_590[playerNo].pos.x + lbl_1_bss_590[playerNo].radius) {
+        for (i = 0; i < M641_HOLE_MAX; i++) {
+            if (type[i] == M641_KIND_TRAP
+                && lbl_1_bss_590[playerNo].pos.x - lbl_1_bss_590[playerNo].radius < pos[i].x
+                && pos[i].x < lbl_1_bss_590[playerNo].pos.x + lbl_1_bss_590[playerNo].radius) {
                 lbl_1_bss_590[playerNo].btn |= PAD_BUTTON_A;
             }
         }
@@ -1154,12 +1158,13 @@ void fn_1_11C98(s16 playerNo)
     lbl_1_bss_590[playerNo].comActTime++;
 }
 
+/* the same at night */
 s16 lbl_1_data_474[4] = { -1, -1, -1, -1 };
 
 void fn_1_12CA4(s16 playerNo)
 {
-    HuVecF pos[7];
-    s16 type[7];
+    HuVecF pos[M641_HOLE_MAX];
+    s16 type[M641_HOLE_MAX];
     s16 rareF[4];
     s16 i;
     s16 rate;
@@ -1198,17 +1203,17 @@ void fn_1_12CA4(s16 playerNo)
     dist = 6000.0f;
     nearNo = -1;
     rareNo = -1;
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < M641_HOLE_MAX; i++) {
         fn_1_9CD0(lbl_1_bss_590[playerNo].grpNo, i, &pos[i], &type[i]);
         dist2 = pos[i].x - lbl_1_bss_590[playerNo].pos.x;
         if (dist2 < 0.0f) {
             dist2 *= -1.0f;
         }
-        if (dist > dist2 && type[i] == 0) {
+        if (dist > dist2 && type[i] == M641_KIND_TARGET) {
             nearNo = i;
             dist = dist2;
         }
-        if (type[i] == 2 && rareF[playerNo]) {
+        if (type[i] == M641_KIND_BONUS && rareF[playerNo]) {
             rareNo = i;
         }
     }
