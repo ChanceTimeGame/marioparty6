@@ -1,3 +1,5 @@
+#include "REL/micquizseldll/micquizsel_part2.h"
+
 u8 fn_1_90D4(void) {
     return lbl_1_bss_1E4->unk1E;
 }
