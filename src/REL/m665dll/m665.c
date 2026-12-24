@@ -9,7 +9,7 @@ extern const VoidFunc _dtors[];
 OMOBJMAN *lbl_1_bss_8;
 s16 lbl_1_bss_4;
 s16 lbl_1_bss_2;
-s16 lbl_1_bss_0;
+u16 lbl_1_bss_0;
 
 MGSEQ_PARAM lbl_1_data_0 = {
     300,
@@ -230,7 +230,7 @@ void fn_1_4D4(void)
 
 void fn_1_778(void)
 {
-    s16 i;
+    s32 i;
 
     switch (lbl_1_bss_250.mode) {
         case 0:
@@ -325,8 +325,7 @@ s16 fn_1_C64(void)
         if (player->group.mode < 5) break;
     }
     if (i == 3) {
-        temp = 0;
-        lbl_1_bss_250.result = temp;
+        lbl_1_bss_250.result = temp = 0;
         temp2 = 1;
     }
     player = &lbl_1_bss_10[lbl_1_bss_250.soloNo];

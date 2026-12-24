@@ -57,9 +57,9 @@ void fn_1_1028(void)
     HuVecF posTbl2 = { 0.0f, 1.0f, 0.0f };
     HuVecF posTbl3 = { 0.0f, 0.0f, -1000.0f };
     float valTbl[2] = { 0.8f, 0.3f };
-    GXColor color;
+    HuVecF pos;
     HuVecF pos2;
-    HuVecF pos3;
+    GXColor color;
     s16 mdlId;
     s32 i;
     s16 lightId;
@@ -70,14 +70,14 @@ void fn_1_1028(void)
     Hu3DGLightInfinitytSet(lightId);
     if (lbl_1_bss_250.timeNo != 0) {
         Hu3DAmbColorSet(0.5f, 0.6f, 0.85f);
-        pos3.x = 0.0f;
-        pos3.y = 400.0f;
-        pos3.z = 1000.0f;
+        pos.x = 0.0f;
+        pos.y = 400.0f;
+        pos.z = 1000.0f;
         pos2.x = 0.0f;
         pos2.y = -0.1f;
         pos2.z = -1.0f;
-        color.a = color.b = color.g = color.r = 255;
-        CharLightCreateV(&pos3, &pos2, &color);
+        color.r = color.g = color.b = color.a = 255;
+        CharLightCreateV(&pos, &pos2, &color);
         CharLightInfinitytSet();
     }
     Hu3DShadowCreate(30.0f, 20.0f, 20000.0f);
@@ -118,10 +118,10 @@ void fn_1_13B4(OMOBJ *obj)
 
 void fn_1_1470(void)
 {
-    s16 temp;
+    s32 temp;
     s32 i;
-    s16 temp2;
-    s32 charNo;
+    s32 temp2;
+    s16 charNo;
     s16 mdlId;
 
     memset(lbl_1_bss_10, 0, sizeof(lbl_1_bss_10));

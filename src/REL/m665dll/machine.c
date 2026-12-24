@@ -44,7 +44,7 @@ void fn_1_1C60(void)
 {
     char *hookName[6] = { "itemhook_lc1", "itemhook_lc2", "itemhook_lc3", "itemhook_lc4", "itemhook_lc5", "itemhook_lc6" };
     char *hookName2[2] = { "itemhook_propeller1", "itemhook_propeller2" };
-    u16 tbl[4] = { 180, 120, 60, 30 };
+    s16 tbl[4] = { 180, 120, 60, 30 };
     M665_PLAYER *player;
     s16 mdlId;
     s32 i;
@@ -112,7 +112,7 @@ void fn_1_1FFC(void)
 
 void fn_1_2058(s16 motNo, float shift)
 {
-    s32 no;
+    s16 no;
 
     no = lbl_1_bss_250.soloNo;
     fn_1_170C(no, motNo, shift);
@@ -139,13 +139,13 @@ void fn_1_20A0(s16 mode)
 void fn_1_2158(void)
 {
     char *hookName[2] = { "itemhook_laser1", "itemhook_laser2" };
-    s32 temp;
-    s32 temp2;
-    s32 no;
     HuVecF pos;
     HuVecF pos2;
     HuVecF pos3;
     HuVecF pos4;
+    s32 no;
+    s32 temp;
+    s32 temp2;
     M665_PLAYER *player;
     M665_LASER *laser;
     s32 i;
@@ -282,16 +282,16 @@ void fn_1_2158(void)
             if (Hu3DMotionTimeGet(player->objMdlId) >= 39.0f) {
                 if (0.0f == laser->scale) {
                     for (i = 0; i < 2; i++) {
-                        Hu3DModelObjPosGet(player->objMdlId, hookName[i], &pos4);
-                        Hu3DModelPosSetV(laser->mdlId[i], &pos4);
+                        Hu3DModelObjPosGet(player->objMdlId, hookName[i], &pos);
+                        Hu3DModelPosSetV(laser->mdlId[i], &pos);
                         Hu3DModelAttrReset(laser->mdlId[i], HU3D_ATTR_DISPOFF);
                     }
                     HuAudFXPlay(2160);
                 } else {
                     for (i = 0; i < 2; i++) {
-                        Hu3DModelPosGet(laser->mdlId[i], &pos3);
-                        pos3.x = pos3.x + (-player->solo.speed + 2.0f * (player->solo.speed * player->solo.dirF));
-                        Hu3DModelPosSetV(laser->mdlId[i], &pos3);
+                        Hu3DModelPosGet(laser->mdlId[i], &pos2);
+                        pos2.x = pos2.x + (-player->solo.speed + 2.0f * (player->solo.speed * player->solo.dirF));
+                        Hu3DModelPosSetV(laser->mdlId[i], &pos2);
                     }
                 }
                 laser->scale += 0.1f;
@@ -311,9 +311,9 @@ void fn_1_2158(void)
                 fn_1_20A0(11);
             }
             for (i = 0; i < 2; i++) {
-                Hu3DModelPosGet(laser->mdlId[i], &pos2);
-                pos2.x = pos2.x + (-player->solo.speed + 2.0f * (player->solo.speed * player->solo.dirF));
-                Hu3DModelPosSetV(laser->mdlId[i], &pos2);
+                Hu3DModelPosGet(laser->mdlId[i], &pos3);
+                pos3.x = pos3.x + (-player->solo.speed + 2.0f * (player->solo.speed * player->solo.dirF));
+                Hu3DModelPosSetV(laser->mdlId[i], &pos3);
             }
             break;
         case 11:
@@ -324,9 +324,9 @@ void fn_1_2158(void)
                 HuAudFXPlay(2169);
             }
             for (i = 0; i < 2; i++) {
-                Hu3DModelPosGet(laser->mdlId[i], &pos);
-                pos.x = pos.x + (-player->solo.speed + 2.0f * (player->solo.speed * player->solo.dirF));
-                Hu3DModelPosSetV(laser->mdlId[i], &pos);
+                Hu3DModelPosGet(laser->mdlId[i], &pos4);
+                pos4.x = pos4.x + (-player->solo.speed + 2.0f * (player->solo.speed * player->solo.dirF));
+                Hu3DModelPosSetV(laser->mdlId[i], &pos4);
                 Hu3DModelScaleSet(laser->mdlId[i], laser->scale, laser->scale, 2.0f * laser->scale);
             }
             break;
@@ -348,8 +348,8 @@ void fn_1_2158(void)
                 Hu3DMotionSpeedSet(player->objMdlId, 1.0f);
                 fn_1_20A0(24);
                 lbl_1_bss_2E8.killerNo = fn_1_8D54();
-                temp2 = fn_1_8D54();
-                lbl_1_bss_2E8.killer[temp2].mode = 1;
+                temp = fn_1_8D54();
+                lbl_1_bss_2E8.killer[temp].mode = 1;
             }
             break;
         case 24:
@@ -474,9 +474,9 @@ void fn_1_2158(void)
             break;
         case 30:
             if (lbl_1_bss_2E8.bane[0].timer % 10 == 0) {
-                temp = lbl_1_bss_2E8.bane[0].timer / 10;
-                if (temp > 0) {
-                    lbl_1_bss_2E8.bomb[temp - 1].mode = 1;
+                temp2 = lbl_1_bss_2E8.bane[0].timer / 10;
+                if (temp2 > 0) {
+                    lbl_1_bss_2E8.bomb[temp2 - 1].mode = 1;
                 }
             }
             if (lbl_1_bss_2E8.bane[0].timer-- <= 0) {
@@ -565,25 +565,24 @@ void fn_1_41C8(void)
 
 void fn_1_4200(void)
 {
+    M665_PLAYER *player = &lbl_1_bss_10[lbl_1_bss_250.soloNo];
     char *hookName[6] = { "itemhook_lc1", "itemhook_lc2", "itemhook_lc3", "itemhook_lc4", "itemhook_lc5", "itemhook_lc6" };
     HuVecF pos;
-    M665_PLAYER *player;
     s32 i;
     float time;
 
-    player = &lbl_1_bss_10[lbl_1_bss_250.soloNo];
     if (player->solo.damage > 220) {
         Hu3DModelAttrReset(player->solo.fireMdlId[0], HU3D_ATTR_DISPOFF);
         Hu3DModelScaleGet(player->solo.fireMdlId[0], &pos);
         if (pos.y < 0.7) {
-            pos.y = pos.y + 0.01;
+            pos.y += 0.01;
             Hu3DModelScaleSetV(player->solo.fireMdlId[0], &pos);
         }
     } else if (player->solo.damage > 100) {
         Hu3DModelAttrReset(player->solo.fireMdlId[1], HU3D_ATTR_DISPOFF);
         Hu3DModelScaleGet(player->solo.fireMdlId[1], &pos);
         if (pos.y < 0.7) {
-            pos.y = pos.y + 0.01;
+            pos.y += 0.01;
             Hu3DModelScaleSetV(player->solo.fireMdlId[1], &pos);
         }
     }
@@ -602,11 +601,11 @@ void fn_1_4200(void)
                 } else {
                     omVibrate(lbl_1_bss_250.soloNo, 60, 20, 0);
                 }
-            } else if (player->solo.damage >= (i + 1) * 0x32 - 16) {
-                Hu3DMotionTimeSet(player->solo.lifeMdlId[i], 30.0f);
-            } else if (player->solo.damage >= (i + 1) * 0x32 - 32) {
-                Hu3DMotionTimeSet(player->solo.lifeMdlId[i], 15.0f);
             }
+        } else if (player->solo.damage >= (i + 1) * 0x32 - 16) {
+            Hu3DMotionTimeSet(player->solo.lifeMdlId[i], 30.0f);
+        } else if (player->solo.damage >= (i + 1) * 0x32 - 32) {
+            Hu3DMotionTimeSet(player->solo.lifeMdlId[i], 15.0f);
         }
         time = Hu3DMotionMaxTimeGet(player->solo.breakMdlId[i]);
         if (Hu3DMotionTimeGet(player->solo.breakMdlId[i]) >= time) {
@@ -615,7 +614,7 @@ void fn_1_4200(void)
     }
 }
 
-s32 fn_1_4538(M665_PLAYER *player)
+u16 fn_1_4538(M665_PLAYER *player)
 {
     s16 tbl[4][7] = {
         { 10, 20, 30, 40, 50, 60, 100 },
@@ -624,7 +623,7 @@ s32 fn_1_4538(M665_PLAYER *player)
         { 20, 35, 50, 80, 90, 100, 100 },
     };
     u16 tbl2[7] = { 256, 512, 1024, 1, 2048, 16384, 8192 };
-    u16 tbl3[5] = { 180, 120, 60, 30, 0 };
+    u16 tbl3[4] = { 180, 120, 60, 30 };
     s32 i;
     s16 temp;
 
@@ -643,18 +642,10 @@ s32 fn_1_4538(M665_PLAYER *player)
 
 void fn_1_4768(void)
 {
-    s16 tbl[4][7] = {
-        { 10, 20, 30, 40, 50, 60, 100 },
-        { 15, 25, 35, 50, 60, 70, 100 },
-        { 20, 35, 50, 65, 85, 95, 100 },
-        { 20, 35, 50, 80, 90, 100, 100 },
-    };
-    u16 tbl2[7] = { 256, 512, 1024, 1, 2048, 16384, 8192 };
-    u16 tbl3[5] = { 180, 120, 60, 30, 0 };
     HuVecF pos;
     HuVecF pos2;
     M665_PLAYER *player;
-    s32 temp;
+    u16 temp;
     s16 temp2;
     s16 no;
     s16 temp4;
@@ -663,7 +654,7 @@ void fn_1_4768(void)
     no = lbl_1_bss_250.soloNo;
     player = &lbl_1_bss_10[no];
     temp2 = MgSeqModeGet();
-    Hu3DModelPosGet(player->objMdlId, &pos2);
+    Hu3DModelPosGet(player->objMdlId, &pos);
     if (player->solo.damage >= 300 && temp2 <= 6) {
         if (player->solo.speed > 0.0f) {
             player->solo.speed -= 0.1f;
@@ -675,20 +666,20 @@ void fn_1_4768(void)
             HuAudFXFadeOut(player->solo.fxNo, 30);
             player->solo.fxNo = -1;
         }
-        Hu3DModelRotGet(player->objMdlId, &pos);
-        if (pos.z < 5.0f) {
-            pos.z += 0.25f;
-            if (5.0f == pos.z) {
+        Hu3DModelRotGet(player->objMdlId, &pos2);
+        if (pos2.z < 5.0f) {
+            pos2.z += 0.25f;
+            if (5.0f == pos2.z) {
                 HuAudFXPlay(2172);
             }
         }
-        if (pos.z > 5.0f) {
-            pos.z = 5.0f;
+        if (pos2.z > 5.0f) {
+            pos2.z = 5.0f;
         }
-        if (pos2.y > -50.0f) {
-            pos2.y -= 2.5f;
+        if (pos.y > -50.0f) {
+            pos.y -= 2.5f;
         }
-        Hu3DModelRotSetV(player->objMdlId, &pos);
+        Hu3DModelRotSetV(player->objMdlId, &pos2);
         val = 15.0f * player->solo.speed / 5.0f;
         lbl_1_bss_250.scrollSpeed = 15.0f * player->solo.speed / 5.0f;
         Hu3DMotionSpeedSet(player->solo.propMdlId[0], val);
@@ -701,32 +692,32 @@ void fn_1_4768(void)
         }
         Hu3DMotionSpeedSet(player->solo.propMdlId[0], val);
         Hu3DMotionSpeedSet(player->solo.propMdlId[1], val);
-        pos2.y -= 1.0f;
-        if (pos2.y < -55.0f) {
-            pos2.y = -55.0f;
+        pos.y -= 1.0f;
+        if (pos.y < -55.0f) {
+            pos.y = -55.0f;
         }
     } else if (temp2 >= 7 && lbl_1_bss_250.result == 0) {
         player->solo.timer += 3;
-        pos2.y = pos2.y - HuSin(player->solo.timer) * 0.5;
+        pos.y -= HuSin(player->solo.timer) / 2.0;
     }
     if (player->solo.moveF) {
         if (player->solo.dirF) {
-            pos2.x += player->solo.speed;
-            if (pos2.x >= 200.0f) {
-                pos2.x = 200.0f;
+            pos.x += player->solo.speed;
+            if (pos.x >= 200.0f) {
+                pos.x = 200.0f;
                 player->solo.dirF = 0;
             }
         } else {
-            pos2.x -= player->solo.speed;
-            if (pos2.x <= -200.0f) {
-                pos2.x = -200.0f;
+            pos.x -= player->solo.speed;
+            if (pos.x <= -200.0f) {
+                pos.x = -200.0f;
                 player->solo.dirF = 1;
             }
         }
     }
-    Hu3DModelPosSetV(player->objMdlId, &pos2);
-    Hu3DModelPosSet(player->solo.fireMdlId[0], pos2.x - 250.0f, 500.0f + pos2.y, pos2.z - 350.0f);
-    Hu3DModelPosSet(player->solo.fireMdlId[1], 300.0f + pos2.x, 400.0f + pos2.y, 50.0f + pos2.z);
+    Hu3DModelPosSetV(player->objMdlId, &pos);
+    Hu3DModelPosSet(player->solo.fireMdlId[0], pos.x - 250.0f, 500.0f + pos.y, pos.z - 350.0f);
+    Hu3DModelPosSet(player->solo.fireMdlId[1], 300.0f + pos.x, 400.0f + pos.y, 50.0f + pos.z);
     if (temp2 == 5) {
         if (player->comDif == -1) {
             temp = lbl_1_bss_0;
@@ -794,12 +785,11 @@ void fn_1_50DC(void)
 
 void fn_1_51F8(void)
 {
+    M665_PLAYER *player = &lbl_1_bss_10[lbl_1_bss_250.soloNo];
     HuVecF posTbl[2] = { { -100.0f, 500.0f, -2000.0f }, { -500.0f, 500.0f, -1500.0f } };
-    M665_PLAYER *player;
     s32 i;
     s16 mdlId;
 
-    player = &lbl_1_bss_10[lbl_1_bss_250.soloNo];
     Hu3DModelHookObjReset(player->objMdlId, "itemhook");
     Hu3DMotionSpeedSet(player->solo.propMdlId[0], 0.05f);
     Hu3DMotionSpeedSet(player->solo.propMdlId[1], 0.01f);
@@ -864,19 +854,19 @@ void fn_1_5614(void)
     M665_PLAYER *player;
 
     player = &lbl_1_bss_10[lbl_1_bss_250.soloNo];
-    Hu3DModelPosGet(player->objMdlId, &pos3);
-    pos3.x += 240.0f;
-    pos3.z += 200.0f;
+    Hu3DModelPosGet(player->objMdlId, &pos);
+    pos.x += 240.0f;
+    pos.z += 200.0f;
     Hu3DModelObjPosGet(player->objMdlId, "itemhook_fire1", &pos2);
-    pos.x = pos2.x - pos3.x;
-    pos.y = 0.0f;
-    pos.z = pos2.z - pos3.z;
-    PSVECNormalize(&pos, &pos);
+    pos3.x = pos2.x - pos.x;
+    pos3.y = 0.0f;
+    pos3.z = pos2.z - pos.z;
+    PSVECNormalize(&pos3, &pos3);
     for (i = 0; i < 16; i++) {
         if (lbl_1_bss_2E8.shot[i].dispF == 0) {
-            lbl_1_bss_2E8.shot[i].vel.x = 30.0f * pos.x;
+            lbl_1_bss_2E8.shot[i].vel.x = 30.0f * pos3.x;
             lbl_1_bss_2E8.shot[i].vel.y = 0.0f;
-            lbl_1_bss_2E8.shot[i].vel.z = 30.0f * pos.z;
+            lbl_1_bss_2E8.shot[i].vel.z = 30.0f * pos3.z;
             lbl_1_bss_2E8.shot[i].time = frandmod(10) + 30;
             lbl_1_bss_2E8.shot[i].dispF = 1;
             lbl_1_bss_2E8.shot[i].tpLvl = 0.8f;
@@ -889,11 +879,11 @@ void fn_1_5614(void)
 
 void fn_1_5820(void)
 {
+    HuVecF pos;
+    HuVecF pos2;
+    HuVecF pos3;
     HuVecF pos4;
     HuVecF pos5;
-    HuVecF pos6;
-    HuVecF pos7;
-    HuVecF pos8;
     M665_SHOT *shot;
     M665_PLAYER *player;
     HSF_DATA *hsf;
@@ -910,21 +900,21 @@ void fn_1_5820(void)
             }
             break;
     }
-    Hu3DModelObjPosGet(player->objMdlId, "itemhook_fire1", &pos8);
-    Hu3DModelObjPosGet(player->objMdlId, "itemhook_fire2", &pos7);
-    lbl_1_bss_2E8.shotPos[0].x = pos8.x;
-    lbl_1_bss_2E8.shotPos[0].y = pos8.y;
-    lbl_1_bss_2E8.shotPos[0].z = pos8.z;
-    lbl_1_bss_2E8.shotPos[1].x = pos7.x;
-    lbl_1_bss_2E8.shotPos[1].y = pos7.y;
-    lbl_1_bss_2E8.shotPos[1].z = pos7.z;
+    Hu3DModelObjPosGet(player->objMdlId, "itemhook_fire1", &pos);
+    Hu3DModelObjPosGet(player->objMdlId, "itemhook_fire2", &pos2);
+    lbl_1_bss_2E8.shotPos[0].x = pos.x;
+    lbl_1_bss_2E8.shotPos[0].y = pos.y;
+    lbl_1_bss_2E8.shotPos[0].z = pos.z;
+    lbl_1_bss_2E8.shotPos[1].x = pos2.x;
+    lbl_1_bss_2E8.shotPos[1].y = pos2.y;
+    lbl_1_bss_2E8.shotPos[1].z = pos2.z;
     for (j = 0; j < 16; j++) {
         if (lbl_1_bss_2E8.shot[j].dispF != 0) {
             shot = &lbl_1_bss_2E8.shot[j];
             shot->ofs.x += (shot->vel.x - 6.0f + frandmod(12));
             shot->ofs.z += shot->vel.z;
-            Hu3DModelPosSet(shot->mdlId, pos8.x + shot->ofs.x, pos8.y, pos8.z + shot->ofs.z);
-            Hu3DModelPosSet(shot->mdlId2, pos7.x - shot->ofs.x, pos7.y, pos7.z + shot->ofs.z);
+            Hu3DModelPosSet(shot->mdlId, pos.x + shot->ofs.x, pos.y, pos.z + shot->ofs.z);
+            Hu3DModelPosSet(shot->mdlId2, pos2.x - shot->ofs.x, pos2.y, pos2.z + shot->ofs.z);
             Hu3DModelScaleSet(shot->mdlId, shot->scale, shot->scale, shot->scale);
             Hu3DModelScaleSet(shot->mdlId2, shot->scale, shot->scale, shot->scale);
             if (shot->time < 20) {
@@ -947,22 +937,20 @@ void fn_1_5820(void)
                 shot->dispF = 0;
                 shot->scale = 2.0f;
                 shot->tpLvl = 0.8f;
-                shot->ofs.z = 0.0f;
-                shot->ofs.y = 0.0f;
-                shot->ofs.x = 0.0f;
+                shot->ofs.x = shot->ofs.y = shot->ofs.z = 0.0f;
             }
             for (k = 0; k < 3; k++) {
                 player2 = &lbl_1_bss_10[lbl_1_bss_250.groupNo[k]];
                 if (player2->group.mode == 1) {
-                    Hu3DModelPosGet(player2->objMdlId, &pos6);
-                    pos5.x = pos8.x + shot->ofs.x;
-                    pos5.y = pos8.y;
-                    pos5.z = pos8.z + shot->ofs.z;
-                    pos4.x = pos7.x - shot->ofs.x;
-                    pos4.y = pos7.y;
-                    pos4.z = pos7.z + shot->ofs.z;
-                    pos6.y = pos8.y;
-                    if (sqrtf(PSVECSquareDistance(&pos6, &pos5)) < 100.0f + 30.0f * shot->scale || sqrtf(PSVECSquareDistance(&pos6, &pos4)) < 100.0f + 30.0f * shot->scale) {
+                    Hu3DModelPosGet(player2->objMdlId, &pos3);
+                    pos4.x = pos.x + shot->ofs.x;
+                    pos4.y = pos.y;
+                    pos4.z = pos.z + shot->ofs.z;
+                    pos5.x = pos2.x - shot->ofs.x;
+                    pos5.y = pos2.y;
+                    pos5.z = pos2.z + shot->ofs.z;
+                    pos3.y = pos.y;
+                    if (sqrtf(PSVECSquareDistance(&pos3, &pos4)) < 100.0f + 30.0f * shot->scale || sqrtf(PSVECSquareDistance(&pos3, &pos5)) < 100.0f + 30.0f * shot->scale) {
                         fn_1_11FD0(player2);
                     }
                 }
@@ -974,7 +962,7 @@ void fn_1_5820(void)
     }
 }
 
-void fn_1_60CC(s16 word)
+void fn_1_60CC(u16 word)
 {
     M665_PLAYER *player;
     s16 no;
@@ -983,7 +971,7 @@ void fn_1_60CC(s16 word)
     player = &lbl_1_bss_10[no];
     if (player->solo.mode == 0) {
         /* or word,lbl_1_bss_0,word */
-        if ((or(lbl_1_bss_0,word) & 0x100) != 0) {
+        if (((lbl_1_bss_0 | word) & 0x100) != 0) {
             fn_1_2058(2, 8.0f);
             player->solo.mode = 1;
             player->solo.attack = 1;
@@ -1034,8 +1022,8 @@ void fn_1_633C(s16 no)
 
     missile = &lbl_1_bss_2E8.missile[no];
     Hu3DModelPosGet(missile->mdlId, &pos);
-    pos.x = pos.x + 50.0 * HuSin(missile->rotY);
-    pos.z = pos.z + 50.0 * HuCos(missile->rotY);
+    pos.x += 50.0 * HuSin(missile->rotY);
+    pos.z += 50.0 * HuCos(missile->rotY);
     Hu3DModelPosSetV(missile->blastMdlId, &pos);
     Hu3DMotionSpeedSet(missile->blastMdlId, 1.0f);
     Hu3DMotionTimeSet(missile->blastMdlId, 0.0f);
@@ -1046,26 +1034,26 @@ void fn_1_633C(s16 no)
 
 void fn_1_648C(void)
 {
+    M665_PLAYER *player = &lbl_1_bss_10[lbl_1_bss_250.soloNo];
     char *hookName[6] = { "itemhook_miss1", "itemhook_miss2", "itemhook_miss3", "itemhook_miss4", "itemhook_miss5", "itemhook_miss6" };
     float valTbl[6] = { 22.0f, 5.0f, 45.0f, -45.0f, -5.0f, -22.0f };
+    HuVecF pos;
     HuVecF pos2;
     HuVecF pos3;
-    HuVecF pos4;
     M665_MISSILE *missile;
-    M665_PLAYER *player;
-    s16 i;
+    s32 i;
     M665_PLAYER *player2;
     s32 j;
+    float val2;
     float time;
 
-    player = &lbl_1_bss_10[lbl_1_bss_250.soloNo];
     for (i = 0; i < 6; i++) {
         missile = &lbl_1_bss_2E8.missile[i];
         switch (missile->mode) {
             case 1:
-                Hu3DModelObjPosGet(player->objMdlId, hookName[i], &pos4);
+                Hu3DModelObjPosGet(player->objMdlId, hookName[i], &pos);
                 Hu3DModelHookObjReset(player->objMdlId, hookName[i]);
-                Hu3DModelPosSetV(missile->mdlId, &pos4);
+                Hu3DModelPosSetV(missile->mdlId, &pos);
                 Hu3DModelRotSet(missile->mdlId, 0.0f, valTbl[i], 0.0f);
                 Hu3DMotionSpeedSet(missile->mdlId, 1.0f);
                 missile->mode = 2;
@@ -1078,32 +1066,32 @@ void fn_1_648C(void)
                 if (missile->speed > 30.0f) {
                     missile->speed = 30.0f;
                 }
-                pos3.x = missile->speed * HuSin(missile->rotY);
-                pos3.y = 0.0f;
-                pos3.z = missile->speed * HuCos(missile->rotY);
-                Hu3DModelPosGet(missile->mdlId, &pos4);
-                pos4.x += pos3.x;
-                pos4.z += pos3.z;
+                pos2.x = missile->speed * HuSin(missile->rotY);
+                pos2.y = 0.0f;
+                pos2.z = missile->speed * HuCos(missile->rotY);
+                Hu3DModelPosGet(missile->mdlId, &pos);
+                pos.x += pos2.x;
+                pos.z += pos2.z;
                 if (++missile->time < 18) {
                     if (player->solo.dirF) {
-                        pos4.x += player->solo.speed;
+                        pos.x += player->solo.speed;
                     } else {
-                        pos4.x -= player->solo.speed;
+                        pos.x -= player->solo.speed;
                     }
                 } else {
-                    missile->time == 15; /* no effect: retail compares */
+                    missile->time == 15; /* no effect */
                 }
-                Hu3DModelPosSetV(missile->mdlId, &pos4);
-                if (pos4.z >= 1000.0f) {
+                Hu3DModelPosSetV(missile->mdlId, &pos);
+                if (pos.z >= 1000.0f) {
                     missile->mode = 0;
                     Hu3DModelAttrSet(missile->mdlId, HU3D_ATTR_DISPOFF);
                     Hu3DMotionSpeedSet(missile->mdlId, 0.0f);
                     Hu3DMotionTimeSet(missile->mdlId, 0.0f);
                 }
-                if (pos4.x <= -1000.0 - 100.0 * HuSin(missile->rotY) || pos4.x >= 1000.0 - 100.0 * HuSin(missile->rotY)) {
-                    pos4.x = pos4.x + 100.0 * HuSin(missile->rotY);
-                    pos4.z = pos4.z + 100.0 * HuCos(missile->rotY);
-                    Hu3DModelPosSetV(missile->blastMdlId, &pos4);
+                if (pos.x <= -1000.0 - 100.0 * HuSin(missile->rotY) || pos.x >= 1000.0 - 100.0 * HuSin(missile->rotY)) {
+                    pos.x += 100.0 * HuSin(missile->rotY);
+                    pos.z += 100.0 * HuCos(missile->rotY);
+                    Hu3DModelPosSetV(missile->blastMdlId, &pos);
                     Hu3DMotionSpeedSet(missile->blastMdlId, 1.0f);
                     Hu3DMotionTimeSet(missile->blastMdlId, 0.0f);
                     Hu3DModelAttrReset(missile->blastMdlId, HU3D_ATTR_DISPOFF);
@@ -1113,10 +1101,10 @@ void fn_1_648C(void)
                 for (j = 0; j < 3; j++) {
                     player2 = &lbl_1_bss_10[lbl_1_bss_250.groupNo[j]];
                     if (player2->group.mode == 1) {
-                        Hu3DModelPosGet(player2->objMdlId, &pos2);
-                        pos2.y = pos4.y;
-                        
-                        if (sqrtf(PSVECSquareDistance(&pos2, &pos4)) < 145.0f) {
+                        Hu3DModelPosGet(player2->objMdlId, &pos3);
+                        pos3.y = pos.y;
+                        val2 = sqrtf(PSVECSquareDistance(&pos3, &pos));
+                        if (val2 < 145.0f) {
                             fn_1_633C(i);
                             fn_1_11FD0(player2);
                         }
@@ -1153,7 +1141,7 @@ void fn_1_648C(void)
     }
 }
 
-void fn_1_6DE0(s16 word)
+void fn_1_6DE0(u16 word)
 {
     M665_PLAYER *player;
     s16 no;
@@ -1198,7 +1186,7 @@ s16 fn_1_700C(s16 no)
 {
     HuVecF pos;
     HuVecF pos2;
-    s16 i;
+    s32 i;
     M665_KILLER *killer;
     M665_PLAYER *player;
     s16 temp;
@@ -1208,13 +1196,14 @@ s16 fn_1_700C(s16 no)
     killer = &lbl_1_bss_2E8.killer[no];
     temp = -1;
     val2 = 10000.0f;
-    Hu3DModelPosGet(killer->mdlId, &pos);
+    Hu3DModelPosGet(killer->mdlId, &pos2);
     for (i = 0; i < 3; i++) {
         player = &lbl_1_bss_10[lbl_1_bss_250.groupNo[i]];
         if (player->group.mode == 1) {
-            Hu3DModelPosGet(player->objMdlId, &pos2);
-            
-            if (sqrtf(PSVECSquareDistance(&pos, &pos2)) < val2) {
+            Hu3DModelPosGet(player->objMdlId, &pos);
+            val = PSVECSquareDistance(&pos2, &pos);
+            val = sqrtf(val);
+            if (val < val2) {
                 val2 = val;
                 temp = i;
             }
@@ -1228,9 +1217,9 @@ s16 fn_1_700C(s16 no)
 
 void fn_1_7214(s16 no)
 {
+    HuVecF pos;
+    HuVecF pos2;
     HuVecF pos3;
-    HuVecF pos4;
-    HuVecF pos5;
     M665_KILLER *killer;
     M665_PLAYER *player2;
     float val;
@@ -1241,24 +1230,23 @@ void fn_1_7214(s16 no)
         killer->targetNo = fn_1_700C(no);
     }
     if (killer->targetNo == -1) {
-        Hu3DModelPosGet(killer->mdlId, &pos4);
-        pos4.x = pos4.x + 8.333333f * HuSin(killer->rotY);
-        pos4.z = pos4.z + 8.333333f * HuCos(killer->rotY);
-        if (pos4.z > 200.0f) {
-            pos4.z -= 3.0f;
+        Hu3DModelPosGet(killer->mdlId, &pos2);
+        pos2.x += 8.333333f * HuSin(killer->rotY);
+        pos2.z += 8.333333f * HuCos(killer->rotY);
+        if (pos2.z > 200.0f) {
+            pos2.z -= 3.0f;
         }
-        Hu3DModelPosSetV(killer->mdlId, &pos4);
+        Hu3DModelPosSetV(killer->mdlId, &pos2);
         Hu3DModelRotSet(killer->mdlId, 0.0f, killer->rotY, 0.0f);
     } else {
         player2 = &lbl_1_bss_10[killer->targetNo];
-        Hu3DModelPosGet(player2->objMdlId, &pos5);
-        pos5.y += 100.0f;
-        Hu3DModelPosGet(killer->mdlId, &pos4);
-        pos3.x = pos5.x - pos4.x;
+        Hu3DModelPosGet(player2->objMdlId, &pos);
+        pos.y += 100.0f;
+        Hu3DModelPosGet(killer->mdlId, &pos2);
+        pos3.x = pos.x - pos2.x;
         pos3.y = 0.0f;
-        pos3.z = pos5.z - pos4.z;
+        pos3.z = pos.z - pos2.z;
         val4 = HuAtan(pos3.x, pos3.z);
-        val4 = (float)val4;
         val = val4 - killer->rotY;
         while (val < 0.0f) {
             val += 360.0f;
@@ -1273,21 +1261,21 @@ void fn_1_7214(s16 no)
         } else {
             killer->rotY -= 1.0f;
         }
-        pos4.x = pos4.x + 8.333333f * HuSin(killer->rotY);
-        pos4.z = pos4.z + 8.333333f * HuCos(killer->rotY);
-        pos4.y -= killer->speedY;
-        if (pos4.y > 250.0f && killer->speedY < 9.0f) {
+        pos2.x += 8.333333f * HuSin(killer->rotY);
+        pos2.z += 8.333333f * HuCos(killer->rotY);
+        pos2.y -= killer->speedY;
+        if (pos2.y > 250.0f && killer->speedY < 9.0f) {
             killer->speedY += 1.0f;
         }
-        if (pos4.y < 250.0f && killer->speedY > 1.0f) {
+        if (pos2.y < 250.0f && killer->speedY > 1.0f) {
             killer->speedY -= 1.0f;
         }
-        if (pos4.y < 200.0f) {
-            pos4.y = 200.0f;
+        if (pos2.y < 200.0f) {
+            pos2.y = 200.0f;
         }
-        Hu3DModelPosSetV(killer->mdlId, &pos4);
+        Hu3DModelPosSetV(killer->mdlId, &pos2);
         Hu3DModelRotSet(killer->mdlId, 0.0f, killer->rotY, 0.0f);
-        if (pos4.z > 100.0f) {
+        if (pos2.z > 100.0f) {
             killer->mode = 5;
         }
     }
@@ -1313,8 +1301,8 @@ void fn_1_78AC(s16 no)
     } else {
         killer->rotY += 1.0f;
     }
-    pos.x = pos.x + 8.333333f * HuSin(killer->rotY);
-    pos.z = pos.z + 8.333333f * HuCos(killer->rotY);
+    pos.x += 8.333333f * HuSin(killer->rotY);
+    pos.z += 8.333333f * HuCos(killer->rotY);
     Hu3DModelPosSetV(killer->mdlId, &pos);
     Hu3DModelRotSet(killer->mdlId, 0.0f, killer->rotY, 0.0f);
     if (pos.z >= 1000.0f) {
@@ -1344,33 +1332,29 @@ void fn_1_7AF4(s16 no)
 
 void fn_1_7BA0(s16 no)
 {
-    HuVecF pos4;
-    HuVecF pos5;
-    HuVecF pos6;
+    HuVecF pos;
+    HuVecF pos2;
+    HuVecF pos3;
     M665_KILLER *killer;
     M665_KILLER *killer4;
     M665_PLAYER *player;
     M665_PLAYER *player2;
     s32 i;
-    float val;
-    float val2;
 
     killer4 = &lbl_1_bss_2E8.killer[no];
-    Hu3DModelPosGet(killer4->mdlId, &pos6);
+    Hu3DModelPosGet(killer4->mdlId, &pos);
     if (killer4->fxNo != -1) {
-        HuAudFXPanning(killer4->fxNo, (int)(pos6.x / 40.0f) + 64);
+        HuAudFXPanning(killer4->fxNo, (int)(pos.x / 40.0f) + 64);
     }
-    val = 25.0 * HuSin(killer4->rotY);
-    pos4.x = fabs(val);
-    pos4.y = 0.0f;
-    val2 = 25.0 * HuCos(killer4->rotY);
-    pos4.z = fabs(val2);
-    if (pos6.x - pos4.x <= -1000.0f || pos6.x + pos4.x >= 1000.0f) {
+    pos3.x = fabs(25.0 * HuSin(killer4->rotY));
+    pos3.y = 0.0f;
+    pos3.z = fabs(25.0 * HuCos(killer4->rotY));
+    if (pos.x - pos3.x <= -1000.0f || pos.x + pos3.x >= 1000.0f) {
         fn_1_7AF4(no);
     } else {
         player2 = &lbl_1_bss_10[lbl_1_bss_250.soloNo];
-        Hu3DModelPosGet(player2->objMdlId, &pos5);
-        if (pos6.x + pos4.x > pos5.x - 350.0f && pos6.x - pos4.x < 350.0f + pos5.x && pos6.z + pos4.z > pos5.z - 600.0f && pos6.z - pos4.z < 180.0f + pos5.z && pos6.y < 300.0f) {
+        Hu3DModelPosGet(player2->objMdlId, &pos2);
+        if (pos.x + pos3.x > pos2.x - 350.0f && pos.x - pos3.x < 350.0f + pos2.x && pos.z + pos3.z > pos2.z - 600.0f && pos.z - pos3.z < 180.0f + pos2.z && pos.y < 300.0f) {
             if (MgSeqModeGet() == 5) {
                 player2->solo.damage += 10;
             }
@@ -1379,8 +1363,8 @@ void fn_1_7BA0(s16 no)
             for (i = 0; i < 3; i++) {
                 player = &lbl_1_bss_10[lbl_1_bss_250.groupNo[i]];
                 if (player->group.mode == 1) {
-                    Hu3DModelPosGet(player->objMdlId, &pos5);
-                    if (pos6.x + pos4.x > pos5.x - 90.0f && pos6.x - pos4.x < 90.0f + pos5.x && pos6.z + pos4.z > pos5.z - 120.0f && pos6.z - pos4.z < 120.0f + pos5.z) {
+                    Hu3DModelPosGet(player->objMdlId, &pos2);
+                    if (pos.x + pos3.x > pos2.x - 90.0f && pos.x - pos3.x < 90.0f + pos2.x && pos.z + pos3.z > pos2.z - 120.0f && pos.z - pos3.z < 120.0f + pos2.z) {
                         fn_1_11FD0(player);
                         fn_1_7AF4(no);
                     }
@@ -1401,8 +1385,8 @@ void fn_1_80FC(s16 no)
         killer->smokeTime--;
     } else {
         Hu3DModelPosGet(killer->mdlId, &pos);
-        pos.x = pos.x - 100.0 * HuSin(killer->rotY);
-        pos.z = pos.z - 100.0 * HuCos(killer->rotY);
+        pos.x -= 100.0 * HuSin(killer->rotY);
+        pos.z -= 100.0 * HuCos(killer->rotY);
         for (i = 0; i < 32; i++) {
             if (killer->smoke[i].dispF == 0) {
                 killer->smoke[i].dispF = 1;
@@ -1421,11 +1405,11 @@ void fn_1_80FC(s16 no)
 
 void fn_1_8378(void)
 {
-    HuVecF pos3;
+    HuVecF pos;
     M665_KILLER *killer;
     M665_PLAYER *player;
     s32 i;
-    s16 k;
+    s32 k;
     float time;
 
     player = &lbl_1_bss_10[lbl_1_bss_250.soloNo];
@@ -1433,9 +1417,9 @@ void fn_1_8378(void)
         killer = &lbl_1_bss_2E8.killer[k];
         for (i = 0; i < 32; i++) {
             if (killer->smoke[i].dispF != 0) {
-                killer->smoke[i].scale = killer->smoke[i].scale + (0.01 + frandmod(100) / 10000.0f);
+                killer->smoke[i].scale += (0.01 + frandmod(100) / 10000.0f);
                 Hu3DModelScaleSet(killer->smoke[i].mdlId, killer->smoke[i].scale, killer->smoke[i].scale, killer->smoke[i].scale);
-                killer->smoke[i].tpLvl = killer->smoke[i].tpLvl - 0.005;
+                killer->smoke[i].tpLvl -= 0.005;
                 if (killer->smoke[i].tpLvl <= 0.0f) {
                     killer->smoke[i].tpLvl = 0.0f;
                     killer->smoke[i].dispF = 0;
@@ -1456,28 +1440,28 @@ void fn_1_8378(void)
                 break;
             case 2:
                 Hu3DModelHookObjReset(player->objMdlId, "itemhook_killer");
-                Hu3DModelObjPosGet(player->objMdlId, "itemhook_killer", &pos3);
-                Hu3DModelPosSetV(killer->mdlId, &pos3);
+                Hu3DModelObjPosGet(player->objMdlId, "itemhook_killer", &pos);
+                Hu3DModelPosSetV(killer->mdlId, &pos);
                 HuAudFXPlay(2166);
                 killer->fxNo = HuAudFXPlay(2171);
                 killer->mode = 3;
                 break;
             case 3:
-                Hu3DModelPosGet(killer->mdlId, &pos3);
-                pos3.z += 8.333333f;
-                if (pos3.z >= -1850.0f) {
+                Hu3DModelPosGet(killer->mdlId, &pos);
+                pos.z += 8.333333f;
+                if (pos.z >= -1850.0f) {
                     killer->mode = 4;
                     killer->time = 0;
                     killer->speedY = 1.0f;
                 }
                 if (killer->time++ < 10) {
-                    pos3.x = pos3.x + (-player->solo.speed + 2.0f * (player->solo.speed * player->solo.dirF));
+                    pos.x = pos.x + (-player->solo.speed + 2.0f * (player->solo.speed * player->solo.dirF));
                 } else if (killer->time == 10) {
                     killer->speedX = -player->solo.speed + 2.0f * (player->solo.speed * player->solo.dirF);
                 } else {
-                    pos3.x += killer->speedX;
+                    pos.x += killer->speedX;
                 }
-                Hu3DModelPosSetV(killer->mdlId, &pos3);
+                Hu3DModelPosSetV(killer->mdlId, &pos);
                 break;
             case 4:
                 fn_1_7214(k);
@@ -1492,9 +1476,9 @@ void fn_1_8378(void)
                 if (killer->timer-- <= 0) {
                     Hu3DModelAttrSet(killer->mdlId, HU3D_ATTR_DISPOFF);
                 }
-                Hu3DModelPosGet(killer->blastMdlId, &pos3);
-                pos3.z += lbl_1_bss_250.scrollSpeed;
-                Hu3DModelPosSetV(killer->blastMdlId, &pos3);
+                Hu3DModelPosGet(killer->blastMdlId, &pos);
+                pos.z += lbl_1_bss_250.scrollSpeed;
+                Hu3DModelPosSetV(killer->blastMdlId, &pos);
                 time = Hu3DMotionMaxTimeGet(killer->blastMdlId);
                 if (Hu3DMotionTimeGet(killer->blastMdlId) >= time) {
                     Hu3DModelAttrSet(killer->blastMdlId, HU3D_ATTR_DISPOFF);
@@ -1503,6 +1487,7 @@ void fn_1_8378(void)
         }
         if (killer->mode == 3 || killer->mode == 4 || killer->mode == 5) {
             fn_1_80FC(k);
+            fn_1_7BA0(k);
         }
         if (player->solo.attack == 3 && player->solo.mode == 0 && killer->mode == 0) {
             player->solo.attack = 0;
@@ -1512,7 +1497,7 @@ void fn_1_8378(void)
 
 s16 fn_1_8D54(void)
 {
-    s16 i;
+    s32 i;
 
     for (i = 0; i < 3; i++) {
         if (lbl_1_bss_2E8.killer[i].mode == 0) {
@@ -1522,17 +1507,15 @@ s16 fn_1_8D54(void)
     return -1;
 }
 
-void fn_1_8DA4(s16 word)
+void fn_1_8DA4(u16 word)
 {
     M665_PLAYER *player;
-    s16 temp;
     s16 no;
 
     no = lbl_1_bss_250.soloNo;
     player = &lbl_1_bss_10[no];
     if (player->solo.mode == 0 && (word & 1) != 0) {
-        temp = fn_1_8D54();
-        if (temp != -1) {
+        if (fn_1_8D54() != -1) {
             fn_1_2058(2, 8.0f);
             player->solo.mode = 23;
             player->solo.attack = 3;
@@ -1545,7 +1528,7 @@ void fn_1_8E90(void)
 {
     s16 mdlId;
     s32 i;
-    s32 temp;
+    s16 temp;
 
     for (i = 0; i < 10; i++) {
         if (i == 0) {
@@ -1581,74 +1564,73 @@ void fn_1_8FC8(void)
             case 1:
                 HuAudFXPlay(2164);
                 Hu3DModelAttrReset(bomb->mdlId, HU3D_ATTR_DISPOFF);
-                Hu3DModelPosGet(player->objMdlId, &pos3);
-                pos3.z -= 350.0f;
-                pos3.y += 400.0f;
-                Hu3DModelPosSetV(bomb->mdlId, &pos3);
+                Hu3DModelPosGet(player->objMdlId, &pos);
+                pos.z -= 350.0f;
+                pos.y += 400.0f;
+                Hu3DModelPosSetV(bomb->mdlId, &pos);
                 bomb->vel.x = 10.0 * HuSin(frandmod(90) - 45) - player->solo.speed * (1 - player->solo.dirF * 2);
                 bomb->vel.y = 25.0f;
                 bomb->vel.z = 15.0f;
                 bomb->mode = 2;
                 break;
             case 2:
-                Hu3DModelPosGet(bomb->mdlId, &pos3);
+                Hu3DModelPosGet(bomb->mdlId, &pos);
                 Hu3DModelRotGet(bomb->mdlId, &pos2);
-                pos3.x += bomb->vel.x;
-                pos3.y += bomb->vel.y;
-                pos3.z += bomb->vel.z;
-                if (pos3.x < -1000.0f) {
-                    pos3.x = -1000.0f;
+                pos.x += bomb->vel.x;
+                pos.y += bomb->vel.y;
+                pos.z += bomb->vel.z;
+                if (pos.x < -1000.0f) {
+                    pos.x = -1000.0f;
                 }
-                if (pos3.x > 1000.0f) {
-                    pos3.x = 1000.0f;
+                if (pos.x > 1000.0f) {
+                    pos.x = 1000.0f;
                 }
                 pos2.x += 10.0f;
-                if (pos3.y <= 50.0 - 50.0 * HuCos(pos2.x)) {
-                    pos3.y = 50.0 - 50.0 * HuCos(pos2.x);
+                if (pos.y <= 50.0 - 50.0 * HuCos(pos2.x)) {
+                    pos.y = 50.0 - 50.0 * HuCos(pos2.x);
                     bomb->mode = 3;
                     HuAudFXPlay(2167);
                 }
                 Hu3DModelRotSetV(bomb->mdlId, &pos2);
-                Hu3DModelPosSetV(bomb->mdlId, &pos3);
+                Hu3DModelPosSetV(bomb->mdlId, &pos);
                 bomb->vel.y -= 1.5f;
                 break;
             case 3:
-                Hu3DModelPosGet(bomb->mdlId, &pos3);
+                Hu3DModelPosGet(bomb->mdlId, &pos);
                 Hu3DModelRotGet(bomb->mdlId, &pos2);
                 pos2.x += 10.0f;
-                pos3.z = pos3.z + (8.333333f + lbl_1_bss_250.scrollSpeed);
+                pos.z = pos.z + (8.333333f + lbl_1_bss_250.scrollSpeed);
                 Hu3DModelRotSetV(bomb->mdlId, &pos2);
-                Hu3DModelPosSet(bomb->mdlId, pos3.x, (float)(50.0 - 50.0 * HuCos(pos2.x)), pos3.z);
-                if (pos3.z >= 600.0f) {
+                Hu3DModelPosSet(bomb->mdlId, pos.x, (float)(50.0 - 50.0 * HuCos(pos2.x)), pos.z);
+                if (pos.z >= 600.0f) {
                     Hu3DModelAttrSet(bomb->mdlId, HU3D_ATTR_DISPOFF);
                     bomb->mode = 0;
                 }
                 for (j = 0; j < 3; j++) {
                     player2 = &lbl_1_bss_10[lbl_1_bss_250.groupNo[j]];
                     if (player2->group.mode == 1) {
-                        Hu3DModelPosGet(player2->objMdlId, &pos);
-                        pos3.y = 0.0f;
-                        pos3.z = pos3.z + 50.0 * HuSin(pos2.x);
-                        
-                        if (sqrtf(PSVECSquareDistance(&pos3, &pos)) < 120.0f) {
+                        Hu3DModelPosGet(player2->objMdlId, &pos3);
+                        pos.y = 0.0f;
+                        pos.z += 50.0 * HuSin(pos2.x);
+                        if (sqrtf(PSVECSquareDistance(&pos, &pos3)) < 120.0f) {
                             fn_1_11FD0(player2);
                         }
                     }
                 }
                 break;
             case 4:
-                Hu3DModelPosGet(bomb->mdlId, &pos3);
+                Hu3DModelPosGet(bomb->mdlId, &pos);
                 Hu3DModelRotGet(bomb->mdlId, &pos2);
-                pos3.x += bomb->vel.x;
-                pos3.y += bomb->vel.y;
-                pos3.z += bomb->vel.z;
-                bomb->vel.y = bomb->vel.y - 0.5;
+                pos.x += bomb->vel.x;
+                pos.y += bomb->vel.y;
+                pos.z += bomb->vel.z;
+                bomb->vel.y -= 0.5;
                 if (bomb->vel.y < 0.0f) {
                     bomb->vel.y = 0.0f;
                 }
-                Hu3DModelPosSetV(bomb->mdlId, &pos3);
+                Hu3DModelPosSetV(bomb->mdlId, &pos);
                 Hu3DModelRotSetV(bomb->mdlId, &pos2);
-                if (fabs(pos3.x) > 1300.0) {
+                if (fabs(pos.x) > 1300.0) {
                     Hu3DModelAttrSet(bomb->mdlId, HU3D_ATTR_DISPOFF);
                     bomb->mode = 0;
                 }

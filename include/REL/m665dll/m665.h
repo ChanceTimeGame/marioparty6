@@ -6,7 +6,6 @@
 #include "game/charman.h"
 #include "game/data.h"
 #include "game/flag.h"
-#include "game/frand.h"
 #include "game/gamework.h"
 #include "game/hu3d.h"
 #include "game/hsfex.h"
@@ -221,7 +220,7 @@ typedef struct M665Attack_s {
 } M665_ATTACK;
 
 /* m665.c */
-extern s16 lbl_1_bss_0;
+extern u16 lbl_1_bss_0;
 extern s16 lbl_1_bss_2;
 extern s16 lbl_1_bss_4;
 extern OMOBJMAN *lbl_1_bss_8;
@@ -278,7 +277,7 @@ void fn_1_20A0(s16 mode);
 void fn_1_2158(void);
 void fn_1_41C8(void);
 void fn_1_4200(void);
-s32 fn_1_4538(M665_PLAYER *player);
+u16 fn_1_4538(M665_PLAYER *player);
 void fn_1_4768(void);
 s16 fn_1_4FA4(HuVecF *pos);
 s16 fn_1_50D4(void);
@@ -288,11 +287,11 @@ void fn_1_53C0(void);
 void fn_1_5470(void);
 void fn_1_5614(void);
 void fn_1_5820(void);
-void fn_1_60CC(s16 word);
+void fn_1_60CC(u16 word);
 void fn_1_6188(void);
 void fn_1_633C(s16 no);
 void fn_1_648C(void);
-void fn_1_6DE0(s16 word);
+void fn_1_6DE0(u16 word);
 void fn_1_6E8C(void);
 s16 fn_1_700C(s16 no);
 void fn_1_7214(s16 no);
@@ -302,22 +301,22 @@ void fn_1_7BA0(s16 no);
 void fn_1_80FC(s16 no);
 void fn_1_8378(void);
 s16 fn_1_8D54(void);
-void fn_1_8DA4(s16 word);
+void fn_1_8DA4(u16 word);
 void fn_1_8E90(void);
 void fn_1_8FC8(void);
 
 /* part 2 */
-void fn_1_9740(s16 word);
+void fn_1_9740(u16 word);
 void fn_1_98AC(void);
 void fn_1_9AE8(void);
 void fn_1_9CF0(void);
-void fn_1_AC94(s16 word);
+void fn_1_AC94(u16 word);
 void fn_1_AD40(void);
 void fn_1_AE24(void);
-void fn_1_AFF0(s16 word);
+void fn_1_AFF0(u16 word);
 void fn_1_B09C(void);
 void fn_1_B1E8(void);
-void fn_1_B5C4(s16 word);
+void fn_1_B5C4(u16 word);
 void fn_1_BFD8(void);
 void fn_1_C004(void);
 void fn_1_C0E0(void);
