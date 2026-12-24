@@ -2179,7 +2179,7 @@ config.libs = [
             Object(NonMatching, "REL/m623DLL/tu_00E0.cpp"),
             Object(NonMatching, "REL/m623DLL/tu_1F88.cpp"),
             Object(NonMatching, "REL/m623DLL/tu_59D4.cpp"),
-            Object(NonMatching, "REL/m623DLL/tu_6488.cpp"),
+            Object(Matching, "REL/m623DLL/coin.cpp"),
             Object(NonMatching, "REL/m623DLL/tu_84B4.cpp"),
             Object(NonMatching, "REL/m623DLL/tu_A07C.cpp"),
             Object(Matching, "REL/m623DLL/sound3d.cpp"),
