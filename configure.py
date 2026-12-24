@@ -2311,6 +2311,10 @@ config.libs = [
         "m660dll",
         objects={
             Object(NonMatching, "REL/m660dll/m660.c"),
+            Object(NonMatching, "REL/m660dll/game.c"),
+            Object(NonMatching, "REL/m660dll/stage.c"),
+            Object(NonMatching, "REL/m660dll/end.c"),
+            Object(NonMatching, "REL/m660dll/com.c"),
         },
     ),
     Rel(

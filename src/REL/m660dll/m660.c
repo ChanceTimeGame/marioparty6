@@ -17,7 +17,7 @@ M660_PLAYER lbl_1_bss_2DC[2];
 M660_GAME lbl_1_bss_1F4;
 M660_ACTOR lbl_1_bss_1E8;
 M660_BOMB lbl_1_bss_80[9];
-s16 lbl_1_bss_38[36];
+M660_POINTLIGHT lbl_1_bss_38;
 M660_WALL lbl_1_bss_0[M660_WALL_MAX];
 
 MGSEQ_PARAM lbl_1_data_0 = {
@@ -882,7 +882,7 @@ void fn_1_4B38(M660_MODEL *model)
     }
 }
 
-void fn_1_4F64(HuVecF *pos, s16 type)
+void fn_1_4F64(HuVecF pos, s16 type)
 {
     M660_PARTWORK work;
     HuVecF vel;
@@ -895,7 +895,7 @@ void fn_1_4F64(HuVecF *pos, s16 type)
     float radius;
     float angle;
 
-    pos->y = y[type];
+    pos.y = y[type];
     Hu3DModelLayerSet(lbl_1_bss_2484.id[2], layer[type]);
     for (i = 0; i < 30; i++) {
         time = 10000;
@@ -916,7 +916,7 @@ void fn_1_4F64(HuVecF *pos, s16 type)
         work.alphaSpeed = -(4.0f + fn_1_3C54(3.0f));
         angle = fn_1_3C54(360.0f);
         radius = fn_1_3C54(50.0f);
-        p = *pos;
+        p = pos;
         scale = 10.0f + fn_1_3C54(10.0f);
         work.scaleSpeed = 4.0f;
         work.scaleMul = 1.0f;

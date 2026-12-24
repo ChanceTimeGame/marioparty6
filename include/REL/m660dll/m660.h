@@ -69,27 +69,43 @@ typedef struct M660Player_s {
     int comBtnDown; /* 0x78 */
     int comStkX; /* 0x7C */
     int comStkY; /* 0x80 */
-    u8 unk84[14]; /* 0x84 */
-    s16 unk92; /* 0x92 */
-    HuVecF unk94; /* 0x94 */
-    u8 unkA0[12]; /* 0xA0 */
-    float unkAC; /* 0xAC */
-    float unkB0; /* 0xB0 */
-    u8 unkB4[32]; /* 0xB4 */
-    HuVecF unkD4; /* 0xD4 */
-    u8 unkE0[4]; /* 0xE0 */
+    s16 comStat; /* 0x84 */
+    s16 comMode; /* 0x86 */
+    s16 comDetourMode; /* 0x88 */
+    s16 comSwapMode; /* 0x8A */
+    s16 comDetourTimer; /* 0x8C */
+    s16 unk8E; /* 0x8E */
+    s16 comWait; /* 0x90 */
+    s16 comMoveMode; /* 0x92 */
+    HuVecF comPos; /* 0x94 */
+    HuVecF comChasePos; /* 0xA0 */
+    float comSpeed; /* 0xAC */
+    float comRadius; /* 0xB0 */
+    HuVecF comStart; /* 0xB4 */
+    u8 unkC0[4]; /* 0xC0 */
+    float comAngle; /* 0xC4 */
+    float comAngleOfs; /* 0xC8 */
+    float comAngleStart; /* 0xCC */
+    float comDist; /* 0xD0 */
+    HuVecF comGoal; /* 0xD4 */
+    s16 unkE0; /* 0xE0 */
+    s16 unkE2; /* 0xE2 */
     s16 unkE4; /* 0xE4 */
     s16 hitNo[2]; /* 0xE6 */
     s16 hitNoPrev[2]; /* 0xEA */
     s16 hitSide[2]; /* 0xEE */
     s16 hitSidePrev[2]; /* 0xF2 */
     HuVecF hitNormal[2]; /* 0xF8 */
-    u8 unk110[26]; /* 0x110 */
-    s16 unk12A; /* 0x12A */
-    s16 unk12C; /* 0x12C */
-    s16 unk12E; /* 0x12E */
-    s16 unk130; /* 0x130 */
-    s16 unk132; /* 0x132 */
+    s16 comDetourWall; /* 0x110 */
+    s16 comDetourSide; /* 0x112 */
+    s16 comDetourNo; /* 0x114 */
+    u8 unk116[0x12]; /* 0x116 */
+    s16 comDetourStop; /* 0x128 */
+    s16 comNode; /* 0x12A */
+    s16 comCenterF; /* 0x12C */
+    s16 comNodeRate; /* 0x12E */
+    s16 comRandRate; /* 0x130 */
+    s16 comTimer; /* 0x132 */
 } M660_PLAYER; /* size 0x134 */
 
 /* Each player's motions (lbl_1_bss_544). */
@@ -315,6 +331,55 @@ typedef struct M660Trail_s {
     float scale2; /* 0x28 */
 } M660_TRAIL; /* size 0x2C */
 
+/* The point light of model 3 (lbl_1_bss_38). */
+typedef struct M660PointLight_s {
+    s16 unk00; /* 0x00 */
+    s16 unk02; /* 0x02 */
+    s16 id; /* 0x04 */
+    HU3D_MODELID mdlId; /* 0x06 */
+    s16 unk08; /* 0x08 */
+    HU3D_LIGHTID lightId; /* 0x0A */
+    HuVecF pos; /* 0x0C */
+    HuVecF unk18; /* 0x18 */
+    HuVecF rot; /* 0x24 */
+    HuVecF dir; /* 0x30 */
+    GXColor color; /* 0x3C */
+    float dist; /* 0x40 */
+    float unk44; /* 0x44 */
+} M660_POINTLIGHT; /* size 0x48 */
+
+/* One point of the players' grid (lbl_1_bss_2688). */
+typedef struct M660Node_s {
+    s16 flag; /* 0x00 */
+    HuVecF pos; /* 0x04 */
+} M660_NODE; /* size 0x10 */
+
+#define M660_NODE_MAX 256
+
+/* The grid (lbl_1_bss_3688). */
+typedef struct M660Grid_s {
+    s16 num; /* 0x00 */
+    s16 numX; /* 0x02 */
+    s16 numZ; /* 0x04 */
+    HuVecF min; /* 0x08 */
+    HuVecF max; /* 0x14 */
+    HuVecF size; /* 0x20 */
+    float radius; /* 0x2C */
+} M660_GRID; /* size 0x30 */
+
+/* The ways around the walls (lbl_1_bss_36B8): models 31-44, four sides each. */
+typedef struct M660Detour_s {
+    s16 side; /* 0x00 */
+    s16 num; /* 0x02 */
+    HuVecF dir[2]; /* 0x04 */
+    HuVecF pos[2]; /* 0x1C */
+} M660_DETOUR; /* size 0x34 */
+
+typedef struct M660DetourWall_s {
+    s16 unk00; /* 0x00 */
+    M660_DETOUR detour[4]; /* 0x04 */
+} M660_DETOURWALL; /* size 0xD4 */
+
 /* m660.c (0x0-) */
 void ObjectSetup(void);
 void fn_1_118(s16 mode, s16 frameNo);
@@ -354,7 +419,7 @@ void fn_1_3CCC(void);
 void fn_1_4004(HuVecF *pos);
 void fn_1_42E0(M660_MODEL *model, s16 type);
 void fn_1_4B38(M660_MODEL *model);
-void fn_1_4F64(HuVecF *pos, s16 type);
+void fn_1_4F64(HuVecF pos, s16 type);
 void fn_1_55DC(s16 mdlNo, s16 type);
 s16 fn_1_57F8(s16 no, s16 parManId, HuVecF pos, HuVecF vel, float scale, s16 time, M660_PARTWORK *work);
 void fn_1_59F8(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx);
@@ -373,11 +438,11 @@ void fn_1_6DA8(s16 no);
 void fn_1_6E70(s16 no);
 void fn_1_6F38(void);
 
-/* game.c (0x6F58-): fn_1_6F58 (s16) is called unprototyped by m660.c: not declared here */
+/* game.c (0x6F58-): fn_1_6F58 (s32) is called unprototyped by m660.c: not declared here */
 void fn_1_7008(void);
 s16 fn_1_7080(void);
 void fn_1_71F0(void);
-void fn_1_7940(s16 type);
+s16 fn_1_7940(s16 type);
 s16 fn_1_8084(void);
 void fn_1_818C(void);
 void fn_1_9050(void);
@@ -391,12 +456,40 @@ void fn_1_AA2C(void);
 void fn_1_B050(void);
 void fn_1_B9D4(void);
 
-/* Part 2 (0xC594-) */
+/* Part 2 (0xC594-): stage.c's last two */
+void fn_1_C594(void);
+s16 fn_1_C754(void);
+
+/* end.c (0xD29C-) */
+s32 fn_1_D29C(void);
+/* fn_1_D2E8 (s16) is called unprototyped by m660.c: not declared here */
+s32 fn_1_D328(void);
+s32 fn_1_D57C(void);
+s32 fn_1_D5A4(void);
+s32 fn_1_D5C8(void);
+
+/* com.c (0xE6F4-) */
+void fn_1_E6F4(void);
+void fn_1_11F50(void);
+s16 fn_1_12030(M660_PLAYER *player, s16 stopF);
+s16 fn_1_1265C(M660_PLAYER *player);
+s16 fn_1_12CA8(M660_PLAYER *player);
+s16 fn_1_131C8(M660_PLAYER *player, s16 farF, s16 centerF);
+s16 fn_1_13810(M660_PLAYER *player, s16 centerF);
+s16 fn_1_13B64(void);
+void fn_1_13C6C(M660_PLAYER *player);
+void fn_1_142F8(s16 type);
+void fn_1_15484(s16 type);
+void fn_1_15548(void);
 
 extern M660_ROUTE lbl_1_data_100[28];
 extern s32 lbl_1_data_480[36];
 
 extern OMOBJMAN *lbl_1_bss_2678;
+extern M660_DETOURWALL lbl_1_bss_36B8[M660_WALL_MAX];
+extern M660_GRID lbl_1_bss_3688;
+extern M660_NODE lbl_1_bss_2688[M660_NODE_MAX];
+extern M660_POINTLIGHT lbl_1_bss_38;
 extern M660_CAMERAWORK lbl_1_bss_2530;
 extern M660_LIGHT lbl_1_bss_24F4;
 extern M660_SHADOW lbl_1_bss_24A4;
@@ -407,7 +500,6 @@ extern M660_PLAYER lbl_1_bss_2DC[2];
 extern M660_GAME lbl_1_bss_1F4;
 extern M660_ACTOR lbl_1_bss_1E8;
 extern M660_BOMB lbl_1_bss_80[9];
-extern s16 lbl_1_bss_38[36];
 extern M660_WALL lbl_1_bss_0[M660_WALL_MAX];
 
 /* Start a motion shift (M660_MOTION.shift*). */
