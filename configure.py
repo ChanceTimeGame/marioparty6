@@ -2302,6 +2302,24 @@ config.libs = [
         },
     ),
     Rel(
+        "micquizdll",
+        objects={
+            Object(NonMatching, "REL/micquizdll/quiz.c"),
+        },
+    ),
+    Rel(
+        "micquizohdedll",
+        objects={
+            Object(NonMatching, "REL/micquizohdedll/ohde.c"),
+        },
+    ),
+    Rel(
+        "micquizmyokodll",
+        objects={
+            Object(NonMatching, "REL/micquizmyokodll/myoko.c"),
+        },
+    ),
+    Rel(
         "micquizseldll",
         objects={
             Object(NonMatching, "REL/micquizseldll/micquizsel.c"),
