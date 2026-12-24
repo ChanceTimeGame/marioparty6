@@ -169,7 +169,7 @@ void fn_1_13D70(s32 rank, s32 playerNo);
 void fn_1_142F4(s32 rank, s32 playerNo);
 void fn_1_148E4(s32 playerNo);
 void fn_1_14E48(s32 player1, s32 player2);
-void fn_1_15424(s32 player1, s32 player2, s32 player3);/* Part 3 */
+void fn_1_15424(s32 player1, s32 player2, s32 player3);void fn_1_15424(s32 player1, s32 player2, s32 player3);void fn_1_15424(s32 player1, s32 player2, s32 player3);void fn_1_15424(s32 player1, s32 player2, s32 player3);void fn_1_15424(s32 player1, s32 player2, s32 player3);/* Part 3 */
 void fn_1_15EF8(void);
 void fn_1_15AB0(s32 playerNo);
 void fn_1_18B50(void);

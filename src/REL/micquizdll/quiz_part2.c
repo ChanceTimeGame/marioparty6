@@ -182,15 +182,15 @@ void fn_1_AAFC(void)
 
 void fn_1_ABF4(void)
 {
-    s8 playerNo;
+    s32 playerNo;
     s32 dstPlayer;
     s32 i;
     s32 num;
-    s8 playerNo2;
-    u16 score;
+    s32 playerNo2;
+    s32 score;
+    s32 no;
     s16 choice;
     HUPROCESS *proc;
-    s32 event;
     float angle;
     float ofs;
     HuVecF srcPos;
@@ -200,8 +200,7 @@ void fn_1_ABF4(void)
 
     proc = NULL;
     playerNo = quizWork->winPlayer;
-    event = mqFn_9330();
-    if (event == 6 && (quizWork->unk14[0] != 1 || quizWork->unk14[1] != 1)) {
+    if (mqFn_9330() == 6 && (quizWork->unk14[0] != 1 || quizWork->unk14[1] != 1)) {
         if (quizWork->unk14[0] == 2 || quizWork->unk14[1] == 2) {
             return;
         }
@@ -227,7 +226,8 @@ void fn_1_ABF4(void)
                         if (quizWork->playerNum == 2) {
                             dstPlayer = lbl_1_bss_9C[0];
                         } else {
-                            dstPlayer = lbl_1_bss_9C[frandmod(quizWork->playerNum - 1)];
+                            no = frandmod(quizWork->playerNum - 1);
+                            dstPlayer = lbl_1_bss_9C[no];
                         }
                         mqFn_5EF0();
                         fn_1_19294(dstPlayer);
@@ -260,7 +260,8 @@ void fn_1_ABF4(void)
                 if (quizWork->playerNum == 2) {
                     dstPlayer = lbl_1_bss_9C[0];
                 } else {
-                    dstPlayer = lbl_1_bss_9C[frandmod(quizWork->playerNum - 1)];
+                    no = frandmod(quizWork->playerNum - 1);
+                    dstPlayer = lbl_1_bss_9C[no];
                 }
                 fn_1_19294(dstPlayer);
                 HuPrcSleep(120);
@@ -897,6 +898,7 @@ s32 fn_1_DA48(void)
 {
     s32 event;
     s32 rank;
+    s32 value;
     s32 eventF;
     s32 per;
     s32 round;
@@ -915,7 +917,8 @@ s32 fn_1_DA48(void)
     eventF = mqFn_11344(per);
     if (eventF != 0) {
         while (1) {
-            event = fn_1_D9AC(frandmod(100), rank);
+            value = frandmod(100);
+            event = fn_1_D9AC(value, rank);
             if (quizWork->unk50 != 0) {
                 if (event + 4 == 5 && quizWork->difficulty == 4) {
                     continue;
@@ -1595,8 +1598,7 @@ void fn_1_129D4(void)
         return;
     }
     for (j = 0; j < 4; j++) {
-        rankNum[j] = 0;
-        for (i = 0; i < 4; i++) {
+        for (i = 0, rankNum[j] = 0; i < 4; i++) {
             if (quizWork->rank[i] == 1) {
                 rankNum[j]++;
             }
