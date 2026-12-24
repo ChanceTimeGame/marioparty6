@@ -226,7 +226,7 @@ void fn_1_10104(HU3D_MODEL *modelP, HU3D_PARTICLE *particleP, Mtx mtx)
     s32 value;
 
     for (i = 0; i < particleP->maxCnt; i++, data++) {
-        if (0.0f == data->scale) {
+        if (!data->scale) {
             continue;
         }
         vel.x = data->accel.x - data->vel.x;
@@ -271,7 +271,7 @@ void fn_1_1054C(HuVecF from, HuVecF to, s16 no, s32 value)
     particle = Hu3DData[lbl_1_bss_1210[i]].hookData;
     data = particle->data;
     for (i = 0; i < particle->maxCnt; i++, data++) {
-        if (0.0f == data->scale) {
+        if (!data->scale) {
             break;
         }
     }
