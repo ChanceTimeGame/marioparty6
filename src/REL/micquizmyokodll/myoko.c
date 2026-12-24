@@ -24,6 +24,7 @@ s32 lbl_1_bss_1C; /* the music */
 
 #include "REL/micquiz/micquiz.inc"
 
+s32 lbl_1_data_384 = -1; /* unused */
 s16 lbl_1_data_388[MYOKO_HOUSE_MAX] = { 0, 0, 0, 0, 80 };
 u32 lbl_1_data_394[5][2] = {
     { 0x1E0013, 0x1E0033 },
@@ -1775,7 +1776,7 @@ s16 fn_1_7FAC(void)
     for (i = 0; i < lbl_1_data_3FC[lbl_1_bss_10A.difficulty]; i++) {
         if (lbl_1_bss_54.mode[i] == 1) {
             Hu3DModelPosGet(lbl_1_bss_54.mdlId[i], &pos);
-            pos.y -= (lbl_1_bss_54.timer * 4);
+            pos.y -= lbl_1_bss_54.timer * 4;
             if (pos.y <= 30.0f) {
                 pos.y = 30.0f;
                 lbl_1_bss_54.mode[i] = 2;
