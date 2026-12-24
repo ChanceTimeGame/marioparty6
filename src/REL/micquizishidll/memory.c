@@ -250,7 +250,7 @@ void fn_1_19FD8(OMOBJ *obj)
 {
     ISHI_MEMORY_WORK *work;
     s32 i;
-    s32 temp;
+    s32 no;
 
     mqFn_11198();
     switch (lbl_1_bss_FC) {
@@ -308,12 +308,12 @@ void fn_1_19FD8(OMOBJ *obj)
             break;
         case 7:
             do {
-                temp = frandmod(lbl_1_bss_D50);
-            } while (temp == lbl_1_bss_D60);
+                no = frandmod(lbl_1_bss_D50);
+            } while (no == lbl_1_bss_D60);
             OSReport("                              MEMORY HINT\n");
             OSReport("                              MemHintObjNum:%d\n", lbl_1_bss_D5C);
             if (lbl_1_bss_D54 == 0) {
-                work = lbl_1_bss_DFC[temp]->data;
+                work = lbl_1_bss_DFC[no]->data;
                 work->mode = 15;
                 lbl_1_bss_D54 = 1;
             }
@@ -549,10 +549,10 @@ void fn_1_1AFC8(OMOBJ *obj)
     ISHI_MEMORY_WORK *work2;
     ISHI_MEMORY_WORK *work;
     s32 i;
-    float value;
-    float value2;
-    float value3;
-    float value4;
+    float dist;
+    float weight;
+    float speed;
+    float speed2;
     HuVecF vel;
     HuVecF dir;
     HuVecF pos1;
@@ -560,8 +560,8 @@ void fn_1_1AFC8(OMOBJ *obj)
 
     work = obj->data;
     PSVECSubtract(&work->pos, &work->prevPos, &vel);
-    value3 = PSVECMag(&vel);
-    if (0.0f != value3) {
+    speed = PSVECMag(&vel);
+    if (0.0f != speed) {
         for (i = 0; i < lbl_1_bss_D50; i++) {
             if (i != work->no) {
                 work2 = lbl_1_bss_DFC[i]->data;
@@ -575,21 +575,21 @@ void fn_1_1AFC8(OMOBJ *obj)
                     pos2.z = work2->pos.z;
                     pos2.y = 0.0f;
                     PSVECSubtract(&pos1, &pos2, &vel);
-                    value = PSVECMag(&vel);
-                    if (!(value >= 99.5f)) {
+                    dist = PSVECMag(&vel);
+                    if (!(dist >= 99.5f)) {
                         PSVECSubtract(&work2->pos, &work2->prevPos, &vel);
-                        value4 = PSVECMag(&vel);
+                        speed2 = PSVECMag(&vel);
                         PSVECSubtract(&pos1, &pos2, &dir);
                         PSVECNormalize(&dir, &dir);
-                        value = 100.0f - value;
-                        value2 = (0.6f * value4 + 0.4f * value3) / (value3 + value4);
-                        work->pos.x += value2 * (value * dir.x);
-                        work->pos.y += value2 * (value * dir.y);
-                        work->pos.z += value2 * (value * dir.z);
-                        value2 = (0.6f * value3 + 0.4f * value3) / (value3 + value4);
-                        work2->pos.x = work2->pos.x + value2 * (value * -dir.x);
-                        work2->pos.y = work2->pos.y + value2 * (value * -dir.y);
-                        work2->pos.z = work2->pos.z + value2 * (value * -dir.z);
+                        dist = 100.0f - dist;
+                        weight = (0.6f * speed2 + 0.4f * speed) / (speed + speed2);
+                        work->pos.x += weight * (dist * dir.x);
+                        work->pos.y += weight * (dist * dir.y);
+                        work->pos.z += weight * (dist * dir.z);
+                        weight = (0.6f * speed + 0.4f * speed) / (speed + speed2);
+                        work2->pos.x = work2->pos.x + weight * (dist * -dir.x);
+                        work2->pos.y = work2->pos.y + weight * (dist * -dir.y);
+                        work2->pos.z = work2->pos.z + weight * (dist * -dir.z);
                     }
                 }
             }
@@ -601,8 +601,8 @@ void fn_1_1B2A4(OMOBJ *obj)
 {
     ISHI_MEMORY_WORK *work;
     s32 i;
-    float value;
-    float value2;
+    float dx;
+    float dz;
     float dist;
     HuVecF pos;
 
@@ -612,14 +612,14 @@ void fn_1_1B2A4(OMOBJ *obj)
             pos.x = lbl_1_data_A70[lbl_1_bss_100][i].x;
             pos.y = lbl_1_data_A70[lbl_1_bss_100][i].y;
             pos.z = lbl_1_data_A70[lbl_1_bss_100][i].z;
-            value = work->pos.x - lbl_1_data_A70[lbl_1_bss_100][i].x;
-            value2 = work->pos.z - lbl_1_data_A70[lbl_1_bss_100][i].z;
-            dist = sqrtf(value * value + value2 * value2);
+            dx = work->pos.x - lbl_1_data_A70[lbl_1_bss_100][i].x;
+            dz = work->pos.z - lbl_1_data_A70[lbl_1_bss_100][i].z;
+            dist = sqrtf(dx * dx + dz * dz);
             if (fn_1_2A18(&pos, 125.0f, &work->pos, 50.0f)) {
-                value /= dist;
-                value2 /= dist;
-                work->pos.x = 175.0f * value + lbl_1_data_A70[lbl_1_bss_100][i].x;
-                work->pos.z = 175.0f * value2 + lbl_1_data_A70[lbl_1_bss_100][i].z;
+                dx /= dist;
+                dz /= dist;
+                work->pos.x = 175.0f * dx + lbl_1_data_A70[lbl_1_bss_100][i].x;
+                work->pos.z = 175.0f * dz + lbl_1_data_A70[lbl_1_bss_100][i].z;
             }
         }
     }
@@ -684,13 +684,13 @@ void fn_1_1BABC(void)
     ISHI_MEMORY_WORK *work2;
     s32 i;
     ISHI_MEMORY_WORK *work;
-    OMOBJ *temp;
+    OMOBJ *obj2;
 
     for (i = 0; i < lbl_1_bss_D50; i++) {
         work = lbl_1_bss_DFC[i]->data;
         work->mode = 1;
-        temp = lbl_1_bss_DFC[i];
-        work2 = temp->data;
+        obj2 = lbl_1_bss_DFC[i];
+        work2 = obj2->data;
         if (work2->motNo != 3) {
             work2->motNo = 3;
             Hu3DMotionShiftSet(work2->mdlId, work2->motId[3], 0.0f, 8.0f, HU3D_MOTATTR_NONE);
@@ -716,16 +716,16 @@ void fn_1_1BBF8(void)
 {
     s32 i;
     ISHI_MEMORY_WORK *work;
-    s32 temp;
+    s32 no;
 
     for (i = 0; i < 8; i++) {
         lbl_1_bss_D68[i] = -1;
     }
     for (i = 0; i < lbl_1_bss_D50; i++) {
         do {
-            temp = frandmod(lbl_1_bss_D50);
-        } while (fn_1_1BD00(temp) == 0);
-        lbl_1_bss_D68[i] = temp;
+            no = frandmod(lbl_1_bss_D50);
+        } while (fn_1_1BD00(no) == 0);
+        lbl_1_bss_D68[i] = no;
     }
     for (i = 0; i < lbl_1_bss_D50; i++) {
         work = lbl_1_bss_DFC[i]->data;
@@ -748,7 +748,7 @@ s32 fn_1_1BD00(s32 no)
 void fn_1_1BD78(void)
 {
     s32 i;
-    s32 temp;
+    s32 charNo;
 
     for (i = 0; i < 8; i++) {
         lbl_1_bss_D88[i] = -1;
@@ -756,10 +756,10 @@ void fn_1_1BD78(void)
     OSReport("PlList\n");
     for (i = 0; i < lbl_1_bss_D50; i++) {
         do {
-            temp = frandmod(11);
-        } while (temp == 8 || fn_1_1BE5C(temp) == 0);
-        lbl_1_bss_D88[i] = temp;
-        OSReport("%d,", temp);
+            charNo = frandmod(11);
+        } while (charNo == 8 || fn_1_1BE5C(charNo) == 0);
+        lbl_1_bss_D88[i] = charNo;
+        OSReport("%d,", charNo);
     }
     OSReport("\n");
 }
@@ -779,7 +779,7 @@ s32 fn_1_1BE5C(s32 charNo)
 void fn_1_1BEC8(void)
 {
     s32 i;
-    s32 temp;
+    s32 no;
 
     for (i = 0; i < 8; i++) {
         lbl_1_bss_DA8[i] = -1;
@@ -787,10 +787,10 @@ void fn_1_1BEC8(void)
     OSReport("ObjList\n");
     for (i = 0; i < lbl_1_bss_D50; i++) {
         do {
-            temp = frandmod(8);
-        } while (fn_1_1BFA4(temp) == 0);
-        lbl_1_bss_DA8[i] = temp;
-        OSReport("%d,", temp);
+            no = frandmod(8);
+        } while (fn_1_1BFA4(no) == 0);
+        lbl_1_bss_DA8[i] = no;
+        OSReport("%d,", no);
     }
     OSReport("\n");
 }
@@ -810,30 +810,30 @@ s32 fn_1_1BFA4(s32 no)
 void fn_1_1C010(void)
 {
     s32 i;
-    s32 temp;
+    s32 question;
     ISHI_MEMORY_WORK *work;
-    s32 temp2;
-    s32 temp3;
+    s32 start;
+    s32 answer;
 
-    temp = frandmod(lbl_1_bss_D50);
-    lbl_1_bss_D64 = temp;
+    question = frandmod(lbl_1_bss_D50);
+    lbl_1_bss_D64 = question;
     for (i = 0; i < lbl_1_bss_D50; i++) {
         work = lbl_1_bss_DFC[i]->data;
-        if (temp == work->targetNo) {
-            temp3 = lbl_1_bss_D88[i];
+        if (question == work->targetNo) {
+            answer = lbl_1_bss_D88[i];
             lbl_1_bss_D60 = i;
             OSReport("=================MemAnserIdx:%d\n", lbl_1_bss_D60);
             OSReport("=================ndp->kind:%d\n", work->charNo);
-            OSReport("=================ques:%d\n", temp);
-            OSReport("=================ans:%d\n", temp3);
+            OSReport("=================ques:%d\n", question);
+            OSReport("=================ans:%d\n", answer);
             break;
         }
     }
-    mqFn_122C(temp3);
+    mqFn_122C(answer);
     do {
-        temp2 = frandmod(lbl_1_bss_D50);
-    } while (temp2 == temp);
-    lbl_1_bss_D5C = temp2;
+        start = frandmod(lbl_1_bss_D50);
+    } while (start == question);
+    lbl_1_bss_D5C = start;
 }
 
 void fn_1_1C14C(void)
