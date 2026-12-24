@@ -2118,7 +2118,7 @@ config.libs = [
     Rel(
         "m628DLL",
         objects={
-            Object(NonMatching, "REL/m628DLL/tu_0000.cpp"),
+            Object(NonMatching, "REL/m628DLL/act_player.cpp"),
             Object(Matching, "REL/m628DLL/hit.cpp"),
             Object(NonMatching, "REL/m628DLL/tu_4D4C.cpp"),
             Object(Matching, "REL/m628DLL/world.cpp"),

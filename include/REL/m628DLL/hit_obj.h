@@ -14,7 +14,9 @@ class CHitObj {
 public:
     enum { SHAPE_CYLINDER = 0, SHAPE_SPHERE = 1 };
     CHitObj(int shape) : m_shape(shape), m_hit(HIT_NONE), m_type(HIT_NONE), m_enable(false) {}
-    void setPos(const Vec &pos) { Vec *dst = &m_pos; CopyVec(*dst, pos); }
+    Vec &setPos(const Vec &pos) { return CopyVec(getPos(), pos); }
+    void setEnable(bool enable) { m_enable = enable; }
+    Vec &getPos() { return m_pos; }
     int getShape() const { return m_shape; }
     int getHit() const { return m_hit; }
     Mtx *getMtx() const { return m_mtx; }
