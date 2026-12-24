@@ -7,8 +7,7 @@
 
 /* a point on the floor: y is the space's z. Size 8 */
 struct CVector2 {
-    CVector2() {}
-    CVector2(float px, float py)
+    void set(float px, float py)
     {
         x = px;
         y = py;
@@ -24,7 +23,8 @@ struct CVector2 {
  *
  * Size 0x20 */
 struct CQuad {
-    CQuad() {}
+
+
     const CVector2 &operator[](int i) const
     {
         assert((i >= 0) && (i < 4));

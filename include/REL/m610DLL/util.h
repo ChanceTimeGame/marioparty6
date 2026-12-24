@@ -3,6 +3,7 @@
 #define M610DLL_UTIL_H
 
 #include "REL/m610DLL/game.h"
+#include "REL/m610DLL/model.h"
 
 template <class T>
 T SecToFrame(T sec);
@@ -82,5 +83,20 @@ inline Vec &SetVec(Vec *v, double x, double y, double z)
     v->z = z;
     return *v;
 }
+
+inline HU3D_MODELID GetModelId(const CModelHandle *model)
+{
+    return model->id();
+}
+
+/* a vector made in place */
+struct CVec3 : public Vec {
+    CVec3(float px, float py, float pz)
+    {
+        x = px;
+        y = py;
+        z = pz;
+    }
+};
 
 #endif

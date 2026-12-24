@@ -29,10 +29,10 @@ struct CVector3 : public Vec {
         return *this;
     }
 
-    /* the length of a vector is a common divisor: a is read once */
-    CVector3 &operator/=(const real &a)
+    /* s is not 0; the length of the vector
+     * is what it is mostly divided by */
+    CVector3 &operator/=(real s)
     {
-        real s = a;
         assert(s != real(0));
         PSVECScale(this, this, 1.0f / s);
         return *this;
