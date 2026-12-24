@@ -102,6 +102,7 @@ HUSPR_GROUPID lbl_1_bss_84; /* the mark fn_1_8728 blinks */
 HU3D_MODELID lbl_1_bss_82;
 HU3D_MOTIONID lbl_1_bss_74[7];
 HUPROCESS *lbl_1_bss_4C[10];
+HUPROCESS *lbl_1_bss_24[10]; /* unused */
 OMOBJMAN *lbl_1_bss_20;
 OMOBJ *lbl_1_bss_1C;
 float lbl_1_bss_18; /* scroll of the pause screen's background */
@@ -173,16 +174,16 @@ void _epilog(void)
 
 void ObjectSetup(void)
 {
-    OMOVLHIS* temp;
+    OMOVLHIS *his;
 
     OSReport("******* MQSel ObjectSetup *********\n");
-    temp = omOvlHisGet(0);
+    his = omOvlHisGet(0);
     lbl_1_bss_20 = omInitObjMan(200, 0x2000);
     omGameSysInit(lbl_1_bss_20);
     Hu3DCameraCreate(1);
     lbl_1_bss_1E4 = (MICQUIZ_WORK *)MgModeWork;
     if (omovlevtno == 0) {
-        omOvlHisChg(0, 106, 1, temp->stat);
+        omOvlHisChg(0, 106, 1, his->stat);
         lbl_1_bss_1E4->selType = 0;
         lbl_1_bss_1E4->selDifficulty = 0;
         lbl_1_bss_1E4->selPicture = 0;
@@ -200,8 +201,8 @@ void ObjectSetup(void)
 void fn_1_244(OMOBJ *obj)
 {
     s32 i;
-    s32 temp;
-    s32 temp2;
+    s32 result;
+    s32 hideF;
 
     if (omSysExitReq != 0) {
         WipeCreate(WIPE_MODE_OUT, WIPE_TYPE_NORMAL, 60);
@@ -214,10 +215,10 @@ void fn_1_244(OMOBJ *obj)
             }
             break;
         case 1:
-            temp = fn_1_6B8();
-            if (temp == -1) {
+            result = fn_1_6B8();
+            if (result == -1) {
                 obj->work[0] = 4;
-            } else if (temp == 1) {
+            } else if (result == 1) {
                 obj->work[0] = 2;
             }
             break;
@@ -260,11 +261,11 @@ void fn_1_244(OMOBJ *obj)
                 }
                 if (lbl_1_bss_1E4->selType == 2) {
                     if (lbl_1_bss_1E4->randF != 0) {
-                        temp2 = frandmod(2);
+                        hideF = frandmod(2);
                     } else {
-                        temp2 = lbl_1_bss_1E4->selMemory;
+                        hideF = lbl_1_bss_1E4->selMemory;
                     }
-                    if (temp2 == 0) {
+                    if (hideF == 0) {
                         omOvlCallEx(104, 1, 0, 0);
                     } else {
                         omOvlCallEx(103, 1, 0, 0);
@@ -293,6 +294,7 @@ void fn_1_680(OMOBJ *obj)
     }
 }
 
+/* Input of the select menu: 1 when a quiz is chosen, -1 to leave */
 s32 fn_1_6B8(void)
 {
     if ((HuPadDStkRep[0] & 8) != 0) {
@@ -333,63 +335,64 @@ s32 fn_1_6B8(void)
     return 0;
 }
 
+/* L and R change the variation of the chosen quiz */
 void fn_1_8E8(void)
 {
-    s32 temp;
+    s32 maxNo;
 
-    temp = lbl_1_data_398[lbl_1_bss_1E4->selType];
-    if (temp != -1) {
+    maxNo = lbl_1_data_398[lbl_1_bss_1E4->selType];
+    if (maxNo != -1) {
         if ((HuPadBtnDown[0] & PAD_TRIGGER_L) != 0) {
             if (lbl_1_bss_1E4->selType == 0) {
                 lbl_1_bss_1E4->selPicture--;
                 if (lbl_1_bss_1E4->selPicture < 0) {
-                    lbl_1_bss_1E4->selPicture = temp;
+                    lbl_1_bss_1E4->selPicture = maxNo;
                 }
             } else if (lbl_1_bss_1E4->selType == 1) {
                 lbl_1_bss_1E4->selCount--;
                 if (lbl_1_bss_1E4->selCount < 0) {
-                    lbl_1_bss_1E4->selCount = temp;
+                    lbl_1_bss_1E4->selCount = maxNo;
                 }
             } else if (lbl_1_bss_1E4->selType == 2) {
                 lbl_1_bss_1E4->selMemory--;
                 if (lbl_1_bss_1E4->selMemory < 0) {
-                    lbl_1_bss_1E4->selMemory = temp;
+                    lbl_1_bss_1E4->selMemory = maxNo;
                 }
             } else if (lbl_1_bss_1E4->selType == 3) {
                 lbl_1_bss_1E4->selCompare--;
                 if (lbl_1_bss_1E4->selCompare < 0) {
-                    lbl_1_bss_1E4->selCompare = temp;
+                    lbl_1_bss_1E4->selCompare = maxNo;
                 }
             } else if (lbl_1_bss_1E4->selType == 4) {
                 lbl_1_bss_1E4->selVariety--;
                 if (lbl_1_bss_1E4->selVariety < 0) {
-                    lbl_1_bss_1E4->selVariety = temp;
+                    lbl_1_bss_1E4->selVariety = maxNo;
                 }
             }
         } else if ((HuPadBtnDown[0] & PAD_TRIGGER_R) != 0) {
             if (lbl_1_bss_1E4->selType == 0) {
                 lbl_1_bss_1E4->selPicture++;
-                if (lbl_1_bss_1E4->selPicture > temp) {
+                if (lbl_1_bss_1E4->selPicture > maxNo) {
                     lbl_1_bss_1E4->selPicture = 0;
                 }
             } else if (lbl_1_bss_1E4->selType == 1) {
                 lbl_1_bss_1E4->selCount++;
-                if (lbl_1_bss_1E4->selCount > temp) {
+                if (lbl_1_bss_1E4->selCount > maxNo) {
                     lbl_1_bss_1E4->selCount = 0;
                 }
             } else if (lbl_1_bss_1E4->selType == 2) {
                 lbl_1_bss_1E4->selMemory++;
-                if (lbl_1_bss_1E4->selMemory > temp) {
+                if (lbl_1_bss_1E4->selMemory > maxNo) {
                     lbl_1_bss_1E4->selMemory = 0;
                 }
             } else if (lbl_1_bss_1E4->selType == 3) {
                 lbl_1_bss_1E4->selCompare++;
-                if (lbl_1_bss_1E4->selCompare > temp) {
+                if (lbl_1_bss_1E4->selCompare > maxNo) {
                     lbl_1_bss_1E4->selCompare = 0;
                 }
             } else if (lbl_1_bss_1E4->selType == 4) {
                 lbl_1_bss_1E4->selVariety++;
-                if (lbl_1_bss_1E4->selVariety > temp) {
+                if (lbl_1_bss_1E4->selVariety > maxNo) {
                     lbl_1_bss_1E4->selVariety = 0;
                 }
             }
@@ -397,6 +400,7 @@ void fn_1_8E8(void)
     }
 }
 
+/* Draws the select menu */
 void fn_1_D00(void)
 {
     fontcolor = 13;
@@ -481,15 +485,16 @@ s32 fn_1_1294(void)
     return lbl_1_bss_214;
 }
 
+/* Lets only the players who take part answer in the windows */
 void fn_1_12A4(void)
 {
-    s32 mask;
+    u8 mask;
     s32 i;
 
     mask = 0;
     for (i = 0; i < 4; i++) {
         if (fn_1_9148(i) == 0) {
-            mask = (u8)(mask | 1 << i);
+            mask |= 1 << i;
         }
     }
     HuWinDisablePlayerReset(lbl_1_bss_92[0], 255);
@@ -540,64 +545,73 @@ void fn_1_13F8(void)
     lbl_1_bss_86 = -1;
 }
 
+/* The window of a speaker */
 HUWINID fn_1_1858(s32 no)
 {
-    s32 temp;
+    HUWINID winId;
 
     switch (no) {
         case 0:
-            temp = lbl_1_bss_92[0];
+            winId = lbl_1_bss_92[0];
             break;
         case 1:
-            temp = lbl_1_bss_90;
+            winId = lbl_1_bss_90;
             break;
         case 2:
-            temp = lbl_1_bss_8E;
+            winId = lbl_1_bss_8E;
             break;
         case 3:
-            temp = lbl_1_bss_8C;
+            winId = lbl_1_bss_8C;
             break;
     }
-    return temp;
+    return winId;
 }
 
+/* Slides the panel in */
 void fn_1_18D4(void)
 {
     float angle;
-    float value;
-    float value2;
+    float dist;
+    float ofs;
 
-    value = 362.0f;
+    dist = 362.0f;
     HuSprAttrReset(lbl_1_bss_178, 0, HUSPR_ATTR_DISPOFF);
     angle = 0.0f;
     if (lbl_1_bss_1E8 == 0) {
-        do {
+        while (1) {
             HuPrcVSleep();
-            value2 = value * HuSin(angle);
-            HuSprPosSet(lbl_1_bss_178, 0, lbl_1_bss_1F0, lbl_1_bss_1EC + value2);
+            ofs = dist * HuSin(angle);
+            HuSprPosSet(lbl_1_bss_178, 0, lbl_1_bss_1F0, lbl_1_bss_1EC + ofs);
             angle += 3.0f;
-        } while (angle < 90.0f);
+            if (angle >= 90.0f) {
+                break;
+            }
+        }
         lbl_1_bss_1EC = 210.0f;
         HuSprPosSet(lbl_1_bss_178, 0, lbl_1_bss_1F0, lbl_1_bss_1EC);
         lbl_1_bss_1E8 = 1;
     }
 }
 
+/* Slides the panel out */
 void fn_1_1A40(void)
 {
     float angle;
-    float value;
-    float value2;
+    float dist;
+    float ofs;
 
-    value = -362.0f;
+    dist = -362.0f;
     angle = 0.0f;
     if (lbl_1_bss_1E8 != 0) {
-        do {
+        while (1) {
             HuPrcVSleep();
-            value2 = value * HuSin(angle);
-            HuSprPosSet(lbl_1_bss_178, 0, lbl_1_bss_1F0, lbl_1_bss_1EC + value2);
+            ofs = dist * HuSin(angle);
+            HuSprPosSet(lbl_1_bss_178, 0, lbl_1_bss_1F0, lbl_1_bss_1EC + ofs);
             angle += 3.0f;
-        } while (angle < 90.0f);
+            if (angle >= 90.0f) {
+                break;
+            }
+        }
         lbl_1_bss_1EC = -152.0f;
         HuSprPosSet(lbl_1_bss_178, 0, lbl_1_bss_1F0, lbl_1_bss_1EC);
         HuSprAttrSet(lbl_1_bss_178, 0, HUSPR_ATTR_DISPOFF);
@@ -651,10 +665,7 @@ void fn_1_1E30(s16 choice)
 
 void fn_1_1E64(s32 no, u32 mess, s16 insertNo)
 {
-    HUWINID winId;
-
-    winId = fn_1_1858(no);
-    HuWinInsertMesSet(winId, mess, insertNo);
+    HuWinInsertMesSet(fn_1_1858(no), mess, insertNo);
 }
 
 void fn_1_1F18(void)
@@ -678,56 +689,56 @@ void fn_1_1F70(s32 dispF)
 
 void fn_1_1FC0(s32 no)
 {
-    s32 temp;
+    s32 mess;
 
     if (lbl_1_data_1F4 != no) {
         switch (no) {
             case 0:
-                temp = 0x10017;
+                mess = 0x10017;
                 break;
             case 1:
-                temp = 0x10018;
+                mess = 0x10018;
                 break;
             case 2:
-                temp = 0x10019;
+                mess = 0x10019;
                 break;
             case 3:
-                temp = 0x1001A;
+                mess = 0x1001A;
                 break;
             case 4:
-                temp = 0x1001B;
+                mess = 0x1001B;
                 break;
             case 7:
-                temp = 0x1001E;
+                mess = 0x1001E;
                 break;
             case 8:
-                temp = 0x1001F;
+                mess = 0x1001F;
                 break;
             case 9:
-                temp = 0x1001E;
+                mess = 0x1001E;
                 break;
             case 10:
-                temp = 0x1001F;
+                mess = 0x1001F;
                 break;
         }
-        HuWinMesSet(lbl_1_bss_8A, temp);
+        HuWinMesSet(lbl_1_bss_8A, mess);
         lbl_1_data_1F4 = no;
     }
 }
 
 void fn_1_20AC(s32 no)
 {
-    s32 temp;
+    s32 mess;
 
     switch (no) {
         case 5:
-            temp = 0x1001C;
+            mess = 0x1001C;
             break;
         case 6:
-            temp = 0x1001D;
+            mess = 0x1001D;
             break;
     }
-    HuWinMesSet(lbl_1_bss_88, temp);
+    HuWinMesSet(lbl_1_bss_88, mess);
 }
 
 /* Draws the scrolling background of the pause screen over the whole display */
@@ -736,7 +747,7 @@ void fn_1_2118(s16 layerNo)
     Mtx44 proj;
     Mtx mtx;
 
-    if (lbl_1_bss_14 != NULL) {
+    if (lbl_1_bss_14) {
         GXInvalidateTexAll();
         C_MTXOrtho(proj, 0.0f, HU_DISP_HEIGHT, 0.0f, HU_DISP_WIDTH, 0.0f, 10.0f);
         GXSetProjection(proj, GX_ORTHOGRAPHIC);
@@ -780,7 +791,7 @@ void fn_1_2118(s16 layerNo)
         GXPosition2f32(0.0f, HU_DISP_HEIGHT);
         GXTexCoord2f32(0.0f, 30.0f);
         GXEnd();
-        lbl_1_bss_18 = lbl_1_bss_18 + 0.02f;
+        lbl_1_bss_18 += 0.02f;
         if (lbl_1_bss_18 >= 0.999f) {
             lbl_1_bss_18 = 0.0f;
         }
@@ -790,7 +801,7 @@ void fn_1_2118(s16 layerNo)
 void fn_1_261C(HUPROCESS *process)
 {
     s32 i;
-    s32 temp;
+    s32 cameraBit;
     float fov;
     float near;
     float far;
@@ -801,10 +812,10 @@ void fn_1_261C(HUPROCESS *process)
     for (i = 0; i < 16; i++) {
         Hu3DCameraPerspectiveGet(1 << i, &fov, &near, &far);
         if (-1.0f != fov) {
-            temp = 1 << i;
+            cameraBit = 1 << i;
         }
     }
-    lbl_1_bss_148 = temp;
+    lbl_1_bss_148 = cameraBit;
     lbl_1_bss_254 = process;
 }
 
@@ -928,6 +939,7 @@ void fn_1_2700(void)
     }
 }
 
+/* Stops the game and shows the pause screen */
 void fn_1_2BF4(void)
 {
     lbl_1_bss_A8 = omSysPauseEnableFlag;
@@ -952,6 +964,7 @@ void fn_1_2BF4(void)
     HuAudFXPlay(5);
 }
 
+/* Hides the pause screen and lets the game go on */
 void fn_1_2CDC(void)
 {
     omUPauseFlag = 0;
@@ -973,11 +986,11 @@ void fn_1_2CDC(void)
     }
 }
 
+/* Creates the sprites and windows of a quiz */
 void fn_1_2DA0(void)
 {
     s32 i;
-    s32 temp;
-    s32 j;
+    s32 type;
     s32 charNo;
 
     lbl_1_bss_1E4 = (MICQUIZ_WORK *)MgModeWork;
@@ -1035,14 +1048,14 @@ void fn_1_2DA0(void)
     HuSprBankSet(lbl_1_bss_16C[0], 1, 0);
     HuSprGrpAttrSet(lbl_1_bss_16C[0], HUSPR_ATTR_DISPOFF);
     HuSprGrpPosSet(lbl_1_bss_16C[0], 271.0f, 68.0f);
-    temp = fn_1_9330();
-    if (temp != 8) {
+    type = fn_1_9330();
+    if (type != 8) {
         lbl_1_bss_1E0 = HuSprAnimDataRead(0xA20015);
         lbl_1_bss_18A = HuSprGrpCreate(1);
         HuSprGrpMemberSet(lbl_1_bss_18A, 0, HuSprCreate(lbl_1_bss_1E0, 50, 0));
         HuSprPosSet(lbl_1_bss_18A, 0, 401.0f, 62.0f);
-        HuSprBankSet(lbl_1_bss_18A, 0, temp + 1);
-        if (temp == 3) {
+        HuSprBankSet(lbl_1_bss_18A, 0, type + 1);
+        if (type == 3) {
             lbl_1_bss_1D8[0] = HuSprAnimDataRead(0xA20036);
             lbl_1_bss_1D8[1] = HuSprAnimDataRead(0xA20037);
             lbl_1_bss_1B8 = HuSprAnimDataRead(0xA20038);
@@ -1050,14 +1063,14 @@ void fn_1_2DA0(void)
             HuSprGrpMemberSet(lbl_1_bss_1B4, 0, HuSprCreate(lbl_1_bss_1B8, 49, 0));
             HuSprPosSet(lbl_1_bss_1B4, 0, 401.0f, 62.0f);
             HuSprAttrSet(lbl_1_bss_1B4, 0, HUSPR_ATTR_DISPOFF);
-        } else if (temp == 2) {
+        } else if (type == 2) {
             lbl_1_bss_1D4 = HuSprAnimDataRead(0xA20039);
             lbl_1_data_20A = HuSprGrpCreate(1);
             HuSprGrpMemberSet(lbl_1_data_20A, 0, HuSprCreate(lbl_1_bss_1D4, 51, 0));
             HuSprPosSet(lbl_1_data_20A, 0, 401.0f, 62.0f);
             lbl_1_bss_4C[0] = HuPrcChildCreate(fn_1_5600, 100, 0x1800, 0, HuPrcCurrentGet());
             lbl_1_bss_4C[0]->property = (void *)lbl_1_data_20A;
-        } else if (temp == 4) {
+        } else if (type == 4) {
             lbl_1_bss_1D0 = HuSprAnimDataRead(0xA2003A);
             lbl_1_data_20C = HuSprGrpCreate(1);
             HuSprGrpMemberSet(lbl_1_data_20C, 0, HuSprCreate(lbl_1_bss_1D0, 51, 0));
@@ -1090,16 +1103,16 @@ void fn_1_2DA0(void)
             HuSprPosSet(lbl_1_data_21A, 0, 328.0f, 84.0f);
             lbl_1_bss_4C[1] = HuPrcChildCreate(fn_1_507C, 100, 0x1800, 0, HuPrcCurrentGet());
             lbl_1_bss_4C[1]->property = (void *)lbl_1_data_21A;
-        } else if (temp == 5 || temp == 7) {
+        } else if (type == 5 || type == 7) {
             lbl_1_bss_1D0 = HuSprAnimDataRead(0xA2003A);
             lbl_1_data_20C = HuSprGrpCreate(1);
             HuSprGrpMemberSet(lbl_1_data_20C, 0, HuSprCreate(lbl_1_bss_1D0, 51, 0));
             HuSprPosSet(lbl_1_data_20C, 0, 401.0f, 62.0f);
             lbl_1_bss_4C[0] = HuPrcChildCreate(fn_1_5600, 100, 0x1800, 0, HuPrcCurrentGet());
             lbl_1_bss_4C[0]->property = (void *)lbl_1_data_20C;
-        } else if (temp == 0 || temp == 1) {
+        } else if (type == 0 || type == 1) {
             lbl_1_bss_1BC = HuSprAnimDataRead(0xA20035);
-        } else if (temp == 6) {
+        } else if (type == 6) {
             lbl_1_bss_1BC = HuSprAnimDataRead(0xA2003F);
         }
     }
@@ -1150,7 +1163,6 @@ void fn_1_2DA0(void)
 void fn_1_48A4(void)
 {
     s32 i;
-    s32 j;
     s32 charNo;
 
     lbl_1_bss_1E4 = (MICQUIZ_WORK *)MgModeWork;
@@ -1185,7 +1197,7 @@ void fn_1_48A4(void)
 
 void fn_1_507C(void)
 {
-    s32 temp;
+    HUSPR_GROUPID grpId;
     HUPROCESS *proc;
     float angle;
     float scale;
@@ -1193,51 +1205,54 @@ void fn_1_507C(void)
     float sp8;
 
     proc = HuPrcCurrentGet();
-    temp = (s16)proc->property;
+    grpId = (HUSPR_GROUPID)(u32)proc->property;
     angle = (float)frandmod(360);
     sp8 = (float)frandmod(360);
-    HuSprTPLvlSet(temp, 0, 0.5 + 0.5 * HuSin(angle));
-    HuSprScaleSet(temp, 0, 1.0 + 0.5 * HuSin(angle), 1.0f);
+    HuSprTPLvlSet(grpId, 0, 0.5 + 0.5 * HuSin(angle));
+    HuSprScaleSet(grpId, 0, 1.0 + 0.5 * HuSin(angle), 1.0f);
     while (1) {
         HuPrcVSleep();
         scale = 1.0 + 0.5 * HuSin(angle);
         tpLvl = 0.5 + 0.5 * HuSin(angle);
-        HuSprTPLvlSet(temp, 0, tpLvl);
-        HuSprScaleSet(temp, 0, scale, 1.0f);
+        HuSprTPLvlSet(grpId, 0, tpLvl);
+        HuSprScaleSet(grpId, 0, scale, 1.0f);
         angle += 0.75f;
     }
 }
 
 void fn_1_5294(void)
 {
-    s32 temp;
+    HUSPR_GROUPID grpId;
     HUPROCESS *proc;
-    s32 delay;
-    s32 delay2;
+    s32 wait;
+    s32 interval;
     float angle;
     float scale;
 
     proc = HuPrcCurrentGet();
-    temp = (s16)proc->property;
-    HuSprAttrSet(temp, 0, HUSPR_ATTR_DISPOFF);
-    HuSprScaleSet(temp, 0, 0.0f, 0.0f);
-    delay = frandmod(60) + 60;
-    delay2 = frandmod(120) + 60;
-    HuPrcSleep(delay);
+    grpId = (HUSPR_GROUPID)(u32)proc->property;
+    HuSprAttrSet(grpId, 0, HUSPR_ATTR_DISPOFF);
+    HuSprScaleSet(grpId, 0, 0.0f, 0.0f);
+    wait = frandmod(60) + 60;
+    interval = frandmod(120) + 60;
+    HuPrcSleep(wait);
     angle = 0.0f;
     while (1) {
-        HuSprAttrReset(temp, 0, HUSPR_ATTR_DISPOFF);
-        HuSprAttrReset(temp, 0, HUSPR_ATTR_NOANIM);
-        do {
+        HuSprAttrReset(grpId, 0, HUSPR_ATTR_DISPOFF);
+        HuSprAttrReset(grpId, 0, HUSPR_ATTR_NOANIM);
+        while (1) {
             HuPrcVSleep();
             scale = HuSin(angle);
-            HuSprScaleSet(temp, 0, scale, scale);
+            HuSprScaleSet(grpId, 0, scale, scale);
             angle += 4.285714f;
-        } while (angle < 90.0f);
+            if (angle >= 90.0f) {
+                break;
+            }
+        }
         angle = 0.0f;
-        HuSprAttrSet(temp, 0, HUSPR_ATTR_DISPOFF);
-        HuSprAttrSet(temp, 0, HUSPR_ATTR_NOANIM);
-        HuPrcSleep(delay2);
+        HuSprAttrSet(grpId, 0, HUSPR_ATTR_DISPOFF);
+        HuSprAttrSet(grpId, 0, HUSPR_ATTR_NOANIM);
+        HuPrcSleep(interval);
     }
 }
 
@@ -1247,22 +1262,22 @@ void fn_1_53F0(void)
     s32 i;
     s32 delay;
     float angle;
-    float value;
-    float value2;
+    float dir;
+    float dist;
     float posX;
     float posY;
     float tpLvl;
 
-    value = 2.0f * frandf();
-    value2 = frandf();
+    dir = 2.0f * frandf();
+    dist = frandf();
     delay = frandmod(10);
     grpId = HuSprGrpCreate(1);
     HuSprGrpMemberSet(grpId, 0, HuSprCreate(lbl_1_bss_1BC, 51, 0));
     HuSprAttrSet(grpId, 0, HUSPR_ATTR_DISPOFF);
     HuSprAttrSet(grpId, 0, HUSPR_ATTR_NOANIM);
     HuPrcSleep(delay);
-    posX = 401.0 + 40.0 * (value2 * sin(M_PI * value));
-    posY = 62.0 + 40.0 * (value2 * cos(M_PI * value));
+    posX = 401.0 + 40.0 * (dist * sin(M_PI * dir));
+    posY = 62.0 + 40.0 * (dist * cos(M_PI * dir));
     HuSprPosSet(grpId, 0, posX, posY);
     HuSprAttrReset(grpId, 0, HUSPR_ATTR_DISPOFF);
     HuSprAttrReset(grpId, 0, HUSPR_ATTR_NOANIM);
@@ -1285,19 +1300,19 @@ void fn_1_53F0(void)
 void fn_1_5600(void)
 {
     HUPROCESS *proc;
-    s32 temp;
+    HUSPR_GROUPID grpId;
     float angle;
     float scale;
     float tpLvl;
 
     proc = HuPrcCurrentGet();
-    temp = (s16)proc->property;
+    grpId = (HUSPR_GROUPID)(u32)proc->property;
     while (1) {
         HuPrcVSleep();
         scale = 1.0 + 0.3f * HuSin(angle);
         tpLvl = 1.0 - HuSin(angle);
-        HuSprTPLvlSet(temp, 0, tpLvl);
-        HuSprScaleSet(temp, 0, scale, scale);
+        HuSprTPLvlSet(grpId, 0, tpLvl);
+        HuSprScaleSet(grpId, 0, scale, scale);
         angle += 1.5f;
         if (angle >= 90.0f) {
             angle = 0.0f;
@@ -1362,30 +1377,39 @@ void fn_1_5BB0(s32 playerNo)
     HuSprAttrSet(lbl_1_bss_2D8[0], 3, HUSPR_ATTR_DISPOFF);
     HuSprGrpScaleSet(lbl_1_bss_2D8[0], 0.0f, 0.0f);
     fn_1_12B68(playerNo);
-    do {
+    while (1) {
         HuPrcVSleep();
         scale = 1.2f * HuSin(angle);
         HuSprGrpScaleSet(lbl_1_bss_2D8[0], scale, scale);
         angle += 4.5f;
-    } while (angle < 90.0f);
+        if (angle >= 90.0f) {
+            break;
+        }
+    }
     HuSprGrpScaleSet(lbl_1_bss_2D8[0], 1.2f, 1.2f);
     scale = 1.2f;
     angle = 0.0f;
-    do {
+    while (1) {
         HuPrcVSleep();
         scale = 1.2f - 0.4f * HuSin(angle);
         HuSprGrpScaleSet(lbl_1_bss_2D8[0], scale, scale);
         angle += 18.0f;
-    } while (angle < 90.0f);
+        if (angle >= 90.0f) {
+            break;
+        }
+    }
     HuSprGrpScaleSet(lbl_1_bss_2D8[0], 0.8f, 0.8f);
     scale = 1.2f;
     angle = 0.0f;
-    do {
+    while (1) {
         HuPrcVSleep();
         scale = 0.8f + 0.2f * HuSin(angle);
         HuSprGrpScaleSet(lbl_1_bss_2D8[0], scale, scale);
         angle += 18.0f;
-    } while (angle < 90.0f);
+        if (angle >= 90.0f) {
+            break;
+        }
+    }
     HuSprGrpScaleSet(lbl_1_bss_2D8[0], 1.0f, 1.0f);
 }
 
@@ -1397,12 +1421,15 @@ void fn_1_5EF0(void)
     scale = 0.0f;
     angle = 0.0f;
     HuSprGrpScaleSet(lbl_1_bss_2D8[0], 1.0f, 1.0f);
-    do {
+    while (1) {
         HuPrcVSleep();
         scale = 1.0 - HuSin(angle);
         HuSprGrpScaleSet(lbl_1_bss_2D8[0], scale, scale);
         angle += 3.0f;
-    } while (angle < 90.0f);
+        if (angle >= 90.0f) {
+            break;
+        }
+    }
     HuSprGrpAttrSet(lbl_1_bss_2D8[0], HUSPR_ATTR_DISPOFF);
     HuSprGrpScaleSet(lbl_1_bss_2D8[0], 0.0f, 0.0f);
 }
@@ -1412,9 +1439,9 @@ void fn_1_6024(void)
     s32 i;
     s32 j;
     s32 score;
-    s16 digit100;
-    s16 digit10;
-    s16 digit1;
+    s32 digit100;
+    s32 digit10;
+    s32 digit1;
 
     for (i = 0; i < 4; i++) {
         if (fn_1_9148(i) != 0) {
@@ -1422,7 +1449,7 @@ void fn_1_6024(void)
                 lbl_1_bss_F8[i][j] = HuSprAnimDataRead(0xA20056);
                 lbl_1_bss_E0[i][j] = HuSprGrpCreate(1);
                 HuSprGrpMemberSet(lbl_1_bss_E0[i][j], 0, HuSprCreate(lbl_1_bss_F8[i][j], 1500, 0));
-                HuSprPosSet(lbl_1_bss_E0[i][j], 0, (i * 128 + j * 32 + 64), 275.0f);
+                HuSprPosSet(lbl_1_bss_E0[i][j], 0, i * 128 + 64 + j * 32, 275.0f);
                 HuSprAttrSet(lbl_1_bss_E0[i][j], 0, HUSPR_ATTR_DISPOFF);
             }
             score = lbl_1_bss_1E4->score[i];
@@ -1436,13 +1463,14 @@ void fn_1_6024(void)
     }
 }
 
+/* Sets the digits of the scores on the pause screen */
 void fn_1_627C(void)
 {
     s32 i;
     s32 score;
-    s16 digit100;
-    s16 digit10;
-    s16 digit1;
+    s32 digit100;
+    s32 digit10;
+    s32 digit1;
 
     for (i = 0; i < 4; i++) {
         if (fn_1_9148(i) != 0) {
@@ -1457,16 +1485,17 @@ void fn_1_627C(void)
     }
 }
 
+/* Creates the pause screen */
 void fn_1_638C(void)
 {
     s32 i;
     s32 j;
     s32 k;
-    s16 digit100;
+    s32 digit100;
     s32 score;
-    s16 digit10;
+    s32 digit10;
     s32 charNo;
-    s16 digit1;
+    s32 digit1;
 
     lbl_1_bss_14 = HuSprAnimDataRead(0xA20065);
     lbl_1_bss_144 = HuSprAnimDataRead(0xA20066);
@@ -1487,7 +1516,7 @@ void fn_1_638C(void)
                 lbl_1_bss_F8[j][k] = HuSprAnimDataRead(0xA20056);
                 lbl_1_bss_E0[j][k] = HuSprGrpCreate(1);
                 HuSprGrpMemberSet(lbl_1_bss_E0[j][k], 0, HuSprCreate(lbl_1_bss_F8[j][k], 1500, 0));
-                HuSprPosSet(lbl_1_bss_E0[j][k], 0, (j * 128 + k * 32 + 64), 275.0f);
+                HuSprPosSet(lbl_1_bss_E0[j][k], 0, j * 128 + 64 + k * 32, 275.0f);
                 HuSprAttrSet(lbl_1_bss_E0[j][k], 0, HUSPR_ATTR_DISPOFF);
             }
             score = lbl_1_bss_1E4->score[j];
@@ -1545,10 +1574,10 @@ void fn_1_638C(void)
 void fn_1_6C90(void)
 {
     s32 i;
-    s16 digit100;
+    s32 digit100;
     s32 score;
-    s16 digit10;
-    s16 digit1;
+    s32 digit10;
+    s32 digit1;
 
     MgScoreValueSet(lbl_1_bss_B8[0], lbl_1_bss_1E4->quizNo);
     MgScoreValueSet(lbl_1_bss_B8[1], lbl_1_bss_1E4->playerNum * 5);
@@ -1615,6 +1644,7 @@ void fn_1_6F38(void)
     MgScoreDispOff(lbl_1_bss_B8[1]);
 }
 
+/* Draws the quiz on its normal layer again */
 void fn_1_707C(void)
 {
     s32 i;
@@ -1663,6 +1693,7 @@ void fn_1_707C(void)
     }
 }
 
+/* Moves the quiz to a layer the pause screen does not show */
 void fn_1_7380(void)
 {
     s32 i;
@@ -1740,7 +1771,7 @@ void fn_1_7740(void)
 void fn_1_77FC(s32 mode)
 {
     if (mode == 0) {
-        if (lbl_1_bss_C != NULL) {
+        if (lbl_1_bss_C) {
             HuPrcKill(lbl_1_bss_C);
             lbl_1_bss_C = NULL;
         }
@@ -1749,7 +1780,7 @@ void fn_1_77FC(s32 mode)
     } else if (mode == 1) {
         HuSprAttrReset(lbl_1_bss_180[0], 0, HUSPR_ATTR_DISPOFF);
         HuSprAttrReset(lbl_1_bss_17E, 0, HUSPR_ATTR_DISPOFF);
-        if (lbl_1_bss_C == NULL) {
+        if (!lbl_1_bss_C) {
             lbl_1_bss_C = HuPrcChildCreate(fn_1_E388, 100, 0x1800, 0, lbl_1_bss_254);
         }
     } else if (mode == 3) {
@@ -1760,7 +1791,7 @@ void fn_1_77FC(s32 mode)
         HuSprGrpAttrSet(lbl_1_bss_17E, HUSPR_ATTR_DISPOFF);
         HuSprGrpAttrReset(lbl_1_bss_17C, HUSPR_ATTR_DISPOFF);
     } else if (mode == 2) {
-        if (lbl_1_bss_C != NULL) {
+        if (lbl_1_bss_C) {
             HuPrcKill(lbl_1_bss_C);
             lbl_1_bss_C = NULL;
         }
@@ -1770,7 +1801,7 @@ void fn_1_77FC(s32 mode)
         HuSprAttrSet(lbl_1_bss_17C, 0, HUSPR_ATTR_DISPOFF);
         HuSprScaleSet(lbl_1_bss_17E, 0, 0.0f, 0.0f);
     } else if (mode == 4) {
-        if (lbl_1_bss_C != NULL) {
+        if (lbl_1_bss_C) {
             HuPrcKill(lbl_1_bss_C);
             lbl_1_bss_C = NULL;
         }
@@ -1821,23 +1852,22 @@ void fn_1_7C28(void)
     float scale;
     float tpLvl;
     float speed;
-    float posX;
-    float posY;
+    HuVec2f pos;
 
     anim = HuSprAnimDataRead(0xA20022);
     grpId = HuSprGrpCreate(1);
     HuSprGrpMemberSet(grpId, 0, HuSprCreate(anim, 50, 0));
     speed = 3.0f;
-    posX = 506.0 + 25.0 * HuSin((360.0f / 255.0f) * (u8)frand());
-    posY = 65.0 + 25.0 * HuCos((360.0f / 255.0f) * (u8)frand());
-    HuSprGrpPosSet(grpId, posX, posY);
+    pos.x = 506.0 + 25.0 * HuSin((360.0f / 255.0f) * (u8)frand());
+    pos.y = 65.0 + 25.0 * HuCos((360.0f / 255.0f) * (u8)frand());
+    HuSprGrpPosSet(grpId, pos.x, pos.y);
     HuSprScaleSet(grpId, 0, 0.0f, 0.0f);
     angle = 0.0f;
     scale = 0.0f;
     tpLvl = 1.0f;
     delay = (s16)frandmod(20);
     HuPrcSleep(delay);
-    do {
+    while (1) {
         if (lbl_1_bss_1E4->pauseF != 0) {
             HuSprGrpDrawNoSet(grpId, 64);
         } else {
@@ -1850,7 +1880,10 @@ void fn_1_7C28(void)
         HuSprScaleSet(grpId, 0, scale, scale);
         HuSprTPLvlSet(grpId, 0, tpLvl);
         angle += speed;
-    } while (angle < 90.0f);
+        if (angle >= 90.0f) {
+            break;
+        }
+    }
     HuSprGrpKill(grpId);
     HuPrcEnd();
     while (1) {
@@ -1867,23 +1900,22 @@ void fn_1_7F34(void)
     float scale;
     float tpLvl;
     float speed;
-    float posX;
-    float posY;
+    HuVec2f pos;
 
     anim = HuSprAnimDataRead(0xA20023);
     grpId = HuSprGrpCreate(1);
     HuSprGrpMemberSet(grpId, 0, HuSprCreate(anim, 50, 0));
     speed = 3.0f;
-    posX = 504.0 + 45.0 * HuSin((360.0f / 255.0f) * (u8)frand());
-    posY = 99.0f;
-    HuSprGrpPosSet(grpId, posX, posY);
+    pos.x = 504.0 + 45.0 * HuSin((360.0f / 255.0f) * (u8)frand());
+    pos.y = 99.0f;
+    HuSprGrpPosSet(grpId, pos.x, pos.y);
     HuSprScaleSet(grpId, 0, 0.0f, 0.0f);
     angle = 0.0f;
     scale = 0.0f;
     tpLvl = 1.0f;
     delay = (s16)frandmod(20);
     HuPrcSleep(delay);
-    do {
+    while (1) {
         if (lbl_1_bss_1E4->pauseF != 0) {
             HuSprGrpDrawNoSet(grpId, 64);
         } else {
@@ -1896,7 +1928,10 @@ void fn_1_7F34(void)
         HuSprScaleSet(grpId, 0, scale, scale);
         HuSprTPLvlSet(grpId, 0, tpLvl);
         angle += speed;
-    } while (angle < 90.0f);
+        if (angle >= 90.0f) {
+            break;
+        }
+    }
     HuSprGrpKill(grpId);
     HuPrcEnd();
     while (1) {
@@ -1913,23 +1948,22 @@ void fn_1_81CC(void)
     float scale;
     float tpLvl;
     float speed;
-    float posX;
-    float posY;
+    HuVec2f pos;
 
     anim = HuSprAnimDataRead(0xA20023);
     grpId = HuSprGrpCreate(1);
     HuSprGrpMemberSet(grpId, 0, HuSprCreate(anim, 50, 0));
     speed = 3.0f;
-    posX = 504.0 + 25.0 * HuSin((360.0f / 255.0f) * (u8)frand());
-    posY = 99.0f;
-    HuSprGrpPosSet(grpId, posX, posY);
+    pos.x = 504.0 + 25.0 * HuSin((360.0f / 255.0f) * (u8)frand());
+    pos.y = 99.0f;
+    HuSprGrpPosSet(grpId, pos.x, pos.y);
     HuSprScaleSet(grpId, 0, 0.0f, 0.0f);
     angle = 0.0f;
     scale = 0.0f;
     tpLvl = 1.0f;
     delay = (s16)frandmod(20);
     HuPrcSleep(delay);
-    do {
+    while (1) {
         if (lbl_1_bss_1E4->pauseF != 0) {
             HuSprGrpDrawNoSet(grpId, 64);
         } else {
@@ -1942,7 +1976,10 @@ void fn_1_81CC(void)
         HuSprScaleSet(grpId, 0, scale, scale);
         HuSprTPLvlSet(grpId, 0, tpLvl);
         angle += speed;
-    } while (angle < 90.0f);
+        if (angle >= 90.0f) {
+            break;
+        }
+    }
     HuSprGrpKill(grpId);
     HuPrcEnd();
     while (1) {
@@ -1974,7 +2011,7 @@ void fn_1_84A0(void)
     HuSprTPLvlSet(grpId, 0, 0.0f);
     angle = 90.0f;
     angle2 = 0.0f;
-    do {
+    while (1) {
         if (lbl_1_bss_1E4->pauseF != 0) {
             HuSprGrpDrawNoSet(grpId, 64);
         } else {
@@ -1990,7 +2027,10 @@ void fn_1_84A0(void)
         if (tpLvl >= 1.0f) {
             tpLvl = 1.0f;
         }
-    } while (angle < 180.0f);
+        if (angle >= 180.0f) {
+            break;
+        }
+    }
     HuSprGrpKill(grpId);
     HuPrcEnd();
     while (1) {
@@ -1998,6 +2038,7 @@ void fn_1_84A0(void)
     }
 }
 
+/* Blinks the mark for a right or a wrong answer */
 void fn_1_868C(s32 correctF)
 {
     if (correctF != 0) {
@@ -2028,11 +2069,11 @@ void fn_1_8728(void)
 
 void fn_1_87B8(void)
 {
-    s32 temp;
+    s32 time;
     float angle;
     float scale;
 
-    temp = 0;
+    time = 0;
     angle = 0.0f;
     while (1) {
         HuPrcVSleep();
@@ -2042,7 +2083,7 @@ void fn_1_87B8(void)
         if (angle >= 180.0f) {
             angle = 0.0f;
         }
-        temp++;
+        time++;
     }
 }
 
@@ -2091,7 +2132,7 @@ void fn_1_899C(void)
     HuPrcSleep(45);
     HuSprTPLvlSet(lbl_1_bss_1B4, 0, 0.0f);
     HuSprAttrReset(lbl_1_bss_1B4, 0, HUSPR_ATTR_DISPOFF);
-    do {
+    while (1) {
         if (lbl_1_bss_1E4->pauseF != 0) {
             HuSprGrpDrawNoSet(lbl_1_bss_1B4, 64);
         } else {
@@ -2101,7 +2142,10 @@ void fn_1_899C(void)
         tpLvl = HuSin(angle);
         HuSprTPLvlSet(lbl_1_bss_1B4, 0, tpLvl);
         angle += 18.0f;
-    } while (angle < 90.0f);
+        if (angle >= 90.0f) {
+            break;
+        }
+    }
     fn_1_12A6C(0);
     WipeCreate(WIPE_MODE_OUT, WIPE_TYPE_WHITE, 5);
     while (WipeCheck()) {
@@ -2123,27 +2167,27 @@ void fn_1_8BAC(void)
     s32 delay;
     float posX;
     float posY;
-    float value;
-    float value2;
-    float value3;
-    float value4;
-    float speed;
-    float speed2;
+    float centerX;
+    float centerY;
+    float dir;
+    float dist;
+    float speedX;
+    float speedY;
 
-    value3 = 2.0f * frandf();
-    value4 = frandf();
+    dir = 2.0f * frandf();
+    dist = frandf();
     delay = frandmod(10);
     grpId = HuSprGrpCreate(1);
     HuSprGrpMemberSet(grpId, 0, HuSprCreate(lbl_1_bss_1D8[0], 49, 0));
     HuSprAttrSet(grpId, 0, HUSPR_ATTR_DISPOFF);
     HuSprAttrSet(grpId, 0, HUSPR_ATTR_NOANIM);
     HuPrcSleep(delay);
-    value = 401.0f;
-    value2 = 62.0f;
-    posX = value + 35.0 * (value4 * sin(M_PI * value3));
-    posY = value2 + 35.0 * (value4 * cos(M_PI * value3));
-    speed = (value - posX) / 45.0f;
-    speed2 = (value2 - posY) / 45.0f;
+    centerX = 401.0f;
+    centerY = 62.0f;
+    posX = centerX + 35.0 * (dist * sin(M_PI * dir));
+    posY = centerY + 35.0 * (dist * cos(M_PI * dir));
+    speedX = (centerX - posX) / 45.0f;
+    speedY = (centerY - posY) / 45.0f;
     HuSprAttrReset(grpId, 0, HUSPR_ATTR_DISPOFF);
     HuSprAttrReset(grpId, 0, HUSPR_ATTR_NOANIM);
     for (i = 0; i < 45; i++) {
@@ -2153,8 +2197,8 @@ void fn_1_8BAC(void)
             HuSprGrpDrawNoSet(grpId, 0);
         }
         HuPrcVSleep();
-        posX += speed;
-        posY += speed2;
+        posX += speedX;
+        posY += speedY;
         HuSprPosSet(grpId, 0, posX, posY);
         if (i == 10) {
             HuSprGrpKill(grpId);
@@ -2179,14 +2223,17 @@ void fn_1_8E1C(void)
     scale = 1.0f;
     tpLvl = 1.0f;
     angle = 0.0f;
-    do {
+    while (1) {
         HuPrcVSleep();
         HuSprScaleSet(lbl_1_bss_18A, 0, scale, scale);
         HuSprTPLvlSet(lbl_1_bss_18A, 0, tpLvl);
         scale = 1.0 + HuSin(angle);
         tpLvl = 1.0 - HuSin(angle);
         angle += 1.5f;
-    } while (angle < 90.0f);
+        if (angle >= 90.0f) {
+            break;
+        }
+    }
     HuSprAttrSet(lbl_1_bss_18A, 0, HUSPR_ATTR_DISPOFF);
 }
 
@@ -2199,13 +2246,16 @@ void fn_1_8F74(void)
     scale = 1.0f;
     tpLvl = 1.0f;
     angle = 0.0f;
-    do {
+    while (1) {
         HuPrcVSleep();
         HuSprScaleSet(lbl_1_bss_18A, 0, scale, scale);
         HuSprTPLvlSet(lbl_1_bss_18A, 0, tpLvl);
         scale = 1.0 - HuSin(angle);
         tpLvl = 1.0 - HuSin(angle);
         angle += 3.0f;
-    } while (angle < 90.0f);
+        if (angle >= 90.0f) {
+            break;
+        }
+    }
     HuSprAttrSet(lbl_1_bss_18A, 0, HUSPR_ATTR_DISPOFF);
 }
