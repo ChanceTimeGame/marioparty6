@@ -48,7 +48,7 @@ CSplash::CSplash(Vec *pos, int type)
     }
     Hu3DParticleTPLvlSet(m_model, 0.0f);
     Hu3DParticleBlendModeSet(m_model, 0);
-    new CRipple(pos, type == 0 ? 200 : 400);
+    new CRing(pos, type == 0 ? 200 : 400);
 }
 
 CSplash::~CSplash()
