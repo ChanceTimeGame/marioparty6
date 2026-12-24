@@ -14,11 +14,11 @@ public:
     CColliDraw();
     ~CColliDraw();
     static void Line(const Vec *a, const Vec *b, u32 color); /* colours are 0xRRGGBBAA */
+    static void Init();
+    static void Clear();
     static void Triangle(const Vec *a, const Vec *b, const Vec *c, u32 color);
     static void Sphere(const Vec *pos, float radius, u32 color);
     static void Cylinder(const Vec *a, const Vec *b, float radius, u32 color);
-    static void Init();
-    static void Clear();
 
     std::auto_ptr<CColliDrawModel> m_model; /* 0x0 */
 };

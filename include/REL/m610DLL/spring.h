@@ -13,6 +13,9 @@ public:
     double getLength() const;
     void update();
 
+    CMassPoint *getA() const { return m_a; }
+    CMassPoint *getB() const { return m_b; }
+
 private:
     CMassPoint *m_a; /* 0x0 */
     CMassPoint *m_b; /* 0x4 */

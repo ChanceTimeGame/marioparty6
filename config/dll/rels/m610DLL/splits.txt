@@ -6,8 +6,33 @@ Sections:
 	.data       type:data align:8
 	.bss        type:bss align:8
 
-REL/m610DLL/tu_0000.cpp:
-	.text       start:0x00000000 end:0x0000DDB4
+REL/m610DLL/sea.cpp:
+	.text       start:0x00000000 end:0x00000C34
+	.rodata     start:0x00000000 end:0x00000070
+	.data       start:0x00000000 end:0x00000040
+
+REL/m610DLL/camera_obj.cpp:
+	.text       start:0x00000C34 end:0x00001568
+	.rodata     start:0x00000070 end:0x000000F0
+	.data       start:0x00000040 end:0x00000080
+
+REL/m610DLL/player.cpp:
+	.text       start:0x00001568 end:0x000036D0
+	.rodata     start:0x000000F0 end:0x000001B8
+	.data       start:0x00000080 end:0x000000C8
+
+REL/m610DLL/com.cpp:
+	.text       start:0x000036D0 end:0x00007350
+	.rodata     start:0x000001B8 end:0x00000360
+	.data       start:0x000000C8 end:0x00000188
+
+REL/m610DLL/cart.cpp:
+	.text       start:0x00007350 end:0x0000B858
+	.rodata     start:0x00000360 end:0x000003E0
+	.data       start:0x00000188 end:0x000001F8
+
+REL/m610DLL/tu_B858.cpp:
+	.text       start:0x0000B858 end:0x0000DDB4
 	.ctors      start:0x00000000 end:0x00000004
 
 REL/m610DLL/world.cpp:

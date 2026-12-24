@@ -302,6 +302,14 @@ void CColliDraw::Line(const Vec *a, const Vec *b, u32 color)
 {
 }
 
+void CColliDraw::Init()
+{
+}
+
+void CColliDraw::Clear()
+{
+}
+
 void CColliDraw::Triangle(const Vec *a, const Vec *b, const Vec *c, u32 color)
 {
 }
@@ -311,13 +319,5 @@ void CColliDraw::Sphere(const Vec *pos, float radius, u32 color)
 }
 
 void CColliDraw::Cylinder(const Vec *a, const Vec *b, float radius, u32 color)
-{
-}
-
-void CColliDraw::Init()
-{
-}
-
-void CColliDraw::Clear()
 {
 }

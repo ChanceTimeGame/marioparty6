@@ -46,6 +46,17 @@ inline float VecMag(const Vec *v)
     return PSVECMag(v);
 }
 
+inline void VecScale(Vec *v, float scale)
+{
+    PSVECScale(v, v, scale);
+}
+
+inline void VecNormalize(Vec *v)
+{
+    float len = VecMag(v);
+    PSVECScale(v, v, 1.0f / len);
+}
+
 inline float VecDot(const Vec *a, const Vec *b)
 {
     return PSVECDotProduct(a, b);

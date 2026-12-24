@@ -1,4 +1,4 @@
-/* vector3.h -- CVector3: a vector with operators. The asserts stay on their retail lines. */
+/* vector3.h -- CVector3: a vector with operators. The asserts name their retail lines. */
 #ifndef M610DLL_VECTOR3_H
 #define M610DLL_VECTOR3_H
 
@@ -29,12 +29,12 @@ struct CVector3 : public Vec {
         return *this;
     }
 
-    /* s is not 0; the length of the vector
-     * is what it is mostly divided by */
-    CVector3 &operator/=(real s)
+    /* v can be this vector; s is not 0 */
+    CVector3 &setDiv(const CVector3 &v, real s)
     {
+#line 36
         assert(s != real(0));
-        PSVECScale(this, this, 1.0f / s);
+        PSVECScale(&v, this, 1.0f / s);
         return *this;
     }
 
@@ -56,6 +56,30 @@ struct CVector3 : public Vec {
         return *this;
     }
 
+    CVector3 &setAdd(const CVector3 &a, const CVector3 &b)
+    {
+        PSVECAdd(&a, &b, this);
+        return *this;
+    }
+    CVector3 &operator/=(real s)
+    {
+#line 36
+        assert(s != real(0));
+        PSVECScale(this, this, 1.0f / s);
+        return *this;
+    }
+    CVector3 &normalize() { return *this /= length(); }
+    CVector3 getNormal() const
+    {
+        CVector3 v;
+        return v.setDiv(*this, length());
+    }
+    CVector3(real px, real py, real pz)
+    {
+        x = px;
+        y = py;
+        z = pz;
+    }
     void clear()
     {
         x = 0.0f;
@@ -71,6 +95,39 @@ inline CVector3 operator-(const CVector3 &a, const CVector3 &b)
     return v.setSub(a, b);
 }
 
+/* the same, without a method of the result */
+inline CVector3 Add(const CVector3 &a, const CVector3 &b)
+{
+    CVector3 v;
+    PSVECAdd(&a, &b, &v);
+    return v;
+}
+
+inline CVector3 Subtract(const CVector3 &a, const CVector3 &b)
+{
+    CVector3 v;
+    PSVECSubtract(&a, &b, &v);
+    return v;
+}
+
+inline CVector3 Scale(const CVector3 &a, real s)
+{
+    CVector3 v;
+    PSVECScale(&a, &v, s);
+    return v;
+}
+
+inline CVector3 operator+(const CVector3 &a, const CVector3 &b)
+{
+    CVector3 v;
+    return v.setAdd(a, b);
+}
+
+inline CVector3 operator-(const CVector3 &a)
+{
+    return CVector3(-a.x, -a.y, -a.z);
+}
+
 inline CVector3 operator*(const CVector3 &a, real s)
 {
     CVector3 v;
@@ -80,6 +137,7 @@ inline CVector3 operator*(const CVector3 &a, real s)
 /* b is not 0 */
 inline CVector3 operator/(const CVector3 &a, real b)
 {
+#line 83
     assert(b != real(0));
     CVector3 v;
     return v.setScale(a, 1.0f / b);
