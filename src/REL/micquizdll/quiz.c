@@ -70,11 +70,13 @@ HU3D_MOTIONID lbl_1_bss_1E2;
 HU3D_MOTIONID lbl_1_bss_1E0;
 HU3D_MOTIONID lbl_1_bss_1DE;
 HU3D_MOTIONID lbl_1_bss_1DC;
+HU3D_MODELID lbl_1_bss_1DA; /* unused */
 HU3D_MODELID lbl_1_bss_1D8;
 HU3D_MODELID lbl_1_bss_1D6;
 HU3D_MODELID lbl_1_bss_1D4;
 HU3D_MODELID lbl_1_bss_1D2;
 HU3D_MODELID lbl_1_bss_1D0;
+HU3D_MODELID lbl_1_bss_1CA[3]; /* unused */
 HU3D_MODELID lbl_1_bss_198[5][5]; /* the panels */
 HU3D_ANIMID lbl_1_bss_166[5][5];
 HU3D_ANIMID lbl_1_bss_134[5][5];
@@ -100,7 +102,9 @@ HU3D_MODELID lbl_1_bss_60;
 s32 lbl_1_bss_5C;
 ANIMDATA *lbl_1_bss_58;
 ANIMDATA *lbl_1_bss_54;
-/* 0x50-0x38 */
+/* 0x50, 0x4C */
+s32 lbl_1_bss_48; /* unused */
+/* 0x44-0x38 */
 ANIMDATA *lbl_1_bss_34;
 ANIMDATA *lbl_1_bss_30;
 OMOBJ *lbl_1_bss_2C;
@@ -190,9 +194,9 @@ void ObjectSetup(void)
     s32 k;
     u32 size;
     s32 result;
+    OMOVLHIS *his;
     float height;
     HuVecF ofs;
-    OMOVLHIS *his;
 
     OSReport("******* MQ ObjectSetup *********\n");
     OSReport("          HEAP_HEAP Malloc Size %x\n", HuMemUsedMallocSizeGet(0));
@@ -253,7 +257,7 @@ void ObjectSetup(void)
             if (lbl_1_bss_2F4[i] == 5) {
                 Hu3DModelAmbSet(lbl_1_bss_2FC[i], 0.7142f, 0.7142f, 0.7142f);
             }
-            height = CharModelHeightGet(lbl_1_bss_2F4[i]) * 0.5f;
+            height = CharModelHeightGet(lbl_1_bss_2F4[i]) / 2.0f;
             Hu3DModelAttrSet(lbl_1_bss_2FC[i], HU3D_MOTATTR_LOOP);
             CharMotionSet(lbl_1_bss_2F4[i], lbl_1_bss_2AC[i][0]);
             ofs.x = 100.0 * sin(M_PI * -72.0 / 180.0);
@@ -550,7 +554,6 @@ void ObjectSetup(void)
     for (i = 0; i < 4; i++) {
         for (k = 0; k < 3; k++) {
             lbl_1_bss_CC[i][k] = HuSprAnimDataRead(0xA20056);
-            Hu3DAnimCreate(lbl_1_bss_CC[i][k], lbl_1_bss_214[i], lbl_1_data_888[k]);
             lbl_1_bss_B4[i][k] = Hu3DAnimCreate(lbl_1_bss_CC[i][k], lbl_1_bss_214[i], lbl_1_data_888[k]);
             Hu3DAnimBankSet(lbl_1_bss_B4[i][k], 0);
         }
@@ -569,13 +572,12 @@ void ObjectSetup(void)
         OSReport("                                  HuMCInit(HUWIN_LANG_JAPAN)\n");
         result = HuMCInit(0);
         switch (result) {
-            case 1:
+            case MIC_RESULT_READY:
                 break;
-            case -1:
+            case MIC_RESULT_NOCARD:
+            case MIC_RESULT_WRONGDEVICE:
                 break;
-            case -3:
-                break;
-            case -128:
+            case MIC_RESULT_FATAL_ERROR:
                 break;
         }
         lbl_1_bss_B0 = HuMCContextCreate("/mic/ctx/micquiz_genre");
@@ -611,18 +613,14 @@ void ObjectSetup(void)
     } else {
         if (mqFn_9330() == 7) {
             quizWork->type = quizWork->prevType;
-        } else {
-            if (mqFn_9330() != 2) {
-                if (mqFn_9330() == 5) {
-                }
-            }
+        } else if (mqFn_9330() == 2 || mqFn_9330() == 5) {
             quizWork->difficulty = quizWork->prevDifficulty;
         }
         omCameraViewSetMulti(4, &lbl_1_data_534);
         fn_1_19DD4(0, 1, 0);
         OSReport("-----------------------------Not First!!\n");
         lbl_1_bss_258 = 1;
-        fn_1_E6C0(quizWork->difficulty, quizWork->type);
+        fn_1_E6C0(quizWork->difficulty, quizWork->type, quizWork->winPlayer, quizWork->unk18);
         for (i = 0; i < 5; i++) {
             for (k = 0; k < 5; k++) {
                 if (fn_1_E69C(k, i, 1) || fn_1_E69C(k, i, 2)) {
@@ -743,13 +741,13 @@ void fn_1_3E7C(void)
     Hu3DModelCameraSet(lbl_1_bss_294, HU3D_CAM2);
 }
 
-void fn_1_3FE4(void)
+void fn_1_3FE4(s16 layerNo)
 {
     fn_1_407C(0, 0, 640, 480, 5, lbl_1_bss_30->bmp->data);
     Hu3DZClear();
 }
 
-void fn_1_4030(void)
+void fn_1_4030(s16 layerNo)
 {
     fn_1_407C(0, 0, 640, 480, 5, lbl_1_bss_34->bmp->data);
     Hu3DZClear();
@@ -887,13 +885,11 @@ void fn_1_4868(void)
 void fn_1_48D8(void)
 {
     s32 i;
-    double tpLvl;
 
     HuAudFXPlay(1107);
     HuSprAttrReset(mqBss_1F8[0], 0, HUSPR_ATTR_DISPOFF);
     for (i = 0; i < 360; i += 2) {
-        tpLvl = HuAbs(HuSin(fn_1_4A68(i)));
-        HuSprTPLvlSet(mqBss_1F8[0], 0, tpLvl);
+        HuSprTPLvlSet(mqBss_1F8[0], 0, HuAbs(HuSin(fn_1_4A68(i))));
         HuPrcVSleep();
     }
     HuSprAttrSet(mqBss_1F8[0], 0, HUSPR_ATTR_DISPOFF);
@@ -991,7 +987,6 @@ s32 fn_1_4E70(void)
     s32 j;
     s32 i;
     s32 lastRank;
-    s16 choice;
     float angle;
     float value;
     s32 rankNum[4];
@@ -1081,18 +1076,18 @@ s32 fn_1_4E70(void)
             switch (rankNum[0]) {
                 case 1:
                     Hu3DModelAttrReset(lbl_1_bss_1FA[lbl_1_bss_7C[0]], HU3D_ATTR_DISPOFF);
-                    fn_1_171CC(lbl_1_bss_7C[0]);
+                    fn_1_171CC(lbl_1_bss_7C[0], lbl_1_bss_7C[1], lbl_1_bss_7C[2], lbl_1_bss_7C[3]);
                     break;
                 case 2:
                     Hu3DModelAttrReset(lbl_1_bss_1FA[lbl_1_bss_7C[0]], HU3D_ATTR_DISPOFF);
                     Hu3DModelAttrReset(lbl_1_bss_1FA[lbl_1_bss_7C[1]], HU3D_ATTR_DISPOFF);
-                    fn_1_1745C(lbl_1_bss_7C[0], lbl_1_bss_7C[1]);
+                    fn_1_1745C(lbl_1_bss_7C[0], lbl_1_bss_7C[1], lbl_1_bss_7C[2], lbl_1_bss_7C[3]);
                     break;
                 case 3:
                     Hu3DModelAttrReset(lbl_1_bss_1FA[lbl_1_bss_7C[0]], HU3D_ATTR_DISPOFF);
                     Hu3DModelAttrReset(lbl_1_bss_1FA[lbl_1_bss_7C[1]], HU3D_ATTR_DISPOFF);
                     Hu3DModelAttrReset(lbl_1_bss_1FA[lbl_1_bss_7C[2]], HU3D_ATTR_DISPOFF);
-                    fn_1_1778C(lbl_1_bss_7C[0], lbl_1_bss_7C[1], lbl_1_bss_7C[2]);
+                    fn_1_1778C(lbl_1_bss_7C[0], lbl_1_bss_7C[1], lbl_1_bss_7C[2], lbl_1_bss_7C[3]);
                     break;
             }
         }
@@ -1170,8 +1165,7 @@ s32 fn_1_4E70(void)
         }
     }
     fn_1_17D68();
-    choice = HuWinChoiceGet(mqBss_86, -1);
-    if (choice == 0) {
+    if (mqFn_1E30(-1) == 0) {
         return 0;
     } else {
         fn_1_17F64();
@@ -1476,7 +1470,9 @@ void fn_1_7688(void)
     s32 i;
     s32 j;
     OMOVLHIS *his;
+    s32 endNo;
     s32 result;
+    s32 playerNo;
 
     his = omOvlHisGet(0);
     if (lbl_1_bss_258 == 0) {
@@ -1583,7 +1579,8 @@ void fn_1_7688(void)
         if (quizWork->turnPlayer == 4) {
             quizWork->turnPlayer = 0;
         }
-    } while (mqFn_9148(quizWork->turnPlayer) == 0);
+        playerNo = quizWork->turnPlayer;
+    } while (quizWork->playerF[playerNo] == 0);
     fn_1_A898();
     if (quizWork->quizNo == quizWork->playerNum * 3 + 1) {
         fn_1_129D4();
@@ -1593,7 +1590,8 @@ void fn_1_7688(void)
         fn_1_123A0();
         HuPrcSleep(120);
     }
-    if (quizWork->quizNo == quizWork->playerNum * 5 + 1) {
+    endNo = quizWork->playerNum * 5 + 1;
+    if (quizWork->quizNo == endNo) {
         quizWork->pauseEnableF = 0;
         result = fn_1_4E70();
         WipeCreate(WIPE_MODE_OUT, WIPE_TYPE_NORMAL, 60);
@@ -1722,27 +1720,25 @@ s32 fn_1_8590(void)
 
     process = NULL;
     result = 0;
-    if (quizWork->unk14[0] == 1) {
-        if (mqFn_9330() == 3) {
-            fn_1_DF9C(0);
-            HuPrcSleep(30);
-            fn_1_A838(lbl_1_data_550[quizWork->unk16[0]], 60, 4);
-            result = 0;
-            if (quizWork->unk50 != 0) {
-                process = HuPrcCreate(fn_1_9860, 100, 0x1800, 0);
-                process->property = (void *)quizWork->unk16[0];
-                fn_1_1153C();
-                HuPrcSleep(185);
-                fn_1_A678(quizWork->unk16[0], 0, 16.0f, HU3D_MOTATTR_LOOP);
-            } else {
-                HuAudFXPlay(lbl_1_data_3E0[quizWork->charNo[quizWork->unk16[0]]]);
-                fn_1_A678(quizWork->unk16[0], 8, 8.0f, 0);
-                HuPrcSleep(8);
-                fn_1_A748(quizWork->unk16[0]);
-                fn_1_1065C(quizWork->unk16[0]);
-                HuPrcSleep(120);
-                fn_1_A678(quizWork->unk16[0], 0, 16.0f, HU3D_MOTATTR_LOOP);
-            }
+    if (quizWork->unk14[0] == 1 && mqFn_9330() == 3) {
+        fn_1_DF9C(0);
+        HuPrcSleep(30);
+        fn_1_A838(lbl_1_data_550[quizWork->unk16[0]], 60, 4);
+        result = 0;
+        if (quizWork->unk50 != 0) {
+            process = HuPrcCreate(fn_1_9860, 100, 0x1800, 0);
+            process->property = (void *)quizWork->unk16[0];
+            fn_1_1153C();
+            HuPrcSleep(185);
+            fn_1_A678(quizWork->unk16[0], 0, 16.0f, HU3D_MOTATTR_LOOP);
+        } else {
+            HuAudFXPlay(lbl_1_data_3E0[quizWork->charNo[quizWork->unk16[0]]]);
+            fn_1_A678(quizWork->unk16[0], 8, 8.0f, 0);
+            HuPrcSleep(8);
+            fn_1_A748(quizWork->unk16[0]);
+            fn_1_1065C(quizWork->unk16[0]);
+            HuPrcSleep(120);
+            fn_1_A678(quizWork->unk16[0], 0, 16.0f, HU3D_MOTATTR_LOOP);
         }
     } else if (quizWork->unk14[0] == 1 && quizWork->unk14[1] == 0) {
         fn_1_DF9C(1);
@@ -1967,14 +1963,14 @@ void fn_1_9934(s32 mode, s32 playerNo)
     }
     fn_1_1A2D0(4, 0);
     if (mode == 0 || mode == 1) {
-        fn_1_1A724(0, pos2.x, pos2.y, pos2.z, angle);
+        fn_1_1A724(pos2.x, pos2.y, pos2.z, 0, angle);
     } else if (mode == 6) {
-        fn_1_1A724(1, pos2.x, pos2.y, pos2.z, angle);
+        fn_1_1A724(pos2.x, pos2.y, pos2.z, 1, angle);
     }
     Hu3DAnimKill(animId);
     Hu3DAnimKill(animId2);
     Hu3DModelKill(modelId);
-    HuPrcVSleep();
+    HuPrcVSleep(120);
 }
 
 void fn_1_9DB8(s32 playerNo, s32 score)

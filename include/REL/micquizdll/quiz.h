@@ -34,8 +34,10 @@ typedef struct QuizWork_s {
 
 #define quizWork ((QUIZ_WORK *)mqBss_1E4)
 
-/* The flash sprite's picture, behind the four groups of mqBss_1F8 */
+/* The picture of the flash sprite: a variable of its own behind the four groups of mqBss_1F8 */
 #define mqBss_200 (*(ANIMDATA **)&mqBss_1F8[4])
+
+/* The flash sprite's picture, behind the four groups of mqBss_1F8 */
 
 int _prolog(void);
 void _epilog(void);
@@ -46,8 +48,8 @@ void fn_1_38B0(void);
 void fn_1_3A8C(s32 playerNo, s32 mode);
 void fn_1_3BFC(void);
 void fn_1_3E7C(void);
-void fn_1_3FE4(void);
-void fn_1_4030(void);
+void fn_1_3FE4(s16 layerNo);
+void fn_1_4030(s16 layerNo);
 void fn_1_407C(s16 x, s16 y, s32 w, s32 h, s32 format, void *buf);
 void fn_1_40FC(void);
 void fn_1_4808(void);
@@ -108,8 +110,8 @@ void fn_1_DF9C(s32 arg0);
 void fn_1_E474(void);
 void fn_1_E644(s32 x, s32 y, s32 flag);
 void fn_1_E670(s32 x, s32 y, s32 flag);
-s32 fn_1_E69C(s32 x, s32 y, s32 flag);
-void fn_1_E6C0(s32 difficulty, s32 type);
+u32 fn_1_E69C(s32 x, s32 y, s32 flag);
+void fn_1_E6C0(s32 difficulty, s32 type, s32 winPlayer, s32 arg3);
 void fn_1_E7F4(s32 event);
 void fn_1_E80C(void);
 void fn_1_E824(OMOBJ *obj);
@@ -139,9 +141,9 @@ void fn_1_1614C(void);
 void fn_1_16620(void);
 void fn_1_16A24(void);
 void fn_1_16ECC(s32 playerNo);
-void fn_1_171CC(s32 playerNo);
-void fn_1_1745C(s32 playerNo1, s32 playerNo2);
-void fn_1_1778C(s32 playerNo1, s32 playerNo2, s32 playerNo3);
+void fn_1_171CC(s32 playerNo1, s32 playerNo2, s32 playerNo3, s32 playerNo4);
+void fn_1_1745C(s32 playerNo1, s32 playerNo2, s32 playerNo3, s32 playerNo4);
+void fn_1_1778C(s32 playerNo1, s32 playerNo2, s32 playerNo3, s32 playerNo4);
 void fn_1_17B6C(void);
 void fn_1_17D68(void);
 void fn_1_17F64(void);
@@ -149,14 +151,14 @@ void fn_1_18168(void);
 void fn_1_186E8(void);
 void fn_1_18800(void);
 void fn_1_19D5C(void);
-void fn_1_19DD4(s16 arg0, s32 arg1, s32 arg2);
+void fn_1_19DD4(s32 arg0, s32 arg1, s32 arg2);
 void fn_1_1A2D0(s16 arg0, s32 arg1);
-void fn_1_1A724(s32 arg0, float x, float y, float z, float angle);
+void fn_1_1A724(float x, float y, float z, s32 type, float angle);
 void fn_1_1AED8(s16 arg0);
 void fn_1_1AFC4(s16 arg0, u8 arg1);
 void fn_1_1B7B4(void);
 void fn_1_1B9D4(void);
-void fn_1_1E3F8(s32 arg0, float arg1, float arg2, float arg3);
+void fn_1_1E3F8(u16 arg0, float arg1, float arg2, float arg3);
 void fn_1_1E448(void);
 void fn_1_320F8(void);
 void fn_1_32250(HuVecF *pos, s32 arg1);
