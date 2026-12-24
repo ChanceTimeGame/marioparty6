@@ -10,9 +10,6 @@
 
 namespace m623 {
 
-static CCameraMan *s_cameraMan;
-static HU3D_MODELID s_movieModel;
-
 CCameraMan::CCameraMan() : CGameObj(0x7FFF), m_changeF(true), m_right(NUMBEROF_CAMERA, HU_FB_WIDTH), m_space(0)
 {
     u16 camBit = 0;
@@ -72,6 +69,9 @@ void CCameraMan::on_update()
         m_changeF = false;
     }
 }
+
+static CCameraMan *s_cameraMan;
+static HU3D_MODELID s_movieModel;
 
 static void ResetCamera(CCamera *camera)
 {
