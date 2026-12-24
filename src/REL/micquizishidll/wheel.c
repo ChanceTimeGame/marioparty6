@@ -362,8 +362,8 @@ void fn_1_21230(void)
     s16 temp8;
     s32 digit1;
     float angle;
-    float value2;
     float value;
+    float value2;
     float value3;
     float speed;
     HuVecF pos;
@@ -409,8 +409,7 @@ void fn_1_21230(void)
     do {
         HuPrcVSleep();
         pos.y += speed;
-        value2 = HuSin(angle);
-        value = value2;
+        value = value2 = HuSin(angle);
         value3 = HuSin(angle);
         angle += 2.0f;
         Hu3DModelPosSetV(temp, &pos);
