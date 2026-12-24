@@ -2350,6 +2350,17 @@ config.libs = [
         "micquizishidll",
         objects={
             Object(NonMatching, "REL/micquizishidll/ishi.c"),
+            Object(Matching, "REL/micquizishidll/count1.c"),
+            Object(Matching, "REL/micquizishidll/count2.c"),
+            Object(Matching, "REL/micquizishidll/memory.c"),
+            Object(Matching, "REL/micquizishidll/cube.c"),
+            Object(Matching, "REL/micquizishidll/wheel.c"),
+            Object(Matching, "REL/micquizishidll/bowl.c"),
+            Object(Matching, "REL/micquizishidll/panel.c"),
+            Object(Matching, "REL/micquizishidll/gap.c"),
+            Object(Matching, "REL/micquizishidll/fruit.c"),
+            Object(Matching, "REL/micquizishidll/tutorial.c"),
+            Object(Matching, "REL/micquizishidll/intro.c"),
         },
     ),
     Rel(
