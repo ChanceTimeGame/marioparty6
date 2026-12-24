@@ -1,6 +1,5 @@
 /* shadow.cpp -- the shadows of the three. The file name is ours: retail has no Id string here. */
 #include "REL/m623DLL/shadow.h"
-#include <functional>
 
 namespace m623 {
 
@@ -63,8 +62,8 @@ void CShadowMan::Kill(CShadow *shadow)
 {
     if (shadow != NULL) {
         CShadowMan *man = getInstance();
-        man->m_list0.remove_if(std::bind2nd(std::equal_to<CShadow *>(), shadow));
-        man->m_list1.remove_if(std::bind2nd(std::equal_to<CShadow *>(), shadow));
+        man->m_list0.remove(shadow);
+        man->m_list1.remove(shadow);
     }
 }
 

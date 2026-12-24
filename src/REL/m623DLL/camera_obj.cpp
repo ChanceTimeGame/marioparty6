@@ -104,7 +104,8 @@ CCameraObj::CCameraObj() : CGameObj(0x8000), m_start(0.0f, 0), m_change(0.0f, 0)
     Hu3DCameraCreate(HU3D_CAM0 | HU3D_CAM1);
     m_change.set(0.0f, -1);
     HU3D_MOTIONID motion = Hu3DMotionCreate(HuDataSelHeapReadNum(0x520020, HU_MEMNUM_OVL, HEAP_MODEL));
-    HU3D_MODELID model = s_movieModel = Hu3DModelCameraCreate(motion, HU3D_CAM0);
+    HU3D_MODELID model = Hu3DModelCameraCreate(motion, HU3D_CAM0);
+    s_movieModel = model;
     Hu3DCameraMotionStart(model, HU3D_CAM0);
     Hu3DModelLayerSet(model, 0);
     setProc(&CCameraObj::procMovie);
@@ -135,7 +136,8 @@ void CCameraObj::StartChange()
 void CCameraObj::StartResult(CModel *model)
 {
     model->setCameraInfo(HU3D_CAM0);
-    getInstance()->setProc(&CCameraObj::procResult);
+    CCameraObj *obj = getInstance();
+    obj->setProc(&CCameraObj::procResult);
     s_cameraMan->setRight(0, HU_FB_WIDTH);
     s_cameraMan->setSpace(0);
 }
@@ -219,12 +221,14 @@ void SetResultPos(int no, CModel *model)
     Vec pos;
     PSVECAdd(&camera.m_pos, &z, &pos);
     Vec side;
-    Scale(x, side, GetLineupX(no, 4, 230.0f));
+    float sideX = GetLineupX(no, 4, 230.0f);
+    Scale(x, side, sideX);
     Add(pos, side);
     Vec dir = z;
     dir.y = 0.0f;
     Normalize(dir);
-    Scale(dir, -500.0f);
+    float dist = -500.0f;
+    Scale(dir, dist);
     Add(pos, dir);
     float width = 50.0f;
     Vec ofs;

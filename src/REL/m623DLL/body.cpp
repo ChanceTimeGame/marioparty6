@@ -9,6 +9,8 @@ namespace m623 {
 #define RADIUS 80.0f
 #define FRAME_TIME (1.0 / 60.0)
 
+/* seconds */
+
 CBody::CBody(bool soloF) : CGameObj(0), m_colli(CreateTriColli()), m_soloF(soloF)
 {
     m_vel.x = 0.0f;
@@ -34,7 +36,7 @@ CBody::~CBody() {}
 
 void CBody::setPos(const Vec *pos)
 {
-    CopyVec(m_sphere.m_pos, *pos);
+    SetCenter(&m_sphere, *pos);
     m_sphere.m_pos.y += 100.0f;
     m_prevPos.x = m_sphere.m_pos.x;
     m_prevPos.y = m_sphere.m_pos.y;
@@ -74,21 +76,20 @@ void CBody::move(float x, float y)
 /* slides on the board */
 void CBody::moveSolo(float x, float y)
 {
-    float accel = FRAME_TIME * (x * 500.0f);
-    m_vel.z += 0.1f * accel;
-    m_sphere.m_pos.x += FRAME_TIME * (y * 1600.0f);
+    x = FRAME_TIME * (x * MeterToCm(5.0f));
+    m_vel.z += 0.1f * x;
+    m_sphere.m_pos.x += FRAME_TIME * (y * MeterToCm(16.0f));
 }
 
 void CBody::moveTeam(float x, float y)
 {
-    m_sphere.m_pos.z += FRAME_TIME * (x * 500.0f);
-    m_sphere.m_pos.x += FRAME_TIME * (y * 1600.0f);
+    m_sphere.m_pos.z += FRAME_TIME * (x * MeterToCm(5.0f));
+    m_sphere.m_pos.x += FRAME_TIME * (y * MeterToCm(16.0f));
 }
 
 static inline float Distance(const CPlane &plane, const Vec &pos)
 {
-    float dot = Dot(plane.m_normal, pos);
-    return plane.m_d + dot;
+    return plane.m_d + Dot(plane.m_normal, pos);
 }
 
 /* out of the course's walls and its ground */

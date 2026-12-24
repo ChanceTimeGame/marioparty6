@@ -8,6 +8,7 @@
 #define _LIST
 
 #include <mslconfig>
+#include <functional>
 #include <memory>
 #include <iterator>
 
@@ -170,6 +171,7 @@ public:
 	iterator insert(iterator position, const value_type& x);
 	iterator erase(iterator position);
 	iterator erase(iterator first, iterator last);
+	void remove(const value_type& x) { remove_if(bind2nd(equal_to<value_type>(), x)); }
 	template <class Predicate>
 	void remove_if(Predicate pred);
 
@@ -271,6 +273,76 @@ void __list_imp<T, Allocator>::remove_if(Predicate pred)
 template <class T, class Allocator>
 class __list_pod : public __list_imp<T, Allocator>
 {
+};
+
+/* a list of pointers is a list of void* */
+template <class T, class Allocator>
+class __list_pod<T*, Allocator>
+	: private __list_imp<void*, allocator<void*> >
+{
+	typedef __list_imp<void*, allocator<void*> > base;
+
+public:
+	typedef T*               value_type;
+	typedef T*&              reference;
+	typedef T* const&        const_reference;
+	typedef base::size_type  size_type;
+
+	class const_iterator;
+
+	class iterator
+	{
+	public:
+		typedef bidirectional_iterator_tag iterator_category;
+		typedef T*                         value_type;
+		typedef long                       difference_type;
+		typedef T**                        pointer;
+		typedef T*&                        reference;
+
+		iterator() {}
+		iterator(const typename base::iterator& i) : i_(i) {}
+		reference operator*() const { return reinterpret_cast<reference>(*i_); }
+		iterator& operator++() { ++i_; return *this; }
+		iterator& operator--() { --i_; return *this; }
+		friend bool operator==(const iterator& x, const iterator& y) { return x.i_ == y.i_; }
+		friend bool operator!=(const iterator& x, const iterator& y) { return x.i_ != y.i_; }
+
+	private:
+		typename base::iterator i_;
+
+		friend class __list_pod;
+		friend class const_iterator;
+	};
+
+	class const_iterator
+	{
+	public:
+		typedef bidirectional_iterator_tag iterator_category;
+		typedef T*                         value_type;
+		typedef long                       difference_type;
+		typedef T* const*                  pointer;
+		typedef T* const&                  reference;
+
+		const_iterator() {}
+		const_iterator(const iterator& i) : i_(i.i_) {}
+		reference operator*() const { return reinterpret_cast<reference>(*i_); }
+		const_iterator& operator++() { ++i_; return *this; }
+		const_iterator& operator--() { --i_; return *this; }
+		friend bool operator==(const const_iterator& x, const const_iterator& y) { return x.i_ == y.i_; }
+		friend bool operator!=(const const_iterator& x, const const_iterator& y) { return x.i_ != y.i_; }
+
+	private:
+		typename base::const_iterator i_;
+	};
+
+	iterator begin() { return iterator(base::begin()); }
+	iterator end() { return iterator(base::end()); }
+	size_type size() const { return base::size(); }
+	bool empty() const { return base::empty(); }
+
+	void push_back(const value_type& x) { base::push_back(reinterpret_cast<void* const&>(x)); }
+	void clear() { base::clear(); }
+	using base::remove;
 };
 
 template <class T, class Allocator = allocator<T> >
