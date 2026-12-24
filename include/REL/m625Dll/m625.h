@@ -4,6 +4,7 @@
 #include "game/audio.h"
 #include "game/charman.h"
 #include "game/data.h"
+#include "game/gamemes.h"
 #include "game/gamework.h"
 #include "game/hu3d.h"
 #include "game/memory.h"
@@ -119,31 +120,30 @@ typedef struct M625Player_s {
     /* 0xB4 */ s16 turnDir;
 } M625PLAYER; /* size 0xB8 */
 
-/* The spiked balls the solo player drops into the water */
+/* A spiked ball the solo player drops into the water */
 typedef struct M625Ball_s {
     /* 0x00 */ s16 mdlId;
     /* 0x02 */ s16 effMdlId;
     /* 0x04 */ s16 mode;
     /* 0x08 */ HuVecF pos;
     /* 0x14 */ HuVecF vel;
-    /* 0x20 */ f32 unk20;
-    /* 0x24 */ f32 unk24;
-    /* 0x28 */ f32 radius;
-    /* 0x2C */ f32 unk2C;
-    /* 0x30 */ f32 unk30;
-    /* 0x34 */ s32 unk34;
-    /* 0x38 */ s16 timer;
-    /* 0x3A */ s16 unk3A;
+    /* 0x20 */ f32 speed;
+    /* 0x24 */ HuVecF hitOfs;
+    /* 0x30 */ f32 radius;
+    /* 0x34 */ s32 waterF;
+    /* 0x38 */ s16 bubbleTime;
+    /* 0x3A */ s16 effTime;
 } M625BALL; /* size 0x3C */
 
+/* The air left to a diver, shown beside the face */
 typedef struct M625Gauge_s {
     /* 0x00 */ s16 grpId;
-    /* 0x04 */ s32 unk4;
-    /* 0x08 */ s16 unk8;
+    /* 0x04 */ s32 dispF;
+    /* 0x08 */ s16 dispTime;
     /* 0x0A */ s16 boxId;
     /* 0x0C */ f32 tpLvl;
     /* 0x10 */ GXColor color;
-    /* 0x14 */ s16 value;
+    /* 0x14 */ s16 air;
 } M625GAUGE; /* size 0x18 */
 
 extern M625CAMERA lbl_1_data_0;
@@ -186,7 +186,7 @@ HuVecF fn_1_1398(HuVecF pos, f32 z);
 /* stage.c */
 void fn_1_15C8(void);
 void fn_1_1BAC(void);
-void fn_1_1BB0(HuVecF *pos);
+void fn_1_1BB0(HuVecF pos);
 void fn_1_1C58(f32 posX, f32 velX);
 void fn_1_1E80(void);
 void fn_1_1FEC(HuVecF pos);
@@ -223,26 +223,34 @@ void fn_1_F174(s16 no);
 void fn_1_F900(s16 no);
 void fn_1_10BD4(void);
 void fn_1_10D74(HU3D_MODEL *modelP, HU3D_PARTICLE *particleP, Mtx mtx);
+void fn_1_10E90(HuVecF pos, f32 scale, f32 speed, f32 maxY);
 
 /* ball.c */
 void fn_1_11040(void);
 void fn_1_11470(HuVecF pos);
+void fn_1_11698(void);
 void fn_1_11700(void);
 s32 fn_1_12254(HuVecF pos, HuVecF *vel, f32 radius);
+void fn_1_12464(s16 no);
 void fn_1_12560(void);
 s16 fn_1_12700(void);
+s16 fn_1_12760(void);
+s32 fn_1_12768(s16 no);
+void fn_1_127B0(s16 no, HuVecF *pos);
 
 /* gauge.c */
 void fn_1_1284C(void);
 void fn_1_12C80(void);
+void fn_1_12D7C(s16 playerNo);
 void fn_1_12EA8(void);
-void fn_1_12F98(s16 no, s16 value);
+void fn_1_12F98(s16 playerNo, s16 air);
+void fn_1_131BC(s16 no, f32 tpLvl);
 
 /* vec.c */
 s32 fn_1_13318(HuVecF pos1, f32 radius1, HuVecF pos2, f32 radius2);
-s32 fn_1_133A4(HuVecF pos, HuVecF *vel, HuVecF planePos, HuVecF normal, f32 radius, f32 rate);
-s32 fn_1_137DC(HuVecF pos1, HuVecF rot1, HuVecF *vel1, HuVecF pos2, HuVecF rot2, HuVecF *vel2, f32 radius1, f32 height1,
-    f32 radius2, f32 height2);
+s32 fn_1_133A4(HuVecF pos, HuVecF *vel, f32 radius, HuVecF planePos, HuVecF normal, f32 rate);
+s32 fn_1_137DC(HuVecF pos1, HuVecF prev1, HuVecF *vel1, f32 radius1, f32 height1, HuVecF pos2, HuVecF prev2, HuVecF *vel2, f32 radius2, f32 height2);
+s32 fn_1_13AA8(HuVecF pos, f32 top, f32 bottom, f32 left, f32 right);
 
 /* main.c */
 void fn_1_13B88(void);

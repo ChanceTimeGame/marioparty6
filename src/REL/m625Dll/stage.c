@@ -98,10 +98,10 @@ void fn_1_1BAC(void)
 {
 }
 
-void fn_1_1BB0(HuVecF *pos)
+void fn_1_1BB0(HuVecF pos)
 {
-    *pos = fn_1_1398(*pos, 1200.0f);
-    fn_1_1FEC(*pos);
+    pos = fn_1_1398(pos, 1200.0f);
+    fn_1_1FEC(pos);
 }
 
 void fn_1_1C58(f32 posX, f32 velX)
