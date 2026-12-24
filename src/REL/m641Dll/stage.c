@@ -359,7 +359,7 @@ void fn_1_2DD8(void)
     s16 side;
     s16 j;
     s16 i;
-    s32 type;
+    s16 type;
     u8 targetNum[3];
     u8 targetFastNum[3];
     u8 targetSlowNum[3];
@@ -436,7 +436,7 @@ void fn_1_2DD8(void)
             lbl_1_bss_84[side].eventType[no] = 5;
         }
         for (j = 0; j < targetNum[i]; j++, no++) {
-            lbl_1_bss_84[side].eventTime[no] = (i * 600) + (((600 / (targetNum[i] + 1)) * j) + frandmod(60));
+            lbl_1_bss_84[side].eventTime[no] = (i * 600) + ((600 / (targetNum[i] + 1)) * j) + frandmod(60);
             if (lbl_1_bss_84[side].eventTime[no] < 0) {
                 lbl_1_bss_84[side].eventTime[no] = 0;
             }
@@ -446,7 +446,7 @@ void fn_1_2DD8(void)
             lbl_1_bss_84[side].eventType[no] = 0;
         }
         for (j = 0; j < targetFastNum[i]; j++, no++) {
-            lbl_1_bss_84[side].eventTime[no] = (i * 600) + (((600 / (targetFastNum[i] + 1)) * j) + frandmod(60));
+            lbl_1_bss_84[side].eventTime[no] = (i * 600) + ((600 / (targetFastNum[i] + 1)) * j) + frandmod(60);
             if (lbl_1_bss_84[side].eventTime[no] < 0) {
                 lbl_1_bss_84[side].eventTime[no] = 0;
             }
@@ -456,7 +456,7 @@ void fn_1_2DD8(void)
             lbl_1_bss_84[side].eventType[no] = 1;
         }
         for (j = 0; j < targetSlowNum[i]; j++, no++) {
-            lbl_1_bss_84[side].eventTime[no] = (i * 600) + (((600 / (targetSlowNum[i] + 1)) * j) + frandmod(60));
+            lbl_1_bss_84[side].eventTime[no] = (i * 600) + ((600 / (targetSlowNum[i] + 1)) * j) + frandmod(60);
             if (lbl_1_bss_84[side].eventTime[no] < 0) {
                 lbl_1_bss_84[side].eventTime[no] = 0;
             }
@@ -466,7 +466,7 @@ void fn_1_2DD8(void)
             lbl_1_bss_84[side].eventType[no] = 2;
         }
         for (j = 0; j < trapNum[i]; j++, no++) {
-            lbl_1_bss_84[side].eventTime[no] = (i * 600) + (((600 / (trapNum[i] + 1)) * (j + 1)) + frandmod(60));
+            lbl_1_bss_84[side].eventTime[no] = (i * 600) + ((600 / (trapNum[i] + 1)) * (j + 1)) + frandmod(60);
             if (lbl_1_bss_84[side].eventTime[no] < 0) {
                 lbl_1_bss_84[side].eventTime[no] = 0;
             }
@@ -476,7 +476,7 @@ void fn_1_2DD8(void)
             lbl_1_bss_84[side].eventType[no] = 3;
         }
         for (j = 0; j < trapSlowNum[i]; j++, no++) {
-            lbl_1_bss_84[side].eventTime[no] = (i * 600) + (((600 / (trapSlowNum[i] + 1)) * j) + frandmod(60));
+            lbl_1_bss_84[side].eventTime[no] = (i * 600) + ((600 / (trapSlowNum[i] + 1)) * j) + frandmod(60);
             if (lbl_1_bss_84[side].eventTime[no] < 0) {
                 lbl_1_bss_84[side].eventTime[no] = 0;
             }
