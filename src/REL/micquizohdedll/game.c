@@ -1862,7 +1862,6 @@ void fn_1_1D4AC(OMOBJ *obj)
             case 3:
                 lbl_1_bss_32C++;
                 if (lbl_1_bss_32C == 1) {
-                    (void)obj; /* only a reference to obj is left of what was here */
                 }
                 if ((lbl_1_bss_53C == 0 && lbl_1_bss_538 == 0) || lbl_1_bss_53C != 0 && lbl_1_bss_32C >= 20 || lbl_1_bss_538 != 0 && 0.0f == lbl_1_bss_388) {
                     lbl_1_bss_328 = 4;
