@@ -169,8 +169,25 @@ void fn_1_13D70(s32 rank, s32 playerNo);
 void fn_1_142F4(s32 rank, s32 playerNo);
 void fn_1_148E4(s32 playerNo);
 void fn_1_14E48(s32 player1, s32 player2);
-void fn_1_15424(s32 player1, s32 player2, s32 player3);
-/* Part 3 */
+void fn_1_15424(s32 player1, s32 player2, s32 player3);/* Part 3 */
+void fn_1_15EF8(void);
+void fn_1_15AB0(s32 playerNo);
+void fn_1_18B50(void);
+void fn_1_18C68(void);
+void fn_1_18D80(void);
+void fn_1_18E98(s32 charNo);
+void fn_1_18FEC(s32 charNo);
+void fn_1_19140(s32 charNo);
+void fn_1_19294(s32 playerNo);
+void fn_1_1959C(void);
+s16 fn_1_196BC(s32 playerNo);
+void fn_1_19C84(s32 playerNo);
+void fn_1_1A524(s16 arg0, s32 arg1, s32 arg2);
+void fn_1_1A854(float x, float y, float z, float angle);
+void fn_1_1C300(s32 x, s32 y);
+void fn_1_1E56C(void);
+void fn_1_1E944(void);
+void fn_1_31FCC(void);
 void fn_1_1614C(void);
 void fn_1_16620(void);
 void fn_1_16A24(void);

@@ -627,7 +627,7 @@ void fn_1_C9B4(void)
                         mqBss_0 = HuPrcChildCreate(mqFn_8464, 100, 0x2000, 0, mqBss_254);
                     }
                     mqFn_E8A4(3);
-                } else if (mqBss_0 != NULL) {
+                } else if (mqBss_0) {
                     HuPrcKill(mqBss_0);
                     mqBss_0 = NULL;
                 }
@@ -691,16 +691,16 @@ void fn_1_CE28(s32 x, s32 y, s32 event, s32 mode)
 {
     s32 temp;
     float angle;
-    float value;
+    float time;
     float angle2;
-    float speed;
-    float value2;
-    float value3;
-    HuVecF vec8;
-    HuVecF vec14;
-    HuVecF vec20;
-    HuVecF vec2C;
-    HuVecF vec38;
+    float speedRot;
+    float rotY;
+    float tpLvl;
+    HuVecF pos;
+    HuVecF posOrg;
+    HuVecF speed;
+    HuVecF posEnd;
+    HuVecF posLight;
 
     angle = 0.0f;
     if (event != 8) {
@@ -710,70 +710,72 @@ void fn_1_CE28(s32 x, s32 y, s32 event, s32 mode)
     fn_1_DD10(x, y, temp);
     HuAudFXPlay(1276);
     angle = 0.0f;
-    value2 = 0.0f;
+    rotY = 0.0f;
     while (1) {
         HuPrcVSleep();
-        value2 = 180.0 * HuSin(angle);
-        Hu3DModelRotSet(lbl_1_bss_198[x][y], 0.0f, value2, 0.0f);
+        rotY = 180.0 * HuSin(angle);
+        Hu3DModelRotSet(lbl_1_bss_198[x][y], 0.0f, rotY, 0.0f);
         angle += 7.5f;
         if (angle >= 90.0f) {
             break;
         }
     }
     Hu3DModelRotSet(lbl_1_bss_198[x][y], 0.0f, 180.0f, 0.0f);
-    Hu3DModelPosGet(lbl_1_bss_198[x][y], &vec8);
+    Hu3DModelPosGet(lbl_1_bss_198[x][y], &posLight);
     Hu3DModelLayerSet(lbl_1_bss_198[x][y], 2);
-    Hu3DModelPosSet(lbl_1_bss_100, vec8.x, vec8.y, 10.0f + vec8.z);
+    Hu3DModelPosSet(lbl_1_bss_100, posLight.x, posLight.y, 10.0f + posLight.z);
     Hu3DModelLayerSet(lbl_1_bss_100, 1);
     Hu3DModelAttrReset(lbl_1_bss_100, 1);
     Hu3DModelAttrReset(lbl_1_bss_100, 0x40000002);
     if (event == 8) {
         fn_1_E7F4(8);
     } else {
-        Hu3DModelPosGet(lbl_1_bss_198[x][y], &vec38);
-        vec2C = vec38;
-        value = 0.0f;
-        vec14.x = 0.0f;
-        vec14.y = 0.0f;
-        vec14.z = 1500.0f;
+        Hu3DModelPosGet(lbl_1_bss_198[x][y], &pos);
+        posOrg = pos;
+        time = 0.0f;
+        posEnd.x = 0.0f;
+        posEnd.y = 0.0f;
+        posEnd.z = 1500.0f;
         angle = 180.0f;
-        speed = 30.0f;
+        speedRot = 30.0f;
         HuAudFXPlay(1277);
         while (1) {
             HuPrcVSleep();
-            vec20.x = (vec14.x - vec38.x) / (60.0f - value);
-            vec20.y = (vec14.y - vec38.y) / (60.0f - value);
-            vec20.z = (vec14.z - vec38.z) / (60.0f - value);
-            vec38.x += vec20.x;
-            vec38.y += vec20.y;
-            vec38.z += vec20.z;
-            value += 1.0f;
-            if (value > 60.0f) {
-                vec38 = vec14;
+            speed.x = (posEnd.x - pos.x) / (60.0f - time);
+            speed.y = (posEnd.y - pos.y) / (60.0f - time);
+            speed.z = (posEnd.z - pos.z) / (60.0f - time);
+            pos.x += speed.x;
+            pos.y += speed.y;
+            pos.z += speed.z;
+            time += 1.0f;
+            if (time > 60.0f) {
+                pos.x = posEnd.x;
+                pos.y = posEnd.y;
+                pos.z = posEnd.z;
                 break;
             }
-            Hu3DModelPosSetV(lbl_1_bss_198[x][y], &vec38);
-            angle += speed;
+            Hu3DModelPosSetV(lbl_1_bss_198[x][y], &pos);
+            angle += speedRot;
             Hu3DModelRotSet(lbl_1_bss_198[x][y], 0.0f, angle, 0.0f);
         }
         if (event != 8) {
             if (event == 0 || event == 1) {
                 HuPrcSleep(3);
                 fn_1_1A524(1, 0, 0);
-                fn_1_1A854(vec38.x, vec38.y, 10.0f + vec38.z, 0.0f);
+                fn_1_1A854(pos.x, pos.y, 10.0f + pos.z, 0.0f);
             } else if (event == 3) {
                 fn_1_1A524(1, 1, 0);
-                fn_1_1A854(vec38.x, vec38.y, 10.0f + vec38.z, 0.0f);
+                fn_1_1A854(pos.x, pos.y, 10.0f + pos.z, 0.0f);
                 HuPrcSleep(15);
-                Hu3DModelPosSet(lbl_1_bss_FE, vec38.x, vec38.y, 5.0f + vec38.z);
+                Hu3DModelPosSet(lbl_1_bss_FE, pos.x, pos.y, 5.0f + pos.z);
                 Hu3DModelLayerSet(lbl_1_bss_FE, 6);
                 Hu3DModelAttrReset(lbl_1_bss_FE, 1);
                 Hu3DModelTPLvlSet(lbl_1_bss_FE, 0.0f);
                 angle2 = 0.0f;
                 while (1) {
                     HuPrcVSleep();
-                    value3 = HuSin(angle2);
-                    Hu3DModelTPLvlSet(lbl_1_bss_FE, value3);
+                    tpLvl = HuSin(angle2);
+                    Hu3DModelTPLvlSet(lbl_1_bss_FE, tpLvl);
                     angle2 += 9.0f;
                     if (angle2 >= 180.0f) {
                         break;
@@ -782,12 +784,12 @@ void fn_1_CE28(s32 x, s32 y, s32 event, s32 mode)
                 Hu3DModelTPLvlSet(lbl_1_bss_FE, 0.0f);
                 Hu3DModelAttrSet(lbl_1_bss_FE, 1);
             } else if (event == 2) {
-                fn_1_D6EC(lbl_1_bss_62, vec38.x, vec38.y, vec38.z);
+                fn_1_D6EC(lbl_1_bss_62, pos.x, pos.y, pos.z);
             } else if (event == 4 || event == 7 || event == 5) {
-                fn_1_D6EC(lbl_1_bss_60, vec38.x, vec38.y, vec38.z);
+                fn_1_D6EC(lbl_1_bss_60, pos.x, pos.y, pos.z);
             } else if (event == 6) {
                 fn_1_1A524(1, 0, 1);
-                fn_1_1A854(vec38.x, vec38.y, 10.0f + vec38.z, 0.0f);
+                fn_1_1A854(pos.x, pos.y, 10.0f + pos.z, 0.0f);
             }
             if (mode == 0) {
                 fn_1_69D0(event);
@@ -800,26 +802,28 @@ void fn_1_CE28(s32 x, s32 y, s32 event, s32 mode)
         } else {
             HuPrcSleep(30);
         }
-        value = 0.0f;
-        vec14 = vec2C;
+        time = 0.0f;
+        posEnd = posOrg;
         angle = 180.0f;
-        speed = 30.0f;
+        speedRot = 30.0f;
         HuAudFXPlay(1297);
         while (1) {
             HuPrcVSleep();
-            vec20.x = (vec14.x - vec38.x) / (60.0f - value);
-            vec20.y = (vec14.y - vec38.y) / (60.0f - value);
-            vec20.z = (vec14.z - vec38.z) / (60.0f - value);
-            vec38.x += vec20.x;
-            vec38.y += vec20.y;
-            vec38.z += vec20.z;
-            value += 1.0f;
-            if (value > 60.0f) {
-                vec38 = vec14;
+            speed.x = (posEnd.x - pos.x) / (60.0f - time);
+            speed.y = (posEnd.y - pos.y) / (60.0f - time);
+            speed.z = (posEnd.z - pos.z) / (60.0f - time);
+            pos.x += speed.x;
+            pos.y += speed.y;
+            pos.z += speed.z;
+            time += 1.0f;
+            if (time > 60.0f) {
+                pos.x = posEnd.x;
+                pos.y = posEnd.y;
+                pos.z = posEnd.z;
                 break;
             }
-            Hu3DModelPosSetV(lbl_1_bss_198[x][y], &vec38);
-            angle += speed;
+            Hu3DModelPosSetV(lbl_1_bss_198[x][y], &pos);
+            angle += speedRot;
             Hu3DModelRotSet(lbl_1_bss_198[x][y], 0.0f, angle, 0.0f);
         }
     }
@@ -865,7 +869,7 @@ s32 fn_1_D94C(s32 x, s32 y)
     s32 i;
 
     for (i = 0; i < 5; i++) {
-        if (!fn_1_E69C(i, x, 2)) {
+        if (!fn_1_E69C(i, y, 2)) {
             return i;
         }
     }
@@ -893,6 +897,7 @@ s32 fn_1_DA48(void)
 {
     s32 event;
     s32 rank;
+    s32 eventF;
     s32 per;
     s32 round;
     s32 playerNum;
@@ -907,14 +912,18 @@ s32 fn_1_DA48(void)
     } else {
         per = lbl_1_data_C7C[playerNum - 2][rank - 1][round - 1];
     }
-    if (mqFn_11344(per)) {
+    eventF = mqFn_11344(per);
+    if (eventF != 0) {
         while (1) {
             event = fn_1_D9AC(frandmod(100), rank);
             if (quizWork->unk50 != 0) {
                 if (event + 4 == 5 && quizWork->difficulty == 4) {
                     continue;
                 }
-                if (event + 4 == 6 && !fn_1_639C()) {
+                if (event + 4 == 6) {
+                    if (fn_1_639C()) {
+                        break;
+                    }
                     continue;
                 }
             } else if (event == 2 && quizWork->difficulty == 0) {
