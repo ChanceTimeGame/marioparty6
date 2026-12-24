@@ -72,12 +72,12 @@ typedef struct MicQuizWork_s {
     s32 selPicture; //0x80
 } MICQUIZ_WORK;
 
-/* The answer times and results of the players */
+/* An item of the fruit quiz (mqBss_258) */
 typedef struct MicQuizEntry_s {
-    s32 unk0; //0x00
-    s32 unk4; //0x04
-    s32 unk8; //0x08
-    s32 unkC; //0x0C
+    s32 no; //0x00
+    s32 hintF; //0x04
+    HU3D_MODELID mdlId; //0x08
+    s32 usedF; //0x0C
 } MICQUIZ_ENTRY;
 
 void mqFn_122C(s32 arg0);

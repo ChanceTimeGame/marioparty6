@@ -9,7 +9,6 @@ extern const VoidFunc _dtors[];
 #include "REL/micquiz/micquiz_var.inc"
 
 /* .bss comes out in reverse definition order */
-GAMEMESID lbl_1_bss_18C; /* the start message */
 OMOBJMAN *lbl_1_bss_114;
 s32 lbl_1_bss_110; /* the light */
 s32 lbl_1_bss_10C; /* unused */

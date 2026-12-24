@@ -130,7 +130,7 @@ void fn_1_2A164(void)
     Hu3DModelLayerSet(lbl_1_bss_1B76[0], 2);
     Hu3DModelLayerSet(lbl_1_bss_1B76[1], 2);
     lbl_1_bss_FC = 0;
-    lbl_1_bss_18C = -1;
+    mqBss_98 = -1;
     lbl_1_bss_104 = 0.0f;
     HuMemMemoryNumSet(lbl_1_bss_1B28 = HuSprAnimMake(256, 256, 0), HU_MEMNUM_OVL);
     lbl_1_bss_1B28->bmp->palData = 0;
@@ -253,11 +253,11 @@ void fn_1_2B290(OMOBJ *obj)
     result = mqFn_11198();
     switch (lbl_1_bss_FC) {
         case 0:
-            lbl_1_bss_18C = GameMesCreate(2, 0);
+            mqBss_98 = GameMesCreate(2, 0);
             lbl_1_bss_FC = 1;
             break;
         case 1:
-            if (!GameMesStatGet(lbl_1_bss_18C)) {
+            if (!GameMesStatGet(mqBss_98)) {
                 lbl_1_bss_FC = 2;
             }
             break;

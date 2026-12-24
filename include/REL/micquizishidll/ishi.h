@@ -210,7 +210,7 @@ extern s32 lbl_1_bss_100;
 extern float lbl_1_bss_104;
 extern s32 lbl_1_bss_110;
 extern OMOBJMAN *lbl_1_bss_114;
-extern GAMEMESID lbl_1_bss_18C;
+extern GAMEMESID mqBss_98;
 extern OM_CAMERA_VIEW lbl_1_data_388;
 extern u32 lbl_1_data_3A4[6][4];
 extern u32 lbl_1_data_404[6];

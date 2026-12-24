@@ -3549,7 +3549,7 @@ void mqFn_1224C(s32 correctF, s32 playerNo)
         if (mqFn_12850(mqBss_21C - 1)) {
             s32 no = mqFn_12800(mqBss_21C - 1);
 
-            if (mqBss_258[no].unk4 != 0) {
+            if (mqBss_258[no].hintF != 0) {
                 mqFn_11C68(mqBss_1E4->charNo[playerNo], mqBss_21C - 1);
             } else {
                 mqFn_117FC(mqBss_1E4->charNo[playerNo], mqBss_21C - 1);
@@ -3590,7 +3590,7 @@ s32 mqFn_12800(s32 itemNo)
     s32 i;
 
     for (i = 0; i < 8; i++) {
-        if (itemNo == mqBss_258[i].unk0) {
+        if (itemNo == mqBss_258[i].no) {
             return i;
         }
     }
@@ -3602,7 +3602,7 @@ BOOL mqFn_12850(s32 itemNo)
     s32 i;
 
     for (i = 0; i < 8; i++) {
-        if (itemNo == mqBss_258[i].unk0 && mqBss_258[i].unkC == 0) {
+        if (itemNo == mqBss_258[i].no && mqBss_258[i].usedF == 0) {
             return TRUE;
         }
     }

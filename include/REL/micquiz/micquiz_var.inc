@@ -87,7 +87,8 @@ ANIMDATA *mqBss_A4;
 ANIMDATA *mqBss_A0;
 HUSPR_GROUPID mqBss_9C; /* "right" mark */
 HUSPR_GROUPID mqBss_9A; /* "wrong" mark */
-HUWINID mqBss_92[4];
+GAMEMESID mqBss_98; /* start message */
+HUWINID mqBss_92[3];
 HUWINID mqBss_90;
 HUWINID mqBss_8E;
 HUWINID mqBss_8C;

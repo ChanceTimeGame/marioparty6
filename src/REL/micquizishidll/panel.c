@@ -332,11 +332,11 @@ void fn_1_27CA0(OMOBJ *obj)
             }
             break;
         case 0:
-            lbl_1_bss_18C = GameMesCreate(2, 0);
+            mqBss_98 = GameMesCreate(2, 0);
             lbl_1_bss_FC = 1;
             break;
         case 1:
-            if (!GameMesStatGet(lbl_1_bss_18C)) {
+            if (!GameMesStatGet(mqBss_98)) {
                 lbl_1_bss_FC = 6;
                 lbl_1_bss_104 = 0.0f;
                 lbl_1_bss_18DC = HuPrcChildCreate(fn_1_28C98, 100, 0x1800, 0, lbl_1_bss_114);

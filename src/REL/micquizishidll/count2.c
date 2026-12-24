@@ -63,7 +63,7 @@ void fn_1_1706C(void)
 
     lbl_1_bss_FC = 4;
     lbl_1_bss_8C = 11.363636f;
-    lbl_1_bss_18C = -1;
+    mqBss_98 = -1;
     lbl_1_bss_100 = mqFn_90D4();
     lbl_1_bss_104 = 0.0f;
     Hu3DCameraCreate(1);
@@ -227,11 +227,11 @@ void fn_1_17BEC(OMOBJ *obj)
             }
             break;
         case 1:
-            lbl_1_bss_18C = GameMesCreate(2, 0);
+            mqBss_98 = GameMesCreate(2, 0);
             lbl_1_bss_FC = 2;
             break;
         case 2:
-            if (!GameMesStatGet(lbl_1_bss_18C)) {
+            if (!GameMesStatGet(mqBss_98)) {
                 lbl_1_bss_104 = 0.0f;
                 fn_1_83C();
                 lbl_1_bss_FC = 3;

@@ -47,7 +47,7 @@ void fn_1_14EE0(void)
     Hu3DShadowPosSet(&lbl_1_data_648, &lbl_1_data_654, &lbl_1_data_660);
     Hu3DShadowTPLvlSet(0.3f);
     lbl_1_bss_FC = 0;
-    lbl_1_bss_18C = -1;
+    mqBss_98 = -1;
     lbl_1_bss_100 = mqFn_90D4();
     lbl_1_bss_104 = 0.0f;
     lbl_1_bss_A4 = Hu3DModelCreateData(0xA40022);
@@ -163,11 +163,11 @@ void fn_1_1598C(OMOBJ *obj)
     mqFn_11198();
     switch (lbl_1_bss_FC) {
         case 0:
-            lbl_1_bss_18C = GameMesCreate(2, 0);
+            mqBss_98 = GameMesCreate(2, 0);
             lbl_1_bss_FC = 1;
             break;
         case 1:
-            if (!GameMesStatGet(lbl_1_bss_18C)) {
+            if (!GameMesStatGet(mqBss_98)) {
                 lbl_1_bss_FC = 2;
                 lbl_1_bss_8C = 11.111111f;
                 lbl_1_bss_104 = 0.0f;
