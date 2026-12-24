@@ -104,8 +104,10 @@ REL/m605DLL/game_object_man.cpp:
 	.rodata     start:0x00000830 end:0x00000870
 	.data       start:0x00001540 end:0x000015C8
 
-REL/m605DLL/tu_1B5A0.cpp:
+REL/m605DLL/hu_archive.cpp:
 	.text       start:0x0001B5A0 end:0x0001BBCC
+	.rodata     start:0x00000870 end:0x000008B0
+	.data       start:0x000015C8 end:0x00001610
 
 REL/m605DLL/divide.cpp:
 	.text       start:0x0001BBCC end:0x0001BCB0
@@ -130,8 +132,13 @@ REL/m605DLL/minigame_core.cpp:
 	.data       start:0x00001630 end:0x00001668
 	.bss        start:0x000000D8 end:0x000000E4
 
-REL/m605DLL/tu_1D7E8.cpp:
-	.text       start:0x0001D7E8 end:0x0001DD60
+REL/m605DLL/misc_diff_deg.cpp:
+	.text       start:0x0001D7E8 end:0x0001DA04
+	.rodata     start:0x00000948 end:0x000009A0
+
+REL/m605DLL/misc_rotarc.cpp:
+	.text       start:0x0001DA04 end:0x0001DD60
+	.rodata     start:0x000009A0 end:0x00000A08
 
 REL/m605DLL/model.cpp:
 	.text       start:0x0001DD60 end:0x0001F1F0
@@ -143,8 +150,20 @@ REL/m605DLL/mt19937.cpp:
 	.text       start:0x0001F1F0 end:0x000201F0
 	.rodata     start:0x00000A10 end:0x00000A80
 
-REL/m605DLL/tu_201F0.cpp:
-	.text       start:0x000201F0 end:0x00021930
+REL/m605DLL/octtree.cpp:
+	.text       start:0x000201F0 end:0x000204F4
+	.rodata     start:0x00000A80 end:0x00000AC0
+	.data       start:0x00001688 end:0x000016A0
+
+REL/m605DLL/octtree_debug.cpp:
+	.text       start:0x000204F4 end:0x000215B0
+	.rodata     start:0x00000AC0 end:0x00000B48
+	.data       start:0x000016A0 end:0x000016E8
+
+REL/m605DLL/octtree_man.cpp:
+	.text       start:0x000215B0 end:0x00021930
+	.rodata     start:0x00000B48 end:0x00000B88
+	.data       start:0x000016E8 end:0x00001750
 
 REL/m605DLL/particle.cpp:
 	.text       start:0x00021930 end:0x00021C14
@@ -197,6 +216,8 @@ REL/m605DLL/thread.cpp:
 	.data       start:0x000018A0 end:0x0000194C
 	.bss        start:0x00000AC0 end:0x00000AC1
 
-REL/m605DLL/tu_26A84.cpp:
+REL/m605DLL/tri_colli.cpp:
 	.text       start:0x00026A84 end:0x00029BC8
+	.rodata     start:0x00000E20 end:0x00000E78
+	.data       start:0x00001950 end:0x000019BD
 	.bss        start:0x00000AC8 end:0x00000AD9
