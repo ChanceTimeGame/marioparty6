@@ -38,7 +38,7 @@ void mqFn_12A4(void)
 
     mask = 0;
     for (i = 0; i < 4; i++) {
-        if (mqFn_9148(i) == 0) {
+        if (!mqFn_9148(i)) {
             mask |= 1 << i;
         }
     }
@@ -203,9 +203,9 @@ void mqFn_1DF0(void)
     }
 }
 
-void mqFn_1E30(s16 choice)
+s16 mqFn_1E30(s16 choice)
 {
-    HuWinChoiceGet(mqBss_86, choice);
+    return HuWinChoiceGet(mqBss_86, choice);
 }
 
 void mqFn_1E64(s32 no, u32 mess, s16 insertNo)
@@ -542,7 +542,7 @@ void mqFn_2DA0(void)
     mqBss_2D8[0] = HuSprGrpCreate(8);
     HuSprGrpPosSet(mqBss_2D8[0], 493.0f, 386.0f);
     for (i = 0; i < 4; i++) {
-        if (mqFn_9148(i) == 0) {
+        if (!mqFn_9148(i)) {
             mqBss_15C[i] = HuSprAnimDataRead(0x9B0000);
             HuSprGrpMemberSet(mqBss_2D8[0], i + 4, HuSprCreate(mqBss_15C[i], 48, 0));
             HuSprPosSet(mqBss_2D8[0], i + 4, -23.0f, -25.0f);
@@ -714,7 +714,7 @@ void mqFn_48A4(void)
     mqBss_2D8[0] = HuSprGrpCreate(8);
     HuSprGrpPosSet(mqBss_2D8[0], 493.0f, 386.0f);
     for (i = 0; i < 4; i++) {
-        if (mqFn_9148(i) == 0) {
+        if (!mqFn_9148(i)) {
             mqBss_15C[i] = HuSprAnimDataRead(0x9B0000);
             HuSprGrpMemberSet(mqBss_2D8[0], i + 4, HuSprCreate(mqBss_15C[i], 48, 0));
             HuSprPosSet(mqBss_2D8[0], i + 4, -23.0f, -25.0f);
@@ -875,7 +875,7 @@ void mqFn_571C(void)
     mqBss_2D8[0] = HuSprGrpCreate(8);
     HuSprGrpPosSet(mqBss_2D8[0], 493.0f, 386.0f);
     for (i = 0; i < 4; i++) {
-        if (mqFn_9148(i) == 0) {
+        if (!mqFn_9148(i)) {
             mqBss_15C[i] = HuSprAnimDataRead(0x9B0000);
             HuSprGrpMemberSet(mqBss_2D8[0], i + 4, HuSprCreate(mqBss_15C[i], 48, 0));
             HuSprPosSet(mqBss_2D8[0], i + 4, -23.0f, -25.0f);
