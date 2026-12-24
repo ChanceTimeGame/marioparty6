@@ -1,6 +1,8 @@
 /* com.cpp -- who moves the players. */
 #include "REL/m628DLL/com.h"
 #include "REL/m628DLL/com_info.h"
+#include "REL/m628DLL/light_com.h"
+#include "REL/m628DLL/light_player.h"
 #include "REL/m628DLL/player.h"
 #include "REL/m628DLL/random.h"
 #include "REL/m628DLL/util.h"
@@ -70,13 +72,13 @@ void CLightCom::update()
     on_update(&m_pad);
 }
 
-CLightHuman::CLightHuman(CLight *light) : CLightCom(light) {}
+CLightHuman::CLightHuman(CLightPlayer *player) : CLightCom(player) {}
 
 CLightCom::~CLightCom() {}
 
 void CLightHuman::on_update(CPadInput *pad)
 {
-    int padNo = m_light->m_info.getPadNo();
+    int padNo = m_player->getPadNo();
     float x = HuPadStkXf[padNo];
     float y = HuPadSubStkYf[padNo];
     double len = sqrt(x * x + y * y);
@@ -242,7 +244,7 @@ Vec CComPlayer::findGoal()
     return info->getCorner(area);
 }
 
-CLightPlayer::CLightPlayer(CLight *light, int level) : CLightCom(light)
+CLightComPlayer::CLightComPlayer(CLightPlayer *player, int level) : CLightCom(player)
 {
     m_time = 0.0f;
     m_level = level;
@@ -253,30 +255,30 @@ CLightPlayer::CLightPlayer(CLight *light, int level) : CLightCom(light)
     m_stick.x = 0.0f;
     m_stick.y = 0.0f;
     m_stick.z = 0.0f;
-    setProc(&CLightPlayer::procSelect);
+    setProc(&CLightComPlayer::procSelect);
 }
 
-CLightPlayer::~CLightPlayer() {}
+CLightComPlayer::~CLightComPlayer() {}
 
-void CLightPlayer::on_update(CPadInput *pad)
+void CLightComPlayer::on_update(CPadInput *pad)
 {
     if (m_proc) {
         (this->*m_proc)(pad);
     }
 }
 
-void CLightPlayer::procSelect(CPadInput *pad)
+void CLightComPlayer::procSelect(CPadInput *pad)
 {
     pad->x = m_stick.x;
     pad->y = m_stick.y;
     pad->len = m_stick.z;
     selectTarget();
-    setProc(&CLightPlayer::procFollow);
+    setProc(&CLightComPlayer::procFollow);
 }
 
-void CLightPlayer::procFollow(CPadInput *pad)
+void CLightComPlayer::procFollow(CPadInput *pad)
 {
-    const Vec &pos = m_light->getPos();
+    const Vec &pos = m_player->getLightPos();
     Vec target = getTargetPos();
     Vec dir;
     PSVECSubtract(&target, &pos, &dir);
@@ -289,10 +291,10 @@ void CLightPlayer::procFollow(CPadInput *pad)
     if (m_time < m_wait) {
         return;
     }
-    setProc(&CLightPlayer::procSelect);
+    setProc(&CLightComPlayer::procSelect);
 }
 
-void CLightPlayer::selectTarget()
+void CLightComPlayer::selectTarget()
 {
     static int s_reverse[] = { 2, 3, 4, 5 };
     static const float s_wait[] = { 1.0f, 3.0f, 4.0f, 5.0f };
@@ -323,7 +325,7 @@ void CLightPlayer::selectTarget()
     m_count++;
 }
 
-Vec CLightPlayer::getTargetPos()
+Vec CLightComPlayer::getTargetPos()
 {
     Vec pos;
 
@@ -332,7 +334,7 @@ Vec CLightPlayer::getTargetPos()
     pos.z = 0.0f;
     CComInfo *info = CComInfo::getInstance();
     if (info->isOut(m_target)) {
-        setProc(&CLightPlayer::procSelect);
+        setProc(&CLightComPlayer::procSelect);
     } else {
         CopyVec(pos, info->getPos(m_target));
     }

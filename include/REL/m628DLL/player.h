@@ -26,13 +26,5 @@ public:
     char m_9D[0xF];
     bool m_AC;
 };
-class CLight {
-public:
-    const Vec &getPos() const { return m_pos; }
-    char m_0[0x10];
-    CPlayerInfo m_info;
-    char m_14[0x3C];
-    Vec m_pos;
-};
 }
 #endif

@@ -16,12 +16,14 @@ REL/m628DLL/tu_452C.cpp:
 
 REL/m628DLL/com.cpp:
 	.text       start:0x00004EF0 end:0x00006B24
-	.rodata     start:0x000000C8 end:0x00000158
+	.rodata     start:0x000000C8 end:0x00000154
 	.data       start:0x00000200 end:0x000002D0
 
-REL/m628DLL/tu_4D4C.cpp:
+REL/m628DLL/effect.cpp:
 	.text       start:0x00006B24 end:0x0000FE08
 	.ctors      start:0x00000008 end:0x0000000C
+	.rodata     start:0x00000158 end:0x000002A4
+	.data       start:0x000002D0 end:0x00000674
 
 REL/m628DLL/tu_FE08.cpp:
 	.text       start:0x0000FE08 end:0x00011FB8

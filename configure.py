@@ -2121,7 +2121,7 @@ config.libs = [
             Object(NonMatching, "REL/m628DLL/tu_0000.cpp"),
             Object(NonMatching, "REL/m628DLL/tu_452C.cpp"),
             Object(Matching, "REL/m628DLL/com.cpp"),
-            Object(NonMatching, "REL/m628DLL/tu_4D4C.cpp"),
+            Object(NonMatching, "REL/m628DLL/effect.cpp"),
             Object(NonMatching, "REL/m628DLL/tu_FE08.cpp"),
             Object(NonMatching, "REL/m628DLL/tu_11FB8.cpp"),
             Object(NonMatching, "REL/m628DLL/tu_13500.cpp"),

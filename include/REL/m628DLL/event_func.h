@@ -9,7 +9,6 @@ template <class F>
 class CEventFunc : public CEventHandler {
 public:
     CEventFunc(const F &func) : m_func(func) {}
-    virtual ~CEventFunc() {}
     virtual void exec(const CEvent *event) { m_func(event); }
 
 private:
