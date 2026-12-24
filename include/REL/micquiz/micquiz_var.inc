@@ -24,7 +24,8 @@ HUWINID mqBss_210;
 s32 mqBss_20C;
 s32 mqBss_208;
 s32 mqBss_204;
-HUSPR_GROUPID mqBss_1F8[6];
+ANIMDATA *mqBss_200;
+HUSPR_GROUPID mqBss_1F8[4];
 s32 mqBss_1F4; /* the music */
 float mqBss_1F0; /* position of the panel bss_178 */
 float mqBss_1EC;

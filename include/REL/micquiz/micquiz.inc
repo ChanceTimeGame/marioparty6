@@ -1872,7 +1872,7 @@ s32 mqFn_931C(void)
 
 s32 mqFn_9330(void)
 {
-    return mqBss_1E4->unk4C;
+    return mqBss_1E4->event;
 }
 
 void mqFn_9344(void)
@@ -2150,7 +2150,7 @@ void mqFn_B664(s32 mode)
     mqBss_240 = 1;
     mqBss_4 = 0;
     mqFn_935C();
-    mqBss_1E4->unk16 = mqBss_248 = mqFn_9134();
+    mqBss_1E4->unk16[0] = mqBss_248 = mqFn_9134();
     mqFn_EC18(mqBss_204, mqBss_248);
     mqFn_12D78();
     mqFn_E8A4(0);
@@ -2228,7 +2228,7 @@ void mqFn_B664(s32 mode)
             mqFn_868C(1);
             mqBss_238 = 1;
             mqFn_888C(1, mqFn_9330());
-            mqBss_1E4->unk14 = 0;
+            mqBss_1E4->unk14[0] = 0;
             goto end;
         } else if (mqBss_23C == 2) {
             if (mqFn_9330() == 3 && !retryF) {
@@ -2245,7 +2245,7 @@ void mqFn_B664(s32 mode)
                 mqFn_100E0(mode, 0);
                 mqFn_92D4();
                 mqBss_238 = 0;
-                mqBss_1E4->unk14 = 1;
+                mqBss_1E4->unk14[0] = 1;
                 if (mqBss_24C == 0) {
                     mqFn_77FC(4);
                 }
@@ -2257,7 +2257,7 @@ void mqFn_B664(s32 mode)
                 mqFn_100E0(mode, 1);
                 mqFn_92F8();
                 mqBss_238 = 0;
-                mqBss_1E4->unk14 = 1;
+                mqBss_1E4->unk14[0] = 1;
                 if (mqBss_24C == 0) {
                     mqFn_77FC(4);
                 }
@@ -2297,13 +2297,13 @@ void mqFn_B664(s32 mode)
             mqFn_9CCC();
             mqFn_92F8();
             mqBss_238 = 0;
-            mqBss_1E4->unk15 = 2;
+            mqBss_1E4->unk14[1] = 2;
             goto end;
         }
         for (i = 0; i < GW_PLAYER_MAX; i++) {
             if (mqFn_9148(i) && i != mqFn_9134() && (HuPadBtnDown[i] & PAD_BUTTON_A)) {
                 HuAudFXPlay(0x4F7);
-                mqBss_1E4->unk17 = mqBss_248 = i;
+                mqBss_1E4->unk16[1] = mqBss_248 = i;
                 mqBss_230 = 1;
                 mqFn_12D78();
                 mqFn_E8A4(1);
@@ -2341,7 +2341,7 @@ answer:
             mqBss_230 = 1;
             mqBss_238 = 1;
             mqFn_868C(1);
-            mqBss_1E4->unk15 = 0;
+            mqBss_1E4->unk14[1] = 0;
             mqFn_888C(1, mqFn_9330());
             break;
         } else if (mqBss_23C == 2) {
@@ -2350,7 +2350,7 @@ answer:
             mqFn_100E0(mode, 1);
             mqFn_92F8();
             mqBss_238 = 0;
-            mqBss_1E4->unk15 = 1;
+            mqBss_1E4->unk14[1] = 1;
             mqFn_888C(1, mqFn_9330());
             break;
         } else if (mqBss_23C == -2) {
@@ -2429,7 +2429,7 @@ void mqFn_CD50(s32 mode)
     mqBss_244 = 0;
     mqBss_240 = 1;
     mqFn_935C();
-    mqBss_1E4->unk16 = mqBss_248 = mqFn_9134();
+    mqBss_1E4->unk16[0] = mqBss_248 = mqFn_9134();
     mqFn_EC18(mqBss_204, mqBss_248);
     mqFn_12D78();
     mqFn_E8A4(0);
@@ -2509,19 +2509,19 @@ void mqFn_CD50(s32 mode)
             }
             mqBss_238 = 1;
             mqFn_888C(1, mqFn_9330());
-            mqBss_1E4->unk14 = 0;
-            mqFn_1224C(mqBss_238, mqBss_1E4->unk16);
+            mqBss_1E4->unk14[0] = 0;
+            mqFn_1224C(mqBss_238, mqBss_1E4->unk16[0]);
             goto end;
         } else if (mqBss_23C == 2) {
             mqFn_888C(0, mqFn_9330());
             mqBss_230 = 1;
             mqBss_240 = 0;
             mqBss_238 = 0;
-            mqBss_1E4->unk14 = 1;
+            mqBss_1E4->unk14[0] = 1;
             if (mqBss_24C == 0) {
                 mqFn_77FC(4);
             }
-            mqFn_1224C(mqBss_238, mqBss_1E4->unk16);
+            mqFn_1224C(mqBss_238, mqBss_1E4->unk16[0]);
             mqFn_92D4();
             break;
         } else if (mqBss_23C == -2) {
@@ -2560,13 +2560,13 @@ void mqFn_CD50(s32 mode)
             mqFn_9CCC();
             mqFn_92F8();
             mqBss_238 = 0;
-            mqBss_1E4->unk15 = 2;
+            mqBss_1E4->unk14[1] = 2;
             goto end;
         }
         for (i = 0; i < GW_PLAYER_MAX; i++) {
             if (mqFn_9148(i) && i != mqFn_9134() && (HuPadBtnDown[i] & PAD_BUTTON_A)) {
                 HuAudFXPlay(0x4F7);
-                mqBss_1E4->unk17 = mqBss_248 = i;
+                mqBss_1E4->unk16[1] = mqBss_248 = i;
                 mqBss_230 = 1;
                 mqFn_12D78();
                 mqFn_E8A4(1);
@@ -2604,14 +2604,14 @@ answer:
         } else if (mqBss_23C == 1) {
             mqBss_230 = 1;
             mqBss_238 = 1;
-            mqBss_1E4->unk15 = 0;
-            mqFn_1224C(mqBss_238, mqBss_1E4->unk17);
+            mqBss_1E4->unk14[1] = 0;
+            mqFn_1224C(mqBss_238, mqBss_1E4->unk16[1]);
             break;
         } else if (mqBss_23C == 2) {
             mqBss_230 = 1;
             mqBss_238 = 0;
-            mqBss_1E4->unk15 = 1;
-            mqFn_1224C(mqBss_238, mqBss_1E4->unk17);
+            mqBss_1E4->unk14[1] = 1;
+            mqFn_1224C(mqBss_238, mqBss_1E4->unk16[1]);
             break;
         } else if (mqBss_23C == -2) {
             mqFn_9AA0();
@@ -2951,7 +2951,7 @@ void mqFn_EE48(void)
     mqFn_9CCC();
     mqFn_92D4();
     mqBss_238 = 0;
-    mqBss_1E4->unk14 = 2;
+    mqBss_1E4->unk14[0] = 2;
     mqFn_90FC(mqBss_248, mqBss_22C, mqBss_238);
     mqBss_214 = 4;
     do {
@@ -2998,7 +2998,7 @@ void mqFn_F40C(void)
     mqFn_9CCC();
     mqFn_92D4();
     mqBss_238 = 0;
-    mqBss_1E4->unk14 = 2;
+    mqBss_1E4->unk14[0] = 2;
     mqFn_90FC(mqBss_248, mqBss_22C, mqBss_238);
     mqFn_92D4();
     mqBss_214 = 4;

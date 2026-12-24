@@ -41,23 +41,22 @@ enum {
 typedef struct MicQuizWork_s {
     s32 playerF[4]; //0x00
     u8 playerNum; //0x10
-    u8 quizNo; //0x11
+    u8 quizNo; //0x11 the turn, from 1
     u8 turnPlayer; //0x12
     s8 winPlayer; //0x13
-    u8 unk14; //0x14
-    u8 unk15; //0x15
-    s8 unk16; //0x16
-    s8 unk17; //0x17
+    s8 unk14[2]; //0x14
+    s8 unk16[2]; //0x16 players, -1: none
     s32 unk18; //0x18
     s16 unk1C; //0x1C
     u8 difficulty; //0x1E
-    u8 unk1F; //0x1F
+    u8 prevDifficulty; //0x1F
     u8 type; //0x20
-    s32 unk24[6]; //0x24
+    u8 prevType; //0x21
+    u8 panelF[5][5]; //0x22
     s16 score[4]; //0x3C
-    u8 unk44[4]; //0x44
+    u8 rank[4]; //0x44 from 1
     u8 charNo[4]; //0x48
-    u16 unk4C; //0x4C
+    u16 event; //0x4C the event of the panel, 8: none
     s32 unk50; //0x50
     s32 unk54; //0x54
     s32 unk58; //0x58

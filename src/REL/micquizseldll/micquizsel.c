@@ -101,11 +101,11 @@ void fn_1_244(OMOBJ *obj)
                 mqBss_1E4->difficulty = mqBss_1E4->selDifficulty;
                 mqBss_1E4->type = mqBss_1E4->selType;
                 mqBss_1E4->turnPlayer = 0;
-                mqBss_1E4->unk4C = 8;
+                mqBss_1E4->event = 8;
                 for (i = 0; i < 4; i++) {
                     mqBss_1E4->score[i] = 0;
                     mqBss_1E4->charNo[i] = GwPlayerConf[i].charNo;
-                    mqBss_1E4->unk44[i] = 1;
+                    mqBss_1E4->rank[i] = 1;
                 }
                 mqBss_1E4->playerNum = 0;
                 for (i = 0; i < 4; i++) {
@@ -124,10 +124,10 @@ void fn_1_244(OMOBJ *obj)
                     mqBss_1E4->unk50 = 0;
                 }
                 if (mqBss_1E4->selType == 6) {
-                    mqBss_1E4->unk4C = 3;
+                    mqBss_1E4->event = 3;
                 }
                 if (mqBss_1E4->selType == 7) {
-                    mqBss_1E4->unk4C = 8;
+                    mqBss_1E4->event = 8;
                 }
                 if (mqBss_1E4->selType == 2) {
                     if (mqBss_1E4->randF != 0) {
