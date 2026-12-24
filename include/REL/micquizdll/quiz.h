@@ -34,6 +34,9 @@ typedef struct QuizWork_s {
 
 #define quizWork ((QUIZ_WORK *)mqBss_1E4)
 
+/* The flash sprite's picture, behind the four groups of mqBss_1F8 */
+#define mqBss_200 (*(ANIMDATA **)&mqBss_1F8[4])
+
 int _prolog(void);
 void _epilog(void);
 void ObjectSetup(void);
@@ -61,7 +64,7 @@ void fn_1_62C8(void);
 s32 fn_1_632C(void);
 s32 fn_1_639C(void);
 s32 fn_1_640C(void);
-u8 fn_1_6478(void);
+s32 fn_1_6478(void);
 void fn_1_6514(void);
 void fn_1_6628(void);
 void fn_1_69D0(s32 no);
@@ -85,13 +88,13 @@ void fn_1_A18C(s32 playerNo, s32 score);
 void fn_1_A290(OMOBJ *obj);
 void fn_1_A308(void);
 void fn_1_A348(OMOBJ *obj);
-void fn_1_A3B4(s32 no, s32 motNo, u32 attr, float time);
+void fn_1_A3B4(s32 no, s32 motNo, float time, u32 attr);
 void fn_1_A484(s32 no);
-void fn_1_A4CC(s32 motNo, u32 attr, float time);
+void fn_1_A4CC(s32 motNo, float time, u32 attr);
 
 /* Part 2 */
 void fn_1_A570(void);
-void fn_1_A678(s32 playerNo, s32 motNo, u32 attr, float time);
+void fn_1_A678(s32 playerNo, s32 motNo, float time, u32 attr);
 void fn_1_A748(s32 playerNo);
 void fn_1_A790(s32 type, s32 time);
 void fn_1_A7E4(s32 type, s32 time);
@@ -108,12 +111,12 @@ HU3D_PARMANID fn_1_C1DC(ANIMDATA *anim, s32 no, HuVecF *pos);
 void fn_1_C320(s32 dstPlayer, s32 srcPlayer, s32 num);
 s32 fn_1_C458(void);
 void fn_1_C9B4(void);
-s32 fn_1_CBAC(u8 x, u8 y);
+s32 fn_1_CBAC(s32 x, s32 y);
 void fn_1_CE28(s32 x, s32 y, s32 event, s32 mode);
 void fn_1_D6EC(HU3D_MODELID modelId, float x, float y, float z);
 void fn_1_D870(s32 x, s32 y);
 void fn_1_D8C4(s32 x, s32 y);
-s32 fn_1_D94C(s32 y);
+s32 fn_1_D94C(s32 x, s32 y);
 s32 fn_1_D9AC(s32 value, s32 rank);
 s32 fn_1_DA48(void);
 void fn_1_DD10(s32 x, s32 y, s32 bank);
@@ -124,14 +127,14 @@ void fn_1_E474(void);
 void fn_1_E634(HuVecF *vec, float x, float y, float z);
 void fn_1_E644(s32 x, s32 y, s32 flag);
 void fn_1_E670(s32 x, s32 y, s32 flag);
-s32 fn_1_E69C(s32 x, s32 y, s32 flag);
+u32 fn_1_E69C(s32 x, s32 y, s32 flag);
 void fn_1_E6C0(s32 x, s32 y, s32 playerNo, s32 correctF);
 void fn_1_E7F4(s32 event);
 void fn_1_E80C(void);
-void fn_1_E824(void);
+void fn_1_E824(OMOBJ *obj);
 void fn_1_E91C(void);
-void fn_1_EF58(void);
-void fn_1_F084(void);
+s16 fn_1_EF58(void);
+s16 fn_1_F084(void);
 void fn_1_F1B0(void);
 void fn_1_F3CC(s32 playerNo);
 void fn_1_F568(void);
@@ -166,25 +169,8 @@ void fn_1_13D70(s32 rank, s32 playerNo);
 void fn_1_142F4(s32 rank, s32 playerNo);
 void fn_1_148E4(s32 playerNo);
 void fn_1_14E48(s32 player1, s32 player2);
-void fn_1_15424(s32 player1, s32 player2, s32 player3);/* Part 3 */
-void fn_1_15EF8(void);
-void fn_1_15AB0(s32 playerNo);
-void fn_1_18B50(void);
-void fn_1_18C68(void);
-void fn_1_18D80(void);
-void fn_1_18E98(s32 charNo);
-void fn_1_18FEC(s32 charNo);
-void fn_1_19140(s32 charNo);
-void fn_1_19294(s32 playerNo);
-void fn_1_1959C(void);
-s16 fn_1_196BC(s32 playerNo);
-void fn_1_19C84(s32 playerNo);
-void fn_1_1A524(s16 arg0, s32 arg1, s32 arg2);
-void fn_1_1A854(float x, float y, float z, float angle);
-void fn_1_1C300(s32 x, s32 y);
-void fn_1_1E56C(void);
-void fn_1_1E944(void);
-void fn_1_31FCC(void);
+void fn_1_15424(s32 player1, s32 player2, s32 player3);
+/* Part 3 */
 void fn_1_1614C(void);
 void fn_1_16620(void);
 void fn_1_16A24(void);

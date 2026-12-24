@@ -1,3 +1,5 @@
+#include "stdio.h"
+
 /* The quiz board: player motions, scores, choosing a panel, the panel events and the host's messages */
 
 /* The effects at the pipes when stars are taken: [the taker, the victim] */
@@ -41,7 +43,7 @@ void fn_1_A570(void)
     fn_1_A7E4(0, 20);
 }
 
-void fn_1_A678(s32 playerNo, s32 motNo, u32 attr, float time)
+void fn_1_A678(s32 playerNo, s32 motNo, float time, u32 attr)
 {
     HU3D_MOTIONID motId;
 
@@ -198,7 +200,7 @@ void fn_1_ABF4(void)
 
     proc = NULL;
     playerNo = quizWork->winPlayer;
-    event = quizWork->event;
+    event = mqFn_9330();
     if (event == 6 && (quizWork->unk14[0] != 1 || quizWork->unk14[1] != 1)) {
         if (quizWork->unk14[0] == 2 || quizWork->unk14[1] == 2) {
             return;
@@ -313,7 +315,7 @@ void fn_1_ABF4(void)
         HuAudFXPlay(1293);
         Hu3DParManAttrReset(lbl_1_bss_1E4[1], HU3D_PARMAN_ATTR_TIMEUP);
         HuAudFXPlay(lbl_1_data_3E0[quizWork->charNo[dstPlayer]]);
-        fn_1_A678(dstPlayer, 8, 0, 8.0f);
+        fn_1_A678(dstPlayer, 8, 8.0f, 0);
         fn_1_9F38(dstPlayer, score);
         HuPrcSleep(80);
         Hu3DParManAttrSet(lbl_1_bss_1E4[1], HU3D_PARMAN_ATTR_TIMEUP);
@@ -322,7 +324,7 @@ void fn_1_ABF4(void)
         Hu3DParManAttrReset(lbl_1_bss_1E4[0], HU3D_PARMAN_ATTR_TIMEUP);
         HuPrcSleep(20);
         CharMotionVoiceOnSet(quizWork->charNo[playerNo], lbl_1_data_420[5], FALSE);
-        fn_1_A678(playerNo, 5, 0, 8.0f);
+        fn_1_A678(playerNo, 5, 8.0f, 0);
         fn_1_9DB8(playerNo, score);
         HuPrcSleep(60);
         Hu3DParManAttrSet(lbl_1_bss_1E4[0], HU3D_PARMAN_ATTR_TIMEUP);
@@ -347,8 +349,8 @@ void fn_1_ABF4(void)
         Hu3DModelCameraSet(lbl_1_bss_20C[playerNo], 4);
         Hu3DModelPosSet(lbl_1_bss_20C[playerNo], lbl_1_data_83C[playerNo].x, lbl_1_data_83C[playerNo].y, lbl_1_data_83C[playerNo].z);
         fn_1_1959C();
-        fn_1_A678(playerNo, 0, HU3D_MOTATTR_LOOP, 8.0f);
-        fn_1_A678(dstPlayer, 0, HU3D_MOTATTR_LOOP, 8.0f);
+        fn_1_A678(playerNo, 0, 8.0f, HU3D_MOTATTR_LOOP);
+        fn_1_A678(dstPlayer, 0, 8.0f, HU3D_MOTATTR_LOOP);
         mqFn_1C80();
         if (quizWork->unk14[0] == 1) {
             proc = HuPrcCreate(fn_1_9860, 100, 0x1800, 0);
@@ -356,7 +358,7 @@ void fn_1_ABF4(void)
             fn_1_112B0();
             HuPrcSleep(185);
             playerNo2 = quizWork->unk16[0];
-            fn_1_A678(playerNo2, 0, HU3D_MOTATTR_LOOP, 16.0f);
+            fn_1_A678(playerNo2, 0, 16.0f, HU3D_MOTATTR_LOOP);
         }
     }
 }
@@ -392,8 +394,7 @@ s32 fn_1_BE70(void)
     s32 temp6;
 
     proc = NULL;
-    temp6 = quizWork->turnPlayer;
-    temp2 = temp6;
+    temp2 = mqFn_9134();
     lbl_1_bss_1C = 1;
     mqFn_E8A4(1);
     proc = HuPrcChildCreate(fn_1_C9B4, 100, 0x1800, 0, lbl_1_bss_288);
@@ -507,11 +508,11 @@ s32 fn_1_C458(void)
 {
     s32 playerNo;
     HUPROCESS *proc;
-    u8 y;
+    s32 y;
     s32 result;
 
     proc = NULL;
-    playerNo = quizWork->turnPlayer;
+    playerNo = mqFn_9134();
     if (HuMCMicGet() == 1) {
         while (1) {
             lbl_1_bss_1C = 1;
@@ -610,7 +611,7 @@ void fn_1_C9B4(void)
                 if (HuMCSelModeGet() == 1) {
                     if (temp == 0) {
                         quizWork->pauseEnableF = 0;
-                        if (mqBss_0 == NULL) {
+                        if (!mqBss_0) {
                             mqBss_0 = HuPrcChildCreate(mqFn_8464, 100, 0x2000, 0, mqBss_254);
                         }
                         mqFn_E8A4(3);
@@ -622,7 +623,7 @@ void fn_1_C9B4(void)
             } else {
                 if (HuMCButtonGet()) {
                     quizWork->pauseEnableF = 0;
-                    if (lbl_1_bss_1C != 0 && mqBss_0 == NULL) {
+                    if (lbl_1_bss_1C != 0 && !mqBss_0) {
                         mqBss_0 = HuPrcChildCreate(mqFn_8464, 100, 0x2000, 0, mqBss_254);
                     }
                     mqFn_E8A4(3);
@@ -633,7 +634,7 @@ void fn_1_C9B4(void)
                 if (HuMCButtonDownGet()) {
                     if (temp == 0) {
                         quizWork->pauseEnableF = 0;
-                        if (mqBss_0 == NULL) {
+                        if (!mqBss_0) {
                             mqBss_0 = HuPrcChildCreate(mqFn_8464, 100, 0x2000, 0, mqBss_254);
                         }
                         mqFn_E8A4(3);
@@ -646,12 +647,12 @@ void fn_1_C9B4(void)
     }
 }
 
-s32 fn_1_CBAC(u8 x, u8 y)
+s32 fn_1_CBAC(s32 x, s32 y)
 {
     s32 temp;
     s32 temp2;
 
-    temp = fn_1_D94C(x);
+    temp = fn_1_D94C(x, y);
     if (temp == -1) {
         HuAudFXPlay(4);
         fn_1_11BB0();
@@ -859,12 +860,12 @@ void fn_1_D8C4(s32 x, s32 y)
     Hu3DMotionTimeSet(lbl_1_bss_198[x][y], 0.0f);
 }
 
-s32 fn_1_D94C(s32 y)
+s32 fn_1_D94C(s32 x, s32 y)
 {
     s32 i;
 
     for (i = 0; i < 5; i++) {
-        if (!fn_1_E69C(i, y, 2)) {
+        if (!fn_1_E69C(i, x, 2)) {
             return i;
         }
     }
@@ -1082,7 +1083,7 @@ void fn_1_E670(s32 x, s32 y, s32 flag)
     quizWork->panelF[x][y] &= ~flag;
 }
 
-s32 fn_1_E69C(s32 x, s32 y, s32 flag)
+u32 fn_1_E69C(s32 x, s32 y, s32 flag)
 {
     return quizWork->panelF[x][y] & flag;
 }
@@ -1127,7 +1128,7 @@ void fn_1_E80C(void)
     quizWork->event = 8;
 }
 
-void fn_1_E824(void)
+void fn_1_E824(OMOBJ *obj)
 {
     s32 i;
     s32 score;
@@ -1150,49 +1151,49 @@ void fn_1_E824(void)
 void fn_1_E91C(void)
 {
     mqFn_1CD0(2);
-    fn_1_A3B4(0, 1, HU3D_MOTATTR_LOOP, 8.0f);
-    fn_1_A3B4(1, 1, HU3D_MOTATTR_LOOP, 8.0f);
+    fn_1_A3B4(0, 1, 8.0f, HU3D_MOTATTR_LOOP);
+    fn_1_A3B4(1, 1, 8.0f, HU3D_MOTATTR_LOOP);
     mqFn_1BAC(0x1C0000, 1, 2);
     mqFn_1DF0();
     mqFn_1C80();
-    fn_1_A3B4(0, 0, HU3D_MOTATTR_LOOP, 8.0f);
-    fn_1_A3B4(1, 0, HU3D_MOTATTR_LOOP, 8.0f);
+    fn_1_A3B4(0, 0, 8.0f, HU3D_MOTATTR_LOOP);
+    fn_1_A3B4(1, 0, 8.0f, HU3D_MOTATTR_LOOP);
     mqFn_1CD0(0);
-    fn_1_A3B4(0, 1, HU3D_MOTATTR_LOOP, 8.0f);
+    fn_1_A3B4(0, 1, 8.0f, HU3D_MOTATTR_LOOP);
     mqFn_1BAC(0x1C0001, 1, 0);
     mqFn_1DF0();
     mqFn_1C80();
-    fn_1_A3B4(0, 0, HU3D_MOTATTR_LOOP, 8.0f);
+    fn_1_A3B4(0, 0, 8.0f, HU3D_MOTATTR_LOOP);
     mqFn_1CD0(1);
-    fn_1_A3B4(1, 1, HU3D_MOTATTR_LOOP, 8.0f);
+    fn_1_A3B4(1, 1, 8.0f, HU3D_MOTATTR_LOOP);
     mqFn_1BAC(0x1C0002, 1, 1);
     mqFn_1DF0();
 }
 
-void fn_1_EF58(void)
+s16 fn_1_EF58(void)
 {
     mqFn_1CD0(1);
     mqFn_1BAC(0x1C0003, 1, 1);
     mqFn_1DF0();
-    mqFn_1E30(-1);
+    return HuWinChoiceGet(mqBss_86, -1);
 }
 
-void fn_1_F084(void)
+s16 fn_1_F084(void)
 {
     mqFn_1CD0(1);
     mqFn_1BAC(0x1C003B, 1, 1);
     mqFn_1DF0();
-    mqFn_1E30(-1);
+    return HuWinChoiceGet(mqBss_86, -1);
 }
 
 void fn_1_F1B0(void)
 {
     mqFn_1CD0(0);
-    fn_1_A3B4(0, 1, HU3D_MOTATTR_LOOP, 8.0f);
+    fn_1_A3B4(0, 1, 8.0f, HU3D_MOTATTR_LOOP);
     mqFn_1BAC(0x1C0004, 1, 0);
     mqFn_1DF0();
     mqFn_1C80();
-    fn_1_A3B4(0, 0, HU3D_MOTATTR_LOOP, 8.0f);
+    fn_1_A3B4(0, 0, 8.0f, HU3D_MOTATTR_LOOP);
 }
 
 void fn_1_F3CC(s32 playerNo)
@@ -1503,8 +1504,8 @@ void fn_1_123A0(void)
 
 void fn_1_1264C(s32 num1, s32 num2)
 {
-    char str[20];
     char str2[20];
+    char str[20];
 
     mqFn_1CD0(0);
     sprintf(str2, "%d", num1);
@@ -1518,8 +1519,8 @@ void fn_1_1264C(s32 num1, s32 num2)
 
 void fn_1_12810(s32 num1, s32 num2)
 {
-    char str[20];
     char str2[20];
+    char str[20];
 
     mqFn_1CD0(0);
     sprintf(str2, "%d", num1);
@@ -1570,7 +1571,7 @@ void fn_1_129D4(void)
                     playerNo = i;
                 }
                 HuAudFXPlay(lbl_1_data_3E0[quizWork->charNo[i]]);
-                fn_1_A678(i, 2, 0, 8.0f);
+                fn_1_A678(i, 2, 8.0f, 0);
             }
         }
         fn_1_15EF8();
@@ -1579,7 +1580,7 @@ void fn_1_129D4(void)
         HuPrcSleep(60);
         for (i = 0; i < 4; i++) {
             if (quizWork->playerF[i] != 0) {
-                fn_1_A678(i, 0, HU3D_MOTATTR_LOOP, 8.0f);
+                fn_1_A678(i, 0, 8.0f, HU3D_MOTATTR_LOOP);
             }
         }
         return;
@@ -1600,20 +1601,20 @@ void fn_1_129D4(void)
                     if (quizWork->playerF[i] != 0) {
                         fn_1_13D70(rank, i);
                         HuAudFXPlay(lbl_1_data_3E0[quizWork->charNo[i]]);
-                        fn_1_A678(i, 2, 0, 8.0f);
+                        fn_1_A678(i, 2, 8.0f, 0);
                         HuPrcSleep(8);
                         fn_1_A748(i);
                         HuPrcSleep(60);
-                        fn_1_A678(i, 0, HU3D_MOTATTR_LOOP, 16.0f);
+                        fn_1_A678(i, 0, 16.0f, HU3D_MOTATTR_LOOP);
                     }
                 } else if (quizWork->playerF[i] != 0) {
                     fn_1_142F4(rank, i);
                     HuAudFXPlay(lbl_1_data_3E0[quizWork->charNo[i]]);
-                    fn_1_A678(i, 2, 0, 8.0f);
+                    fn_1_A678(i, 2, 8.0f, 0);
                     HuPrcSleep(8);
                     fn_1_A748(i);
                     HuPrcSleep(60);
-                    fn_1_A678(i, 0, HU3D_MOTATTR_LOOP, 16.0f);
+                    fn_1_A678(i, 0, 16.0f, HU3D_MOTATTR_LOOP);
                 }
                 tieF = 1;
             }
@@ -1686,7 +1687,7 @@ void fn_1_13740(s32 player1, s32 player2, s32 player3, s32 player4, s32 motNo)
     for (i = 0; i < 4; i++) {
         if (player[i] != -1) {
             playerNo = player[i];
-            fn_1_A678(playerNo, motNo, 0, 8.0f);
+            fn_1_A678(playerNo, motNo, 8.0f, 0);
         }
     }
 }
@@ -1694,11 +1695,11 @@ void fn_1_13740(s32 player1, s32 player2, s32 player3, s32 player4, s32 motNo)
 void fn_1_13878(void)
 {
     mqFn_1CD0(3);
-    fn_1_A4CC(3, HU3D_MOTATTR_LOOP, 8.0f);
+    fn_1_A4CC(3, 8.0f, HU3D_MOTATTR_LOOP);
     mqFn_1BAC(0x1C003C, 1, 3);
     mqFn_1DF0();
     mqFn_1BAC(0x1C003D, 1, 3);
-    fn_1_A4CC(1, HU3D_MOTATTR_LOOP, 8.0f);
+    fn_1_A4CC(1, 8.0f, HU3D_MOTATTR_LOOP);
     mqFn_1DF0();
     mqFn_1BAC(0x1C003E, 1, 3);
     mqFn_1DF0();
@@ -1708,10 +1709,10 @@ void fn_1_13878(void)
 void fn_1_13B54(void)
 {
     mqFn_1CD0(0);
-    fn_1_A3B4(0, 1, HU3D_MOTATTR_LOOP, 8.0f);
+    fn_1_A3B4(0, 1, 8.0f, HU3D_MOTATTR_LOOP);
     mqFn_1BAC(0x1C0012, 1, 0);
     mqFn_1DF0();
-    fn_1_A3B4(0, 0, HU3D_MOTATTR_LOOP, 8.0f);
+    fn_1_A3B4(0, 0, 8.0f, HU3D_MOTATTR_LOOP);
     mqFn_1C80();
 }
 
@@ -1721,18 +1722,18 @@ void fn_1_13D70(s32 rank, s32 playerNo)
 
     if (quizWork->unk50 == 0) {
         mqFn_1CD0(0);
-        fn_1_A3B4(0, 1, HU3D_MOTATTR_LOOP, 8.0f);
+        fn_1_A3B4(0, 1, 8.0f, HU3D_MOTATTR_LOOP);
         mqFn_1E64(0, lbl_1_data_8A0[rank - 1], 0);
         mqFn_1E64(0, mqData_A0[quizWork->charNo[playerNo]], 1);
         sprintf(str, "%d", quizWork->score[playerNo]);
         mqFn_1E64(0, (u32)str, 2);
         mqFn_1BAC(0x1C0013, 1, 0);
         mqFn_1DF0();
-        fn_1_A3B4(0, 0, HU3D_MOTATTR_LOOP, 8.0f);
+        fn_1_A3B4(0, 0, 8.0f, HU3D_MOTATTR_LOOP);
         mqFn_1C80();
     } else {
         mqFn_1CD0(3);
-        fn_1_A4CC(1, HU3D_MOTATTR_LOOP, 8.0f);
+        fn_1_A4CC(1, 8.0f, HU3D_MOTATTR_LOOP);
         mqFn_1E64(3, lbl_1_data_8A0[rank - 1], 0);
         mqFn_1E64(3, mqData_A0[quizWork->charNo[playerNo]], 1);
         sprintf(str, "%d", quizWork->score[playerNo]);
@@ -1749,25 +1750,25 @@ void fn_1_142F4(s32 rank, s32 playerNo)
 
     if (quizWork->unk50 == 0) {
         mqFn_1CD0(1);
-        fn_1_A3B4(1, 1, HU3D_MOTATTR_LOOP, 8.0f);
+        fn_1_A3B4(1, 1, 8.0f, HU3D_MOTATTR_LOOP);
         mqFn_1E64(1, lbl_1_data_8A0[rank - 1], 0);
         mqFn_1E64(1, mqData_A0[quizWork->charNo[playerNo]], 1);
         sprintf(str, "%d", quizWork->score[playerNo]);
         mqFn_1E64(1, (u32)str, 2);
         mqFn_1BAC(0x1C0014, 1, 1);
         mqFn_1DF0();
-        fn_1_A3B4(1, 0, HU3D_MOTATTR_LOOP, 8.0f);
+        fn_1_A3B4(1, 0, 8.0f, HU3D_MOTATTR_LOOP);
         mqFn_1C80();
     } else {
         mqFn_1CD0(3);
-        fn_1_A4CC(1, HU3D_MOTATTR_LOOP, 8.0f);
+        fn_1_A4CC(1, 8.0f, HU3D_MOTATTR_LOOP);
         mqFn_1E64(3, lbl_1_data_8A0[rank - 1], 0);
         mqFn_1E64(3, mqData_A0[quizWork->charNo[playerNo]], 1);
         sprintf(str, "%d", quizWork->score[playerNo]);
         mqFn_1E64(3, (u32)str, 2);
         mqFn_1BAC(0x1C0040, 1, 3);
         mqFn_1DF0();
-        fn_1_A4CC(0, HU3D_MOTATTR_LOOP, 8.0f);
+        fn_1_A4CC(0, 8.0f, HU3D_MOTATTR_LOOP);
         mqFn_1C80();
     }
 }
@@ -1778,23 +1779,23 @@ void fn_1_148E4(s32 playerNo)
 
     if (quizWork->unk50 == 0) {
         mqFn_1CD0(1);
-        fn_1_A3B4(1, 1, HU3D_MOTATTR_LOOP, 8.0f);
+        fn_1_A3B4(1, 1, 8.0f, HU3D_MOTATTR_LOOP);
         mqFn_1E64(1, mqData_A0[quizWork->charNo[playerNo]], 0);
         sprintf(str, "%d", quizWork->score[playerNo]);
         mqFn_1E64(1, (u32)str, 1);
         mqFn_1BAC(0x1C0015, 1, 1);
         mqFn_1DF0();
-        fn_1_A3B4(1, 0, HU3D_MOTATTR_LOOP, 8.0f);
+        fn_1_A3B4(1, 0, 8.0f, HU3D_MOTATTR_LOOP);
         mqFn_1C80();
     } else {
         mqFn_1CD0(3);
-        fn_1_A4CC(1, HU3D_MOTATTR_LOOP, 8.0f);
+        fn_1_A4CC(1, 8.0f, HU3D_MOTATTR_LOOP);
         mqFn_1E64(3, mqData_A0[quizWork->charNo[playerNo]], 0);
         sprintf(str, "%d", quizWork->score[playerNo]);
         mqFn_1E64(3, (u32)str, 1);
         mqFn_1BAC(0x1C0041, 1, 3);
         mqFn_1DF0();
-        fn_1_A4CC(0, HU3D_MOTATTR_LOOP, 8.0f);
+        fn_1_A4CC(0, 8.0f, HU3D_MOTATTR_LOOP);
         mqFn_1C80();
     }
 }
@@ -1805,24 +1806,24 @@ void fn_1_14E48(s32 player1, s32 player2)
 
     if (quizWork->unk50 == 0) {
         mqFn_1CD0(0);
-        fn_1_A3B4(0, 1, HU3D_MOTATTR_LOOP, 8.0f);
+        fn_1_A3B4(0, 1, 8.0f, HU3D_MOTATTR_LOOP);
         mqFn_1E64(0, mqData_A0[quizWork->charNo[player1]], 0);
         mqFn_1E64(0, mqData_A0[quizWork->charNo[player2]], 1);
         sprintf(str, "%d", quizWork->score[player1]);
         mqFn_1E64(0, (u32)str, 2);
         mqFn_1BAC(0x1C0016, 1, 0);
         mqFn_1DF0();
-        fn_1_A3B4(0, 1, HU3D_MOTATTR_LOOP, 8.0f);
+        fn_1_A3B4(0, 1, 8.0f, HU3D_MOTATTR_LOOP);
     } else {
         mqFn_1CD0(3);
-        fn_1_A4CC(1, HU3D_MOTATTR_LOOP, 8.0f);
+        fn_1_A4CC(1, 8.0f, HU3D_MOTATTR_LOOP);
         mqFn_1E64(3, mqData_A0[quizWork->charNo[player1]], 0);
         mqFn_1E64(3, mqData_A0[quizWork->charNo[player2]], 1);
         sprintf(str, "%d", quizWork->score[player1]);
         mqFn_1E64(3, (u32)str, 2);
         mqFn_1BAC(0x1C0042, 1, 3);
         mqFn_1DF0();
-        fn_1_A4CC(0, HU3D_MOTATTR_LOOP, 8.0f);
+        fn_1_A4CC(0, 8.0f, HU3D_MOTATTR_LOOP);
     }
     mqFn_1C80();
 }
@@ -1833,7 +1834,7 @@ void fn_1_15424(s32 player1, s32 player2, s32 player3)
 
     if (quizWork->unk50 == 0) {
         mqFn_1CD0(0);
-        fn_1_A3B4(0, 1, HU3D_MOTATTR_LOOP, 8.0f);
+        fn_1_A3B4(0, 1, 8.0f, HU3D_MOTATTR_LOOP);
         mqFn_1E64(0, mqData_A0[quizWork->charNo[player1]], 0);
         mqFn_1E64(0, mqData_A0[quizWork->charNo[player2]], 1);
         mqFn_1E64(0, mqData_A0[quizWork->charNo[player3]], 2);
@@ -1841,10 +1842,10 @@ void fn_1_15424(s32 player1, s32 player2, s32 player3)
         mqFn_1E64(0, (u32)str, 3);
         mqFn_1BAC(0x1C0017, 1, 0);
         mqFn_1DF0();
-        fn_1_A3B4(0, 0, HU3D_MOTATTR_LOOP, 8.0f);
+        fn_1_A3B4(0, 0, 8.0f, HU3D_MOTATTR_LOOP);
     } else {
         mqFn_1CD0(3);
-        fn_1_A4CC(1, HU3D_MOTATTR_LOOP, 8.0f);
+        fn_1_A4CC(1, 8.0f, HU3D_MOTATTR_LOOP);
         mqFn_1E64(3, mqData_A0[quizWork->charNo[player1]], 0);
         mqFn_1E64(3, mqData_A0[quizWork->charNo[player2]], 1);
         mqFn_1E64(3, mqData_A0[quizWork->charNo[player3]], 2);
@@ -1852,7 +1853,7 @@ void fn_1_15424(s32 player1, s32 player2, s32 player3)
         mqFn_1E64(3, (u32)str, 3);
         mqFn_1BAC(0x1C0043, 1, 3);
         mqFn_1DF0();
-        fn_1_A4CC(0, HU3D_MOTATTR_LOOP, 8.0f);
+        fn_1_A4CC(0, 8.0f, HU3D_MOTATTR_LOOP);
     }
     mqFn_1C80();
 }
