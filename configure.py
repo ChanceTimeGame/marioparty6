@@ -2049,6 +2049,7 @@ config.libs = [
             Object(Matching, "REL/m611DLL/treasure.cpp"),
             Object(Matching, "REL/m611DLL/sound3d.cpp"),
             Object(Matching, "REL/m611DLL/heap.cpp"),
+            Object(Matching, "REL/m611DLL/heapsize.cpp"),
             Object(Matching, "REL/m611DLL/new.cpp"),
             Object(Matching, "REL/m611DLL/camera.cpp"),
             Object(Matching, "REL/m611DLL/camera_ut0.cpp"),

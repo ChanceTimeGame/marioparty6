@@ -105,6 +105,9 @@ REL/ptmf.c:
 	.text       start:0x00017C70 end:0x00017DB8
 	.rodata     start:0x00000E88 end:0x00000E94
 
+REL/m611DLL/heapsize.cpp:
+	.rodata     start:0x00000E98 end:0x00000EA0
+
 REL/m611DLL/new.cpp:
 	.text       start:0x00017DB8 end:0x00017F80
 	.rodata     start:0x00000EA0 end:0x00000ED8
