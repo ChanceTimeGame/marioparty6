@@ -1,6 +1,7 @@
 /* camera_obj.cpp -- the views of the two sides. The file name is ours: retail has no Id string here. */
 #include "REL/m623DLL/lerp.h"
 #include "REL/m623DLL/util.h"
+#include "REL/m623DLL/camera_man.h"
 #include "REL/m623DLL/camera_obj.h"
 #include "REL/m623DLL/camera_ut0.h"
 #include "REL/m623DLL/gameobject.h"

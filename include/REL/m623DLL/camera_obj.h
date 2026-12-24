@@ -1,5 +1,5 @@
-/* camera_obj.h -- camera_obj.cpp: m623::CCameraMan, the split of the screen between the two views, and
- * m623::CCameraObj, the cameras of both: the one of the player who is alone and the one of the three. */
+/* camera_obj.h -- m623::CCameraObj (camera_obj.cpp): the cameras of both views: the one of the player who is alone and
+ * the one of the three. */
 #ifndef M623DLL_CAMERA_OBJ_H
 #define M623DLL_CAMERA_OBJ_H
 
@@ -8,25 +8,8 @@
 #include "REL/m623DLL/lerp.h"
 #include "REL/m623DLL/model.h"
 #include "REL/m623DLL/singleton.h"
-#include <vector>
 
 namespace m623 {
-
-#define NUMBEROF_CAMERA 2
-
-/* Size 0x24 */
-class CCameraMan : public CGameObj, public CSingleton<CCameraMan> {
-public:
-    CCameraMan();
-    virtual ~CCameraMan();
-    void setRight(unsigned int no, int right);
-    void setSpace(int space);
-    virtual void on_update();
-
-    bool m_changeF : 1;       /* 0x10 */
-    std::vector<int> m_right; /* 0x14 the right edge of each view; the first starts at 0 */
-    int m_space;              /* 0x20 half of the bar between the views */
-};
 
 /* Size 0xFC */
 class CCameraObj : public CGameObj, public CSingleton<CCameraObj> {

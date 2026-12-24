@@ -1,6 +1,7 @@
 /* coin.cpp -- the coins, the bills and the spikes. The file name is ours: retail has no Id string here. */
 #include "REL/m623DLL/minigame.h"
 #include "REL/m623DLL/coin.h"
+#include "REL/m623DLL/effect.h"
 #include "REL/m623DLL/m623.h"
 
 namespace m623 {

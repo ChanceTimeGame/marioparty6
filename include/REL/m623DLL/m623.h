@@ -4,34 +4,21 @@
 
 #include "REL/m623DLL/game.h"
 
+class COctTreeMan;
 class CTriColli;
 
 namespace m623 {
 
+COctTreeMan *GetOctTree();            /* the course */
 CTriColli *CreateTriColli();          /* against the course */
 float GetGroundY(float x, float z);
 
-float GetMaxX();
+float GetMaxX(); /* the front of the picture; the course moves on along x */
 float GetMinX();
 
+extern int g_frame;  /* since the start of the game */
 extern float g_soloY; /* the player who is alone */
 extern float g_soloZ;
-
-/* Size 0x10 */
-class CRunEffect {
-public:
-    CRunEffect(const Vec *pos, int no);
-
-    int m_work[4];
-};
-
-/* Size 0x10 */
-class CGetEffect {
-public:
-    CGetEffect(const Vec *pos, int no);
-
-    int m_work[4];
-};
 
 } // namespace m623
 

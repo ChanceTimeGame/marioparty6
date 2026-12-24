@@ -5,6 +5,7 @@
 #include "REL/m623DLL/camera_obj.h"
 #include "REL/m623DLL/coin.h"
 #include "REL/m623DLL/gameobject.h"
+#include "REL/m623DLL/effect.h"
 #include "REL/m623DLL/m623.h"
 #include "REL/m623DLL/random.h"
 #include "REL/m623DLL/score.h"
