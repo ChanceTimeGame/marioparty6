@@ -90,10 +90,10 @@ extern M613PLAYER lbl_1_bss_11C[4];
 extern HuVecF lbl_1_data_BC[4];
 extern M613MOTION lbl_1_data_FC[6];
 
-s32 fn_1_0(HuVecF *pos1, f32 radius1, HuVecF *pos2, f32 radius2);
+s32 fn_1_0(HuVecF pos1, f32 radius1, HuVecF pos2, f32 radius2);
 s32 fn_1_8C(HuVecF *pos, HuVecF *vel, f32 radius1, HuVecF *center, f32 radius2, f32 rate);
-s32 fn_1_28C(HuVecF *pos1, HuVecF *vel1, f32 radius1, HuVecF *pos2, HuVecF *vel2, f32 radius2);
-s32 fn_1_70C(HuVecF *pos1, f32 angle, f32 radius1, HuVecF *vel1, HuVecF *pos2, f32 radius2, HuVecF *vel2);
+s32 fn_1_28C(HuVecF pos1, HuVecF *vel1, f32 radius1, HuVecF pos2, HuVecF *vel2, f32 radius2);
+s32 fn_1_70C(HuVecF pos1, f32 angle, f32 radius1, HuVecF vel1, HuVecF pos2, f32 radius2, HuVecF *vel2);
 s32 fn_1_CFC(HuVecF *pos1, HuVecF *dir1, HuVecF *pos2, HuVecF *dir2, f32 *t1, f32 *t2);
 s32 fn_1_E8C(HuVecF *pos1, HuVecF *vel1, f32 radius1, HuVecF *pos2, HuVecF *vel2, f32 radius2, f32 *t);
 void fn_1_1138(f32 rotX, f32 rotY, f32 rotZ, HuVecF src, HuVecF *dst);
@@ -129,8 +129,9 @@ void fn_1_5058(void);
 void fn_1_5178(void);
 
 s32 fn_1_96E8(HuVecF *pos, HuVecF *out, f32 angle);
-f32 fn_1_99A4(HuVecF *pos1, HuVecF *pos2, u8 mode, f32 arg3);
+f32 fn_1_99A4(HuVecF pos, HuVecF vel, f32 radius, u8 side);
 void fn_1_9C7C(s16 playerNo);
+void fn_1_B4A8(void);
 void fn_1_D61C(void);
 void fn_1_DAE8(void);
 void fn_1_DBDC(s16 playerNo);

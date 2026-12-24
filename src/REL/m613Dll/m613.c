@@ -5,12 +5,12 @@
 s16 lbl_1_bss_0;
 s32 lbl_1_bss_4;
 
-s32 fn_1_0(HuVecF *pos1, f32 radius1, HuVecF *pos2, f32 radius2)
+s32 fn_1_0(HuVecF pos1, f32 radius1, HuVecF pos2, f32 radius2)
 {
     radius1 += radius2;
     radius1 *= radius1;
-    PSVECSubtract(pos1, pos2, pos1);
-    radius2 = PSVECSquareMag(pos1);
+    PSVECSubtract(&pos1, &pos2, &pos1);
+    radius2 = PSVECSquareMag(&pos1);
     if (radius2 < radius1) {
         return 1;
     }
@@ -20,8 +20,6 @@ s32 fn_1_0(HuVecF *pos1, f32 radius1, HuVecF *pos2, f32 radius2)
 s32 fn_1_8C(HuVecF *pos, HuVecF *vel, f32 radius1, HuVecF *center, f32 radius2, f32 rate)
 {
     HuVecF dir;
-    HuVecF pos1;
-    HuVecF pos2;
     f32 dot;
 
     if (pos->x == center->x) {
@@ -30,9 +28,7 @@ s32 fn_1_8C(HuVecF *pos, HuVecF *vel, f32 radius1, HuVecF *center, f32 radius2, 
     if (pos->z == center->z) {
         pos->z += 0.001f;
     }
-    pos1 = *pos;
-    pos2 = *center;
-    if (fn_1_0(&pos1, radius1, &pos2, radius2)) {
+    if (fn_1_0(*pos, radius1, *center, radius2)) {
         PSVECSubtract(pos, center, &dir);
         fn_1_10C5C(&dir, &dir);
         dot = PSVECDotProduct(&dir, vel);
@@ -50,7 +46,7 @@ s32 fn_1_8C(HuVecF *pos, HuVecF *vel, f32 radius1, HuVecF *center, f32 radius2, 
     return 0;
 }
 
-s32 fn_1_28C(HuVecF *pos1, HuVecF *vel1, f32 radius1, HuVecF *pos2, HuVecF *vel2, f32 radius2)
+s32 fn_1_28C(HuVecF pos1, HuVecF *vel1, f32 radius1, HuVecF pos2, HuVecF *vel2, f32 radius2)
 {
     HuVecF work;
     HuVecF move1;
@@ -60,8 +56,8 @@ s32 fn_1_28C(HuVecF *pos1, HuVecF *vel1, f32 radius1, HuVecF *pos2, HuVecF *vel2
     f32 mag;
     f32 rate;
 
-    if (!fn_1_E8C(pos1, vel1, radius1, pos2, vel2, radius2, &t)) {
-        PSVECSubtract(pos1, pos2, &work);
+    if (!fn_1_E8C(&pos1, vel1, radius1, &pos2, vel2, radius2, &t)) {
+        PSVECSubtract(&pos1, &pos2, &work);
         mag = PSVECSquareMag(&work);
         if (mag > (radius1 + radius2) * (radius1 + radius2)) {
             return 0;
@@ -73,7 +69,7 @@ s32 fn_1_28C(HuVecF *pos1, HuVecF *vel1, f32 radius1, HuVecF *pos2, HuVecF *vel2
     (-0.0001f <= t && t <= 0.0f) ? (t = 0.0f) : 0.0f;
     (1.0001f >= t && t >= 1.0f) ? (t = 1.0f) : 0.0f;
     if (!(0.0f <= t && t <= 1.0f)) {
-        PSVECSubtract(pos1, pos2, &work);
+        PSVECSubtract(&pos1, &pos2, &work);
         mag = PSVECSquareMag(&work);
         if (mag > (radius1 + radius2) * (radius1 + radius2)) {
             return 0;
@@ -86,12 +82,12 @@ s32 fn_1_28C(HuVecF *pos1, HuVecF *vel1, f32 radius1, HuVecF *pos2, HuVecF *vel2
     move1 = *vel1;
     PSVECScale(vel1, vel1, t);
     PSVECScale(&move1, &move1, 1.0f - t);
-    PSVECAdd(pos1, vel1, pos1);
+    PSVECAdd(&pos1, vel1, &pos1);
     move2 = *vel2;
     PSVECScale(vel2, vel2, t);
     PSVECScale(&move2, &move2, 1.0f - t);
-    PSVECAdd(pos2, vel2, pos2);
-    PSVECSubtract(pos1, pos2, &dir);
+    PSVECAdd(&pos2, vel2, &pos2);
+    PSVECSubtract(&pos1, &pos2, &dir);
     fn_1_10C5C(&dir, &dir);
     mag = PSVECDotProduct(&dir, &move1);
     work = dir;
@@ -119,15 +115,15 @@ s32 fn_1_28C(HuVecF *pos1, HuVecF *vel1, f32 radius1, HuVecF *pos2, HuVecF *vel2
     return 1;
 }
 
-s32 fn_1_70C(HuVecF *pos1, f32 angle, f32 radius1, HuVecF *vel1, HuVecF *pos2, f32 radius2, HuVecF *vel2)
+s32 fn_1_70C(HuVecF pos1, f32 angle, f32 radius1, HuVecF vel1, HuVecF pos2, f32 radius2, HuVecF *vel2)
 {
     HuVecF work;
     HuVecF dir;
     f32 t;
     f32 mag;
 
-    if (!fn_1_E8C(pos1, vel1, radius1, pos2, vel2, radius2, &t)) {
-        PSVECSubtract(pos1, pos2, &work);
+    if (!fn_1_E8C(&pos1, &vel1, radius1, &pos2, vel2, radius2, &t)) {
+        PSVECSubtract(&pos1, &pos2, &work);
         mag = PSVECSquareMag(&work);
         if (mag > (radius1 + radius2) * (radius1 + radius2)) {
             return 0;
@@ -139,7 +135,7 @@ s32 fn_1_70C(HuVecF *pos1, f32 angle, f32 radius1, HuVecF *vel1, HuVecF *pos2, f
     (-0.0001f <= t && t <= 0.0f) ? (t = 0.0f) : 0.0f;
     (1.0001f >= t && t >= 1.0f) ? (t = 1.0f) : 0.0f;
     if (!(0.0f <= t && t <= 1.0f)) {
-        PSVECSubtract(pos1, pos2, &work);
+        PSVECSubtract(&pos1, &pos2, &work);
         mag = PSVECSquareMag(&work);
         if (mag > (radius1 + radius2) * (radius1 + radius2)) {
             return 0;
@@ -157,12 +153,12 @@ s32 fn_1_70C(HuVecF *pos1, f32 angle, f32 radius1, HuVecF *vel1, HuVecF *pos2, f
         f32 dotX;
         f32 rate = lbl_1_bss_0;
 
-        PSVECScale(vel1, vel1, t);
-        PSVECAdd(pos1, vel1, &hit1);
+        PSVECScale(&vel1, &vel1, t);
+        PSVECAdd(&pos1, &vel1, &hit1);
         move = *vel2;
         PSVECScale(vel2, vel2, t);
         PSVECScale(&move, &move, 1.0f - t);
-        PSVECAdd(pos2, vel2, &hit2);
+        PSVECAdd(&pos2, vel2, &hit2);
         PSVECSubtract(&hit2, &hit1, &dir);
         fn_1_10C5C(&dir, &dir);
         fn_1_1138(0.0f, 45.0f + angle, 0.0f, axisZ, &axisZ);
@@ -1001,4 +997,583 @@ void fn_1_5058(void)
             HuAudFXPanning(lbl_1_bss_FC[i], pan);
         }
     }
+}
+
+void fn_1_5178(void)
+{
+    s16 soundF[4][2];
+    HuVecF pos1;
+    HuVecF hook1;
+    HuVecF vel1;
+    HuVecF pos2;
+    HuVecF hook2;
+    HuVecF vel2;
+    HuVecF diff;
+    HuVecF dir;
+    s16 hitF[4];
+    f32 cartR1;
+    f32 charR1;
+    f32 cartR2;
+    f32 charR2;
+    f32 work;
+    s16 i;
+    s16 j;
+
+    for (i = 0; i < 4; i++) {
+        fn_1_9C7C(i);
+        hitF[i] = 0;
+        soundF[i][0] = soundF[i][1] = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        if (lbl_1_bss_11C[i].state == 11) {
+            pos1 = lbl_1_bss_11C[i].pos;
+            hook1 = lbl_1_bss_11C[i].hookPos;
+            vel1 = lbl_1_bss_11C[i].vel;
+            cartR1 = lbl_1_bss_11C[i].unk7C;
+            charR1 = lbl_1_bss_11C[i].radius;
+            pos1.y = hook1.y = vel1.y = 0.0f;
+            fn_1_3FFC(0.0f, lbl_1_bss_11C[i].rot.y + lbl_1_bss_11C[i].accel.y, 0.0f, hook1, &hook1);
+            PSVECAdd(&pos1, &hook1, &hook1);
+            for (j = 0; j < 4; j++) {
+                if (lbl_1_bss_11C[j].state == 11 && i != j) {
+                    pos2 = lbl_1_bss_11C[j].pos;
+                    hook2 = lbl_1_bss_11C[j].hookPos;
+                    vel2 = lbl_1_bss_11C[j].vel;
+                    cartR2 = lbl_1_bss_11C[j].unk7C;
+                    charR2 = lbl_1_bss_11C[j].radius;
+                    pos2.y = hook2.y = vel2.y = 0.0f;
+                    fn_1_3FFC(0.0f, lbl_1_bss_11C[j].rot.y + lbl_1_bss_11C[j].accel.y, 0.0f, hook2, &hook2);
+                    PSVECAdd(&pos2, &hook2, &hook2);
+                    lbl_1_bss_0 = 0;
+                    if (fn_1_70C(pos1, lbl_1_bss_11C[i].rot.y, cartR1, vel1, pos2, cartR2, &vel2)) {
+                        lbl_1_bss_11C[j].vel = vel2;
+                        fn_1_DBDC(i);
+                        fn_1_DBDC(j);
+                        hitF[i] = hitF[j] = 1;
+                        soundF[i][0] = soundF[j][0] = 1;
+                    }
+                    pos2 = lbl_1_bss_11C[j].pos;
+                    hook2 = lbl_1_bss_11C[j].hookPos;
+                    vel2 = lbl_1_bss_11C[j].vel;
+                    cartR2 = lbl_1_bss_11C[j].unk7C;
+                    charR2 = lbl_1_bss_11C[j].radius;
+                    pos2.y = hook2.y = vel2.y = 0.0f;
+                    fn_1_3FFC(0.0f, lbl_1_bss_11C[j].rot.y + lbl_1_bss_11C[j].accel.y, 0.0f, hook2, &hook2);
+                    PSVECAdd(&pos2, &hook2, &hook2);
+                    lbl_1_bss_0 = 0;
+                    if (fn_1_28C(pos1, &vel1, cartR1, hook2, &vel2, charR2)) {
+                        lbl_1_bss_11C[j].vel = vel2;
+                        fn_1_DBDC(i);
+                        hitF[i] = hitF[j] = 1;
+                    }
+                    pos2 = lbl_1_bss_11C[j].pos;
+                    hook2 = lbl_1_bss_11C[j].hookPos;
+                    vel2 = lbl_1_bss_11C[j].vel;
+                    cartR2 = lbl_1_bss_11C[j].unk7C;
+                    charR2 = lbl_1_bss_11C[j].radius;
+                    pos2.y = hook2.y = vel2.y = 0.0f;
+                    fn_1_3FFC(0.0f, lbl_1_bss_11C[j].rot.y + lbl_1_bss_11C[j].accel.y, 0.0f, hook2, &hook2);
+                    PSVECAdd(&pos2, &hook2, &hook2);
+                    if (fn_1_28C(hook1, &vel1, charR1, pos2, &vel2, cartR2)) {
+                        lbl_1_bss_11C[j].vel = vel2;
+                        fn_1_DBDC(j);
+                        hitF[i] = hitF[j] = 1;
+                    }
+                    pos2 = lbl_1_bss_11C[j].pos;
+                    hook2 = lbl_1_bss_11C[j].hookPos;
+                    vel2 = lbl_1_bss_11C[j].vel;
+                    cartR2 = lbl_1_bss_11C[j].unk7C;
+                    charR2 = lbl_1_bss_11C[j].radius;
+                    pos2.y = hook2.y = vel2.y = 0.0f;
+                    fn_1_3FFC(0.0f, lbl_1_bss_11C[j].rot.y + lbl_1_bss_11C[j].accel.y, 0.0f, hook2, &hook2);
+                    PSVECAdd(&pos2, &hook2, &hook2);
+                    if (fn_1_28C(hook1, &vel1, charR1, hook2, &vel2, charR2)) {
+                        lbl_1_bss_11C[j].vel = vel2;
+                    }
+                }
+            }
+        }
+    }
+    for (i = 3; i >= 0; i--) {
+        if (lbl_1_bss_11C[i].state == 11) {
+            pos1 = lbl_1_bss_11C[i].pos;
+            hook1 = lbl_1_bss_11C[i].hookPos;
+            vel1 = lbl_1_bss_11C[i].vel;
+            cartR1 = lbl_1_bss_11C[i].unk7C;
+            charR1 = lbl_1_bss_11C[i].radius;
+            pos1.y = hook1.y = vel1.y = 0.0f;
+            fn_1_3FFC(0.0f, lbl_1_bss_11C[i].rot.y + lbl_1_bss_11C[i].accel.y, 0.0f, hook1, &hook1);
+            PSVECAdd(&pos1, &hook1, &hook1);
+            for (j = i; j >= 0; j--) {
+                if (lbl_1_bss_11C[j].state == 11 && i != j) {
+                    pos2 = lbl_1_bss_11C[j].pos;
+                    hook2 = lbl_1_bss_11C[j].hookPos;
+                    vel2 = lbl_1_bss_11C[j].vel;
+                    cartR2 = lbl_1_bss_11C[j].unk7C;
+                    charR2 = lbl_1_bss_11C[j].radius;
+                    pos2.y = hook2.y = vel2.y = 0.0f;
+                    fn_1_3FFC(0.0f, lbl_1_bss_11C[j].rot.y + lbl_1_bss_11C[j].accel.y, 0.0f, hook2, &hook2);
+                    PSVECAdd(&pos2, &hook2, &hook2);
+                    lbl_1_bss_0 = 0;
+                    if (fn_1_70C(pos1, lbl_1_bss_11C[i].rot.y, cartR1, vel1, pos2, cartR2, &vel2)) {
+                        lbl_1_bss_11C[j].vel = vel2;
+                        hitF[i] = hitF[j] = 1;
+                        soundF[i][0] = soundF[j][0] = 1;
+                    }
+                    pos2 = lbl_1_bss_11C[j].pos;
+                    hook2 = lbl_1_bss_11C[j].hookPos;
+                    vel2 = lbl_1_bss_11C[j].vel;
+                    cartR2 = lbl_1_bss_11C[j].unk7C;
+                    charR2 = lbl_1_bss_11C[j].radius;
+                    pos2.y = hook2.y = vel2.y = 0.0f;
+                    fn_1_3FFC(0.0f, lbl_1_bss_11C[j].rot.y + lbl_1_bss_11C[j].accel.y, 0.0f, hook2, &hook2);
+                    PSVECAdd(&pos2, &hook2, &hook2);
+                    lbl_1_bss_0 = 0;
+                    if (fn_1_28C(pos1, &vel1, cartR1, hook2, &vel2, charR2)) {
+                        lbl_1_bss_11C[j].vel = vel2;
+                        hitF[i] = hitF[j] = 1;
+                    }
+                    pos2 = lbl_1_bss_11C[j].pos;
+                    hook2 = lbl_1_bss_11C[j].hookPos;
+                    vel2 = lbl_1_bss_11C[j].vel;
+                    cartR2 = lbl_1_bss_11C[j].unk7C;
+                    charR2 = lbl_1_bss_11C[j].radius;
+                    pos2.y = hook2.y = vel2.y = 0.0f;
+                    fn_1_3FFC(0.0f, lbl_1_bss_11C[j].rot.y + lbl_1_bss_11C[j].accel.y, 0.0f, hook2, &hook2);
+                    PSVECAdd(&pos2, &hook2, &hook2);
+                    if (fn_1_28C(hook1, &vel1, charR1, pos2, &vel2, cartR2)) {
+                        lbl_1_bss_11C[j].vel = vel2;
+                        hitF[i] = hitF[j] = 1;
+                    }
+                    pos2 = lbl_1_bss_11C[j].pos;
+                    hook2 = lbl_1_bss_11C[j].hookPos;
+                    vel2 = lbl_1_bss_11C[j].vel;
+                    cartR2 = lbl_1_bss_11C[j].unk7C;
+                    charR2 = lbl_1_bss_11C[j].radius;
+                    pos2.y = hook2.y = vel2.y = 0.0f;
+                    fn_1_3FFC(0.0f, lbl_1_bss_11C[j].rot.y + lbl_1_bss_11C[j].accel.y, 0.0f, hook2, &hook2);
+                    PSVECAdd(&pos2, &hook2, &hook2);
+                    if (fn_1_28C(hook1, &vel1, charR1, hook2, &vel2, charR2)) {
+                        lbl_1_bss_11C[j].vel = vel2;
+                    }
+                }
+            }
+        }
+    }
+    lbl_1_bss_0 = 0;
+    for (i = 0; i < 4; i++) {
+        if (lbl_1_bss_11C[i].state == 11) {
+            pos1 = lbl_1_bss_11C[i].pos;
+            hook1 = lbl_1_bss_11C[i].hookPos;
+            vel1 = lbl_1_bss_11C[i].vel;
+            charR1 = lbl_1_bss_11C[i].radius;
+            pos1.y = hook1.y = vel1.y = 0.0f;
+            PSVECAdd(&pos1, &vel1, &pos1);
+            fn_1_3FFC(0.0f, lbl_1_bss_11C[i].rot.y + lbl_1_bss_11C[i].accel.y, 0.0f, hook1, &hook1);
+            PSVECAdd(&pos1, &hook1, &hook1);
+            for (j = i + 1; j < 4; j++) {
+                if (lbl_1_bss_11C[j].state == 11 && i != j) {
+                    pos2 = lbl_1_bss_11C[j].pos;
+                    hook2 = lbl_1_bss_11C[j].hookPos;
+                    vel2 = lbl_1_bss_11C[j].vel;
+                    cartR2 = lbl_1_bss_11C[j].unk7C;
+                    charR2 = lbl_1_bss_11C[j].radius;
+                    pos2.y = hook2.y = vel2.y = 0.0f;
+                    PSVECAdd(&pos2, &vel2, &pos2);
+                    fn_1_3FFC(0.0f, lbl_1_bss_11C[j].rot.y + lbl_1_bss_11C[j].accel.y, 0.0f, hook2, &hook2);
+                    PSVECAdd(&pos2, &hook2, &hook2);
+                    if (fn_1_0(pos1, cartR1, hook2, charR2)) {
+                        lbl_1_bss_11C[j].accel.y = 0.0f;
+                        hitF[i] = hitF[j] = 0;
+                    }
+                    pos2 = lbl_1_bss_11C[j].pos;
+                    hook2 = lbl_1_bss_11C[j].hookPos;
+                    vel2 = lbl_1_bss_11C[j].vel;
+                    cartR2 = lbl_1_bss_11C[j].unk7C;
+                    charR2 = lbl_1_bss_11C[j].radius;
+                    pos2.y = hook2.y = vel2.y = 0.0f;
+                    PSVECAdd(&pos2, &vel2, &pos2);
+                    fn_1_3FFC(0.0f, lbl_1_bss_11C[j].rot.y + lbl_1_bss_11C[j].accel.y, 0.0f, hook2, &hook2);
+                    PSVECAdd(&pos2, &hook2, &hook2);
+                    if (fn_1_0(hook1, charR1, hook2, charR2)) {
+                        lbl_1_bss_11C[j].accel.y = 0.0f;
+                    }
+                }
+            }
+        }
+    }
+    for (i = 3; i >= 0; i--) {
+        if (lbl_1_bss_11C[i].state == 11) {
+            pos1 = lbl_1_bss_11C[i].pos;
+            hook1 = lbl_1_bss_11C[i].hookPos;
+            vel1 = lbl_1_bss_11C[i].vel;
+            charR1 = lbl_1_bss_11C[i].radius;
+            pos1.y = hook1.y = vel1.y = 0.0f;
+            PSVECAdd(&pos1, &vel1, &pos1);
+            fn_1_3FFC(0.0f, lbl_1_bss_11C[i].rot.y + lbl_1_bss_11C[i].accel.y, 0.0f, hook1, &hook1);
+            PSVECAdd(&pos1, &hook1, &hook1);
+            for (j = i - 1; j >= 0; j--) {
+                if (lbl_1_bss_11C[j].state == 11 && i != j) {
+                    pos2 = lbl_1_bss_11C[j].pos;
+                    hook2 = lbl_1_bss_11C[j].hookPos;
+                    vel2 = lbl_1_bss_11C[j].vel;
+                    cartR2 = lbl_1_bss_11C[j].unk7C;
+                    charR2 = lbl_1_bss_11C[j].radius;
+                    pos2.y = hook2.y = vel2.y = 0.0f;
+                    PSVECAdd(&pos2, &vel2, &pos2);
+                    fn_1_3FFC(0.0f, lbl_1_bss_11C[j].rot.y + lbl_1_bss_11C[j].accel.y, 0.0f, hook2, &hook2);
+                    PSVECAdd(&pos2, &hook2, &hook2);
+                    if (fn_1_0(pos1, cartR1, hook2, charR2)) {
+                        lbl_1_bss_11C[j].accel.y = 0.0f;
+                        hitF[i] = hitF[j] = 0;
+                    }
+                    pos2 = lbl_1_bss_11C[j].pos;
+                    hook2 = lbl_1_bss_11C[j].hookPos;
+                    vel2 = lbl_1_bss_11C[j].vel;
+                    cartR2 = lbl_1_bss_11C[j].unk7C;
+                    charR2 = lbl_1_bss_11C[j].radius;
+                    pos2.y = hook2.y = vel2.y = 0.0f;
+                    PSVECAdd(&pos2, &vel2, &pos2);
+                    fn_1_3FFC(0.0f, lbl_1_bss_11C[j].rot.y + lbl_1_bss_11C[j].accel.y, 0.0f, hook2, &hook2);
+                    PSVECAdd(&pos2, &hook2, &hook2);
+                    if (fn_1_0(hook1, charR1, hook2, charR2)) {
+                        lbl_1_bss_11C[j].accel.y = 0.0f;
+                    }
+                }
+            }
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        if (lbl_1_bss_11C[i].state == 11) {
+            pos1 = lbl_1_bss_11C[i].pos;
+            vel1 = lbl_1_bss_11C[i].vel;
+            cartR1 = lbl_1_bss_11C[i].unk7C;
+            pos1.y = vel1.y = 0.0f;
+            PSVECAdd(&pos1, &vel1, &pos1);
+            fn_1_10C5C(&vel1, &hook1);
+            pos2.x = 0.0f;
+            pos2.y = 0.0f;
+            pos2.z = -500.0f;
+            vel2.x = 0.0f;
+            vel2.y = 0.0f;
+            vel2.z = 1.0f;
+            if (pos1.z < pos2.z + cartR1 && vel1.z < 0.0f) {
+                vel1.z = 0.0f;
+                fn_1_DCF4(i);
+                charR1 = PSVECDotProduct(&vel2, &hook1);
+                if (charR1 < -0.1) {
+                    hitF[i] = 1;
+                    soundF[i][1] = 1;
+                }
+            }
+            pos2.x = 0.0f;
+            pos2.y = 0.0f;
+            pos2.z = 500.0f;
+            vel2.x = 0.0f;
+            vel2.y = 0.0f;
+            vel2.z = -1.0f;
+            if (pos1.z > pos2.z - cartR1 && vel1.z > 0.0f) {
+                vel1.z = 0.0f;
+                fn_1_DCF4(i);
+                charR1 = PSVECDotProduct(&vel2, &hook1);
+                if (charR1 < -0.1) {
+                    hitF[i] = 1;
+                    soundF[i][1] = 1;
+                }
+            }
+            pos2.x = -500.0f;
+            pos2.y = 0.0f;
+            pos2.z = 0.0f;
+            vel2.x = 1.0f;
+            vel2.y = 0.0f;
+            vel2.z = 0.0f;
+            if (pos1.x < pos2.x + cartR1 && vel1.x < 0.0f) {
+                vel1.x = 0.0f;
+                fn_1_DCF4(i);
+                charR1 = PSVECDotProduct(&vel2, &hook1);
+                if (charR1 < -0.1) {
+                    hitF[i] = 1;
+                    soundF[i][1] = 1;
+                }
+            }
+            pos2.x = 500.0f;
+            pos2.y = 0.0f;
+            pos2.z = 0.0f;
+            vel2.x = -1.0f;
+            vel2.y = 0.0f;
+            vel2.z = 0.0f;
+            if (pos1.x > pos2.x - cartR1 && vel1.x > 0.0f) {
+                vel1.x = 0.0f;
+                fn_1_DCF4(i);
+                charR1 = PSVECDotProduct(&vel2, &hook1);
+                if (charR1 < -0.1) {
+                    hitF[i] = 1;
+                    soundF[i][1] = 1;
+                }
+            }
+            lbl_1_bss_11C[i].vel = vel1;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        if (lbl_1_bss_11C[i].state == 11) {
+            pos1 = lbl_1_bss_11C[i].pos;
+            hook1 = lbl_1_bss_11C[i].hookPos;
+            vel1 = lbl_1_bss_11C[i].vel;
+            cartR1 = lbl_1_bss_11C[i].unk7C;
+            charR1 = lbl_1_bss_11C[i].radius;
+            pos1.y = hook1.y = vel1.y = 0.0f;
+            fn_1_3FFC(0.0f, lbl_1_bss_11C[i].rot.y, 0.0f, hook1, &hook1);
+            PSVECAdd(&pos1, &hook1, &hook1);
+            for (j = i + 1; j < 4; j++) {
+                if (lbl_1_bss_11C[j].state == 11 && i != j) {
+                    pos2 = lbl_1_bss_11C[j].pos;
+                    hook2 = lbl_1_bss_11C[j].hookPos;
+                    vel2 = lbl_1_bss_11C[j].vel;
+                    cartR2 = lbl_1_bss_11C[j].unk7C;
+                    charR2 = lbl_1_bss_11C[j].radius;
+                    pos2.y = hook2.y = vel2.y = 0.0f;
+                    fn_1_3FFC(0.0f, lbl_1_bss_11C[j].rot.y, 0.0f, hook2, &hook2);
+                    PSVECAdd(&pos2, &hook2, &hook2);
+                    if (fn_1_0(pos1, cartR1, pos2, cartR2) && PSVECSquareMag(&vel2) > 0.0f) {
+                        diff.x = lbl_1_bss_11C[j].pos.x - lbl_1_bss_11C[i].pos.x;
+                        diff.y = lbl_1_bss_11C[j].pos.y - lbl_1_bss_11C[i].pos.y;
+                        diff.z = lbl_1_bss_11C[j].pos.z - lbl_1_bss_11C[i].pos.z;
+                        fn_1_10C5C(&diff, &dir);
+                        work = lbl_1_bss_11C[i].unk7C + lbl_1_bss_11C[j].unk7C;
+                        dir.x *= work;
+                        dir.y *= work;
+                        dir.z *= work;
+                        lbl_1_bss_11C[j].pos.x = dir.x + lbl_1_bss_11C[i].pos.x;
+                        lbl_1_bss_11C[j].pos.y = dir.y + lbl_1_bss_11C[i].pos.y;
+                        lbl_1_bss_11C[j].pos.z = dir.z + lbl_1_bss_11C[i].pos.z;
+                    }
+                    pos2 = lbl_1_bss_11C[j].pos;
+                    hook2 = lbl_1_bss_11C[j].hookPos;
+                    vel2 = lbl_1_bss_11C[j].vel;
+                    cartR2 = lbl_1_bss_11C[j].unk7C;
+                    charR2 = lbl_1_bss_11C[j].radius;
+                    pos2.y = hook2.y = vel2.y = 0.0f;
+                    fn_1_3FFC(0.0f, lbl_1_bss_11C[j].rot.y, 0.0f, hook2, &hook2);
+                    PSVECAdd(&pos2, &hook2, &hook2);
+                    if (fn_1_0(pos1, cartR1, hook2, charR2) && PSVECSquareMag(&vel2) > 0.0f) {
+                        diff.x = hook2.x - pos1.x;
+                        diff.y = hook2.y - pos1.y;
+                        diff.z = hook2.z - pos1.z;
+                        fn_1_10C5C(&diff, &dir);
+                        work = cartR1 + charR2;
+                        dir.x *= work;
+                        dir.y *= work;
+                        dir.z *= work;
+                        diff.x = pos1.x + dir.x - hook2.x;
+                        diff.y = pos1.y + dir.y - hook2.y;
+                        diff.z = pos1.z + dir.z - hook2.z;
+                        lbl_1_bss_11C[j].pos.x += diff.x;
+                        lbl_1_bss_11C[j].pos.y += diff.y;
+                        lbl_1_bss_11C[j].pos.z += diff.z;
+                    }
+                    pos2 = lbl_1_bss_11C[j].pos;
+                    hook2 = lbl_1_bss_11C[j].hookPos;
+                    vel2 = lbl_1_bss_11C[j].vel;
+                    cartR2 = lbl_1_bss_11C[j].unk7C;
+                    charR2 = lbl_1_bss_11C[j].radius;
+                    pos2.y = hook2.y = vel2.y = 0.0f;
+                    fn_1_3FFC(0.0f, lbl_1_bss_11C[j].rot.y, 0.0f, hook2, &hook2);
+                    PSVECAdd(&pos2, &hook2, &hook2);
+                    if (fn_1_0(hook1, charR1, pos2, cartR2) && PSVECSquareMag(&vel2) > 0.0f) {
+                        diff.x = pos2.x - hook1.x;
+                        diff.y = pos2.y - hook1.y;
+                        diff.z = pos2.z - hook1.z;
+                        fn_1_10C5C(&diff, &dir);
+                        work = charR1 + cartR2;
+                        dir.x *= work;
+                        dir.y *= work;
+                        dir.z *= work;
+                        diff.x = hook1.x + dir.x - pos2.x;
+                        diff.y = hook1.y + dir.y - pos2.y;
+                        diff.z = hook1.z + dir.z - pos2.z;
+                        lbl_1_bss_11C[j].pos.x += diff.x;
+                        lbl_1_bss_11C[j].pos.y += diff.y;
+                        lbl_1_bss_11C[j].pos.z += diff.z;
+                    }
+                    pos2 = lbl_1_bss_11C[j].pos;
+                    hook2 = lbl_1_bss_11C[j].hookPos;
+                    vel2 = lbl_1_bss_11C[j].vel;
+                    cartR2 = lbl_1_bss_11C[j].unk7C;
+                    charR2 = lbl_1_bss_11C[j].radius;
+                    pos2.y = hook2.y = vel2.y = 0.0f;
+                    fn_1_3FFC(0.0f, lbl_1_bss_11C[j].rot.y, 0.0f, hook2, &hook2);
+                    PSVECAdd(&pos2, &hook2, &hook2);
+                    if (fn_1_0(hook1, charR1, hook2, charR2) && PSVECSquareMag(&vel2) > 0.0f) {
+                        diff.x = hook2.x - hook1.x;
+                        diff.y = hook2.y - hook1.y;
+                        diff.z = hook2.z - hook1.z;
+                        fn_1_10C5C(&diff, &dir);
+                        work = charR1 + charR2;
+                        dir.x *= work;
+                        dir.y *= work;
+                        dir.z *= work;
+                        diff.x = hook1.x + dir.x - hook2.x;
+                        diff.y = hook1.y + dir.y - hook2.y;
+                        diff.z = hook1.z + dir.z - hook2.z;
+                        lbl_1_bss_11C[j].pos.x += diff.x;
+                        lbl_1_bss_11C[j].pos.y += diff.y;
+                        lbl_1_bss_11C[j].pos.z += diff.z;
+                    }
+                }
+            }
+        }
+    }
+    for (i = 3; i >= 0; i--) {
+        if (lbl_1_bss_11C[i].state == 11) {
+            pos1 = lbl_1_bss_11C[i].pos;
+            hook1 = lbl_1_bss_11C[i].hookPos;
+            vel1 = lbl_1_bss_11C[i].vel;
+            cartR1 = lbl_1_bss_11C[i].unk7C;
+            charR1 = lbl_1_bss_11C[i].radius;
+            pos1.y = hook1.y = vel1.y = 0.0f;
+            fn_1_3FFC(0.0f, lbl_1_bss_11C[i].rot.y, 0.0f, hook1, &hook1);
+            PSVECAdd(&pos1, &hook1, &hook1);
+            for (j = i - 1; j >= 0; j--) {
+                if (lbl_1_bss_11C[j].state == 11 && i != j) {
+                    pos2 = lbl_1_bss_11C[j].pos;
+                    hook2 = lbl_1_bss_11C[j].hookPos;
+                    vel2 = lbl_1_bss_11C[j].vel;
+                    cartR2 = lbl_1_bss_11C[j].unk7C;
+                    charR2 = lbl_1_bss_11C[j].radius;
+                    pos2.y = hook2.y = vel2.y = 0.0f;
+                    fn_1_3FFC(0.0f, lbl_1_bss_11C[j].rot.y, 0.0f, hook2, &hook2);
+                    PSVECAdd(&pos2, &hook2, &hook2);
+                    if (fn_1_0(pos1, cartR1, pos2, cartR2) && PSVECSquareMag(&vel2) > 0.0f) {
+                        diff.x = pos2.x - pos1.x;
+                        diff.y = pos2.y - pos1.y;
+                        diff.z = pos2.z - pos1.z;
+                        fn_1_10C5C(&diff, &dir);
+                        work = cartR1 + cartR2;
+                        dir.x *= work;
+                        dir.y *= work;
+                        dir.z *= work;
+                        lbl_1_bss_11C[j].pos.x = pos1.x + dir.x;
+                        lbl_1_bss_11C[j].pos.y = pos1.y + dir.y;
+                        lbl_1_bss_11C[j].pos.z = pos1.z + dir.z;
+                    }
+                    pos2 = lbl_1_bss_11C[j].pos;
+                    hook2 = lbl_1_bss_11C[j].hookPos;
+                    vel2 = lbl_1_bss_11C[j].vel;
+                    cartR2 = lbl_1_bss_11C[j].unk7C;
+                    charR2 = lbl_1_bss_11C[j].radius;
+                    pos2.y = hook2.y = vel2.y = 0.0f;
+                    fn_1_3FFC(0.0f, lbl_1_bss_11C[j].rot.y, 0.0f, hook2, &hook2);
+                    PSVECAdd(&pos2, &hook2, &hook2);
+                    if (fn_1_0(pos1, cartR1, hook2, charR2) && PSVECSquareMag(&vel2) > 0.0f) {
+                        diff.x = hook2.x - pos1.x;
+                        diff.y = hook2.y - pos1.y;
+                        diff.z = hook2.z - pos1.z;
+                        fn_1_10C5C(&diff, &dir);
+                        work = cartR1 + charR2;
+                        dir.x *= work;
+                        dir.y *= work;
+                        dir.z *= work;
+                        diff.x = pos1.x + dir.x - hook2.x;
+                        diff.y = pos1.y + dir.y - hook2.y;
+                        diff.z = pos1.z + dir.z - hook2.z;
+                        lbl_1_bss_11C[j].pos.x += diff.x;
+                        lbl_1_bss_11C[j].pos.y += diff.y;
+                        lbl_1_bss_11C[j].pos.z += diff.z;
+                    }
+                    pos2 = lbl_1_bss_11C[j].pos;
+                    hook2 = lbl_1_bss_11C[j].hookPos;
+                    vel2 = lbl_1_bss_11C[j].vel;
+                    cartR2 = lbl_1_bss_11C[j].unk7C;
+                    charR2 = lbl_1_bss_11C[j].radius;
+                    pos2.y = hook2.y = vel2.y = 0.0f;
+                    fn_1_3FFC(0.0f, lbl_1_bss_11C[j].rot.y, 0.0f, hook2, &hook2);
+                    PSVECAdd(&pos2, &hook2, &hook2);
+                    if (fn_1_0(hook1, charR1, pos2, cartR2) && PSVECSquareMag(&vel2) > 0.0f) {
+                        diff.x = pos2.x - hook1.x;
+                        diff.y = pos2.y - hook1.y;
+                        diff.z = pos2.z - hook1.z;
+                        fn_1_10C5C(&diff, &dir);
+                        work = charR1 + cartR2;
+                        dir.x *= work;
+                        dir.y *= work;
+                        dir.z *= work;
+                        diff.x = hook1.x + dir.x - pos2.x;
+                        diff.y = hook1.y + dir.y - pos2.y;
+                        diff.z = hook1.z + dir.z - pos2.z;
+                        lbl_1_bss_11C[j].pos.x += diff.x;
+                        lbl_1_bss_11C[j].pos.y += diff.y;
+                        lbl_1_bss_11C[j].pos.z += diff.z;
+                    }
+                    pos2 = lbl_1_bss_11C[j].pos;
+                    hook2 = lbl_1_bss_11C[j].hookPos;
+                    vel2 = lbl_1_bss_11C[j].vel;
+                    cartR2 = lbl_1_bss_11C[j].unk7C;
+                    charR2 = lbl_1_bss_11C[j].radius;
+                    pos2.y = hook2.y = vel2.y = 0.0f;
+                    fn_1_3FFC(0.0f, lbl_1_bss_11C[j].rot.y, 0.0f, hook2, &hook2);
+                    PSVECAdd(&pos2, &hook2, &hook2);
+                    if (fn_1_0(hook1, charR1, hook2, charR2) && PSVECSquareMag(&vel2) > 0.0f) {
+                        diff.x = hook2.x - hook1.x;
+                        diff.y = hook2.y - hook1.y;
+                        diff.z = hook2.z - hook1.z;
+                        fn_1_10C5C(&diff, &dir);
+                        work = charR1 + charR2;
+                        dir.x *= work;
+                        dir.y *= work;
+                        dir.z *= work;
+                        diff.x = hook1.x + dir.x - hook2.x;
+                        diff.y = hook1.y + dir.y - hook2.y;
+                        diff.z = hook1.z + dir.z - hook2.z;
+                        lbl_1_bss_11C[j].pos.x += diff.x;
+                        lbl_1_bss_11C[j].pos.y += diff.y;
+                        lbl_1_bss_11C[j].pos.z += diff.z;
+                    }
+                }
+            }
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        if (lbl_1_bss_11C[i].state == 11) {
+            pos1 = lbl_1_bss_11C[i].pos;
+            hook1 = lbl_1_bss_11C[i].hookPos;
+            vel1 = lbl_1_bss_11C[i].vel;
+            cartR1 = lbl_1_bss_11C[i].unk7C;
+            charR1 = lbl_1_bss_11C[i].radius;
+            pos1.y = hook1.y = vel1.y = 0.0f;
+            fn_1_3FFC(0.0f, lbl_1_bss_11C[i].rot.y, 0.0f, hook1, &hook1);
+            PSVECAdd(&pos1, &hook1, &hook1);
+            work = fn_1_99A4(pos1, vel1, cartR1, 0);
+            lbl_1_bss_11C[i].pos.z -= work;
+            work = fn_1_99A4(pos1, vel1, cartR1, 1);
+            lbl_1_bss_11C[i].pos.z -= work;
+            work = fn_1_99A4(pos1, vel1, cartR1, 2);
+            lbl_1_bss_11C[i].pos.x -= work;
+            work = fn_1_99A4(pos1, vel1, cartR1, 3);
+            lbl_1_bss_11C[i].pos.x -= work;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        if (hitF[i] != 0 && ((lbl_1_bss_11C[i].btn & (PAD_BUTTON_A | PAD_BUTTON_B)) || lbl_1_bss_11C[i].stkX != 0)) {
+            lbl_1_bss_11C[i].unk9E++;
+        }
+        else {
+            lbl_1_bss_11C[i].unk9E = 0;
+        }
+        if (lbl_1_bss_11C[i].unk9E % 60 == 1) {
+            omVibrate(i, 20, 7, 3);
+            if (soundF[i][0] != 0) {
+                work = 1000.0f;
+                work = (lbl_1_bss_11C[i].pos.x - -500.0f) / work;
+                work = 32.0f + 64.0f * work;
+                HuAudFXPanning(HuAudFXPlay(0x6B0), work);
+            }
+            if (soundF[i][1] != 0) {
+                work = 1000.0f;
+                work = (lbl_1_bss_11C[i].pos.x - -500.0f) / work;
+                work = 32.0f + 64.0f * work;
+                HuAudFXPanning(HuAudFXPlay(0x6B1), work);
+            }
+        }
+    }
+    fn_1_B4A8();
 }
