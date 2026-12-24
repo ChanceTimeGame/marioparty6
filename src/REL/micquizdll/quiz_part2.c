@@ -1549,6 +1549,7 @@ void fn_1_129D4(void)
     s32 i;
     s32 j;
     s32 rank;
+    s32 k;
     s32 playerNo;
     s32 tieF;
     s32 mode;
@@ -1559,8 +1560,8 @@ void fn_1_129D4(void)
     if (quizWork->unk50 != 0) {
         Hu3DModelAttrReset(lbl_1_bss_294, HU3D_ATTR_DISPOFF);
     } else {
-        for (i = 0; i < 2; i++) {
-            Hu3DModelAttrReset(lbl_1_bss_2A6[i], HU3D_ATTR_DISPOFF);
+        for (k = 0; k < 2; k++) {
+            Hu3DModelAttrReset(lbl_1_bss_2A6[k], HU3D_ATTR_DISPOFF);
         }
     }
     Hu3DModelAttrReset(lbl_1_bss_222, HU3D_ATTR_DISPOFF);
