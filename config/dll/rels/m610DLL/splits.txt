@@ -14,17 +14,43 @@ REL/m610DLL/tu_DDB4.cpp:
 	.text       start:0x0000DDB4 end:0x0000FDD8
 	.ctors      start:0x00000004 end:0x00000008
 
-REL/m610DLL/tu_FDD8.cpp:
-	.text       start:0x0000FDD8 end:0x00010EB0
+REL/m610DLL/gamemaster.cpp:
+	.text       start:0x0000FDD8 end:0x00010ED4
 	.ctors      start:0x00000008 end:0x0000000C
+	.rodata     start:0x00000588 end:0x000005E8
+	.data       start:0x000003E8 end:0x00000448
 
-REL/m610DLL/tu_10EB0.cpp:
-	.text       start:0x00010EB0 end:0x00012460
+REL/m610DLL/geom.cpp:
+	.text       start:0x00010ED4 end:0x00011934
+	.rodata     start:0x000005E8 end:0x000005F8
+	.data       start:0x00000448 end:0x00000468
+
+REL/m610DLL/shadow.cpp:
+	.text       start:0x00011934 end:0x00011EE4
+	.rodata     start:0x000005F8 end:0x00000618
+	.data       start:0x00000468 end:0x00000478
+
+REL/m610DLL/rod.cpp:
+	.text       start:0x00011EE4 end:0x00012380
+	.rodata     start:0x00000618 end:0x00000620
+
+REL/m610DLL/objectsetup.cpp:
+	.text       start:0x00012380 end:0x00012460
 	.ctors      start:0x0000000C end:0x00000010
+	.rodata     start:0x00000620 end:0x00000638
+	.bss        start:0x00000070 end:0x00000080
 
-REL/m610DLL/tu_12460.cpp:
-	.text       start:0x00012460 end:0x00013CF0
+REL/m610DLL/point_mass.cpp:
+	.text       start:0x00012460 end:0x00012850
+	.rodata     start:0x00000638 end:0x00000648
+	.data       start:0x00000478 end:0x00000490
+
+REL/m610DLL/effect.cpp:
+	.text       start:0x00012850 end:0x00013CF0
 	.ctors      start:0x00000010 end:0x00000014
+	.rodata     start:0x00000648 end:0x000006E8
+	.data       start:0x00000490 end:0x000004C8
+	.bss        start:0x00000080 end:0x00000088
 
 REL/m610DLL/sound3d.cpp:
 	.text       start:0x00013CF0 end:0x000160CC
