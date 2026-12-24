@@ -9,12 +9,15 @@
 
 namespace m611 {
 
-class CTreasure : public CGameObject, public CSingleton<CTreasure> {
+class CTreasure : public CGameObject, public CSingleton<CTreasure>, public CModel {
 public:
     enum { NUMBEROF_TREASURE = 20 };
     enum { TYPE_NONE = -1, TYPE_0, TYPE_1, TYPE_BOMB };
 
+    static void GetStartPos(Vec *pos);
     CTreasure();
+    void calcPush(Vec *a, Vec *b, Vec *pushA, Vec *pushB);
+    void scatter(); /* moves them apart, and away from where the players start */
     int getNearestPos(Vec *out, Vec *pos, int skip); /* the number of the nearest one but skip, or -1 */
     int getNearest(Vec *pos);
     int take(Vec *pos);  /* the type of the one under pos, which is then gone, or -1 */
@@ -27,9 +30,9 @@ public:
     void draw(Mtx *mtx); /* not used */
     virtual ~CTreasure();
 
-    CModel m_model;                  /* 0x10 */
-    int m_type[NUMBEROF_TREASURE];   /* 0x14 -1 when taken */
-    Vec m_pos[NUMBEROF_TREASURE];    /* 0x64 */
+    /* 0x10 CModel: the hook model */
+    int m_type[NUMBEROF_TREASURE]; /* 0x14 -1 when taken */
+    Vec m_pos[NUMBEROF_TREASURE];  /* 0x64 */
 };
 
 } // namespace m611
