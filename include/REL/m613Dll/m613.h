@@ -115,6 +115,8 @@ typedef struct M613Gauge_s {
     s32 startValue; //0x0C
 } M613GAUGE;
 
+int frandmod();
+
 extern s16 lbl_1_bss_F8;
 extern s32 lbl_1_bss_FC[4];
 extern s32 lbl_1_bss_10C[4];
