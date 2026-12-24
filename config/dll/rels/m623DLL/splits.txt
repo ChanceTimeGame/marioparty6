@@ -6,16 +6,21 @@ Sections:
 	.data       type:data align:8
 	.bss        type:bss align:8
 
-REL/m623DLL/tu_0000.cpp:
-	.text       start:0x00000000 end:0x000000E0
+REL/m623DLL/objectsetup.cpp:
+	.text       start:0x00000000 end:0x000000FC
 	.ctors      start:0x00000000 end:0x00000004
+	.rodata     start:0x00000000 end:0x00000028
+	.bss        start:0x00000000 end:0x00000018
 
-REL/m623DLL/tu_00E0.cpp:
-	.text       start:0x000000E0 end:0x00001F88
+REL/m623DLL/gamemaster.cpp:
+	.text       start:0x000000FC end:0x00001FA8
 	.ctors      start:0x00000004 end:0x00000008
+	.rodata     start:0x00000028 end:0x00000088
+	.data       start:0x00000000 end:0x00000070
+	.bss        start:0x00000018 end:0x00000090
 
 REL/m623DLL/tu_1F88.cpp:
-	.text       start:0x00001F88 end:0x000059D4
+	.text       start:0x00001FA8 end:0x000059D4
 	.ctors      start:0x00000008 end:0x0000000C
 
 REL/m623DLL/tu_59D4.cpp:
