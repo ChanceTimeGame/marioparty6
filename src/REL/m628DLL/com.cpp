@@ -54,7 +54,7 @@ int CrossSegment(const Vec *a, const Vec *b, const Vec *c, const Vec *d, Vec *ou
     return 1;
 }
 
-void CCom::update()
+void CLightCom::update()
 {
     m_pad.x = 0.0f;
     m_pad.y = 0.0f;
@@ -63,7 +63,7 @@ void CCom::update()
     on_update(&m_pad);
 }
 
-void CLightCom::update()
+void CCom::update()
 {
     m_pad.x = 0.0f;
     m_pad.y = 0.0f;

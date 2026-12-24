@@ -6,6 +6,8 @@
 #include "REL/m628DLL/model.h"
 #include "REL/m628DLL/cangle.h"
 
+#define ABS(x) ((x) < 0 ? -(x) : (x))
+
 template <class T>
 T SecToFrame(T sec);
 

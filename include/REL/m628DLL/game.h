@@ -6,8 +6,8 @@
 #include <stddef.h>
 
 /* math.h's sqrtf puts two static doubles (0.5 and 3.0) first in the .rodata of every C++ file that includes it.
- * Only gamemaster.cpp has them in retail: it defines M628DLL_MATH_H before including this header. The other files
- * see these declarations instead. */
+ * Only act_player.cpp and sound3d.cpp have them in retail: they define M628DLL_MATH_H before including this header.
+ * The other files see these declarations instead. */
 #ifndef M628DLL_MATH_H
 #define _MATH_H
 #define M_PI 3.141592653589793

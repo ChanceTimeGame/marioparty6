@@ -19,7 +19,9 @@ public:
     CLightPlayer(int playerNo, int grpNo, float *leverL, float *leverR);
     virtual ~CLightPlayer();
     virtual void on_update();
+
     const Vec &getLightPos() const { return m_lightPos; }
+    const Vec &getMove() const { return m_move; }
 
 private:
     void setMotion(unsigned int dataNum, bool restartF, bool onceF, float shift);

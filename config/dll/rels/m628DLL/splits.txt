@@ -6,13 +6,19 @@ Sections:
 	.data       type:data align:8
 	.bss        type:bss align:8
 
-REL/m628DLL/tu_0000.cpp:
-	.text       start:0x00000000 end:0x0000452C
+REL/m628DLL/act_player.cpp:
+	.text       start:0x00000000 end:0x00004548
 	.ctors      start:0x00000000 end:0x00000004
+	.rodata     start:0x00000000 end:0x000000C0
+	.data       start:0x00000000 end:0x000001E0
+	.bss        start:0x00000000 end:0x00000028
 
-REL/m628DLL/tu_452C.cpp:
-	.text       start:0x0000452C end:0x00004EF0
+REL/m628DLL/hit.cpp:
+	.text       start:0x00004548 end:0x00004EF0
 	.ctors      start:0x00000004 end:0x00000008
+	.rodata     start:0x000000C0 end:0x000000C8
+	.data       start:0x000001E0 end:0x00000200
+	.bss        start:0x00000028 end:0x00000040
 
 REL/m628DLL/com.cpp:
 	.text       start:0x00004EF0 end:0x00006B24
@@ -26,17 +32,51 @@ REL/m628DLL/effect.cpp:
 	.data       start:0x000002D0 end:0x00000674
 	.bss        start:0x00000040 end:0x00000048
 
-REL/m628DLL/tu_FE08.cpp:
-	.text       start:0x0000FE08 end:0x00011FB8
+REL/m628DLL/world.cpp:
+	.text       start:0x0000FE08 end:0x00011748
+	.rodata     start:0x000002A8 end:0x00000338
+	.data       start:0x00000678 end:0x000006E8
+	.bss        start:0x00000048 end:0x0000004C
+
+REL/m628DLL/gamemaster.cpp:
+	.text       start:0x00011748 end:0x00011FC8
 	.ctors      start:0x0000000C end:0x00000010
+	.rodata     start:0x00000338 end:0x00000358
+	.data       start:0x000006E8 end:0x00000730
+	.bss        start:0x00000050 end:0x0000005C
 
-REL/m628DLL/tu_11FB8.cpp:
-	.text       start:0x00011FB8 end:0x00013500
+REL/m628DLL/com_info.cpp:
+	.text       start:0x00011FC8 end:0x00012B3C
+	.rodata     start:0x00000358 end:0x00000368
+	.data       start:0x00000730 end:0x000007B0
+
+REL/m628DLL/light.cpp:
+	.text       start:0x00012B3C end:0x00013428
+	.rodata     start:0x00000368 end:0x000003A0
+	.data       start:0x000007B0 end:0x00000848
+
+REL/m628DLL/objectsetup.cpp:
+	.text       start:0x00013428 end:0x00013500
 	.ctors      start:0x00000010 end:0x00000014
+	.rodata     start:0x000003A0 end:0x000003B8
+	.bss        start:0x00000060 end:0x0000006C
 
-REL/m628DLL/tu_13500.cpp:
-	.text       start:0x00013500 end:0x00015AE0
+REL/m628DLL/camera_obj.cpp:
+	.text       start:0x00013500 end:0x00013D6C
+	.rodata     start:0x000003B8 end:0x000003D8
+	.data       start:0x00000848 end:0x000008B0
+
+REL/m628DLL/lever.cpp:
+	.text       start:0x00013D6C end:0x00014388
+	.rodata     start:0x000003D8 end:0x000003E8
+	.data       start:0x000008B0 end:0x000008E0
+
+REL/m628DLL/light_player.cpp:
+	.text       start:0x00014388 end:0x00015AE0
 	.ctors      start:0x00000014 end:0x00000018
+	.rodata     start:0x000003E8 end:0x00000478
+	.data       start:0x000008E0 end:0x00000970
+	.bss        start:0x00000070 end:0x0000007C
 
 REL/m628DLL/sound3d.cpp:
 	.text       start:0x00015AE0 end:0x00017EBC
