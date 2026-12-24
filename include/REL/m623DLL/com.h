@@ -12,6 +12,7 @@ class CPlayer;
 class CCom {
 public:
     CCom();
+    ~CCom();
     void find(int no, const Vec *pos);
     void avoidTogezo(const Vec *pos, int dif);
     void goCoin(const Vec *pos, int dif);

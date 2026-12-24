@@ -22,6 +22,8 @@ CCom::CCom()
     m_stick.x = m_stick.y = m_stick.z = m_smooth.x = m_smooth.y = m_smooth.z = 0.0f;
 }
 
+CCom::~CCom() {}
+
 /* what is ahead */
 void CCom::find(int no, const Vec *pos)
 {
@@ -38,8 +40,7 @@ void CCom::avoidTogezo(const Vec *pos, int dif)
     float x = m_togezoPos.x - pos->x;
     float z = m_togezoPos.z - pos->z;
     if (m_togezoF && x < 10000.0f && x > -200.0f && Abs(z) < 300.0f) {
-        float rate = z > 0.0f ? -s_avoid[dif] : s_avoid[dif];
-        m_stick.x = (300.0f - Abs(z)) / 300.0f * rate;
+        m_stick.x = (300.0f - Abs(z)) / 300.0f * (z > 0.0f ? -s_avoid[dif] : s_avoid[dif]);
         switch (dif) {
             case 0:
             case 1:

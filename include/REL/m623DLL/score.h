@@ -24,7 +24,7 @@ public:
     };
 
     CScore();
-    virtual ~CScore() {}
+    virtual ~CScore();
     virtual void on_new_mode(int mode);
     virtual void on_update();
     static void Add(int no, int value);

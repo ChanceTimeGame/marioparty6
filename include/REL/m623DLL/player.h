@@ -3,7 +3,6 @@
 #define M623DLL_PLAYER_H
 
 #include "REL/m623DLL/body.h"
-#include "REL/m623DLL/com.h"
 #include "REL/m623DLL/ctrl_point.h"
 #include "REL/m623DLL/game_object.h"
 #include "REL/m623DLL/lerp.h"
@@ -12,6 +11,8 @@
 #include <memory>
 
 namespace m623 {
+
+class CCom;
 
 /* Size 0x90 */
 class CPlayer : public CGameObj {

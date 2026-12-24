@@ -23,7 +23,8 @@ CBody::CBody(bool soloF) : CGameObj(0), m_colli(CreateTriColli()), m_soloF(soloF
     m_prevPos.x = 0.0f;
     m_prevPos.y = 0.0f;
     m_prevPos.z = 0.0f;
-    m_sphere.setRadius(RADIUS);
+    float radius = RADIUS;
+    m_sphere.setRadius(radius);
     m_jumpF = false;
     m_proc = soloF ? &CBody::moveSolo : &CBody::moveTeam;
     m_stick = 0.0f;

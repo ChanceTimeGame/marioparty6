@@ -32,7 +32,7 @@ static void SetMotRate(CPlayerChara *chara, float rate)
     float start = 0.0f;
     rate *= end - start;
     chara->setTime(rate);
-    ((CModel *)chara)->setAttr(0x40000002);
+    chara->CModel::setAttr(0x40000002);
 }
 
 static const unsigned int s_motion[] = { 0x930071, 0x93003B };
@@ -71,10 +71,12 @@ CPlayer::CPlayer(int playerNo, int charNo, int no)
     m_chara->setLayer(5);
     if (teamF) {
         m_chara->set(0x93003B);
-        m_point.setW(225.0f);
+        float weight = 225.0f;
+        m_point.setW(weight);
     } else {
         m_chara->set(0x930071);
-        m_point.setW(270.0f);
+        float weight = 270.0f;
+        m_point.setW(weight);
     }
     m_motRate = 0.5f;
     SetMotRate(m_chara.get(), 0.5f);
@@ -107,21 +109,12 @@ void CPlayer::on_update()
     }
 }
 
-static inline float VecToRotY(const Vec &v)
-{
-    float rot = RAD_TO_DEG(atan2(v.x, v.z));
-    if (0.0f == v.x && 0.0f == v.z) {
-        rot = 90.0f;
-    }
-    return rot;
-}
-
 void CPlayer::updateModel()
 {
     CBody *body = m_body.get();
     if (body != NULL) {
         float stick = body->getStick();
-        float rate = 0.5f + -stick * 0.5f;
+        float rate = 0.5f + -stick / 2.0f;
         m_motRate += 0.2f * (rate - m_motRate);
         rate = m_motRate;
         SetMotRate(m_chara.get(), rate);
@@ -138,10 +131,15 @@ void CPlayer::updateModel()
             pos.x += CRandom::frandom(-shake, shake);
             pos.z += CRandom::frandom(-shake, shake);
         }
+        float rotY;
         if (CGameObject::GetUpdateMode() == 2) {
             const Vec &move = body->getMove();
             float speed = Length(move);
-            m_goalRotY = VecToRotY(move);
+            rotY = RAD_TO_DEG(atan2(move.x, move.z));
+            if (0.0f == move.x && 0.0f == move.z) {
+                rotY = 90.0f;
+            }
+            m_goalRotY = rotY;
             m_rotY += SubAngleMax(m_goalRotY, m_rotY, 2.0f);
             if (m_seNo == -1) {
                 if (m_side == 0) {
@@ -160,7 +158,7 @@ void CPlayer::updateModel()
             HuAudFXFadeOut(m_seNo, 100);
             m_seNo = -1;
         }
-        float rotY = m_rotY;
+        rotY = m_rotY;
         if (m_side == 0) {
             pos.y -= MeterToCm(0.6f);
             m_board->setPos(&pos);
@@ -198,7 +196,12 @@ void CPlayer::updateHit()
     bool soloF = m_side == 0;
     Vec pos = body->getPos();
     Vec coinPos;
-    float radius = soloF ? 200.0f : 100.0f;
+    float radius;
+    if (soloF) {
+        radius = 200.0f;
+    } else {
+        radius = 100.0f;
+    }
     int type = CCoinMan::Get(m_side, &pos, radius, &coinPos);
     switch (type) {
         case COIN_NONE:

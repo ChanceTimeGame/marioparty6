@@ -7,6 +7,8 @@
 #include "REL/m623DLL/sphere.h"
 
 template <class T>
+static T GetLineupX(int no, int num, T width);
+template <class T>
 T SecToFrame(T sec);
 
 /* minigame.h defines the same template: a file that needs both includes minigame.h first */
@@ -162,7 +164,8 @@ inline Vec &Subtract(Vec &v, const Vec &a)
 }
 
 /* the place of number no of num in a row */
-static inline float GetLineupX(int no, int num, float width)
+template <class T>
+static T GetLineupX(int no, int num, T width)
 {
     num--;
     return width * no - width * num / 2.0f;

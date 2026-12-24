@@ -54,7 +54,8 @@ void CScore::disp(Score *score)
 void CScore::on_update()
 {
     for (int i = 0; i < SCORE_MAX; i++) {
-        disp(&m_score[i]);
+        Score *score = &m_score[i];
+        disp(score);
     }
 }
 
@@ -76,12 +77,16 @@ void CScore::on_new_mode(int mode)
 
 void CScore::Add(int no, int value)
 {
-    getInstance()->m_score[no].value += value;
+    CScore *obj = getInstance();
+    obj->m_score[no].value += value;
 }
 
 int CScore::Get(int no)
 {
-    return getInstance()->m_score[no].value;
+    CScore *obj = getInstance();
+    return obj->m_score[no].value;
 }
+
+CScore::~CScore() {}
 
 } // namespace m623
