@@ -110,8 +110,10 @@ REL/m610DLL/chara_motion.cpp:
 	.rodata     start:0x000008F8 end:0x00000938
 	.data       start:0x00000670 end:0x00001378
 
-REL/m610DLL/tu_1A300.cpp:
+REL/m610DLL/colli_draw.cpp:
 	.text       start:0x0001A300 end:0x0001E8B0
+	.rodata     start:0x00000938 end:0x00000960
+	.data       start:0x00001378 end:0x00001420
 
 REL/m610DLL/debug.cpp:
 	.text       start:0x0001E8B0 end:0x0001EAF8
@@ -138,8 +140,10 @@ REL/m610DLL/game_object_man.cpp:
 	.rodata     start:0x00000A90 end:0x00000AD0
 	.data       start:0x00001570 end:0x000015F8
 
-REL/m610DLL/tu_27428.cpp:
+REL/m610DLL/gxdl.cpp:
 	.text       start:0x00027428 end:0x0002806C
+	.rodata     start:0x00000AD0 end:0x00000B08
+	.data       start:0x000015F8 end:0x00001668
 
 REL/m610DLL/hu_archive.cpp:
 	.text       start:0x0002806C end:0x00028698

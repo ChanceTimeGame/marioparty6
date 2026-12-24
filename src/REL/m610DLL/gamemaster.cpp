@@ -1,6 +1,7 @@
 /* gamemaster.cpp -- the course of the minigame. The file name is ours: retail has no Id string here. */
 #include "REL/m610DLL/gamemaster.h"
 #include "REL/m610DLL/camera_obj.h"
+#include "REL/m610DLL/colli_draw.h"
 #include "REL/m610DLL/dossun.h"
 #include "REL/m610DLL/bar.h"
 #include "REL/m610DLL/geom.h"
@@ -9,8 +10,6 @@
 #include "REL/m610DLL/random.h"
 #include "REL/m610DLL/util.h"
 #include "REL/m610DLL/vector3.h"
-
-void DrawLine(const Vec *a, const Vec *b, u32 color); /* empty */
 
 namespace m610 {
 
@@ -73,11 +72,11 @@ void CGameMaster::drawGrid()
         float x = Meter(2.5) * i;
         a.x = x;
         b.x = x;
-        DrawLine(&a, &b, 0xFF0000FF);
+        CColliDraw::Line(&a, &b, 0xFF0000FF);
         float z = Meter(2.5) * -(i + 6);
         c.z = z;
         d.z = z;
-        DrawLine(&c, &d, 0xFF0000FF);
+        CColliDraw::Line(&c, &d, 0xFF0000FF);
     }
 }
 
