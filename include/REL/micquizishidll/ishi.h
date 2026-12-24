@@ -3,6 +3,7 @@
 
 #include "dolphin.h"
 #include "game/audio.h"
+#include "game/charman.h"
 #include "game/data.h"
 #include "game/disp.h"
 #include "game/flag.h"
@@ -30,11 +31,32 @@ void mqFn_122C(s32 arg0);
 void mqFn_123C(void);
 void mqFn_1250(void);
 s32 mqFn_1294(void);
+void mqFn_1BAC(u32 mess, s16 speed, u8 no);
+void mqFn_1CD0(s32 no);
+void mqFn_1DF0(void);
+void mqFn_1FC0(s32 no);
 void mqFn_261C(HUPROCESS *process);
 u8 mqFn_90D4(void);
 s32 mqFn_9134(void);
+void mqFn_92D4(void);
+void mqFn_935C(void);
+void mqFn_B60C(void);
+void mqFn_B638(void);
+void mqFn_B664(s32 mode);
+void mqFn_CD50(s32 mode);
+void mqFn_E8A4(s32 mode);
+void mqFn_EB68(void);
+void mqFn_EBC8(void);
+void mqFn_F820(s32 mode);
 void mqFn_10FD0(void);
+s32 mqFn_11198(void);
 s32 mqFn_11308(s32 min, s32 max);
+s32 mqFn_12238(void);
+void mqFn_128BC(void);
+void mqFn_129C8(s32 no, float time, u32 attr);
+void mqFn_12A80(s32 playerNo);
+void mqFn_12C7C(void);
+void mqFn_12D78(void);
 
 /* A place where an object of the counting quizzes can stand */
 typedef struct IshiCell_s {
