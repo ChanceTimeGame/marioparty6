@@ -7,7 +7,7 @@ by hand.
 *bytes*: size of the original function. Functions at 0% either have no C yet or have C whose
 shape differs from the original (functions merged or split, wrong inlining).
 
-**Summary:** 14,090 functions short of 100%: 82 at 95% or better, 154 at 80-95%, 61 below 80%, 13,793 at 0%; in 424 units.
+**Summary:** 14,421 functions short of 100%: 83 at 95% or better, 155 at 80-95%, 63 below 80%, 14,120 at 0%; in 429 units.
 
 ## Started, not matching yet
 
@@ -24,6 +24,7 @@ order or one wrong type.
 | 99.74% | `MdPResultGlitterUpdate` | `mdpresultdll/REL/mdpresultdll/mdpresult` | 1,540 |
 | 99.67% | `fn_1_5900` | `w05Dll/REL/w05Dll/w05` | 7,292 |
 | 99.65% | `fn_1_B20C` | `m606Dll/REL/m606Dll/m606` | 11,440 |
+| 99.63% | `fn_1_7754` | `micquizmyokodll/REL/micquizmyokodll/myoko` | 2,136 |
 | 99.57% | `fn_1_E234` | `w01Dll/REL/w01Dll/w01` | 2,764 |
 | 99.52% | `MgCallBattleExec` | `main/board/mgcall` | 3,312 |
 | 99.51% | `fn_1_AB00` | `mgmfreedll/REL/mgmfreedll/mgmfree` | 1,632 |
@@ -188,6 +189,7 @@ order or one wrong type.
 | 89.47% | `ev_CapKettouReturn` | `main/board/capspecial` | 2,692 |
 | 88.89% | `fn_1_4A8` | `m667dll/REL/m667dll/m667` | 180 |
 | 88.83% | `FileBoxInit` | `fileseldll/REL/fileseldll/saveload` | 2,400 |
+| 88.62% | `fn_1_138E0` | `micquizohdedll/REL/micquizohdedll/game` | 3,024 |
 | 88.11% | `fn_1_5A8` | `m632dll/REL/m632dll/m632` | 4,500 |
 | 87.84% | `SMCharSelMain` | `selmenuDll/REL/selmenuDll/selmenu` | 3,520 |
 | 87.23% | `fn_1_3CC8` | `w02Dll/REL/w02Dll/w02` | 752 |
@@ -284,6 +286,8 @@ order or one wrong type.
 | 55.10% | `MdPartyResume` | `mdpartydll/REL/mdpartydll/mdparty` | 6,432 |
 | 54.72% | `mbHermiteCalcV` | `main/board/math` | 212 |
 | 48.81% | `fn_1_EE4` | `m601Dll/REL/m601Dll/m601` | 6,548 |
+| 47.83% | `fn_1_5288` | `micquizmyokodll/REL/micquizmyokodll/myoko` | 7,936 |
+| 43.90% | `fn_1_1D4AC` | `micquizohdedll/REL/micquizohdedll/game` | 13,248 |
 | 41.22% | `fn_1_B404` | `resultDll/REL/resultDll/effect` | 468 |
 | 36.27% | `fn_1_112C` | `m606Dll/REL/m606Dll/m606` | 8,216 |
 | 36.03% | `fn_1_6F14` | `m602Dll/REL/m602Dll/player` | 7,804 |
@@ -333,12 +337,14 @@ Every unit with a function short of 100%, largest remaining code first.
 | `w06Dll/REL/w06Dll/w06` | (no source yet) | 3 | 57 | 20,028 |
 | `m606Dll/REL/m606Dll/m606` | (no source yet) | 2 | 34 | 19,656 |
 | `m614Dll/REL/m614Dll/m614` | (no source yet) | 1 | 33 | 16,944 |
+| `micquizohdedll/REL/micquizohdedll/game` | (no source yet) | 2 | 28 | 16,272 |
 | `main/board/single` | (no source yet) | 4 | 58 | 13,352 |
 | `main/gssdk_lib/asrpho/common/blocks/flfxblks/dist16` | (no source yet) | 21 | 21 | 11,660 |
 | `mgmfreedll/REL/mgmfreedll/mgmfree` | (no source yet) | 4 | 83 | 10,544 |
 | `main/gssdk_lib/asrpho/rec1600/crsptrch` | (no source yet) | 11 | 11 | 10,332 |
 | `main/game/colman` | (no source yet) | 2 | 43 | 10,128 |
 | `main/dolphin/dvd/dvd` | (no source yet) | 47 | 47 | 10,120 |
+| `micquizmyokodll/REL/micquizmyokodll/myoko` | (no source yet) | 2 | 177 | 10,072 |
 | `main/board/player` | (no source yet) | 7 | 165 | 10,064 |
 | `mdseldll/REL/mdseldll/mdsel` | (no source yet) | 1 | 113 | 10,056 |
 | `main/gssdk_lib/asrpho/rec1600/creaspch` | (no source yet) | 12 | 12 | 9,932 |
@@ -522,6 +528,9 @@ Every unit with a function short of 100%, largest remaining code first.
 | `mgmfreedll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mgmrenshodll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mgmtournamentdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `micquizdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `micquizmyokodll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `micquizohdedll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `micquizseldll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `miraclebookdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `openingDll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
