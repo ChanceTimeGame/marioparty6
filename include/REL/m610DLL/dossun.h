@@ -19,6 +19,7 @@ public:
     virtual ~CDossun();
     virtual void on_update();
     const Vec &getPos() const { return m_hit.m_pos; }
+    const CHitObj *getHit() const { return &m_hit; }
     bool isFalling() const { return m_vel.y < 0.0f; }
 
 private:

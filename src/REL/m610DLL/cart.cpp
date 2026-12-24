@@ -14,6 +14,11 @@ static inline float GetDistance(const CPlane &plane, const Vec &pos)
     return VecDot(&plane.m_normal, &pos) + plane.m_d;
 }
 
+static inline void ScaleVec(const Vec *v, Vec *out, float scale)
+{
+    PSVECScale(v, out, scale);
+}
+
 #define HEIGHT 40.0f /* the lower points are over the ground */
 
 CCart::CCart(CTriColli *colli, CPlayerInfo *info) : m_colli(colli), m_info(info), m_hit(HIT_PLAYER, this), m_spinLerp(0.0f, 0)
@@ -163,7 +168,7 @@ void CCart::hitWall()
             continue;
         }
         Vec out;
-        PSVECScale(&plane.m_normal, &out, -dist);
+        ScaleVec(&plane.m_normal, &out, -dist);
         PSVECAdd(&out, &way, &way);
     }
     way.y = 0.0f;
@@ -209,9 +214,9 @@ void CCart::updateAxis()
     m_side = Add(Subtract(m_point[1].m_pos, m_point[0].m_pos), Scale(Subtract(m_point[3].m_pos, m_point[2].m_pos), 0.5f)).getNormal();
     m_up = Add(Subtract(m_point[4].m_pos, m_point[0].m_pos), Scale(Subtract(m_point[5].m_pos, m_point[1].m_pos), 0.5f)).getNormal();
     m_front = Add(Subtract(m_point[0].m_pos, m_point[2].m_pos), Scale(Subtract(m_point[1].m_pos, m_point[3].m_pos), 0.5f)).getNormal();
-    m_hit.m_pos.x = (m_point[0].m_pos.x + m_point[3].m_pos.x) * 0.5f;
-    m_hit.m_pos.y = (m_point[0].m_pos.y + m_point[3].m_pos.y) * 0.5f;
-    m_hit.m_pos.z = (m_point[0].m_pos.z + m_point[3].m_pos.z) * 0.5f;
+    m_hit.m_pos.x = (m_point[0].m_pos.x + m_point[3].m_pos.x) / 2.0f;
+    m_hit.m_pos.y = (m_point[0].m_pos.y + m_point[3].m_pos.y) / 2.0f;
+    m_hit.m_pos.z = (m_point[0].m_pos.z + m_point[3].m_pos.z) / 2.0f;
 }
 
 void CCart::unk89A4() {}
@@ -290,7 +295,7 @@ void CCart::update()
                 m_spinF = false;
             }
         } else {
-            m_spin = UpdateLerp(m_spinLerp);
+            m_spin = m_spinLerp.update();
         }
     }
 }
@@ -312,7 +317,7 @@ int CCart::checkFloor(const Vec *from, const Vec *to, Vec *way)
             continue;
         }
         Vec out;
-        PSVECScale(&plane.m_normal, &out, -dist);
+        ScaleVec(&plane.m_normal, &out, -dist);
         PSVECAdd(&out, way, way);
     }
     return num;
@@ -325,7 +330,7 @@ void CCart::hitFloor()
 
     hitWall();
     for (int i = 0; i < GROUND_NUM; i++) {
-        int num = checkFloor(&m_point[i].m_prev, &m_point[i].m_pos, &way);
+        int num = checkFloor(&m_point[i].getPrev(), &m_point[i].m_pos, &way);
         PSVECAdd(&way, &m_point[i].m_pos, &m_point[i].m_pos);
         m_point[i].m_pos.y = HEIGHT;
         if (num != 0) {
@@ -482,10 +487,17 @@ void CCart::getMtx(Mtx mtx)
     }
 }
 
+static inline void CopyVec(Vec *out, const Vec &v)
+{
+    out->x = v.x;
+    out->y = v.y;
+    out->z = v.z;
+}
+
 /* on the ground */
 void CCart::getPos(Vec *pos)
 {
-    *(CVector3 *)pos = Scale(Add(m_point[0].getPos(), m_point[3].getPos()), 0.5f);
+    CopyVec(pos, Scale(Add(m_point[0].getPos(), m_point[3].getPos()), 0.5f));
     pos->y -= HEIGHT;
 }
 

@@ -2230,7 +2230,7 @@ config.libs = [
             Object(Matching, "REL/m610DLL/camera_obj.cpp"),
             Object(Matching, "REL/m610DLL/player.cpp"),
             Object(NonMatching, "REL/m610DLL/com.cpp"),
-            Object(NonMatching, "REL/m610DLL/cart.cpp"),
+            Object(Matching, "REL/m610DLL/cart.cpp"),
             Object(Matching, "REL/m610DLL/hit.cpp"),
             Object(Matching, "REL/m610DLL/winner.cpp"),
             Object(Matching, "REL/m610DLL/obstacle.cpp"),

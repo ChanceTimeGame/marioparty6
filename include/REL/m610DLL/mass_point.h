@@ -24,6 +24,7 @@ public:
     void update();
 
     const CVector3 &getPos() const { return m_pos; }
+    const CVector3 &getPrev() const { return m_prev; }
     real getMass() const { return m_mass; }
     void push(const CVector3 &way)
     {

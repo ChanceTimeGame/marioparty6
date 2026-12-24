@@ -72,7 +72,8 @@ struct CVector3 : public Vec {
     CVector3 getNormal() const
     {
         CVector3 v;
-        return v.setDiv(*this, length());
+        v.setDiv(*this, length());
+        return v;
     }
     CVector3(real px, real py, real pz)
     {

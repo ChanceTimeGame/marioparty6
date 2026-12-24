@@ -95,35 +95,15 @@ static inline void ToFloor(CVector2 &out, const Vec &v)
     out.set(v.x, v.z);
 }
 
-bool HitCheckDossun(CCart *cart, CDossun *dossun);
-
-inline void Crush(CCart *cart)
+/* flat for a moment, then it rises */
+static inline void Crush(CCart *cart)
 {
-    if (!cart->m_spinF) {
+    if (!cart->isSpin()) {
         cart->playFallSe();
     }
     cart->m_spinLerp.set(cart->m_spin, 0);
     cart->m_spinLerp.set(0.0f, 4);
     cart->m_spinF = true;
-}
-
-inline void OnHitDossun(CCart *cart, CDossun *dossun)
-{
-    if (HitCheckDossun(cart, dossun)) {
-        if (dossun->isFalling()) {
-            Crush(cart);
-        } else if (cart->m_spinF) {
-            Crush(cart);
-        } else {
-            cart->push(&dossun->m_hit);
-            cart->playSe(0x66E);
-        }
-    }
-}
-
-inline void OnHitBar(CCart *cart, CBarHit *bar)
-{
-    cart->hitCapsule(&bar->m_start, &bar->m_end, 25.0f);
 }
 
 /* a cart and the square under a Whomp */
@@ -153,9 +133,22 @@ void OnHit(int typeA, void *a, int typeB, void *b)
             if (typeB == HIT_PLAYER) {
                 ((CCart *)a)->hit((CCart *)b);
             } else if (typeB == HIT_DOSSUN) {
-                OnHitDossun((CCart *)a, (CDossun *)b);
+                CCart *cart = (CCart *)a;
+                CDossun *dossun = (CDossun *)b;
+                if (HitCheckDossun(cart, dossun)) {
+                    if (dossun->isFalling()) {
+                        Crush(cart);
+                    } else if (cart->isSpin()) {
+                        Crush(cart);
+                    } else {
+                        cart->push(dossun->getHit());
+                        cart->playSe(0x66E);
+                    }
+                }
             } else if (typeB == HIT_BAR) {
-                OnHitBar((CCart *)a, (CBarHit *)b);
+                CCart *cart = (CCart *)a;
+                CBarHit *bar = (CBarHit *)b;
+                cart->hitCapsule(&bar->m_start, &bar->m_end, 25.0f);
             }
             break;
         case HIT_DOSSUN:
