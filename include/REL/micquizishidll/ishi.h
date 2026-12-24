@@ -89,6 +89,38 @@ typedef struct IshiWheelWork_s {
     HU3D_MOTIONID motId[2]; //0x66
 } ISHI_WHEEL_WORK;
 
+/* ishi.c */
+extern s32 lbl_1_bss_20;
+extern s32 lbl_1_bss_24[20];
+extern s32 lbl_1_bss_74[6];
+extern float lbl_1_bss_8C;
+extern s32 lbl_1_bss_90;
+extern s32 lbl_1_bss_94;
+extern s32 lbl_1_bss_98;
+extern HU3D_MODELID lbl_1_bss_9C[2];
+extern HU3D_MODELID lbl_1_bss_A0;
+extern HU3D_MODELID lbl_1_bss_A2;
+extern HU3D_MODELID lbl_1_bss_A4;
+extern OMOBJ *lbl_1_bss_A8;
+extern OMOBJ *lbl_1_bss_AC[20];
+extern s32 lbl_1_bss_FC;
+extern s32 lbl_1_bss_100;
+extern float lbl_1_bss_104;
+extern HU3D_LIGHTID lbl_1_bss_110;
+extern OMOBJMAN *lbl_1_bss_114;
+extern GAMEMESID lbl_1_bss_18C;
+extern OM_CAMERA_VIEW lbl_1_data_388;
+extern u32 lbl_1_data_3A4[6][4];
+extern u32 lbl_1_data_404[6];
+extern s32 lbl_1_data_41C[5][3];
+extern s16 lbl_1_data_458[12];
+extern HuVecF lbl_1_data_470;
+extern HuVecF lbl_1_data_47C;
+extern GXColor lbl_1_data_488;
+extern u32 mqData_5C[17];
+extern MICQUIZ_WORK *mqBss_1E4;
+/* end */
+
 int _prolog(void);
 void _epilog(void);
 void ObjectSetup(void);

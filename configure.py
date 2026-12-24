@@ -2350,6 +2350,12 @@ config.libs = [
         "micquizishidll",
         objects={
             Object(NonMatching, "REL/micquizishidll/ishi.c"),
+            Object(NonMatching, "REL/micquizishidll/count1.c"),
+            Object(NonMatching, "REL/micquizishidll/count2.c"),
+            Object(NonMatching, "REL/micquizishidll/memory.c"),
+            Object(NonMatching, "REL/micquizishidll/cube.c"),
+            Object(NonMatching, "REL/micquizishidll/wheel.c"),
+            Object(NonMatching, "REL/micquizishidll/rest.c"),
         },
     ),
     Rel(

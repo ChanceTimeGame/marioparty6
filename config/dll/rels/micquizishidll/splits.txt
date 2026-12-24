@@ -7,10 +7,46 @@ Sections:
 	.bss        type:bss align:8
 
 REL/micquizishidll/ishi.c:
-	.text       start:0x00000000 end:0x00032810
-	.rodata     start:0x00000000 end:0x00000A20
-	.data       start:0x00000000 end:0x000027C2
-	.bss        start:0x00000000 end:0x00001CC8
+	.text       start:0x00000000 end:0x00014EE0
+	.rodata     start:0x00000000 end:0x000002C8
+	.data       start:0x00000000 end:0x000005F0
+	.bss        start:0x00000000 end:0x000003D8
+
+REL/micquizishidll/count1.c:
+	.text       start:0x00014EE0 end:0x0001706C
+	.rodata     start:0x000002C8 end:0x00000370
+	.data       start:0x000005F0 end:0x00000775
+	.bss        start:0x000003D8 end:0x000008A0
+
+REL/micquizishidll/count2.c:
+	.text       start:0x0001706C end:0x000197D4
+	.rodata     start:0x00000370 end:0x000003FC
+	.data       start:0x00000778 end:0x000009E0
+	.bss        start:0x000008A0 end:0x00000D50
+
+REL/micquizishidll/memory.c:
+	.text       start:0x000197D4 end:0x0001C210
+	.rodata     start:0x00000400 end:0x000004A8
+	.data       start:0x000009E0 end:0x00001188
+	.bss        start:0x00000D50 end:0x00000E38
+
+REL/micquizishidll/cube.c:
+	.text       start:0x0001C210 end:0x0001FB04
+	.rodata     start:0x000004B0 end:0x00000568
+	.data       start:0x00001188 end:0x000014A4
+	.bss        start:0x00000E38 end:0x00001598
+
+REL/micquizishidll/wheel.c:
+	.text       start:0x0001FB04 end:0x000229E0
+	.rodata     start:0x00000568 end:0x000005F8
+	.data       start:0x000014A8 end:0x000016F7
+	.bss        start:0x00001598 end:0x00001820
+
+REL/micquizishidll/rest.c:
+	.text       start:0x000229E0 end:0x00032810
+	.rodata     start:0x000005F8 end:0x00000A20
+	.data       start:0x000016F8 end:0x000027C2
+	.bss        start:0x00001820 end:0x00001CC8
 
 REL/runtime.c:
 	.text       start:0x00032810 end:0x00033254
