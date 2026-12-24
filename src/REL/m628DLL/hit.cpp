@@ -22,13 +22,13 @@ bool HitCheck(const CHitSphere *a, const CHitSphere *b)
     return true;
 }
 
-bool HitCheck(const CHitSphere *sphere, const CHitBeam *beam)
+bool HitCheck(const CHitSphere *sphere, const CHitCylinder *beam)
 {
     Vec pos = sphere->m_pos;
     Vec beamPos = beam->m_pos;
     float radius = sphere->getRadius();
     float beamRadius = beam->getRadius();
-    float width = beam->getWidth();
+    float width = beam->getLength();
     float range = radius + width;
     Mtx *mtx = sphere->getMtx(); /* not used */
     Mtx *beamMtx = beam->getMtx();
@@ -104,7 +104,7 @@ void HitCheckAll()
             if (otherShape == CHitObj::SHAPE_SPHERE) {
                 continue;
             }
-            if (HitCheck((CHitSphere *)obj, (CHitBeam *)other)) {
+            if (HitCheck((CHitSphere *)obj, (CHitCylinder *)other)) {
                 obj->m_hit = HIT_BEAM;
             }
         }
