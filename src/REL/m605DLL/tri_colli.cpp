@@ -75,9 +75,8 @@ inline void Project(const CPlane &plane, const Vec *pos, Vec *out)
     PSVECAdd(pos, &ofs, out);
 }
 
-void CTriColli::setMan(COctTreeMan *man)
+CTriColli::CTriColli(COctTreeMan *man) : m_man(man)
 {
-    m_man = man;
 }
 
 inline float EdgeSide(const Vec *a, const Vec *b, const Vec *normal, Vec *cross)

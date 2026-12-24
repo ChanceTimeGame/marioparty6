@@ -18,11 +18,13 @@ public:
 /* Size 0x34. */
 class CTriColli {
 public:
-    void setMan(COctTreeMan *man);
+    CTriColli(COctTreeMan *man);
     bool check(const Vec *from, const Vec *to);
     bool checkNode(OctNode *node);
     bool check(Vec *out, const Vec *from, const Vec *to);
     void checkSphere(const Vec *from, const Vec *to, float radius, std::vector<CTriHit> *hit);
+
+    u16 getAttr() const { return m_attr; }
 
     CPlane m_plane;     /* 0x00 of the nearest hit */
     u16 m_attr;         /* 0x10 */
