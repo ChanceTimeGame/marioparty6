@@ -4,7 +4,7 @@
 
 /* The effects at the pipes when stars are taken: [the taker, the victim] */
 HU3D_PARMAN_PARAM lbl_1_data_AEC = {
-    60, 0, 1.6f, 50.0f, 7.0f, { 0.0f, -0.05f, 0.0f }, 2.0f, 1.0f, 5.0f, 1.03f, 2,
+    60, 0, 1.6f, 50.0f, 7.0f, { 0.0f, -0.05f, 0.0f }, 2.0f, 1.0f, 5.0f, 1.035f, 2,
     { { 255, 128, 128, 0 }, { 255, 64, 32, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 } },
     { { 255, 255, 255, 255 }, { 255, 255, 64, 255 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 } }
 };
@@ -28,21 +28,23 @@ s32 lbl_1_data_C7C[3][4][5] = {
 s32 lbl_1_data_D6C[4][4] = { { 29, 39, 70, 99 }, { 24, 49, 74, 99 }, { 29, 59, 89, 99 }, { 19, 59, 89, 99 } };
 s32 lbl_1_data_DAC[4][4] = { { 29, 59, 79, 99 }, { 24, 49, 74, 99 }, { 19, 39, 79, 99 }, { 14, 29, 79, 99 } };
 
+/* Unused: a position over the board, and a wipe */
 void fn_1_A570(void)
 {
-    HuVecF vec8;
+    HuVecF pos;
 
-    vec8.x = -130.0f;
-    vec8.y = 920.0f;
-    vec8.z = -600.0f;
-    vec8.x += 108.0f * (float)quizWork->difficulty;
-    vec8.y -= 108.0f * (float)quizWork->type;
+    pos.x = -130.0f;
+    pos.y = 920.0f;
+    pos.z = -600.0f;
+    pos.x += 108.0f * (float)quizWork->difficulty;
+    pos.y -= 108.0f * (float)quizWork->type;
     while (WipeCheck()) {
         HuPrcVSleep();
     }
     fn_1_A7E4(0, 20);
 }
 
+/* Changes the motion of a player */
 void fn_1_A678(s32 playerNo, s32 motNo, float time, u32 attr)
 {
     HU3D_MOTIONID motId;
@@ -53,6 +55,7 @@ void fn_1_A678(s32 playerNo, s32 motNo, float time, u32 attr)
     }
 }
 
+/* Waits for a player's motion to end */
 void fn_1_A748(s32 playerNo)
 {
     do {
@@ -86,6 +89,7 @@ void fn_1_A838(OM_CAMERA_VIEW view, s32 time, s32 cameraBit)
     }
 }
 
+/* Ranks the players by score */
 void fn_1_A898(void)
 {
     s32 i;
@@ -106,60 +110,63 @@ void fn_1_A898(void)
     }
 }
 
+/* Sorts in descending order */
 void fn_1_A97C(s32 *value, s32 num)
 {
     s32 i;
     s32 j;
-    s32 temp;
-    s32 temp2;
-    s32 temp3;
+    s32 maxNo;
+    s32 max;
+    s32 tmp;
 
     for (i = 0; i < num - 1; i++) {
-        temp2 = value[i];
-        temp = i;
+        max = value[i];
+        maxNo = i;
         for (j = i + 1; j < num; j++) {
-            if (value[j] > temp2) {
-                temp2 = value[j];
-                temp = j;
+            if (value[j] > max) {
+                max = value[j];
+                maxNo = j;
             }
         }
-        temp3 = value[i];
-        value[i] = value[temp];
-        value[temp] = temp3;
+        tmp = value[i];
+        value[i] = value[maxNo];
+        value[maxNo] = tmp;
     }
 }
 
+/* The same, moving two more arrays with the first */
 void fn_1_AA1C(s32 *value, s32 *value2, s32 *value3, s32 num)
 {
     s32 i;
-    s32 temp;
+    s32 maxNo;
     s32 j;
-    s32 temp2;
-    s32 temp3;
-    s32 temp4;
-    s32 temp5;
+    s32 max;
+    s32 tmp;
+    s32 tmp2;
+    s32 tmp3;
 
     for (i = 0; i < num - 1; i++) {
-        temp2 = value[i];
-        temp = i;
+        max = value[i];
+        maxNo = i;
         for (j = i + 1; j < num; j++) {
-            if (value[j] > temp2) {
-                temp2 = value[j];
-                temp = j;
+            if (value[j] > max) {
+                max = value[j];
+                maxNo = j;
             }
         }
-        temp3 = value[i];
-        temp4 = value2[i];
-        temp5 = value3[i];
-        value[i] = value[temp];
-        value2[i] = value2[temp];
-        value3[i] = value3[temp];
-        value[temp] = temp3;
-        value2[temp] = temp4;
-        value3[temp] = temp5;
+        tmp = value[i];
+        tmp2 = value2[i];
+        tmp3 = value3[i];
+        value[i] = value[maxNo];
+        value2[i] = value2[maxNo];
+        value3[i] = value3[maxNo];
+        value[maxNo] = tmp;
+        value2[maxNo] = tmp2;
+        value3[maxNo] = tmp3;
     }
 }
 
+/* Moves the difficulty one step after an event */
 void fn_1_AAFC(void)
 {
     switch (quizWork->event) {
@@ -169,17 +176,16 @@ void fn_1_AAFC(void)
             if (!quizWork->difficulty) {
                 quizWork->difficulty = 0;
             }
-            break;
         case 5:
             quizWork->prevDifficulty = quizWork->difficulty;
             quizWork->difficulty++;
             if (quizWork->difficulty >= 4) {
                 quizWork->difficulty = 4;
             }
-            break;
     }
 }
 
+/* Event 6: a player takes stars from another */
 void fn_1_ABF4(void)
 {
     s32 playerNo;
@@ -364,6 +370,7 @@ void fn_1_ABF4(void)
     }
 }
 
+/* The player with a character */
 s32 fn_1_BD9C(s32 charNo)
 {
     s32 i;
@@ -375,6 +382,7 @@ s32 fn_1_BD9C(s32 charNo)
     }
 }
 
+/* Whether somebody plays a character */
 s32 fn_1_BE04(s32 charNo)
 {
     s32 i;
@@ -387,19 +395,19 @@ s32 fn_1_BE04(s32 charNo)
     return 0;
 }
 
+/* Listens for the name of the victim: 0 when there is an answer */
 s32 fn_1_BE70(void)
 {
     HUPROCESS *proc;
-    s32 temp;
-    s32 temp2;
-    s32 temp6;
+    s32 result;
+    s32 playerNo;
 
     proc = NULL;
-    temp2 = mqFn_9134();
+    playerNo = mqFn_9134();
     lbl_1_bss_1C = 1;
     mqFn_E8A4(1);
     proc = HuPrcChildCreate(fn_1_C9B4, 100, 0x1800, 0, lbl_1_bss_288);
-    HuMCSessionSet(temp2);
+    HuMCSessionSet(playerNo);
     HuMCListenerMQCreate(lbl_1_bss_AE, 0, quizWork->turnPlayer);
     HuMCListenerMQWait();
     quizWork->pauseEnableF = 1;
@@ -410,13 +418,13 @@ s32 fn_1_BE70(void)
     lbl_1_bss_8C = mqBss_8->val;
     lbl_1_bss_1C = 0;
     mqFn_10DFC(lbl_1_bss_288);
-    if (mqBss_8->result == -1 || mqBss_8->result == -2) {
+    if (mqBss_8->result == HUMC_RESPONSE_DROPPED || mqBss_8->result == HUMC_RESPONSE_ABNORMCOND) {
         mqFn_E8A4(0);
         fn_1_18C68();
         HuPrcSleep(120);
         mqFn_E8A4(1);
         return -1;
-    } else if (mqBss_8->result == -4) {
+    } else if (mqBss_8->result == HUMC_RESPONSE_OVERLOAD) {
         mqFn_E8A4(0);
         fn_1_18D80();
         HuPrcSleep(120);
@@ -431,14 +439,14 @@ s32 fn_1_BE70(void)
             HuPrcVSleep();
             mqFn_E8A4(1);
             mqFn_10DFC(lbl_1_bss_288);
-            temp = HuMCRetypeResponse(0x49006a);
-            if (temp == -1) {
+            result = HuMCRetypeResponse(0x49006A);
+            if (result == -1) {
                 mqFn_E8A4(0);
                 mqFn_10DBC();
                 quizWork->pauseEnableF = 1;
                 return -1;
             }
-            lbl_1_bss_8C = temp;
+            lbl_1_bss_8C = result;
             lbl_1_bss_1C = 1;
             HuPrcKill(proc);
             quizWork->pauseEnableF = 1;
@@ -449,6 +457,7 @@ s32 fn_1_BE70(void)
     }
 }
 
+/* Creates the effect at a pipe */
 HU3D_PARMANID fn_1_C1DC(ANIMDATA *anim, s32 no, HuVecF *pos)
 {
     HU3D_PARMANID parManId;
@@ -477,6 +486,7 @@ HU3D_PARMANID fn_1_C1DC(ANIMDATA *anim, s32 no, HuVecF *pos)
     return parManId;
 }
 
+/* Moves score from one player to another */
 void fn_1_C320(s32 dstPlayer, s32 srcPlayer, s32 num)
 {
     s32 delay;
@@ -505,6 +515,7 @@ void fn_1_C320(s32 dstPlayer, s32 srcPlayer, s32 num)
     }
 }
 
+/* Chooses a panel, by voice or with the pad */
 s32 fn_1_C458(void)
 {
     s32 playerNo;
@@ -519,7 +530,7 @@ s32 fn_1_C458(void)
             lbl_1_bss_1C = 1;
             mqFn_E8A4(1);
             proc = HuPrcChildCreate(fn_1_C9B4, 100, 0x1800, 0, lbl_1_bss_288);
-            HuMCSessionSet(-2);
+            HuMCSessionSet(HUMC_SESSION_RESET);
             HuMCListenerMQCreate(lbl_1_bss_B0, 0, quizWork->turnPlayer);
             HuMCListenerMQWait();
             quizWork->pauseEnableF = 1;
@@ -530,13 +541,13 @@ s32 fn_1_C458(void)
             y = mqBss_8->val;
             lbl_1_bss_1C = 0;
             mqFn_10DFC(lbl_1_bss_288);
-            if (mqBss_8->result == -1) {
+            if (mqBss_8->result == HUMC_RESPONSE_DROPPED) {
                 mqFn_E8A4(1);
                 fn_1_11FA8();
-            } else if (mqBss_8->result == -2) {
+            } else if (mqBss_8->result == HUMC_RESPONSE_ABNORMCOND) {
                 mqFn_E8A4(1);
                 fn_1_11FA8();
-            } else if (mqBss_8->result == -4) {
+            } else if (mqBss_8->result == HUMC_RESPONSE_OVERLOAD) {
                 mqFn_E8A4(1);
                 fn_1_121A4();
             } else {
@@ -600,26 +611,27 @@ s32 fn_1_C458(void)
     return 0;
 }
 
+/* Shows the marks of the microphone window while the button is held */
 void fn_1_C9B4(void)
 {
-    s32 temp;
+    s32 selF;
 
-    temp = 0;
+    selF = 0;
     while (1) {
         HuPrcVSleep();
         if (lbl_1_bss_1C != 0) {
             if (HuMCSelWinCheck()) {
                 if (HuMCSelModeGet() == 1) {
-                    if (temp == 0) {
+                    if (selF == 0) {
                         quizWork->pauseEnableF = 0;
                         if (!mqBss_0) {
                             mqBss_0 = HuPrcChildCreate(mqFn_8464, 100, 0x2000, 0, mqBss_254);
                         }
                         mqFn_E8A4(3);
-                        temp = 1;
+                        selF = 1;
                     }
                 } else {
-                    temp = 0;
+                    selF = 0;
                 }
             } else {
                 if (HuMCButtonGet()) {
@@ -633,7 +645,7 @@ void fn_1_C9B4(void)
                     mqBss_0 = NULL;
                 }
                 if (HuMCButtonDownGet()) {
-                    if (temp == 0) {
+                    if (selF == 0) {
                         quizWork->pauseEnableF = 0;
                         if (!mqBss_0) {
                             mqBss_0 = HuPrcChildCreate(mqFn_8464, 100, 0x2000, 0, mqBss_254);
@@ -641,26 +653,27 @@ void fn_1_C9B4(void)
                         mqFn_E8A4(3);
                     }
                 } else {
-                    temp = 0;
+                    selF = 0;
                 }
             }
         }
     }
 }
 
+/* Opens the next panel of a genre: FALSE if there is none */
 s32 fn_1_CBAC(s32 x, s32 y)
 {
-    s32 temp;
-    s32 temp2;
+    s32 level;
+    s32 event;
 
-    temp = fn_1_D94C(x, y);
-    if (temp == -1) {
+    level = fn_1_D94C(x, y);
+    if (level == -1) {
         HuAudFXPlay(4);
         fn_1_11BB0();
         HuPrcSleep(120);
         return 0;
     } else {
-        x = temp;
+        x = level;
         if (fn_1_E69C(x, y, 1)) {
             fn_1_E670(x, y, 1);
             fn_1_E644(x, y, 2);
@@ -682,15 +695,16 @@ s32 fn_1_CBAC(s32 x, s32 y)
             }
             return 0;
         }
-        temp2 = fn_1_DA48();
-        fn_1_CE28(x, y, temp2, 0);
+        event = fn_1_DA48();
+        fn_1_CE28(x, y, event, 0);
         return 1;
     }
 }
 
+/* Turns a panel over, flies it to the front, plays its event and flies it back */
 void fn_1_CE28(s32 x, s32 y, s32 event, s32 mode)
 {
-    s32 temp;
+    s32 playerNo;
     float angle;
     float time;
     float angle2;
@@ -707,8 +721,8 @@ void fn_1_CE28(s32 x, s32 y, s32 event, s32 mode)
     if (event != 8) {
         fn_1_DD68(x, y, event);
     }
-    temp = quizWork->turnPlayer;
-    fn_1_DD10(x, y, temp);
+    playerNo = quizWork->turnPlayer;
+    fn_1_DD10(x, y, playerNo);
     HuAudFXPlay(1276);
     angle = 0.0f;
     rotY = 0.0f;
@@ -726,8 +740,8 @@ void fn_1_CE28(s32 x, s32 y, s32 event, s32 mode)
     Hu3DModelLayerSet(lbl_1_bss_198[x][y], 2);
     Hu3DModelPosSet(lbl_1_bss_100, posLight.x, posLight.y, 10.0f + posLight.z);
     Hu3DModelLayerSet(lbl_1_bss_100, 1);
-    Hu3DModelAttrReset(lbl_1_bss_100, 1);
-    Hu3DModelAttrReset(lbl_1_bss_100, 0x40000002);
+    Hu3DModelAttrReset(lbl_1_bss_100, HU3D_ATTR_DISPOFF);
+    Hu3DModelAttrReset(lbl_1_bss_100, HU3D_MOTATTR_PAUSE);
     if (event == 8) {
         fn_1_E7F4(8);
     } else {
@@ -770,7 +784,7 @@ void fn_1_CE28(s32 x, s32 y, s32 event, s32 mode)
                 HuPrcSleep(15);
                 Hu3DModelPosSet(lbl_1_bss_FE, pos.x, pos.y, 5.0f + pos.z);
                 Hu3DModelLayerSet(lbl_1_bss_FE, 6);
-                Hu3DModelAttrReset(lbl_1_bss_FE, 1);
+                Hu3DModelAttrReset(lbl_1_bss_FE, HU3D_ATTR_DISPOFF);
                 Hu3DModelTPLvlSet(lbl_1_bss_FE, 0.0f);
                 angle2 = 0.0f;
                 while (1) {
@@ -783,7 +797,7 @@ void fn_1_CE28(s32 x, s32 y, s32 event, s32 mode)
                     }
                 }
                 Hu3DModelTPLvlSet(lbl_1_bss_FE, 0.0f);
-                Hu3DModelAttrSet(lbl_1_bss_FE, 1);
+                Hu3DModelAttrSet(lbl_1_bss_FE, HU3D_ATTR_DISPOFF);
             } else if (event == 2) {
                 fn_1_D6EC(lbl_1_bss_62, pos.x, pos.y, pos.z);
             } else if (event == 4 || event == 7 || event == 5) {
@@ -830,23 +844,24 @@ void fn_1_CE28(s32 x, s32 y, s32 event, s32 mode)
     }
 }
 
+/* Enlarges a model while it fades out */
 void fn_1_D6EC(HU3D_MODELID modelId, float x, float y, float z)
 {
     float angle;
-    float value;
-    float value2;
+    float scale;
+    float tpLvl;
 
-    Hu3DModelAttrReset(modelId, 1);
+    Hu3DModelAttrReset(modelId, HU3D_ATTR_DISPOFF);
     Hu3DModelPosSet(modelId, x, y, z - 5.0f);
     Hu3DModelLayerSet(modelId, 6);
     angle = 0.0f;
-    value = 1.0f;
+    scale = 1.0f;
     while (1) {
         HuPrcVSleep();
-        value = 1.0 + 0.5 * HuSin(angle);
-        value2 = 1.0 - HuSin(angle);
-        Hu3DModelTPLvlSet(modelId, value2);
-        Hu3DModelScaleSet(modelId, value, value, value);
+        scale = 1.0 + 0.5 * HuSin(angle);
+        tpLvl = 1.0 - HuSin(angle);
+        Hu3DModelTPLvlSet(modelId, tpLvl);
+        Hu3DModelScaleSet(modelId, scale, scale, scale);
         angle += 2.0f;
         if (angle >= 90.0f) {
             break;
@@ -856,15 +871,16 @@ void fn_1_D6EC(HU3D_MODELID modelId, float x, float y, float z)
 
 void fn_1_D870(s32 x, s32 y)
 {
-    Hu3DModelAttrReset(lbl_1_bss_198[x][y], 0x40000002);
+    Hu3DModelAttrReset(lbl_1_bss_198[x][y], HU3D_MOTATTR_PAUSE);
 }
 
 void fn_1_D8C4(s32 x, s32 y)
 {
-    Hu3DModelAttrSet(lbl_1_bss_198[x][y], 0x40000002);
+    Hu3DModelAttrSet(lbl_1_bss_198[x][y], HU3D_MOTATTR_PAUSE);
     Hu3DMotionTimeSet(lbl_1_bss_198[x][y], 0.0f);
 }
 
+/* The first difficulty of a genre that has not been taken */
 s32 fn_1_D94C(s32 x, s32 y)
 {
     s32 i;
@@ -877,6 +893,7 @@ s32 fn_1_D94C(s32 x, s32 y)
     return -1;
 }
 
+/* Draws an event by rank */
 s32 fn_1_D9AC(s32 value, s32 rank)
 {
     s32 i;
@@ -894,6 +911,7 @@ s32 fn_1_D9AC(s32 value, s32 rank)
     }
 }
 
+/* The event of the chosen panel, 8: none */
 s32 fn_1_DA48(void)
 {
     s32 event;
@@ -953,31 +971,32 @@ void fn_1_DD68(s32 x, s32 y, s32 event)
     Hu3DAnimBankSet(lbl_1_bss_102[x][y], event + 1);
 }
 
+/* Turns the panels that are taken */
 void fn_1_DDC4(void)
 {
     s32 i;
     s32 j;
-    s32 temp;
+    s32 playerNo;
 
     for (i = 0; i < 5; i++) {
         for (j = 0; j < 5; j++) {
             if (fn_1_E69C(j, i, 2)) {
                 if (fn_1_E69C(j, i, 4)) {
-                    temp = 0;
+                    playerNo = 0;
                 } else if (fn_1_E69C(j, i, 8)) {
-                    temp = 1;
+                    playerNo = 1;
                 } else if (fn_1_E69C(j, i, 16)) {
-                    temp = 2;
+                    playerNo = 2;
                 } else if (fn_1_E69C(j, i, 32)) {
-                    temp = 3;
+                    playerNo = 3;
                 } else {
-                    temp = -1;
+                    playerNo = -1;
                 }
-                if (temp != -1) {
-                    Hu3DAnimBankSet(lbl_1_bss_134[j][i], temp);
+                if (playerNo != -1) {
+                    Hu3DAnimBankSet(lbl_1_bss_134[j][i], playerNo);
                     Hu3DModelRotSet(lbl_1_bss_198[j][i], 0.0f, 180.0f, 0.0f);
                 }
-                if (temp == -1) {
+                if (playerNo == -1) {
                     Hu3DAnimBankSet(lbl_1_bss_134[j][i], 4);
                     Hu3DModelRotSet(lbl_1_bss_198[j][i], 0.0f, 180.0f, 0.0f);
                 }
@@ -986,37 +1005,38 @@ void fn_1_DDC4(void)
     }
 }
 
+/* Shows the right or wrong mark on the panel */
 void fn_1_DF9C(s32 correctF)
 {
-    s16 temp;
+    s16 modelId;
     float angle;
-    float value;
-    float value2;
-    HuVecF vecC;
-    float sp8;
+    float scale;
+    float tpLvl;
+    HuVecF pos;
+    float startX;
 
-    sp8 = 700.0f;
+    startX = 700.0f;
     if (correctF != 0) {
-        temp = Hu3DModelLink(lbl_1_bss_248);
+        modelId = Hu3DModelLink(lbl_1_bss_248);
     } else {
-        temp = Hu3DModelLink(lbl_1_bss_246);
+        modelId = Hu3DModelLink(lbl_1_bss_246);
     }
-    value = 3.0f;
-    value2 = 0.0f;
-    vecC.x = 100.0f * (float)quizWork->difficulty;
-    vecC.y = -300.0f + (500.0f - 100.0f * (float)quizWork->type);
-    vecC.z = 10.0f;
-    Hu3DModelPosSet(temp, vecC.x, vecC.y, vecC.z);
-    Hu3DModelAttrReset(temp, 1);
-    Hu3DModelCameraSet(temp, 1);
-    Hu3DModelLayerSet(temp, 2);
-    Hu3DModelScaleSet(temp, 3.0f, 3.0f, 1.0f);
-    Hu3DModelTPLvlSet(temp, 0.0f);
-    Hu3DModelPosSet(lbl_1_bss_244, vecC.x, vecC.y, vecC.z);
+    scale = 3.0f;
+    tpLvl = 0.0f;
+    pos.x = 100.0f * (float)quizWork->difficulty;
+    pos.y = -300.0f + (500.0f - 100.0f * (float)quizWork->type);
+    pos.z = 10.0f;
+    Hu3DModelPosSet(modelId, pos.x, pos.y, pos.z);
+    Hu3DModelAttrReset(modelId, HU3D_ATTR_DISPOFF);
+    Hu3DModelCameraSet(modelId, 1);
+    Hu3DModelLayerSet(modelId, 2);
+    Hu3DModelScaleSet(modelId, 3.0f, 3.0f, 1.0f);
+    Hu3DModelTPLvlSet(modelId, 0.0f);
+    Hu3DModelPosSet(lbl_1_bss_244, pos.x, pos.y, pos.z);
     Hu3DModelCameraSet(lbl_1_bss_244, 1);
     Hu3DModelLayerSet(lbl_1_bss_244, 1);
     angle = 90.0f;
-    value = 3.0f;
+    scale = 3.0f;
     if (correctF != 0) {
         HuAudFXPlay(1279);
     } else {
@@ -1024,29 +1044,29 @@ void fn_1_DF9C(s32 correctF)
     }
     while (1) {
         HuPrcVSleep();
-        value = 1.0 + 2.0 * HuSin(angle);
-        value2 = 1.0 - HuSin(angle);
-        Hu3DModelScaleSet(temp, value, value, 1.0f);
-        Hu3DModelTPLvlSet(temp, value2);
+        scale = 1.0 + 2.0 * HuSin(angle);
+        tpLvl = 1.0 - HuSin(angle);
+        Hu3DModelScaleSet(modelId, scale, scale, 1.0f);
+        Hu3DModelTPLvlSet(modelId, tpLvl);
         angle += 3.0f;
         if (angle >= 180.0f) {
             break;
         }
     }
-    Hu3DModelScaleSet(temp, 1.0f, 1.0f, 1.0f);
-    Hu3DModelTPLvlSet(temp, 1.0f);
+    Hu3DModelScaleSet(modelId, 1.0f, 1.0f, 1.0f);
+    Hu3DModelTPLvlSet(modelId, 1.0f);
     Hu3DModelScaleSet(lbl_1_bss_244, 0.0f, 0.0f, 1.0f);
-    Hu3DModelAttrReset(lbl_1_bss_244, 1);
-    Hu3DModelAttrReset(lbl_1_bss_244, 0x40000002);
-    value = 0.0f;
-    value2 = 1.0f;
+    Hu3DModelAttrReset(lbl_1_bss_244, HU3D_ATTR_DISPOFF);
+    Hu3DModelAttrReset(lbl_1_bss_244, HU3D_MOTATTR_PAUSE);
+    scale = 0.0f;
+    tpLvl = 1.0f;
     angle = 0.0f;
     while (1) {
         HuPrcVSleep();
-        value = 4.0 * HuSin(angle);
-        value2 = 1.0 - HuSin(angle);
-        Hu3DModelScaleSet(lbl_1_bss_244, value, value, 1.0f);
-        Hu3DModelTPLvlSet(lbl_1_bss_244, value2);
+        scale = 4.0 * HuSin(angle);
+        tpLvl = 1.0 - HuSin(angle);
+        Hu3DModelScaleSet(lbl_1_bss_244, scale, scale, 1.0f);
+        Hu3DModelTPLvlSet(lbl_1_bss_244, tpLvl);
         angle += 6.0f;
         if (angle >= 90.0f) {
             break;
@@ -1055,24 +1075,25 @@ void fn_1_DF9C(s32 correctF)
     HuPrcSleep(30);
 }
 
+/* Puts the marks on the panels taken before */
 void fn_1_E474(void)
 {
     s32 i;
     s32 j;
-    s16 temp;
+    s16 modelId;
 
     for (i = 0; i < 5; i++) {
         for (j = 0; j < 5; j++) {
             if (fn_1_E69C(j, i, 2) && (i != quizWork->type || j != quizWork->difficulty)) {
                 if (fn_1_E69C(j, i, 64)) {
-                    temp = Hu3DModelLink(lbl_1_bss_248);
+                    modelId = Hu3DModelLink(lbl_1_bss_248);
                 } else if (fn_1_E69C(j, i, 128)) {
-                    temp = Hu3DModelLink(lbl_1_bss_246);
+                    modelId = Hu3DModelLink(lbl_1_bss_246);
                 }
-                Hu3DModelPosSet(temp, 100.0f * (float)j, -300.0f + (500.0f - 100.0f * (float)i), 10.0f);
-                Hu3DModelAttrReset(temp, 1);
-                Hu3DModelCameraSet(temp, 1);
-                Hu3DModelLayerSet(temp, 2);
+                Hu3DModelPosSet(modelId, 100.0f * (float)j, -300.0f + (500.0f - 100.0f * (float)i), 10.0f);
+                Hu3DModelAttrReset(modelId, HU3D_ATTR_DISPOFF);
+                Hu3DModelCameraSet(modelId, 1);
+                Hu3DModelLayerSet(modelId, 2);
             }
         }
     }
@@ -1095,6 +1116,7 @@ void fn_1_E670(s32 x, s32 y, s32 flag)
     quizWork->panelF[x][y] &= ~flag;
 }
 
+/* Panel flags. 1: can be chosen, 2: taken, 4-0x20: by player 1-4, 0x40: right, 0x80: wrong */
 u32 fn_1_E69C(s32 x, s32 y, s32 flag)
 {
     return quizWork->panelF[x][y] & flag;
@@ -1140,6 +1162,7 @@ void fn_1_E80C(void)
     quizWork->event = 8;
 }
 
+/* Shows the scores */
 void fn_1_E824(OMOBJ *obj)
 {
     s32 i;
@@ -1367,11 +1390,11 @@ void fn_1_10C58(void)
 
 void fn_1_10E28(void)
 {
-    s32 sp2C;
+    s32 messNo;
 
-    sp2C = frandmod(2);
+    messNo = frandmod(2);
     if (quizWork->unk50 == 0) {
-        if (sp2C != 0) {
+        if (messNo != 0) {
             mqFn_1CD0(0);
             mqFn_1E64(0, mqData_A0[quizWork->charNo[quizWork->winPlayer]], 0);
             mqFn_1BAC(0x1C0029, 1, 0);
@@ -1383,7 +1406,7 @@ void fn_1_10E28(void)
     } else {
         mqFn_1CD0(3);
         mqFn_1E64(3, mqData_A0[quizWork->charNo[quizWork->winPlayer]], 0);
-        if (sp2C != 0) {
+        if (messNo != 0) {
             mqFn_1BAC(0x1C0061, 1, 3);
         } else {
             mqFn_1BAC(0x1C0062, 1, 3);
@@ -1497,18 +1520,18 @@ void fn_1_121A4(void)
 
 void fn_1_123A0(void)
 {
-    s32 temp9;
-    s32 temp10;
+    s32 playerNo;
+    s32 playerNo2;
 
     if (quizWork->unk50 == 0) {
         mqFn_1CD0(1);
-        temp9 = quizWork->turnPlayer;
-        mqFn_1E64(1, mqData_A0[quizWork->charNo[temp9]], 0);
+        playerNo = quizWork->turnPlayer;
+        mqFn_1E64(1, mqData_A0[quizWork->charNo[playerNo]], 0);
         mqFn_1BAC(0x1C002B, 1, 1);
     } else {
         mqFn_1CD0(3);
-        temp10 = quizWork->turnPlayer;
-        mqFn_1E64(3, mqData_A0[quizWork->charNo[temp10]], 0);
+        playerNo2 = quizWork->turnPlayer;
+        mqFn_1E64(3, mqData_A0[quizWork->charNo[playerNo2]], 0);
         mqFn_1BAC(0x1C0063, 1, 3);
     }
     mqFn_1DF0();
@@ -1544,6 +1567,7 @@ void fn_1_12810(s32 num1, s32 num2)
     mqFn_1C80();
 }
 
+/* The final result */
 void fn_1_129D4(void)
 {
     s32 i;
@@ -1686,6 +1710,7 @@ void fn_1_129D4(void)
     }
 }
 
+/* Changes the motion of up to four players */
 void fn_1_13740(s32 player1, s32 player2, s32 player3, s32 player4, s32 motNo)
 {
     s32 i;
