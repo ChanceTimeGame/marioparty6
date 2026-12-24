@@ -310,7 +310,7 @@ void fn_1_138E0(void)
                 case 1:
                     itemId = Hu3DModelCreateData(DATANUM(DATA_micquizohde, 28));
                     Hu3DModelAttrSet(itemId, HU3D_MOTATTR_LOOP);
-                    Hu3DModelCameraSet(itemId, 1);
+                    Hu3DModelCameraSet(itemId, HU3D_CAM0);
                     Hu3DModelPosSet(lbl_1_data_53A, 0.0f, 130.0f, 50.0f);
                     Hu3DModelScaleSet(lbl_1_data_53A, 0.75f, 0.75f, 0.75f);
                     Hu3DModelHookSet(lbl_1_data_53A, "itemhook", itemId);
