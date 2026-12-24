@@ -157,7 +157,7 @@ void fn_1_90D0(void);
 u8 fn_1_90D4(void);
 u8 fn_1_90E8(void);
 void fn_1_90FC(s8 player, u16 time, s32 result);
-u8 fn_1_9134(void);
+s32 fn_1_9134(void);
 s32 fn_1_9148(s32 playerNo);
 s32 fn_1_931C(void);
 s32 fn_1_9330(void);
@@ -236,6 +236,6 @@ void fn_1_12A80(s32 playerNo);
 void fn_1_12B68(s32 playerNo);
 void fn_1_12C7C(void);
 void fn_1_12D78(void);
-void fn_1_12E48(HUWINID winId, u32 mess, char c);
+void fn_1_12E48(HUWINID winId, u32 mess, s16 voiceNo);
 
 #endif
