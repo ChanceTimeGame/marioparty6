@@ -2347,6 +2347,24 @@ config.libs = [
         },
     ),
     Rel(
+        "micquizishidll",
+        objects={
+            Object(NonMatching, "REL/micquizishidll/ishi.c"),
+        },
+    ),
+    Rel(
+        "m625Dll",
+        objects={
+            Object(NonMatching, "REL/m625Dll/m625.c"),
+        },
+    ),
+    Rel(
+        "m641Dll",
+        objects={
+            Object(NonMatching, "REL/m641Dll/m641.c"),
+        },
+    ),
+    Rel(
         "mdbankdll",
         objects={
             Object(NonMatching, "REL/mdbankdll/mdbank.c"),
