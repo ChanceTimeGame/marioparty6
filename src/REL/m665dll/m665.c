@@ -59,7 +59,7 @@ void fn_1_F0(s16 mode, s16 frameNo)
     lbl_1_bss_2 = 0;
     HuMCInit(0);
     HuMCThresholdSet(100);
-    HuMCSelWinCreate(HUMC_SEL_POS_RIGHT, HUMC_SEL_POS_TOP);
+    HuMCSelWinCreate(HUMC_SEL_POS_LEFT, HUMC_SEL_POS_TOP);
     timeNo = GwMgTime;
     if (timeNo == 0) {
         lbl_1_bss_4 = HuMCContextCreate("/mic/ctx/m665_words");
@@ -95,16 +95,16 @@ void fn_1_200(HUMC_RESPONSE *resp)
             lbl_1_bss_0 = M665_WORD_MISSILE;
             break;
         case 2:
-            lbl_1_bss_0 = M665_WORD_GUN;
+            lbl_1_bss_0 = M665_WORD_LASER;
             break;
         case 3:
-            lbl_1_bss_0 = M665_WORD_KILLER;
+            lbl_1_bss_0 = M665_WORD_GUN;
             break;
         case 4:
             lbl_1_bss_0 = M665_WORD_BOMB;
             break;
         case 5:
-            lbl_1_bss_0 = M665_WORD_LASER;
+            lbl_1_bss_0 = M665_WORD_KILLER;
             break;
         default:
             lbl_1_bss_0 = 0;
@@ -116,7 +116,7 @@ void fn_1_200(HUMC_RESPONSE *resp)
 void fn_1_33C(s16 mode, s16 frameNo)
 {
     if (frameNo == 0) {
-        lbl_1_bss_250.bgmNo = HuAudBGMPlay(75);
+        lbl_1_bss_250.bgmNo = HuAudBGMPlay(0x4B);
     }
 }
 
@@ -180,8 +180,8 @@ void fn_1_4D4(void)
                 break;
             }
             if (lbl_1_bss_250.timer == 10) {
-                HuAudFXPlay(2143);
-                lbl_1_bss_10[lbl_1_bss_250.soloNo].solo.fxNo = HuAudFXPlay(2147);
+                HuAudFXPlay(0x85F);
+                lbl_1_bss_10[lbl_1_bss_250.soloNo].solo.fxNo = HuAudFXPlay(0x863);
             }
             break;
         case 1:
@@ -235,7 +235,7 @@ void fn_1_778(void)
     switch (lbl_1_bss_250.mode) {
         case 0:
             MgSeqModeChangeOff();
-            WipeCreate(2, 0, 60);
+            WipeCreate(WIPE_MODE_OUT, WIPE_TYPE_NORMAL, 60);
             if (lbl_1_bss_10[lbl_1_bss_250.soloNo].solo.fxNo != -1) {
                 HuAudFXFadeOut(lbl_1_bss_10[lbl_1_bss_250.soloNo].solo.fxNo, 60);
                 lbl_1_bss_10[lbl_1_bss_250.soloNo].solo.fxNo = -1;
@@ -285,7 +285,7 @@ void fn_1_778(void)
             lbl_1_bss_250.mode++;
             break;
         case 3:
-            WipeCreate(1, 5, 60);
+            WipeCreate(WIPE_MODE_IN, WIPE_TYPE_PREV, 60);
             lbl_1_bss_250.mode++;
             break;
         case 4:
@@ -315,30 +315,30 @@ s16 fn_1_C64(void)
 {
     s32 i;
     M665_PLAYER *player;
-    s16 temp;
-    s16 temp2;
+    s16 result;
+    s16 endF;
 
-    temp = -1;
-    temp2 = 0;
+    result = -1;
+    endF = 0;
     for (i = 0; i < 3; i++) {
         player = &lbl_1_bss_10[lbl_1_bss_250.groupNo[i]];
         if (player->group.mode < 5) break;
     }
     if (i == 3) {
-        lbl_1_bss_250.result = temp = 0;
-        temp2 = 1;
+        lbl_1_bss_250.result = result = 0;
+        endF = 1;
     }
     player = &lbl_1_bss_10[lbl_1_bss_250.soloNo];
     if (player->solo.damage >= 300) {
-        if (temp == 0) {
-            temp = -1;
+        if (result == 0) {
+            result = -1;
         } else {
-            temp = 1;
+            result = 1;
         }
-        temp2 = 1;
-        lbl_1_bss_250.result = temp;
+        endF = 1;
+        lbl_1_bss_250.result = result;
     }
-    if (temp2 != 0) {
+    if (endF != 0) {
         switch (lbl_1_bss_250.result) {
             case -1:
                 MgSeqDrawSet();
@@ -350,5 +350,5 @@ s16 fn_1_C64(void)
                 MgSeqWinnerSet(lbl_1_bss_10[lbl_1_bss_250.groupNo[0]].charNo, lbl_1_bss_10[lbl_1_bss_250.groupNo[1]].charNo, lbl_1_bss_10[lbl_1_bss_250.groupNo[2]].charNo, -1);
         }
     }
-    return temp2;
+    return endF;
 }

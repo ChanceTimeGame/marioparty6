@@ -27,13 +27,13 @@
 void HuMCListenerCreate(HUMC_CONTEXTID ctxId, HUMC_CONTEXT_CALLBACK cb, u8 flag);
 void HuMCListenerKill(void);
 
-/* Words the solo player says (lbl_1_bss_0) */
-#define M665_WORD_LASER 0x1
-#define M665_WORD_LOW 0x2 /* confidence too low */
+/* What the solo player says (lbl_1_bss_0) */
+#define M665_WORD_KILLER 0x1
+#define M665_WORD_LOW 0x2 /* heard with little confidence */
 #define M665_WORD_SHOT 0x100
 #define M665_WORD_MISSILE 0x200
-#define M665_WORD_GUN 0x400
-#define M665_WORD_KILLER 0x800
+#define M665_WORD_LASER 0x400
+#define M665_WORD_GUN 0x800
 #define M665_WORD_BOMB 0x4000
 
 /* A motion file and its attributes */
@@ -184,19 +184,18 @@ typedef struct M665Gun_s {
     float unk14; /* 0x14 */
 } M665_GUN;
 
-/* A barrel */
+/* A bomb, dropped in the machine's path */
 typedef struct M665Bomb_s {
     s16 mdlId; /* 0x00 */
     s16 mode; /* 0x02 */
     HuVecF vel; /* 0x04 */
 } M665_BOMB;
 
-/* A blade */
+/* One of the six objects of the last attack ("itemhook_bane1" to 6) */
 typedef struct M665Bane_s {
     s16 mdlId; /* 0x00 */
-    s16 timer; /* 0x02 */
+    s16 mode; /* 0x02: 1 = start */
     s16 unk04; /* 0x04 */
-    s16 unk06; /* 0x06 */
     float unk08; /* 0x08 */
     float unk0C; /* 0x0C */
     float unk10; /* 0x10 */
@@ -215,8 +214,9 @@ typedef struct M665Attack_s {
     M665_LASER laser; /* 0x7F0 */
     M665_GUN gun[7]; /* 0x7FC */
     M665_BOMB bomb[10]; /* 0x8A4 */
-    M665_BANE bane[6]; /* 0x944 */
-    s32 unk9BC; /* 0x9BC */
+    s16 bombNum; /* 0x944: bombs to drop */
+    s16 bombTimer; /* 0x946 */
+    M665_BANE bane[6]; /* 0x948 */
 } M665_ATTACK;
 
 /* m665.c */

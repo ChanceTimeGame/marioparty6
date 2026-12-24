@@ -38,9 +38,9 @@ void fn_1_EA8(void)
 {
     OMOBJ *obj;
 
-    Hu3DCameraCreate(1);
-    Hu3DCameraViewportSet(1, 0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
-    Hu3DCameraPerspectiveSet(1, 20.0f, 60.0f, 25000.0f, 1.2f);
+    Hu3DCameraCreate(HU3D_CAM0);
+    Hu3DCameraViewportSet(HU3D_CAM0, 0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
+    Hu3DCameraPerspectiveSet(HU3D_CAM0, 20.0f, 60.0f, 25000.0f, 1.2f);
     obj = omAddObjEx(lbl_1_bss_8, OM_OUTVIEW_PRIO, 0, 0, -1, omOutView);
     Center.x = 0.0f;
     Center.y = 250.0f;
@@ -53,12 +53,12 @@ void fn_1_EA8(void)
 
 void fn_1_1028(void)
 {
-    HuVecF posTbl = { 500.0f, 6200.0f, -1000.0f };
-    HuVecF posTbl2 = { 0.0f, 1.0f, 0.0f };
-    HuVecF posTbl3 = { 0.0f, 0.0f, -1000.0f };
-    float valTbl[2] = { 0.8f, 0.3f };
-    HuVecF pos;
-    HuVecF pos2;
+    HuVecF shadowPos = { 500.0f, 6200.0f, -1000.0f };
+    HuVecF shadowUp = { 0.0f, 1.0f, 0.0f };
+    HuVecF shadowTarget = { 0.0f, 0.0f, -1000.0f };
+    float shadowLvl[2] = { 0.8f, 0.3f };
+    HuVecF lightPos;
+    HuVecF lightDir;
     GXColor color;
     s16 mdlId;
     s32 i;
@@ -70,18 +70,18 @@ void fn_1_1028(void)
     Hu3DGLightInfinitytSet(lightId);
     if (lbl_1_bss_250.timeNo != 0) {
         Hu3DAmbColorSet(0.5f, 0.6f, 0.85f);
-        pos.x = 0.0f;
-        pos.y = 400.0f;
-        pos.z = 1000.0f;
-        pos2.x = 0.0f;
-        pos2.y = -0.1f;
-        pos2.z = -1.0f;
+        lightPos.x = 0.0f;
+        lightPos.y = 400.0f;
+        lightPos.z = 1000.0f;
+        lightDir.x = 0.0f;
+        lightDir.y = -0.1f;
+        lightDir.z = -1.0f;
         color.r = color.g = color.b = color.a = 255;
-        CharLightCreateV(&pos, &pos2, &color);
+        CharLightCreateV(&lightPos, &lightDir, &color);
         CharLightInfinitytSet();
     }
     Hu3DShadowCreate(30.0f, 20.0f, 20000.0f);
-    Hu3DShadowPosSet(&posTbl, &posTbl2, &posTbl3);
+    Hu3DShadowPosSet(&shadowPos, &shadowUp, &shadowTarget);
     for (i = 0; i < 4; i++) {
         if (i == 0) {
             mdlId = Hu3DModelCreate(HuDataSelHeapReadNum(lbl_1_data_C0[lbl_1_bss_250.timeNo], HU_MEMNUM_OVL, HEAP_MODEL));
@@ -90,7 +90,7 @@ void fn_1_1028(void)
             mdlId = Hu3DModelLink(baseMdlId);
         }
         Hu3DModelShadowMapSet(mdlId);
-        Hu3DModelShadowMapTPLvlSet(mdlId, valTbl[lbl_1_bss_250.timeNo]);
+        Hu3DModelShadowMapTPLvlSet(mdlId, shadowLvl[lbl_1_bss_250.timeNo]);
         Hu3DModelPosSet(mdlId, 0.0f, 0.0f, -(5000.0f * i));
         lbl_1_bss_250.stageMdlId[i] = mdlId;
     }
@@ -118,41 +118,41 @@ void fn_1_13B4(OMOBJ *obj)
 
 void fn_1_1470(void)
 {
-    s32 temp;
+    s32 no;
     s32 i;
-    s32 temp2;
+    s32 groupIdx;
     s16 charNo;
     s16 mdlId;
 
     memset(lbl_1_bss_10, 0, sizeof(lbl_1_bss_10));
-    temp = 0;
-    temp2 = 0;
-    while (temp < 4) {
-        lbl_1_bss_10[temp].playerNo = temp;
-        charNo = GwPlayerConf[temp].charNo;
-        lbl_1_bss_10[temp].charNo = charNo;
-        lbl_1_bss_10[temp].padNo = GwPlayerConf[temp].padNo;
-        lbl_1_bss_10[temp].grpNo = GwPlayerConf[temp].grpNo;
-        if (GwPlayerConf[temp].type == 0) {
-            lbl_1_bss_10[temp].comDif = -1;
+    no = 0;
+    groupIdx = 0;
+    while (no < 4) {
+        lbl_1_bss_10[no].playerNo = no;
+        charNo = GwPlayerConf[no].charNo;
+        lbl_1_bss_10[no].charNo = charNo;
+        lbl_1_bss_10[no].padNo = GwPlayerConf[no].padNo;
+        lbl_1_bss_10[no].grpNo = GwPlayerConf[no].grpNo;
+        if (GwPlayerConf[no].type == 0) {
+            lbl_1_bss_10[no].comDif = -1;
         } else {
-            lbl_1_bss_10[temp].comDif = GwPlayerConf[temp].comDif;
+            lbl_1_bss_10[no].comDif = GwPlayerConf[no].comDif;
         }
-        if (lbl_1_bss_10[temp].grpNo == 0) {
-            lbl_1_bss_250.soloNo = temp;
+        if (lbl_1_bss_10[no].grpNo == 0) {
+            lbl_1_bss_250.soloNo = no;
         } else {
-            lbl_1_bss_250.groupNo[temp2] = temp;
-            lbl_1_bss_10[temp].groupIdx = temp2;
-            temp2++;
+            lbl_1_bss_250.groupNo[groupIdx] = no;
+            lbl_1_bss_10[no].groupIdx = groupIdx;
+            groupIdx++;
         }
         mdlId = CharModelCreate(charNo, 4);
         Hu3DModelScaleSet(mdlId, 1.2f, 1.2f, 1.2f);
-        lbl_1_bss_10[temp].mdlId = mdlId;
+        lbl_1_bss_10[no].mdlId = mdlId;
         for (i = 0; i < 7; i++) {
-            lbl_1_bss_10[temp].motId[i] = CharMotionCreate(charNo, lbl_1_data_68[i].dataNum);
+            lbl_1_bss_10[no].motId[i] = CharMotionCreate(charNo, lbl_1_data_68[i].dataNum);
         }
-        fn_1_170C(temp, 0, 0.0f);
-        temp++;
+        fn_1_170C(no, 0, 0.0f);
+        no++;
     }
     fn_1_1C60();
     fn_1_C40C();
