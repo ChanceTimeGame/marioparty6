@@ -2,14 +2,14 @@
 #include "math.h"
 #include "humath.h"
 
-HuVecF lbl_1_data_210[PLAYER_MAX] = {
+HuVecF lbl_1_data_210[4] = {
     { -675.0f, 0.0f, -300.0f },
     { 675.0f, 0.0f, -300.0f },
     { -675.0f, 0.0f, 300.0f },
     { 675.0f, 0.0f, 300.0f },
 };
 
-HuVecF lbl_1_data_240[PLAYER_MAX] = {
+HuVecF lbl_1_data_240[4] = {
     { -300.0f, 0.0f, -300.0f },
     { -100.0f, 0.0f, -300.0f },
     { 100.0f, 0.0f, -300.0f },
@@ -17,7 +17,7 @@ HuVecF lbl_1_data_240[PLAYER_MAX] = {
 };
 
 /* CodeWarrior emits .bss in reverse definition order. */
-M613_GAUGE lbl_1_bss_1218[PLAYER_MAX];
+M613GAUGE lbl_1_bss_1218[4];
 
 s16 lbl_1_bss_1210[3];
 
@@ -30,7 +30,7 @@ void fn_1_F3C4(void)
     s16 nightF = GWMgTimeGet();
     s16 i;
 
-    for (i = 0; i < PLAYER_MAX; i++) {
+    for (i = 0; i < 4; i++) {
         if (nightF == 0) {
             lbl_1_bss_1218[i].mdlId = Hu3DModelCreateData(0x48000D);
         } else {
@@ -51,12 +51,12 @@ void fn_1_F568(void)
     s32 max = -1;
     s16 i;
 
-    for (i = 0; i < PLAYER_MAX; i++) {
+    for (i = 0; i < 4; i++) {
         if (max < lbl_1_bss_1218[i].value) {
             max = lbl_1_bss_1218[i].value;
         }
     }
-    for (i = 0; i < PLAYER_MAX; i++) {
+    for (i = 0; i < 4; i++) {
         lbl_1_bss_1218[i].value = max;
         lbl_1_bss_1218[i].startValue = max;
     }
@@ -64,7 +64,7 @@ void fn_1_F568(void)
 
 void fn_1_F620(s16 no, s32 value)
 {
-    if (no >= 0 && no < PLAYER_MAX) {
+    if (no >= 0 && no < 4) {
         lbl_1_bss_1218[no].value += value;
         if (lbl_1_bss_1218[no].value > 0x8000) {
             lbl_1_bss_1218[no].value = 0x8000;
@@ -80,8 +80,8 @@ void fn_1_F6E0(s16 no, HuVecF *pos)
     if (no < 0) {
         no = 0;
     }
-    if (no >= PLAYER_MAX) {
-        no = PLAYER_MAX - 1;
+    if (no >= 4) {
+        no = 4 - 1;
     }
     *pos = lbl_1_data_210[no];
     pos->x += frandmod(50) - 25;
@@ -101,7 +101,7 @@ void fn_1_F850(void)
     s32 time;
     f32 rate;
 
-    for (i = 0; i < PLAYER_MAX; i++) {
+    for (i = 0; i < 4; i++) {
         rate = lbl_1_bss_1218[i].value / 32768.0f;
         step = 20.0f * rate;
         if (step >= 20) {
@@ -128,19 +128,19 @@ void fn_1_F850(void)
 
 s16 fn_1_FA48(void)
 {
-    s32 score[PLAYER_MAX];
+    s32 score[4];
     s16 i;
     u8 winF = 0;
     s32 max = -1;
 
-    for (i = 0; i < PLAYER_MAX; i++) {
+    for (i = 0; i < 4; i++) {
         score[i] = lbl_1_bss_1218[i].value / 655.36f;
         lbl_1_bss_1218[i].startValue = lbl_1_bss_1218[i].startValue / 655.36f;
         if (max < score[i]) {
             max = score[i];
         }
     }
-    for (i = 0; i < PLAYER_MAX; i++) {
+    for (i = 0; i < 4; i++) {
         if (max <= score[i] && score[i] > lbl_1_bss_1218[i].startValue) {
             if (i == 0) {
                 winF |= 1 << 0;
@@ -164,7 +164,7 @@ void fn_1_FC40(void)
     s16 nightF = GWMgTimeGet();
     s16 i;
 
-    for (i = 0; i < PLAYER_MAX; i++) {
+    for (i = 0; i < 4; i++) {
         if (nightF == 0) {
             lbl_1_bss_1218[i].resultMdlId = Hu3DModelCreateData(0x48000F);
         } else {

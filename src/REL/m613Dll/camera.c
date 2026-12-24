@@ -2,12 +2,12 @@
 #include "math.h"
 #include "humath.h"
 
-M613_CAMERA lbl_1_data_178 = { HU3D_CAM0, 15.0f, 10.0f, 10000.0f, 1.2f, 0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f,
+M613CAMERA lbl_1_data_178 = { HU3D_CAM0, 15.0f, 10.0f, 10000.0f, 1.2f, 0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f,
     { 0.0f, 0.0f, 1000.0f }, { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } };
 
-M613_CAMERA_POS lbl_1_data_1C8 = { { 0.0f, 3300.0f, 3712.5f }, { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } };
+M613CAMERAPOS lbl_1_data_1C8 = { { 0.0f, 3300.0f, 3712.5f }, { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } };
 
-M613_CAMERA_POS lbl_1_data_1EC = { { 0.0f, 430.0f, 900.0f }, { 0.0f, 1.0f, 0.0f }, { 0.0f, 180.0f, -110.0f } };
+M613CAMERAPOS lbl_1_data_1EC = { { 0.0f, 430.0f, 900.0f }, { 0.0f, 1.0f, 0.0f }, { 0.0f, 180.0f, -110.0f } };
 
 HuVecF fn_1_EE98(HuVecF *start, HuVecF *end, s16 maxTime, s16 time)
 {
