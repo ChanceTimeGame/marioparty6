@@ -6,6 +6,7 @@ extern const VoidFunc _ctors[];
 extern const VoidFunc _dtors[];
 
 #include "REL/micquiz/micquiz_var.inc"
+#include "../src/REL/micquizishidll/ishi_part2.c"
 
 int _prolog(void)
 {

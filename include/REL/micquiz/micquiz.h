@@ -76,7 +76,7 @@ typedef struct MicQuizWork_s {
 typedef struct MicQuizEntry_s {
     s32 unk0; //0x00
     s32 unk4; //0x04
-    s32 unk8; //0x08
+    HU3D_MODELID unk8; //0x08
     s32 unkC; //0x0C
 } MICQUIZ_ENTRY;
 
