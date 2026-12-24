@@ -866,6 +866,317 @@ deque<T, Allocator>::push_back(const value_type& x)
 	}
 }
 
+// copy to a block; for the pointers' deque
+template <class InputIterator, class ForwardIterator>
+inline void __deque_copy(InputIterator first, InputIterator last, ForwardIterator result)
+{
+	for (; first != last; ++first, ++result)
+		*result = *first;
+}
+
+// deque of pointers: retail (m610 com.cpp) has one more base class, which neither constructs nor destroys an element.
+// Its name is from the symbols of MP5's m521 (__deque_imp).
+template <class T, class Allocator = allocator<T> >
+class __deque_imp
+{
+public:
+	typedef T                                   value_type;
+	typedef Allocator                           allocator_type;
+	typedef typename Allocator::size_type       size_type;
+	typedef typename Allocator::difference_type difference_type;
+	typedef typename Allocator::reference       reference;
+	typedef typename Allocator::const_reference const_reference;
+	typedef typename Allocator::pointer         pointer;
+	typedef typename Allocator::const_pointer   const_pointer;
+
+	typedef Metrowerks::cdeque<pointer, allocator<pointer> > buf_type;
+	typedef typename buf_type::iterator       buf_iterator;
+	typedef typename buf_type::const_iterator const_buf_iterator;
+
+	template <bool is_const>
+	class __iterator
+	{
+	public:
+		typedef typename Metrowerks::__deque_select<is_const, const_buf_iterator, buf_iterator>::type map_iterator;
+		typedef typename Metrowerks::__deque_select<is_const, const T*, T*>::type ptr;
+		typedef typename Metrowerks::__deque_select<is_const, const T&, T&>::type ref;
+		typedef random_access_iterator_tag iterator_category;
+		typedef T               value_type;
+		typedef typename Allocator::difference_type difference_type;
+		typedef ptr             pointer;
+		typedef ref             reference;
+
+		__iterator() {}
+		__iterator(const map_iterator& i, ptr cur, ptr end, size_type pos) : i_(i), cur_(cur), end_(end), pos_(pos) {}
+
+		ref operator*() const { return *cur_; }
+		__iterator& operator++()
+		{
+			++pos_;
+			if (++cur_ == end_)
+			{
+				difference_type n = end_ - *i_;
+				++i_;
+				T* b = *i_;
+				cur_ = b;
+				end_ = b + n;
+			}
+			return *this;
+		}
+		difference_type operator-(const __iterator& x) const { return pos_ - x.pos_; }
+		bool operator==(const __iterator& x) const { return cur_ == x.cur_; }
+		bool operator!=(const __iterator& x) const { return cur_ != x.cur_; }
+
+		map_iterator i_;
+		ptr cur_;
+		ptr end_;
+		size_type pos_;
+	};
+
+	typedef __iterator<false> iterator;
+	typedef __iterator<true>  const_iterator;
+
+	explicit __deque_imp(const allocator_type& a = allocator_type());
+	__deque_imp(const __deque_imp& x);
+	~__deque_imp() { __free(); }
+
+	iterator __iter(size_type n);
+	const_iterator __iter(size_type n) const;
+	iterator begin() { return __iter(start_); }
+	const_iterator begin() const { return __iter(start_); }
+	iterator end() { return __iter(start_ + size_); }
+	const_iterator end() const { return __iter(start_ + size_); }
+
+	size_type size() const { return size_; }
+	bool empty() const { return size_ == 0; }
+	// elements the map's blocks hold (the last map entry is the null sentinel)
+	size_type __capacity() const { return bs_.n_ * (map_.size() - 1); }
+	size_type max_size() const { return allocator_type().max_size(); }
+
+	reference front() { return *(map_[start_ / bs_.n_] + start_ % bs_.n_); }
+	reference back()
+	{
+		size_type i = start_ + (size_ - 1);
+		return *(map_[i / bs_.n_] + i % bs_.n_);
+	}
+
+	void push_back(const value_type& x);
+	void pop_front()
+	{
+		++start_;
+		if (--size_ == 0)
+		{
+			for (size_type n = map_.size() - 2; n != 0; --n)
+			{
+				map_.pop_back();
+				pointer* q = &map_.back();
+				allocator_type().deallocate(*q, bs_.n_);
+				*q = 0;
+			}
+			start_ = bs_.n_ / 2;
+		}
+	}
+	void pop_back();
+
+	void __free();
+	void __add_back(size_type first, size_type last);
+
+	allocator_type&       alloc()       { return bs_; }
+	const allocator_type& alloc() const { return bs_; }
+
+	static const size_type __block_size = 512 / sizeof(T);
+
+	Metrowerks::__size_alloc<size_type, allocator_type> bs_;
+	buf_type  map_;
+	size_type start_;
+	size_type size_;
+};
+
+template <class T, class Allocator>
+__deque_imp<T, Allocator>::__deque_imp(const allocator_type& a)
+	: bs_(__block_size), start_(0), size_(0)
+{
+}
+
+template <class T, class Allocator>
+__deque_imp<T, Allocator>::__deque_imp(const __deque_imp& x)
+	: bs_(__block_size), start_(0), size_(x.size_)
+{
+	if (size_ != 0)
+	{
+		map_.reserve(2);
+		map_.resize(1);
+		if (bs_.n_ < size_)
+			bs_.n_ = size_;
+		pointer b = allocator_type().allocate(bs_.n_);
+		map_.front() = b;
+		map_.push_back(pointer(0));
+		start_ = (bs_.n_ - size_) / 2;
+		__deque_copy(x.begin(), x.end(), b + start_);
+	}
+}
+
+template <class T, class Allocator>
+typename __deque_imp<T, Allocator>::iterator
+__deque_imp<T, Allocator>::__iter(size_type n)
+{
+	buf_iterator i = map_.begin();
+	pointer b;
+	pointer p;
+	if (n < bs_.n_)
+	{
+		if (map_.size())
+			b = *i;
+		else
+			b = 0;
+		p = b + n;
+	}
+	else
+	{
+		i += n / bs_.n_;
+		b = *i;
+		p = b + n % bs_.n_;
+	}
+	return iterator(i, p, b + bs_.n_, n);
+}
+
+template <class T, class Allocator>
+typename __deque_imp<T, Allocator>::const_iterator
+__deque_imp<T, Allocator>::__iter(size_type n) const
+{
+	const_buf_iterator i = map_.begin();
+	pointer b;
+	pointer p;
+	if (n < bs_.n_)
+	{
+		if (map_.size())
+			b = *i;
+		else
+			b = 0;
+		p = b + n;
+	}
+	else
+	{
+		i += n / bs_.n_;
+		b = *i;
+		p = b + n % bs_.n_;
+	}
+	return const_iterator(i, p, b + bs_.n_, n);
+}
+
+template <class T, class Allocator>
+void
+__deque_imp<T, Allocator>::__free()
+{
+	if (!map_.empty())
+	{
+		buf_iterator e = --map_.end();
+		buf_iterator i = map_.begin();
+		for (; i != e; ++i)
+			allocator_type().deallocate(*i, bs_.n_);
+	}
+}
+
+template <class T, class Allocator>
+void
+__deque_imp<T, Allocator>::__add_back(size_type first, size_type last)
+{
+	bool swapped = false;
+	buf_type tmp;
+	size_type nb = 0;
+	size_type n = last;
+	n -= first;
+	while (true)
+	{
+		pointer blk = allocator_type().allocate(bs_.n_);
+		if (!swapped && map_.size() == map_.capacity())
+		{
+			map_.swap(tmp);
+			swapped = true;
+			map_.reserve(2 * tmp.capacity());
+			map_.assign(tmp.begin(), tmp.end());
+		}
+		map_.back() = blk;
+		map_.push_back(pointer(0));
+		++nb;
+		if (n <= bs_.n_)
+			break;
+		n -= bs_.n_;
+	}
+}
+
+template <class T, class Allocator>
+void
+__deque_imp<T, Allocator>::pop_back()
+{
+	--size_;
+	while (__capacity() - (start_ + size_) >= bs_.n_ * 3 / 2)
+	{
+		map_.pop_back();
+		pointer* q = &map_.back();
+		allocator_type().deallocate(*q, bs_.n_);
+		*q = 0;
+	}
+	if (size_ == 0)
+	{
+		for (size_type n = map_.size() - 2; n != 0; --n)
+		{
+			map_.pop_back();
+			pointer* q = &map_.back();
+			allocator_type().deallocate(*q, bs_.n_);
+			*q = 0;
+		}
+		start_ = bs_.n_ / 2;
+	}
+}
+
+template <class T, class Allocator>
+void
+__deque_imp<T, Allocator>::push_back(const value_type& x)
+{
+	if (size_ > max_size() - 1)
+		__msl_error("deque::insert length error\n");
+	if (map_.empty())
+	{
+		map_.reserve(2);
+		map_.resize(1);
+	}
+	{
+		if (start_ + size_ == __capacity())
+			__add_back(0, 1);
+		size_type i = start_ + size_;
+		if (i < bs_.n_)
+			map_.front()[i] = x;
+		else
+			map_[i / bs_.n_][i % bs_.n_] = x;
+		++size_;
+	}
+	while (start_ >= bs_.n_ * 3 / 2)
+	{
+		allocator_type().deallocate(map_.front(), bs_.n_);
+		map_.pop_front();
+		start_ -= bs_.n_;
+	}
+}
+
+template <class T, class Allocator>
+class deque<T*, Allocator>
+	: public __deque_imp<T*, Allocator>
+{
+	typedef __deque_imp<T*, Allocator> base;
+public:
+	typedef typename base::reference  reference;
+	typedef typename base::value_type value_type;
+
+	explicit deque(const Allocator& a = Allocator()) : base(a) {}
+
+	reference front() { return base::front(); }
+	reference back() { return (reference)base::back(); }
+	void push_back(const value_type& x) { base::push_back(x); }
+	void pop_front() { base::pop_front(); }
+	void pop_back() { base::pop_back(); }
+};
+
 } // namespace std
 
 #endif
