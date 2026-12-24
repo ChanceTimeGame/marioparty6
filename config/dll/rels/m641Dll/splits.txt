@@ -7,10 +7,26 @@ Sections:
 	.bss        type:bss align:8
 
 REL/m641Dll/m641.c:
-	.text       start:0x00000000 end:0x00014AB8
-	.rodata     start:0x00000000 end:0x00000220
-	.data       start:0x00000000 end:0x000004D8
-	.bss        start:0x00000000 end:0x000007E8
+	.text       start:0x00000000 end:0x000010BC
+	.rodata     start:0x00000000 end:0x00000040
+	.bss        start:0x00000000 end:0x00000018
+
+REL/m641Dll/camera.c:
+	.text       start:0x000010BC end:0x000015FC
+	.rodata     start:0x00000040 end:0x00000078
+	.data       start:0x00000000 end:0x00000180
+
+REL/m641Dll/stage.c:
+	.text       start:0x000015FC end:0x00009F7C
+	.rodata     start:0x00000078 end:0x00000120
+	.data       start:0x00000180 end:0x000002A8
+	.bss        start:0x00000018 end:0x00000560
+
+REL/m641Dll/player.c:
+	.text       start:0x00009F7C end:0x00014AB8
+	.rodata     start:0x00000120 end:0x00000220
+	.data       start:0x000002A8 end:0x000004D8
+	.bss        start:0x00000560 end:0x000007E8
 
 REL/runtime.c:
 	.text       start:0x00014AB8 end:0x000154FC
