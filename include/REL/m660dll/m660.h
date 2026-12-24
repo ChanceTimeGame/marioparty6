@@ -287,7 +287,7 @@ typedef struct M660Actor_s {
     MGPLAYER *player[2]; /* 0x04 */
 } M660_ACTOR; /* size 0x0C */
 
-/* The nine moving hazards (lbl_1_bss_80): models 45, 54 (its fire) and 63 (its shadow) on. */
+/* The nine moving hazards (lbl_1_bss_80): each has models 45 + n, 54 + n (mdlB) and 63 + n (mdlC, the shadow and the hit test). */
 typedef struct M660Bomb_s {
     s16 mode; /* 0x00 */
     s16 unk02; /* 0x02 */
@@ -456,7 +456,7 @@ void fn_1_AA2C(void);
 void fn_1_B050(void);
 void fn_1_B9D4(void);
 
-/* Part 2 (0xC594-): stage.c's last two */
+
 void fn_1_C594(void);
 s16 fn_1_C754(void);
 

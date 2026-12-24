@@ -175,9 +175,7 @@ void fn_1_AA2C(void)
         }
         if (i == 3) {
             Hu3DModelShadowMapSet(lbl_1_bss_60C[i].mdlId);
-            lbl_1_bss_60C[i].unk14.x = pos[no].x;
-            lbl_1_bss_60C[i].unk14.y = pos[no].y;
-            lbl_1_bss_60C[i].unk14.z = pos[no].z;
+            lbl_1_bss_60C[i].unk14 = pos[no];
         }
         Hu3DMotionTimeSet(lbl_1_bss_60C[i].mdlId, 0.0f);
         if (i == 18 || i == 19 || i == 21) {
@@ -219,6 +217,8 @@ void fn_1_AA2C(void)
 
 void fn_1_B050(void)
 {
+    HuVecF size[3] = { { 100.0f, 0.0f, 25.0f }, { 125.0f, 0.0f, 25.0f }, { 150.0f, 0.0f, 25.0f } };
+    HuVecF normal[4] = { { 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, -1.0f }, { 1.0f, 0.0f, 0.0f }, { -1.0f, 0.0f, 0.0f } };
     HuVecF place[M660_WALL_MAX][2] = {
         { { -625.0f, 0.0f, -350.0f }, { 0.0f, 90.0f, 0.0f } },
         { { -625.0f, 0.0f, -150.0f }, { 0.0f, 90.0f, 0.0f } },
@@ -235,20 +235,17 @@ void fn_1_B050(void)
         { { 375.0f, 0.0f, 750.0f }, { 0.0f, 90.0f, 0.0f } },
         { { 300.0f, 0.0f, 625.0f }, { 0.0f, 0.0f, 0.0f } },
     };
-    HuVecF size[3] = { { 100.0f, 0.0f, 25.0f }, { 125.0f, 0.0f, 25.0f }, { 150.0f, 0.0f, 25.0f } };
-    HuVecF normal[4] = { { 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, -1.0f }, { 1.0f, 0.0f, 0.0f }, { -1.0f, 0.0f, 0.0f } };
     s16 i;
     s16 j;
     s16 no;
     s16 turn;
-    s8 side;
+    s16 side;
     float dist;
     float angle;
     float angleWall;
 
     turn = frandmod(4);
-    angle = 90.0f * turn;
-    lbl_1_bss_1F4.unk78 = angle;
+    lbl_1_bss_1F4.unk78 = angle = 90.0f * turn;
     for (i = 0; i < turn; i++) {
         for (j = 0; j < M660_WALL_MAX; j++) {
             side = lbl_1_bss_0[j].side[2];
@@ -268,12 +265,8 @@ void fn_1_B050(void)
         Hu3DMotionTimeSet(lbl_1_bss_60C[i].mdlId, 0.0f);
         Hu3DMotionSpeedSet(lbl_1_bss_60C[i].mdlId, 0.0f);
         Hu3DModelShadowMapSet(lbl_1_bss_60C[i].mdlId);
-        lbl_1_bss_60C[i].pos.x = place[no][0].x;
-        lbl_1_bss_60C[i].pos.y = place[no][0].y;
-        lbl_1_bss_60C[i].pos.z = place[no][0].z;
-        lbl_1_bss_60C[i].rot.x = place[no][1].x;
-        lbl_1_bss_60C[i].rot.y = place[no][1].y;
-        lbl_1_bss_60C[i].rot.z = place[no][1].z;
+        lbl_1_bss_60C[i].pos = place[no][0];
+        lbl_1_bss_60C[i].rot = place[no][1];
         lbl_1_bss_60C[i].size = size[0];
         lbl_1_bss_60C[i].normal[0] = normal[0];
         lbl_1_bss_60C[i].normal[1] = normal[1];
