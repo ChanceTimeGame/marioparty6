@@ -7,7 +7,7 @@ by hand.
 *bytes*: size of the original function. Functions at 0% either have no C yet or have C whose
 shape differs from the original (functions merged or split, wrong inlining).
 
-**Summary:** 13,763 functions short of 100%: 82 at 95% or better, 154 at 80-95%, 61 below 80%, 13,466 at 0%; in 421 units.
+**Summary:** 14,090 functions short of 100%: 82 at 95% or better, 154 at 80-95%, 61 below 80%, 13,793 at 0%; in 424 units.
 
 ## Started, not matching yet
 
@@ -491,9 +491,11 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m657Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m658dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m659Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m660dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m662dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m663dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m664dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m665dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m666dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m667dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m668DLL/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
@@ -520,6 +522,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `mgmfreedll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mgmrenshodll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mgmtournamentdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `micquizseldll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `miraclebookdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `openingDll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `optionDll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
