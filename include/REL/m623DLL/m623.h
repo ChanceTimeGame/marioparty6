@@ -11,6 +11,20 @@ namespace m623 {
 CTriColli *CreateTriColli();          /* against the course */
 float GetGroundY(float x, float z);
 
+float GetMaxX();
+float GetMinX();
+
+extern float g_soloY; /* the player who is alone */
+extern float g_soloZ;
+
+/* Size 0x10 */
+class CRunEffect {
+public:
+    CRunEffect(const Vec *pos, int no);
+
+    int m_work[4];
+};
+
 /* Size 0x10 */
 class CGetEffect {
 public:

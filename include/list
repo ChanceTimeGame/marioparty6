@@ -105,6 +105,8 @@ protected:
 	typedef allocator<node> node_alloc_type;
 
 public:
+	class const_iterator;
+
 	class iterator
 	{
 	public:
@@ -129,6 +131,30 @@ public:
 		node* ptr_;
 
 		friend class __list_imp;
+		friend class const_iterator;
+	};
+
+	class const_iterator
+	{
+	public:
+		typedef bidirectional_iterator_tag iterator_category;
+		typedef T                          value_type;
+		typedef long                       difference_type;
+		typedef const T*                   pointer;
+		typedef const T&                   reference;
+
+		const_iterator() {}
+		const_iterator(const const_iterator& i) : ptr_(i.ptr_) {}
+		const_iterator(const iterator& i) : ptr_(i.ptr_) {}
+		reference operator*() const { return ptr_->data_; }
+		pointer operator->() const { return &ptr_->data_; }
+		const_iterator& operator++() { ptr_ = ptr_->next_; return *this; }
+		const_iterator& operator--() { ptr_ = ptr_->prev_; return *this; }
+		friend bool operator==(const const_iterator& x, const const_iterator& y) { return x.ptr_ == y.ptr_; }
+		friend bool operator!=(const const_iterator& x, const const_iterator& y) { return x.ptr_ != y.ptr_; }
+
+	private:
+		const node* ptr_;
 	};
 
 	__list_imp();
@@ -144,6 +170,8 @@ public:
 	iterator insert(iterator position, const value_type& x);
 	iterator erase(iterator position);
 	iterator erase(iterator first, iterator last);
+	template <class Predicate>
+	void remove_if(Predicate pred);
 
 protected:
 	static void __link(node* position, node* n)
@@ -218,6 +246,26 @@ __list_imp<T, Allocator>::erase(iterator first, iterator last)
 		--sz();
 	}
 	return last;
+}
+
+template <class T, class Allocator>
+template <class Predicate>
+void __list_imp<T, Allocator>::remove_if(Predicate pred)
+{
+	iterator e = end();
+	for (iterator i = begin(); i != e; ++i)
+	{
+		if (pred(*i))
+		{
+			iterator j = i;
+			for (++j; j != e; ++j)
+				if (!pred(*j))
+					break;
+			i = erase(i, j);
+			if (i == e)
+				break;
+		}
+	}
 }
 
 template <class T, class Allocator>

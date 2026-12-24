@@ -29,12 +29,42 @@ REL/m623DLL/coin.cpp:
 	.data       start:0x00000150 end:0x00000568
 	.bss        start:0x000004D0 end:0x00000668
 
-REL/m623DLL/tu_84B4.cpp:
-	.text       start:0x000084B4 end:0x0000A07C
-	.ctors      start:0x00000014 end:0x00000018
+REL/m623DLL/score.cpp:
+	.text       start:0x000084B4 end:0x00008BD4
+	.rodata     start:0x00000378 end:0x000003A8
+	.data       start:0x00000568 end:0x000005A0
 
-REL/m623DLL/tu_A07C.cpp:
-	.text       start:0x0000A07C end:0x0000E724
+REL/m623DLL/player.cpp:
+	.text       start:0x00008BD4 end:0x0000A07C
+	.ctors      start:0x00000014 end:0x00000018
+	.rodata     start:0x000003A8 end:0x00000450
+	.data       start:0x000005A0 end:0x000005B0
+	.bss        start:0x00000668 end:0x00000678
+
+REL/m623DLL/com.cpp:
+	.text       start:0x0000A07C end:0x0000AF70
+	.rodata     start:0x00000450 end:0x000004C0
+
+REL/m623DLL/camera_obj.cpp:
+	.text       start:0x0000AF70 end:0x0000CC44
+	.rodata     start:0x000004C0 end:0x00000550
+	.data       start:0x000005B0 end:0x00000648
+	.bss        start:0x00000678 end:0x00000688
+
+REL/m623DLL/body.cpp:
+	.text       start:0x0000CC44 end:0x0000D534
+	.rodata     start:0x00000550 end:0x000005A0
+	.data       start:0x00000648 end:0x00000670
+
+REL/m623DLL/shadow.cpp:
+	.text       start:0x0000D534 end:0x0000E5DC
+	.rodata     start:0x000005A0 end:0x000005E0
+	.data       start:0x00000670 end:0x000006B0
+	.bss        start:0x00000688 end:0x00000798
+
+REL/m623DLL/player_table_1vs3.cpp:
+	.text       start:0x0000E5DC end:0x0000E724
+	.data       start:0x000006B0 end:0x000006E0
 
 REL/m623DLL/sound3d.cpp:
 	.text       start:0x0000E724 end:0x00010B00
