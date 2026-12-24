@@ -2073,9 +2073,15 @@ config.libs = [
     Rel(
         "m605DLL",
         objects={
-            Object(NonMatching, "REL/m605DLL/tu_0000.cpp"),
-            Object(NonMatching, "REL/m605DLL/tu_00E0.cpp"),
-            Object(NonMatching, "REL/m605DLL/tu_0F88.cpp"),
+            Object(NonMatching, "REL/m605DLL/objectsetup.cpp"),
+            Object(NonMatching, "REL/m605DLL/world.cpp"),
+            Object(NonMatching, "REL/m605DLL/gamemaster.cpp"),
+            Object(NonMatching, "REL/m605DLL/ball.cpp"),
+            Object(NonMatching, "REL/m605DLL/camera_obj.cpp"),
+            Object(NonMatching, "REL/m605DLL/effect.cpp"),
+            Object(NonMatching, "REL/m605DLL/stage.cpp"),
+            Object(NonMatching, "REL/m605DLL/obstacle.cpp"),
+            Object(NonMatching, "REL/m605DLL/state.cpp"),
             Object(NonMatching, "REL/m605DLL/tu_7200.cpp"),
             Object(NonMatching, "REL/m605DLL/tu_A7D8.cpp"),
             Object(Matching, "REL/m605DLL/sound3d.cpp"),
