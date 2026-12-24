@@ -2074,7 +2074,7 @@ config.libs = [
         "m605DLL",
         objects={
             Object(Matching, "REL/m605DLL/objectsetup.cpp"),
-            Object(NonMatching, "REL/m605DLL/world.cpp"),
+            Object(Matching, "REL/m605DLL/world.cpp"),
             Object(NonMatching, "REL/m605DLL/gamemaster.cpp"),
             Object(NonMatching, "REL/m605DLL/ball.cpp"),
             Object(NonMatching, "REL/m605DLL/camera_obj.cpp"),
