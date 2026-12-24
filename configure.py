@@ -2081,7 +2081,7 @@ config.libs = [
             Object(Matching, "REL/m605DLL/effect.cpp"),
             Object(Matching, "REL/m605DLL/stage.cpp"),
             Object(Matching, "REL/m605DLL/obstacle.cpp"),
-            Object(NonMatching, "REL/m605DLL/state.cpp"),
+            Object(Matching, "REL/m605DLL/state.cpp"),
             Object(NonMatching, "REL/m605DLL/tu_7200.cpp"),
             Object(NonMatching, "REL/m605DLL/tu_A7D8.cpp"),
             Object(Matching, "REL/m605DLL/sound3d.cpp"),
