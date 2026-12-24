@@ -2191,7 +2191,7 @@ config.libs = [
             Object(Matching, "REL/m623DLL/ctrl_point.cpp"),
             Object(Matching, "REL/m623DLL/chara.cpp"),
             Object(Matching, "REL/m623DLL/chara_motion.cpp"),
-            Object(NonMatching, "REL/m623DLL/tu_15174.cpp"),
+            Object(Matching, "REL/m623DLL/colli_draw.cpp"),
             Object(Matching, "REL/m623DLL/debug.cpp"),
             Object(NonMatching, "REL/m623DLL/event.cpp"),
             Object(Matching, "REL/m623DLL/game_object.cpp"),
