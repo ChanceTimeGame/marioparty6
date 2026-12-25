@@ -28,6 +28,12 @@ static inline Vec AddCircle(Vec &pos, const float &angle, double r)
     return pos;
 }
 
+static inline Vec PlaceOf(Vec &out, const Vec &pos)
+{
+    CopyVec(out, pos);
+    return out;
+}
+
 CEvCoinsStolen::CEvCoinsStolen()
     : m_proc(&CEvCoinsStolen::procStart), m_frame(0), m_dustF(false), m_coinNo(0), m_timer(0), m_dust(SecToFrame(0.2))
 {
@@ -330,20 +336,20 @@ void CEvCoinsStolen::jumpCoin(int no)
     coin.vel.z *= 0.95;
     SetVec(&a, hand.x, 0.0, 0.0);
     SetVec(&b, coin.pos.x, 0.0, 0.0);
-    way = coin.vel.x * 10.0;
+    way = coin.vel.x * MeterToCm(0.1);
     if (Square(PSVECSquareDistance(&a, &b)) >= way) {
         coin.pos.x += way;
     }
     SetVec(&a, 0.0, 0.0, hand.z);
     SetVec(&b, 0.0, 0.0, coin.pos.z);
-    way = coin.vel.z * 10.0;
+    way = coin.vel.z * MeterToCm(0.1);
     if (Square(PSVECSquareDistance(&a, &b)) >= way) {
         coin.pos.z += way;
     }
-    coin.pos.y += coin.vel.y * 20.0;
-    if (coin.pos.y <= hand.y + 120.0 && coin.vel.y <= 0.0f) {
+    coin.pos.y += coin.vel.y * MeterToCm(0.2);
+    if (coin.pos.y <= hand.y + MeterToCm(1.2) && coin.vel.y <= 0.0f) {
         coin.mode = COIN_CARRY;
-        hand.y += 120.0;
+        hand.y += MeterToCm(1.2);
         CopyVec(coin.pos, hand);
         PlaySe(0x8CC);
         PlaySe(0x12);
@@ -392,16 +398,10 @@ void CEvCoinsStolen::leaveThief(CThief &thief, int no)
     Vec way;
 
     if (no == 5) {
-        Vec center = m_thief[0].m_pos;
-
-        CopyVec(way, center);
-        thief.add(Vec(way), thief.m_walkSpeed);
+        thief.add(PlaceOf(way, m_thief[0].getPos()), thief.m_walkSpeed);
     }
     if (no == 4) {
-        Vec center = m_thief[no - 1].m_pos;
-
-        CopyVec(way, center);
-        thief.add(Vec(way), thief.m_walkSpeed);
+        thief.add(PlaceOf(way, m_thief[no - 1].getPos()), thief.m_walkSpeed);
     }
     if (player.getRope() == 3) {
         Vec side = { 0.0f, 0.0f, 0.0f };

@@ -7,7 +7,7 @@
 
 namespace m677 {
 
-static const unsigned int s_motion[] = { 0x930006, 0x930019, 0x930078 };
+static unsigned int s_motion[] = { 0x930006, 0x930019, 0x930078 };
 
 CEvCoinsGet::CEvCoinsGet() : m_proc(&CEvCoinsGet::procStart), m_frame(0), m_timer(0)
 {

@@ -43,11 +43,10 @@ bool CEvKoopaBomb::isEnd()
 
 void CEvKoopaBomb::playBombSe()
 {
-    if (m_seFrame.empty() || m_bomb->getMotTime() < *m_seFrame.begin()) {
-        return;
+    if (!m_seFrame.empty() && !(m_bomb->getMotTime() < *m_seFrame.begin())) {
+        PlaySe(0x8D1);
+        m_seFrame.erase(m_seFrame.begin());
     }
-    PlaySe(0x8D1);
-    m_seFrame.erase(m_seFrame.begin());
 }
 
 void CEvKoopaBomb::init()

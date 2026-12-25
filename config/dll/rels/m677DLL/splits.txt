@@ -91,14 +91,14 @@ REL/m677DLL/ev_koopa.cpp:
 	.text       start:0x000142D0 end:0x00014D5C
 	.ctors      start:0x00000048 end:0x0000004C
 	.rodata     start:0x00000B00 end:0x00000B58
-	.data       start:0x00000C4C end:0x00000CE4
+	.data       start:0x00000C4C end:0x00000CD8
 	.bss        start:0x00000130 end:0x00000138
 
 REL/m677DLL/ev_koopa_bomb.cpp:
 	.text       start:0x00014D5C end:0x00015FF4
 	.ctors      start:0x0000004C end:0x00000050
 	.rodata     start:0x00000B58 end:0x00000C18
-	.data       start:0x00000CE4 end:0x00000DE0
+	.data       start:0x00000CD8 end:0x00000DE0
 	.bss        start:0x00000138 end:0x00000148
 
 REL/m677DLL/event_table.cpp:

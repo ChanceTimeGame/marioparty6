@@ -25,6 +25,7 @@ public:
     void procWalk();
     void procCarry();
     void setProc(ProcFunc proc) { m_proc = proc; }
+    Vec getPos() const { return m_pos; }
     bool isArrived() const { return m_goal.empty(); }
 
     ProcFunc m_proc;                     /* 0x10 */
