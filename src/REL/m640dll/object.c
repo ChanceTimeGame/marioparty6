@@ -827,12 +827,8 @@ void fn_1_3C24(s16 teamNo, s16 side)
             break;
         case 3:
             if (fn_1_39F0(teamNo, player)) {
-                s16 playerNo;
                 player->unk1C = 0;
-                playerNo = player->playerNo;
-                CharMotionSpeedSet(lbl_1_bss_3F8[playerNo].charNo, 1.5f);
-                CharMotionSet(lbl_1_bss_3F8[playerNo].charNo, lbl_1_bss_3F8[playerNo].motId[4]);
-                Hu3DModelAttrReset(lbl_1_bss_3F8[playerNo].model, HU3D_MOTATTR_LOOP);
+                fn_1_26B8(player->playerNo, 4);
                 player->unk34 = 4;
             }
             break;
@@ -873,10 +869,7 @@ void fn_1_3C24(s16 teamNo, s16 side)
             break;
         case 5:
             if (CharMotionTimeGet(player->charNo) >= 62.0f) {
-                s16 playerNo;
-                playerNo = player->playerNo;
-                CharMotionSpeedSet(lbl_1_bss_3F8[playerNo].charNo, 1.0f);
-                CharMotionShiftSet(lbl_1_bss_3F8[playerNo].charNo, lbl_1_bss_3F8[playerNo].motId[0], 0.0f, 8.0f, lbl_1_data_44[0].attr);
+                fn_1_26B8(player->playerNo, 0);
             }
             if (Hu3DMotionTimeGet(player->model1E) >= 109.0f) {
                 s16 seNo[4] = { 0x78C, 0x78D, 0x78E, 0x78F };

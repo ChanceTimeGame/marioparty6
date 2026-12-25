@@ -739,8 +739,8 @@ void fn_1_4430(s16 player)
         work->unk18 = 0;
     } else {
         Hu3DModelPosGet(work->mdlId, &pos);
-        pos.x += work->unk38.x * work->unk48 * 0.5f;
-        pos.z += work->unk38.z * work->unk48 * 0.5f;
+        pos.x += work->unk38.x * work->unk48 / 2.0f;
+        pos.z += work->unk38.z * work->unk48 / 2.0f;
         if (pos.x < -1150.0f) {
             pos.x = -1150.0f;
         }
