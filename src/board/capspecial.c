@@ -2712,7 +2712,7 @@ selectPrize:
     if(prize == 0) {
         prevNum = coinNum = 1;
         sprintf(buf, "%d", coinNum);
-        prevDir = holdTime = dir = 0;
+        prevDir = dir = holdTime = 0;
         mbWinCreate(2, ev_CapKettouMesGet(0x3D0005), mbGuideSpeakerNoGet());
         mbWinTopWait();
         if(!helpF) {
@@ -2790,7 +2790,7 @@ selectPrize:
                 }
                 goto selectPrize;
             }
-            absStk = CapAbsF(stk);
+            absStk = __fabsf(stk);
             if(absStk >= 8.0) {
                 if(stk >= 10.0f) {
                     dir = 1;
@@ -2821,7 +2821,7 @@ selectPrize:
                     coinNum = mbPlayerCoinGet(otherNo);
                 }
             } else {
-                prevDir = holdTime = dir = 0;
+                prevDir = dir = holdTime = 0;
             }
             if(prevNum != coinNum) {
                 mbAudFXPlay(0);
