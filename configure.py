@@ -722,7 +722,7 @@ config.libs = [
         "objects": [
             Object(Matching, "REL/empty.c"),  # Must be marked as matching
             Object(
-                NonMatching,
+                Matching,
                 "REL/runtime.c",
                 source="Runtime.PPCEABI.H/runtime.c",
             ),
