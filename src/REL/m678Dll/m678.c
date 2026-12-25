@@ -32,7 +32,7 @@ s32 lbl_1_bss_2F80[2];
 M678_GROUP lbl_1_bss_2E0[2][2][102];
 s32 lbl_1_bss_2D0[2][2];
 MGSCORE *lbl_1_bss_2B4[7];
-s32 lbl_1_bss_2A4[4];
+s16 lbl_1_bss_2A4[8];
 M678_SE lbl_1_bss_174[38];
 OMOBJ *lbl_1_bss_170;
 OMOBJ *lbl_1_bss_16C;
@@ -208,6 +208,729 @@ void fn_1_70C(float *x, float *y, float *z)
     *x = dst.x;
     *y = dst.y;
     *z = dst.z;
+}
+
+/* Computer player: finds the groups of a field (mode 0), or tries the group groupNo in every
+   column and returns the points of the best one (mode 1) */
+s32 fn_1_78C(s32 no, M678_ITEM *(*outField)[30], s32 mode, s32 groupNo, s32 *outMove)
+{
+    M678_ITEM *field[6][30] = { NULL };
+    M678_ITEM *baseField[6][30] = { NULL };
+    M678_ITEM *top[6] = { NULL };
+    M678_ITEM *unk80C[6][30] = { NULL };
+    s32 unk104[6] = { 0 };
+    s32 unkEC[6] = { 0 };
+    s32 unk1AC[102][4] = { 0 };
+    M678_ITEM *moved[30];
+    s32 baseRow[6];
+    s32 row[6];
+    s32 move;
+    s32 minX;
+    s32 maxX;
+    s32 best;
+    s32 bestMove;
+    s32 score;
+    s32 single;
+    M678_WORK *work;
+    s32 i;
+    s32 x;
+    s32 y;
+    M678_ITEM *itemP;
+    M678_ITEM *searchP;
+    M678_ITEM *item1;
+    M678_ITEM *item2;
+    M678_GROUP *group1;
+    M678_GROUP *group2;
+    M678_GROUP *groupP;
+    M678_ITEM *columnP;
+
+    minX = 0;
+    maxX = 0;
+    best = -50000;
+    bestMove = -100;
+    single = 0;
+    work = lbl_1_bss_15C[no]->data;
+    lbl_1_bss_2D0[no][mode] = 0;
+    while (mode == 1 && lbl_1_bss_2E0[no][0][groupNo].parent) {
+        groupNo = lbl_1_bss_2E0[no][0][groupNo].parent->no;
+    }
+    if (mode == 1) {
+        itemP = lbl_1_bss_2E0[no][0][groupNo].first;
+        if (itemP->type == 2 || itemP->type == 6 || itemP->type == 7) {
+            return -200000;
+        }
+        minX = 6;
+        maxX = -1;
+        while (itemP) {
+            minX = (minX > itemP->x) ? itemP->x : minX;
+            maxX = (maxX < itemP->x) ? itemP->x : maxX;
+            itemP = itemP->comNext[0];
+        }
+    }
+    for (i = 0; i < 102; i++) {
+        M678_ITEM *blockP = &lbl_1_bss_70A8[no][i];
+        M678_ITEM *downP;
+
+        searchP = NULL;
+        downP = NULL;
+        blockP->comGroup[mode] = NULL;
+        blockP->comPrev[mode] = blockP->comNext[mode] = NULL;
+        if (mode == 1) {
+            if (blockP->type && !top[(s32)(0.5f + blockP->x)]) {
+                M678_ITEM *topP;
+
+                for (topP = &lbl_1_bss_70A8[no][i]; topP; topP = topP->down) {
+                    top[(s32)(0.5f + blockP->x)] = topP;
+                }
+            }
+        } else {
+            blockP->up = blockP->down = NULL;
+            if (blockP->type && blockP->state != 5 && blockP->unk34 <= 0) {
+                float blockY = (blockP->state == 6) ? blockP->velY - 1000.0f : blockP->y;
+
+                for (searchP = top[(s32)blockP->x]; searchP; searchP = searchP->up) {
+                    if (!(searchP->y > blockY)) {
+                        break;
+                    }
+                    downP = searchP;
+                }
+                blockP->up = searchP;
+                if (searchP) {
+                    searchP->down = blockP;
+                }
+                blockP->down = downP;
+                if (downP) {
+                    downP->up = blockP;
+                }
+                if (!downP) {
+                    top[(s32)blockP->x] = blockP;
+                }
+            }
+        }
+    }
+    single = 1;
+    for (i = 0; i < 6; i++) {
+        s32 num = 0;
+        s32 found = 0;
+
+        columnP = top[i];
+        baseRow[i] = 29;
+        while (baseRow[i] > 0 && columnP) {
+            if (mode == 1 && columnP->comGroup[0] && columnP->comGroup[0]->no == groupNo) {
+                moved[num] = columnP;
+                num += (num < 30);
+                columnP = columnP->up;
+                found = 1;
+            } else {
+                field[i][baseRow[i]] = columnP;
+                baseRow[i] -= (baseRow[i] > 0);
+                if (found) {
+                    single = 0;
+                }
+                columnP = columnP->up;
+            }
+        }
+    }
+    if (mode == 1) {
+        memcpy(baseField, field, sizeof(field));
+    }
+    {
+        s32 fixed = (mode == 0) ? 0 : (lbl_1_bss_2E0[no][0][groupNo].first->type == 4);
+
+        for (move = 0; move < ((mode == 0) ? 1 : (fixed ? 1 : 6 - (maxX - minX))); move++) {
+            if (mode == 1) {
+                for (i = 0; i < 102; i++) {
+                    M678_ITEM *clearP = &lbl_1_bss_70A8[no][i];
+
+                    lbl_1_bss_2D0[no][mode] = 0;
+                    clearP->comGroup[mode] = NULL;
+                    clearP->comPrev[mode] = clearP->comNext[mode] = NULL;
+                }
+            }
+            if (mode == 1) {
+                M678_ITEM *moveP = lbl_1_bss_2E0[no][0][groupNo].first;
+
+                memcpy(field, baseField, sizeof(field));
+                memcpy(row, baseRow, sizeof(row));
+                if (!fixed) {
+                    while (moveP) {
+                        s32 column = 0.5f + moveP->x;
+
+                        column = move + (column - minX);
+                        field[column][row[column]] = moveP;
+                        row[column] -= (row[column] > 0);
+                        moveP = moveP->comNext[0];
+                    }
+                    if (single && move == minX) {
+                        continue;
+                    }
+                }
+            }
+            for (x = 0; x < 6; x++) {
+                for (y = -15; y < 15; y++) {
+                    if (field[x][y + 15]) {
+                        if (!field[x][y + 15]->comGroup[mode] && (mode != 0 || y != 14)) {
+                            M678_GROUP *newP = &lbl_1_bss_2E0[no][mode][lbl_1_bss_2D0[no][mode]];
+                            M678_ITEM *firstP = field[x][y + 15];
+
+                            newP->parent = NULL;
+                            newP->num = 1;
+                            newP->first = firstP;
+                            newP->last = firstP;
+                            lbl_1_bss_2D0[no][mode] += (lbl_1_bss_2D0[no][mode] < 102);
+                            firstP->comPrev[mode] = firstP->comNext[mode] = NULL;
+                            firstP->comGroup[mode] = newP;
+                        }
+                        for (i = 0; i < 2; i++) {
+                            s32 ofsX[2] = { 1, 0 };
+                            s32 ofsY[2] = { 0, 1 };
+
+                            if (lbl_1_bss_2D0[no][mode] < 102 && x + ofsX[i] >= 0 && x + ofsX[i] < 6 && y + ofsY[i] >= -15 && y + ofsY[i] < 15
+                                && field[x + ofsX[i]][y + ofsY[i] + 15]) {
+                                item1 = field[x][y + 15];
+                                item2 = field[x + ofsX[i]][y + ofsY[i] + 15];
+                                if (item1->color && item2->color && item1->color == item2->color && (mode == 1 || (item1->type == 1 && item2->type == 1))
+                                    && (!item1->comGroup[mode] || !item2->comGroup[mode] || item1->comGroup[mode] != item2->comGroup[mode])) {
+                                    group1 = item1->comGroup[mode];
+                                    group2 = item2->comGroup[mode];
+                                    while (group1 && group1->parent) {
+                                        group1 = group1->parent;
+                                    }
+                                    while (group2 && group2->parent) {
+                                        group2 = group2->parent;
+                                    }
+                                    groupP = (!group1 && !group2) ? NULL : (!group1 ? group2 : group1);
+                                    if (group1 && group2 && group1 != group2) {
+                                        group2->parent = group1;
+                                        group1->last->comNext[mode] = group2->first;
+                                        group2->first->comPrev[mode] = group1->last;
+                                        group1->last = group2->last;
+                                        group1->num += group2->num;
+                                        group2->num = 0;
+                                    } else if (!groupP) {
+                                        if (mode == 1) {
+                                            groupP = &lbl_1_bss_2E0[no][mode][lbl_1_bss_2D0[no][mode]];
+                                            groupP->parent = NULL;
+                                            groupP->num = 2;
+                                            groupP->first = item1;
+                                            groupP->last = item2;
+                                            lbl_1_bss_2D0[no][mode] += (lbl_1_bss_2D0[no][mode] < 102);
+                                            item1->comNext[mode] = item2;
+                                            item2->comPrev[mode] = item1;
+                                            item2->comGroup[mode] = groupP;
+                                            item1->comGroup[mode] = groupP;
+                                        }
+                                    } else if (groupP == group1) {
+                                        group1->num++;
+                                        group1->last->comNext[mode] = item2;
+                                        item2->comPrev[mode] = group1->last;
+                                        item2->comGroup[mode] = group1;
+                                        group1->last = item2;
+                                    } else if (groupP == group2) {
+                                        group2->num++;
+                                        group2->last->comNext[mode] = item1;
+                                        item1->comPrev[mode] = group2->last;
+                                        item1->comGroup[mode] = group2;
+                                        group2->last = item1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if (mode == 1) {
+                score = 0;
+                for (i = 0; i < lbl_1_bss_2D0[no][1]; i++) {
+                    M678_GROUP *scoreP = &lbl_1_bss_2E0[no][1][i];
+                    M678_ITEM *firstP;
+                    s32 chain = 0;
+
+                    if (!scoreP->parent) {
+                        firstP = scoreP->first;
+                        score += (scoreP->num >= 5) ? scoreP->num * 20 + 150 + chain * 150 : ((scoreP->num <= 1) ? 0 : scoreP->num * 20 + chain * 5);
+                    }
+                }
+                {
+                    s32 groupScore = score;
+
+                    for (i = 0; i < 6; i++) {
+                        s32 height = 29 - row[i];
+
+                        score += (height >= -4 && height <= 6) ? 300
+                            : (height < 4)                     ? 300 - (4 - height) * 5
+                            : (height > 11)                    ? -1500 - (height - 11) * 500
+                            : (height > 10)                    ? -1000
+                            : (height > 9)                     ? -300
+                            : (height > 6)                     ? 300 - (height - 6) * 10
+                                                               : 0;
+                    }
+                }
+                if (lbl_1_bss_2E0[no][0][groupNo].first && lbl_1_bss_2E0[no][0][groupNo].first->type == 4) {
+                    M678_ITEM *starP = lbl_1_bss_2E0[no][0][groupNo].first;
+
+                    score += 10.0 - fabs(work->x - starP->x) - fabs(work->y - starP->y);
+                }
+                if (best < score) {
+                    bestMove = -minX + move;
+                    best = score;
+                }
+            }
+        }
+    }
+    if (outField) {
+        memcpy(outField, field, sizeof(field));
+    }
+    if (outMove) {
+        *outMove = bestMove;
+    }
+    return best;
+}
+
+/* Players: stick and buttons (or the computer), the cursor, and the blocks it holds */
+void fn_1_1BC8(OMOBJ *obj)
+{
+    M678_ITEM *joinItem[102];
+    s32 joinDir[102];
+    M678_WORK *works[4];
+    s32 l;
+    M678_WORK *work;
+    float stkX;
+    float stkY;
+    s32 hold;
+    s32 raise;
+    s32 holdDown;
+    s32 raiseDown;
+    s32 btnX;
+    s32 btnY;
+    s32 unk138;
+    s32 playerNo;
+    M678_WORK *workP;
+    s32 no;
+    s32 i;
+    s32 j;
+    s32 num;
+
+    work = obj->data;
+    stkX = 0.0f;
+    stkY = 0.0f;
+    hold = 0;
+    raise = 0;
+    holdDown = 0;
+    raiseDown = 0;
+    btnX = 0;
+    btnY = 0;
+    unk138 = 0;
+    playerNo = work->no;
+    if (work->no == 0) {
+        lbl_1_bss_154 = MgSeqModeGet();
+        lbl_1_bss_C[0] = MgSeqFrameNoGet();
+        for (i = 0; i < lbl_1_bss_8; i++) {
+            works[i] = lbl_1_bss_15C[i]->data;
+        }
+        for (no = 0; no < lbl_1_bss_8; no++) {
+            s32 columnNum;
+            s32 rowNum;
+            float moveX;
+            float moveY;
+
+            workP = works[no];
+            columnNum = 6;
+            rowNum = 15;
+            stkX = 0.0f;
+            stkY = 0.0f;
+            hold = 0;
+            raise = 0;
+            holdDown = 0;
+            raiseDown = 0;
+            btnX = 0;
+            btnY = 0;
+            unk138 = 0;
+            if ((lbl_1_bss_0 == 2 || lbl_1_bss_0 == 5) && lbl_1_data_F0[no] > 0) {
+                if (workP->padNo != -1) {
+                    float len;
+
+                    stkX = HuPadStkXf[workP->padNo];
+                    stkY = -HuPadStkYf[workP->padNo];
+                    len = sqrtf(stkX * stkX + stkY * stkY);
+                    if (len < 0.75f) {
+                        if (fabs(stkX) < fabs(stkY)) {
+                            stkX = 0.0f;
+                        } else {
+                            stkY = 0.0f;
+                        }
+                    }
+                    stkX = (stkX < -0.2f) ? -1 : ((stkX > 0.2f) ? 1 : 0);
+                    stkY = (stkY < -0.2f) ? -1 : ((stkY > 0.2f) ? 1 : 0);
+                    if (stkX == 0.0f && stkY == 0.0f) {
+                        stkX = ((HuPadBtn[workP->padNo] & PAD_BUTTON_RIGHT) ? 1 : 0) - ((HuPadBtn[workP->padNo] & PAD_BUTTON_LEFT) ? 1 : 0);
+                        stkY = ((HuPadBtn[workP->padNo] & PAD_BUTTON_DOWN) ? 1 : 0) - ((HuPadBtn[workP->padNo] & PAD_BUTTON_UP) ? 1 : 0);
+                    }
+                    hold = HuPadBtn[workP->padNo] & PAD_BUTTON_A;
+                    raise = HuPadBtn[workP->padNo] & PAD_BUTTON_B;
+                    holdDown = HuPadBtnDown[workP->padNo] & PAD_BUTTON_A;
+                    raiseDown = HuPadBtnDown[workP->padNo] & PAD_BUTTON_B;
+                    btnX = (HuPadBtnDown[workP->padNo] & (PAD_BUTTON_A | PAD_BUTTON_X)) | (HuPadSubStkXf[workP->padNo] < -0.5f || HuPadSubStkXf[workP->padNo] > 0.5f);
+                    btnY = (HuPadBtnDown[workP->padNo] & (PAD_BUTTON_B | PAD_BUTTON_Y)) | (HuPadSubStkYf[workP->padNo] < -0.5f || HuPadSubStkYf[workP->padNo] > 0.5f);
+                } else if (workP->padNo == -1) {
+                    s32 unkFF8[4] = { 20, 20, 10, 0 };
+                    s32 waitFew[4] = { 90, 60, 40, 10 };
+                    s32 wait[4] = { 90, 60, 50, 20 };
+                    s32 holdWait[4] = { 30, 20, 16, 13 };
+                    s32 dropWait[4] = { 30, 15, 10, 10 };
+                    s32 bestNo;
+                    s32 score;
+                    s32 bestScore;
+                    s32 bestMove;
+                    s32 comMove;
+
+                    switch (workP->comMode) {
+                        case 0:
+                            workP->comTime++;
+                            for (i = 0, j = 0; i < 102; i++) {
+                                j += (lbl_1_bss_70A8[no][i].type && lbl_1_bss_70A8[no][i].unk34 == 0);
+                            }
+                            if (j < 24) {
+                                raise = 1;
+                            } else if ((lbl_1_data_C0[no] == 0 && workP->comTime >= waitFew[workP->dif]) || workP->comTime >= wait[workP->dif]) {
+                                fn_1_78C(no, NULL, 0, -1, NULL);
+                                workP->comMode = 1;
+                                workP->comTime = 0;
+                            }
+                            break;
+                        case 1:
+                            bestNo = -1;
+                            bestScore = -100000;
+                            comMove = -1;
+                            for (i = 0; i < lbl_1_bss_2D0[no][0]; i++) {
+                                if (!lbl_1_bss_2E0[no][0][i].parent && lbl_1_bss_2E0[no][0][i].first->unk34 <= 0
+                                    && (lbl_1_bss_2E0[no][0][i].first->type == 1 || lbl_1_bss_2E0[no][0][i].first->type == 4)) {
+                                    score = fn_1_78C(no, NULL, 1, i, &comMove);
+                                    if (score + rand8() % 2 > bestScore) {
+                                        bestNo = i;
+                                        bestScore = score;
+                                        bestMove = comMove;
+                                    }
+                                }
+                            }
+                            if (bestNo != -1) {
+                                s32 minDist = 1000;
+                                M678_ITEM *comItem;
+
+                                workP->comMode = 2;
+                                workP->comTime = 0;
+                                workP->comMove = bestMove;
+                                for (comItem = lbl_1_bss_2E0[no][0][bestNo].first; comItem; comItem = comItem->comNext[0]) {
+                                    s32 distX = fabs(comItem->x - workP->x);
+                                    s32 distY = fabs(comItem->y - workP->y);
+                                    s32 dist = ((distX == 0) ? 0 : distX + 1) + ((distY == 0) ? 0 : distY + 1);
+
+                                    if (dist < minDist && comItem->y < 14.0f) {
+                                        workP->comItem = comItem;
+                                        minDist = dist;
+                                    }
+                                }
+                            } else {
+                                workP->comMode = 0;
+                                workP->comTime = 0;
+                            }
+                            break;
+                        case 2:
+                            if (workP->comItem->type == 0 || workP->comItem->unk34 > 0 || (workP->comItem->type != 1 && workP->comItem->type != 4)
+                                || workP->comItem->y >= 14.0f || workP->comItem->x < 0.0f || workP->comItem->x >= 6.0f) {
+                                workP->comMode = 0;
+                                workP->comTime = 0;
+                            } else if (workP->comItem->state == 0) {
+                                workP->comTime++;
+                                stkX = (s32)(workP->comItem->x - workP->x);
+                                stkY = (s32)(workP->comItem->y - workP->y);
+                                stkX = (stkX < 0.0f) ? -1.0f : ((stkX > 0.0f) ? 1.0f : stkX);
+                                stkY = (stkY < 0.0f) ? -1.0f : ((stkY > 0.0f) ? 1.0f : stkY);
+                                if (stkX == 0.0f && stkY == 0.0f && workP->comItem->state == 0) {
+                                    holdDown = hold = 1;
+                                    workP->comMode = 3;
+                                    workP->comTime = 0;
+                                    workP->comX = -1;
+                                }
+                            }
+                            break;
+                        case 3:
+                            workP->comTime++;
+                            if (lbl_1_data_A8[no] == 0) {
+                                workP->comMode = 2;
+                                workP->comTime = 100;
+                            } else {
+                                hold = 1;
+                                if (workP->comTime >= holdWait[workP->dif]) {
+                                    if (workP->comX == -1) {
+                                        workP->comX = workP->x + workP->comMove;
+                                    }
+                                    stkX = (s32)(workP->comX - workP->x);
+                                    stkX = (stkX < 0.0f) ? -1.0f : ((stkX > 0.0f) ? 1.0f : stkX);
+                                    if ((workP->x + lbl_1_bss_6D70[no] <= 0.0f && stkX < 0.0f) || (workP->x + lbl_1_bss_6D68[no] <= 6.0f && stkX > 0.0f) || stkX == 0.0f) {
+                                        workP->comMode = 4;
+                                        workP->comTime = 0;
+                                    }
+                                }
+                            }
+                            break;
+                        case 4:
+                            workP->comTime++;
+                            if (lbl_1_data_A8[no] == 0) {
+                                workP->comMode = 2;
+                                workP->comTime = 100;
+                            } else if (workP->comTime < dropWait[workP->dif]) {
+                                hold = 1;
+                            } else {
+                                workP->comMode = 0;
+                                workP->comTime = 0;
+                            }
+                            break;
+                    }
+                }
+            }
+            if (raise && lbl_1_data_80[no] == 0 && !lbl_1_bss_66F0[no]) {
+                lbl_1_data_80[no] = 2;
+                lbl_1_data_88[no] = 0;
+                if (lbl_1_data_88[no] == 0 && lbl_1_data_90[no] > 1 && lbl_1_bss_174[no + 30].num < 3) {
+                    lbl_1_bss_174[no + 30].num++;
+                }
+            }
+            if ((workP->state == 3 || workP->state == 4) && workP->time <= 15) {
+                stkX = stkY = hold = holdDown = 0;
+            }
+            moveX = (stkX <= -0.5f && workP->x > 0.0f) ? -1 : ((stkX >= 0.5f && workP->x < columnNum - 1) ? 1 : 0);
+            moveY = (stkY <= -0.5f && workP->y > 0.0f) ? -1 : ((stkY >= 0.5f && workP->y < rowNum - 1) ? 1 : 0);
+            workP->moveTime = (workP->moveX == moveX && workP->moveY == moveY) ? workP->moveTime + 1 : ((moveX != 0.0f || moveY != 0.0f) ? 1 : 0);
+            workP->moveX = moveX;
+            workP->moveY = moveY;
+            if (workP->moveTime == 1 || (workP->moveTime >= 10 && workP->moveTime % 3 == 0)) {
+                workP->x += moveX;
+                workP->y += moveY;
+            }
+            workP->x = (s32)(0.5f + workP->x);
+            workP->x = (workP->x < 0.0f) ? 0.0f : ((workP->x > 5.0f) ? 5.0f : workP->x);
+            workP->y = (s32)(0.5f + workP->y);
+            workP->y = (workP->y < 0.0f) ? 0.0f : ((workP->y > 13.0f) ? 13.0f : workP->y);
+            if ((workP->x != workP->oldX || workP->y != workP->oldY) && lbl_1_bss_154 > 2 && lbl_1_bss_174[no].num < 3) {
+                lbl_1_bss_174[no].num++;
+            }
+            {
+                s32 timeMax[5] = { 255, 30, 30, 15, 15 };
+
+                workP->time += (workP->time < timeMax[workP->state]);
+                if (workP->time >= timeMax[workP->state] && workP->state != 0 && workP->state != 1) {
+                    workP->state = 0;
+                    workP->time = 0;
+                }
+            }
+            if (lbl_1_data_A8[no] > 0) {
+                workP->x = (workP->x + lbl_1_bss_6D70[no] < 0.0f) ? -lbl_1_bss_6D70[no] : workP->x;
+                workP->y = (workP->y + lbl_1_bss_6D60[no] < 0.0f) ? -lbl_1_bss_6D60[no] : workP->y;
+                workP->x = (workP->x + lbl_1_bss_6D68[no] > 6.0f) ? 6.0f - lbl_1_bss_6D68[no] : workP->x;
+                workP->y = (workP->y + lbl_1_bss_6D58[no] > 15.0f) ? 15.0f - lbl_1_bss_6D58[no] : workP->y;
+                for (i = 0; i < lbl_1_data_A8[no]; i++) {
+                    M678_ITEM *heldP = lbl_1_bss_6D78[no][i];
+
+                    heldP->x += workP->x - workP->oldX;
+                    heldP->y += workP->y - workP->oldY;
+                }
+            }
+            if (hold && lbl_1_data_A8[no] == 0 && workP->state != 3 && workP->state != 4) {
+                M678_ITEM *holdP = NULL;
+
+                num = 0;
+                for (i = 0; i < 102; i++) {
+                    M678_ITEM *itemP = &lbl_1_bss_70A8[no][i];
+
+                    if (itemP->type && itemP->type == 1 && itemP->color && itemP->state == 0 && itemP->unk14 > 0 && itemP->unk34 == 0 && itemP->unk18 == 0
+                        && itemP->x == workP->x && itemP->y == workP->y && itemP->velY == 0.0f) {
+                        itemP->unk80 = 1;
+                        joinItem[0] = holdP = itemP;
+                        joinDir[0] = 0;
+                        num = 1;
+                        itemP->state = 5;
+                        itemP->unk18 = 0;
+                        lbl_1_bss_6D78[no][lbl_1_data_A8[no]] = itemP;
+                        lbl_1_data_A8[no]++;
+                        break;
+                    }
+                    if (holdDown && itemP->type && itemP->type == 4 && itemP->x == workP->x && itemP->y - 0.4f <= workP->y && workP->y <= 0.4f + itemP->y) {
+                        workP->state = 3;
+                        workP->time = 0;
+                        workP->power = 1.0f;
+                        holdP = NULL;
+                        if (lbl_1_bss_174[no + 2].num < 3) {
+                            lbl_1_bss_174[no + 2].num++;
+                        }
+                        break;
+                    }
+                }
+                if (holdP) {
+                    M678_GROUP *groupP;
+                    M678_ITEM *nextP;
+                    M678_ITEM *joinP;
+                    s32 found;
+                    s32 k;
+                    s32 dir;
+
+                    for (groupP = holdP->group; groupP && groupP->parent; groupP = groupP->parent) {
+                    }
+                    if (groupP) {
+                        for (nextP = groupP->first; nextP; nextP = nextP->next) {
+                            if (nextP != holdP && nextP->type && nextP->type == 1 && nextP->color == holdP->color && nextP->state == 0 && nextP->unk14 > 0
+                                && nextP->unk34 == 0 && nextP->unk18 == 0 && nextP->y - (s32)(1000.0f + nextP->y) == holdP->y - (s32)(1000.0f + holdP->y)
+                                && nextP->velY == holdP->velY) {
+                                joinItem[num] = nextP;
+                                joinDir[num] = 0;
+                                nextP->unk80 = 0;
+                                num++;
+                            }
+                        }
+                        do {
+                            found = 0;
+                            for (k = 0; k < num; k++) {
+                                nextP = joinItem[k];
+                                if (nextP->unk80 && (joinDir[k] & 15) == 0) {
+                                    for (dir = 0; dir < 4; dir++) {
+                                        s32 ofsX[4] = { -1, 0, 1, 0 };
+                                        s32 ofsY[4] = { 0, -1, 0, 1 };
+
+                                        if (((1 << dir) & joinDir[k]) == 0) {
+                                            joinDir[k] |= 1 << dir;
+                                            for (l = 0; l < num; l++) {
+                                                joinP = joinItem[l];
+                                                if (joinP->unk80 == 0 && joinP->x == nextP->x + ofsX[dir] && joinP->y == nextP->y + ofsY[dir]) {
+                                                    joinP->unk80 = 1;
+                                                    joinP->state = 5;
+                                                    joinP->unk18 = 0;
+                                                    lbl_1_bss_6D78[no][lbl_1_data_A8[no]] = joinP;
+                                                    lbl_1_data_A8[no]++;
+                                                    found = 1;
+                                                    break;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        } while (found);
+                    }
+                    lbl_1_bss_6D70[no] = lbl_1_bss_6D60[no] = 65536.0f;
+                    lbl_1_bss_6D68[no] = lbl_1_bss_6D58[no] = -65536.0f;
+                    for (j = 0; j < lbl_1_data_A8[no]; j++) {
+                        M678_ITEM *heldP = lbl_1_bss_6D78[no][j];
+
+                        lbl_1_bss_6D70[no] = (heldP->x - workP->x < lbl_1_bss_6D70[no]) ? heldP->x - workP->x : lbl_1_bss_6D70[no];
+                        lbl_1_bss_6D60[no] = (heldP->y - workP->y < lbl_1_bss_6D60[no]) ? heldP->y - workP->y : lbl_1_bss_6D60[no];
+                        lbl_1_bss_6D68[no] = (1.0f + heldP->x - workP->x > lbl_1_bss_6D68[no]) ? 1.0f + heldP->x - workP->x : lbl_1_bss_6D68[no];
+                        lbl_1_bss_6D58[no] = (1.0f + heldP->y - workP->y > lbl_1_bss_6D58[no]) ? 1.0f + heldP->y - workP->y : lbl_1_bss_6D58[no];
+                        lbl_1_bss_6A28[no][j] = heldP->x - workP->x;
+                        lbl_1_bss_66F8[no][j] = heldP->y - workP->y;
+                    }
+                    workP->state = 1;
+                    workP->time = 0;
+                    if (lbl_1_bss_174[no + 2].num < 3) {
+                        lbl_1_bss_174[no + 2].num++;
+                    }
+                }
+            } else if (workP->state == 3 || workP->state == 4) {
+                if (workP->time == 7) {
+                    M678_ITEM *starP = NULL;
+
+                    for (i = 0; i < 102; i++) {
+                        M678_ITEM *itemP = &lbl_1_bss_70A8[no][i];
+
+                        if (itemP->type && itemP->type == 4 && itemP->x == workP->x && 0.4f + itemP->y >= workP->y && workP->y >= itemP->y - 0.4f) {
+                            if (!starP || fabs(itemP->y - workP->y) < fabs(starP->y - workP->y)) {
+                                starP = itemP;
+                            }
+                        }
+                    }
+                    if (starP) {
+                        starP->unk34 = lbl_1_data_130[no];
+                        if (lbl_1_bss_174[no + 28].num < 3) {
+                            lbl_1_bss_174[no + 28].num++;
+                        }
+                    }
+                }
+            } else if (lbl_1_data_A8[no] > 0 && hold == 0) {
+                float speed[6];
+                float floorY[6] = { 0.0f };
+                s32 fallNum[6] = { 0 };
+
+                for (i = 0; i < 6; i++) {
+                    speed[i] = -65536.0f;
+                    floorY[i] = 15.0f;
+                }
+                for (j = 0; j < 3; j++) {
+                    for (i = 0; i < 102; i++) {
+                        if (lbl_1_bss_70A8[no][i].type) {
+                            if (j == 0 && lbl_1_bss_70A8[no][i].state == 6) {
+                                fallNum[(s32)lbl_1_bss_70A8[no][i].x]++;
+                            }
+                            if ((s32)lbl_1_bss_70A8[no][i].x >= 0 && (s32)lbl_1_bss_70A8[no][i].x < 6) {
+                                if (j == 0 && (lbl_1_bss_70A8[no][i].state == 0 || lbl_1_bss_70A8[no][i].state == 4)) {
+                                    floorY[(s32)lbl_1_bss_70A8[no][i].x] = (floorY[(s32)lbl_1_bss_70A8[no][i].x] < lbl_1_bss_70A8[no][i].y) ? floorY[(s32)lbl_1_bss_70A8[no][i].x] : lbl_1_bss_70A8[no][i].y;
+                                } else if (j == 1 && lbl_1_bss_70A8[no][i].state == 3) {
+                                    s32 column = lbl_1_bss_70A8[no][i].x;
+                                    float t = -speed[column] / ((lbl_1_bss_70A8[no][i].state == 6) ? 0.03125f : 0.015625f);
+                                    float y = lbl_1_bss_70A8[no][i].y + t * ((lbl_1_bss_70A8[no][i].velY + lbl_1_bss_70A8[no][i].velY + (t - 1.0f) * ((lbl_1_bss_70A8[no][i].state == 6) ? 0.03125f : 0.015625f)) / 2.0f);
+
+                                    if (j == 1) {
+                                        floorY[column] = (y < floorY[column] - 1.0f) ? y : floorY[column] - 1.0f;
+                                    } else {
+                                        floorY[column] -= 1.0f;
+                                    }
+                                } else if (j == 2 && (lbl_1_bss_70A8[no][i].state == 6 || (fallNum[(s32)lbl_1_bss_70A8[no][i].x] > 0 && lbl_1_bss_70A8[no][i].state == 5))) {
+                                    floorY[(s32)lbl_1_bss_70A8[no][i].x] -= 1.0f;
+                                }
+                            }
+                        }
+                    }
+                    if (j != 1) {
+                        for (i = 0; i < lbl_1_data_A8[no]; i++) {
+                            s32 unkE8 = 0;
+                            s32 column = lbl_1_bss_6D78[no][i]->x;
+                            float dist = lbl_1_bss_6D78[no][i]->y - (floorY[column] - 1.0f - ((j == 0) ? 0.125f : 0.125f));
+
+                            dist = (dist < 0.0f) ? 0.0f : dist;
+                            speed[column] = (dist > speed[column]) ? dist : speed[column];
+                        }
+                    }
+                    if (j != 1) {
+                        for (i = 0; i < 6; i++) {
+                            speed[i] = -1.0f * ((sqrtf(0.0009765625f + 4.0f * (2.0f * (0.03125f * speed[i]))) - 0.03125f) / 2.0f) - 0.03125f;
+                        }
+                    }
+                }
+                workP->power = 0.0f;
+                if (lbl_1_bss_174[no + 4].num < 3) {
+                    lbl_1_bss_174[no + 4].num++;
+                }
+                for (i = 0; i < lbl_1_data_A8[no]; i++) {
+                    float power = 0.0f;
+                    M678_ITEM *heldP = lbl_1_bss_6D78[no][i];
+
+                    heldP->state = 6;
+                    heldP->x = (s32)(0.5f + heldP->x);
+                    heldP->y = heldP->y;
+                    heldP->velY = speed[(s32)heldP->x];
+                    heldP->unk2C = floorY[(s32)heldP->x];
+                    heldP->unk40 = lbl_1_data_B0[no];
+                    power = (speed[(s32)heldP->x] > -0.075f) ? 0.0f : speed[(s32)heldP->x] / -1.0f;
+                    workP->power = (workP->power < power) ? power : workP->power;
+                }
+                workP->state = (workP->power == 0.0f) ? 0 : 2;
+                workP->time = 0;
+                lbl_1_data_B0[no]++;
+                lbl_1_data_B0[no] %= 0x10000;
+                lbl_1_data_A8[no] = 0;
+            }
+            workP->oldX = workP->x;
+            workP->oldY = workP->y;
+        }
+    }
 }
 
 float fn_1_4DEC(float t, float accel, float flat, float decel)
@@ -580,7 +1303,7 @@ void fn_1_11148(OMOBJ *obj)
         sprId = HuSprCreate(anim, i + 52, 0);
         HuSprGrpMemberSet(lbl_1_bss_11C, i, sprId);
         HuSprAttrSet(lbl_1_bss_11C, i, 4);
-        HuSprTPLvlSet(lbl_1_bss_11C, i, 1.0f - i * 0.25f);
+        HuSprTPLvlSet(lbl_1_bss_11C, i, 1.0f - i / 4.0f);
     }
     for (i = (lbl_1_bss_8 == 1) ? 0 : 5; i <= ((lbl_1_bss_8 == 1) ? 5 : 6); i++) {
         float posX[2][7] = {
@@ -607,11 +1330,11 @@ void fn_1_11148(OMOBJ *obj)
         if (i < 5 && i != 4 && i != 1) {
             lbl_1_bss_2A4[i - (i > 4)] = MgScoreBoxCreate(boxW[i], (i != 0) ? 48 : 72);
             if (i == 0) {
-                MgScoreBoxPosSet(lbl_1_bss_2A4[i - (i > 4)], posX[(lbl_1_bss_8 == 1) ? 0 : 1][i], (posY[i] + posY[i + 1]) * 0.5f);
+                MgScoreBoxPosSet(lbl_1_bss_2A4[i - (i > 4)], posX[(lbl_1_bss_8 == 1) ? 0 : 1][i], (posY[i] + posY[i + 1]) / 2.0f);
             } else if (i != 3) {
                 MgScoreBoxPosSet(lbl_1_bss_2A4[i - (i > 4)], posX[(lbl_1_bss_8 == 1) ? 0 : 1][i], posY[i]);
             } else {
-                MgScoreBoxPosSet(lbl_1_bss_2A4[i - (i > 4)], (posX[(lbl_1_bss_8 == 1) ? 0 : 1][i] + posX[(lbl_1_bss_8 == 1) ? 0 : 1][i + 1]) * 0.5f, posY[i]);
+                MgScoreBoxPosSet(lbl_1_bss_2A4[i - (i > 4)], (posX[(lbl_1_bss_8 == 1) ? 0 : 1][i] + posX[(lbl_1_bss_8 == 1) ? 0 : 1][i + 1]) / 2.0f, posY[i]);
             }
         }
     }
@@ -805,6 +1528,359 @@ void fn_1_1332C(HU3D_MODEL *modelP, Mtx *mtx)
             fn_1_70C(&pos.x, &pos.y, &pos.z);
             espPosSet(esp[i], pos.x, pos.y);
             espScaleSet(esp[i], objMtx[0][0], objMtx[1][1]);
+        }
+    }
+}
+
+/* The blocks of both fields, the flashes and the countdown digits (Hu3DHookFuncCreate) */
+void fn_1_1350C(HU3D_MODEL *modelP, Mtx *mtx)
+{
+    M678_WORK *works[4];
+    s32 texU[4] = { 0, 1, 1, 0 };
+    s32 texV[4] = { 0, 0, 1, 1 };
+    float drawX[2][102];
+    float drawY[2][102];
+    float drawZ[2][102];
+    s32 drawAlpha[2][102] = { 0 };
+    Mtx drawMtx[2][102];
+    M678_ITEM *drawItem[2][102] = { NULL };
+    float x;
+    float y;
+    float z;
+    float tpLvl;
+    float digitW;
+    s32 no;
+    s32 i;
+    s32 j;
+    s32 k;
+    u8 alpha;
+    s32 pauseF;
+    s32 time;
+    M678_ITEM *blockP;
+    M678_ITEM *effP;
+    M678_FLASH *flashP;
+    HSF_DATA *hsf;
+    HSF_MATERIAL *matP;
+    HSF_MATERIAL *effMatP;
+
+    pauseF = (omPauseChk() && lbl_1_bss_8 == 1);
+    for (i = 0; i < lbl_1_bss_8; i++) {
+        works[i] = lbl_1_bss_15C[i]->data;
+    }
+    GXLoadPosMtxImm(*mtx, GX_PNMTX0);
+    GXSetNumTevStages(1);
+    GXSetNumTexGens(1);
+    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+    GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
+    GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_RASC);
+    GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_RASA);
+    GXSetNumChans(1);
+    GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_VTX, 0, GX_DF_CLAMP, GX_AF_NONE);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_NOOP);
+    GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
+    GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
+    GXClearVtxDesc();
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+    GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
+    GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
+    GXClearVtxDesc();
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+    GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_ONE, GX_BL_SRCALPHA, GX_LO_NOOP);
+    GXClearVtxDesc();
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+    GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
+    GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_RASC);
+    GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_RASA);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_NOOP);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_NOOP);
+    for (no = 0; no < lbl_1_bss_8; no++) {
+        for (j = 0; j < 2; j++) {
+            for (i = 0; i < 102; i++) {
+                if (lbl_1_bss_70A8[no][i].type
+                    && ((j == 0 && lbl_1_bss_70A8[no][i].state != 5 && lbl_1_bss_70A8[no][i].state != 6)
+                        || (j == 1 && (lbl_1_bss_70A8[no][i].state == 5 || lbl_1_bss_70A8[no][i].state == 6)))) {
+                    s32 colorTbl[8][3] = {
+                        { 128, 128, 128 }, { 128, 16, 16 }, { 124, 124, 8 }, { 16, 96, 16 },
+                        { 16, 96, 128 }, { 32, 8, 120 }, { 104, 32, 104 }, { 96, 96, 96 },
+                    };
+                    s32 flashNo;
+
+                    blockP = &lbl_1_bss_70A8[no][i];
+                    x = 60.0f * blockP->x + ((lbl_1_bss_8 <= 1) ? 0 : ((no == 0) ? -350 : 350)) - 150.0f;
+                    y = -54.0f * (1.5f + (blockP->y - 15.0f));
+                    z = 0.0f;
+                    alpha = (blockP->unk34 > 0) ? ((blockP->unk34 % 2) ? 0.0f : 255.0f * (1.0f - (float)blockP->unk34 / lbl_1_data_130[no])) : 255.0f;
+                    alpha = alpha * blockP->unk8C;
+                    x += 60.0f * lbl_1_data_60[no];
+                    y += -54.0f * lbl_1_data_68[no];
+                    if (blockP->state == 5 && works[no]->state == 1) {
+                        float raise = 0.0f;
+
+                        raise = 0.125f * ((works[no]->time > 3) ? 1.0f : works[no]->time / 3.0f);
+                        x -= 60.0f * raise;
+                        y += -54.0f * raise;
+                        z = 8.0f;
+                    } else if (blockP->state == 6) {
+                        z = 4.0f;
+                    }
+                    if (lbl_1_bss_0 == 2 && lbl_1_data_1EC == -1 && lbl_1_data_168[no][(s32)(0.5f + blockP->x)] >= 8 && (blockP->state == 0 || blockP->state == 3)) {
+                        float ofsX = 0.0f;
+                        float ofsY = 0.0f;
+                        s32 column = 0.5f + blockP->x;
+                        s32 shake[4] = { -1, 0, 1, 0 };
+                        s32 interval[5] = { 40, 20, 12, 4, 4 };
+                        float power[5] = { 0.0f, 0.0f, 1.5f, 1.5f, 1.5f };
+                        s32 shakeTime = lbl_1_bss_14;
+                        s32 level = lbl_1_data_168[no][column] - 8;
+
+                        level = (level > 4) ? 4 : level;
+                        ofsY = power[level] * (shake[shakeTime % 4] * ((shakeTime % interval[level] < 4) ? 1 : 0) * -54 / 32.0f);
+                        x += ofsX;
+                        y += ofsY;
+                    }
+                    flashNo = (blockP->type == 2 && lbl_1_data_E8[no] <= 0) ? 96.0f * ((60 - lbl_1_bss_14 % 60) / 60.0f) : 0.0f;
+                    flashNo = 0;
+                    drawX[no][i] = x;
+                    drawY[no][i] = y;
+                    drawZ[no][i] = z;
+                    drawAlpha[no][i] = alpha;
+                    drawItem[no][i] = blockP;
+                    {
+                        s32 mdlNo[8] = { -1, 20, 25, 30, 35, -1, 25, 30 };
+                        s32 objNo[8] = { -1, 0, 1, 2, 3, -1, 1, 2 };
+                        HU3D_MODEL *blockMdlP;
+                        s32 mdlOfs;
+
+                        mdlOfs = (blockP->color == 0) ? 0 : blockP->color - 1 + (((blockP->color >= 3 && blockP->color < 5) && lbl_1_bss_8 == 1) && (lbl_1_data_C8[0] >= 60 && lbl_1_data_C8[0] < 80));
+                        blockMdlP = &Hu3DData[lbl_1_bss_158->mdlId[mdlOfs + mdlNo[blockP->type]]];
+                        hsf = blockMdlP->hsf;
+                        matP = hsf->material;
+                        for (k = 0; k < hsf->materialNum; k++, matP++) {
+                            matP->invAlpha = 1.0f - alpha / 255.0f;
+                            if (alpha != 255) {
+                                matP->pass = (matP->pass & 0xF0) | 1;
+                            } else {
+                                matP->pass = matP->pass & 0xF0;
+                            }
+                        }
+                        PSMTXTrans(drawMtx[no][i], x, -27.0f + y, z);
+                        PSMTXConcat(*mtx, drawMtx[no][i], drawMtx[no][i]);
+                        Hu3DModelObjDrawInit();
+                        if (!pauseF && (blockP->color || lbl_1_bss_14 % 2 || (mdlNo[blockP->type] != 20 && mdlNo[blockP->type] != 25 && mdlNo[blockP->type] != 30))) {
+                            Hu3DModelObjPtrDraw(lbl_1_bss_158->mdlId[mdlOfs + mdlNo[blockP->type]], lbl_1_bss_E368[objNo[blockP->type]][mdlOfs], drawMtx[no][i]);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    GXSetZMode(GX_TRUE, GX_LEQUAL, GX_FALSE);
+    for (no = 0; no < lbl_1_bss_8; no++) {
+        s32 glow = 192.0f + 63.0f * ((lbl_1_bss_14 % 30) / 30.0f);
+
+        for (i = 0; i < 102; i++) {
+            effP = &lbl_1_bss_70A8[no][i];
+            if (effP->type && drawAlpha[no][i] > 0 && (effP->type == 2 || effP->type == 3 || effP->type == 6 || effP->type == 7)) {
+                for (j = !(effP->unk84 && (effP->type == 2 || effP->type == 3)); j < 2; j++) {
+                    s32 mdlNo = (j == 0) ? ((effP->type == 2) ? 39 : 40) : 37;
+                    s32 objNo = (j == 0) ? ((effP->type == 2) ? 6 : 7) : 4;
+                    HU3D_MODEL *effMdlP = &Hu3DData[lbl_1_bss_158->mdlId[mdlNo]];
+                    HSF_DATA *effHsf = effMdlP->hsf;
+                    s32 effAlpha;
+
+                    effMatP = effHsf->material;
+                    effAlpha = drawAlpha[no][i];
+                    for (k = 0; k < effHsf->materialNum; k++, effMatP++) {
+                        effMatP->invAlpha = 1.0f - effAlpha / 255.0f;
+                        if (effAlpha != 255) {
+                            effMatP->pass = (effMatP->pass & 0xF0) | 1;
+                        } else {
+                            effMatP->pass = effMatP->pass & 0xF0;
+                        }
+                    }
+                    Hu3DModelObjDrawInit();
+                    if (!pauseF) {
+                        if (j == 0) {
+                            Mtx effMtx;
+
+                            PSMTXCopy(drawMtx[no][i], effMtx);
+                            PSMTXScaleApply(effMtx, effMtx, 0.925f, 0.925f, 1.0f);
+                            effMtx[0][3] = drawMtx[no][i][0][3];
+                            effMtx[1][3] = drawMtx[no][i][1][3];
+                            effMtx[2][3] = 1.0f + drawMtx[no][i][2][3];
+                            Hu3DModelObjPtrDraw(lbl_1_bss_158->mdlId[mdlNo], lbl_1_bss_E368[objNo][0], effMtx);
+                        } else {
+                            Hu3DModelObjPtrDraw(lbl_1_bss_158->mdlId[mdlNo], lbl_1_bss_E368[objNo][0], drawMtx[no][i]);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (lbl_1_bss_0 == 2 && lbl_1_data_1EC == -1) {
+        for (no = 0; no < lbl_1_bss_8; no++) {
+            s32 glow = 192.0f + 63.0f * ((lbl_1_bss_14 % 30) / 30.0f);
+
+            for (i = 0; i < 102; i++) {
+                if (drawAlpha[no][i] && (!drawItem[no][i] || drawItem[no][i]->state != 5) && lbl_1_data_168[no][(s32)(0.5f + lbl_1_bss_70A8[no][i].x)] > 11) {
+                    Mtx warnMtx;
+
+                    PSMTXTrans(warnMtx, drawX[no][i], -27.0f + drawY[no][i], 2.0f + drawZ[no][i]);
+                    PSMTXConcat(*mtx, warnMtx, warnMtx);
+                    Hu3DModelObjDrawInit();
+                    if (!pauseF) {
+                        Hu3DModelObjPtrDraw(lbl_1_bss_158->mdlId[38], lbl_1_bss_E368[5][0], warnMtx);
+                    }
+                }
+            }
+        }
+    }
+    GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
+    GXLoadPosMtxImm(*mtx, GX_PNMTX0);
+    GXSetNumTevStages(1);
+    GXSetNumTexGens(1);
+    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+    GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
+    GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_RASC);
+    GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_RASA);
+    GXSetNumChans(1);
+    GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_VTX, 0, GX_DF_CLAMP, GX_AF_NONE);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_NOOP);
+    GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
+    GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_NOOP);
+    GXSetNumTevStages(1);
+    GXSetNumTexGens(1);
+    GXClearVtxDesc();
+    GXClearVtxDesc();
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+    GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
+    GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
+    GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_TEXC, GX_CC_RASC, GX_CC_ZERO);
+    GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_TEXA, GX_CA_RASA, GX_CA_ZERO);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_NOOP);
+    for (no = 0; no < lbl_1_bss_8; no++) {
+        for (i = 0; i < 204; i++) {
+            flashP = &lbl_1_bss_48CC[no][i];
+            if (flashP->time && flashP->time <= 40) {
+                float flashX = 60.0f * flashP->x + ((lbl_1_bss_8 <= 1) ? 0 : ((no == 0) ? -350 : 350)) - 150.0f;
+                float flashY = -54.0f * (1.5f + (0.5f + flashP->y - 15.0f));
+                GXTexObj texObj;
+
+                GXInitTexObj(&texObj, lbl_1_bss_7C[flashP->time - 1], lbl_1_bss_60, lbl_1_bss_5C, GX_TF_RGBA8, GX_CLAMP, GX_CLAMP, GX_FALSE);
+                GXLoadTexObj(&texObj, GX_TEXMAP0);
+                if (!pauseF) {
+                    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
+                    for (k = 0; k < 4; k++) {
+                        GXPosition3f32(flashX + lbl_1_bss_74[texU[k]], flashY + lbl_1_bss_6C[texV[k]], 0.0f);
+                        GXColor4u8(255, 255, 255, 255.0f * lbl_1_data_198);
+                        GXTexCoord2f32(texU[k], texV[k]);
+                    }
+                }
+            }
+        }
+    }
+    GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_TEXC, GX_CC_RASC, GX_CC_ZERO);
+    GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_TEXA, GX_CA_RASA, GX_CA_ZERO);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_NOOP);
+    GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_TEXC, GX_CC_RASC, GX_CC_ZERO);
+    GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_TEXA, GX_CA_RASA, GX_CA_ZERO);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_NOOP);
+    GXClearVtxDesc();
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+    GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
+    GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_RASC);
+    GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_RASA);
+    GXClearVtxDesc();
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+    GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
+    GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
+    GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_TEXC, GX_CC_RASC, GX_CC_ZERO);
+    GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_TEXA, GX_CA_RASA, GX_CA_ZERO);
+    GXSetZMode(GX_TRUE, GX_ALWAYS, GX_TRUE);
+    GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
+    GXClearVtxDesc();
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+    GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
+    GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
+    GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_TEXC);
+    GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_TEXA);
+    GXClearVtxDesc();
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+    GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
+    GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
+    GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_TEXC, GX_CC_RASC, GX_CC_ZERO);
+    GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_TEXA, GX_CA_RASA, GX_CA_ZERO);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_ONE, GX_BL_INVSRCALPHA, GX_LO_NOOP);
+    HuSprTexLoad(espanim[esprite[lbl_1_bss_144].animNo].anim, 0, 0, GX_CLAMP, GX_CLAMP, GX_LINEAR);
+    for (no = 0; no < lbl_1_bss_8; no++) {
+        if (lbl_1_data_1D8[no] > 0) {
+            float minX;
+            float maxX;
+            float minY;
+            float maxY;
+
+            time = lbl_1_data_1E0[no] + 1;
+            tpLvl = 236.0f * (lbl_1_data_1D8[no] / 120.0f) / 255.0f;
+            minX = ((lbl_1_bss_8 <= 1) ? 0 : ((no == 0) ? -350 : 350)) - 150.0f;
+            maxX = ((lbl_1_bss_8 <= 1) ? 0 : ((no == 0) ? -350 : 350)) + 360 - 150.0f;
+            minY = 513.0f;
+            maxY = -81.0f;
+            digitW = (time >= 10) ? 0.5f : 1.0f;
+            for (k = 0; k < (time >= 10) + 1; k++) {
+                s32 digit = (digitW == 1.0f) ? time : ((k == 0) ? time / 10 % 10 : time % 10);
+
+                GXBegin(GX_QUADS, GX_VTXFMT0, 4);
+                for (i = 0; i < 4; i++) {
+                    GXPosition3f32(((lbl_1_bss_8 <= 1) ? 0 : ((no == 0) ? -350 : 350)) + 60.0f * (6.0f * ((digitW == 1.0f) ? texU[i] : 0.5f * k + 0.7f * texU[i] - 0.1f) - 0.5f) - 150.0f, (texV[i] == 0) ? minY : maxY, 5.0f);
+                    GXColor4u8(255.0f * tpLvl, 232.0f * tpLvl, 232.0f * tpLvl, 232.0f * tpLvl);
+                    GXTexCoord2f32((digit % 5 + texU[i]) * 80 / 400.0f, 128.0f * (0.5f + (digit / 5 + 0.5f * ((texV[i] != 0) ? 1 : -1))) / 256.0f);
+                }
+            }
         }
     }
 }
