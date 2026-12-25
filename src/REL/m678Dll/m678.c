@@ -492,7 +492,8 @@ void fn_1_1BC8(OMOBJ *obj)
 {
     M678_ITEM *joinItem[102];
     s32 joinDir[102];
-    M678_WORK *works[2];
+    M678_WORK *works[4];
+    s32 l;
     M678_WORK *work;
     float stkX;
     float stkY;
@@ -666,7 +667,7 @@ void fn_1_1BC8(OMOBJ *obj)
                                     }
                                     stkX = (s32)(workP->comX - workP->x);
                                     stkX = (stkX < 0.0f) ? -1.0f : ((stkX > 0.0f) ? 1.0f : stkX);
-                                    if ((workP->x + lbl_1_bss_6D70[no] <= 0.0f && stkX < 0.0f) || (workP->x + lbl_1_bss_6D68[no] >= 6.0f && stkX > 0.0f) || stkX == 0.0f) {
+                                    if ((workP->x + lbl_1_bss_6D70[no] <= 0.0f && stkX < 0.0f) || (workP->x + lbl_1_bss_6D68[no] <= 6.0f && stkX > 0.0f) || stkX == 0.0f) {
                                         workP->comMode = 4;
                                         workP->comTime = 0;
                                     }
@@ -772,7 +773,6 @@ void fn_1_1BC8(OMOBJ *obj)
                     s32 found;
                     s32 k;
                     s32 dir;
-                    s32 l;
 
                     for (groupP = holdP->group; groupP && groupP->parent; groupP = groupP->parent) {
                     }
@@ -842,10 +842,9 @@ void fn_1_1BC8(OMOBJ *obj)
                         M678_ITEM *itemP = &lbl_1_bss_70A8[no][i];
 
                         if (itemP->type && itemP->type == 4 && itemP->x == workP->x && 0.4f + itemP->y >= workP->y && workP->y >= itemP->y - 0.4f) {
-                            if (starP && fabs(itemP->y - workP->y) >= fabs(starP->y - workP->y)) {
-                                continue;
+                            if (!starP || fabs(itemP->y - workP->y) < fabs(starP->y - workP->y)) {
+                                starP = itemP;
                             }
-                            starP = itemP;
                         }
                     }
                     if (starP) {
