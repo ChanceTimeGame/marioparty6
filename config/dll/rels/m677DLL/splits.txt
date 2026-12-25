@@ -86,48 +86,101 @@ REL/m677DLL/tu_14D5C.cpp:
 	.text       start:0x00014D5C end:0x00015FF4
 	.ctors      start:0x0000004C end:0x00000050
 
-REL/m677DLL/tu_15FF4.cpp:
-	.text       start:0x00015FF4 end:0x00017FF4
+REL/m677DLL/event_table.cpp:
+	.text       start:0x00015FF4 end:0x000160B0
+	.rodata     start:0x00000C18 end:0x00000F08
+	.data       start:0x00000DE0 end:0x00000F68
+
+REL/m677DLL/world.cpp:
+	.text       start:0x000160B0 end:0x00016DA8
+	.rodata     start:0x00000F08 end:0x00000F40
+	.data       start:0x00000F68 end:0x000010A8
+	.bss        start:0x00000148 end:0x00000150
+
+REL/m677DLL/game_event.cpp:
+	.text       start:0x00016DA8 end:0x00017190
+	.rodata     start:0x00000F40 end:0x00000F48
+	.data       start:0x000010A8 end:0x000010E8
+
+REL/m677DLL/gamemaster.cpp:
+	.text       start:0x00017190 end:0x00018014
 	.ctors      start:0x00000050 end:0x00000054
+	.rodata     start:0x00000F48 end:0x00000F70
+	.data       start:0x000010E8 end:0x000011A0
+	.bss        start:0x00000150 end:0x00000168
 
-REL/m677DLL/tu_17FF4.cpp:
-	.text       start:0x00017FF4 end:0x00018630
+REL/m677DLL/icon.cpp:
+	.text       start:0x00018014 end:0x00018630
 	.ctors      start:0x00000054 end:0x00000058
+	.rodata     start:0x00000F70 end:0x00000FE0
+	.data       start:0x000011A0 end:0x00001218
+	.bss        start:0x00000168 end:0x00000170
 
-REL/m677DLL/tu_18630.cpp:
+REL/m677DLL/host.cpp:
 	.text       start:0x00018630 end:0x00018D74
 	.ctors      start:0x00000058 end:0x0000005C
+	.rodata     start:0x00000FE0 end:0x00001038
+	.data       start:0x00001218 end:0x00001248
+	.bss        start:0x00000170 end:0x00000178
 
-REL/m677DLL/tu_18D74.cpp:
+REL/m677DLL/objectsetup.cpp:
 	.text       start:0x00018D74 end:0x00018E54
 	.ctors      start:0x0000005C end:0x00000060
+	.rodata     start:0x00001038 end:0x00001050
+	.bss        start:0x00000178 end:0x00000188
 
-REL/m677DLL/tu_18E54.cpp:
+REL/m677DLL/map.cpp:
 	.text       start:0x00018E54 end:0x0001930C
 	.ctors      start:0x00000060 end:0x00000064
+	.rodata     start:0x00001050 end:0x00001088
+	.data       start:0x00001248 end:0x00001298
+	.bss        start:0x00000188 end:0x00000190
 
-REL/m677DLL/tu_1930C.cpp:
+REL/m677DLL/message.cpp:
 	.text       start:0x0001930C end:0x0001A2BC
 	.ctors      start:0x00000064 end:0x00000068
+	.rodata     start:0x00001088 end:0x000010D8
+	.data       start:0x00001298 end:0x00001328
+	.bss        start:0x00000190 end:0x000001A0
 
-REL/m677DLL/tu_1A2BC.cpp:
-	.text       start:0x0001A2BC end:0x0001C530
+REL/m677DLL/model_color.cpp:
+	.text       start:0x0001A2BC end:0x0001B148
+	.rodata     start:0x000010D8 end:0x000010F8
+	.data       start:0x00001328 end:0x00001360
+
+REL/m677DLL/spot.cpp:
+	.text       start:0x0001B148 end:0x0001C530
 	.ctors      start:0x00000068 end:0x0000006C
+	.rodata     start:0x000010F8 end:0x000011F8
+	.data       start:0x00001360 end:0x000013A8
+	.bss        start:0x000001A0 end:0x000001A8
 
-REL/m677DLL/tu_1C530.cpp:
-	.text       start:0x0001C530 end:0x0001DD8C
+REL/m677DLL/player.cpp:
+	.text       start:0x0001C530 end:0x0001DD9C
 	.ctors      start:0x0000006C end:0x00000070
+	.rodata     start:0x000011F8 end:0x00001270
+	.data       start:0x000013A8 end:0x000014A8
+	.bss        start:0x000001A8 end:0x000001B8
 
-REL/m677DLL/tu_1DD8C.cpp:
-	.text       start:0x0001DD8C end:0x0002061C
+REL/m677DLL/rope.cpp:
+	.text       start:0x0001DD9C end:0x0002061C
 	.ctors      start:0x00000070 end:0x00000074
+	.rodata     start:0x00001270 end:0x00001340
+	.data       start:0x000014A8 end:0x00001530
+	.bss        start:0x000001B8 end:0x000001C0
 
 REL/m677DLL/tu_2061C.cpp:
 	.text       start:0x0002061C end:0x00022024
 	.ctors      start:0x00000074 end:0x00000078
+	.rodata     start:0x00001340 end:0x000013D8
+	.data       start:0x00001530 end:0x00001590
+	.bss        start:0x000001C0 end:0x000001E0
 
-REL/m677DLL/tu_22024.cpp:
+REL/m677DLL/path.cpp:
 	.text       start:0x00022024 end:0x0002299C
+	.rodata     start:0x000013D8 end:0x000013F8
+	.data       start:0x00001590 end:0x000015C0
+	.bss        start:0x000001E0 end:0x000001E8
 
 REL/m677DLL/sound3d.cpp:
 	.text       start:0x0002299C end:0x00024D78

@@ -76,6 +76,18 @@ inline alloc_ptr<T, Allocator, D>::~alloc_ptr()
 
 namespace std {
 
+// the tags of insert(position, first, last) and of the constructor of a range: empty aggregates, bytes of .bss
+struct __list_range_tag
+{
+};
+
+struct __list_init_tag
+{
+};
+
+template <class T, class Allocator>
+class list;
+
 template <class T, class Allocator>
 class __list_imp
 {
@@ -159,6 +171,7 @@ public:
 	};
 
 	__list_imp();
+	explicit __list_imp(const Allocator& a);
 	~__list_imp() { erase(begin(), end()); }
 
 	iterator begin() { return iterator(tail().next_); }
@@ -169,6 +182,12 @@ public:
 	void push_back(const value_type& x) { insert(end(), x); }
 	void clear() { erase(begin(), end()); }
 	iterator insert(iterator position, const value_type& x);
+	template <class InputIterator>
+	void insert(iterator position, InputIterator first, InputIterator last)
+	{
+		__insert_range(position, first, last, __list_range_tag());
+	}
+	void splice(iterator position, __list_imp& x);
 	iterator erase(iterator position);
 	iterator erase(iterator first, iterator last);
 	void remove(const value_type& x) { remove_if(bind2nd(equal_to<value_type>(), x)); }
@@ -176,6 +195,11 @@ public:
 	void remove_if(Predicate pred);
 
 protected:
+	template <class InputIterator>
+	void __insert_range(iterator position, InputIterator first, InputIterator last, __list_range_tag);
+	template <class InputIterator>
+	void __init(InputIterator first, InputIterator last, __list_init_tag);
+
 	static void __link(node* position, node* n)
 	{
 		position->prev_->next_ = n;
@@ -201,6 +225,13 @@ protected:
 
 template <class T, class Allocator>
 __list_imp<T, Allocator>::__list_imp() : size_(0)
+{
+	node_base& t = tail();
+	t.prev_ = t.next_ = (node*)&t;
+}
+
+template <class T, class Allocator>
+__list_imp<T, Allocator>::__list_imp(const Allocator& a) : size_(0)
 {
 	node_base& t = tail();
 	t.prev_ = t.next_ = (node*)&t;
@@ -251,6 +282,41 @@ __list_imp<T, Allocator>::erase(iterator first, iterator last)
 }
 
 template <class T, class Allocator>
+template <class InputIterator>
+void __list_imp<T, Allocator>::__insert_range(
+	iterator position, InputIterator first, InputIterator last, __list_range_tag)
+{
+	list<T, Allocator> x(first, last, alloc());
+	splice(position, x);
+}
+
+template <class T, class Allocator>
+template <class InputIterator>
+void __list_imp<T, Allocator>::__init(InputIterator first, InputIterator last, __list_init_tag)
+{
+	for (; first != last; ++first)
+		insert(end(), *first);
+}
+
+template <class T, class Allocator>
+void __list_imp<T, Allocator>::splice(iterator position, __list_imp& x)
+{
+	if (!x.empty())
+	{
+		node_base& t = x.tail();
+		node* first = t.next_;
+		node* last = t.prev_;
+		t.prev_ = t.next_ = (node*)&t;
+		position.ptr_->prev_->next_ = first;
+		first->prev_ = position.ptr_->prev_;
+		position.ptr_->prev_ = last;
+		last->next_ = position.ptr_;
+		sz() += x.sz();
+		x.sz() = 0;
+	}
+}
+
+template <class T, class Allocator>
 template <class Predicate>
 void __list_imp<T, Allocator>::remove_if(Predicate pred)
 {
@@ -273,6 +339,9 @@ void __list_imp<T, Allocator>::remove_if(Predicate pred)
 template <class T, class Allocator>
 class __list_pod : public __list_imp<T, Allocator>
 {
+public:
+	__list_pod() {}
+	explicit __list_pod(const Allocator& a) : __list_imp<T, Allocator>(a) {}
 };
 
 /* a list of pointers is a list of void* */
@@ -348,6 +417,13 @@ public:
 template <class T, class Allocator = allocator<T> >
 class list : public __list_pod<T, Allocator>
 {
+public:
+	list() {}
+	template <class InputIterator>
+	list(InputIterator first, InputIterator last, const Allocator& a) : __list_pod<T, Allocator>(a)
+	{
+		__init(first, last, __list_init_tag());
+	}
 };
 
 } // namespace std

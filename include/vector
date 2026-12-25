@@ -158,6 +158,8 @@ public:
 
 	__vector_scalar() : cap_(0), size_(0), data_(0) {}
 	explicit __vector_scalar(const allocator_type& a) : cap_(0, a), size_(0), data_(0) {}
+	// m677 message
+	__vector_scalar(const __vector_scalar& x);
 	~__vector_scalar()
 	{
 		if (data_.first())
@@ -209,6 +211,8 @@ public:
 	iterator erase(iterator first, iterator last);
 	void __init(size_type n, const F& x);
 	// m648 scene_shadow: vector<int>'s assignment, and vector<CCtrlPoint*>'s insert of a range
+	template <class ForwardIterator>
+	void __init(ForwardIterator first, ForwardIterator last, forward_iterator_tag);
 	template <class ForwardIterator>
 	void __assign(ForwardIterator first, ForwardIterator last, forward_iterator_tag);
 	__vector_scalar& operator=(const __vector_scalar& x);
@@ -386,6 +390,31 @@ __vector_scalar<T, Allocator>::erase(iterator first, iterator last)
 		copy((S*)last, (S*)e, (S*)first);
 	size_ -= last - first;
 	return first;
+}
+
+// m677 message
+template <class T, class Allocator>
+__vector_scalar<T, Allocator>::__vector_scalar(const __vector_scalar& x) : cap_(0, x.alloc()), size_(0), data_(0)
+{
+	__init(x.begin(), x.end(), typename iterator_traits<const_iterator>::iterator_category());
+}
+
+// m677 message (vector<int> copy constructor body)
+template <class T, class Allocator>
+template <class ForwardIterator>
+void
+__vector_scalar<T, Allocator>::__init(ForwardIterator first, ForwardIterator last, forward_iterator_tag)
+{
+	size_ = cap() = static_cast<size_type>(distance(first, last));
+	if (size_ > max_size())
+		__msl_error("vector length error\n");
+	if (size_ > 0)
+	{
+		data_.first() = alloc().allocate(size_);
+		iterator i = begin();
+		for (ForwardIterator j = first; j < last; ++j, ++i)
+			*i = *j;
+	}
 }
 
 template <class T, class Allocator>
@@ -958,6 +987,7 @@ public:                                                                         
     const_reference operator[](size_type n) const { return (const_reference)base::__ref(n); }         \
     iterator erase(iterator position) { return (iterator)base::erase((base::iterator)position); }     \
     void push_back(const value_type& x) { base::insert(base::end(), 1, (const unsigned long&)x); }    \
+    reference front() { return (reference)*base::data_.first(); }                                     \
     reference back() { return (reference)base::__back(); }                                            \
     void pop_back() { --base::size_; }                                                                \
     void insert(iterator position, size_type n, const value_type& x)                                  \
