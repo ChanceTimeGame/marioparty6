@@ -623,11 +623,10 @@ s32 fn_1_C45C(s32 dataNum)
     } else if(languageNo > 5) {
         languageNo = 5;
     }
-    switch((u32)DIRNUM(dataNum)) {
-        case DATA_result:
-            dataNum = FILENUM(dataNum) | lbl_1_data_968[languageNo];
-            break;
+    if(DIRNUM(dataNum) != DATA_result) {
+        return dataNum;
     }
+    dataNum = FILENUM(dataNum) | lbl_1_data_968[languageNo];
     return dataNum;
 }
 
