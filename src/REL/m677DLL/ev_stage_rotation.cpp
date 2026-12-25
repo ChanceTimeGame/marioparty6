@@ -7,6 +7,8 @@
 
 namespace m677 {
 
+static const unsigned int s_motion[] = { 0x930019, 0x93001F, 0x930015 };
+
 /* the lids of the four places */
 static char *s_lidName[4] = { "futa_a", "futa_b", "futa_c", "futa_d" };
 
@@ -25,8 +27,6 @@ CEvStageRotation::~CEvStageRotation()
 
 void CEvStageRotation::init()
 {
-    static const unsigned int s_motion[] = { 0x930019, 0x93001F, 0x930015 };
-
     CModelMotion &model = CMap::getInstance()->getModel();
     model.addMotion(0x880015);
     CPlayer &player = *CPlayer::getInstance();
