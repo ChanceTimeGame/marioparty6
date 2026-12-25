@@ -412,7 +412,7 @@ void MdPartyCameraBoardOut(OMOBJ *obj, MDPARTY_CAMERA *camera);
 void MdPartyCameraBoardOutStart(OMOBJ *obj, MDPARTY_CAMERA *camera);
 s32 MdPartyStartIntro(void);
 s32 MdPartyStartMes(void);
-void MdPartyHostWalkIn(void);
+s32 MdPartyHostWalkIn(void);
 s16 MdPartyQuitAsk(void);
 s16 MdPartyResume(void);
 s16 MdPartyTestStart(void);

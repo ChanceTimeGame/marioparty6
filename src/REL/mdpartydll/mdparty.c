@@ -4506,7 +4506,8 @@ s32 MdPartyStartMes(void)
     return 1;
 }
 
-void MdPartyHostWalkIn(void)
+/* declared s32 but returns nothing */
+s32 MdPartyHostWalkIn(void)
 {
     HuVecF pos;
     Hu3DModelPosGet(lbl_1_bss_C->mdlId[0], &pos);
@@ -5447,7 +5448,7 @@ end:
     return result;
 }
 
-static s16 MdPartyCharSelectSeq(s16 back)
+static inline s16 MdPartyCharSelectSeq(s16 back)
 {
     s16 result = 0;
     s16 flag = 0;
@@ -5485,7 +5486,7 @@ static s16 MdPartyCharSelectSeq(s16 back)
     return result;
 }
 
-static s16 MdPartyTeamCharSelectSeq(s16 back)
+static inline s16 MdPartyTeamCharSelectSeq(s16 back)
 {
     s16 result = 0;
     s16 flag = 0;
