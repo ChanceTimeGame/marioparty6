@@ -8,8 +8,8 @@ void fn_1_187C8(void)
     s16 i;
     s16 j;
     M617_PLAYER *player;
-    M617_SCORESPR *spr;
-    M617_SCOREGRP *grp;
+    M617_UNK0 *spr;
+    M617_UNK370 *grp;
 
     anim[1] = HuSprAnimRead(HuDataSelHeapReadNum(DATANUM(DATA_mgconst, 0x1F), HU_MEMNUM_OVL, HEAP_MODEL));
     anim[2] = HuSprAnimRead(HuDataSelHeapReadNum(DATANUM(DATA_mgconst, 0x1E), HU_MEMNUM_OVL, HEAP_MODEL));
@@ -63,19 +63,19 @@ void fn_1_187C8(void)
 void fn_1_18BD4(void)
 {
     M617_PLAYER *player;
-    M617_SCORESPR *spr;
+    M617_UNK0 *spr;
     s16 i;
     s16 j;
 
     for (i = 0; i < 2; i++) {
         player = &lbl_1_bss_AB0[i];
-        for (j = 0; j < player->unkC8; j++) {
-            if (player->unkC8 < 6) {
+        for (j = 0; j < player->score; j++) {
+            if (player->score < 6) {
                 spr = &lbl_1_bss_0[j + (i * 10)];
                 HuSprAttrReset(spr->unk02, spr->unk04, HUSPR_ATTR_DISPOFF);
             }
         }
-        for (j = 4; j >= player->unkC8; j--) {
+        for (j = 4; j >= player->score; j--) {
             spr = &lbl_1_bss_0[j + (i * 10)];
             HuSprAttrSet(spr->unk02, spr->unk04, HUSPR_ATTR_DISPOFF);
         }

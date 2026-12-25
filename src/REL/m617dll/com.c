@@ -33,7 +33,7 @@ extern inline double sqrt(double x)
 #pragma cplusplus reset
 
 /* .bss */
-M617_DETOURWALL lbl_1_bss_38F0[M617_WALL_MAX];
+M617_DETOURWALL lbl_1_bss_38F0[M617_DETOURWALL_MAX];
 
 /* The angle between two directions that lie on either side of 180 degrees. */
 #define ANGLE_REV(x) (((x) < 0.0f) ? (180.0f + (x)) : (180.0f - (x)))
@@ -85,7 +85,7 @@ void fn_1_E1F0(void)
         }
     }
     memset(lbl_1_bss_38F0, 0, sizeof(lbl_1_bss_38F0));
-    for (i = 0; i < M617_WALL_MAX; i++) {
+    for (i = 0; i < M617_DETOURWALL_MAX; i++) {
         for (j = 0; j < 4; j++) {
             lbl_1_bss_38F0[i].detour[j].side = -1;
             lbl_1_bss_38F0[i].detour[j].num = 1;
@@ -1480,7 +1480,7 @@ void fn_1_E1F0(void)
         lbl_1_bss_38F0[23].detour[3].pos[0].y = 0.0f;
         lbl_1_bss_38F0[23].detour[3].pos[0].z = 518.0f;
     }
-    for (i = 0; i < M617_WALL_MAX; i++) {
+    for (i = 0; i < M617_DETOURWALL_MAX; i++) {
         for (j = 0; j < 4; j++) {
             if (lbl_1_bss_38F0[i].detour[j].side != -1) {
                 for (k = 0; k < lbl_1_bss_38F0[i].detour[j].num; k++) {
@@ -1511,7 +1511,7 @@ void fn_1_E1F0(void)
     }
     no = lbl_1_bss_9C8.unk7C / 90.0f;
     for (i = 0; i < no; i++) {
-        for (j = 0; j < M617_WALL_MAX; j++) {
+        for (j = 0; j < M617_DETOURWALL_MAX; j++) {
             detour = lbl_1_bss_38F0[j].detour[2];
             lbl_1_bss_38F0[j].detour[2] = lbl_1_bss_38F0[j].detour[0];
             lbl_1_bss_38F0[j].detour[0] = lbl_1_bss_38F0[j].detour[3];
@@ -1580,7 +1580,7 @@ s16 fn_1_16990(M617_PLAYER *player, s16 stopF)
 
 s16 fn_1_16AD0(M617_PLAYER *player)
 {
-    M617_UNK458 *item;
+    M617_TORCH *torch;
     s16 result = 0;
     s16 retry = 0;
     s16 noTbl[9];
@@ -1590,14 +1590,14 @@ s16 fn_1_16AD0(M617_PLAYER *player)
 
     player->comForceF = 0;
     for (i = 0, num = 0; i < 9; i++) {
-        item = &lbl_1_bss_458[i + 2];
-        if (item->unk4C != 0) {
+        torch = &lbl_1_bss_458[i + 2];
+        if (torch->onF != 0) {
             noTbl[num] = i;
             num++;
         }
     }
     no = (num != 0) ? (frandmod(100) + 1) : 101;
-    if (player->unkC8 >= 4 && player->comTimeMax > player->comTime) {
+    if (player->score >= 4 && player->comTimeMax > player->comTime) {
         no = 0;
     }
     if (no <= player->comStealRate) {
@@ -1608,8 +1608,8 @@ s16 fn_1_16AD0(M617_PLAYER *player)
     } else {
         while (TRUE) {
             no = frandmod(9);
-            item = &lbl_1_bss_458[no + 2];
-            if (item->unk4C == 0) {
+            torch = &lbl_1_bss_458[no + 2];
+            if (torch->onF == 0) {
                 player->comGoalNo = no + 46;
                 result = 1;
                 break;
@@ -1631,7 +1631,7 @@ s16 fn_1_16AD0(M617_PLAYER *player)
 s16 fn_1_16CC0(M617_PLAYER *player)
 {
     M617_MODEL *model;
-    M617_UNK458 *item;
+    M617_TORCH *torch;
     float distMin = 10000.0f;
     s16 result = 0;
     s16 i;
@@ -1639,15 +1639,15 @@ s16 fn_1_16CC0(M617_PLAYER *player)
     HuVecF dir;
     float dist;
 
-    if (player->unkC8 < 4 || player->comTimeMax <= player->comTime) {
+    if (player->score < 4 || player->comTimeMax <= player->comTime) {
         for (i = 46, no = 2; i <= 54; i++, no++) {
             model = &lbl_1_bss_E88[i];
-            item = &lbl_1_bss_458[no];
-            if (item->unk4C == 0) {
+            torch = &lbl_1_bss_458[no];
+            if (torch->onF == 0) {
                 dir.x = lbl_1_bss_458[player->no].pos.x - model->pos.x;
                 dir.z = lbl_1_bss_458[player->no].pos.z - model->pos.z;
                 dist = sqrt((dir.x * dir.x) + (dir.z * dir.z));
-                if (dist <= player->comRange[player->unk90] && distMin > dist) {
+                if (dist <= player->comRange[player->moveMode] && distMin > dist) {
                     distMin = dist;
                     player->comGoalNo = i;
                     result = 1;
@@ -1728,13 +1728,13 @@ s16 fn_1_17538(M617_PLAYER *player)
     float rot;
     float dist;
 
-    if (player->unk168 > 60) {
+    if (player->standTimer > 60) {
         player->comForceF = 1;
         player->comDetourMode = 0;
         if (player->comGoalNo++ > 54) {
             player->comGoalNo = 46;
         }
-        player->unk168 = 0;
+        player->standTimer = 0;
     }
     goal = &lbl_1_bss_E88[player->comGoalNo];
     dir.x = (goal->pos.x - player->pos.x > 0.0f) ? 1.0f : -1.0f;
@@ -1743,7 +1743,7 @@ s16 fn_1_17538(M617_PLAYER *player)
     switch (player->comDetourMode) {
         case 0:
             no = player->comGoalNo - 44;
-            if (lbl_1_bss_458[no].unk4C != 0 && player->comForceF == 0) {
+            if (lbl_1_bss_458[no].onF != 0 && player->comForceF == 0) {
                 result = 2;
                 break;
             }
@@ -1769,7 +1769,7 @@ s16 fn_1_17538(M617_PLAYER *player)
                 break;
             }
             if (done != 0) {
-                result = (lbl_1_bss_458[no].unk4C == 0) ? 1 : 2;
+                result = (lbl_1_bss_458[no].onF == 0) ? 1 : 2;
                 break;
             }
             if (player->hitNo[0] == -1) {
@@ -1825,7 +1825,7 @@ s16 fn_1_17538(M617_PLAYER *player)
                 break;
             }
             done = fn_1_16990(player, 0);
-            if (done == 0 && player->unk160 > 60) {
+            if (done == 0 && player->cornerTimer > 60) {
                 done = 1;
             }
             if (done != 0) {
@@ -1855,7 +1855,7 @@ s16 fn_1_180E8(M617_PLAYER *player)
         case 0:
             if (player->unk20 == 0) {
                 player->comBtnDown |= PAD_BUTTON_A;
-                player->btnDown |= PAD_BUTTON_A;
+                player->pad.btnDown |= PAD_BUTTON_A;
             } else if (player->unk20 == 1) {
                 player->comPickMode++;
             }
