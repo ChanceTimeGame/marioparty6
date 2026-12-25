@@ -6,9 +6,6 @@
 #define mbMasuFind_TypeStepGet mbMasuFind_TypeStepGet_s16
 #define mbPlayerMotionGet mbPlayerMotionGet_s16
 #define Hu3D3Dto2D Hu3D3Dto2D_proto
-/* called without a prototype in this file */
-#define mbBranchMAttrSet mbBranchMAttrSet_proto
-#define mbBranchComStarHookSet mbBranchComStarHookSet_proto
 #include "REL/w03Dll.h"
 #include "game/audio.h"
 #include "game/charman.h"
@@ -24,6 +21,7 @@
 #include "game/sprite.h"
 #include "game/wipe.h"
 #include "game/board/audio.h"
+#include "game/board/branch.h"
 #include "game/board/camera.h"
 #include "game/board/capevent.h"
 #include "game/board/capsule.h"
@@ -52,10 +50,6 @@ int mbPlayerMotionGet(int playerNo);
 int Hu3D3Dto2D();
 #include "string.h"
 #include "math.h"
-#undef mbBranchMAttrSet
-void mbBranchMAttrSet();
-#undef mbBranchComStarHookSet
-void mbBranchComStarHookSet();
 
 /* sprite.h leaves it out (WipeImage breaks with it) */
 void HuSprTexLoad(ANIMDATA *anim, s16 bmpNo, s16 texMapId, GXTexWrapMode wrapS, GXTexWrapMode wrapT, GXTexFilter filter);

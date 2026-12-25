@@ -33,6 +33,7 @@
 #include "game/board/guide.h"
 #include "game/board/math.h"
 #include "game/board/opening.h"
+#include "game/board/padall.h"
 #include "game/board/scroll.h"
 #include "game/board/shopevent.h"
 #include "game/board/star.h"
