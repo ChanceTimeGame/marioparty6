@@ -213,6 +213,8 @@ public:
 	// m677 ev_taru: vector<int>'s constructor from two pointers
 	template <class ForwardIterator>
 	void __init(ForwardIterator first, ForwardIterator last, forward_iterator_tag);
+	// m677 spot: vector<signed char>::assign(n, x)
+	void assign(size_type n, const value_type& x);
 	// m648 scene_shadow: vector<int>'s assignment, and vector<CCtrlPoint*>'s insert of a range
 	template <class ForwardIterator>
 	void __assign(ForwardIterator first, ForwardIterator last, forward_iterator_tag);
@@ -413,6 +415,30 @@ template <class T, class Allocator>
 __vector_scalar<T, Allocator>::__vector_scalar(const __vector_scalar& x) : cap_(0, x.alloc()), size_(0), data_(0)
 {
 	__init(x.begin(), x.end(), typename iterator_traits<const_iterator>::iterator_category());
+}
+
+template <class T, class Allocator>
+void
+__vector_scalar<T, Allocator>::assign(size_type n, const value_type& x)
+{
+	if (n > cap())
+	{
+		if (n > max_size())
+			__msl_error("vector::assign length error\n");
+		size_ = 0;
+		if (data_.first() != 0)
+		{
+			alloc().deallocate(data_.first(), cap());
+			data_.first() = 0;
+			cap() = 0;
+		}
+		data_.first() = alloc().allocate(n);
+		cap() = n;
+	}
+	size_type i = n;
+	for (iterator p = data_.first(); i != 0; ++p, --i)
+		*p = x;
+	size_ = n;
 }
 
 template <class T, class Allocator>
