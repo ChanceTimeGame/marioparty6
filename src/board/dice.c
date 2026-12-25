@@ -2003,7 +2003,7 @@ static inline void *DiceEffMalloc(u32 size)
 
 static void DiceObjEffCreate(DICEWORK *work)
 {
-    void *dlBuf;
+    u8 *dlBuf;
     int hitOrderTbl[20] = {
         0, 0, 0, 0, 0, 0,
         1, 1, 1, 1, 1, 1, 1, 1,
