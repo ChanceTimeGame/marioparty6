@@ -2490,13 +2490,12 @@ void fn_1_5E48(M658_MDLDEF *tbl, s32 *mdlNum, s32 *motNum)
                 if (def->parent >= 0) {
                     motCnt++;
                 }
-                /* fall through: retail's jump table shows a statement here that compiled to nothing */
+                break;
             case 4:
             case 5:
             case 6:
-                ASSERT(def->type != 9);
             case 7:
-                break;
+                continue;
         }
     }
     *mdlNum = mdlCnt;
@@ -2578,13 +2577,12 @@ void fn_1_5EFC(OMOBJ *obj, M658_MDLDEF *tbl)
                     Hu3DModelAttrSet(linkId, def->attr);
                 }
                 obj->mtnId[motCnt++] = motId;
-                /* fall through: retail's jump table shows a statement here that compiled to nothing */
+                break;
             case 4:
             case 5:
             case 6:
-                ASSERT(def->type != 9);
             case 7:
-                break;
+                continue;
         }
     }
 }
