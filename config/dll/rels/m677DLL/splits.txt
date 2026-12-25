@@ -7,12 +7,15 @@ Sections:
 	.bss        type:bss align:8
 
 REL/m677DLL/tu_0000.cpp:
-	.text       start:0x00000000 end:0x00001CE0
+	.text       start:0x00000000 end:0x00001CE8
 	.ctors      start:0x00000000 end:0x00000004
 
-REL/m677DLL/tu_1CE0.cpp:
-	.text       start:0x00001CE0 end:0x000032E8
+REL/m677DLL/bubble.cpp:
+	.text       start:0x00001CE8 end:0x000032E8
 	.ctors      start:0x00000004 end:0x00000008
+	.rodata     start:0x000000E0 end:0x00000258
+	.data       start:0x000000B0 end:0x00000118
+	.bss        start:0x00000018 end:0x00000028
 
 REL/m677DLL/camera_obj.cpp:
 	.text       start:0x000032E8 end:0x00003A10

@@ -2419,7 +2419,7 @@ config.libs = [
         "m677DLL",
         objects={
             Object(NonMatching, "REL/m677DLL/tu_0000.cpp"),
-            Object(NonMatching, "REL/m677DLL/tu_1CE0.cpp"),
+            Object(Matching, "REL/m677DLL/bubble.cpp"),
             Object(Matching, "REL/m677DLL/camera_obj.cpp"),
             Object(Matching, "REL/m677DLL/com.cpp"),
             Object(Matching, "REL/m677DLL/shaft.cpp"),

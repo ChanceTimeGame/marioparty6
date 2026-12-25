@@ -37,7 +37,7 @@ bool CEvBubble::isEnd()
     return bool(!m_proc);
 }
 
-/* the drops in a circle round the player, each higher than the last; only the first has a light */
+/* the drops in a circle round the player, each higher than the last; only the first burns the player */
 void CEvBubble::procStart()
 {
     CPlayer &player = *CPlayer::getInstance();
