@@ -1,4 +1,5 @@
 /* @@HEAD@@ */
+#define Hu3D2Dto3D Hu3D2Dto3D_proto
 #define HuAudSStreamFadeOut HuAudSStreamFadeOut_proto
 /* this unit sees fn_1_26CF8 with an int first parameter (extsh of an s16 loop counter at
    the call); effect.c defines it with s16 */
@@ -36,6 +37,8 @@ int HuAudFXPlayVolPan();
 #include "dolphin.h"
 
 #include "datadir_enum.h"
+#undef Hu3D2Dto3D
+int Hu3D2Dto3D();
 #undef HuAudSStreamFadeOut
 int HuAudSStreamFadeOut();
 
