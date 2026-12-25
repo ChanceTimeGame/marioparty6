@@ -319,7 +319,7 @@ void fn_1_11AC(OMOBJ *obj)
             stkY = -(1.0f - 0.75f * (lbl_1_bss_10 - 50) / 40.0f);
             stkX = 0.6 + 0.4f * ((lbl_1_bss_10 - 50) / 40.0f);
         } else if (lbl_1_bss_10 < 140) {
-            stkY = -0.1f;
+            stkY = -0.198f;
             stkX = 1.0f;
         } else if (lbl_1_bss_10 < 180) {
             aSpd = aLen = fn_1_0(work->unk1B0, work->unk1B4);
@@ -507,7 +507,7 @@ void fn_1_11AC(OMOBJ *obj)
         }
     }
     if (lbl_1_bss_14 == 0) {
-        if (work->unk1FC != 1 && stkY * stkY + trig * trig < 0.0025f) {
+        if (work->unk1FC != 1 && stkY * stkY + trig * trig < 0.05f * 0.05f) {
             work->unk1FC = 1;
             if (lbl_1_bss_A104[work->unk0 + 4].count < 1) {
                 lbl_1_bss_A104[work->unk0 + 4].count++;
@@ -515,7 +515,7 @@ void fn_1_11AC(OMOBJ *obj)
             if (lbl_1_bss_A104[work->unk0].seNo != -1) {
                 HuAudFXStop(lbl_1_bss_A104[work->unk0].seNo);
             }
-        } else if (work->unk1FC != 2 && stkY * stkY + trig * trig > 0.01f) {
+        } else if (work->unk1FC != 2 && stkY * stkY + trig * trig > 0.1f * 0.1f) {
             work->unk1FC = 2;
             if (lbl_1_bss_A104[work->unk0].count < 1) {
                 lbl_1_bss_A104[work->unk0].count++;
@@ -592,7 +592,7 @@ void fn_1_11AC(OMOBJ *obj)
         if (0.0f != push && push < 90000.0f) {
             push = sqrtf(push);
             if (push > 0.0f) {
-                spd = fn_1_0(work->unk1B0, work->unk1B4) * 0.0625f;
+                spd = fn_1_0(work->unk1B0, work->unk1B4) / 16.0f;
                 spd = (spd > 26.666666f) ? 26.666666f : spd;
                 spd = (spd < 0.0f) ? 0.0f : spd;
                 works[i]->unk1B0 -= spd * (pushX / push);
@@ -638,10 +638,10 @@ void fn_1_11AC(OMOBJ *obj)
             if (lbl_1_bss_14 == 0 && work->unk28 >= 90 && work->unk28 <= 210) {
                 if (work->unk28 < 165) {
                     scale = 4.0f * ((work->unk28 - 90) / 15.0f);
-                    scale = 0.175 + 0.275 * (0.5 + cos(M_PI * (360.0f * scale) / 180.0) * 0.5);
+                    scale = 0.175f + 0.275f * (0.5 + cos(M_PI * (360.0f * scale) / 180.0) / 2.0);
                 } else {
                     scale = 1.5f * ((work->unk28 - 165) / 15.0f);
-                    scale = 0.4 + 0.35 * (0.5 + cos(M_PI * (360.0f * scale) / 180.0) * 0.5);
+                    scale = 0.4f + 0.35f * (0.5 + cos(M_PI * (360.0f * scale) / 180.0) / 2.0);
                 }
             }
             if (1.0f == scale) {
@@ -667,7 +667,7 @@ void fn_1_11AC(OMOBJ *obj)
         axis.z = -work->unk1B0;
         axis.y = (0.0f == axis.x * axis.x + axis.z * axis.z);
         work->unk1D0 = 15.0f * (work->unk1B8 / 2.0f);
-        PSMTXRotAxisRad(rotMtx, &axis, 0.017453292f * (5.0f * (fn_1_0(work->unk1B4, work->unk1B0) * 0.25f)));
+        PSMTXRotAxisRad(rotMtx, &axis, 0.017453292f * (5.0f * (fn_1_0(work->unk1B4, work->unk1B0) / 4.0f)));
         PSMTXRotRad(yMtx, 'y', M_PI * ((work->rot.y + work->unk1D0) / 180.0f));
         PSMTXConcat(rotMtx, yMtx, rotMtx);
         Hu3DMtxRotGet(rotMtx, &axis);
