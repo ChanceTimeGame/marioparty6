@@ -2196,7 +2196,8 @@ void fn_1_4FB0(OMOBJ *obj)
 
                 if (flash->time != 0) {
                     flash->time++;
-                    /* retail loads the pointer here without using it */
+                    /* the flash stays where it is */
+                    flash->y += 0;
                     if (flash->time >= 40) {
                         flash->time = 0;
                     }
