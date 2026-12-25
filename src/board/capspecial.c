@@ -106,7 +106,7 @@ static GXColor teresaLightColor = { 255, 190, 255, 255 };
 /* .sbss: emitted in reverse definition order */
 static CAPTERESAFADEWORK *teresaFadeWork;
 static s32 teresaStealCoinNum;
-static void (*teresaStealBeginHook)(int playerNo, int objId);
+static BOOL (*teresaStealBeginHook)(int playerNo, int objId);
 static int (*teresaStealHook)(int startF);
 static OMOBJ *miracleSprObj;
 static s32 diceHitTimer;
