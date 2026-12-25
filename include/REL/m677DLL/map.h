@@ -16,6 +16,8 @@ public:
     CMap();
     virtual ~CMap();
     virtual void on_update();
+    CModelMotion &getMotion() { return m_motion; }
+    CModelMotion &getModel() { return getMotion(); }
 
 private:
     void setLight();
