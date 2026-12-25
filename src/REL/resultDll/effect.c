@@ -25,7 +25,11 @@ s32 GWPlayerStarGet(GW_PLAYER_ID playerNo);
 #include "game/pad.h"
 #include "game/process.h"
 #include "game/saveload.h"
+/* HuSprTexLoad is called without a prototype */
+#define HuSprTexLoad HuSprTexLoad_proto
 #include "game/sprite.h"
+#undef HuSprTexLoad
+void HuSprTexLoad();
 #include "game/window.h"
 #include "game/wipe.h"
 #include "humath.h"
