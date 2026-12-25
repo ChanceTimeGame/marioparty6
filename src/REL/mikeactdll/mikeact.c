@@ -1,6 +1,6 @@
 #include "REL/mikeactdll.h"
-#include "game/saveload.h"
 #include "math.h"
+#include "stdio.h"
 
 typedef void (*VoidFunc)(void);
 extern const VoidFunc _ctors[];
@@ -11,7 +11,7 @@ OMOBJMAN *lbl_1_bss_6C;
 u16 lbl_1_bss_6A;
 u16 lbl_1_bss_68; /* step of the game mode */
 u16 lbl_1_bss_66; /* frames of the step */
-GAMEMESID lbl_1_bss_64;
+u16 lbl_1_bss_64;
 HUMC_CONTEXTID lbl_1_bss_5A[5];
 s16 lbl_1_bss_58; /* context listened for */
 HUMC_CONTEXT_CALLBACK lbl_1_bss_54; /* its callback */
@@ -64,6 +64,8 @@ HuVecF lbl_1_data_64[MIKE_PLAYER_MAX] = {
 OM_CAMERA_VIEW lbl_1_data_94 = { { 50000.0f, 100.0f, -150.0f }, { -30.62f, 0.0f, 0.0f }, 2500.0f };
 
 s16 lbl_1_data_B0[MIKE_MAP_MAX] = { 107, 108, 109 };
+
+void SLSaveModeExec(); /* called unprototyped: game/saveload.h stays out of this file */
 
 int _prolog(void)
 {
@@ -124,13 +126,15 @@ void fn_1_220(void)
 
 void fn_1_250(OMOBJ *obj)
 {
+    MIKE_MAP_FUNC func;
+
     if (lbl_1_bss_24) {
-        MIKE_MAP_FUNC func = lbl_1_bss_24;
+        func = lbl_1_bss_24;
         func();
     }
     MgActorExec();
     if (lbl_1_bss_20) {
-        MIKE_MAP_FUNC func = lbl_1_bss_20;
+        func = lbl_1_bss_20;
         func();
     }
     HuPadBtn[0] = lbl_1_bss_3A;
@@ -179,7 +183,7 @@ void fn_1_320(void)
         HuPrcVSleep();
     }
     fn_1_220();
-    SLSaveModeExec();
+    SLSaveModeExec(0);
     if (lbl_1_bss_6A == 4) {
         omOvlReturnEx(0, 1);
     } else {
@@ -320,11 +324,11 @@ void fn_1_B4C(void)
         { 0, 2, 4, 6 },
         { 0, 3, 6, 10 },
     };
-    s32 rank;
     s32 i;
+    HUWIN *winP;
+    s32 rank;
     s32 value;
     float ofsY;
-    HUWIN *winP;
     OM_CAMERA_VIEW view;
     HuVecF pos;
 
@@ -344,8 +348,7 @@ void fn_1_B4C(void)
             lbl_1_bss_68++;
             break;
         case 1:
-            lbl_1_bss_66++;
-            if (lbl_1_bss_66 == 120) {
+            if (lbl_1_bss_66++ == 120) {
                 WipeCreate(WIPE_MODE_OUT, WIPE_TYPE_NORMAL, 30);
                 lbl_1_bss_68++;
             }
@@ -405,8 +408,7 @@ void fn_1_B4C(void)
             }
             break;
         case 5:
-            lbl_1_bss_66++;
-            if (lbl_1_bss_66 == 60) {
+            if (lbl_1_bss_66++ == 60) {
                 HuAudJinglePlay(39);
                 MgPlayerModeSet(lbl_1_bss_C4[0]->mgPlayer, 6);
                 for (i = 1; i < MIKE_PLAYER_MAX; i++) {
@@ -431,8 +433,7 @@ void fn_1_B4C(void)
             }
             break;
         case 7:
-            lbl_1_bss_66++;
-            if (lbl_1_bss_66 == 180) {
+            if (lbl_1_bss_66++ == 180) {
                 lbl_1_bss_66 = 0;
                 HuWinExClose(lbl_1_bss_2C);
                 lbl_1_bss_68++;
@@ -477,8 +478,7 @@ void fn_1_B4C(void)
             lbl_1_bss_68++;
             break;
         case 9:
-            lbl_1_bss_66++;
-            if (lbl_1_bss_66 == 180) {
+            if (lbl_1_bss_66++ == 180) {
                 HuWinExClose(lbl_1_bss_2C);
                 lbl_1_bss_68 = 98;
             }
@@ -539,23 +539,24 @@ void fn_1_17C4(HUMC_RESPONSE *resp)
                 fn_1_21A0();
             }
             lbl_1_bss_1C(resp);
-        } else if (HuMCMicGet() != 2) {
-            if (resp->itemP[0] == (fn_1_1C5C() == 2 ? 1 : 7)) {
-                fn_1_21A0();
-            }
-        } else {
-            switch (lbl_1_bss_36) {
-                case 0:
-                    word = resp->itemP[0];
-                    fn_1_55E8(lbl_1_bss_B8, word);
-                    break;
-                case 1:
-                    word = (HuMCMicGet() == 2) ? 0 : 6;
-                    if (resp->itemP[0] == word) {
-                        lbl_1_bss_36 = 2;
-                    }
-                    break;
-            }
+            return;
+        }
+        if (HuMCMicGet() != 2 && resp->itemP[0] == (fn_1_1C5C() == 2 ? 1 : 7)) {
+            fn_1_21A0();
+            return;
+        }
+        switch (lbl_1_bss_36) {
+            case 0:
+                word = resp->itemP[0];
+                fn_1_55E8(lbl_1_bss_B8, word);
+                break;
+            case 1:
+                word = (HuMCMicGet() == 2) ? 0 : 6;
+                if (resp->itemP[0] == word) {
+                    lbl_1_bss_36 = 2;
+                    return;
+                }
+                break;
         }
     }
 }
@@ -743,48 +744,46 @@ void fn_1_2390(void)
 void fn_1_2548(void)
 {
     GAMEMES mes;
-    HUWINID mesWinId;
-    HUWINID choiceWinId;
+    HUWINID winId[2];
     HUWIN *winP;
     s16 i;
     float value;
 
     for (i = 0; i < GAMEMES_SPR_MAX; i++) {
-        mes.grpId[i] = -1;
-        mes.sprId[i] = -1;
+        mes.sprId[i] = mes.grpId[i] = -1;
     }
     GameMesStrWinCreate(&mes, 0x420010);
     for (i = 0; i < mes.charNum; i++) {
         HuSprPriSet(mes.grpId[0], i, 0);
     }
-    mesWinId = HuWinExCreateFrame(-10000.0f, 132.0f, 340, 198, -1, 0);
-    HuWinPriSet(mesWinId, 5);
-    HuWinDispOn(mesWinId);
-    HuWinMesSpeedSet(mesWinId, 0);
-    HuWinMesSet(mesWinId, 0x240018);
-    choiceWinId = HuWinExCreateFrame(-10000.0f, 346.0f, 340, 94, -1, 0);
-    HuWinPriSet(choiceWinId, 5);
-    HuWinDispOn(choiceWinId);
-    HuWinMesSpeedSet(choiceWinId, 0);
-    HuWinMesSet(choiceWinId, 0x240019);
-    HuWinAttrSet(choiceWinId, 0x10);
-    HuWinPadMaskSet(choiceWinId, 1 << lbl_1_bss_4);
+    winId[0] = HuWinExCreateFrame(-10000.0f, 132.0f, 340, 198, -1, 0);
+    HuWinPriSet(winId[0], 5);
+    HuWinDispOn(winId[0]);
+    HuWinMesSpeedSet(winId[0], 0);
+    HuWinMesSet(winId[0], 0x240018);
+    winId[1] = HuWinExCreateFrame(-10000.0f, 346.0f, 340, 94, -1, 0);
+    HuWinPriSet(winId[1], 5);
+    HuWinDispOn(winId[1]);
+    HuWinMesSpeedSet(winId[1], 0);
+    HuWinMesSet(winId[1], 0x240019);
+    HuWinAttrSet(winId[1], 0x10);
+    HuWinPadMaskSet(winId[1], 1 << lbl_1_bss_4);
     for (i = 1; i <= 20; i++) {
         value = HuSin(4.5f * i);
         HuSprGrpPosSet(mes.grpId[0], 288.0f, 150.0f * value - 50.0f);
-        HuWinPosSet(mesWinId, 458.0f * value - 340.0f, 132.0f);
-        HuWinPosSet(choiceWinId, 340.0f + -222.0f * value, 346.0f);
+        HuWinPosSet(winId[0], 458.0f * value - 340.0f, 132.0f);
+        HuWinPosSet(winId[1], 340.0f + -222.0f * value, 346.0f);
         HuPrcVSleep();
     }
     lbl_1_bss_E = -1;
-    winP = &winData[choiceWinId];
+    winP = &winData[winId[1]];
     while (lbl_1_bss_E == -1) {
-        HuWinAttrSet(choiceWinId, 0x10);
+        HuWinAttrSet(winId[1], 0x10);
         fn_1_1B40(3, fn_1_2FB4);
-        HuWinChoiceSet(choiceWinId, -1);
+        HuWinChoiceSet(winId[1], -1);
         lbl_1_bss_8 = TRUE;
         while (lbl_1_bss_E == -1) {
-            if (HuWinStatGet(choiceWinId) == 0) {
+            if (HuWinStatGet(winId[1]) == 0) {
                 lbl_1_bss_8 = FALSE;
                 lbl_1_bss_E = winP->choice;
             }
@@ -804,17 +803,17 @@ void fn_1_2548(void)
                 HuAudFXPlay(2);
             }
             if (lbl_1_bss_E == 1) {
-                HuWinMesSet(choiceWinId, 0x24001A);
+                HuWinMesSet(winId[1], 0x24001A);
             } else {
-                HuWinMesSet(choiceWinId, 0x24001B);
+                HuWinMesSet(winId[1], 0x24001B);
             }
-            HuWinAttrReset(choiceWinId, 0x10);
+            HuWinAttrReset(winId[1], 0x10);
             fn_1_1B40(4, fn_1_2FB4);
             lbl_1_bss_C = -1;
-            HuWinChoiceSet(choiceWinId, -1);
+            HuWinChoiceSet(winId[1], -1);
             lbl_1_bss_8 = TRUE;
             while (lbl_1_bss_C == -1) {
-                if (HuWinStatGet(choiceWinId) == 0) {
+                if (HuWinStatGet(winId[1]) == 0) {
                     lbl_1_bss_8 = FALSE;
                     if (winP->choice == -1) {
                         lbl_1_bss_C = 1;
@@ -834,25 +833,24 @@ void fn_1_2548(void)
                 HuAudFXPlay(2);
             }
             if (lbl_1_bss_C == 1) {
-                HuWinMesSet(choiceWinId, 0x240019);
+                HuWinMesSet(winId[1], 0x240019);
                 lbl_1_bss_E = -1;
             } else {
                 HuPrcSleep(30);
             }
-        } else {
-            HuMCMicGet();
+        } else if (HuMCMicGet() != 2) {
         }
     }
     for (i = 1; i <= 10; i++) {
         value = HuCos(9.0f * i);
         HuSprGrpPosSet(mes.grpId[0], 288.0f, 150.0f * value - 50.0f);
-        HuWinPosSet(mesWinId, 458.0f * value - 340.0f, 132.0f);
-        HuWinPosSet(choiceWinId, 340.0f + -222.0f * value, 346.0f);
+        HuWinPosSet(winId[0], 458.0f * value - 340.0f, 132.0f);
+        HuWinPosSet(winId[1], 340.0f + -222.0f * value, 346.0f);
         HuPrcVSleep();
     }
     fn_1_1BF4();
-    HuWinKill(mesWinId);
-    HuWinKill(choiceWinId);
+    HuWinKill(winId[0]);
+    HuWinKill(winId[1]);
     HuSprGrpKill(mes.grpId[0]);
     omSysPauseEnable(TRUE);
     omSysPauseCtrl(0);
