@@ -2513,7 +2513,7 @@ config.libs = [
         "mdmicdll",
         objects={
             Object(NonMatching, "REL/mdmicdll/mdmic.c"),
-            Object(NonMatching, "REL/mdmicdll/effect.c"),
+            Object(Matching, "REL/mdmicdll/effect.c"),
         },
     ),
     Rel(
