@@ -4537,7 +4537,7 @@ s16 MdPartyQuitAsk(void)
     return MdPartyMainWinChoiceGet(2);
 }
 
-s32 MdPartyResume(void)
+s16 MdPartyResume(void)
 {
     s16 choice = 0;
     s16 turn = 0;
@@ -4639,7 +4639,7 @@ s32 MdPartyHostOut(void)
     return 1;
 }
 /* @@PART15@@ */
-s16 MdPartyPlayerNumSelect() /* callers pass an argument it never reads */
+s16 MdPartyPlayerNumSelect(s16 flag) /* flag is never read */
 {
     MDPARTY_PLAYER *player;
     s16 i;
@@ -4686,9 +4686,7 @@ s16 MdPartyPlayerNumSelect() /* callers pass an argument it never reads */
         MdPartyHelpWinClose();
         MdPartyPanelFuncStart(MdPartyPlayerNumSelEnd);
         if (result == -1) {
-            MdPartyHostBReactSet();
-            MdPartyMainWinMesSet(2, 0xD0008, 1);
-            if (MdPartyMainWinChoiceGet(2) != 0) {
+            if (MdPartyQuitAsk()) {
                 continue;
             }
             result = -1;
@@ -4753,9 +4751,7 @@ s16 MdPartyCharSelect(s16 resetF)
         MdPartyHelpWinClose();
         MdPartyPanelFuncStart(MdPartyCharSelClose);
         if (result == -1) {
-            MdPartyHostBReactSet();
-            MdPartyMainWinMesSet(2, 0xD0008, 1);
-            if (MdPartyMainWinChoiceGet(2) != 0) {
+            if (MdPartyQuitAsk()) {
                 continue;
             }
             result = -1;
@@ -4838,9 +4834,7 @@ s16 MdPartyComSelect()
         MdPartyHelpWinClose();
         MdPartyPanelFuncStart(MdPartyComSelClose);
         if (result == -1) {
-            MdPartyHostBReactSet();
-            MdPartyMainWinMesSet(2, 0xD0008, 1);
-            if (MdPartyMainWinChoiceGet(2) != 0) {
+            if (MdPartyQuitAsk()) {
                 continue;
             }
             result = -1;
@@ -5206,9 +5200,7 @@ s16 MdPartyBoardConfirm(s16 flag)
         MdPartyHelpWinClose();
         MdPartyPanelFuncStart(MdPartyBoardRotReset);
         if (result == -1) {
-            MdPartyHostBReactSet();
-            MdPartyMainWinMesSet(2, 0xD0008, 1);
-            if (MdPartyMainWinChoiceGet(2) != 0) {
+            if (MdPartyQuitAsk()) {
                 continue;
             }
             result = -1;
@@ -5262,9 +5254,7 @@ s16 MdPartyHandicapConfirm(s16 flag)
         MdPartyHelpWinClose();
         MdPartyPanelFuncStart(MdPartyHandicapSelectEnd);
         if (result == -1) {
-            MdPartyHostBReactSet();
-            MdPartyMainWinMesSet(2, 0xD0008, 1);
-            if (MdPartyMainWinChoiceGet(2) != 0) {
+            if (MdPartyQuitAsk()) {
                 continue;
             }
             result = -1;
@@ -5318,9 +5308,7 @@ s16 MdPartyTeamHandicapConfirm(s16 flag)
         MdPartyHelpWinClose();
         MdPartyPanelFuncStart(MdPartyTeamHandicapSelectEnd);
         if (result == -1) {
-            MdPartyHostBReactSet();
-            MdPartyMainWinMesSet(2, 0xD0008, 1);
-            if (MdPartyMainWinChoiceGet(2) != 0) {
+            if (MdPartyQuitAsk()) {
                 continue;
             }
             result = -1;
@@ -5457,9 +5445,7 @@ s16 MdPartyRuleConfirm(s16 flag)
         if (result != -1) {
             goto end;
         }
-        MdPartyHostBReactSet();
-        MdPartyMainWinMesSet(2, 0xD0008, 1);
-    } while (MdPartyMainWinChoiceGet(2) != 0);
+    } while (MdPartyQuitAsk());
     result = -1;
 end:
     if (result == 0) {

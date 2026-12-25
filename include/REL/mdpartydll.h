@@ -414,10 +414,10 @@ s32 MdPartyStartIntro(void);
 s32 MdPartyStartMes(void);
 void MdPartyHostWalkIn(void);
 s16 MdPartyQuitAsk(void);
-s32 MdPartyResume(void);
+s16 MdPartyResume(void);
 s16 MdPartyTestStart(void);
 s32 MdPartyHostOut(void);
-s16 MdPartyPlayerNumSelect(); /* retail callers pass an argument */
+s16 MdPartyPlayerNumSelect(s16 flag);
 s16 MdPartyCharSelStatGet(void);
 s16 MdPartyCharSelect(s16 resetF);
 s16 MdPartyComSelStatGet(s16 *comNo, s16 *firstComNo, s16 *lastNo);
