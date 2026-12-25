@@ -556,7 +556,7 @@ void fn_1_16CCC(OMOBJ *obj)
     HU3D_MODEL *model = &Hu3DData[modelId];
     M699_NET *net = HuMemDirectMallocNum(HEAP_HEAP, sizeof(M699_NET), HU_MEMNUM_OVL);
 
-    Hu3DModelLayerSet(modelId, 3);
+    Hu3DModelLayerSet((s32)modelId, 3);
     obj->work[1] = modelId;
     model->hookData = net;
     fn_1_166F8(net, modelId);
