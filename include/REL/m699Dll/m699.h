@@ -42,7 +42,9 @@ typedef struct M699Camera_s {
     float scH; /* 0x94 */
     s32 state; /* 0x98 */
     s32 time; /* 0x9C */
-    u8 unkA0[0x18]; /* 0xA0 */
+    float rate; /* 0xA0 */
+    u8 unkA4[8]; /* 0xA4 */
+    HuVecF goal; /* 0xAC */
 } M699_CAMERA;
 
 typedef void (*M699_CAMHOOK)(OMOBJ *obj, s32 bit, u32 no);
@@ -163,6 +165,32 @@ typedef struct M699Shadow_s {
     HuVecF *pos; /* 0x08 */
 } M699_SHADOW;
 
+/* m699.c */
+extern OMOBJMAN *lbl_1_bss_188;
+extern s32 lbl_1_bss_184;
+extern s32 lbl_1_bss_180;
+extern s32 lbl_1_bss_17C;
+extern s32 lbl_1_bss_178;
+extern s32 lbl_1_bss_174;
+extern s32 lbl_1_bss_170;
+extern s32 lbl_1_bss_16C;
+extern s32 lbl_1_bss_168;
+extern s32 lbl_1_bss_164;
+extern s16 lbl_1_bss_15C[4];
+extern s16 lbl_1_bss_154[4];
+extern s16 lbl_1_bss_14C[4];
+extern s16 lbl_1_bss_144[4];
+extern s32 lbl_1_bss_140;
+extern M699_SPHERE lbl_1_bss_0[20];
+extern OM_CAMERA_VIEW lbl_1_data_0;
+extern HuVecF lbl_1_data_1C;
+extern HuVecF lbl_1_data_28;
+extern GXColor lbl_1_data_34;
+extern M699_FOG lbl_1_data_38[2];
+extern M699_SNDPARAM lbl_1_data_68[2];
+extern MGSEQ_PARAM lbl_1_data_B0;
+extern HuVecF lbl_1_data_D8;
+
 /* lib.c */
 extern s32 lbl_1_bss_190[80];
 extern s32 lbl_1_bss_2D0[80];
@@ -173,6 +201,35 @@ extern OMOBJ *lbl_1_bss_41C;
 extern OMOBJ *lbl_1_bss_420;
 extern HuVecF lbl_1_data_E8;
 extern GXColor lbl_1_data_F4;
+
+/* m699.c */
+void ObjectSetup(void);
+void fn_1_288(s16 mode, s16 frameNo);
+void fn_1_2C4(s16 mode, s16 frameNo);
+void fn_1_3A4(s16 mode, s16 frameNo);
+void fn_1_3F8(s16 mode, s16 frameNo);
+void fn_1_430(s16 mode, s16 frameNo);
+void fn_1_478(s16 mode, s16 frameNo);
+void fn_1_50C(s16 mode, s16 frameNo);
+void fn_1_680(s16 mode, s16 frameNo);
+void fn_1_6B8(s16 mode, s16 frameNo);
+void fn_1_6F0(s16 mode, s16 frameNo);
+s32 fn_1_71C(s16 mode, s16 frameNo);
+void fn_1_75C(float x, float y, float z, float radius);
+void fn_1_7C0(void);
+void fn_1_8EC(OMOBJ *obj, s32 bit, u32 no);
+void fn_1_EF0(void);
+void fn_1_1098(s32 time);
+s32 fn_1_10B8(s32 fileNo);
+s32 fn_1_10C0(void);
+s32 fn_1_10D0(void);
+void fn_1_10E0(s32 mode);
+s32 fn_1_1100(void);
+s32 fn_1_113C(s32 playerNo);
+s32 fn_1_1154(u32 no);
+void fn_1_1210(u32 playerNo, s32 no, s32 charNo);
+void fn_1_1248(u32 playerNo);
+s32 fn_1_1268(void);
 
 /* lib.c */
 void fn_1_12B8(OMOBJMAN *objman);
@@ -240,5 +297,29 @@ float fn_1_5134(HuVecF *a, HuVecF *b);
 float fn_1_5230(HuVecF *a, HuVecF *b);
 void fn_1_539C(HuVecF *a, HuVecF *b, float t, HuVecF *out);
 s32 fn_1_53F4(HuVecF *start, HuVecF *end, float gravity, float height, HuVecF *vel);
+
+/* player.c */
+void fn_1_5760(OMOBJMAN *objman);
+void fn_1_5958(void);
+
+/* object.c */
+void fn_1_FD3C(OMOBJMAN *objman);
+void fn_1_FE6C(void);
+HuVecF *fn_1_14778(u32 no);
+s32 fn_1_14F80(void);
+
+/* draw.c */
+void fn_1_15010(OMOBJMAN *objman);
+void fn_1_190C8(float a, float b);
+
+/* score.c */
+void fn_1_191B0(OMOBJMAN *objman);
+void fn_1_19238(void);
+s32 fn_1_1B650(s32 no);
+s32 fn_1_1B690(void);
+
+/* hit.c */
+void fn_1_1B6E4(OMOBJMAN *objman);
+void fn_1_1B76C(void);
 
 #endif
