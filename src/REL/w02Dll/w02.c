@@ -186,11 +186,6 @@ static inline float W02Sqrtf(float x)
     return x;
 }
 
-static inline void W02ThrowEffCreate(HuVecF pos, HuVecF rot)
-{
-    fn_1_17894(&pos, &rot, 16);
-}
-
 /* Retail calls sprintf unprototyped (no crclr before the call) */
 int sprintf();
 
@@ -5216,7 +5211,7 @@ void fn_1_13708(int playerNo, int masuId)
         dir = vec;
         mbev_CapVecRotGet(&vec, &vec);
         vec.x += 90.0f;
-        W02ThrowEffCreate(pos, vec);
+        fn_1_17894(pos, vec, 16);
         mbCameraShakeSet(30, 100.0f);
         mbAudFXPlay(0x5AC);
         omVibrate(playerNo, 20, 7, 3);
@@ -6083,7 +6078,7 @@ int fn_1_176E4(HuVecF pos, HuVecF vel, float scale, float rotSpeed, float animSp
 
 
 
-void fn_1_17894(HuVecF *pos, HuVecF *rot, int num)
+void fn_1_17894(HuVecF pos, HuVecF rot, int num)
 {
     int i;
     int angle;
@@ -6092,11 +6087,11 @@ void fn_1_17894(HuVecF *pos, HuVecF *rot, int num)
     HuVecF vel;
     GXColor color;
     Mtx mtx;
-    mtxRot(mtx, rot->x, rot->y, rot->z);
+    mtxRot(mtx, rot.x, rot.y, rot.z);
     for(i=0; i<num; i++) {
-        basePos.x = pos->x;
-        basePos.y = pos->y;
-        basePos.z = pos->z;
+        basePos.x = pos.x;
+        basePos.y = pos.y;
+        basePos.z = pos.z;
         angle = (360.0f/num)*i;
         vel.x = 0.075f*(100.0f*W02SinDeg(angle))*(0.9f+(0.1f*W02_RANDF()));
         vel.y = 0.0f;
