@@ -210,6 +210,283 @@ void fn_1_70C(float *x, float *y, float *z)
     *z = dst.z;
 }
 
+/* Computer player: finds the groups of a field (mode 0), or tries the group groupNo in every
+   column and returns the points of the best one (mode 1) */
+s32 fn_1_78C(s32 no, M678_ITEM *(*outField)[30], s32 mode, s32 groupNo, s32 *outMove)
+{
+    M678_ITEM *field[6][30] = { NULL };
+    M678_ITEM *baseField[6][30] = { NULL };
+    M678_ITEM *top[6] = { NULL };
+    M678_ITEM *unk80C[6][30] = { NULL };
+    s32 unk104[6] = { 0 };
+    s32 unkEC[6] = { 0 };
+    s32 unk1AC[102][4] = { 0 };
+    M678_ITEM *moved[30];
+    s32 baseRow[6];
+    s32 row[6];
+    s32 move;
+    s32 minX;
+    s32 maxX;
+    s32 best;
+    s32 bestMove;
+    s32 score;
+    s32 single;
+    M678_WORK *work;
+    s32 i;
+    s32 x;
+    s32 y;
+    M678_ITEM *itemP;
+    M678_ITEM *searchP;
+    M678_ITEM *item1;
+    M678_ITEM *item2;
+    M678_GROUP *group1;
+    M678_GROUP *group2;
+    M678_GROUP *groupP;
+    M678_ITEM *columnP;
+
+    minX = 0;
+    maxX = 0;
+    best = -50000;
+    bestMove = -100;
+    single = 0;
+    work = lbl_1_bss_15C[no]->data;
+    lbl_1_bss_2D0[no][mode] = 0;
+    while (mode == 1 && lbl_1_bss_2E0[no][0][groupNo].parent) {
+        groupNo = lbl_1_bss_2E0[no][0][groupNo].parent->no;
+    }
+    if (mode == 1) {
+        itemP = lbl_1_bss_2E0[no][0][groupNo].first;
+        if (itemP->type == 2 || itemP->type == 6 || itemP->type == 7) {
+            return -200000;
+        }
+        minX = 6;
+        maxX = -1;
+        while (itemP) {
+            minX = (minX > itemP->x) ? itemP->x : minX;
+            maxX = (maxX < itemP->x) ? itemP->x : maxX;
+            itemP = itemP->comNext[0];
+        }
+    }
+    for (i = 0; i < 102; i++) {
+        M678_ITEM *blockP = &lbl_1_bss_70A8[no][i];
+        M678_ITEM *downP;
+
+        searchP = NULL;
+        downP = NULL;
+        blockP->comGroup[mode] = NULL;
+        blockP->comPrev[mode] = blockP->comNext[mode] = NULL;
+        if (mode == 1) {
+            if (blockP->type && !top[(s32)(0.5f + blockP->x)]) {
+                M678_ITEM *topP;
+
+                for (topP = &lbl_1_bss_70A8[no][i]; topP; topP = topP->down) {
+                    top[(s32)(0.5f + blockP->x)] = topP;
+                }
+            }
+        } else {
+            blockP->up = blockP->down = NULL;
+            if (blockP->type && blockP->state != 5 && blockP->unk34 <= 0) {
+                float blockY = (blockP->state == 6) ? blockP->velY - 1000.0f : blockP->y;
+
+                for (searchP = top[(s32)blockP->x]; searchP; searchP = searchP->up) {
+                    if (!(searchP->y > blockY)) {
+                        break;
+                    }
+                    downP = searchP;
+                }
+                blockP->up = searchP;
+                if (searchP) {
+                    searchP->down = blockP;
+                }
+                blockP->down = downP;
+                if (downP) {
+                    downP->up = blockP;
+                }
+                if (!downP) {
+                    top[(s32)blockP->x] = blockP;
+                }
+            }
+        }
+    }
+    single = 1;
+    for (i = 0; i < 6; i++) {
+        s32 num = 0;
+        s32 found = 0;
+
+        columnP = top[i];
+        baseRow[i] = 29;
+        while (baseRow[i] > 0 && columnP) {
+            if (mode == 1 && columnP->comGroup[0] && columnP->comGroup[0]->no == groupNo) {
+                moved[num] = columnP;
+                num += (num < 30);
+                columnP = columnP->up;
+                found = 1;
+            } else {
+                field[i][baseRow[i]] = columnP;
+                baseRow[i] -= (baseRow[i] > 0);
+                if (found) {
+                    single = 0;
+                }
+                columnP = columnP->up;
+            }
+        }
+    }
+    if (mode == 1) {
+        memcpy(baseField, field, sizeof(field));
+    }
+    {
+        s32 fixed = (mode == 0) ? 0 : (lbl_1_bss_2E0[no][0][groupNo].first->type == 4);
+
+        for (move = 0; move < ((mode == 0) ? 1 : (fixed ? 1 : 6 - (maxX - minX))); move++) {
+            if (mode == 1) {
+                for (i = 0; i < 102; i++) {
+                    M678_ITEM *clearP = &lbl_1_bss_70A8[no][i];
+
+                    lbl_1_bss_2D0[no][mode] = 0;
+                    clearP->comGroup[mode] = NULL;
+                    clearP->comPrev[mode] = clearP->comNext[mode] = NULL;
+                }
+            }
+            if (mode == 1) {
+                M678_ITEM *moveP = lbl_1_bss_2E0[no][0][groupNo].first;
+
+                memcpy(field, baseField, sizeof(field));
+                memcpy(row, baseRow, sizeof(row));
+                if (!fixed) {
+                    while (moveP) {
+                        s32 column = 0.5f + moveP->x;
+
+                        column = move + (column - minX);
+                        field[column][row[column]] = moveP;
+                        row[column] -= (row[column] > 0);
+                        moveP = moveP->comNext[0];
+                    }
+                    if (single && move == minX) {
+                        continue;
+                    }
+                }
+            }
+            for (x = 0; x < 6; x++) {
+                for (y = -15; y < 15; y++) {
+                    if (field[x][y + 15]) {
+                        if (!field[x][y + 15]->comGroup[mode] && (mode != 0 || y != 14)) {
+                            M678_GROUP *newP = &lbl_1_bss_2E0[no][mode][lbl_1_bss_2D0[no][mode]];
+                            M678_ITEM *firstP = field[x][y + 15];
+
+                            newP->parent = NULL;
+                            newP->num = 1;
+                            newP->first = firstP;
+                            newP->last = firstP;
+                            lbl_1_bss_2D0[no][mode] += (lbl_1_bss_2D0[no][mode] < 102);
+                            firstP->comPrev[mode] = firstP->comNext[mode] = NULL;
+                            firstP->comGroup[mode] = newP;
+                        }
+                        for (i = 0; i < 2; i++) {
+                            s32 ofsX[2] = { 1, 0 };
+                            s32 ofsY[2] = { 0, 1 };
+
+                            if (lbl_1_bss_2D0[no][mode] < 102 && x + ofsX[i] >= 0 && x + ofsX[i] < 6 && y + ofsY[i] >= -15 && y + ofsY[i] < 15
+                                && field[x + ofsX[i]][y + ofsY[i] + 15]) {
+                                item1 = field[x][y + 15];
+                                item2 = field[x + ofsX[i]][y + ofsY[i] + 15];
+                                if (item1->color && item2->color && item1->color == item2->color && (mode == 1 || (item1->type == 1 && item2->type == 1))
+                                    && (!item1->comGroup[mode] || !item2->comGroup[mode] || item1->comGroup[mode] != item2->comGroup[mode])) {
+                                    group1 = item1->comGroup[mode];
+                                    group2 = item2->comGroup[mode];
+                                    while (group1 && group1->parent) {
+                                        group1 = group1->parent;
+                                    }
+                                    while (group2 && group2->parent) {
+                                        group2 = group2->parent;
+                                    }
+                                    groupP = (!group1 && !group2) ? NULL : (!group1 ? group2 : group1);
+                                    if (group1 && group2 && group1 != group2) {
+                                        group2->parent = group1;
+                                        group1->last->comNext[mode] = group2->first;
+                                        group2->first->comPrev[mode] = group1->last;
+                                        group1->last = group2->last;
+                                        group1->num += group2->num;
+                                        group2->num = 0;
+                                    } else if (!groupP) {
+                                        if (mode == 1) {
+                                            groupP = &lbl_1_bss_2E0[no][mode][lbl_1_bss_2D0[no][mode]];
+                                            groupP->parent = NULL;
+                                            groupP->num = 2;
+                                            groupP->first = item1;
+                                            groupP->last = item2;
+                                            lbl_1_bss_2D0[no][mode] += (lbl_1_bss_2D0[no][mode] < 102);
+                                            item1->comNext[mode] = item2;
+                                            item2->comPrev[mode] = item1;
+                                            item2->comGroup[mode] = groupP;
+                                            item1->comGroup[mode] = groupP;
+                                        }
+                                    } else if (groupP == group1) {
+                                        group1->num++;
+                                        group1->last->comNext[mode] = item2;
+                                        item2->comPrev[mode] = group1->last;
+                                        item2->comGroup[mode] = group1;
+                                        group1->last = item2;
+                                    } else if (groupP == group2) {
+                                        group2->num++;
+                                        group2->last->comNext[mode] = item1;
+                                        item1->comPrev[mode] = group2->last;
+                                        item1->comGroup[mode] = group2;
+                                        group2->last = item1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if (mode == 1) {
+                score = 0;
+                for (i = 0; i < lbl_1_bss_2D0[no][1]; i++) {
+                    M678_GROUP *scoreP = &lbl_1_bss_2E0[no][1][i];
+                    M678_ITEM *firstP;
+                    s32 chain = 0;
+
+                    if (!scoreP->parent) {
+                        firstP = scoreP->first;
+                        score += (scoreP->num >= 5) ? scoreP->num * 20 + 150 + chain * 150 : ((scoreP->num <= 1) ? 0 : scoreP->num * 20 + chain * 5);
+                    }
+                }
+                {
+                    s32 groupScore = score;
+
+                    for (i = 0; i < 6; i++) {
+                        s32 height = 29 - row[i];
+
+                        score += (height >= -4 && height <= 6) ? 300
+                            : (height < 4)                     ? 300 - (4 - height) * 5
+                            : (height > 11)                    ? -1500 - (height - 11) * 500
+                            : (height > 10)                    ? -1000
+                            : (height > 9)                     ? -300
+                            : (height > 6)                     ? 300 - (height - 6) * 10
+                                                               : 0;
+                    }
+                }
+                if (lbl_1_bss_2E0[no][0][groupNo].first && lbl_1_bss_2E0[no][0][groupNo].first->type == 4) {
+                    M678_ITEM *starP = lbl_1_bss_2E0[no][0][groupNo].first;
+
+                    score += 10.0 - fabs(work->x - starP->x) - fabs(work->y - starP->y);
+                }
+                if (best < score) {
+                    bestMove = -minX + move;
+                    best = score;
+                }
+            }
+        }
+    }
+    if (outField) {
+        memcpy(outField, field, sizeof(field));
+    }
+    if (outMove) {
+        *outMove = bestMove;
+    }
+    return best;
+}
+
 float fn_1_4DEC(float t, float accel, float flat, float decel)
 {
     float total = decel / 2.0f + (accel / 2.0f + flat);
@@ -580,7 +857,7 @@ void fn_1_11148(OMOBJ *obj)
         sprId = HuSprCreate(anim, i + 52, 0);
         HuSprGrpMemberSet(lbl_1_bss_11C, i, sprId);
         HuSprAttrSet(lbl_1_bss_11C, i, 4);
-        HuSprTPLvlSet(lbl_1_bss_11C, i, 1.0f - i * 0.25f);
+        HuSprTPLvlSet(lbl_1_bss_11C, i, 1.0f - i / 4.0f);
     }
     for (i = (lbl_1_bss_8 == 1) ? 0 : 5; i <= ((lbl_1_bss_8 == 1) ? 5 : 6); i++) {
         float posX[2][7] = {
