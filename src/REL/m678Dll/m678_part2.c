@@ -46,7 +46,6 @@ void fn_1_4FB0(OMOBJ *obj)
             float sp368;
             float sp364;
             s32 sp360;
-            float f18;
 
             lbl_1_bss_2F80[no] = 0;
             sp388[no] = lbl_1_data_E8[no];
@@ -380,10 +379,9 @@ void fn_1_4FB0(OMOBJ *obj)
                     s32 sp320 = 0;
 
                     for (i = 0; i < 3; i++) {
-                        j = (s32)(6.0f * ((float)rand8() / 256.0f));
-                        if (sp490[j] != 0 || lbl_1_data_1AC[no][j] != 0) {
-                            continue;
-                        }
+                        do {
+                            j = (s32)(6.0f * ((float)rand8() / 256.0f));
+                        } while (sp490[j] != 0 || lbl_1_data_1AC[no][j] != 0);
                         sp490[j] = lbl_1_data_1AC[no][j] = 1;
                         sp418[i] = j;
                         for (j = 0; j < 6; j++) {
@@ -405,7 +403,7 @@ void fn_1_4FB0(OMOBJ *obj)
                             sp31C->color = 0;
                             sp31C->x = (float)sp418[j];
                             sp31C->y = 16.0f;
-                            sp31C->velY = -1.0f * ((sqrtf(0.0009765625f + 4.0f * (2.0f * (0.03125f * (4.0f + (sp31C->y - sp4C0[sp418[j]]))))) - 0.03125f) * 0.5f) - 0.03125f;
+                            sp31C->velY = -1.0f * ((sqrtf(0.0009765625f + 4.0f * (2.0f * (0.03125f * (4.0f + (sp31C->y - sp4C0[sp418[j]]))))) - 0.03125f) / 2.0f) - 0.03125f;
                             sp31C->unk10 = -1;
                             sp31C->state = 6;
                             sp31C->unk14 = 0;
@@ -580,7 +578,7 @@ void fn_1_4FB0(OMOBJ *obj)
                                     r21->last->next = r19->first;
                                     r19->first->prev = r21->last;
                                     r21->last = r19->last;
-                                    r21->num = r21->num + r19->num;
+                                    r21->num += r19->num;
                                     r21->unk0C = (r21->unk0C > r19->unk0C) ? r21->unk0C : r19->unk0C;
                                     r21->unk10 = (r21->unk10 < r19->unk10) ? r21->unk10 : r19->unk10;
                                 } else if (!sp2E4) {
@@ -602,7 +600,7 @@ void fn_1_4FB0(OMOBJ *obj)
                                     for (sp2E0 = r21->first; sp2E0 && sp2E0 != r24; sp2E0 = sp2E0->next) {
                                     }
                                     if (sp2E0 != r24) {
-                                        r21->num = r21->num + 1;
+                                        r21->num++;
                                         r21->unk0C = (r24->unk18 > r21->unk0C) ? r24->unk18 : r21->unk0C;
                                         r21->last->next = r24;
                                         r24->prev = r21->last;
@@ -615,7 +613,7 @@ void fn_1_4FB0(OMOBJ *obj)
                                     for (sp2DC = r19->first; sp2DC && sp2DC != r26; sp2DC = sp2DC->next) {
                                     }
                                     if (sp2DC != r26) {
-                                        r19->num = r19->num + 1;
+                                        r19->num++;
                                         r19->unk0C = (r19->unk0C > r26->unk18) ? r19->unk0C : r26->unk18;
                                         r19->last->next = r26;
                                         r26->prev = r19->last;
@@ -763,7 +761,7 @@ void fn_1_4FB0(OMOBJ *obj)
 
                         for (sp2B0 = sp2B4->first; sp2B0; sp2B0 = sp2B0->next) {
                             if (sp2B0->type >= 6 && sp2B0->type <= 7) {
-                                s32 sp2AC = (no + (((rand8() % 2 != 0) ? -1 : 1) + lbl_1_bss_8)) % lbl_1_bss_8;
+                                s32 sp2AC = (no + ((rand8() % 2 != 0) ? -1 : 1) + lbl_1_bss_8) % lbl_1_bss_8;
                                 s32 sp2A8 = sp2B0->type - 6;
 
                                 if ((lbl_1_bss_5E70[sp2AC][sp2A8] + 1) % 128 != lbl_1_bss_5E80[sp2AC][sp2A8]) {
@@ -1042,7 +1040,7 @@ void fn_1_4FB0(OMOBJ *obj)
                                             }
                                             r22->state = 0;
                                             r22->unk14 = (sp260 == 0) ? sp25C : 0;
-                                            r22->y = r22->y + f30;
+                                            r22->y += f30;
                                             r22->velY = f22;
                                             r22->unk40 = -1;
                                         } else if (f30 > 0.0f && sp260 != 3) {
@@ -1078,7 +1076,7 @@ void fn_1_4FB0(OMOBJ *obj)
                                                 }
                                             }
                                             if (sp250 != 0) {
-                                                r29->velY = -1.0f * ((sqrtf(0.5009765625f) - 0.03125f) * 0.5f) - 0.03125f;
+                                                r29->velY = -1.0f * ((sqrtf(0.5009765625f) - 0.03125f) / 2.0f) - 0.03125f;
                                             } else {
                                                 r29->y = f19 - 1.0f;
                                                 sp264 = 1;
@@ -1186,8 +1184,8 @@ void fn_1_4FB0(OMOBJ *obj)
                 Hu3DMotionTimeSet(lbl_1_bss_15C[no]->mdlId[1], (float)sp240);
             }
             Hu3DModelPosSet(lbl_1_bss_15C[no]->mdlId[1], 60.0f * (work[no]->x - 0.25f + lbl_1_data_60[no]) + (float)((lbl_1_bss_8 <= 1) ? 0 : ((no == 0) ? -350 : 350)) - 150.0f, -54.0f * (1.5f + (0.6f + work[no]->y + lbl_1_data_68[no] - 15.0f)), 20.0f);
-            f18 = 0.0f;
             {
+                float f18 = 0.0f;
                 float sp23C = 0.0f;
                 float sp238 = 0.0f;
                 s32 sp234 = 0;
@@ -1247,7 +1245,7 @@ void fn_1_4FB0(OMOBJ *obj)
 
                 if (sp21C->time != 0) {
                     sp21C->time++;
-sp21C->x;
+                    sp21C->y -= 0.0f; /* a speed of 0: compiled to the load of the pointer alone */
                     if (sp21C->time >= 40) {
                         sp21C->time = 0;
                     }
