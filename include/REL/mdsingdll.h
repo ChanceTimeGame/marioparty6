@@ -513,7 +513,7 @@ s16 fn_1_19D28(void);
 s32 fn_1_1A494(void);
 s32 fn_1_1A610(void);
 s16 fn_1_1AA1C(s16 backF);
-s16 fn_1_1B5EC(); /* called with 0, which it never reads */
+s16 fn_1_1B5EC(s16 flag);
 s16 fn_1_1C138(s16 backF);
 s16 fn_1_1C3A8(s16 backF);
 s16 fn_1_1D174(void);

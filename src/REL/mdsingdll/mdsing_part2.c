@@ -203,7 +203,7 @@ s16 fn_1_1AA1C(s16 backF)
     return result;
 }
 
-s16 fn_1_1B5EC() /* called with 0, which it never reads */
+s16 fn_1_1B5EC(s16 flag) /* called with 0, which it never reads */
 {
     s16 result = 0;
     while (1) {
@@ -469,7 +469,7 @@ void fn_1_1F30C(void)
     }
 }
 
-s16 fn_1_20624(s16 flag)
+s16 fn_1_20624(s16 flag) /* called with 0, which it never reads */
 {
     s16 mode = 0;
     s16 result = 0;
