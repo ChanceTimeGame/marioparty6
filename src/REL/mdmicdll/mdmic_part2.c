@@ -495,7 +495,7 @@ void MdMicItemFocus(s16 no)
         MdMicSmoothV(&vec, &lbl_1_data_8BC[no + 72], 5.0f);
     }
     Hu3DModelPosSetV(panel->mdlId, &vec);
-    if (++panel->time > 30) {
+    if (panel->time++ > 30) {
         panel->time = 35;
         Hu3DModelRotGet(panel->mdlId, &vec);
         vec.y += 3.0f;
@@ -505,7 +505,7 @@ void MdMicItemFocus(s16 no)
         Hu3DModelRotSetV(panel->mdlId, &vec);
     }
     Hu3DModelScaleGet(panel->mdlId, &vec);
-    vec.x = vec.y = MdMicSmooth(vec.x, 2.25f, 5.0f);
+    vec.y = vec.x = MdMicSmooth(vec.x, 2.25f, 5.0f);
     Hu3DModelScaleSetV(panel->mdlId, &vec);
     Hu3DModelLayerSet(panel->mdlId, 2);
 }
@@ -626,11 +626,9 @@ void MdMicItemRotReset(OMOBJ *obj)
 
 s16 lbl_1_data_F56[5] = { 665, 666, 667, 669, 670 };
 
-static inline s32 MdMicMgNoGet(void)
+static inline int MdMicMgNoGet(void)
 {
-    s32 mgNo = GwSystem.mgNo + 601;
-
-    return mgNo;
+    return GwSystem.mgNo + 601;
 }
 
 void MdMicItemOpen(OMOBJ *obj)
