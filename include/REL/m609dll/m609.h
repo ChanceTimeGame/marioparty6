@@ -417,7 +417,7 @@ void fn_1_CA6C(MGACTOR *actor, int param);
 void fn_1_E4D4(void);
 void fn_1_F8A8(void);
 void fn_1_FDE0(void);
-s16 fn_1_101AC(void);
+s32 fn_1_101AC(void);
 
 /* end.c (0x1115C-): fn_1_1115C, fn_1_111A8, fn_1_11658, fn_1_1183C and fn_1_1188C (s32) likewise */
 s16 fn_1_118BC(void);
