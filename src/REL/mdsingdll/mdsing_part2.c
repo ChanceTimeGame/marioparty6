@@ -140,7 +140,7 @@ s16 fn_1_19D28(void)
     return result;
 }
 
-void fn_1_1A494(void)
+s32 fn_1_1A494(void) /* returns nothing; the callers ignore the result */
 {
     HuVecF pos;
     Hu3DModelPosGet(lbl_1_bss_C->mdlId[0], &pos);
@@ -327,13 +327,12 @@ s16 fn_1_1C3A8(s16 backF)
 
 s16 fn_1_1D174(void)
 {
-    s16 result;
+    s16 result = 0;
     MdSingPanelFuncStart(fn_1_10B18);
     HuPrcVSleep();
     MdSingHostBReactSet();
     MdSingMainWinMesSet(3, 0xF000A, 1);
-    result = MdSingMainWinChoiceGet(2);
-    if (result == 0) {
+    if ((result = MdSingMainWinChoiceGet(2)) == 0) {
         MdSingMainWinMesSet(3, 0xF000C, 1);
         HuPrcSleep(60);
         MdSingHostItemThrowSet();
@@ -344,8 +343,7 @@ s16 fn_1_1D174(void)
     } else {
         MdSingHostBReactSet();
         MdSingMainWinMesSet(3, 0xF000B, 1);
-        result = MdSingMainWinChoiceGet(2);
-        if (result == 0) {
+        if ((result = MdSingMainWinChoiceGet(2)) == 0) {
             MdSingPanelFuncStart(fn_1_1241C);
             result = 1;
         } else {
