@@ -688,6 +688,20 @@ s32 fn_1_1B688(void);
 s32 fn_1_1B690(void);
 
 /* hit.c */
+void fn_1_1B6E4(OMOBJMAN *objman);
+void fn_1_1B76C(void);
+void fn_1_1B770(OMOBJ *obj);
+void fn_1_1B780(OMOBJ *obj);
+s32 fn_1_1BED0(M699_COL *col, M699_COL *other);
+s32 fn_1_1C280(M699_COL *col, M699_FIELDCYL *field);
+s32 fn_1_1C4D4(M699_COL *col, M699_FIELDWALL *field);
+s32 fn_1_1C7C0(M699_COL *col, M699_FIELDBOX *field);
+s32 fn_1_1CA4C(M699_COL *col, M699_FIELDBOX *field);
+s32 fn_1_1CB70(s32 axis, M699_COL *col, M699_FIELDBOX *field, float t);
+s32 fn_1_1CD80(M699_COL *col, M699_FIELDBOX *field);
+s32 fn_1_1CE08(M699_COL *col, M699_FIELDRING *field);
+s32 fn_1_1CF50(M699_COL *col, M699_FIELDRING *field, HuVecF *push);
+s32 fn_1_1D3E4(M699_COL *col, M699_FIELDRING *field);
 s32 fn_1_1D6BC(M699_COL *col);
 s32 fn_1_1D734(void *field);
 void fn_1_1D7AC(s32 no);
