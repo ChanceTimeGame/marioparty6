@@ -768,7 +768,7 @@ void MdMicAllKill(void)
     MdMicPicKill(lbl_1_bss_8);
     MdMicHostKill(lbl_1_bss_C);
     MdMicCharMdlKill(lbl_1_bss_14);
-    MdMicInfoWinKill();
+    MdMicIconKill();
     MdMicMarkerObjKill(lbl_1_bss_1C[0]);
     MdMicDescWinKill();
     fn_1_3BE34();

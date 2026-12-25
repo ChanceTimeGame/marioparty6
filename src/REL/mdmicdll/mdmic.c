@@ -1057,10 +1057,10 @@ void MdMicDescWinKill(void)
 
 void MdMicTimeSet(s32 time, s16 mdlId)
 {
+    OMOBJ *obj = lbl_1_bss_38;
+    s32 min;
     s32 sec;
     s32 msec;
-    s32 min;
-    OMOBJ *obj = lbl_1_bss_38;
     if (lbl_1_bss_9DC.modeNo == 1) {
         obj->work[0] = mdlId;
         obj->work[1] = 1;
@@ -1919,10 +1919,7 @@ void MdMicIconInit(OMOBJ *obj)
 
 void MdMicIconKill(void)
 {
-    s16 i;
-    for (i = 0; i < 2; i++) {
-        HuWinExKill(lbl_1_bss_114[i]);
-    }
+    MdMicInfoWinKill();
 }
 
 void MdMicMarkPosSet(s16 memberNo, HuVecF *pos, float ofsX, float ofsY)
