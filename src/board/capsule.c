@@ -3652,7 +3652,7 @@ s16 mbCapMasuDispTypeGet(s16 masuId)
 
 int mbCapSelectMasuNum(int masuId)
 {
-    return mbCapSelectMasuBackNum(masuId)+mbCapSelectMasuFrontNum(masuId);
+    return mbCapSelectMasuFrontNum(masuId)+mbCapSelectMasuBackNum(masuId);
 }
 
 int mbCapSelectMasuFrontNum(int masuId)
