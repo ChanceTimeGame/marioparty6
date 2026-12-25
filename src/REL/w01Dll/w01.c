@@ -3524,7 +3524,7 @@ void fn_1_DEA4(void)
     }
 }
 
-static inline void W01PlayerMasuNextSet(int playerNo, s16 num)
+static inline void W01PlayerMasuNextSet(int playerNo, int num)
 {
     mbPlayerWorkGet(playerNo)->masuNext = num;
 }
@@ -4776,7 +4776,7 @@ void fn_1_1330C(void)
     lbl_1_bss_48C.z += 0.1f * (lbl_1_bss_480.z - lbl_1_bss_48C.z);
     if (frandf() < 0.01f) {
         dayF = GwSystem.curTime == 0;
-        lbl_1_bss_480.x = (100.0f * (8.0f * frandf())) + (dayF ? 100.0f : 800.0f);
+        lbl_1_bss_480.x = (dayF ? 100.0f : 800.0f) + (100.0f * (8.0f * frandf()));
         lbl_1_bss_480.y = 0.0f;
         lbl_1_bss_480.z = 0.0f;
     }
@@ -4961,18 +4961,17 @@ float fn_1_142B0(W01_CURVEFUNC func, HuVecF *a, HuVecF *b, HuVecF *c, HuVecF *d,
 
 float fn_1_144C0(W01_CURVEFUNC func, HuVecF *a, HuVecF *b, HuVecF *c, HuVecF *d, float t, float len, int maxIter)
 {
-    float eps;
     int i;
     float diff;
     float speed;
     float prev;
+    float eps;
 
     eps = 0.1f;
     i = 0;
     do {
         diff = fn_1_142B0(func, a, b, c, d, t) - len;
-        speed = func(a, b, c, d, t);
-        if (fabsf2(speed) < eps) {
+        if (fabs(speed = func(a, b, c, d, t)) < eps) {
             speed = 1.0f;
         }
         prev = t;
@@ -4984,18 +4983,17 @@ float fn_1_144C0(W01_CURVEFUNC func, HuVecF *a, HuVecF *b, HuVecF *c, HuVecF *d,
 
 float fn_1_147DC(W01_CURVEFUNC func, HuVecF *a, HuVecF *b, HuVecF *c, HuVecF *d, float t, float len, int maxIter)
 {
-    float eps;
     int i;
     float diff;
     float speed;
     float prev;
+    float eps;
 
     eps = 0.1f;
     i = 0;
     do {
         diff = fn_1_14108(func, a, b, c, d, t) - len;
-        speed = func(a, b, c, d, t);
-        if (fabsf2(speed) < eps) {
+        if (fabs(speed = func(a, b, c, d, t)) < eps) {
             speed = 1.0f;
         }
         prev = t;

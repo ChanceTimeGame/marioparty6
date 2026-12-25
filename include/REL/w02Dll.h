@@ -459,6 +459,6 @@ void fn_1_17474(OMOBJ *obj);
 void fn_1_17688(void);
 int fn_1_1769C(void);
 int fn_1_176E4(HuVecF pos, HuVecF vel, float scale, float rotSpeed, float animSpeed, GXColor color);
-void fn_1_17894(HuVecF *pos, HuVecF *rot, int num);
+void fn_1_17894(HuVecF pos, HuVecF rot, int num);
 
 #endif

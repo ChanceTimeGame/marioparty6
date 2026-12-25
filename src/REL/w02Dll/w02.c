@@ -17,8 +17,10 @@
 #include "game/sprite.h"
 #include "game/wipe.h"
 #include "game/board/audio.h"
+#include "game/board/branch.h"
 #include "game/board/camera.h"
 #include "game/board/capevent.h"
+#include "game/board/capselect.h"
 #include "game/board/capsule.h"
 #include "game/board/coin.h"
 #include "game/board/comchoice.h"
@@ -184,11 +186,6 @@ static inline float W02Sqrtf(float x)
     return x;
 }
 
-static inline void W02ThrowEffCreate(HuVecF pos, HuVecF rot)
-{
-    fn_1_17894(&pos, &rot, 16);
-}
-
 /* Retail calls sprintf unprototyped (no crclr before the call) */
 int sprintf();
 
@@ -278,8 +275,7 @@ void fn_1_F4(void)
     for (i = 0; i < 16; i++) {
         mbObjHookSet(lbl_1_bss_5C, lbl_1_data_1C0[i], objId);
     }
-    objId = mbObjCreate(W02_DATANUM(6), NULL, FALSE);
-    work->unk12C8 = objId;
+    work->unk12C8 = objId = mbObjCreate(W02_DATANUM(6), NULL, FALSE);
     mbObjMotionSpeedSet(objId, 0.0f);
     objId = mbObjCreate(W02_DATANUM(9), NULL, FALSE);
     for (i = 0; i < 5; i++) {
@@ -307,8 +303,7 @@ void fn_1_F4(void)
         mbObjHookSet(lbl_1_bss_5C, lbl_1_data_418[i], objId);
     }
     for (i = 0; i < 3; i++) {
-        objId = mbObjCreate(W02_DATANUM(8), NULL, TRUE);
-        work->unk12BC[i] = objId;
+        work->unk12BC[i] = objId = mbObjCreate(W02_DATANUM(8), NULL, TRUE);
         mbObjMotionSpeedSet(objId, 0.0f);
         mbObjPosSetV(objId, &lbl_1_data_0[i]);
         mbObjRotSetV(objId, &lbl_1_data_24[i]);
@@ -330,8 +325,7 @@ void fn_1_F4(void)
     }
     objId = mbObjCreate(W02_DATANUM(16), NULL, FALSE);
     mbObjLayerSet(objId, 1);
-    objId = mbObjCreate(W02_DATANUM(48), NULL, FALSE);
-    work->unk12CC = objId;
+    work->unk12CC = objId = mbObjCreate(W02_DATANUM(48), NULL, FALSE);
     mbObjAttrSet(objId, 0x40000001);
     mbObjDispSet(objId, FALSE);
     objId = mbObjCreate(W02_DATANUM(49), NULL, FALSE);
@@ -340,16 +334,13 @@ void fn_1_F4(void)
     mbObjHookSet(objId, "dronehook1", work->unk12CC);
     mbObjHookSet(objId, "dronehook2", work->unk12CC);
     mbObjHookSet(objId, "dronehook3", work->unk12CC);
-    objId = mbObjCreate(W02_DATANUM(19), NULL, FALSE);
-    work->unk12D0 = objId;
+    work->unk12D0 = objId = mbObjCreate(W02_DATANUM(19), NULL, FALSE);
     mbObjAttrSet(objId, 0x40000001);
     mbObjDispSet(objId, FALSE);
     for (i = 0; i < 5; i++) {
-        objId = mbObjCreate(W02_DATANUM(22), NULL, TRUE);
-        work->unk12D4[i] = objId;
+        work->unk12D4[i] = objId = mbObjCreate(W02_DATANUM(22), NULL, TRUE);
         mbObjAttrSet(objId, 0x40000001);
-        t = W02_RANDF();
-        mbObjMotionTimeSet(objId, mbObjMotionMaxTimeGet(objId) * t);
+        mbObjMotionTimeSet(objId, mbObjMotionMaxTimeGet(objId) * W02_RANDF());
         mbObjMotionSpeedSet(objId, 0.8f + 4.0f * (-0.5f + W02_RANDF()));
         if (i == 0) {
             mbObjScaleSet(objId, 1.0f, 1.0f, 1.0f);
@@ -386,36 +377,30 @@ void fn_1_F4(void)
     }
     work->unk1378 = 1;
     fn_1_A914();
-    objId = mbObjCreate(W02_DATANUM(40), NULL, FALSE);
-    work->unk1210 = objId;
+    work->unk1210 = objId = mbObjCreate(W02_DATANUM(40), NULL, FALSE);
     if (GwSystem.curTime == 0) {
         mbObjMotionTimeSet(objId, 0.0f);
     } else {
         mbObjMotionTimeSet(objId, mbObjMotionMaxTimeGet(objId) / 2);
     }
     mbObjMotionSpeedSet(objId, 0.0f);
-    objId = mbObjCreate(W02_DATANUM(50), NULL, FALSE);
-    work->unk121C = objId;
+    work->unk121C = objId = mbObjCreate(W02_DATANUM(50), NULL, FALSE);
     mbObjAttrSet(objId, 0x40000001);
     mbObjLayerSet(objId, 3);
     mbObjDispSet(objId, FALSE);
-    objId = mbObjCreate(W02_DATANUM(51), NULL, FALSE);
-    work->unk1220 = objId;
+    work->unk1220 = objId = mbObjCreate(W02_DATANUM(51), NULL, FALSE);
     mbObjHookSet(work->unk121C, "leverhook", objId);
     mbObjAttrSet(objId, 0x40000001);
     mbObjLayerSet(objId, 3);
-    objId = mbObjCreate(W02_DATANUM(52), NULL, FALSE);
-    work->unk1284 = objId;
+    work->unk1284 = objId = mbObjCreate(W02_DATANUM(52), NULL, FALSE);
     mbObjAttrSet(objId, 0x40000001);
     mbObjLayerSet(objId, 3);
     mbObjDispSet(objId, FALSE);
-    objId = mbObjCreate(W02_DATANUM(53), NULL, FALSE);
-    work->unk1288 = objId;
+    work->unk1288 = objId = mbObjCreate(W02_DATANUM(53), NULL, FALSE);
     mbObjHookSet(work->unk1284, "lever2hook", objId);
     mbObjLayerSet(objId, 3);
     mbObjAttrSet(objId, 0x40000001);
-    objId = mbObjCreate(W02_DATANUM(54), NULL, FALSE);
-    work->unk128C = objId;
+    work->unk128C = objId = mbObjCreate(W02_DATANUM(54), NULL, FALSE);
     mbObjHookSet(work->unk1288, "lifthook", objId);
     mbObjLayerSet(objId, 3);
     mbObjMotionSpeedSet(objId, 0.0f);
@@ -887,11 +872,10 @@ void fn_1_3CC8(void)
     W02_WORK *work = lbl_1_bss_8;
     int i;
     int j;
-    int objId;
     W02_HOOKMASU *hookMasu;
+    int objId;
 
-    objId = mbObjCreate(W02DataNumGet(DATANUM(DATA_w02, 20)), NULL, FALSE);
-    work->mapObjId = objId;
+    work->mapObjId = objId = mbObjCreate(W02DataNumGet(DATANUM(DATA_w02, 20)), NULL, FALSE);
     mbObjMotionSpeedSet(objId, 0.0f);
     Hu3DMotionCalc(mbObjModelIDGet(objId));
     work->rotateF = FALSE;
@@ -1103,27 +1087,21 @@ void fn_1_471C(void)
     int objId;
     OMOBJ *obj;
 
-    objId = mbObjCreate(W02DataNumGet(DATANUM(DATA_w02, 42)), NULL, FALSE);
-    work->row[0].objId = objId;
+    work->row[0].objId = objId = mbObjCreate(W02DataNumGet(DATANUM(DATA_w02, 42)), NULL, FALSE);
     mbObjAttrSet(objId, 0x40000001);
     mbObjMotionSpeedSet(objId, 0.0f);
-    objId = mbObjCreate(W02DataNumGet(DATANUM(DATA_w02, 43)), NULL, FALSE);
-    work->row[1].objId = objId;
+    work->row[1].objId = objId = mbObjCreate(W02DataNumGet(DATANUM(DATA_w02, 43)), NULL, FALSE);
     mbObjAttrSet(objId, 0x40000001);
     mbObjMotionSpeedSet(objId, 0.0f);
-    objId = mbObjCreate(W02DataNumGet(DATANUM(DATA_w02, 44)), NULL, FALSE);
-    work->row[2].objId = objId;
+    work->row[2].objId = objId = mbObjCreate(W02DataNumGet(DATANUM(DATA_w02, 44)), NULL, FALSE);
     mbObjAttrSet(objId, 0x40000001);
     mbObjMotionSpeedSet(objId, 0.0f);
-    objId = mbObjCreate(W02DataNumGet(DATANUM(DATA_w02, 45)), NULL, FALSE);
-    work->row[3].objId = objId;
+    work->row[3].objId = objId = mbObjCreate(W02DataNumGet(DATANUM(DATA_w02, 45)), NULL, FALSE);
     mbObjAttrSet(objId, 0x40000001);
     mbObjMotionSpeedSet(objId, 0.0f);
-    objId = mbObjCreate(W02DataNumGet(DATANUM(DATA_w02, 47)), NULL, FALSE);
-    work->row[4].objId = objId;
+    work->row[4].objId = objId = mbObjCreate(W02DataNumGet(DATANUM(DATA_w02, 47)), NULL, FALSE);
     mbObjMotionSpeedSet(objId, 0.0f);
-    objId = mbObjCreate(W02DataNumGet(DATANUM(DATA_w02, 46)), NULL, FALSE);
-    work->unk1188 = objId;
+    work->unk1188 = objId = mbObjCreate(W02DataNumGet(DATANUM(DATA_w02, 46)), NULL, FALSE);
     mbObjAttrSet(objId, 0x40000001);
     mbObjMotionSpeedSet(objId, 3.0f);
 
@@ -3695,16 +3673,16 @@ HuVecF lbl_1_data_BA8 = { 0.0f, 200.0f, -400.0f };
 void fn_1_E074(int playerNo)
 {
     W02_WORK *work = lbl_1_bss_8;
-    BOOL endF;
     int i;
     int coinNum;
     int time;
-    int coinTotal;
     int camObjId;
+    int coinTotal;
     int choice;
-    int fanSeNo;
     int motNo;
     int coinDispId;
+    int fanSeNo;
+    BOOL endF;
     BOOL btnF;
     int j;
     BOOL seF;
@@ -3712,7 +3690,7 @@ void fn_1_E074(int playerNo)
     int helpWinId;
     s32 statId;
     float t;
-    int motTbl[5];
+    int motTbl[16];
     HuVecF a;
     HuVecF b;
     HuVecF pos;
@@ -3746,8 +3724,7 @@ void fn_1_E074(int playerNo)
     while(!mbPlayerRotateCheck(playerNo)) {
         HuPrcVSleep();
     }
-    statId = mbBGRead(0x100000);
-    if(statId != -1) {
+    if ((statId = mbBGRead(0x100000)) != -1) {
         mbBGReadWait(statId);
     }
     HuPrcSleep(2);
@@ -4910,6 +4887,7 @@ void fn_1_13708(int playerNo, int masuId)
     HuVecF vec;
     char numStr[16];
     s32 statId;
+    int choice;
     int choiceNum;
     int camObjId;
     int coin;
@@ -4932,7 +4910,6 @@ void fn_1_13708(int playerNo, int masuId)
     int b;
     int j;
     int capIdx;
-    int choice;
     float t;
     float speed;
     float angle;
@@ -4948,8 +4925,7 @@ void fn_1_13708(int playerNo, int masuId)
     masuC = mbMasuAttrFindLink(masuB, 0x2000);
     mbMasuPosGet(masuA, &posA);
     mbMasuPosGet(masuB, &posB);
-    statId = mbBGRead(DATANUM(DATA_capsulechar3, 0));
-    if (statId != -1) {
+    if ((statId = mbBGRead(DATANUM(DATA_capsulechar3, 0))) != -1) {
         mbBGReadWait(statId);
     }
     motTbl[0] = DATANUM(DATA_capsulechar3, 1);
@@ -5199,7 +5175,7 @@ void fn_1_13708(int playerNo, int masuId)
         PSVECSubtract(&throwP->end, &throwP->start, &pos);
         target = HuAtan(pos.x, pos.z);
         rotY = fabs(mbev_CapAngleWrap(angle, target));
-        time = rotY * 0.5f;
+        time = rotY / 2.0f;
         if (time < 20) {
             time = 20;
         }
@@ -5235,7 +5211,7 @@ void fn_1_13708(int playerNo, int masuId)
         dir = vec;
         mbev_CapVecRotGet(&vec, &vec);
         vec.x += 90.0f;
-        W02ThrowEffCreate(pos, vec);
+        fn_1_17894(pos, vec, 16);
         mbCameraShakeSet(30, 100.0f);
         mbAudFXPlay(0x5AC);
         omVibrate(playerNo, 20, 7, 3);
@@ -6102,7 +6078,7 @@ int fn_1_176E4(HuVecF pos, HuVecF vel, float scale, float rotSpeed, float animSp
 
 
 
-void fn_1_17894(HuVecF *pos, HuVecF *rot, int num)
+void fn_1_17894(HuVecF pos, HuVecF rot, int num)
 {
     int i;
     int angle;
@@ -6111,11 +6087,11 @@ void fn_1_17894(HuVecF *pos, HuVecF *rot, int num)
     HuVecF vel;
     GXColor color;
     Mtx mtx;
-    mtxRot(mtx, rot->x, rot->y, rot->z);
+    mtxRot(mtx, rot.x, rot.y, rot.z);
     for(i=0; i<num; i++) {
-        basePos.x = pos->x;
-        basePos.y = pos->y;
-        basePos.z = pos->z;
+        basePos.x = pos.x;
+        basePos.y = pos.y;
+        basePos.z = pos.z;
         angle = (360.0f/num)*i;
         vel.x = 0.075f*(100.0f*W02SinDeg(angle))*(0.9f+(0.1f*W02_RANDF()));
         vel.y = 0.0f;

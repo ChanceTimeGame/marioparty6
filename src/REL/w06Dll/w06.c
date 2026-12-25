@@ -33,6 +33,7 @@
 #include "game/board/guide.h"
 #include "game/board/math.h"
 #include "game/board/opening.h"
+#include "game/board/padall.h"
 #include "game/board/scroll.h"
 #include "game/board/shopevent.h"
 #include "game/board/star.h"
@@ -2119,8 +2120,7 @@ void fn_1_7100(int playerNo, s16 masuId)
             goto end;
         }
     }
-    rnd = mbRandMod(10);
-    if (rnd <= 2) {
+    if ((rnd = mbRandMod(10)) <= 2) {
         type = 0;
     } else {
         type = 1;

@@ -1425,8 +1425,7 @@ void fn_1_3618(W04_DICENPC *work, s16 masuFrom, s16 masuTo)
         work->hitF = TRUE;
         capsuleNum = 0;
         for (i = 0; i < playerNum; i++) {
-            capsuleIdx = mbPlayerCapsuleFind(playerTbl[i], 30);
-            if (capsuleIdx >= 0) {
+            if ((capsuleIdx = mbPlayerCapsuleFind(playerTbl[i], 30)) >= 0) {
                 capsuleTbl[capsuleNum].playerNo = playerTbl[i];
                 capsuleTbl[capsuleNum].capsuleIdx = capsuleIdx;
                 capsuleNum++;
@@ -4141,18 +4140,17 @@ float fn_1_E120(W04_CURVEFUNC func, HuVecF *a, HuVecF *b, HuVecF *c, HuVecF *d, 
 
 float fn_1_E330(W04_CURVEFUNC func, HuVecF *a, HuVecF *b, HuVecF *c, HuVecF *d, float t, float len, int maxIter)
 {
-    float eps;
     int i;
     float diff;
     float speed;
     float prev;
+    float eps;
 
     eps = 0.1f;
     i = 0;
     do {
         diff = fn_1_E120(func, a, b, c, d, t) - len;
-        speed = func(a, b, c, d, t);
-        if (fabsf2(speed) < eps) {
+        if (fabs(speed = func(a, b, c, d, t)) < eps) {
             speed = 1.0f;
         }
         prev = t;
@@ -4164,18 +4162,17 @@ float fn_1_E330(W04_CURVEFUNC func, HuVecF *a, HuVecF *b, HuVecF *c, HuVecF *d, 
 
 float fn_1_E64C(W04_CURVEFUNC func, HuVecF *a, HuVecF *b, HuVecF *c, HuVecF *d, float t, float len, int maxIter)
 {
-    float eps;
     int i;
     float diff;
     float speed;
     float prev;
+    float eps;
 
     eps = 0.1f;
     i = 0;
     do {
         diff = fn_1_DF78(func, a, b, c, d, t) - len;
-        speed = func(a, b, c, d, t);
-        if (fabsf2(speed) < eps) {
+        if (fabs(speed = func(a, b, c, d, t)) < eps) {
             speed = 1.0f;
         }
         prev = t;
