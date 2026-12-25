@@ -1,10 +1,10 @@
 /* bombhey.cpp -- the file name is ours: retail has no Id string here. */
 #define M677DLL_MATH_H /* game.h: this file has the constants of sqrt */
 #include "REL/m677DLL/bombhey.h"
-#include "REL/m677DLL/effect_man.h"
 #include "REL/m677DLL/m677.h"
 #include "REL/m677DLL/player.h"
 #include "REL/m677DLL/sound3d.h"
+#include "REL/m677DLL/effect_man.h"
 
 #define DEG_TO_RAD(deg) (M_PI * (deg) / 180.0)
 #define RAD_TO_DEG(rad) (180.0 * ((rad) / M_PI))
