@@ -1840,5 +1840,5 @@ void fn_1_4FB0(OMOBJ *obj)
                 Hu3DMotionTimeSet(lbl_1_bss_158->mdlId[42], (float)lbl_1_bss_40[0]);
             }
         }
-}
+    }
 }
