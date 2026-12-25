@@ -2433,7 +2433,7 @@ config.libs = [
             Object(Matching, "REL/m677DLL/ev_jump_up.cpp"),
             Object(NonMatching, "REL/m677DLL/ev_tarai.cpp"),
             Object(Matching, "REL/m677DLL/ev_pitfall.cpp"),
-            Object(NonMatching, "REL/m677DLL/tu_BEF4.cpp"),
+            Object(Matching, "REL/m677DLL/ev_togezoh.cpp"),
             Object(Matching, "REL/m677DLL/ev_meteor.cpp"),
             Object(NonMatching, "REL/m677DLL/tu_D480.cpp"),
             Object(NonMatching, "REL/m677DLL/tu_EBC8.cpp"),

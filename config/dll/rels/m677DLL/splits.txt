@@ -98,9 +98,12 @@ REL/m677DLL/ev_pitfall.cpp:
 	.data       start:0x000006A8 end:0x00000750
 	.bss        start:0x000000A0 end:0x000000A8
 
-REL/m677DLL/tu_BEF4.cpp:
+REL/m677DLL/ev_togezoh.cpp:
 	.text       start:0x0000BEF4 end:0x0000CCA8
 	.ctors      start:0x0000002C end:0x00000030
+	.rodata     start:0x00000640 end:0x00000700
+	.data       start:0x00000750 end:0x000007A8
+	.bss        start:0x000000A8 end:0x000000B0
 
 REL/m677DLL/ev_meteor.cpp:
 	.text       start:0x0000CCA8 end:0x0000D480
