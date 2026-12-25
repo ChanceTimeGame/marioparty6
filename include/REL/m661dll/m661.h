@@ -73,11 +73,11 @@ typedef struct M661Player_s {
     s16 comStat; /* 0x78 */
     s16 unk7A; /* 0x7A */
     s16 unk7C; /* 0x7C */
-    s16 unk7E; /* 0x7E */
-    HuVecF unk80; /* 0x80 */
+    s16 comMoveMode; /* 0x7E */
+    HuVecF comPos; /* 0x80 */
     HuVecF unk8C; /* 0x8C */
-    float unk98; /* 0x98 */
-    float unk9C; /* 0x9C */
+    float comSpeed; /* 0x98 */
+    float comRadius; /* 0x9C */
     float unkA0; /* 0xA0 */
     s16 unkA4; /* 0xA4 */
     s16 unkA6; /* 0xA6 */
@@ -394,9 +394,10 @@ s16 fn_1_AAB4(void);
 
 /* end.c (0xBA38-): the hooks (s32) are called unprototyped by m661.c: not declared here */
 
-/* com.c (0xC8D4-) */
+/* com.c (0xC8D4-)*/
 void fn_1_C8D4(void);
 void fn_1_20D74(void);
+s16 fn_1_20E50(M661_PLAYER *player, s16 stopF);
 
 /* score.c (0x249A8-) */
 void fn_1_249A8(void);
