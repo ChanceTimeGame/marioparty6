@@ -1,4 +1,5 @@
 /* @@HEAD@@ */
+#define HuAudSStreamFadeOut HuAudSStreamFadeOut_proto
 /* this unit sees fn_1_26CF8 with an int first parameter (extsh of an s16 loop counter at
    the call); effect.c defines it with s16 */
 #define fn_1_26CF8 fn_1_26CF8_proto
@@ -35,6 +36,8 @@ int HuAudFXPlayVolPan();
 #include "dolphin.h"
 
 #include "datadir_enum.h"
+#undef HuAudSStreamFadeOut
+int HuAudSStreamFadeOut();
 
 /* frandmod and rand8 are called unprototyped: game/frand.h stays out of this unit */
 
