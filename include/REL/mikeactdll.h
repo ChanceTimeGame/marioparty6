@@ -56,7 +56,7 @@ struct MikePlayer_s {
     float speed; /* 0x10 */
     float angle; /* 0x14 */
     s16 levelCnt; /* 0x18 */
-    s32 idleTime; /* 0x1C */
+    u32 idleTime; /* 0x1C */
     s16 dashTime; /* 0x20 */
     s16 invTime; /* 0x22 */
     s16 lane; /* 0x24 */
@@ -100,8 +100,8 @@ typedef struct MikeBlock_s {
 
 /* One player motion (size 0xC) */
 typedef struct MikeMotion_s {
-    s16 motNo; /* 0x00 */
-    s16 overlayNo; /* 0x02: or -1 */
+    u16 motNo; /* 0x00 */
+    u16 overlayNo; /* 0x02: or -1 */
     float shiftTime; /* 0x04 */
     u32 attr; /* 0x08 */
 } MIKE_MOTION;
@@ -282,7 +282,7 @@ void fn_1_4C84(HuVecF *pos);
 void fn_1_4D6C(MIKE_PLAYER *playerP, s32 onF);
 void fn_1_4E78(OMOBJ *obj);
 void fn_1_4F3C(MIKE_PLAYER *playerP);
-void fn_1_4FAC(void);
+void fn_1_4FAC(s32 onF);
 void fn_1_4FB0(OMOBJ *obj);
 void fn_1_50C8(MIKE_PLAYER *playerP);
 void fn_1_52D8(MIKE_PLAYER *playerP);

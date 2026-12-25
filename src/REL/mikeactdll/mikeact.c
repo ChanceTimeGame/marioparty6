@@ -39,6 +39,7 @@ s16 lbl_1_bss_E; /* answers in the pause window */
 s16 lbl_1_bss_C;
 BOOL lbl_1_bss_8; /* the answer was spoken */
 s32 lbl_1_bss_4; /* pad that opened the pause */
+s32 lbl_1_bss_0; /* not used */
 
 /* .data 0x0 */
 MIKE_MODE_FUNC lbl_1_data_0[] = {
