@@ -71,32 +71,48 @@ typedef struct M609Player_s {
     s8 unk75; /* 0x75 */
     s16 unk76; /* 0x76 */
     s16 unk78; /* 0x78 */
-    s16 unk7A[22]; /* 0x7A */
+    s16 unk7A; /* 0x7A */
+    s16 unk7C; /* 0x7C */
+    s16 comWaitMode; /* 0x7E */
+    s16 comWaitTimer; /* 0x80 */
+    HuVecF comWaitOfs; /* 0x84 */
+    HuVecF comWaitPos; /* 0x90 */
+    s16 comStat; /* 0x9C */
+    s16 comMode; /* 0x9E */
+    s16 unkA0; /* 0xA0 */
+    s16 comTimer; /* 0xA2 */
+    s16 unkA4[2]; /* 0xA4 */
     int comBtn; /* 0xA8 */
     int comBtnDown; /* 0xAC */
     int comStkX; /* 0xB0 */
     int comStkY; /* 0xB4 */
-    u8 unkB8[4]; /* 0xB8 */
-    s16 unkBC; /* 0xBC */
-    HuVecF unkC0; /* 0xC0 */
-    float unkCC; /* 0xCC */
-    float unkD0; /* 0xD0 */
-    s16 unkD4; /* 0xD4 */
-    s16 unkD6; /* 0xD6 */
-    u8 unkD8[0x10]; /* 0xD8 */
-    float unkE8; /* 0xE8 */
-    float unkEC; /* 0xEC */
-    s16 unkF0; /* 0xF0 */
-    u8 unkF2[0x2A]; /* 0xF2 */
-    s16 unk11C; /* 0x11C */
-    s16 unk11E; /* 0x11E */
-    s16 unk120; /* 0x120 */
+    float comReach; /* 0xB8 */
+    s16 comMoveMode; /* 0xBC */
+    HuVecF comPos; /* 0xC0 */
+    float comSpeed; /* 0xCC */
+    float comRadius; /* 0xD0 */
+    s16 comJumpMode; /* 0xD4 */
+    s16 comJumpStat; /* 0xD6 */
+    s16 comJumpTime; /* 0xD8 */
+    HuVecF comJumpPos; /* 0xDC */
+    float comJumpSpeed; /* 0xE8 */
+    float comJumpRadius; /* 0xEC */
+    s16 blockNo; /* 0xF0 */
+    s16 comNext[4]; /* 0xF2 */
+    HuVecF comNextPos; /* 0xFC */
+    HuVecF comGoal; /* 0x108 */
+    s16 comNextNo; /* 0x114 */
+    s16 comMoveNo; /* 0x116 */
+    float comNextDist; /* 0x118 */
+    s16 comPointNo; /* 0x11C */
+    s16 comPointType; /* 0x11E */
+    s16 comOrder; /* 0x120 */
     s16 unk122; /* 0x122 */
-    s16 unk124; /* 0x124 */
-    s16 unk126; /* 0x126 */
-    s16 unk128; /* 0x128 */
-    s16 unk12A; /* 0x12A */
-    s16 unk12C; /* 0x12C */
+    s16 comMoveTimer; /* 0x124 */
+    s16 comWait; /* 0x126 */
+    s16 comWaitAdd; /* 0x128 */
+    s16 comWaitMax; /* 0x12A */
+    s16 comRate; /* 0x12C */
 } M609_PLAYER; /* size 0x130 */
 
 /* Each player's motions (lbl_1_bss_70C). */
@@ -297,6 +313,20 @@ typedef struct M609Actor_s {
     MGPLAYER *player[4]; /* 0x1C */
 } M609_ACTOR; /* size 0x2C */
 
+/* The water's screen copy (lbl_1_bss_6E68). */
+typedef struct M609Water_s {
+    s16 unk00; /* 0x00 */
+    s16 unk02; /* 0x02 */
+    s32 unk04; /* 0x04 */
+    s32 unk08; /* 0x08 */
+    s32 unk0C; /* 0x0C */
+    s32 unk10; /* 0x10 */
+    ANIMDATA *unk14; /* 0x14 */
+    void *unk18; /* 0x18 */
+    void *unk1C; /* 0x1C */
+    s32 unk20; /* 0x20 */
+} M609_WATER; /* size 0x24 */
+
 /* lbl_1_bss_0 */
 typedef struct M609Unk0_s {
     s16 unk00; /* 0x00 */
@@ -354,8 +384,53 @@ void fn_1_4DC8(s16 no);
 void fn_1_4E90(void);
 
 /* game.c (0x4EB0-) */
+int fn_1_C9A8(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b);
+void fn_1_CA6C(MGACTOR *actor, int param);
 /* stage.c (0xD1CC-) */
+s32 fn_1_D1CC(void);
+s32 fn_1_E424(void);
+s16 fn_1_E474(void);
+void fn_1_E4D4(void);
+void fn_1_F8A8(void);
+void fn_1_FDE0(void);
+s16 fn_1_101AC(void);
 
+/* end.c (0x1115C-) */
+s32 fn_1_1115C(void);
+s32 fn_1_111A8(void);
+s32 fn_1_11658(void);
+s32 fn_1_1183C(void);
+s32 fn_1_1188C(void);
+s16 fn_1_118BC(void);
+void fn_1_11B80(void);
+
+/* com.c (0x11E2C-) */
+void fn_1_11E2C(void);
+void fn_1_125C4(void);
+s16 fn_1_126F0(M609_PLAYER *player, s16 stopF);
+s16 fn_1_12830(M609_PLAYER *player);
+s16 fn_1_12990(M609_PLAYER *player);
+s16 fn_1_12B28(M609_PLAYER *player);
+void fn_1_12CDC(M609_PLAYER *player);
+void fn_1_12FFC(M609_PLAYER *player);
+s16 fn_1_1351C(M609_PLAYER *player);
+s16 fn_1_137B0(M609_PLAYER *player);
+s16 fn_1_13AA8(M609_PLAYER *player, s16 no);
+s16 fn_1_13B88(M609_PLAYER *player, s16 no);
+s16 fn_1_13D58(M609_PLAYER *player, s16 moveF);
+void fn_1_14B64(M609_PLAYER *player);
+s16 fn_1_1507C(M609_PLAYER *player);
+void fn_1_159D4(M609_PLAYER *player);
+void fn_1_15C24(M609_PLAYER *player);
+void fn_1_164FC(void);
+
+/* water.c (0x1661C-) */
+void fn_1_1661C(void);
+
+extern M609_WATER lbl_1_bss_6E68;
+extern HuVecF *lbl_1_bss_6E28[10];
+extern s16 lbl_1_bss_6E50[10];
+extern s32 lbl_1_bss_6D88[39];
 extern OMOBJMAN *lbl_1_bss_6D7C;
 extern M609_CAMERAWORK lbl_1_bss_6C34;
 extern M609_LIGHT lbl_1_bss_6BF8;
@@ -368,5 +443,22 @@ extern M609_PLAYER lbl_1_bss_24C[4];
 extern M609_GAME lbl_1_bss_30;
 extern M609_ACTOR lbl_1_bss_4;
 extern M609_UNK0 lbl_1_bss_0;
+
+/* Start a motion. */
+#define M609_MOTSET(i, mot, speed_, time_, attr_, attrReset_) \
+    lbl_1_bss_70C[i].no = mot;                                \
+    lbl_1_bss_70C[i].speed = speed_;                          \
+    lbl_1_bss_70C[i].time = time_;                            \
+    lbl_1_bss_70C[i].attr = attr_;                            \
+    lbl_1_bss_70C[i].attrReset = attrReset_
+
+/* Start a motion shift. */
+#define M609_MOTSHIFT(i, mot, start, end, attr_, attrReset_) \
+    lbl_1_bss_70C[i].shiftMode = 1;                          \
+    lbl_1_bss_70C[i].shiftNo = mot;                          \
+    lbl_1_bss_70C[i].shiftStart = start;                     \
+    lbl_1_bss_70C[i].shiftEnd = end;                         \
+    lbl_1_bss_70C[i].shiftAttr = attr_;                      \
+    lbl_1_bss_70C[i].attrReset = attrReset_
 
 #endif
