@@ -43,6 +43,28 @@ static inline float fabsf(float x)
 
 #include "datadir_enum.h"
 
+extern int __float_nan[];
+extern int __float_huge[];
+#define NAN (*(float *)__float_nan)
+#define INFINITY (*(float *)__float_huge)
+
+extern inline double sqrt(double x)
+{
+    if (x > 0.0) {
+        double guess = __frsqrte(x);
+        guess = .5 * guess * (3.0 - guess * guess * x);
+        guess = .5 * guess * (3.0 - guess * guess * x);
+        guess = .5 * guess * (3.0 - guess * guess * x);
+        guess = .5 * guess * (3.0 - guess * guess * x);
+        return x * guess;
+    } else if (x == 0) {
+        return 0;
+    } else if (x) {
+        return NAN;
+    }
+    return INFINITY;
+}
+
 /* MSL's __fpclassifyf (float.h) */
 static inline s32 fn_1_FpClassifyF(float value)
 {
@@ -94,14 +116,14 @@ void fn_1_1B770(OMOBJ *obj)
 
 void fn_1_1B780(OMOBJ *obj)
 {
-    M699_HITWORK *work = obj->data;
-    s32 i;
-    s32 j;
-    M699_COL *col;
     M699_COL *colA;
+    M699_COL *body;
     M699_COL *other;
+    s32 i;
     M699_COL *colB;
-    M699_FIELD *fieldB;
+    M699_COL *col;
+    M699_HITWORK *work = obj->data;
+    s32 j;
 
     for (i = 0; i < 20; i++) {
         col = work->col[i];
@@ -112,8 +134,8 @@ void fn_1_1B780(OMOBJ *obj)
     for (j = 0; j < 20; j++) {
         other = (M699_COL *)work->field[j];
         if (other != NULL) {
-            fieldB = (M699_FIELD *)other;
-            fieldB->hitF = FALSE;
+            colB = other;
+            ((M699_FIELD *)colB)->hitF = FALSE;
         }
     }
     for (i = 0; i < 20; i++) {
@@ -135,33 +157,33 @@ void fn_1_1B780(OMOBJ *obj)
                     for (j = 0; j < 20; j++) {
                         other = (M699_COL *)work->field[j];
                         if (other != NULL) {
-                            fieldB = (M699_FIELD *)other;
-                            if ((fieldB->flag & 1) && (colA->mask & fieldB->mask) && (colA->skipObj == NULL || colA->skipObj != fieldB->obj)
-                                && (fieldB->skipObj == NULL || fieldB->skipObj != colA->obj)) {
-                                switch (fieldB->shape) {
+                            colB = other;
+                            if ((colB->flag & 1) && (colA->mask & colB->mask) && (colA->skipObj == NULL || colA->skipObj != colB->obj)
+                                && (colB->skipObj == NULL || colB->skipObj != colA->obj)) {
+                                switch (colB->shape) {
                                     case 10:
                                         if (fn_1_1C280(col, (M699_FIELDCYL *)other)) {
-                                            fieldB->hitF = TRUE;
+                                            ((M699_FIELD *)colB)->hitF = TRUE;
                                         }
                                         break;
                                     case 11:
                                         if (fn_1_1C4D4(col, (M699_FIELDWALL *)other)) {
-                                            fieldB->hitF = TRUE;
+                                            ((M699_FIELD *)colB)->hitF = TRUE;
                                         }
                                         break;
                                     case 12:
                                         if (fn_1_1CA4C(col, (M699_FIELDBOX *)other)) {
-                                            fieldB->hitF = TRUE;
+                                            ((M699_FIELD *)colB)->hitF = TRUE;
                                         }
                                         break;
                                     case 13:
                                         if (fn_1_1CD80(col, (M699_FIELDBOX *)other)) {
-                                            fieldB->hitF = TRUE;
+                                            ((M699_FIELD *)colB)->hitF = TRUE;
                                         }
                                         break;
                                     case 14:
                                         if (fn_1_1CE08(col, (M699_FIELDRING *)other)) {
-                                            fieldB->hitF = TRUE;
+                                            ((M699_FIELD *)colB)->hitF = TRUE;
                                         }
                                         break;
                                 }
@@ -177,17 +199,17 @@ void fn_1_1B780(OMOBJ *obj)
         if (col != NULL) {
             colA = col;
             if (colA->shape == 0) {
-                colB = col;
-                if (fn_1_VecBadCheck(colB->pos)) {
-                    *colB->pos = colB->oldPos;
+                body = col;
+                if (fn_1_VecBadCheck(body->pos)) {
+                    *body->pos = body->oldPos;
                 }
             }
             if (colA->func != NULL) {
                 colA->func(colA->obj);
             }
             if (colA->shape == 0) {
-                colB = col;
-                colB->oldPos = *colB->pos;
+                body = col;
+                body->oldPos = *body->pos;
             }
         }
     }
@@ -241,12 +263,12 @@ s32 fn_1_1C280(M699_COL *col, M699_FIELDCYL *field)
     float dist;
     float radius;
 
-    if (pos->y - col->radius >= center->y && pos->y + col->radius <= center->y + field->height) {
+    if (!(pos->y - col->radius < center->y) && !(pos->y + col->radius > center->y + field->height)) {
         dx = pos->x - center->x;
         dz = pos->z - center->z;
         dist = sqrtf(dx * dx + dz * dz);
         radius = col->radius + field->radius;
-        if (dist <= radius) {
+        if (!(dist > radius)) {
             if (0.0 == dist) {
                 dx = 0.0f;
                 dz = -1.0f;
@@ -308,11 +330,11 @@ s32 fn_1_1C7C0(M699_COL *col, M699_FIELDBOX *field)
         float move;
         float depth;
 
-        if (old + ofsMax <= fieldMin && now + ofsMax > fieldMin) {
+        if (!(old + ofsMax > fieldMin) && !(now + ofsMax <= fieldMin)) {
             move = now - old;
-            if (move > 0.0f) {
+            if (!(move <= 0.0f)) {
                 depth = fieldMin - (old + ofsMax);
-                if (depth >= 0.0f && fn_1_1CB70(i, col, field, depth / move)) {
+                if (!(depth < 0.0f) && fn_1_1CB70(i, col, field, depth / move)) {
                     if (i == 1 && col->type != 1 && col->vel->y > 0.0) {
                         col->vel->y *= 0.8;
                     }
@@ -320,11 +342,11 @@ s32 fn_1_1C7C0(M699_COL *col, M699_FIELDBOX *field)
                 }
             }
         }
-        if (old + ofsMin >= fieldMax && now + ofsMin < fieldMax) {
+        if (!(old + ofsMin < fieldMax) && !(now + ofsMin >= fieldMax)) {
             move = old - now;
-            if (move > 0.0f) {
+            if (!(move <= 0.0f)) {
                 depth = old + ofsMin - fieldMax;
-                if (depth >= 0.0f && fn_1_1CB70(i, col, field, depth / move)) {
+                if (!(depth < 0.0f) && fn_1_1CB70(i, col, field, depth / move)) {
                     return TRUE;
                 }
             }
@@ -427,6 +449,7 @@ s32 fn_1_1CD80(M699_COL *col, M699_FIELDBOX *field)
 s32 fn_1_1CE08(M699_COL *col, M699_FIELDRING *field)
 {
     s32 result = FALSE;
+    HuVecF *wind;
     HuVecF push;
 
     if (col->type == 1) {
@@ -442,7 +465,8 @@ s32 fn_1_1CE08(M699_COL *col, M699_FIELDRING *field)
             col->vel->x *= 0.8;
             col->vel->z *= 0.8;
         }
-        PSVECAdd(col->vel, fn_1_19080(col->pos), col->vel);
+        wind = fn_1_19080(col->pos);
+        PSVECAdd(col->vel, wind, col->vel);
     }
     if (result && col->hook != NULL) {
         col->hook(col, (M699_COL *)field);
@@ -465,7 +489,9 @@ s32 fn_1_1CF50(M699_COL *col, M699_FIELDRING *field, HuVecF *push)
     if (dist > 0.0f && dist < col->radius) {
         PSVECScale(&dir, push, (col->radius + field->width - dist) / dist);
         if (fn_1_VecBadCheck(push)) {
-            push->x = push->y = push->z = 0.0f;
+            push->x = 0.0f;
+            push->y = 0.0f;
+            push->z = 0.0f;
             return FALSE;
         }
         return TRUE;
@@ -475,12 +501,12 @@ s32 fn_1_1CF50(M699_COL *col, M699_FIELDRING *field, HuVecF *push)
 
 s32 fn_1_1D3E4(M699_COL *col, M699_FIELDRING *field)
 {
-    float y = field->pos->y;
-    float y0 = col->oldPos.y;
-    float y1 = col->pos->y;
-    float t;
-    float dx;
-    float dz;
+    double y = field->pos->y;
+    double y0 = col->oldPos.y;
+    double y1 = col->pos->y;
+    double t;
+    double dx;
+    double dz;
 
     if (y0 >= y && y1 < y) {
         t = (y0 - y) / (y0 - y1);
