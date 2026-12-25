@@ -345,8 +345,7 @@ void fn_1_F4(void)
     for (i = 0; i < 5; i++) {
         work->unk12D4[i] = objId = mbObjCreate(W02_DATANUM(22), NULL, TRUE);
         mbObjAttrSet(objId, 0x40000001);
-        t = W02_RANDF();
-        mbObjMotionTimeSet(objId, mbObjMotionMaxTimeGet(objId) * t);
+        mbObjMotionTimeSet(objId, mbObjMotionMaxTimeGet(objId) * W02_RANDF());
         mbObjMotionSpeedSet(objId, 0.8f + 4.0f * (-0.5f + W02_RANDF()));
         if (i == 0) {
             mbObjScaleSet(objId, 1.0f, 1.0f, 1.0f);

@@ -1423,8 +1423,7 @@ void fn_1_5900(int playerNo)
 
     mbMoveNumDispSet(playerNo, FALSE);
     mbPlayerMotionShiftSet(playerNo, 1, 0.0f, 8.0f, HU3D_MOTATTR_LOOP);
-    statId = mbBGRead(DATANUM(DATA_capsulechar1, 0));
-    if (statId != -1) {
+    if((statId = mbBGRead(DATANUM(DATA_capsulechar1, 0))) != -1) {
         mbBGReadWait(statId);
     }
     motTbl[0] = DATANUM(DATA_capsulechar1, 0x01);
@@ -3158,8 +3157,7 @@ void fn_1_E4A0(int playerNo, int masuId)
     work->unkD4.z += 600.0*HuCos(90.0f+angle);
     work->unkE8 = 90.0f+work->unkE0;
     mbPlayerRotateStart(playerNo, HuAtan(dir.x, dir.z), 15);
-    statId = mbBGRead(DATA_capsulechar3);
-    if(statId != -1) {
+    if((statId = mbBGRead(DATA_capsulechar3)) != -1) {
         mbBGReadWait(statId);
     }
     motDataNum[0] = DATANUM(DATA_capsulechar3, 7);
@@ -4117,8 +4115,7 @@ void fn_1_12D20(int playerNo, int masuId)
     mbMasuPosGet(linkMasuId, &masuPos);
     mbPlayerPosGet(playerNo, &playerPos);
     mbPlayerMotionShiftSet(playerNo, 1, 0.0f, 8.0f, HU3D_MOTATTR_LOOP);
-    statId = mbBGRead(0x100000);
-    if (statId != -1) {
+    if((statId = mbBGRead(0x100000)) != -1) {
         mbBGReadWait(statId);
     }
     motId = mbPlayerMotionCreate(playerNo, 0x930031);
