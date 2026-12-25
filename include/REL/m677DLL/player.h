@@ -36,6 +36,11 @@ public:
     void walk(const std::vector<Vec> &goal, float speed);
     Vec *getHandPos(Vec *pos);
 
+    const Vec &getPos() const { return m_path.getPos(); }
+    int getRope() { return m_rope.get(); }
+    bool isProc(ProcFunc proc) { return m_proc == proc; }
+    bool isIdle() { return isProc(&CPlayer::procNone); }
+
     void procNone();
     void procSelect();
     void procWalk();

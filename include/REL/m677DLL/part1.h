@@ -4,20 +4,10 @@
 #include "REL/m677DLL/singleton.h"
 #include "REL/m677DLL/model_motion.h"
 #include <vector>
+#include "REL/m677DLL/camera_obj.h"
+#include "REL/m677DLL/effect_man.h"
+#include "REL/m677DLL/thief.h"
 namespace m677 {
-class CCameraObj : public CSingleton<CCameraObj>, public CGameObj {
-public:
-    CCameraObj();
-    void move(int no, float sec);
-    bool isMoveEnd();
-    virtual ~CCameraObj(); virtual void on_update();
-    char pad[0xBC-0x10];
-};
-class CEffectMan : public CSingleton<CEffectMan>, public std::vector<ANIMDATA *> {
-public:
-    CEffectMan();
-    void create(const Vec *pos, int num, float a, float b, int c);
-};
 class CGoldTitle : public CSingleton<CGoldTitle> {
 public:
     CGoldTitle();

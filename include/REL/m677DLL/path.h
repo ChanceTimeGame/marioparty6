@@ -15,6 +15,7 @@ public:
     void setSpeed(float speed); /* metres per second */
     float getAngle();
     bool isEnd();
+    const Vec &getPos() const { return m_pos; }
     void add(const Vec *pos);
     void add(const std::vector<Vec> &pos);
     static double Approach(Vec *pos, const Vec *goal, double way); /* returns the way that is left over */

@@ -14,10 +14,5 @@ EV(CEvMeteor, 0x18)
 EV(CEvBubble, 0x18)
 EV(CEvBombhey, 0x48)
 EV(CEvWanwan, 0x80)
-EV(CEvCoinsStolen, 0x76C)
-EV(CEvCoinsGet, 0x478)
-EV(CEvKinoko, 0x38)
-EV(CEvKoopa, 0x1C)
-EV(CEvKoopaBomb, 0x4C)
 }
 #endif

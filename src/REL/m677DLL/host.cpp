@@ -64,7 +64,7 @@ void CHost::createDrop()
     getObjPos("ns_ago", &pos);
     pos.z += 50.0;
     CEffectMan *effect = CEffectMan::getInstance();
-    effect->create(&pos, 6, 0.3f, 3.0f, 1);
+    effect->createDust(&pos, 6, 0.3f, 3.0f, 1);
 }
 
 void CHost::startEvent()

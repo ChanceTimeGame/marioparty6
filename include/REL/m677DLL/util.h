@@ -75,6 +75,14 @@ inline Vec &SetVec(Vec *v, double x, double y, double z)
     return *v;
 }
 
+inline Vec &CopyVec(Vec &out, const Vec &v)
+{
+    out.x = v.x;
+    out.y = v.y;
+    out.z = v.z;
+    return out;
+}
+
 inline float Length(const Vec &v)
 {
     return PSVECMag(&v);

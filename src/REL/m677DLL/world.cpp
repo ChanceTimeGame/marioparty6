@@ -11,6 +11,11 @@
 #include "REL/m677DLL/util.h"
 #include "REL/m677DLL/part1.h"
 #include "REL/m677DLL/part1ev.h"
+#include "REL/m677DLL/ev_coins_get.h"
+#include "REL/m677DLL/ev_coins_stolen.h"
+#include "REL/m677DLL/ev_kinoko.h"
+#include "REL/m677DLL/ev_koopa.h"
+#include "REL/m677DLL/ev_koopa_bomb.h"
 #include <vector>
 
 namespace m677 {
