@@ -12,6 +12,8 @@ namespace m677 {
 #define DEG_TO_RAD(a) (3.141592653589793 * (a) / 180.0)
 
 static const unsigned int s_motion[] = { 0x930006, 0x93000F, 0x930016, 0x930017, 0x930019, 0x930078 };
+static const float s_area[] = { 40.0f, 20.0f, 340.0f, 320.0f }; /* not used */
+static const Vec s_scale = { 0.8f, 0.8f, 0.8f };
 
 /* where the ropes hang; the last is where the thieves leave to */
 static Vec s_place[] = {
@@ -63,7 +65,6 @@ bool CEvCoinsStolen::isEnd()
 
 void CEvCoinsStolen::init()
 {
-    static const Vec scale = { 0.8f, 0.8f, 0.8f };
     CPlayer &player = *CPlayer::getInstance();
 
     player.add(s_motion, 6);
@@ -73,7 +74,7 @@ void CEvCoinsStolen::init()
         coin.model.reset(new CModel(0x88002Cu));
         coin.model->setAttr(HU3D_ATTR_DISPOFF);
         coin.model->setShadow();
-        coin.model->setScale(&scale);
+        coin.model->setScale(&s_scale);
         coin.moveF = true;
     }
     moveBombhey(BOMBHEY_INIT);
