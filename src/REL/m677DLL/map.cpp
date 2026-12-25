@@ -2,12 +2,12 @@
 #include "REL/m677DLL/map.h"
 #include "REL/m677DLL/m677.h"
 #include "REL/m677DLL/scene_shadow.h"
-#include "REL/m677DLL/part1.h"
+#include "REL/m677DLL/shaft.h"
 
 namespace m677 {
 
 CMap::CMap()
-    : CGameObj(8), m_model(0x880000U), m_backModel(0x880001U), m_motion(0x880002U), m_28(new CPart3D4C)
+    : CGameObj(8), m_model(0x880000U), m_backModel(0x880001U), m_motion(0x880002U), m_28(new CShaft)
 {
     m_model.setLayer(3);
     m_backModel.setLayer(0);
