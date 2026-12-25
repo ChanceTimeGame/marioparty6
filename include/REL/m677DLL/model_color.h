@@ -10,7 +10,7 @@ namespace m677 {
 
 class CModelColor {
 public:
-    CModelColor(CModel *model);
+    CModelColor(CModel &model);
     ~CModelColor();
     void addExclude(char *name);
     void setRate(float rate); /* 0 leaves the model as it is, 1 makes it black */

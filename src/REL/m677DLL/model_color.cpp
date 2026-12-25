@@ -1,26 +1,27 @@
 /* model_color.cpp */
 #include "REL/m677DLL/model_color.h"
 #include "REL/m677DLL/util.h"
-#include <string.h>
+
+extern "C" int strcmp(const char *str1, const char *str2);
 
 namespace m677 {
 
-static inline HU3D_MODEL *GetModel(HU3D_MODELID id)
+static inline HU3D_MODELID GetModelId(const CModelHandle *model)
 {
-    return &Hu3DData[id];
+    return model->id();
 }
 
-CModelColor::CModelColor(CModel *model)
-    : m_model(model), m_rate(0.0f)
+CModelColor::CModelColor(CModel &model)
+    : m_model(&model), m_rate(0.0f)
 {
-    HSF_DATA *hsf = GetModel(m_model->id())->hsf;
+    HSF_DATA *hsf = Hu3DData[GetModelId(m_model)].hsf;
     HSF_MATERIAL *material = hsf->material;
     HSF_MATERIAL *end = material + hsf->materialNum;
     for (; material != end; ++material) {
         Color color;
-        color.r = material->color[0];
-        color.g = material->color[1];
-        color.b = material->color[2];
+        color.r = (u8)material->color[0];
+        color.g = (u8)material->color[1];
+        color.b = (u8)material->color[2];
         m_color.push_back(color);
     }
 }
@@ -55,7 +56,7 @@ bool CModelColor::HasTexture(HSF_DATA *hsf, HSF_MATERIAL *material, std::vector<
 
 void CModelColor::setRate(float rate)
 {
-    HSF_DATA *hsf = GetModel(m_model->id())->hsf;
+    HSF_DATA *hsf = Hu3DData[GetModelId(m_model)].hsf;
     HSF_MATERIAL *material = hsf->material;
     HSF_MATERIAL *end = material + hsf->materialNum;
     std::vector<Color>::iterator it = m_color.begin();

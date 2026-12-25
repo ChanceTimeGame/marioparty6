@@ -45,18 +45,21 @@ void CPath::add(const std::vector<Vec> &pos)
 
 static inline Vec &AddTo(const Vec &add, Vec &v)
 {
-    PSVECAdd(&add, &v, &v);
-    return v;
+    return Add(add, v, v);
 }
 
 double CPath::Approach(Vec *pos, const Vec *goal, double way)
 {
     Vec dir;
-    PSVECSubtract(goal, pos, &dir);
-    double len = Length(dir);
+    double len = Distance(*goal, *pos, dir);
     double step = Min(way, len);
     AddTo(Scale(dir, step / len), *pos);
     return Max(0.0, way - len);
+}
+
+static inline float Atan2(float y, float x)
+{
+    return atan2(y, x);
 }
 
 bool CPath::update()
@@ -67,16 +70,22 @@ bool CPath::update()
     Vec way = m_pos;
     double rest = m_speed;
     while (rest > 0.0) {
-        rest = Approach(&m_pos, &*m_goal.begin(), rest);
+        const Vec &goal = m_goal.front();
+        Vec dir;
+        double len = Distance(goal, m_pos, dir);
+        double step = Min(rest, len);
+        PSVECScale(&dir, &dir, step / len);
+        AddTo(dir, m_pos);
+        rest = Max(0.0, rest - len);
         if (rest > 0.0) {
-            m_goal.erase(m_goal.begin());
+            m_goal.pop_front();
         }
         if (m_goal.empty()) {
             break;
         }
     }
     PSVECSubtract(&m_pos, &way, &way);
-    m_angle = MTXRadToDeg((float)atan2(way.x, way.z));
+    m_angle = MTXRadToDeg(Atan2(way.x, way.z));
     return m_goal.empty();
 }
 

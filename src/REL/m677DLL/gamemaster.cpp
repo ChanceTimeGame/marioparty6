@@ -63,7 +63,8 @@ void CGameMaster::thread_exec(int param)
         sleepThread(0);
     }
     CGameEvent::Close();
-    CHost::getInstance()->startEvent();
+    CHost *host = CHost::getInstance();
+    host->startEvent();
     SendEvent(0, 5, 0.0f);
     StartFinishGameMes();
     HuAudSStreamFadeOut(bgm, 100);

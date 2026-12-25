@@ -25,6 +25,6 @@ public:
     char pad[0x10];
 };
 class CPart3D4C { public: CPart3D4C(); virtual ~CPart3D4C(); void update(); char pad[0x18]; };
-#define EV(n,s) class n : public CGameEvent { public: n(); virtual ~n(); char pad[s-4]; };
+#define EV(n,s) class n : public CGameEvent { public: n(); virtual ~n(); virtual bool isEnd(); char pad[s-4]; };
 }
 #endif

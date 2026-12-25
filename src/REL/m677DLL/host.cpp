@@ -10,7 +10,7 @@ namespace m677 {
 static const int s_motion[] = { 0x880004, 0x880005, 0x880006, 0x880007, 0x880008, 0x880009, 0x88000A, 0x88000B, 0x88000C };
 
 CHost::CHost(const Vec *pos)
-    : CModelMotion(0x880003), m_color(new CModelColor(this))
+    : CModelMotion(0x880003), m_color(new CModelColor(*this))
 {
     setPos(pos);
     setLayer(2);

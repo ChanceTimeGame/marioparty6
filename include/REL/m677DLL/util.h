@@ -87,6 +87,12 @@ inline float Distance(const Vec &a, const Vec &b, Vec &out)
     return Length(out);
 }
 
+inline Vec &Add(const Vec &a, const Vec &b, Vec &out)
+{
+    PSVECAdd(&a, &b, &out);
+    return out;
+}
+
 inline float Dot(const Vec &a, const Vec &b)
 {
     return PSVECDotProduct(&a, &b);

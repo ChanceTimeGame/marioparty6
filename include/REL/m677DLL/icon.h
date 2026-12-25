@@ -8,7 +8,7 @@
 
 namespace m677 {
 
-class CIcon : public CGameObj {
+class CIcon : public CGameObj, public CModel {
 public:
     CIcon();
     virtual ~CIcon();
@@ -21,7 +21,6 @@ private:
     void updatePos(Mtx camera);
     void updateRot(Mtx camera);
 
-    CModel m_model;       /* 0x10 */
     Vec m_pos;            /* 0x14 */
     CLerp<float> m_scale; /* 0x20 */
 };

@@ -411,7 +411,7 @@ __vector_scalar<T, Allocator>::__init(ForwardIterator first, ForwardIterator las
 	if (size_ > 0)
 	{
 		data_.first() = alloc().allocate(size_);
-		iterator i = begin();
+		iterator i = data_.first();
 		for (ForwardIterator j = first; j < last; ++j, ++i)
 			*i = *j;
 	}

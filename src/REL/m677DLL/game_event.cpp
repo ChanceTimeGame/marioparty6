@@ -15,31 +15,32 @@ CGameEvent::~CGameEvent()
 
 bool CGameEvent::CheckEnd()
 {
-    if (CGoldTitle::getInstancePtr()) {
+    CGoldTitle *title = CGoldTitle::self;
+    if (title) {
         return CGoldTitle::Update();
     }
-    if (!CGameEvent::getInstancePtr()) {
+    CGameEvent *event = CGameEvent::self;
+    if (!event) {
         return true;
     }
-    CGameEvent *event = CGameEvent::getInstance();
-    return event->isEnd();
+    return CGameEvent::getInstance()->isEnd();
 }
 
 void CGameEvent::Close()
 {
-    if (CGameEvent::getInstancePtr()) {
-        CGameEvent *event = CGameEvent::getInstance();
-        event->close();
+    CGameEvent *event = CGameEvent::self;
+    if (event) {
+        CGameEvent::getInstance()->close();
     }
 }
 
 bool CGameEvent::CheckCloseEnd()
 {
-    if (!CGameEvent::getInstancePtr()) {
+    CGameEvent *event = CGameEvent::self;
+    if (!event) {
         return true;
     }
-    CGameEvent *event = CGameEvent::getInstance();
-    return event->isCloseEnd();
+    return CGameEvent::getInstance()->isCloseEnd();
 }
 
 /* the camera goes back to the host */

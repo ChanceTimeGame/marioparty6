@@ -34,7 +34,7 @@ static float s_groundY;
 
 CPlayer::CPlayer(int no, const Vec *pos)
     : CPlayerChara(no, 2), CGameObj(0), m_event(0), m_proc(&CPlayer::procNone), m_path(pos, 0.0f),
-      m_angle(0.0f, 360.0f, 180.0f), m_goalAngle(180.0f), m_icon(new CIcon), m_color(new CModelColor(this)),
+      m_angle(0.0f, 360.0f, 180.0f), m_goalAngle(180.0f), m_icon(new CIcon), m_color(new CModelColor(*this)),
       m_selectF(false), m_rope(0, 4, 0), m_pullF(false), m_pull(0.0f, 0),
       m_com(isCom() ? (CCom *)new CComPlayer(this) : (CCom *)new CComHuman(this))
 {
@@ -104,7 +104,7 @@ void CPlayer::setColorRate(float rate)
 
 void CPlayer::setVisible(bool visibleF)
 {
-    s16 charNo = getCharNo();
+    int charNo = (s16)getCharNo();
     if (visibleF) {
         CharModelAttrReset(charNo, 1);
     } else {
@@ -129,15 +129,10 @@ void CPlayer::procSelect()
     m_com->on_update();
 }
 
-static inline int Sign(int x)
-{
-    return x == 0 ? 0 : x < 0 ? -1 : 1;
-}
-
 void CPlayer::moveSelect(int dir)
 {
     if (dir != 0) {
-        m_rope.add(Sign(dir));
+        m_rope.add(dir == 0 ? 0 : dir < 0 ? -1 : 1);
         m_icon->setPos(m_rope.get());
         PlaySe(0x8BD);
     }
@@ -215,10 +210,8 @@ Vec *CPlayer::getHandPos(Vec *pos)
 void CPlayer::pullRope()
 {
     CRope *rope = CRope::Get(m_rope.get());
-    char *name = CharModelItemHookGet(getCharNo(), 4, 0);
     Vec pos;
-    Vec *hand = getObjPos(name, &pos);
-    rope->pull(&pos, m_pull.update());
+    rope->pull(getHandPos(&pos), m_pull.update());
 }
 
 void CPlayer::onReady(const CEvent *event)

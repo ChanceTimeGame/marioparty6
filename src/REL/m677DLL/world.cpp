@@ -57,27 +57,30 @@ void CWorld::createPlayer()
 /* four ropes that hang over the player, each a little to a side */
 void CWorld::createRope()
 {
-    static struct {
+    struct CRopeParam {
         Vec pos;
         unsigned int dataNum;
-    } s_rope[] = {
+    };
+    static CRopeParam s_rope[] = {
         { { -MeterToCm(4.0), 0.0f, MeterToCm(3.5) }, 0x880014 },
         { { -MeterToCm(1.35), 0.0f, MeterToCm(3.5) }, 0x880015 },
         { { MeterToCm(1.35), 0.0f, MeterToCm(3.5) }, 0x880016 },
         { { MeterToCm(4.0), 0.0f, MeterToCm(3.5) }, 0x880017 },
     };
-    float y = 0.6 * CPlayer::getInstance()->getHeight();
+    CPlayer *player = CPlayer::getInstance();
+    float y = 0.6 * player->getHeight();
     float len = 580.0f;
     for (int i = 0; i < 4; i++) {
+        const CRopeParam &param = s_rope[i];
         float angle = CRandom::frandom(2 * (float)M_PI);
         float r = len * CRandom::frandom(0.1f, 0.2f);
-        Vec start = s_rope[i].pos;
-        Vec end = s_rope[i].pos;
+        Vec start = param.pos;
+        Vec end = param.pos;
         start.y = y + len;
         end.y = start.y + 0.6 * len;
         end.x += r * sin(angle);
         end.z += r * cos(angle);
-        new CRope(i, &start, &end, len, s_rope[i].dataNum);
+        new CRope(i, &start, &end, len, param.dataNum);
     }
 }
 
@@ -99,7 +102,7 @@ int CWorld::createEvent(int no, int mess)
     SetCurrentEvent(event);
     const CEventParam *param = GetEventParam(event);
     int type = param->type;
-    int messNo = mess < 0 ? CRandom::irandom(param->messNum) : Clamp(mess, 0, param->messNum - 1);
+    int messNo = no < 0 ? CRandom::irandom(param->messNum) : Clamp(mess, 0, param->messNum - 1);
     switch (type) {
         case EVENT_GOLDEN_KOOPA: new CEvGoldenKoopa; break;
         case EVENT_STAGE_ROTATION: new CEvStageRotation; break;

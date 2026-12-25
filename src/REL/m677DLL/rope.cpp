@@ -189,15 +189,17 @@ void CRope::keepLength()
 void CRope::updateTop()
 {
     const Vec &pos = m_node[0].pos;
+    const Vec &top = m_top;
     Vec dir;
-    PSVECSubtract(&m_top, &pos, &dir);
-    float len = Length(dir);
-    if (len > 0.0f) {
-        float way = SpeedToFrame(800.0);
-        PSVECScale(&dir, &dir, Min(way, len) / len);
-        PSVECAdd(&pos, &dir, &dir);
-        m_node[0].set(&dir);
+    float len = Distance(top, pos, dir);
+    if (len <= 0.0f) {
+        return;
     }
+    float way = SpeedToFrame(800.0);
+    float step = Min(way, len);
+    PSVECScale(&dir, &dir, step / len);
+    PSVECAdd(&pos, &dir, &dir);
+    m_node[0].set(&dir);
 }
 
 void CRope::DrawHook(HU3D_MODEL *modelP, Mtx *mtx)
@@ -261,12 +263,6 @@ void CRope::setShadowTev()
     GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_FALSE, GX_TEVPREV);
     GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_TEXA);
     GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_FALSE, GX_TEVPREV);
-}
-
-static inline Vec &Add(const Vec &a, const Vec &b, Vec &out)
-{
-    PSVECAdd(&a, &b, &out);
-    return out;
 }
 
 static inline Vec &Subtract(const Vec &a, const Vec &b, Vec &out)
