@@ -43,7 +43,7 @@ typedef struct MdSingPlayer_s {
 
 /* lbl_1_bss_1340 */
 typedef struct MdSingRule_s {
-    s16 playerNum; //0x00
+    s16 ruleNo; //0x00
     s16 boardNo; //0x02 0-2: the three boards, 3: demo
     s16 comDif; //0x04
     s16 mgPack; //0x06
@@ -239,13 +239,13 @@ extern MDSING_CHARSLOT lbl_1_data_AF4[11];
 #define fn_1_4B44 MdSingHostItemThrowUpdate
 #define fn_1_4F94 MdSingHostItemHoldUpdate
 #define fn_1_5098 MdSingHostItemThrowSet
-#define fn_1_514C MdSingHostBReactUpdate
-#define fn_1_51F4 MdSingHostBReactSet
-#define fn_1_5268 MdSingHostBFlyUpdate
-#define fn_1_57E4 MdSingHostBFlySet
-#define fn_1_595C MdSingHostBWalkUpdate
-#define fn_1_5EF4 MdSingHostBWalkSet
-#define fn_1_5FA0 MdSingHostBCreate
+#define fn_1_514C MdSingHostAReactUpdate
+#define fn_1_51F4 MdSingHostAReactSet
+#define fn_1_5268 MdSingHostAFlyUpdate
+#define fn_1_57E4 MdSingHostAFlySet
+#define fn_1_595C MdSingHostAWalkUpdate
+#define fn_1_5EF4 MdSingHostAWalkSet
+#define fn_1_5FA0 MdSingHostACreate
 #define fn_1_62B4 MdSingHostKill
 #define fn_1_633C MdSingPlayerJumpUpdate
 #define fn_1_68C0 MdSingPlayerJumpStart
@@ -325,11 +325,19 @@ extern MDSING_CHARSLOT lbl_1_data_AF4[11];
 #define fn_1_10744 MdSingMdlSpinHide
 #define fn_1_14DA8 MdSingRuleSelectStart
 #define fn_1_15198 MdSingRuleSelectEnd
-#define fn_1_15280 MdSingPlayerNumOpenExec
+#define fn_1_15280 MdSingRuleOpen
 #define fn_1_1750C MdSingAllKill
 #define fn_1_1791C MdSingExitWait
 #define fn_1_17958 MdSingExitCheck
 #define fn_1_179B0 MdSingExitExec
+#define fn_1_16E70 MdSingRuleClose
+#define fn_1_10B18 MdSingRulePlayerMoveIn
+#define fn_1_119E8 MdSingRuleDecide
+#define fn_1_1241C MdSingRulePlayerClose
+#define fn_1_12E68 MdSingRulePlayerMoveOut
+#define fn_1_13D38 MdSingRuleSelectMain
+#define fn_1_15AC4 MdSingRuleMoveIn
+#define fn_1_164A8 MdSingRuleMoveOut
 #define fn_1_17D38 MdSingInit
 #define fn_1_188C0 MdSingRetryProc
 #define fn_1_18A18 MdSingRetryInit
@@ -398,13 +406,13 @@ void MdSingSprKill(void);
 void MdSingHostItemThrowUpdate(OMOBJ *obj);
 void MdSingHostItemHoldUpdate(OMOBJ *obj);
 void MdSingHostItemThrowSet(void);
-void MdSingHostBReactUpdate(OMOBJ *obj);
-void MdSingHostBReactSet(void);
-void MdSingHostBFlyUpdate(OMOBJ *obj);
-void MdSingHostBFlySet(void);
-void MdSingHostBWalkUpdate(OMOBJ *obj);
-s32 MdSingHostBWalkSet(void);
-void MdSingHostBCreate(OMOBJ *obj);
+void MdSingHostAReactUpdate(OMOBJ *obj);
+void MdSingHostAReactSet(void);
+void MdSingHostAFlyUpdate(OMOBJ *obj);
+void MdSingHostAFlySet(void);
+void MdSingHostAWalkUpdate(OMOBJ *obj);
+s32 MdSingHostAWalkSet(void);
+void MdSingHostACreate(OMOBJ *obj);
 void MdSingHostKill(OMOBJ *obj);
 void MdSingPlayerJumpUpdate(OMOBJ *obj);
 void MdSingPlayerJumpStart(void);
@@ -482,16 +490,16 @@ void MdSingBoardAppear(OMOBJ *obj);
 void MdSingBoardSelWait(OMOBJ *obj);
 void MdSingBoardDecide(OMOBJ *obj);
 void MdSingMdlSpinHide(OMOBJ *obj);
-void fn_1_10B18(OMOBJ *obj);
-void fn_1_119E8(OMOBJ *obj);
-void fn_1_1241C(OMOBJ *obj);
-void fn_1_12E68(OMOBJ *obj);
-void fn_1_13D38(OMOBJ *obj);
+void MdSingRulePlayerMoveIn(OMOBJ *obj);
+void MdSingRuleDecide(OMOBJ *obj);
+void MdSingRulePlayerClose(OMOBJ *obj);
+void MdSingRulePlayerMoveOut(OMOBJ *obj);
+void MdSingRuleSelectMain(OMOBJ *obj);
 void MdSingRuleSelectStart(OMOBJ *obj);
 void MdSingRuleSelectEnd(OMOBJ *obj);
-void MdSingPlayerNumOpenExec(OMOBJ *obj);
-void fn_1_15AC4(OMOBJ *obj);
-void fn_1_164A8(OMOBJ *obj);
+void MdSingRuleOpen(OMOBJ *obj);
+void MdSingRuleMoveIn(OMOBJ *obj);
+void MdSingRuleMoveOut(OMOBJ *obj);
 void MdSingAllKill(void);
 void MdSingExitWait(OMOBJ *obj);
 void MdSingExitCheck(OMOBJ *obj);
@@ -500,7 +508,7 @@ void MdSingInit(void);
 void MdSingRetryProc(void);
 void MdSingRetryInit(void);
 void MdSingDataClose(void);
-void fn_1_16E70(OMOBJ *obj);
+void MdSingRuleClose(OMOBJ *obj);
 /* part 2 */
 void fn_1_18DB0(OMOBJ *obj, MDSING_CAMERA *camera);
 void fn_1_19114(OMOBJ *obj, MDSING_CAMERA *camera);
@@ -536,6 +544,7 @@ void fn_1_24674(OMOBJ *obj);
 void fn_1_246F8(OMOBJ *obj);
 /* part 3: declared by its owner */
 s16 fn_1_256A8(void);
+void fn_1_256C8(void);
 
 /* @@EFFECT@@ effect.c functions used by mdsing.c */
 void fn_1_34958(void);
@@ -544,6 +553,9 @@ void fn_1_323A8(s16 no, HuVecF *pos, s16 mode);
 void fn_1_33264(OMOBJMAN *objman);
 void fn_1_33FC0(HuVecF *pos);
 void fn_1_341B8(s16 no, HuVecF *pos, s16 dif);
+void fn_1_33D84(void);
+void fn_1_344B4(s16 playerNo, HuVecF *pos, s16 dif, s16 mode);
+void fn_1_34FA4(s16 playerNo, HuVecF *pos, s16 mode, s16 dif);
 /* @@END@@ */
 
 #endif

@@ -102,7 +102,7 @@ s32 fn_1_19570(void)
 
 s32 fn_1_19748(void)
 {
-    MdSingHostBReactSet();
+    MdSingHostAReactSet();
     MdSingMainWinMesSet(3, 0xF0000, 1);
     MdSingMainWinWait();
     MdSingTitleFadeOutStart();
@@ -111,7 +111,7 @@ s32 fn_1_19748(void)
 
 s16 fn_1_19A20(void)
 {
-    MdSingHostBReactSet();
+    MdSingHostAReactSet();
     MdSingMainWinMesSet(3, 0xF0002, 1);
     return MdSingMainWinChoiceGet(2);
 }
@@ -121,7 +121,7 @@ s16 fn_1_19D28(void)
     s16 result = 0;
     while (1) {
         HuPrcVSleep();
-        MdSingHostBReactSet();
+        MdSingHostAReactSet();
         MdSingMainWinMesSet(3, 0xF0001, 1);
         result = MdSingMainWinChoiceGet(0);
         if (result != -1) {
@@ -145,7 +145,7 @@ s32 fn_1_1A494(void) /* returns nothing; the callers ignore the result */
     HuVecF pos;
     Hu3DModelPosGet(lbl_1_bss_C->mdlId[0], &pos);
     if (pos.x > -200.0f) {
-        MdSingHostBWalkSet();
+        MdSingHostAWalkSet();
         MdSingMainWinClose();
         HuPrcSleep(90);
     }
@@ -154,7 +154,7 @@ s32 fn_1_1A494(void) /* returns nothing; the callers ignore the result */
 s32 fn_1_1A610(void)
 {
     fn_1_1A494();
-    MdSingHostBReactSet();
+    MdSingHostAReactSet();
     MdSingMainWinMesSet(3, 0xF0003, 1);
     MdSingMainWinWait();
     return 1;
@@ -170,7 +170,7 @@ s16 fn_1_1AA1C(s16 backF)
         HuPrcVSleep();
         MdSingPanelFuncStart(MdSingCharSelInit);
         MdSingHelpWinMesSet(0x1000A);
-        MdSingHostBReactSet();
+        MdSingHostAReactSet();
         MdSingMainWinMesSet(3, 0xF0004, 0);
         while (1) {
             HuPrcVSleep();
@@ -210,7 +210,7 @@ s16 fn_1_1B5EC(s16 flag) /* called with 0, which it never reads */
         HuPrcVSleep();
         MdSingPanelFuncStart(MdSingComCharSelInit);
         MdSingHelpWinMesSet(0x1000A);
-        MdSingHostBReactSet();
+        MdSingHostAReactSet();
         MdSingMainWinMesSet(3, 0xF0005, 0);
         while (1) {
             HuPrcVSleep();
@@ -282,7 +282,7 @@ s16 fn_1_1C3A8(s16 backF)
         HuPrcVSleep();
         MdSingPanelFuncStart(MdSingBoardSelStart);
         MdSingHelpWinMesSet(0x1000A);
-        MdSingHostBReactSet();
+        MdSingHostAReactSet();
         MdSingMainWinMesSet(3, lbl_1_bss_1340.boardNo + 0xF0006, 0);
         while (1) {
             HuPrcVSleep();
@@ -328,9 +328,9 @@ s16 fn_1_1C3A8(s16 backF)
 s16 fn_1_1D174(void)
 {
     s16 result = 0;
-    MdSingPanelFuncStart(fn_1_10B18);
+    MdSingPanelFuncStart(MdSingRulePlayerMoveIn);
     HuPrcVSleep();
-    MdSingHostBReactSet();
+    MdSingHostAReactSet();
     MdSingMainWinMesSet(3, 0xF000A, 1);
     if ((result = MdSingMainWinChoiceGet(2)) == 0) {
         MdSingMainWinMesSet(3, 0xF000C, 1);
@@ -338,16 +338,16 @@ s16 fn_1_1D174(void)
         MdSingHostItemThrowSet();
         HuPrcSleep(60);
         MdSingMainWinClose();
-        MdSingPanelFuncStart(fn_1_119E8);
+        MdSingPanelFuncStart(MdSingRuleDecide);
         result = 0;
     } else {
-        MdSingHostBReactSet();
+        MdSingHostAReactSet();
         MdSingMainWinMesSet(3, 0xF000B, 1);
         if ((result = MdSingMainWinChoiceGet(2)) == 0) {
-            MdSingPanelFuncStart(fn_1_1241C);
+            MdSingPanelFuncStart(MdSingRulePlayerClose);
             result = 1;
         } else {
-            MdSingPanelFuncStart(fn_1_12E68);
+            MdSingPanelFuncStart(MdSingRulePlayerMoveOut);
             result = 2;
         }
     }
@@ -360,7 +360,7 @@ void fn_1_1DCE0(void)
     MdSingReadInit();
     HuPrcSleep(10);
     MdSingPlayerJumpStart();
-    MdSingHostBFlySet();
+    MdSingHostAFlySet();
     HuPrcSleep(10);
     fn_1_34958();
     if (lbl_1_data_320[0] != -1) {
@@ -377,16 +377,16 @@ s16 fn_1_1E104(s16 backF)
 {
     s16 result = 0;
     if (backF == 0) {
-        MdSingPanelFuncStart(MdSingPlayerNumOpenExec);
+        MdSingPanelFuncStart(MdSingRuleOpen);
     } else {
-        MdSingPanelFuncStart(fn_1_15AC4);
+        MdSingPanelFuncStart(MdSingRuleMoveIn);
     }
     while (1) {
         HuPrcVSleep();
         MdSingPanelFuncStart(MdSingRuleSelectStart);
         MdSingHelpWinMesSet(0x1000A);
-        MdSingHostBReactSet();
-        switch (lbl_1_bss_1340.playerNum) {
+        MdSingHostAReactSet();
+        switch (lbl_1_bss_1340.ruleNo) {
             case 0:
                 MdSingMainWinMesSet(3, 0xF0009, 0);
                 break;
@@ -396,7 +396,7 @@ s16 fn_1_1E104(s16 backF)
         }
         while (1) {
             HuPrcVSleep();
-            switch (lbl_1_bss_1340.playerNum) {
+            switch (lbl_1_bss_1340.ruleNo) {
                 case 0:
                     MdSingMainWinMesSet(3, 0xF0009, 0);
                     break;
@@ -431,9 +431,9 @@ s16 fn_1_1E104(s16 backF)
         }
     }
     if (result == 0) {
-        MdSingPanelFuncStart(fn_1_164A8);
+        MdSingPanelFuncStart(MdSingRuleMoveOut);
     } else if (result == 1) {
-        MdSingPanelFuncStart(fn_1_16E70);
+        MdSingPanelFuncStart(MdSingRuleClose);
     }
     return result;
 }
