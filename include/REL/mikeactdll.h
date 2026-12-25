@@ -69,7 +69,7 @@ struct MikePlayer_s {
     s16 modeStep; /* 0x44 */
     u16 btnDown; /* 0x46 */
     u16 btn; /* 0x48 */
-    s32 dustTime; /* 0x4C: when the last dust came up */
+    u32 dustTime; /* 0x4C: when the last dust came up */
     s32 unk50[3]; /* 0x50 */
 };
 
@@ -185,7 +185,7 @@ typedef void (*MIKE_MODE_FUNC)(void);
 typedef void (*MIKE_MAP_FUNC)(void);
 
 /* mikeact.c: main sequence, microphone, pause (0x0) */
-extern u32 lbl_1_bss_30; /* frames since the start */
+extern s32 lbl_1_bss_30; /* frames since the start */
 extern u16 lbl_1_bss_34; /* map number */
 extern MGTIMER *lbl_1_bss_3C;
 extern u16 lbl_1_bss_6A; /* game mode: 0 opening, 1 play, 2 goal, 3 lost, 4 and 5 leaving */

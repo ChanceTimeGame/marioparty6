@@ -10,33 +10,37 @@ double cos(double x);
 #include "datadir_enum.h"
 #include "messdir_enum.h"
 
-/* What a player hit: turns blinking into nothing (size 0x60; first reading) */
-typedef struct MikeWork363C_s {
-    s16 state; /* 0x00 */
+/* A gate of map 2 (size 0x20) */
+typedef struct MikeGate_s {
+    s16 mode; /* 0x00: 1 once a player went through */
+    s16 time; /* 0x02 */
     s32 unk4; /* 0x04 */
     HuVecF pos; /* 0x08 */
-    s32 unk14[19]; /* 0x14 */
-} MIKE_WORK363C;
+    MIKE_BLOCK *blockP; /* 0x14 */
+    HU3D_MODELID mdlId; /* 0x18 */
+    HU3D_MODELID mapMdlId; /* 0x1A */
+    HU3D_MODELID exitMdlId; /* 0x1C */
+} MIKE_GATE;
 
-/* (size 0x20; first reading) */
-typedef struct MikeWork36FC_s {
+/* An enemy of map 2 (size 0x20) */
+typedef struct MikeRunner_s {
     MGACTOR *actor; /* 0x00 */
-    s32 unk4; /* 0x04 */
+    s16 unk4; /* 0x04 */
     HuVecF pos; /* 0x08 */
     s32 unk14; /* 0x14 */
     MIKE_BLOCK *blockP; /* 0x18 */
     HU3D_MODELID mdlId; /* 0x1C */
-} MIKE_WORK36FC;
+} MIKE_RUNNER;
 
-/* part 3 defines the file's data */
+/* defined with the rest of the file (0x1698C and later) */
 extern s32 lbl_1_bss_3400;
 extern HU3D_MODELID lbl_1_bss_35E4[3];
 extern HU3D_MODELID lbl_1_bss_35EA;
-extern MIKE_WORK363C lbl_1_bss_363C[2];
-extern MIKE_WORK36FC lbl_1_bss_36FC[3];
+extern MIKE_GATE lbl_1_bss_363C[2][3];
+extern MIKE_RUNNER lbl_1_bss_36FC[3];
 extern HuVecF lbl_1_data_1254[];
 extern s32 lbl_1_data_1838[2];
-extern s32 lbl_1_data_1988;
+extern s32 lbl_1_data_1988; /* 1 while the steps of map 2 are on, -1 at first */
 
 void fn_1_16718(s32 no, float posX);
 void fn_1_16910(HuVecF *pos);
@@ -74,9 +78,9 @@ int fn_1_15BA4(MGACTOR *actorP, int param)
         }
         if (actorP->colGroundAttr & 0x40) {
             for (i = 0; i < 2; i++) {
-                x = lbl_1_bss_363C[i].pos.x;
-                if (x - 200.0f < pos.x && pos.x < 200.0f + x && lbl_1_bss_363C[i].state == 0) {
-                    lbl_1_bss_363C[i].state = 1;
+                x = lbl_1_bss_363C[i][0].pos.x;
+                if (x - 200.0f < pos.x && pos.x < 200.0f + x && lbl_1_bss_363C[i][0].mode == 0) {
+                    lbl_1_bss_363C[i][0].mode = 1;
                 }
             }
         }
