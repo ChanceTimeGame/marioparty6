@@ -131,7 +131,8 @@ struct MgPlayer_s {
     int mode;
     float timer;
     float squishOldHeight;
-    s16 work[4];
+    s16 work[2];
+    u16 unk38;
     MGACTOR *actor;
     MGPLAYER_MODE_FUNC modeFunc[MGPLAYER_MODE_MAX];
 };

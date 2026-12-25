@@ -163,7 +163,7 @@ void fn_1_E14(MGPLAYER *player)
 
     lbl_1_bss_A060[0](player);
     if (subMode == 2 && player->subMode == 3) {
-        player->work[2] = 1;
+        player->unk38 = 1;
     }
 }
 
@@ -204,10 +204,31 @@ float fn_1_FE4(float a, float b, float max, float min)
 
 void fn_1_11AC(OMOBJ *obj)
 {
-    Mtx rotMtx;
     M614_WORK *works[4];
     HuVecF pos;
+    Mtx rotMtx;
+    float fwd;
     float trig;
+    float ax;
+    s32 btnA;
+    s32 dif;
+    float angle;
+    float diff;
+    float push;
+    float dx;
+    HU3D_MODEL *modelP;
+    float scale;
+    float spd;
+    float stkAng;
+    float stkY;
+    float hd2;
+    float stkX;
+    s32 i;
+    M614_WORK *work;
+    float dz;
+    s32 target;
+    s32 ok;
+    s32 j;
     s32 sp180;
     s32 sp17C;
     s32 sp178;
@@ -258,31 +279,8 @@ void fn_1_11AC(OMOBJ *obj)
     float hd;
     float hx2;
     float hz2;
-    float hd2;
     float espT;
     float espS;
-    M614_WORK *work;
-    s32 i;
-    s32 j;
-    s32 btnA;
-    s32 dif;
-    s32 ok;
-    s32 target;
-    HU3D_MODEL *modelP;
-    u16 btn;
-    float stkX;
-    float stkY;
-    float scale;
-    float stkAng;
-    float angle;
-    float spd;
-    float push;
-    float px;
-    float diff;
-    float dx;
-    float dz;
-    float fwd;
-    float ax;
 
     work = obj->data;
     sp180 = 0;
@@ -321,7 +319,7 @@ void fn_1_11AC(OMOBJ *obj)
             stkY = -(1.0f - 0.75f * (lbl_1_bss_10 - 50) / 40.0f);
             stkX = 0.6 + 0.4f * ((lbl_1_bss_10 - 50) / 40.0f);
         } else if (lbl_1_bss_10 < 140) {
-            stkY = -0.1f;
+            stkY = -0.198f;
             stkX = 1.0f;
         } else if (lbl_1_bss_10 < 180) {
             aSpd = aLen = fn_1_0(work->unk1B0, work->unk1B4);
@@ -375,12 +373,7 @@ void fn_1_11AC(OMOBJ *obj)
             stkX = HuPadStkX[work->unk10] / 55.0f;
             stkY = -HuPadStkY[work->unk10] / 55.0f;
             trig = (HuPadTrigL[work->unk10] - HuPadTrigR[work->unk10]) / 150.0f;
-            if (work->unk19C == 1) {
-                btn = HuPadBtnDown[work->unk10];
-            } else {
-                btn = HuPadBtnDown[work->unk10];
-            }
-            btnA = btn & PAD_BUTTON_A;
+            btnA = ((work->unk19C == 1) ? HuPadBtnDown[work->unk10] : HuPadBtnDown[work->unk10]) & PAD_BUTTON_A;
         } else {
             s32 reactTime[4] = { 180, 120, 10, 0 };
             s32 chaseTime[4] = { 300, 210, 70, 30 };
@@ -399,8 +392,7 @@ void fn_1_11AC(OMOBJ *obj)
                         }
                         for (i = 0; i < 5; i++) {
                             if (lbl_1_bss_A1B8[i].time != 0) {
-                                ok = (work->unk1E8 - lbl_1_bss_A1B8[i].x) * (work->unk1E8 - lbl_1_bss_A1B8[i].x) + (work->unk1EC - lbl_1_bss_A1B8[i].z) * (work->unk1EC - lbl_1_bss_A1B8[i].z) <= (400.0f + lbl_1_bss_A1B8[i].radius) * (400.0f + lbl_1_bss_A1B8[i].radius);
-                                if (ok) {
+                                if ((ok = (work->unk1E8 - lbl_1_bss_A1B8[i].x) * (work->unk1E8 - lbl_1_bss_A1B8[i].x) + (work->unk1EC - lbl_1_bss_A1B8[i].z) * (work->unk1EC - lbl_1_bss_A1B8[i].z) <= (400.0f + lbl_1_bss_A1B8[i].radius) * (400.0f + lbl_1_bss_A1B8[i].radius))) {
                                     break;
                                 }
                             }
@@ -408,8 +400,7 @@ void fn_1_11AC(OMOBJ *obj)
                         if (ok) {
                             continue;
                         }
-                        ok = (work->unk1E8 - work->pos.x) * (work->unk1E8 - work->pos.x) + (work->unk1EC - work->pos.z) * (work->unk1EC - work->pos.z) <= 250000.0f;
-                        if (ok) {
+                        if ((ok = (work->unk1E8 - work->pos.x) * (work->unk1E8 - work->pos.x) + (work->unk1EC - work->pos.z) * (work->unk1EC - work->pos.z) <= 250000.0f)) {
                             break;
                         }
                         if (!ok) {
@@ -454,7 +445,7 @@ void fn_1_11AC(OMOBJ *obj)
                 if (work->unk1DC == 3) {
                     if (fabs(angle) < ((work->unk19C) ? 3 : 20)) {
                         if (dist < ((work->unk19C) ? 7500.0f : 2400.0f)) {
-                            btnA = chaseTime[dif] + rand8() % 12 < work->unk24;
+                            btnA = work->unk24 >= chaseTime[dif] + rand8() % 12;
                         }
                     }
                 }
@@ -466,8 +457,7 @@ void fn_1_11AC(OMOBJ *obj)
                 for (i = 0; i < 4; i++) {
                     sinY = sin(M_PI * work->rot.y / 180.0);
                     cosY = cos(M_PI * work->rot.y / 180.0);
-                    px = works[i]->pos.x;
-                    dx = px - work->pos.x;
+                    dx = works[i]->pos.x - work->pos.x;
                     dz = works[i]->pos.z - work->pos.z;
                     tLen = fn_1_0(dx, dz);
                     if (i == work->unk0 || works[i]->unk28 < 210 || sinY * dx + cosY * dz < 0.0f) {
@@ -517,7 +507,7 @@ void fn_1_11AC(OMOBJ *obj)
         }
     }
     if (lbl_1_bss_14 == 0) {
-        if (work->unk1FC != 1 && stkY * stkY + trig * trig < 0.0025f) {
+        if (work->unk1FC != 1 && stkY * stkY + trig * trig < 0.05f * 0.05f) {
             work->unk1FC = 1;
             if (lbl_1_bss_A104[work->unk0 + 4].count < 1) {
                 lbl_1_bss_A104[work->unk0 + 4].count++;
@@ -525,7 +515,7 @@ void fn_1_11AC(OMOBJ *obj)
             if (lbl_1_bss_A104[work->unk0].seNo != -1) {
                 HuAudFXStop(lbl_1_bss_A104[work->unk0].seNo);
             }
-        } else if (work->unk1FC != 2 && stkY * stkY + trig * trig > 0.01f) {
+        } else if (work->unk1FC != 2 && stkY * stkY + trig * trig > 0.1f * 0.1f) {
             work->unk1FC = 2;
             if (lbl_1_bss_A104[work->unk0].count < 1) {
                 lbl_1_bss_A104[work->unk0].count++;
@@ -602,7 +592,7 @@ void fn_1_11AC(OMOBJ *obj)
         if (0.0f != push && push < 90000.0f) {
             push = sqrtf(push);
             if (push > 0.0f) {
-                spd = fn_1_0(work->unk1B0, work->unk1B4) * 0.0625f;
+                spd = fn_1_0(work->unk1B0, work->unk1B4) / 16.0f;
                 spd = (spd > 26.666666f) ? 26.666666f : spd;
                 spd = (spd < 0.0f) ? 0.0f : spd;
                 works[i]->unk1B0 -= spd * (pushX / push);
@@ -648,10 +638,10 @@ void fn_1_11AC(OMOBJ *obj)
             if (lbl_1_bss_14 == 0 && work->unk28 >= 90 && work->unk28 <= 210) {
                 if (work->unk28 < 165) {
                     scale = 4.0f * ((work->unk28 - 90) / 15.0f);
-                    scale = 0.175 + 0.275 * (0.5 + cos(M_PI * (360.0f * scale) / 180.0) * 0.5);
+                    scale = 0.175f + 0.275f * (0.5 + cos(M_PI * (360.0f * scale) / 180.0) / 2.0);
                 } else {
                     scale = 1.5f * ((work->unk28 - 165) / 15.0f);
-                    scale = 0.4 + 0.35 * (0.5 + cos(M_PI * (360.0f * scale) / 180.0) * 0.5);
+                    scale = 0.4f + 0.35f * (0.5 + cos(M_PI * (360.0f * scale) / 180.0) / 2.0);
                 }
             }
             if (1.0f == scale) {
@@ -677,7 +667,7 @@ void fn_1_11AC(OMOBJ *obj)
         axis.z = -work->unk1B0;
         axis.y = (0.0f == axis.x * axis.x + axis.z * axis.z);
         work->unk1D0 = 15.0f * (work->unk1B8 / 2.0f);
-        PSMTXRotAxisRad(rotMtx, &axis, 0.017453292f * (5.0f * (fn_1_0(work->unk1B4, work->unk1B0) * 0.25f)));
+        PSMTXRotAxisRad(rotMtx, &axis, 0.017453292f * (5.0f * (fn_1_0(work->unk1B4, work->unk1B0) / 4.0f)));
         PSMTXRotRad(yMtx, 'y', M_PI * ((work->rot.y + work->unk1D0) / 180.0f));
         PSMTXConcat(rotMtx, yMtx, rotMtx);
         Hu3DMtxRotGet(rotMtx, &axis);

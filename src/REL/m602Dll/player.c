@@ -423,7 +423,6 @@ s16 fn_1_6F14(void)
     s16 num;
     float scale;
     HuVecF pos;
-    s32 seNo;
     float maxTime;
 
     for (i = 0; i < 4; i++) {
@@ -676,16 +675,16 @@ s16 fn_1_6F14(void)
                             lbl_1_data_400 = -1;
                             if (i == 0) {
                                 HuAudFXPanning(HuAudFXPlay(0x62B), 32);
-                                seNo = HuAudFXPlayPan(0x3AB, 32);
+                                HuAudFXPlayPan(0x3AB, 32);
                             } else if (i == 1) {
                                 HuAudFXPanning(HuAudFXPlay(0x62B), 53);
-                                seNo = HuAudFXPlayPan(0x3AB, 53);
+                                HuAudFXPlayPan(0x3AB, 53);
                             } else if (i == 2) {
                                 HuAudFXPanning(HuAudFXPlay(0x62B), 75);
-                                seNo = HuAudFXPlayPan(0x3AB, 75);
+                                HuAudFXPlayPan(0x3AB, 75);
                             } else {
                                 HuAudFXPanning(HuAudFXPlay(0x62B), 96);
-                                seNo = HuAudFXPlayPan(0x3AB, 96);
+                                HuAudFXPlayPan(0x3AB, 96);
                             }
                         }
                         lbl_1_bss_24E = 0;
