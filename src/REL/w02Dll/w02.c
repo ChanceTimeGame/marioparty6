@@ -887,8 +887,8 @@ void fn_1_3CC8(void)
     W02_WORK *work = lbl_1_bss_8;
     int i;
     int j;
-    int objId;
     W02_HOOKMASU *hookMasu;
+    int objId;
 
     work->mapObjId = objId = mbObjCreate(W02DataNumGet(DATANUM(DATA_w02, 20)), NULL, FALSE);
     mbObjMotionSpeedSet(objId, 0.0f);
