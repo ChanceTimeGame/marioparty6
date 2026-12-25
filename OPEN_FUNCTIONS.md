@@ -7,7 +7,7 @@ by hand.
 *bytes*: size of the original function. Functions at 0% either have no C yet or have C whose
 shape differs from the original (functions merged or split, wrong inlining).
 
-**Summary:** 15,550 functions short of 100%: 89 at 95% or better, 168 at 80-95%, 74 below 80%, 15,219 at 0%; in 459 units.
+**Summary:** 15,771 functions short of 100%: 90 at 95% or better, 169 at 80-95%, 75 below 80%, 15,437 at 0%; in 463 units.
 
 ## Started, not matching yet
 
@@ -105,6 +105,7 @@ order or one wrong type.
 | 95.31% | `__add_back__Q23std45__deque_imp<PC3Vec,Q23std17allocator<PC3Vec>>FUlUl` | `m610DLL/REL/m610DLL/com` | 1,704 |
 | 95.24% | `mbMusBoardFadeOut` | `main/board/audio` | 1,008 |
 | 95.06% | `procIntro__Q24m6117CPlayerFv` | `m611DLL/REL/m611DLL/player` | 972 |
+| 95.06% | `fn_1_3107C` | `mdmicdll/REL/mdmicdll/mdmic` | 1,780 |
 | 94.97% | `MdPartyAllKill` | `mdpartydll/REL/mdpartydll/mdparty` | 1,272 |
 | 94.97% | `sort<PP8CGameObj,Q23std51pointer_to_binary_function<P8CGameObj,P8CGameObj,b>>__3stdFPP8CGameObjPP8CGameObjQ23std51pointer_to_binary_function<P8CGameObj,P8CGameObj,b>` | `m605DLL/REL/m605DLL/player` | 1,192 |
 | 94.87% | `SetPostFunc__11CGameObjManFiPFv_v` | `m603DLL/REL/m603DLL/game_object_man` | 312 |
@@ -253,6 +254,7 @@ order or one wrong type.
 | 82.00% | `setLight__Q24m6774CMapFv` | `m677DLL/REL/m677DLL/map` | 200 |
 | 81.90% | `fn_1_17C0` | `m632dll/REL/m632dll/m632` | 2,984 |
 | 81.88% | `mbMathDistScale` | `main/board/math` | 596 |
+| 81.58% | `fn_1_B4C` | `mikeactdll/REL/mikeactdll/mikeact` | 3,192 |
 | 81.19% | `fn_1_51FC` | `m649Dll/REL/m649Dll/player` | 872 |
 | 80.77% | `Update__13CEventManagerFv` | `m603DLL/REL/m603DLL/event` | 208 |
 | 80.77% | `Update__13CEventManagerFv` | `m605DLL/REL/m605DLL/event` | 208 |
@@ -279,6 +281,7 @@ order or one wrong type.
 | 78.85% | `fn_1_17A84` | `w05Dll/REL/w05Dll/w05` | 6,620 |
 | 78.48% | `push_back__Q23std31deque<Uc,Q23std13allocator<Uc>>FRCUc` | `m639DLL/REL/m639DLL/player` | 632 |
 | 78.38% | `__ct__Q23std41__vector_scalar<Ul,Q23std13allocator<Ul>>FRCQ23std41__vector_scalar<Ul,Q23std13allocator<Ul>>` | `m677DLL/REL/m677DLL/message` | 148 |
+| 77.66% | `fn_1_2548` | `mikeactdll/REL/mikeactdll/mikeact` | 2,668 |
 | 77.65% | `fn_1_20208` | `mdpresultdll/REL/mdpresultdll/effect` | 340 |
 | 77.65% | `fn_1_2035C` | `mdpresultdll/REL/mdpresultdll/effect` | 340 |
 | 75.56% | `finish__Q24m6487CButtonFv` | `m648DLL/REL/m648DLL/button` | 180 |
@@ -408,6 +411,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `w01Dll/REL/w01Dll/w01` | (no source yet) | 4 | 132 | 6,008 |
 | `main/board/shopevent` | (no source yet) | 1 | 13 | 5,876 |
 | `main/gssdk_lib/asrpho/rec1600/creaspt` | (no source yet) | 4 | 4 | 5,868 |
+| `mikeactdll/REL/mikeactdll/mikeact` | (no source yet) | 2 | 36 | 5,860 |
 | `m603DLL/REL/m603DLL/event` | (no source yet) | 3 | 82 | 5,752 |
 | `m605DLL/REL/m605DLL/event` | (no source yet) | 3 | 80 | 5,752 |
 | `m610DLL/REL/m610DLL/event` | (no source yet) | 3 | 78 | 5,752 |
@@ -559,6 +563,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m681DLL/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m699Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mdbankdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `mdmicdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mdminidll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mdpartydll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mdpresultdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
@@ -576,6 +581,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `micquizmyokodll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `micquizohdedll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `micquizseldll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `mikeactdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `miraclebookdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `openingDll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `optionDll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
@@ -630,6 +636,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `main/board/capevent` | (no source yet) | 1 | 237 | 1,844 |
 | `main/dolphin/gx/GXTransform` | (no source yet) | 16 | 16 | 1,836 |
 | `main/dolphin/gx/GXTev` | (no source yet) | 16 | 16 | 1,824 |
+| `mdmicdll/REL/mdmicdll/mdmic` | (no source yet) | 1 | 250 | 1,780 |
 | `main/dolphin/gx/GXBump` | (no source yet) | 11 | 11 | 1,768 |
 | `main/gssdk_lib/asrpho/common/blocks/flfxblks/subsamp` | (no source yet) | 5 | 5 | 1,768 |
 | `main/dolphin/gx/GXLight` | (no source yet) | 13 | 13 | 1,760 |
