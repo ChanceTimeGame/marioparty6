@@ -99,7 +99,7 @@ typedef struct MdSingPrize_s {
 typedef struct MdSingListLine_s {
     s32 mess; //0x00 -1 for an empty line
     s16 num; //0x04
-    s16 titleF; //0x06
+    s16 colF; //0x06
 } MDSING_LISTLINE; //size 0x8
 
 /* lbl_1_bss_3E4: star model and number of a list line, [8] is the total */
@@ -135,12 +135,16 @@ extern ANIMDATA *lbl_1_bss_478;
 extern HUSPR_GROUPID lbl_1_bss_474;
 extern MDSING_NUM lbl_1_bss_3E4[9];
 extern ANIMDATA *lbl_1_bss_3E0;
+extern OMOBJ *lbl_1_bss_3DC;
 extern s16 lbl_1_bss_3D8;
 extern s16 lbl_1_bss_358[64];
 extern HuVecF lbl_1_bss_58[64];
+extern ANIMDATA *lbl_1_bss_54;
+extern OMOBJ *lbl_1_bss_50;
 extern s16 lbl_1_bss_4C;
 extern s16 lbl_1_bss_4A;
 extern s16 lbl_1_bss_48;
+extern OMOBJ *lbl_1_bss_44;
 extern s16 lbl_1_bss_40;
 extern s16 lbl_1_bss_3E;
 extern s16 lbl_1_bss_3C;
@@ -542,9 +546,31 @@ void fn_1_23924(float ofsY);
 void fn_1_23C24(OMOBJ *obj);
 void fn_1_24674(OMOBJ *obj);
 void fn_1_246F8(OMOBJ *obj);
-/* part 3: declared by its owner */
+/* part 3 */
+void fn_1_24B1C(s16 num);
+void fn_1_24BC8(OMOBJ *obj);
+void fn_1_24CC8(OMOBJ *obj);
+void fn_1_24D44(OMOBJ *obj);
+void fn_1_24FA8(void);
+void fn_1_24FDC(OMOBJ *obj);
+void fn_1_251D8(void);
+void fn_1_2542C(OMOBJ *obj);
+void fn_1_25648(OMOBJ *obj);
 s16 fn_1_256A8(void);
 void fn_1_256C8(void);
+void fn_1_25BF4(void);
+void fn_1_25D48(void);
+void fn_1_25FD4(void);
+void fn_1_26DFC(void);
+void fn_1_282C0(void);
+void fn_1_28568(void);
+s16 fn_1_28828(void);
+s16 fn_1_28B78(void);
+s16 fn_1_2987C(void);
+void fn_1_2A4F4(void);
+s16 fn_1_2A81C(void);
+s16 fn_1_2AD60(void);
+s16 fn_1_2C158(void);
 
 /* @@EFFECT@@ effect.c functions used by mdsing.c */
 void fn_1_34958(void);

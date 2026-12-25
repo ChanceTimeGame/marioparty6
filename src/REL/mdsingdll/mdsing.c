@@ -71,16 +71,16 @@ ANIMDATA *lbl_1_bss_478;
 HUSPR_GROUPID lbl_1_bss_474;
 MDSING_NUM lbl_1_bss_3E4[9];
 ANIMDATA *lbl_1_bss_3E0;
-s32 lbl_1_bss_3DC; /* part 3 */
+OMOBJ *lbl_1_bss_3DC;
 s16 lbl_1_bss_3D8;
 s16 lbl_1_bss_358[64];
 HuVecF lbl_1_bss_58[64];
-s32 lbl_1_bss_54; /* part 3 */
-s32 lbl_1_bss_50; /* part 3 */
+ANIMDATA *lbl_1_bss_54;
+OMOBJ *lbl_1_bss_50;
 s16 lbl_1_bss_4C;
 s16 lbl_1_bss_4A;
 s16 lbl_1_bss_48;
-s32 lbl_1_bss_44; /* part 3 */
+OMOBJ *lbl_1_bss_44;
 s16 lbl_1_bss_40;
 s16 lbl_1_bss_3E;
 s16 lbl_1_bss_3C;

@@ -574,10 +574,10 @@ void fn_1_21940(void)
     for (i = 0; i < 128; i++) {
         lbl_1_bss_880[i].mess = -1;
         lbl_1_bss_880[i].num = -1;
-        lbl_1_bss_880[i].titleF = -1;
+        lbl_1_bss_880[i].colF = -1;
         lbl_1_bss_480[i].mess = -1;
         lbl_1_bss_480[i].num = -1;
-        lbl_1_bss_480[i].titleF = -1;
+        lbl_1_bss_480[i].colF = -1;
     }
     lbl_1_bss_47C[0] = 0;
     lbl_1_bss_47C[1] = 0;
@@ -717,7 +717,7 @@ void fn_1_21940(void)
                     num++;
                     lbl_1_bss_880[num].mess = lbl_1_data_0[i].mess;
                     lbl_1_bss_880[num].num = -1;
-                    lbl_1_bss_880[num].titleF = 1;
+                    lbl_1_bss_880[num].colF = 1;
                     num++;
                 }
                 break;
@@ -753,7 +753,7 @@ void fn_1_21940(void)
                         }
                         lbl_1_bss_480[num].mess = j + 0x19006D;
                         lbl_1_bss_480[num].num = -1;
-                        lbl_1_bss_480[num].titleF = 1;
+                        lbl_1_bss_480[num].colF = 1;
                         num++;
                         endF = 1;
                     }
@@ -770,7 +770,7 @@ void fn_1_21940(void)
                         }
                         lbl_1_bss_480[num].mess = j + 0x19006D;
                         lbl_1_bss_480[num].num = -1;
-                        lbl_1_bss_480[num].titleF = 1;
+                        lbl_1_bss_480[num].colF = 1;
                         num++;
                         endF = 1;
                     }
