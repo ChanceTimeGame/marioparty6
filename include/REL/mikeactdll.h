@@ -193,13 +193,14 @@ extern s32 lbl_1_bss_88; /* wide view */
 /* player.c (0x3FC4) */
 extern MIKE_PLAYER *lbl_1_bss_B8; /* the player who hears the commands */
 extern MIKE_PLAYER *lbl_1_bss_C4[MIKE_PLAYER_MAX];
-extern MGACTOR_CORRECT_HOOK lbl_1_bss_BC;
+extern HuVecF lbl_1_data_2E0[MIKE_PLAYER_MAX]; /* where the players start */
 extern MIKE_MOTION lbl_1_data_310[];
 extern float lbl_1_data_42C[MIKE_LANE_MAX]; /* z of the lanes */
 
 /* 0xC2C0 and later */
 extern MIKE_STAR *lbl_1_bss_F0;
 extern s16 lbl_1_bss_1AA;
+extern s16 lbl_1_bss_1B4; /* a block that a player stands in front of at the end */
 extern MIKE_BLOCK lbl_1_bss_1B8[MIKE_BLOCK_MAX];
 extern HU3D_MODELID lbl_1_bss_31BA[256]; /* models of the collision maps */
 

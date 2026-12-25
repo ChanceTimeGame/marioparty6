@@ -7,10 +7,32 @@ Sections:
 	.bss        type:bss align:8
 
 REL/mikeactdll/mikeact.c:
-	.text       start:0x00000000 end:0x00021C54
-	.rodata     start:0x00000000 end:0x000007B0
-	.data       start:0x00000000 end:0x00001F72
-	.bss        start:0x00000000 end:0x0000380C
+	.text       start:0x00000000 end:0x00003024
+	.rodata     start:0x00000000 end:0x000000C0
+	.data       start:0x00000000 end:0x00000108
+	.bss        start:0x00000000 end:0x00000070
+
+REL/mikeactdll/sound.c:
+	.text       start:0x00003024 end:0x00003208
+	.rodata     start:0x000000C0 end:0x000000D0
+
+REL/mikeactdll/camera.c:
+	.text       start:0x00003208 end:0x00003FC4
+	.rodata     start:0x000000D0 end:0x00000140
+	.data       start:0x00000108 end:0x00000128
+	.bss        start:0x00000070 end:0x000000B8
+
+REL/mikeactdll/player.c:
+	.text       start:0x00003FC4 end:0x0000C2C0
+	.rodata     start:0x00000140 end:0x00000228
+	.data       start:0x00000128 end:0x00000478
+	.bss        start:0x000000B8 end:0x000000D8
+
+REL/mikeactdll/stage.c:
+	.text       start:0x0000C2C0 end:0x00021C54
+	.rodata     start:0x00000228 end:0x000007B0
+	.data       start:0x00000478 end:0x00001F72
+	.bss        start:0x000000D8 end:0x0000380C
 
 REL/runtime.c:
 	.text       start:0x00021C54 end:0x00022698

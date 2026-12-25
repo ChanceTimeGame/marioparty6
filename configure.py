@@ -2520,6 +2520,10 @@ config.libs = [
         "mikeactdll",
         objects={
             Object(NonMatching, "REL/mikeactdll/mikeact.c"),
+            Object(NonMatching, "REL/mikeactdll/sound.c"),
+            Object(NonMatching, "REL/mikeactdll/camera.c"),
+            Object(NonMatching, "REL/mikeactdll/player.c"),
+            Object(NonMatching, "REL/mikeactdll/stage.c"),
         },
     ),
     Rel(
