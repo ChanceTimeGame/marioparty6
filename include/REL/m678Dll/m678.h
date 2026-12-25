@@ -136,6 +136,23 @@ typedef struct M678Se_s {
     s32 seNo;
 } M678_SE;
 
+/* esprite.c's private tables */
+typedef struct M678Esprite_s {
+    s16 memberNo;
+    s16 animNo;
+} M678_ESPRITE;
+
+typedef struct M678Espanim_s {
+    unsigned int dataNum;
+    u16 useCnt;
+    ANIMDATA *anim;
+} M678_ESPANIM;
+
+extern M678_ESPRITE esprite[];
+extern M678_ESPANIM espanim[];
+
+void HuSprTexLoad(ANIMDATA *anim, s16 bmpNo, s16 texMapId, GXTexWrapMode wrapS, GXTexWrapMode wrapT, GXTexFilter filter);
+
 float fn_1_0(float x, float y);
 void fn_1_134(float *x, float *y, float max);
 void fn_1_2DC(s32 *x, s32 *y, float max);
