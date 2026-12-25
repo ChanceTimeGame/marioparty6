@@ -1,6 +1,10 @@
 /* math.h stays out of this file: its inline functions would put their constants in front of the ones below */
 #define _MATH_H
+/* called without a prototype in this file */
+#define Hu3DReflectMapSet Hu3DReflectMapSet_proto
 #include "REL/micquizohdedll/ohde.h"
+#undef Hu3DReflectMapSet
+int Hu3DReflectMapSet();
 
 #define M_PI 3.141592653589793
 

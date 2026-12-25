@@ -6,6 +6,8 @@ double sin(double x);
 double cos(double x);
 float sqrtf(float x);
 double atan2(double y, double x);
+/* called without a prototype in this file */
+#define Hu3D2Dto3D Hu3D2Dto3D_proto
 #include "game/audio.h"
 #include "game/charman.h"
 #include "game/data.h"
@@ -36,6 +38,8 @@ s32 GWPlayerStarGet(GW_PLAYER_ID playerNo);
 
 #include "datadir_enum.h"
 #include "REL/resultDll.h"
+#undef Hu3D2Dto3D
+int Hu3D2Dto3D();
 
 /* The esp* sprite calls (game/esprite.h) and CharFXPlay/CharFXStop are called
  * unprototyped: their headers stay out of this unit. */

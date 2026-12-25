@@ -1,3 +1,5 @@
+/* called without a prototype in this file */
+#define HuAudFXStop HuAudFXStop_proto
 #include "REL/endingdll/ending.h"
 #include "REL/endingdll/effect.h"
 #include "game/armem.h"
@@ -11,6 +13,8 @@
 #include "dolphin.h"
 
 #include "datadir_enum.h"
+#undef HuAudFXStop
+int HuAudFXStop();
 
 /* frandmod and rand8 are called unprototyped: game/frand.h stays out of this unit */
 

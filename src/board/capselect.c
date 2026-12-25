@@ -1,3 +1,5 @@
+/* called without a prototype in this file */
+#define Hu3D3Dto2D Hu3D3Dto2D_proto
 #include "game/board/capselect.h"
 #include "game/board/audio.h"
 #include "game/board/camera.h"
@@ -26,6 +28,8 @@
 #include "game/wipe.h"
 #include "string.h"
 #include "math.h"
+#undef Hu3D3Dto2D
+int Hu3D3Dto2D();
 
 /* capsule.h types these with s16 arguments and a one-argument mbCapObjCreate; retail passes ints
    (no extsh) and two arguments. Declared here instead of including capsule.h. */

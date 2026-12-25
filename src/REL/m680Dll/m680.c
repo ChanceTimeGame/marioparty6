@@ -1,6 +1,8 @@
 /* Retail calls these unprototyped (no extsh on the s32 pan) */
 #define HuAudFXPanning HuAudFXPanning_proto
 #define HuAudFXPlayPan HuAudFXPlayPan_proto
+/* called without a prototype in this file */
+#define fn_1_BCBC fn_1_BCBC_proto
 #include "game/audio.h"
 #undef HuAudFXPanning
 #undef HuAudFXPlayPan
@@ -10,6 +12,8 @@ int HuAudFXPlayPan();
 #include "math.h"
 
 #include "datadir_enum.h"
+#undef fn_1_BCBC
+int fn_1_BCBC();
 
 int mbPlayerRankGet(int playerNo);
 

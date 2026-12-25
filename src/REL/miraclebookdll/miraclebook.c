@@ -1,8 +1,12 @@
 /* @@HEAD@@ */
+/* called without a prototype in this file */
+#define HuAudFXStop HuAudFXStop_proto
 #include "REL/miraclebookdll/miraclebook.h"
 #include "math.h"
 #include "humath.h"
 #include "messdir_enum.h"
+#undef HuAudFXStop
+int HuAudFXStop();
 
 typedef void (*VoidFunc)(void);
 extern const VoidFunc _ctors[];

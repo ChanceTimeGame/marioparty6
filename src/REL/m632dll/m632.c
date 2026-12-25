@@ -1,7 +1,11 @@
 /* @@HEAD@@ */
+/* called without a prototype in this file */
+#define Hu3D3Dto2D Hu3D3Dto2D_proto
 #include "REL/m632dll/m632.h"
 #include "humath.h"
 #include "math.h"
+#undef Hu3D3Dto2D
+void Hu3D3Dto2D();
 
 typedef void (*VoidFunc)(void);
 extern const VoidFunc _ctors[];

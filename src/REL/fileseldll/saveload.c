@@ -1,3 +1,5 @@
+/* called without a prototype in this file */
+#define OSTicksToCalendarTime OSTicksToCalendarTime_proto
 #include "game/hu3d.h"
 #include "game/window.h"
 #include "game/sprite.h"
@@ -45,6 +47,8 @@ void SLCurBoxNoSet();
 #define FILE_MESS_FORMAT_UNMOUNT 12
 
 #include "REL/fileseldll.h"
+#undef OSTicksToCalendarTime
+int OSTicksToCalendarTime();
 
 #define fileselBox lbl_1_bss_D8
 

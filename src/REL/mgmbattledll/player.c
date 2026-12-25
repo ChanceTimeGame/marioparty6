@@ -5,6 +5,8 @@
 #define _MATH_H
 #define M_PI 3.141592653589793
 double cos(double x);
+/* called without a prototype in this file */
+#define HuSprExecLayerSet HuSprExecLayerSet_proto
 #include "REL/mgmbattledll/mgmbattle.h"
 #include "game/audio.h"
 #include "game/charman.h"
@@ -18,6 +20,8 @@ double cos(double x);
 #include "humath.h"
 #include "string.h"
 #include "datadir_enum.h"
+#undef HuSprExecLayerSet
+int HuSprExecLayerSet();
 
 #define BATTLE_PLAYER_MOT_MAX 14
 
