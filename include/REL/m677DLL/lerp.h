@@ -1,15 +1,54 @@
-/* lerp.h -- CLerp<T>: a value that moves to its goal in a number of frames. */
+/* lerp.h -- CLerp<T>: a value that moves to its goal in a number of frames. The functions are templates of their own: they
+ * come out in the reverse order of this file, after the instances of SecToFrame where that is declared later. */
 #ifndef M677DLL_LERP_H
 #define M677DLL_LERP_H
+
+template <class T>
+class CLerp;
+
+template <class T>
+void SetLerp(CLerp<T> &lerp, T from, T to, int n)
+{
+    lerp.m_n = n;
+    lerp.m_count = 0;
+    if (n == 0) {
+        lerp.m_value = to;
+        lerp.m_from = to;
+        lerp.m_to = to;
+    } else {
+        lerp.m_value = from;
+        lerp.m_from = from;
+        lerp.m_to = to;
+    }
+}
+
+/* from the present value */
+template <class T>
+void SetLerp(CLerp<T> &lerp, T to, int n)
+{
+    SetLerp(lerp, lerp.m_value, to, n);
+}
+
+/* moves the value on by a frame */
+template <class T>
+T UpdateLerp(CLerp<T> &lerp)
+{
+    T value = lerp.m_value;
+
+    if (lerp.m_count <= lerp.m_n) {
+        double count = ++lerp.m_count;
+        double t = count / (lerp.m_n + 1);
+        value = lerp.m_from * (1.0 - t) + lerp.m_to * t;
+        lerp.m_value = value;
+    }
+    return value;
+}
 
 /* size 0x14 for float */
 template <class T>
 class CLerp {
 public:
-    CLerp(T to, int n) { set(to, n); }
-    T update(); /* moves the value on by a frame */
-    void set(T to, int n); /* from the present value */
-    void set(T from, T to, int n);
+    CLerp(T to, int n) { SetLerp(*this, to, n); }
     T get() const { return m_value; }
     bool isEnd() const { return m_count > m_n; }
 
@@ -19,41 +58,5 @@ public:
     T m_from;    /* 0x0C */
     T m_to;      /* 0x10 */
 };
-
-template <class T>
-void CLerp<T>::set(T to, int n)
-{
-    set(m_value, to, n);
-}
-
-template <class T>
-void CLerp<T>::set(T from, T to, int n)
-{
-    m_n = n;
-    m_count = 0;
-    if (n == 0) {
-        m_value = to;
-        m_from = to;
-        m_to = to;
-    } else {
-        m_value = from;
-        m_from = from;
-        m_to = to;
-    }
-}
-
-template <class T>
-T CLerp<T>::update()
-{
-    T value = m_value;
-
-    if (m_count <= m_n) {
-        double count = ++m_count;
-        double t = count / (m_n + 1);
-        value = m_from * (1.0 - t) + m_to * t;
-        m_value = value;
-    }
-    return value;
-}
 
 #endif

@@ -1,4 +1,5 @@
 /* camera_obj.cpp -- the game camera. The file name is ours: retail has no Id string here. */
+#include "REL/m677DLL/util.h"
 #include "REL/m677DLL/camera_obj.h"
 #include "REL/m677DLL/m677.h"
 #include "REL/m677DLL/random.h"
@@ -36,14 +37,14 @@ void CCameraObj::move(const CCameraView &view, float sec)
 {
     getView(&m_from);
     m_to = view;
-    m_rate.set(0.0f, 1.0f, SecToFrame(sec));
+    SetLerp(m_rate, 0.0f, 1.0f, SecToFrame(sec));
 }
 
 void CCameraObj::move(int no, float sec)
 {
     getView(&m_from);
     m_to = s_view[no];
-    m_rate.set(0.0f, 1.0f, SecToFrame(sec));
+    SetLerp(m_rate, 0.0f, 1.0f, SecToFrame(sec));
 }
 
 bool CCameraObj::isMoveEnd() const
@@ -53,14 +54,14 @@ bool CCameraObj::isMoveEnd() const
 
 void CCameraObj::updateMove()
 {
-    double rate = Square(1.0 - cos(M_PI * m_rate.update())) / 4; /* slow at both ends */
+    double rate = Square(1.0 - cos(M_PI * UpdateLerp(m_rate))) / 4; /* slow at both ends */
     lerpView(&m_from, &m_to, rate);
     setPos(1);
 }
 
 void CCameraObj::quake(float size, float sec)
 {
-    m_quake.set(MeterToCm(size), 0.0f, SecToFrame(sec));
+    SetLerp(m_quake, MeterToCm(size), 0.0f, SecToFrame(sec));
 }
 
 void CCameraObj::updateQuake()
@@ -70,7 +71,7 @@ void CCameraObj::updateQuake()
         Vec offset = { 0.0f, 0.0f, 0.0f };
         offset.x = sin(angle);
         offset.y = cos(angle);
-        Scale(offset, m_quake.update());
+        Scale(offset, UpdateLerp(m_quake));
         CCamera camera(*this);
         camera.applyOffsetLocal(&offset);
         camera.setPos(1);

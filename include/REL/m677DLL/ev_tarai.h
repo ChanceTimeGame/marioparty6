@@ -28,7 +28,7 @@ public:
         resetAttr(HU3D_MOTATTR_PAUSE);
         resetAttr(HU3D_ATTR_DISPOFF);
     }
-    void setY(float y, int frame) { m_y.set(y, frame); }
+    void setY(float y, int frame) { SetLerp(m_y, y, frame); }
     Vec &getBottomPos(Vec &pos) const
     {
         return *getObjPos("nulltarai", &pos);
@@ -42,7 +42,7 @@ public:
     {
         Vec pos;
         getPos(&pos);
-        pos.y = m_y.update();
+        pos.y = UpdateLerp(m_y);
         setPos(&pos);
     }
 

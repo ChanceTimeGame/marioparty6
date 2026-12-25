@@ -38,12 +38,12 @@ void CIcon::setPos(int pos)
 
 void CIcon::show()
 {
-    m_scale.set(0.5f, SecToFrame(0.2));
+    SetLerp(m_scale, 0.5f, SecToFrame(0.2));
 }
 
 void CIcon::hide()
 {
-    m_scale.set(0.0f, SecToFrame(0.1));
+    SetLerp(m_scale, 0.0f, SecToFrame(0.1));
 }
 
 void CIcon::on_update()
@@ -57,7 +57,7 @@ void CIcon::on_update()
     PSMTXTranspose(camera, camera);
     updatePos(camera);
     updateRot(camera);
-    setScale(m_scale.update());
+    setScale(UpdateLerp(m_scale));
 }
 
 /* to the left of the rope, further away while it is large */

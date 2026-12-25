@@ -42,7 +42,7 @@ CSpot::CSpot(const Vec *pos, float radius, float sec)
 {
     float clipNear;
 
-    m_radius.set(0.0f, radius, SecToFrame(sec));
+    SetLerp(m_radius, 0.0f, radius, SecToFrame(sec));
     PlaySe(0x8CF);
     m_hole->setHookData(this);
     m_hole->setLayer(1);
@@ -66,7 +66,7 @@ CSpot::~CSpot()
 
 void CSpot::on_update()
 {
-    m_radius.update();
+    UpdateLerp(m_radius);
 
     float scale = m_radius.get() / 100.0;
 
@@ -78,7 +78,7 @@ void CSpot::setRadius(float radius, float sec)
 {
     float to = radius > 0.0f ? radius : 0.0f;
 
-    m_radius.set(to, SecToFrame(sec));
+    SetLerp(m_radius, to, SecToFrame(sec));
     if (radius <= 0.0f) {
         PlaySe(0x8CF);
     }

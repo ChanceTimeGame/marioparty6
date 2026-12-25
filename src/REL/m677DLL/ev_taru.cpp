@@ -68,7 +68,7 @@ void CEvTaru::procHit()
         CPlayer &player = *CPlayer::getInstance();
 
         player.rumble(CPlayerInfo::RUMBLE_HEAVY, 24);
-        m_scale.set(0.1f, SecToFrame(0.25));
+        SetLerp(m_scale, 0.1f, SecToFrame(0.25));
         m_timer.set(26.0f - m_model->getMotTime());
         setProc(&CEvTaru::procShrink);
     }
@@ -79,7 +79,7 @@ void CEvTaru::procShrink()
 {
     CPlayer &player = *CPlayer::getInstance();
 
-    player.setScale(m_scale.update());
+    player.setScale(UpdateLerp(m_scale));
     if (m_timer.update()) {
         player.setVisible(false);
         PlaySe(0x8C2);

@@ -11,6 +11,8 @@ namespace m677 {
 
 #define DEG_TO_RAD(a) (3.141592653589793 * (a) / 180.0)
 
+static const unsigned int s_motion[] = { 0x930006, 0x93000F, 0x930016, 0x930017, 0x930019, 0x930078 };
+
 /* where the ropes hang; the last is where the thieves leave to */
 static Vec s_place[] = {
     { MeterToCm(-4.0f), 0.0f, MeterToCm(4.0f) },
@@ -61,11 +63,10 @@ bool CEvCoinsStolen::isEnd()
 
 void CEvCoinsStolen::init()
 {
-    static const unsigned int motion[] = { 0x930006, 0x93000F, 0x930016, 0x930017, 0x930019, 0x930078 };
     static const Vec scale = { 0.8f, 0.8f, 0.8f };
     CPlayer &player = *CPlayer::getInstance();
 
-    player.add(motion, 6);
+    player.add(s_motion, 6);
     for (int i = 0; i < 20; i++) {
         CCoin &coin = m_coin[i];
 

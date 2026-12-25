@@ -113,7 +113,7 @@ void CBubble::procFall()
 {
     if (!(m_pos.y > 0.0f)) {
         CPlayer::getInstance()->rumble(0, SecToFrame(0.15));
-        m_rate.set(0.6f, 1.0f, SecToFrame(0.3));
+        SetLerp(m_rate, 0.6f, 1.0f, SecToFrame(0.3));
         m_timer.set(SecToFrame(1));
         createSpark(64);
         PlaySe(0x8C9);
@@ -123,12 +123,12 @@ void CBubble::procFall()
 
 void CBubble::procStay()
 {
-    m_rate.update();
+    UpdateLerp(m_rate);
     if (m_rate.isEnd() && m_timer.update()) {
         if (m_hitF) {
             CPlayer::getInstance()->rumble(CPlayerInfo::RUMBLE_HEAVY, SecToFrame(0.8));
         }
-        m_rate.set(0.0f, SecToFrame(0.8));
+        SetLerp(m_rate, 0.0f, SecToFrame(0.8));
         setProc(&CBubble::procVanish);
     }
 }
@@ -151,7 +151,7 @@ void CBubble::burnPlayer(float rate)
 
 void CBubble::procVanish()
 {
-    m_rate.update();
+    UpdateLerp(m_rate);
     if (m_hitF) {
         burnPlayer(1.0 - m_rate.get());
     }

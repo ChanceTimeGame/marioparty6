@@ -158,7 +158,7 @@ void CPlayer::onEnd(const CEvent *event)
 void CPlayer::startPull()
 {
     m_pullF = true;
-    m_pull.set(0.0f, 1.0f, SecToFrame(0.2));
+    SetLerp(m_pull, 0.0f, 1.0f, SecToFrame(0.2));
 }
 
 unsigned int CPlayer::GetWalkMotion(float speed)
@@ -211,7 +211,7 @@ void CPlayer::pullRope()
 {
     CRope *rope = CRope::Get(m_rope.get());
     Vec pos;
-    rope->pull(getHandPos(&pos), m_pull.update());
+    rope->pull(getHandPos(&pos), UpdateLerp(m_pull));
 }
 
 void CPlayer::onReady(const CEvent *event)
