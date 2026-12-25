@@ -770,7 +770,7 @@ void fn_1_7E10(void)
                         model->unk60.x *= -0.9f;
                     }
                     model->pos.x += model->unk60.x;
-                    if (++model->unk08 >= 50) {
+                    if (model->unk08++ >= 50) {
                         model->unk04 = 0;
                     }
                     break;
@@ -899,4 +899,462 @@ void fn_1_8C54(void)
     }
 }
 
+#define M609_ABS(x) (((x) > 0.0f) ? (x) : (-1.0f * (x)))
 
+/* A side of a stage piece: its two ends. */
+typedef struct M609Line_s {
+    float x[2]; /* 0x00 */
+    float z[2]; /* 0x08 */
+} M609_LINE; /* size 0x10 */
+
+void fn_1_8EE4(void)
+{
+    M609_PLAYER *player;
+    s16 j;
+    s16 k;
+    s16 i;
+    s16 temp;
+    float value;
+    float speed;
+    float value2;
+    float value3;
+    float angle;
+    float value4;
+    HuVecF normal[4];
+    M609_LINE line[4];
+    HuVecF vec2;
+    HuVecF vec;
+    HuVecF dir;
+    HuVecF pos;
+    HuVecF camPos;
+    float hitR;
+    float playerR;
+    float pieceR;
+    float angle2;
+    float rate;
+    float angleHit;
+    float angleWall;
+    float angleMove;
+
+    if (lbl_1_bss_6D84 <= 1) {
+        for (i = 0; i < 4; i++) {
+            lbl_1_bss_24C[i].pos.z += lbl_1_bss_30.unk170;
+            Hu3DModelPosSet(lbl_1_bss_8BC[i].mdlId, lbl_1_bss_24C[i].pos.x, lbl_1_bss_24C[i].pos.y, lbl_1_bss_24C[i].pos.z);
+        }
+        lbl_1_bss_6D84++;
+    }
+    normal[0].x = 0.0f;
+    normal[0].y = 0.0f;
+    normal[0].z = 1.0f;
+    normal[1].x = 0.0f;
+    normal[1].y = 0.0f;
+    normal[1].z = -1.0f;
+    normal[2].x = 1.0f;
+    normal[2].y = 0.0f;
+    normal[2].z = 0.0f;
+    normal[3].x = -1.0f;
+    normal[3].y = 0.0f;
+    normal[3].z = 0.0f;
+    lbl_1_bss_30.unk180 = 50.0f;
+    lbl_1_bss_30.unk17C = 60.0f;
+    lbl_1_bss_30.unk184 = 20.0f;
+    playerR = 60.0f;
+    hitR = lbl_1_bss_30.unk17C + lbl_1_bss_30.unk180;
+    pieceR = lbl_1_bss_30.unk17C + lbl_1_bss_30.unk184;
+    for (i = 0; i < 4; i++) {
+        player = &lbl_1_bss_24C[i];
+        if (player->unk6E != 0) {
+            if (player->unk6D == 0) {
+                if (player->unk6C != 0) {
+                    player->pos.z += lbl_1_bss_30.unk174 * (float)player->unk6C;
+                    player->unk6C = 0;
+                }
+                for (j = 144; j <= 152; j++) {
+                    dir.x = player->pos.x - lbl_1_bss_8BC[j].pos.x;
+                    dir.y = player->pos.y - lbl_1_bss_8BC[j].pos.y;
+                    dir.z = player->pos.z - lbl_1_bss_8BC[j].pos.z;
+                    value2 = sqrt(dir.z * dir.z + (dir.x * dir.x + dir.y * dir.y));
+                    if (value2 < hitR) {
+                        if (lbl_1_bss_30.time == 0) {
+                            fn_1_46F8(4, 0, &player->pos);
+                            lbl_1_bss_8BC[j].unk04 = 1;
+                        } else {
+                            fn_1_46F8(5, 0, &player->pos);
+                        }
+                        Hu3DCameraPosGet(1, &camPos, &vec, &vec2);
+                        pos.x = camPos.x - player->pos.x;
+                        pos.y = camPos.y - player->pos.y;
+                        pos.z = camPos.z - player->pos.z;
+                        angle = 180.0 * (atan2(pos.x, pos.z) / M_PI);
+                        angle2 = 180.0 * (atan2(dir.x, dir.z) / M_PI);
+                        if ((angle > 90.0f && angle2 < -90.0f) || angle < -90.0f && angle2 > 90.0f) {
+                            value = (angle < 0.0f) ? 180.0f + angle : 180.0f - angle;
+                            speed = (angle2 < 0.0f) ? 180.0f + angle2 : 180.0f - angle2;
+                            value3 = M609_ABS(value + speed);
+                            value += speed;
+                        } else {
+                            value3 = M609_ABS(angle - angle2);
+                            value = angle - angle2;
+                        }
+                        if (value3 < 20.0f) {
+                            value = (value >= 0.0f) ? 1 : -1;
+                            angle += 6.0f * value;
+                            dir.x = sin(M_PI * angle / 180.0);
+                            dir.z = cos(M_PI * angle / 180.0);
+                        }
+                        if (lbl_1_bss_30.time == 0) {
+                            value2 = sqrt(dir.x * dir.x + dir.z * dir.z);
+                            value2 = 40.0f / value2;
+                            dir.x *= value2;
+                            dir.z *= value2;
+                            player->unk48.x = dir.x;
+                            player->unk48.y = 30.0f;
+                            player->unk48.z = dir.z;
+                            player->unk54 = 0.0f;
+                        } else {
+                            value2 = sqrt(dir.x * dir.x + dir.z * dir.z);
+                            value2 = 20.0f / value2;
+                            dir.x *= value2;
+                            dir.z *= value2;
+                            player->unk48.x = dir.x;
+                            player->unk48.y = 15.0f;
+                            player->unk48.z = dir.z;
+                            player->unk54 = 0.0f;
+                        }
+                        player->unk6D = 2;
+                        break;
+                    }
+                }
+                if (player->pos.y < -10.0f && player->pos.z < 200.0f && player->unk72 < 0) {
+                    player->unk6D = 1;
+                } else if (player->pos.y < -50.0f && player->pos.z < 300.0f && player->unk72 < 0) {
+                    player->unk6D = 1;
+                } else if (player->pos.z > 400.0f) {
+                    player->unk6D = 4;
+                } else if (player->pos.y < -50.0f) {
+                    player->unk6D = 4;
+                }
+            } else if (player->unk6D == 1) {
+                for (j = 0; j < 4; j++) {
+                    if (i != j && lbl_1_bss_24C[j].unk6D == 1) {
+                        dir.x = player->pos.x - lbl_1_bss_24C[j].pos.x;
+                        dir.z = player->pos.z - lbl_1_bss_24C[j].pos.z;
+                        if (dir.x <= 0.1f && dir.x >= -0.1f) {
+                            dir.x = 1.0f;
+                        }
+                        if (dir.z <= 0.1f && dir.z >= -0.1f) {
+                            dir.z = 1.0f;
+                        }
+                        value2 = sqrt(dir.x * dir.x + dir.z * dir.z);
+                        if (value2 < 2.0f * lbl_1_bss_30.unk17C) {
+                            value2 = 2.0f * lbl_1_bss_30.unk17C / value2;
+                            dir.x = dir.x * value2 / 2.0f;
+                            dir.z = dir.z * value2 / 2.0f;
+                            value2 = sqrt(dir.x * dir.x + dir.z * dir.z);
+                            if (value2 > 5.0f) {
+                                value3 = 5.0f / value2;
+                                dir.x *= value3;
+                                dir.z *= value3;
+                            }
+                            player->pos.x += dir.x;
+                            player->pos.z += dir.z;
+                            lbl_1_bss_24C[j].pos.x -= dir.x;
+                            lbl_1_bss_24C[j].pos.z -= dir.z;
+                        }
+                    }
+                }
+                for (j = 17; j <= 26; j++) {
+                    if (lbl_1_bss_8BC[j].unk08 != 0) {
+                        dir.x = player->pos.x - lbl_1_bss_8BC[j].pos.x;
+                        dir.z = player->pos.z - lbl_1_bss_8BC[j].pos.z;
+                        if (dir.x <= 0.1f && dir.x >= -0.1f) {
+                            dir.x = 1.0f;
+                        }
+                        if (dir.z <= 0.1f && dir.z >= -0.1f) {
+                            dir.z = -1.0f;
+                        }
+                        value2 = sqrt(dir.x * dir.x + dir.z * dir.z);
+                        if (value2 < pieceR) {
+                            value2 = pieceR / value2;
+                            dir.x = dir.x * value2 / 2.0f;
+                            dir.z = dir.z * value2 / 2.0f;
+                            value2 = sqrt(dir.x * dir.x + dir.z * dir.z);
+                            if (value2 > 5.0f) {
+                                value3 = 5.0f / value2;
+                                dir.x *= value3;
+                                dir.z *= value3;
+                            }
+                            player->pos.x += dir.x;
+                            player->pos.z += dir.z;
+                            lbl_1_bss_8BC[j].pos.x -= dir.x;
+                            lbl_1_bss_8BC[j].pos.z -= dir.z;
+                        }
+                    }
+                }
+                for (j = 46; j <= 79; j++) {
+                    if (lbl_1_bss_8BC[j].unk08 != -1 && lbl_1_bss_8BC[j].pos.z > -1800.0f && lbl_1_bss_8BC[j].pos.z <= 100.0f) {
+                        if (j == 78 || j == 79) {
+                            dir.x = player->pos.x - lbl_1_bss_8BC[j].unk6C.x;
+                            dir.z = player->pos.z - (200.0f + lbl_1_bss_8BC[j].unk6C.z);
+                            if (dir.x == 0.0f) {
+                                dir.x = 1.0f;
+                            }
+                            value2 = sqrt(dir.x * dir.x + dir.z * dir.z);
+                            value4 = lbl_1_bss_30.unk17C + lbl_1_bss_8BC[j].unk84.x;
+                            k = 1;
+                            if (j == 78) {
+                                if (Hu3DMotionTimeGet(lbl_1_bss_8BC[76].mdlId) > 0.0f && dir.z >= 0.0f) {
+                                    k = 0;
+                                }
+                            } else if (j == 79 && Hu3DMotionTimeGet(lbl_1_bss_8BC[77].mdlId) > 0.0f && dir.z >= 0.0f) {
+                                k = 0;
+                            }
+                            if (value2 < value4 && k != 0) {
+                                value2 = value4 / value2;
+                                dir.x *= value2;
+                                dir.z *= value2;
+                                player->pos.x = dir.x + lbl_1_bss_8BC[j].unk6C.x;
+                                player->pos.z = dir.z + (200.0f + lbl_1_bss_8BC[j].unk6C.z);
+                            }
+                        } else if (lbl_1_bss_8BC[j].unk84.x >= 0.0f) {
+                            line[0].x[0] = lbl_1_bss_8BC[j].unk6C.x + lbl_1_bss_8BC[j].unk84.x;
+                            line[0].x[1] = lbl_1_bss_8BC[j].unk6C.x - lbl_1_bss_8BC[j].unk84.x;
+                            line[0].z[0] = lbl_1_bss_8BC[j].unk6C.z + lbl_1_bss_8BC[j].unk84.z;
+                            line[0].z[1] = lbl_1_bss_8BC[j].unk6C.z + lbl_1_bss_8BC[j].unk84.z;
+                            line[1].x[0] = lbl_1_bss_8BC[j].unk6C.x + lbl_1_bss_8BC[j].unk84.x;
+                            line[1].x[1] = lbl_1_bss_8BC[j].unk6C.x - lbl_1_bss_8BC[j].unk84.x;
+                            line[1].z[0] = lbl_1_bss_8BC[j].unk6C.z - lbl_1_bss_8BC[j].unk84.z;
+                            line[1].z[1] = lbl_1_bss_8BC[j].unk6C.z - lbl_1_bss_8BC[j].unk84.z;
+                            line[2].x[0] = lbl_1_bss_8BC[j].unk6C.x + lbl_1_bss_8BC[j].unk84.x;
+                            line[2].x[1] = lbl_1_bss_8BC[j].unk6C.x + lbl_1_bss_8BC[j].unk84.x;
+                            line[2].z[0] = lbl_1_bss_8BC[j].unk6C.z + lbl_1_bss_8BC[j].unk84.z;
+                            line[2].z[1] = lbl_1_bss_8BC[j].unk6C.z - lbl_1_bss_8BC[j].unk84.z;
+                            line[3].x[0] = lbl_1_bss_8BC[j].unk6C.x - lbl_1_bss_8BC[j].unk84.x;
+                            line[3].x[1] = lbl_1_bss_8BC[j].unk6C.x - lbl_1_bss_8BC[j].unk84.x;
+                            line[3].z[0] = lbl_1_bss_8BC[j].unk6C.z + lbl_1_bss_8BC[j].unk84.z;
+                            line[3].z[1] = lbl_1_bss_8BC[j].unk6C.z - lbl_1_bss_8BC[j].unk84.z;
+                            if (j == 65 || j == 73 || j == 75 || j == 67) {
+                                for (k = 0; k < 4; k++) {
+                                    line[k].z[0] += 150.0f;
+                                    line[k].z[1] += 150.0f;
+                                }
+                            }
+                            if (line[0].x[0] + playerR > player->pos.x && line[0].x[1] - playerR < player->pos.x && line[2].z[0] + playerR > player->pos.z && line[2].z[1] - playerR < player->pos.z) {
+                                if (line[0].x[0] > player->pos.x && line[0].x[1] < player->pos.x && line[2].z[0] > player->pos.z && line[2].z[1] < player->pos.z) {
+                                    k = 0;
+                                    value2 = 10000.0f;
+                                    while (k < 4) {
+                                        value = line[k].x[0] - line[k].x[1];
+                                        speed = line[k].z[0] - line[k].z[1];
+                                        angle = value * value + speed * speed;
+                                        angle2 = -1.0f * (value * (line[k].x[0] - player->pos.x) + speed * (line[k].z[0] - player->pos.z));
+                                        rate = angle ? angle2 / angle : 0.0f;
+                                        pos.x = value * rate + line[k].x[0];
+                                        pos.z = speed * rate + line[k].z[0];
+                                        value = player->pos.x - pos.x;
+                                        speed = player->pos.z - pos.z;
+                                        value4 = sqrt(value * value + speed * speed);
+                                        if (value2 > value4) {
+                                            value2 = value4;
+                                            vec = pos;
+                                            vec2.x = value;
+                                            vec2.z = speed;
+                                        }
+                                        k++;
+                                    }
+                                    value3 = value4 ? playerR / value4 : 0.0f;
+                                    vec2.x = -1.0f * vec2.x * value3;
+                                    vec2.z = -1.0f * vec2.z * value3;
+                                    player->pos.x = vec.x + vec2.x;
+                                    player->pos.z = vec.z + vec2.z;
+                                }
+                                k = 0;
+                                temp = 0;
+                                while (k < 4) {
+                                    value = line[k].x[0] - line[k].x[1];
+                                    speed = line[k].z[0] - line[k].z[1];
+                                    angle = value * value + speed * speed;
+                                    angle2 = -1.0f * (value * (line[k].x[0] - player->pos.x) + speed * (line[k].z[0] - player->pos.z));
+                                    rate = angle ? angle2 / angle : 0.0f;
+                                    pos.x = value * rate + line[k].x[0];
+                                    pos.z = speed * rate + line[k].z[0];
+                                    value = player->pos.x - pos.x;
+                                    speed = player->pos.z - pos.z;
+                                    value4 = sqrt(value * value + speed * speed);
+                                    vec.x = value;
+                                    vec.y = 0.0f;
+                                    vec.z = speed;
+                                    if (vec.x == 0.0f && vec.z == 0.0f) {
+                                        angleHit = 999.0f;
+                                    } else {
+                                        PSVECNormalize(&vec, &vec);
+                                        angleHit = 180.0 * (atan2(vec.x, vec.z) / M_PI);
+                                        angleWall = 180.0 * (atan2(normal[k].x, normal[k].z) / M_PI);
+                                        if (angleWall == 180.0f && angleHit < 0.0f) {
+                                            angleWall = -180.0f;
+                                        }
+                                        angleHit = M609_ABS(angleHit - angleWall);
+                                    }
+                                    vec.x = lbl_1_bss_8BC[j].unk30.x - lbl_1_bss_8BC[j].unk6C.x;
+                                    vec.y = 0.0f;
+                                    vec.z = lbl_1_bss_8BC[j].unk30.z - lbl_1_bss_8BC[j].unk6C.z;
+                                    vec2.x = player->unk30.x - player->pos.x - vec.x;
+                                    vec2.y = 0.0f;
+                                    vec2.z = player->unk30.z - player->pos.z - vec.z;
+                                    if (vec2.x == 0.0f && vec2.z == 0.0f) {
+                                        angleMove = 999.0f;
+                                    } else {
+                                        PSVECNormalize(&vec2, &vec2);
+                                        angleMove = 180.0 * (atan2(vec2.x, vec2.z) / M_PI);
+                                        angleWall = 180.0 * (atan2(normal[k].x, normal[k].z) / M_PI);
+                                        if (angleWall == 180.0f && angleMove < 0.0f) {
+                                            angleWall = -180.0f;
+                                        }
+                                        angleMove = M609_ABS(angleMove - angleWall);
+                                    }
+                                    if (value4 < playerR && angleHit < 10.0f && angleMove < 90.0f) {
+                                        value3 = value4 ? playerR / value4 : 0.0f;
+                                        value *= value3;
+                                        speed *= value3;
+                                        player->pos.x = pos.x + value;
+                                        player->pos.z = pos.z + speed;
+                                        temp = 1;
+                                    }
+                                    if (temp != 0) {
+                                        break;
+                                    }
+                                    k++;
+                                }
+                            }
+                        }
+                    }
+                }
+            } else if (player->unk6D == 3) {
+                switch (player->unk1E) {
+                    case 0:
+                        MgPlayerDespawn(lbl_1_bss_4.player[player->playerNo]);
+                        player->unk6F = 0;
+                        player->unk1E++;
+                        break;
+                    case 1:
+                        player->pos.y -= 10.0f;
+                        if (player->pos.y < -10.0f && player->pos.z < 200.0f) {
+                            player->unk6D = 1;
+                        } else if (player->pos.y < -50.0f && player->pos.z < 300.0f) {
+                            player->unk6D = 1;
+                        } else if (player->pos.z > 400.0f) {
+                            player->unk6D = 4;
+                        } else if (player->pos.y < -50.0f) {
+                            player->unk6D = 4;
+                        }
+                        if (player->unk6D != 3) {
+                            MgPlayerSpawn(lbl_1_bss_4.player[player->playerNo], &player->pos);
+                        }
+                        break;
+                }
+            }
+            if (player->unk6D != 2) {
+                if (player->pos.x > 560.0f) {
+                    player->pos.x = 560.0f;
+                }
+                if (player->pos.x < -560.0f) {
+                    player->pos.x = -560.0f;
+                }
+            }
+            if (player->unk6D != 2 && player->unk1B != 1 && player->pos.z < -1000.0f) {
+                player->pos.z = -1000.0f;
+            }
+        }
+        if (player->unk6D == 4) {
+            player->pos.y += player->unk48.z / 2.0f;
+            player->pos.z += player->unk48.z;
+        }
+        switch (player->unk20) {
+            case 0:
+                if (lbl_1_bss_8BC[50].pos.z > player->pos.z) {
+                    player->pos.z = lbl_1_bss_8BC[50].pos.z;
+                }
+                break;
+            case 1:
+                if (35.0f + (lbl_1_bss_8BC[50].pos.z - lbl_1_bss_8BC[50].unk84.z) > player->pos.z) {
+                    player->pos.z = 35.0f + (lbl_1_bss_8BC[50].pos.z - lbl_1_bss_8BC[50].unk84.z);
+                } else if (lbl_1_bss_8BC[50].pos.z + lbl_1_bss_8BC[50].unk84.z - 35.0f < player->pos.z) {
+                    player->pos.z = lbl_1_bss_8BC[50].pos.z + lbl_1_bss_8BC[50].unk84.z - 35.0f;
+                }
+                if (35.0f + (lbl_1_bss_8BC[50].pos.x - lbl_1_bss_8BC[50].unk84.x) > player->pos.x) {
+                    player->pos.x = 35.0f + (lbl_1_bss_8BC[50].pos.x - lbl_1_bss_8BC[50].unk84.x);
+                } else if (lbl_1_bss_8BC[50].pos.x + lbl_1_bss_8BC[50].unk84.x - 35.0f < player->pos.x) {
+                    player->pos.x = lbl_1_bss_8BC[50].pos.x + lbl_1_bss_8BC[50].unk84.x - 35.0f;
+                }
+                player->pos.y = 1.0f + lbl_1_bss_8BC[50].pos.y;
+                player->unk6D = 0;
+                break;
+        }
+    }
+    for (j = 46; j <= 59; j++) {
+        if (Hu3DMotionTimeGet(lbl_1_bss_8BC[j].mdlId) > 0.0f) {
+            pos.x = lbl_1_bss_8BC[j].unk6C.x;
+            pos.y = lbl_1_bss_8BC[j].unk6C.y + lbl_1_bss_8BC[j].unk84.z * sin(M_PI * lbl_1_bss_8BC[j].unk78.x / 180.0);
+            pos.z = lbl_1_bss_8BC[j].unk6C.z - lbl_1_bss_8BC[j].unk84.z * cos(M_PI * lbl_1_bss_8BC[j].unk78.x / 180.0);
+            for (i = 0; i < 4; i++) {
+                player = &lbl_1_bss_24C[i];
+                if (pos.x + lbl_1_bss_8BC[j].unk84.x >= player->pos.x && pos.x - lbl_1_bss_8BC[j].unk84.x <= player->pos.x && player->unk72 < 0) {
+                    dir.y = pos.y - player->pos.y;
+                    dir.z = pos.z - player->pos.z;
+                    value2 = sqrt(dir.y * dir.y + dir.z * dir.z);
+                    value4 = 50.0f;
+                    if (value2 < value4) {
+                        value3 = value4 / value2;
+                        dir.y *= value3;
+                        dir.z *= value3;
+                        player->pos.y = pos.y - dir.y;
+                        player->pos.z = pos.z - dir.z;
+                    }
+                }
+            }
+        }
+    }
+    for (j = 76; j <= 79; j++) {
+        if (Hu3DMotionTimeGet(lbl_1_bss_8BC[j].mdlId) > 0.0f) {
+            if (j == 76 || j == 77) {
+                value = 400.0f;
+                speed = 200.0f;
+                k = -1;
+            } else if (j == 78 || j == 79) {
+                value = 100.0f;
+                speed = 180.0f;
+            }
+            pos.x = lbl_1_bss_8BC[j].unk6C.x;
+            pos.y = lbl_1_bss_8BC[j].unk6C.y + speed * sin(M_PI * lbl_1_bss_8BC[j].unk78.x / 180.0);
+            pos.z = lbl_1_bss_8BC[j].unk6C.z - speed * cos(M_PI * lbl_1_bss_8BC[j].unk78.x / 180.0);
+            for (i = 0; i < 4; i++) {
+                player = &lbl_1_bss_24C[i];
+                if (j == 78 || j == 79) {
+                    k = player->unk72;
+                }
+                if (pos.x + value >= player->pos.x && pos.x - value <= player->pos.x && k < 0) {
+                    dir.y = pos.y - player->pos.y;
+                    dir.z = pos.z - player->pos.z;
+                    value2 = sqrt(dir.y * dir.y + dir.z * dir.z);
+                    value4 = 50.0f;
+                    if (value2 < value4) {
+                        value3 = value4 / value2;
+                        dir.y *= value3;
+                        dir.z *= value3;
+                        player->pos.y = pos.y - dir.y;
+                        player->pos.z = pos.z - dir.z;
+                    }
+                }
+            }
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        player = &lbl_1_bss_24C[i];
+        if (player->unk6F == 0) {
+            player->unk30 = player->pos;
+        }
+    }
+    for (i = 46; i <= 79; i++) {
+        lbl_1_bss_8BC[i].unk30 = lbl_1_bss_8BC[i].unk6C;
+    }
+}
