@@ -2510,6 +2510,19 @@ config.libs = [
         },
     ),
     Rel(
+        "mdmicdll",
+        objects={
+            Object(NonMatching, "REL/mdmicdll/mdmic.c"),
+            Object(NonMatching, "REL/mdmicdll/effect.c"),
+        },
+    ),
+    Rel(
+        "mikeactdll",
+        objects={
+            Object(NonMatching, "REL/mikeactdll/mikeact.c"),
+        },
+    ),
+    Rel(
         "m661dll",
         objects={
             Object(Matching, "REL/m661dll/m661.c"),
