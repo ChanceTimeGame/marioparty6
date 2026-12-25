@@ -360,18 +360,18 @@ void fn_1_105CC(OMOBJ *obj)
 
 void fn_1_10648(OMOBJ *obj)
 {
+    s32 pan;
     M699_WORK *work = obj->data;
+    s32 volMax;
     M699_OBJ *base = &work->obj;
+    HSF_OBJECT *hsfObj;
     s32 num = 4;
     s32 no;
     s32 modelId = obj->mdlId[0];
-    s32 dispF;
-    s32 pan;
-    s32 volMax;
-    s32 vol;
-    HSF_OBJECT *hsfObj;
     HuVecF pos;
+    s32 vol;
     HuVecF pos2D;
+    s32 dispF;
 
     if (base->motNo != -1 && fn_1_10370(obj)) {
         base->motNo = -1;
@@ -386,8 +386,7 @@ void fn_1_10648(OMOBJ *obj)
     }
     dispF = FALSE;
     pan = 64;
-    volMax = 96;
-    vol = volMax;
+    vol = volMax = 96;
     hsfObj = Hu3DModelObjPtrGet(modelId, "bus");
     if (hsfObj != NULL) {
         pos.x = hsfObj->mesh.curr.pos.x;
@@ -605,7 +604,6 @@ void fn_1_11604(OMOBJ *obj)
     M699_WORK *otherWork;
     OMOBJ *otherObj;
     M699_PLAYERPARAM *param;
-    s32 no;
     float dx;
     float dz;
     float angle;
@@ -735,8 +733,7 @@ void fn_1_11604(OMOBJ *obj)
                 work->stopMode++;
                 work->stopTime = 0;
             case 1:
-                no = (base->pos.x < 0.0) ? 0 : 1;
-                goalPos = *fn_1_14778(no);
+                goalPos = *fn_1_14778((base->pos.x < 0.0) ? 0 : 1);
                 dist = fn_1_5230(&base->pos, &goalPos);
                 if (dist < 100.0) {
                     base->pos.x = goalPos.x;
@@ -754,6 +751,8 @@ void fn_1_11604(OMOBJ *obj)
                 }
                 work->stopMode++;
                 work->stopTime = 0;
+                break;
+            case 2:
                 break;
         }
     } else {
@@ -1068,7 +1067,6 @@ void fn_1_138FC(OMOBJ *obj)
     M699_WORK *work = obj->data;
     M699_OBJ *base = &work->obj;
     s32 modelId = obj->mdlId[0];
-    double maxTime;
 
     switch (work->def->type) {
         case 5:
@@ -1079,8 +1077,7 @@ void fn_1_138FC(OMOBJ *obj)
             break;
     }
     fn_1_10218(obj, 1);
-    maxTime = Hu3DMotionMaxTimeGet(modelId) - 1.0;
-    Hu3DMotionTimeSet(modelId, ((1.0 / 65536.0) * (float)(s32)(u16)frand()) * maxTime);
+    Hu3DMotionTimeSet(modelId, ((1.0 / 65536.0) * (float)(s32)(u16)frand()) * (Hu3DMotionMaxTimeGet(modelId) - 1.0));
     obj->objFunc = fn_1_13BB4;
 }
 
@@ -1126,15 +1123,16 @@ void fn_1_13BB4(OMOBJ *obj)
             work->mode++;
             work->time = 120;
         case 4:
-            if (MgSeqModeGet() == 5 && --work->time <= 0) {
-                work->mode++;
-                if (man->cheerTime == 0) {
-                    work->mode = 2;
-                    work->time = 60.0 + (s32)(600.0 * ((1.0 / 65536.0) * (float)(s32)(u16)frand()));
-                    fn_1_10218(obj, 0);
-                }
+            if (MgSeqModeGet() != 5 || --work->time > 0) {
+                break;
             }
-            break;
+            work->mode++;
+            if (man->cheerTime == 0) {
+                work->mode = 2;
+                work->time = 60.0 + (s32)(600.0 * ((1.0 / 65536.0) * (float)(s32)(u16)frand()));
+                fn_1_10218(obj, 0);
+                break;
+            }
         case 5:
             if (man->cheerTime != 0) {
                 break;
