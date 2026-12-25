@@ -1,8 +1,4 @@
-#define CharMotionAMemPGet CharMotionAMemPGet_proto
-#include "game/charman.h"
-#undef CharMotionAMemPGet
-/* compared with cmpwi: retail sees a signed int result */
-int CharMotionAMemPGet(s16 charNo);
+/* game/charman.h is not included: its functions are called without prototypes */
 #include "game/memory.h"
 #include "game/objdll.h"
 #include "game/armem.h"

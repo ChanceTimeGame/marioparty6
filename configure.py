@@ -1001,7 +1001,7 @@ config.libs = [
     Rel(
         "selmenuDll",
         objects={
-            Object(NonMatching, "REL/selmenuDll/selmenu.c"),
+            Object(Matching, "REL/selmenuDll/selmenu.c"),
         },
     ),
     Rel(
