@@ -1444,8 +1444,6 @@ void fn_1_6F44(void) { }
 void fn_1_6F48(void)
 {
     s16 i;
-    s16 j;
-    s16 k;
     fn_1_44D4(lbl_1_bss_24);
     fn_1_5E4C(lbl_1_bss_28[0]);
     do {
@@ -1460,14 +1458,9 @@ void fn_1_6F48(void)
     for (i = 0; i < 7; i++) {
         HuSprAnimKill(lbl_1_bss_4DC[i]);
     }
-    for (j = 0; j < 2; j++) {
-        HuWinExKill(lbl_1_bss_9DC[j]);
-    }
-    HuWinAllKill();
-    for (k = 0; k < 2; k++) {
-        Hu3DGLightKill(lbl_1_bss_9E0[k]);
-    }
-    Hu3DCameraKill(HU3D_CAM_ALL);
+    fn_1_D48();
+    fn_1_8D0();
+    fn_1_758();
 }
 
 /* @@PART3@@ */
