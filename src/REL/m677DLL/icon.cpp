@@ -1,7 +1,7 @@
 /* icon.cpp */
+#include "REL/m677DLL/m677.h"
 #include "REL/m677DLL/icon.h"
 #include "REL/m677DLL/assert.h"
-#include "REL/m677DLL/m677.h"
 
 extern "C" {
 #include "game/hsfex.h"
