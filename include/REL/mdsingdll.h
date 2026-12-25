@@ -516,7 +516,7 @@ s16 fn_1_1AA1C(s16 backF);
 s16 fn_1_1B5EC(); /* called with 0, which it never reads */
 s16 fn_1_1C138(s16 backF);
 s16 fn_1_1C3A8(s16 backF);
-s16 fn_1_1D174();
+s16 fn_1_1D174(void);
 void fn_1_1DCE0(void);
 s16 fn_1_1E104(s16 backF);
 void fn_1_1F30C(void);

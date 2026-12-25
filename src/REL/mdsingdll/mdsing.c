@@ -1238,12 +1238,12 @@ void MdSingHostBFlySet(void)
     path->pos[0].y = 0.0f;
     path->pos[0].z = 100.0f;
     Hu3DModelPosGet(obj->mdlId[0], &path->pos[1]);
-    path->pos[1].x = 100.0f;
-    path->pos[1].y = 600.0f;
+    path->pos[1].x = 0.0f;
+    path->pos[1].y = 400.0f;
     path->pos[1].z = 200.0f;
     Hu3DModelPosGet(obj->mdlId[0], &path->pos[2]);
-    path->pos[2].x = 100.0f;
-    path->pos[2].y = 225.0f;
+    path->pos[2].x = 0.0f;
+    path->pos[2].y = 125.0f;
     path->pos[2].z = -1000.0f;
     Hu3DMotionShiftSet(obj->mdlId[0], obj->mtnId[2], 0.0f, 0.0f, 0);
     lbl_1_bss_13A4[0] = HuAudFXPlay(0x47E);
@@ -1383,7 +1383,7 @@ void MdSingPlayerJumpStart(void)
     MDSING_PLAYER *player;
     OMOBJ *obj = lbl_1_bss_10;
     s16 i;
-    for (i = 0, player = &lbl_1_bss_1308[i]; i < 4; i++, player++) {
+    for (i = 0, player = &lbl_1_bss_1308[i]; i < 2; i++, player++) {
         jump = &lbl_1_bss_CF4[i];
         jump->mode = 1;
         jump->time = 0.0f;
