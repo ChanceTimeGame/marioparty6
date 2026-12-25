@@ -676,7 +676,7 @@ void fn_1_1698C(void)
         }
         Hu3DModelAttrSet(temp, HU3D_MOTATTR_LOOP);
         Hu3DModelLayerSet(temp, 6);
-        fn_1_10CFC(temp, &posTbl[i * 3]);
+        fn_1_10CFC(temp, &posTbl[i]);
         lbl_1_bss_3618[i] = temp;
     }
     for (i = 0; i < 6; i++) {
@@ -827,7 +827,7 @@ void fn_1_17B5C(void)
         Hu3DModelAttrSet(lbl_1_bss_35C4[i], HU3D_MOTATTR_LOOP);
         Hu3DModelAttrReset(lbl_1_bss_35C4[i], HU3D_MOTATTR_PAUSE);
         value3 = Hu3DMotionMaxTimeGet(lbl_1_bss_35C4[i]);
-        Hu3DMotionTimeSet(lbl_1_bss_35C4[i], value3 * ((float)rand8() / 256.0f));
+        Hu3DMotionTimeSet(lbl_1_bss_35C4[i], (float)rand8() / 256.0f * value3);
         Hu3DModelLayerSet(lbl_1_bss_35C4[i], 6);
         lbl_1_bss_35A4[i] = rand8() % 256 + 10;
         lbl_1_bss_3424[i].x = 40400.0f + 200.0f * ((float)(i % 4) - 1.5f) + 110.0f * ((float)rand8() / 255.0f - 0.5f);
@@ -937,25 +937,14 @@ void fn_1_18C54(void)
     int temp2;
     int temp3;
     int temp4;
-    int temp5;
-    int temp6;
-    int temp7;
-    int temp8;
     float value;
     float value2;
-    float value3;
-    float value4;
     float value5;
     float value6;
     float value7;
-    float value8;
-    float value9;
-    float value10;
-    float value11;
     float value12;
     float value13;
     HuVecF playerPos;
-    HuVecF pos;
 
     MgActorPosGet(lbl_1_bss_C4[0]->playerP->actor, &playerPos);
     if (lbl_1_bss_3422 != 2 && playerPos.x >= 36000.0f) {
@@ -998,12 +987,7 @@ void fn_1_18C54(void)
                     Hu3DModelPosSetV(lbl_1_bss_35C4[i], &lbl_1_bss_34E4[i]);
                 }
             } else if (lbl_1_bss_3404 != 1 && lbl_1_bss_3404 == 2) {
-                if (lbl_1_bss_34E4[i].y > 10.0f) {
-                    value10 = 0.4f;
-                } else {
-                    value10 = 0.0f;
-                }
-                lbl_1_bss_34E4[i].y -= value10;
+                lbl_1_bss_34E4[i].y -= (lbl_1_bss_34E4[i].y > 10.0f) ? 0.4f : 0.0f;
                 Hu3DModelPosSetV(lbl_1_bss_35C4[i], &lbl_1_bss_34E4[i]);
             }
         }
@@ -1019,10 +1003,11 @@ void fn_1_18C54(void)
     for (i = 0; i < 3; i++) {
         HuVecF pushFront = { 0.0f, 0.0f, 3.0f };
         HuVecF pushUp = { 0.0f, 5.0f, 0.0f };
+        HuVecF pos;
         int posTbl[3][3] = {
-            { 493999, 493999, 493999 },
-            { 18300, 33100, 493999 },
-            { 16400, 33100, 493999 }
+            { 494000, 494000, 494000 },
+            { 18300, 33100, 494000 },
+            { 16400, 33100, 494000 }
         };
 
         MgActorPosGet(lbl_1_bss_36FC[i].actorP, &pos);
@@ -1049,12 +1034,7 @@ void fn_1_18C54(void)
         switch (lbl_1_bss_36FC[i].objP->work[0]) {
             case 0:
                 temp2 += (temp2 < 40);
-                if (temp2 > 10) {
-                    value11 = 1.0f;
-                } else {
-                    value11 = (float)temp2 / 10.0f;
-                }
-                Hu3DModelTPLvlSet(lbl_1_bss_36FC[i].mdlId, value11);
+                Hu3DModelTPLvlSet(lbl_1_bss_36FC[i].mdlId, (temp2 > 10) ? 1.0f : (float)temp2 / 10.0f);
                 if (((int)pos.z == 0 && lbl_1_data_1838[0] != 0 && lbl_1_data_1254[3].x - 180.0f < pos.x && pos.x < 180.0f + lbl_1_data_1254[3].x) || (int)pos.z == 0 && lbl_1_data_1838[1] != 0 && lbl_1_data_1254[4].x - 180.0f < pos.x && pos.x < 180.0f + lbl_1_data_1254[4].x) {
                     lbl_1_bss_36FC[i].objP->work[0] = 1;
                 }
@@ -1068,12 +1048,7 @@ void fn_1_18C54(void)
     }
     for (j = 0; j < 2; j++) {
         if (lbl_1_bss_363C[j][0].mode == 1) {
-            if (playerPos.z <= -150.0f) {
-                temp5 = 0;
-            } else {
-                temp5 = (playerPos.z > 150.0f) ? 2 : 1;
-            }
-            temp = temp5;
+            temp = (playerPos.z <= -150.0f) ? 0 : (playerPos.z > 150.0f) ? 2 : 1;
             temp4 = rand8() % 2;
             lbl_1_bss_363C[j][0].mode = 2;
             lbl_1_bss_363C[j][0].time = 0;
@@ -1099,12 +1074,7 @@ void fn_1_18C54(void)
                 Hu3DModelPosSetV(lbl_1_bss_3624[j].colMdlId, &lbl_1_bss_3624[j].objP->pos);
             }
             for (i = 0; i < 3; i++) {
-                if (i != temp) {
-                    temp7 = 210;
-                } else {
-                    temp7 = (temp4 != 0) ? 70 : 140;
-                }
-                temp3 = temp7;
+                temp3 = (i != temp) ? 210 : (temp4 != 0) ? 70 : 140;
                 Hu3DMotionTimeSet(lbl_1_bss_363C[j][i].mdlId, (float)temp3);
                 Hu3DMotionStartEndSet(lbl_1_bss_363C[j][i].mdlId, (float)temp3, (float)(temp3 + 59));
                 Hu3DModelAttrReset(lbl_1_bss_363C[j][i].mdlId, HU3D_MOTATTR_LOOP);
@@ -2967,8 +2937,7 @@ void fn_1_20808(OMOBJ *obj)
             if (Hu3DMotionEndCheck(lbl_1_bss_1B8[cannon->bodyNo].mdlId) != 0 && pos.x == cannon->endX) {
                 cannon->mode = 6;
             } else {
-                cannon->time++;
-                if (cannon->time >= 210) {
+                if (cannon->time++ >= 210) {
                     cannon->mode = 2;
                 }
             }
