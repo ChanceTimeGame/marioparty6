@@ -1513,8 +1513,7 @@ void mbCapEffThrowCreate(HuVecF *start, HuVecF *end)
 int mbCapEffThrowCheck(HuVecF *pos, int *maxTime)
 {
     int result;
-    result = CapEffThrowCheck(pos, maxTime);
-    if(result != FALSE) {
+    if((result = CapEffThrowCheck(pos, maxTime)) != FALSE) {
         CapEffThrowKill();
     }
     return result;

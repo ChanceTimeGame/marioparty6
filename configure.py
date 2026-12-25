@@ -707,7 +707,7 @@ config.libs = [
             Object(NonMatching, "board/effect.c", extra_cflags=["-O3,p", "-opt nopeephole"]),
             Object(NonMatching, "board/config.c"),
             Object(Matching, "board/gate.c"),
-            Object(NonMatching, "board/last5.c"),
+            Object(Matching, "board/last5.c"),
             Object(Matching, "board/telop.c"),
             Object(NonMatching, "board/wipe.c"),
             Object(NonMatching, "board/single.c"),
