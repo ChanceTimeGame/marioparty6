@@ -3690,7 +3690,7 @@ void fn_1_E074(int playerNo)
     int helpWinId;
     s32 statId;
     float t;
-    int motTbl[5];
+    int motTbl[16];
     HuVecF a;
     HuVecF b;
     HuVecF pos;
@@ -4887,8 +4887,10 @@ void fn_1_13708(int playerNo, int masuId)
     HuVecF vec;
     char numStr[16];
     s32 statId;
+    int choice;
     int choiceNum;
     int camObjId;
+    int coin;
     int capNum;
     s16 tmp;
     s16 masuA;
@@ -4908,8 +4910,6 @@ void fn_1_13708(int playerNo, int masuId)
     int b;
     int j;
     int capIdx;
-    int choice;
-    int coin;
     float t;
     float speed;
     float angle;
@@ -5175,7 +5175,7 @@ void fn_1_13708(int playerNo, int masuId)
         PSVECSubtract(&throwP->end, &throwP->start, &pos);
         target = HuAtan(pos.x, pos.z);
         rotY = fabs(mbev_CapAngleWrap(angle, target));
-        time = rotY * 0.5f;
+        time = rotY / 2.0f;
         if (time < 20) {
             time = 20;
         }
