@@ -424,6 +424,61 @@ typedef struct M699Net_s {
     M699_NETLINK link[(8 * 2 + 1) * 12]; /* 0x10E0: the last 12 are the lower edge, not drawn */
 } M699_NET;
 
+/* A team's score display (size 0xC) */
+typedef struct M699ScoreTeam_s {
+    s32 score; /* 0x00: 999 at most */
+    s16 boxId; /* 0x04 */
+    MGSCORE *disp; /* 0x08 */
+} M699_SCORETEAM;
+
+/* A number of the score change display (fn_1_19870) (size 0x34) */
+typedef struct M699ScoreNum_s {
+    s16 sprId[3]; /* 0x00: -1 unused */
+    float ofs[3]; /* 0x08 */
+    float x; /* 0x14 */
+    float y; /* 0x18 */
+    float velX; /* 0x1C */
+    float velY; /* 0x20 */
+    float scaleX; /* 0x24 */
+    float scaleY; /* 0x28 */
+    float tpLvl; /* 0x2C */
+    float rotZ; /* 0x30 */
+} M699_SCORENUM;
+
+/* The sprites of a digit, only the first is used (size 0x10) */
+typedef struct M699ScoreSpr_s {
+    s32 sprId[4]; /* 0x00: -1 none */
+} M699_SCORESPR;
+
+/* The score change display (fn_1_1AEDC) (size 0x6A0) */
+typedef struct M699ScoreChange_s {
+    s32 mode; /* 0x000 */
+    u32 time; /* 0x004 */
+    u32 flipTime; /* 0x008 */
+    u32 oldScore[2]; /* 0x00C */
+    u32 score[2]; /* 0x014 */
+    u32 team; /* 0x01C: the team that scored */
+    M699_SCORENUM num[4]; /* 0x020: both old scores, the dash, the new score */
+    M699_SCORESPR digit[3][30]; /* 0x0F0: [number][digit + 10 for the tens, + 20 for the hundreds] */
+    M699_SCORESPR dash; /* 0x690 */
+} M699_SCORECHANGE;
+
+/* The score object's work (fn_1_191B0) (size 0x6DC) */
+typedef struct M699ScoreWork_s {
+    s32 mode; /* 0x00: the teams' score boxes (fn_1_19434) */
+    float tpLvl; /* 0x04 */
+    s32 timerMode; /* 0x08: the time display (fn_1_1B2A0) */
+    float timerTpLvl; /* 0x0C */
+    s32 timer; /* 0x10: frames left */
+    s16 timerBoxId; /* 0x14 */
+    s16 timerGrpId; /* 0x16: the marks between the numbers */
+    MGSCORE *minScore; /* 0x18 */
+    MGSCORE *secScore; /* 0x1C */
+    MGSCORE *subSecScore; /* 0x20 */
+    M699_SCORETEAM team[2]; /* 0x24 */
+    M699_SCORECHANGE change; /* 0x3C */
+} M699_SCOREWORK;
+
 /* lib.c */
 extern s32 lbl_1_bss_190[80];
 extern s32 lbl_1_bss_2D0[80];
@@ -614,7 +669,23 @@ void fn_1_190C8(float alpha, float scale);
 void fn_1_1912C(s32 time, HuVecF *pos, HuVecF *vel);
 
 /* score.c */
+void fn_1_191B0(OMOBJMAN *objman);
+void fn_1_19238(void);
+void fn_1_1923C(OMOBJ *obj);
+void fn_1_19288(OMOBJ *obj);
+void fn_1_192C8(OMOBJ *obj);
+void fn_1_19434(OMOBJ *obj);
+void fn_1_195BC(OMOBJ *obj);
+void fn_1_19870(M699_SCORENUM *num);
+void fn_1_199C8(M699_SCORESPR *digit, M699_SCORENUM *num, u32 value);
+void fn_1_19B94(OMOBJ *obj);
+void fn_1_1AEDC(u32 score0, u32 score1, u32 team);
+void fn_1_1AF38(OMOBJ *obj);
+void fn_1_1B2A0(OMOBJ *obj);
 void fn_1_1B5A0(s32 team, s32 point);
+s32 fn_1_1B650(s32 team);
+s32 fn_1_1B688(void);
+s32 fn_1_1B690(void);
 
 /* hit.c */
 s32 fn_1_1D6BC(M699_COL *col);
