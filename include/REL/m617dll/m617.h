@@ -66,22 +66,53 @@ typedef struct M617Player_s {
     s16 unk62; /* 0x62 */
     u8 unk64[4]; /* 0x64 */
     s32 unk68; /* 0x68 */
-    HuVecF unk6C; /* 0x6C */
-    HuVecF unk78; /* 0x78 */
-    HuVecF unk84; /* 0x84 */
-    s16 unk90; /* 0x90 */
-    HuVecF unk94[4]; /* 0x94 */
+    HuVecF torchPos; /* 0x6C */
+    HuVecF torchPosPrev; /* 0x78 */
+    HuVecF torchVel; /* 0x84 */
+    s16 moveMode; /* 0x90 */
+    float powerMax[3]; /* 0x94 */
+    float powerMin[3]; /* 0xA0 */
+    float scaleMax[3]; /* 0xAC */
+    float scaleMin[3]; /* 0xB8 */
     float unkC4; /* 0xC4 */
-    s16 unkC8; /* 0xC8 */
-    float unkCC; /* 0xCC */
-    float unkD0; /* 0xD0 */
-    float unkD4; /* 0xD4 */
+    s16 score; /* 0xC8 */
+    float torchDist; /* 0xCC */
+    float torchAngle; /* 0xD0 */
+    float torchY; /* 0xD4 */
     int comBtn; /* 0xD8 */
     int comBtnDown; /* 0xDC */
     int comStkX; /* 0xE0 */
     int comStkY; /* 0xE4 */
     s16 comStat; /* 0xE8 */
-    u8 unkEA[0x9E]; /* 0xEA */
+    u8 unkEA[0x12]; /* 0xEA */
+    HuVecF unkFC; /* 0xFC */
+    u8 unk108[0xC]; /* 0x108 */
+    float unk114; /* 0x114 */
+    float unk118; /* 0x118 */
+    s16 unk11C; /* 0x11C */
+    s16 unk11E; /* 0x11E */
+    s16 hitNo[2]; /* 0x120 */
+    s16 hitNoPrev[2]; /* 0x124 */
+    s16 hitSide[2]; /* 0x128 */
+    s16 hitSidePrev[2]; /* 0x12C */
+    HuVecF hitNormal[2]; /* 0x130 */
+    u8 unk148[0x18]; /* 0x148 */
+    s16 cornerTimer; /* 0x160 */
+    s16 unk162; /* 0x162 */
+    s16 standNo; /* 0x164 */
+    s16 standNoPrev; /* 0x166 */
+    s16 standTimer; /* 0x168 */
+    s16 unk16A; /* 0x16A */
+    s16 unk16C; /* 0x16C */
+    s16 unk16E; /* 0x16E */
+    u8 unk170[2]; /* 0x170 */
+    s16 unk172; /* 0x172 */
+    s16 unk174; /* 0x174 */
+    float unk178; /* 0x178 */
+    float unk17C; /* 0x17C */
+    float unk180; /* 0x180 */
+    s16 unk184; /* 0x184 */
+    s16 unk186; /* 0x186 */
 } M617_PLAYER; /* size 0x188 */
 
 /* Each player's motions (lbl_1_bss_DC0). */
@@ -116,7 +147,7 @@ typedef struct M617Motion_s {
 /* The model table (lbl_1_bss_60C): 0-1 the players. */
 typedef struct M617Model_s {
     HU3D_MODELID mdlId; /* 0x00 */
-    s16 unk02; /* 0x02 */
+    s16 mode; /* 0x02 */
     s16 unk04; /* 0x04 */
     s16 unk06; /* 0x06 */
     HuVecF pos; /* 0x08 */
@@ -124,7 +155,7 @@ typedef struct M617Model_s {
     HuVecF rot; /* 0x20 */
     HuVecF size; /* 0x2C */
     HuVecF normal[4]; /* 0x38 */
-    float unk68; /* 0x68 */
+    float scaleSpeed; /* 0x68 */
 } M617_MODEL; /* size 0x6C */
 
 #define M617_MODEL_MAX 96
@@ -162,10 +193,11 @@ typedef struct M617Game_s {
     s16 unk0E; /* 0x0E */
     s16 unk10; /* 0x10 */
     M617_PAD pad[4]; /* 0x14 */
-    MGTIMER *timer[2]; /* 0x64 */
+    MGTIMER *timer; /* 0x64 */
+    s32 timerNo; /* 0x68 */
     s16 unk6C; /* 0x6C */
     s16 time; /* 0x6E */
-    s16 unk70; /* 0x70 */
+    s16 objNo; /* 0x70 */
     float unk74; /* 0x74 */
     s16 unk78; /* 0x78 */
     float unk7C; /* 0x7C */
@@ -256,61 +288,57 @@ typedef struct M617Actor_s {
     MGPLAYER *player[2]; /* 0x04 */
 } M617_ACTOR; /* size 0x0C */
 
-/* The fifteen pieces of the stage (lbl_1_bss_458). */
-typedef struct M617Piece_s {
+/* The fifteen torches (lbl_1_bss_458): 0-1 the players', 2-10 models 46-54, 11-14 the corners. */
+typedef struct M617Torch_s {
     u8 unk00[4]; /* 0x00 */
-    s16 unk04; /* 0x04 */
-    s16 unk06; /* 0x06 */
-    s16 unk08; /* 0x08 */
-    s16 unk0A; /* 0x0A */
-    HuVecF unk0C; /* 0x0C */
-    HuVecF unk18; /* 0x18 */
+    s16 lightId; /* 0x04 */
+    s16 mdlId; /* 0x06 */
+    s16 mdlNo; /* 0x08 */
+    s16 lightNo; /* 0x0A */
+    HuVecF pos; /* 0x0C */
+    HuVecF ofs; /* 0x18 */
     HuVecF unk24; /* 0x24 */
-    HuVecF unk30; /* 0x30 */
-    GXColor unk3C; /* 0x3C */
-    float unk40; /* 0x40 */
-    float unk44; /* 0x44 */
-    float unk48; /* 0x48 */
-    s16 unk4C; /* 0x4C */
-    s16 unk4E; /* 0x4E */
-    HuVecF unk50; /* 0x50 */
-} M617_PIECE; /* size 0x5C */
+    HuVecF dir; /* 0x30 */
+    GXColor color; /* 0x3C */
+    float dist; /* 0x40 */
+    float power; /* 0x44 */
+    float powerSpeed; /* 0x48 */
+    s16 onF; /* 0x4C */
+    s16 timer; /* 0x4E */
+    HuVecF firePos; /* 0x50 */
+} M617_TORCH; /* size 0x5C */
 
-#define M617_PIECE_MAX 15
+#define M617_TORCH_MAX 15
 
-/* Which sides of an obstacle stop a player (lbl_1_bss_398): -1 is open. */
+/* Which sides of the walls (models 55-78) stop a player, in each of the two layouts (lbl_1_bss_398): -1 is open. */
 typedef struct M617Wall_s {
     s8 side[4]; /* 0x00 */
 } M617_WALL; /* size 0x04 */
 
-#define M617_WALL_MAX 48
+#define M617_WALL_MAX 24
 
-/* The two score boards' digits (lbl_1_bss_0) and the bonus (lbl_1_bss_370): a sprite or a 3D position. */
+/* The score boards' sprites (lbl_1_bss_0): 0-9 and 10-19 a side's digits, 20-21 the boxes. */
 typedef struct M617Unk0_s {
     s16 unk00; /* 0x00 */
     s16 unk02; /* 0x02 */
     s16 unk04; /* 0x04 */
     u8 unk06[6]; /* 0x06 */
-    float unk0C; /* 0x0C */
-    float unk10; /* 0x10 */
+    HuVec2f pos; /* 0x0C */
     s16 unk14; /* 0x14 */
     s16 unk16; /* 0x16 */
     float unk18; /* 0x18 */
-    GXColor unk1C; /* 0x1C */
-    float unk20; /* 0x20 */
+    GXColor color; /* 0x1C */
+    float tpLvl; /* 0x20 */
     s16 unk24; /* 0x24 */
+    s16 unk26; /* 0x26 */
 } M617_UNK0; /* size 0x28 */
 
-/* lbl_1_bss_370 */
+/* The score boards' sprite groups (lbl_1_bss_370). */
 typedef struct M617Unk370_s {
-    s16 unk00; /* 0x00 */
-    HuVecF unk04; /* 0x04 */
-    float unk10; /* 0x10 */
-    s16 unk14; /* 0x14 */
-    u8 unk16[0xA]; /* 0x16 */
-    float unk20; /* 0x20 */
-    float unk24; /* 0x24 */
-} M617_UNK370; /* size 0x28 */
+    s16 grpId; /* 0x00 */
+    HuVec2f pos; /* 0x04 */
+    HuVec2f scale; /* 0x0C */
+} M617_UNK370; /* size 0x14 */
 
 /* m617.c (0x0-) */
 void ObjectSetup(void);
@@ -366,18 +394,33 @@ void fn_1_5A8C(s16 no);
 void fn_1_5B54(s16 no);
 void fn_1_5C1C(void);
 
-/* game.c (0x5C3C-): fn_1_5C3C (s16) is called unprototyped by m617.c: not declared here */
+/* game.c (0x5C3C-): fn_1_5C3C (s32) is called unprototyped by m617.c: not declared here */
 void fn_1_5DB4(void);
 s16 fn_1_5DE8(void);
+void fn_1_5FC0(void);
+void fn_1_6DEC(void);
+void fn_1_7048(void);
 int fn_1_780C(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b);
 void fn_1_788C(MGACTOR *actor, int param);
+void fn_1_78C0(void);
 
 /* stage.c (0x93D0-): fn_1_A3BC and fn_1_A3FC (s16) are called unprototyped by m617.c: not declared here */
 void fn_1_93D0(void);
+void fn_1_A438(void);
+void fn_1_AA84(void);
+void fn_1_BA64(void);
 
 /* end.c (0xD3CC-) */
 s32 fn_1_D6B0(void);
 s32 fn_1_D6D4(void);
+void fn_1_D6F8(void);
+
+/* com.c (0xE1F0-) */
+void fn_1_16898(void);
+
+/* score.c (0x187C8-) */
+void fn_1_187C8(void);
+void fn_1_18BD4(void);
 
 
 extern s32 lbl_1_data_118[51];
@@ -392,10 +435,10 @@ extern M617_MOTION lbl_1_bss_DC0[2];
 extern M617_PLAYER lbl_1_bss_AB0[2];
 extern M617_GAME lbl_1_bss_9C8;
 extern M617_ACTOR lbl_1_bss_9BC;
-extern M617_UNK370 lbl_1_bss_370;
+extern M617_UNK370 lbl_1_bss_370[2];
 extern M617_UNK0 lbl_1_bss_0[22];
-extern M617_PIECE lbl_1_bss_458[M617_PIECE_MAX];
-extern M617_WALL lbl_1_bss_398[M617_WALL_MAX];
+extern M617_TORCH lbl_1_bss_458[M617_TORCH_MAX];
+extern M617_WALL lbl_1_bss_398[M617_WALL_MAX][2];
 
 /* Start a motion shift (M617_MOTION.shift*). */
 #define M617_MOTSET(no, mot, start, shift, attr, attrReset_) \

@@ -16,9 +16,9 @@ M617_MOTION lbl_1_bss_DC0[2];
 M617_PLAYER lbl_1_bss_AB0[2];
 M617_GAME lbl_1_bss_9C8;
 M617_ACTOR lbl_1_bss_9BC;
-M617_PIECE lbl_1_bss_458[M617_PIECE_MAX];
-M617_WALL lbl_1_bss_398[M617_WALL_MAX];
-M617_UNK370 lbl_1_bss_370;
+M617_TORCH lbl_1_bss_458[M617_TORCH_MAX];
+M617_WALL lbl_1_bss_398[M617_WALL_MAX][2];
+M617_UNK370 lbl_1_bss_370[2];
 M617_UNK0 lbl_1_bss_0[22];
 
 MGSEQ_PARAM lbl_1_data_0 = {
@@ -529,23 +529,23 @@ void fn_1_30B4(s16 padNo, s16 min, s16 max)
 
     if (HuPadTrigL[padNo] > 50) {
         if (HuPadBtnDown[padNo] & PAD_BUTTON_X) {
-            lbl_1_bss_9C8.unk70++;
+            lbl_1_bss_9C8.objNo++;
         }
         if (HuPadBtnDown[padNo] & PAD_BUTTON_Y) {
-            lbl_1_bss_9C8.unk70--;
+            lbl_1_bss_9C8.objNo--;
         }
     }
-    if (lbl_1_bss_9C8.unk70 < min) {
-        lbl_1_bss_9C8.unk70 = max;
+    if (lbl_1_bss_9C8.objNo < min) {
+        lbl_1_bss_9C8.objNo = max;
     }
-    if (lbl_1_bss_9C8.unk70 > max) {
-        lbl_1_bss_9C8.unk70 = min;
+    if (lbl_1_bss_9C8.objNo > max) {
+        lbl_1_bss_9C8.objNo = min;
     }
     for (i = min; i <= max; i++) {
         Hu3DModelTPLvlSet(lbl_1_bss_E88[i].mdlId, 1.0f);
     }
-    Hu3DModelTPLvlSet(lbl_1_bss_E88[lbl_1_bss_9C8.unk70].mdlId, 0.5f);
-    fn_1_33C0(padNo, lbl_1_bss_9C8.unk70);
+    Hu3DModelTPLvlSet(lbl_1_bss_E88[lbl_1_bss_9C8.objNo].mdlId, 0.5f);
+    fn_1_33C0(padNo, lbl_1_bss_9C8.objNo);
     if ((HuPadBtnDown[padNo] & PAD_BUTTON_X) && (HuPadBtnDown[padNo] & PAD_BUTTON_Y)) {
         for (i = min; i <= max; i++) {
             if (i >= 0 && i <= 1) {
@@ -849,9 +849,9 @@ void fn_1_484C(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx)
             } else {
                 if (data->time != 20) {
                     rate = data->time / 20.0f;
-                    vel.x = rate * lbl_1_bss_AB0[data->parManId].unk84.x;
-                    vel.y = rate * lbl_1_bss_AB0[data->parManId].unk84.y;
-                    vel.z = rate * lbl_1_bss_AB0[data->parManId].unk84.z;
+                    vel.x = rate * lbl_1_bss_AB0[data->parManId].torchVel.x;
+                    vel.y = rate * lbl_1_bss_AB0[data->parManId].torchVel.y;
+                    vel.z = rate * lbl_1_bss_AB0[data->parManId].torchVel.z;
                 } else {
                     vel.x = vel.y = vel.z = 0.0f;
                 }
