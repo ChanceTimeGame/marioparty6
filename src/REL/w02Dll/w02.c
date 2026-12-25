@@ -3673,16 +3673,16 @@ HuVecF lbl_1_data_BA8 = { 0.0f, 200.0f, -400.0f };
 void fn_1_E074(int playerNo)
 {
     W02_WORK *work = lbl_1_bss_8;
-    BOOL endF;
     int i;
     int coinNum;
     int time;
-    int coinTotal;
     int camObjId;
+    int coinTotal;
     int choice;
-    int fanSeNo;
     int motNo;
     int coinDispId;
+    int fanSeNo;
+    BOOL endF;
     BOOL btnF;
     int j;
     BOOL seF;
@@ -4889,7 +4889,6 @@ void fn_1_13708(int playerNo, int masuId)
     s32 statId;
     int choiceNum;
     int camObjId;
-    int coin;
     int capNum;
     s16 tmp;
     s16 masuA;
@@ -4910,6 +4909,7 @@ void fn_1_13708(int playerNo, int masuId)
     int j;
     int capIdx;
     int choice;
+    int coin;
     float t;
     float speed;
     float angle;
