@@ -1880,9 +1880,9 @@ s16 fn_1_20F90(M661_PLAYER *player)
     float max;
 
     if (lbl_1_bss_1C04[0].comF != 0 && lbl_1_bss_1C04[1].comF != 0 && player->unk62 > 60) {
-        player->comMode2 = 5;
+        player->comActMode = 5;
     }
-    switch (player->comMode2) {
+    switch (player->comActMode) {
         case 0:
             player->comPos = homeTbl[player->no];
             player->comPos.z = player->pos.z;
@@ -1919,7 +1919,7 @@ s16 fn_1_20F90(M661_PLAYER *player)
                 }
             }
             if (player->comBallNo != -1) {
-                player->comMode2 = 2;
+                player->comActMode = 2;
             }
             break;
         case 2:
@@ -1943,7 +1943,7 @@ s16 fn_1_20F90(M661_PLAYER *player)
                 player->comRadius = 10.1f;
                 done = fn_1_20E50(player, 1);
                 if (done != 0) {
-                    player->comMode2++;
+                    player->comActMode++;
                 }
             } else {
                 result = 1;
@@ -1982,7 +1982,7 @@ s16 fn_1_20F90(M661_PLAYER *player)
             }
             done = fn_1_20E50(player, 1);
             if (done != 0) {
-                player->comMode2++;
+                player->comActMode++;
             }
             break;
         case 4:
@@ -1994,7 +1994,7 @@ s16 fn_1_20F90(M661_PLAYER *player)
             player->comRadius = 10.1f;
             done = fn_1_20E50(player, 1);
             if (done != 0) {
-                player->comMode2 = 4;
+                player->comActMode = 4;
             }
             break;
     }
@@ -2011,11 +2011,11 @@ s16 fn_1_21F24(M661_PLAYER *player, s16 nearF)
     s16 ngF;
     float dist;
 
-    switch (player->comMode2) {
+    switch (player->comActMode) {
         case 0:
             player->comSpeed = 10.0f;
             player->comRadius = 10.1f;
-            player->comMode2++;
+            player->comActMode++;
             while (TRUE) {
                 ngF = 0;
                 player->comPos.x = fn_1_3D04(1000.0f) - 500.0f;
@@ -2073,7 +2073,7 @@ s16 fn_1_21F24(M661_PLAYER *player, s16 nearF)
                 }
                 if (retry++ > 500) {
                     player->comPos = player->pos;
-                    player->comMode2 = 2;
+                    player->comActMode = 2;
                     break;
                 }
             }
@@ -2084,7 +2084,7 @@ s16 fn_1_21F24(M661_PLAYER *player, s16 nearF)
             }
             done = fn_1_20E50(player, 1);
             if (done != 0) {
-                player->comMode2++;
+                player->comActMode++;
             }
             break;
         case 2:
@@ -2108,14 +2108,14 @@ s16 fn_1_22C70(M661_PLAYER *player)
         route = &lbl_1_bss_31D0[player->comRouteNo][player->no];
         no = player->comPointNo;
         if (route->wait[no] != -1) {
-            switch (player->comMode2) {
+            switch (player->comActMode) {
                 case 0:
                     player->comPos = route->pos[no];
                     player->comSpeed = route->speed[no];
                     player->comRadius = player->comSpeed += 0.1f;
                     player->comWaitTimer = 0;
                     player->comStopTimer = 0;
-                    player->comMode2++;
+                    player->comActMode++;
                 case 1:
                     done = fn_1_20E50(player, 1);
                     if (done == 0) {
@@ -2130,7 +2130,7 @@ s16 fn_1_22C70(M661_PLAYER *player)
                             player->comPos = player->pos;
                         }
                     } else {
-                        player->comMode2 = 0;
+                        player->comActMode = 0;
                         player->comPointNo++;
                         switch (player->comRouteNo) {
                             case 0:
@@ -2167,13 +2167,13 @@ s16 fn_1_22C70(M661_PLAYER *player)
                     break;
                 case 2:
                     if (++player->comWaitTimer > route->wait[no]) {
-                        player->comMode2 = 0;
+                        player->comActMode = 0;
                         player->comPointNo++;
                     }
                     break;
             }
             if (lbl_1_bss_1C04[0].comF != 0 && lbl_1_bss_1C04[1].comF != 0 && player->unk62 > 30) {
-                player->comHitF = 1;
+                player->comStuckF = 1;
                 result = 1;
             }
         } else {
@@ -2210,7 +2210,7 @@ void fn_1_23248(void)
     s16 total;
     s16 no;
     M661_MODEL *model;
-    M661_UNK10 *ball;
+    M661_OBJ *ball;
 
     for (i = 0; i < 16; i++) {
         lbl_1_bss_196C.areaNum[i] = 0;
@@ -2310,7 +2310,7 @@ void fn_1_238E0(M661_PLAYER *player)
             player->comRouteNo = leftHardTbl[frandmod(3)];
         }
     } else {
-        if (lbl_1_bss_196C.unk78 <= 870) {
+        if (lbl_1_bss_196C.timerNo <= 870) {
             if (player->no == 0) {
                 num[0] = lbl_1_bss_196C.sideNum[0] + lbl_1_bss_196C.areaNum[8] + lbl_1_bss_196C.areaNum[9];
                 num[1] = lbl_1_bss_196C.sideNum[1] + lbl_1_bss_196C.areaNum[11] + lbl_1_bss_196C.areaNum[10];
@@ -2361,7 +2361,7 @@ void fn_1_238E0(M661_PLAYER *player)
                 player->comRouteNo = rightNearTbl[frandmod(2)];
             }
         }
-        if (lbl_1_bss_196C.unk78 >= 1020 && (num[0] > 3 || num[1] > 3)) {
+        if (lbl_1_bss_196C.timerNo >= 1020 && (num[0] > 3 || num[1] > 3)) {
             type = 3;
             typeNum[0] = num[0];
             typeNum[1] = num[1];
@@ -2371,7 +2371,7 @@ void fn_1_238E0(M661_PLAYER *player)
                 player->comRouteNo = 11;
             }
         }
-        if (lbl_1_bss_196C.unk78 <= 870) {
+        if (lbl_1_bss_196C.timerNo <= 870) {
             if (player->no == 0) {
                 num[0] = lbl_1_bss_196C.areaNum[0] + lbl_1_bss_196C.areaNum[1] + lbl_1_bss_196C.areaNum[2] + lbl_1_bss_196C.areaNum[3];
             } else {
@@ -2398,12 +2398,12 @@ void fn_1_238E0(M661_PLAYER *player)
         if (player->comDif == 2 && player->comScoreMax - player->score <= 3) {
             player->comRouteNo = 16;
         }
-        if (lbl_1_bss_196C.goalNum[player->no] > 3 || lbl_1_bss_196C.unk78 > 1080 || player->comRouteNo == -1) {
+        if (lbl_1_bss_196C.goalNum[player->no] > 3 || lbl_1_bss_196C.timerNo > 1080 || player->comRouteNo == -1) {
             player->comRouteNo = 16;
         }
     }
-    if (player->comHitF != 0) {
-        player->comHitF = 0;
+    if (player->comStuckF != 0) {
+        player->comStuckF = 0;
         player->comRouteNo = 18;
     }
     no = frandmod(100);
@@ -2436,7 +2436,7 @@ void fn_1_238E0(M661_PLAYER *player)
             break;
     }
     player->comPointNo = 0;
-    player->comMode2 = 0;
+    player->comActMode = 0;
     player->comWaitTimer = 0;
     player->unk62 = 0;
     player->comRouteCnt++;

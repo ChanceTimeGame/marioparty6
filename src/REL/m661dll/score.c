@@ -16,11 +16,11 @@ void fn_1_249A8(void)
     for (i = 0; i < 2; i++) {
         score = &lbl_1_bss_0[i];
         player = &lbl_1_bss_1C04[i];
-        score->boxId = MgScoreBoxCreateChar(size.x, size.y, player->charNo);
-        MgScoreBoxPosSet(score->boxId, boxPos[i].x, boxPos[i].y);
-        MgScoreBoxColorSet(score->boxId, boxColor.r, boxColor.g, boxColor.b);
-        MgScoreBoxTPLvlSet(score->boxId, tpLvl);
-        MgScoreBoxDispSet(score->boxId, TRUE);
+        score->id = MgScoreBoxCreateChar(size.x, size.y, player->charNo);
+        MgScoreBoxPosSet(score->id, boxPos[i].x, boxPos[i].y);
+        MgScoreBoxColorSet(score->id, boxColor.r, boxColor.g, boxColor.b);
+        MgScoreBoxTPLvlSet(score->id, tpLvl);
+        MgScoreBoxDispSet(score->id, TRUE);
         score->score = MgScoreCreate(DATANUM(DATA_mgconst, 0x31), -1, TRUE);
         MgScoreMaxDigitSet(score->score, 2);
         MgScoreDispOff(score->score);

@@ -38,7 +38,7 @@ typedef struct M661Pad_s {
     u8 dStkRep; /* 0x11 */
 } M661_PAD; /* size 0x14 */
 
-/* The two players (lbl_1_bss_AB0). */
+/* The two players (lbl_1_bss_1C04). */
 typedef struct M661Player_s {
     M661_PAD pad; /* 0x00 */
     s8 playerNo; /* 0x14 */
@@ -81,79 +81,56 @@ typedef struct M661Player_s {
     s16 unkA0; /* 0xA0 */
     s16 comRouteNo; /* 0xA2 */
     s16 comRouteSide; /* 0xA4 */
-    s16 comMode2; /* 0xA6 */
+    s16 comActMode; /* 0xA6 */
     s16 unkA8; /* 0xA8 */
     s16 comPointNo; /* 0xAA */
     s16 comWaitTimer; /* 0xAC */
     s16 comStopTimer; /* 0xAE */
-    s16 comHitF; /* 0xB0 */
+    s16 comStuckF; /* 0xB0 */
     s16 comBallNo; /* 0xB2 */
     s16 comRouteCnt; /* 0xB4 */
     s16 comScoreMax; /* 0xB6 */
     s16 comAwayRate; /* 0xB8 */
-} M661_PLAYER; /* size 0x188 */
+} M661_PLAYER; /* size 0xBC */
 
-/* Each player's motions (lbl_1_bss_DC0). */
 typedef struct M661Motion_s {
-    HU3D_MOTIONID motId[7]; /* 0x00 */
-    s16 no; /* 0x10 */
-    s16 curNo; /* 0x12 */
-    float speed; /* 0x14 */
-    float curSpeed; /* 0x18 */
-    float time; /* 0x1C */
-    float curTime; /* 0x20 */
-    float maxTime; /* 0x24 */
-    u32 attr; /* 0x28 */
-    u32 curAttr; /* 0x2C */
-    u32 attrReset; /* 0x30 */
-    s32 endF; /* 0x34 */
-    s16 nextF; /* 0x38 */
-    s16 nextNo; /* 0x3A */
-    float nextTime; /* 0x3C */
-    u32 nextAttr; /* 0x40 */
-    u32 nextAttrReset; /* 0x44 */
-    s16 shiftMode; /* 0x48 */
-    s16 shiftNo; /* 0x4A */
-    u32 shiftAttr; /* 0x4C */
-    float shiftStart; /* 0x50 */
-    float shiftEnd; /* 0x54 */
-    float shiftTime; /* 0x58 */
-    float shiftMaxTime; /* 0x5C */
-    u8 unk60[4]; /* 0x60 */
-} M661_MOTION; /* size 0x64 */
+    HU3D_MOTIONID motId[5];
+    s16 no;
+    s16 curNo;
+    float speed;
+    float curSpeed;
+    float time;
+    float curTime;
+    float maxTime;
+    u32 attr;
+    u32 curAttr;
+    u32 attrReset;
+    s32 endF;
+    s16 nextF;
+    s16 nextNo;
+    float nextTime;
+    u32 nextAttr;
+    u32 nextAttrReset;
+    s16 shiftMode;
+    s16 shiftNo;
+    u32 shiftAttr;
+    float shiftStart;
+    float shiftEnd;
+    float shiftTime;
+    float shiftMaxTime;
+    u8 unk5C[4];
+} M661_MOTION; /* size 0x60 */
 
 /* The model table (lbl_1_bss_1E3C): 0-1 the players. */
 typedef struct M661Model_s {
     HU3D_MODELID mdlId; /* 0x00 */
     s16 mode; /* 0x02 */
     HuVecF pos; /* 0x04 */
-    HuVecF rot; /* 0x10 */
-    HuVecF size; /* 0x1C */
+    HuVecF unk10; /* 0x10 */
+    HuVecF rot; /* 0x1C */
 } M661_MODEL; /* size 0x28 */
 
 #define M661_MODEL_MAX 113
-
-/* lbl_1_bss_10 */
-typedef struct M661Unk10_s {
-    s16 unk00; /* 0x00 */
-    s16 unk02; /* 0x02 */
-    u8 unk04[0x4C]; /* 0x04 */
-} M661_UNK10; /* size 0x50 */
-
-/* A computer player's way (lbl_1_bss_31D0): the points in order; the one after the last has wait -1. */
-typedef struct M661Route_s {
-    HuVecF pos[20]; /* 0x000 */
-    float speed[20]; /* 0x0F0 */
-    s16 wait[20]; /* 0x140 */
-} M661_ROUTE; /* size 0x168 */
-
-#define M661_ROUTE_MAX 16
-
-/* A player's score board (lbl_1_bss_0) */
-typedef struct M661Score_s {
-    s16 boxId;
-    MGSCORE *score;
-} M661_SCORE;
 
 /* The particle effect's work, one per particle (fn_1_3F94, fn_1_4470). */
 typedef struct M661PartWork_s {
@@ -179,31 +156,59 @@ typedef struct M661Particle_s {
     M661_PARTWORK *work[M661_PARTICLE_MAX]; /* 0x10 */
 } M661_PARTICLE; /* size 0x20 */
 
-/* One of the nine stands (models 46-54): which of the thirteen spots it is on. */
-typedef struct M661Stand_s {
-    s16 spotNo; /* 0x00 */
-    s16 mdlNo; /* 0x02 */
-} M661_STAND; /* size 0x04 */
 
 /* The game's shared state (lbl_1_bss_196C). */
 typedef struct M661Game_s {
-    u8 unk00[0x74]; /* 0x00 */
-    s32 unk74; /* 0x74 */
-    s32 unk78; /* 0x78 */
-    u8 unk7C[0x28]; /* 0x7C */
-    HuVecF areaPos[16]; /* 0xA4 */
+    u8 unk00[8]; /* 0x00 */
+    s16 unk08; /* 0x08 */
+    s16 unk0A; /* 0x0A */
+    float unk0C; /* 0x0C */
+    float unk10; /* 0x10 */
+    s16 unk14; /* 0x14 */
+    s16 unk16; /* 0x16 */
+    s16 unk18; /* 0x18 */
+    s16 unk1A; /* 0x1A */
+    s16 unk1C; /* 0x1C */
+    s16 unk1E; /* 0x1E */
+    s16 unk20; /* 0x20 */
+    M661_PAD pad[4]; /* 0x24 */
+    MGTIMER *timer; /* 0x74 */
+    s32 timerNo; /* 0x78 */
+    s16 unk7C; /* 0x7C */
+    s16 time; /* 0x7E */
+    s16 objNo; /* 0x80 */
+    HuVecF unk84; /* 0x84 */
+    HuVecF unk90; /* 0x90 */
+    float unk9C; /* 0x9C */
+    float unkA0; /* 0xA0 */
+    HuVecF areaPos[16]; /* 0xA4: the balls in each sixteenth of the field */
     HuVecF areaSize; /* 0x164 */
     s16 areaNum[16]; /* 0x170 */
     float areaRate[16]; /* 0x190 */
-    HuVecF sidePos[4]; /* 0x1D0 */
+    HuVecF sidePos[4]; /* 0x1D0: in each quarter */
     HuVecF sideSize; /* 0x200 */
     s16 sideNum[4]; /* 0x20C */
     float sideRate[4]; /* 0x214 */
-    HuVecF goalPos[2]; /* 0x224 */
+    HuVecF goalPos[2]; /* 0x224: in front of each goal */
     HuVecF goalSize; /* 0x23C */
     s16 goalNum[2]; /* 0x248 */
     float goalRate[2]; /* 0x24C */
-    u8 unk254[0x44]; /* 0x254 */
+    u8 unk254[4]; /* 0x254 */
+    s32 bgmNo; /* 0x258 */
+    s32 bgmId; /* 0x25C */
+    s32 jingleNo; /* 0x260 */
+    s32 jingleId; /* 0x264 */
+    u8 unk268[4]; /* 0x268 */
+    s32 seNo[3]; /* 0x26C */
+    s16 seF[3]; /* 0x278 */
+    s16 panMin; /* 0x27E */
+    s16 panMax; /* 0x280 */
+    float panPosMin; /* 0x284 */
+    float panPosMax; /* 0x288 */
+    s16 volMin; /* 0x28C */
+    s16 volMax; /* 0x28E */
+    float volPosMin; /* 0x290 */
+    float volPosMax; /* 0x294 */
 } M661_GAME; /* size 0x298 */
 
 /* The cameras (lbl_1_bss_2530). */
@@ -235,8 +240,6 @@ typedef struct M661CameraInit_s {
     float vpH; /* 0x2C */
     float fov; /* 0x30 */
 } M661_CAMERAINIT; /* size 0x34 */
-
-/* size 0x34 */
 
 typedef struct M661CameraWork_s {
     M661_CAMERA cam[4]; /* 0x000 */
@@ -273,74 +276,108 @@ typedef struct M661Actor_s {
     MGPLAYER *player[2]; /* 0x04 */
 } M661_ACTOR; /* size 0x0C */
 
-/* The fifteen torches (lbl_1_bss_458): 0-1 the players', 2-10 models 46-54, 11-14 the corners. */
-typedef struct M661Torch_s {
-    u8 unk00[4]; /* 0x00 */
-    s16 lightId; /* 0x04 */
-    s16 mdlId; /* 0x06 */
-    s16 mdlNo; /* 0x08 */
-    s16 lightNo; /* 0x0A */
-    HuVecF pos; /* 0x0C */
-    HuVecF ofs; /* 0x18 */
-    HuVecF unk24; /* 0x24 */
-    HuVecF dir; /* 0x30 */
-    GXColor color; /* 0x3C */
-    float dist; /* 0x40 */
-    float power; /* 0x44 */
-    float powerSpeed; /* 0x48 */
-    s16 onF; /* 0x4C */
-    s16 timer; /* 0x4E */
-    HuVecF firePos; /* 0x50 */
-} M661_TORCH; /* size 0x5C */
+/* The two point lights (lbl_1_bss_1870). */
+typedef struct M661PointLight_s {
+    s16 unk00; /* 0x00 */
+    s16 unk02; /* 0x02 */
+    HU3D_LLIGHTID lightId; /* 0x04 */
+    s16 unk06; /* 0x06 */
+    u8 unk08[0x48]; /* 0x08 */
+} M661_POINTLIGHT; /* size 0x50 */
 
-#define M661_TORCH_MAX 15
-
-/* Which sides of the walls (models 55-78) stop a player, in each of the two layouts (lbl_1_bss_398): -1 is open. */
-typedef struct M661Wall_s {
-    s8 side[4]; /* 0x00 */
-} M661_WALL; /* size 0x04 */
-
-#define M661_WALL_MAX 24
-
-/* The score boards' sprites (lbl_1_bss_0): 0-9 and 10-19 a side's digits, 20-21 the boxes. */
-typedef struct M661Unk0_s {
+/* The stage's objects (lbl_1_bss_10). */
+typedef struct M661Obj_s {
     s16 unk00; /* 0x00 */
     s16 unk02; /* 0x02 */
     s16 unk04; /* 0x04 */
-    u8 unk06[6]; /* 0x06 */
-    HuVec2f pos; /* 0x0C */
-    s16 unk14; /* 0x14 */
-    s16 unk16; /* 0x16 */
-    float unk18; /* 0x18 */
-    GXColor color; /* 0x1C */
-    float tpLvl; /* 0x20 */
-    s16 unk24; /* 0x24 */
-    s16 unk26; /* 0x26 */
-} M661_UNK0; /* size 0x28 */
+    s16 unk06; /* 0x06 */
+    s16 unk08; /* 0x08 */
+    s16 unk0A; /* 0x0A */
+    s16 unk0C; /* 0x0C */
+    s16 unk0E; /* 0x0E */
+    GXColor unk10; /* 0x10 */
+    HuVecF unk14; /* 0x14 */
+    HuVecF unk20; /* 0x20 */
+    HuVecF unk2C; /* 0x2C */
+    s16 unk38; /* 0x38 */
+    float unk3C; /* 0x3C */
+    float unk40; /* 0x40 */
+    float unk44; /* 0x44 */
+    s16 unk48; /* 0x48 */
+    s16 unk4A; /* 0x4A */
+    s16 unk4C; /* 0x4C */
+    s16 unk4E; /* 0x4E */
+} M661_OBJ; /* size 0x50 */
 
-/* The score boards' sprite groups (lbl_1_bss_370). */
-typedef struct M661Unk370_s {
-    s16 grpId; /* 0x00 */
-    HuVec2f pos; /* 0x04 */
-    HuVec2f scale; /* 0x0C */
-} M661_UNK370; /* size 0x14 */
+#define M661_OBJ_MAX 78
 
-/* The ways around the walls (lbl_1_bss_38F0): models 55-78, four sides each. */
-typedef struct M661Detour_s {
-    s16 side; /* 0x00 */
-    s16 num; /* 0x02 */
-    HuVecF dir[2]; /* 0x04 */
-    HuVecF pos[2]; /* 0x1C */
-} M661_DETOUR; /* size 0x34 */
+/* The two players' score boxes (lbl_1_bss_0). */
+typedef struct M661Score_s {
+    s16 id; /* 0x00 */
+    MGSCORE *score; /* 0x04 */
+} M661_SCORE; /* size 0x08 */
 
-typedef struct M661DetourWall_s {
-    s16 unk00; /* 0x00 */
-    M661_DETOUR detour[4]; /* 0x04 */
-} M661_DETOURWALL; /* size 0xD4 */
+/* A computer player's way through the balls (lbl_1_bss_31D0); the point after the last has wait -1. */
+typedef struct M661Route_s {
+    HuVecF pos[20]; /* 0x000 */
+    float speed[20]; /* 0x0F0 */
+    s16 wait[20]; /* 0x140 */
+} M661_ROUTE; /* size 0x168 */
 
-#define M661_DETOURWALL_MAX 24
+#define M661_ROUTE_MAX 16
 
+/* m661.c (0x0-) */
+void ObjectSetup(void);
+void fn_1_118(s16 mode, s16 frameNo);
+void fn_1_26C(s16 mode, s16 frameNo);
+void fn_1_298(s16 mode, s16 frameNo);
+void fn_1_2C4(s16 mode, s16 frameNo);
+void fn_1_2F0(s16 mode, s16 frameNo);
+void fn_1_31C(s16 mode, s16 frameNo);
+void fn_1_348(s16 mode, s16 frameNo);
+void fn_1_374(s16 mode, s16 frameNo);
+void fn_1_3A0(s16 mode, s16 frameNo);
+void fn_1_3CC(OMOBJ *obj);
+void fn_1_3D0(void);
+void fn_1_71C(void);
+void fn_1_CDC(void);
+void fn_1_EB8(void);
+void fn_1_F98(void);
+void fn_1_1790(s16 no);
+void fn_1_1C40(s16 no);
+void fn_1_1C74(void);
+void fn_1_1E48(void);
+void fn_1_20B4(void);
+void fn_1_21C4(void);
+void fn_1_24E8(void);
+void fn_1_2B58(void);
+s16 fn_1_2EA4(float *value, float div, float start, float end);
+MGTIMER *fn_1_2FC4(int type, int maxTime, int endTime, float x, float y);
+void fn_1_3038(MGTIMER *timer);
+BOOL fn_1_3064(MGTIMER *timer);
+void fn_1_308C(MGTIMER *timer);
+void fn_1_30C4(s16 padNo, s16 min, s16 max);
+void fn_1_335C(s16 padNo, s16 no);
+s16 fn_1_3B54(s16 mdlId, s16 lightId);
+s16 fn_1_3C6C(s16 mdlId, s16 lightId);
 float fn_1_3D04(float max);
+void fn_1_3D7C(void);
+void fn_1_400C(HuVecF *pos);
+s16 fn_1_42E8(s16 no, s16 parManId, HuVecF pos, HuVecF vel, float scale, s16 time, M661_PARTWORK *work);
+void fn_1_44F8(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx);
+void fn_1_4918(M661_PLAYER *player, s16 type);
+void fn_1_4D1C(void);
+void fn_1_4E60(void);
+void fn_1_4EC4(void);
+void fn_1_4F14(s16 bgmF, s16 speed);
+void fn_1_4FC0(s16 bgmF);
+void fn_1_5020(s16 no, s16 type, HuVecF *pos);
+void fn_1_5444(s16 no, s16 pan);
+void fn_1_54D4(s16 no, s16 pitch);
+void fn_1_5564(s16 no, s16 vol);
+void fn_1_55F4(s16 no);
+void fn_1_56BC(s16 no);
+void fn_1_5784(void);
 
 /* com.c (0xC8D4-) */
 void fn_1_C8D4(void);
@@ -357,12 +394,31 @@ s16 fn_1_24470(HuVecF pos);
 /* score.c (0x249A8-) */
 void fn_1_249A8(void);
 
+extern s32 lbl_1_data_100[35];
+
 extern M661_ROUTE lbl_1_bss_31D0[M661_ROUTE_MAX][2];
+extern s16 lbl_1_bss_31C8;
+extern OMOBJMAN *lbl_1_bss_31C0;
+extern M661_CAMERAWORK lbl_1_bss_3078;
+extern M661_LIGHT lbl_1_bss_303C;
+extern M661_SHADOW lbl_1_bss_2FEC;
+extern M661_PARTICLE lbl_1_bss_2FE4;
 extern M661_MODEL lbl_1_bss_1E3C[M661_MODEL_MAX];
+extern M661_MOTION lbl_1_bss_1D7C[2];
 extern M661_PLAYER lbl_1_bss_1C04[2];
 extern M661_GAME lbl_1_bss_196C;
 extern M661_ACTOR lbl_1_bss_1960;
-extern M661_UNK10 lbl_1_bss_10[78];
+extern M661_POINTLIGHT lbl_1_bss_1870[3];
+extern M661_OBJ lbl_1_bss_10[M661_OBJ_MAX];
 extern M661_SCORE lbl_1_bss_0[2];
+
+/* Start a motion shift (M661_MOTION.shift*). */
+#define M661_MOTSET(no, mot, start, shift, attr, attrReset_) \
+    lbl_1_bss_1D7C[no].shiftMode = 1;                         \
+    lbl_1_bss_1D7C[no].shiftNo = mot;                         \
+    lbl_1_bss_1D7C[no].shiftStart = start;                    \
+    lbl_1_bss_1D7C[no].shiftEnd = shift;                    \
+    lbl_1_bss_1D7C[no].shiftAttr = attr;                      \
+    lbl_1_bss_1D7C[no].attrReset = attrReset_
 
 #endif
