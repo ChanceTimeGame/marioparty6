@@ -73,12 +73,17 @@ void fn_1_193B0(void)
     lbl_1_bss_1308[1].padNo = 0;
 }
 
+static inline s16 GWMgCoinBonusGet(s32 playerNo)
+{
+    return GwPlayer[playerNo].mgCoinBonus;
+}
+
 s32 fn_1_19570(void)
 {
     HuPrcSleep(5);
     if (lbl_1_bss_28 == 0 || lbl_1_bss_28 == 2) {
         lbl_1_data_320[0] = HuAudSStreamPlay(5);
-    } else if (lbl_1_bss_28 == 1 && GwPlayer[0].mgCoinBonus == 1) {
+    } else if (lbl_1_bss_28 == 1 && GWMgCoinBonusGet(0) == 1) {
         lbl_1_data_320[1] = HuAudSStreamPlay(48);
     } else {
         lbl_1_data_320[2] = HuAudSStreamPlay(49);
@@ -119,17 +124,18 @@ s16 fn_1_19D28(void)
         MdSingHostBReactSet();
         MdSingMainWinMesSet(3, 0xF0001, 1);
         result = MdSingMainWinChoiceGet(0);
-        if (result == -1) {
-            if (fn_1_19A20()) {
-                continue;
+        if (result != -1) {
+            if (result == 0) {
+                MdSingMainWinClose();
+                MdSingGameWorkSet2();
+                MdSingReadInit();
             }
-            result = -1;
-        } else if (result == 0) {
-            MdSingMainWinClose();
-            MdSingGameWorkSet2();
-            MdSingReadInit();
+            break;
         }
-        break;
+        if (!fn_1_19A20()) {
+            result = -1;
+            break;
+        }
     }
     return result;
 }
@@ -186,13 +192,13 @@ s16 fn_1_1AA1C(s16 backF)
         }
         MdSingHelpWinClose();
         MdSingPanelFuncStart(MdSingCharSelClose);
-        if (result == -1) {
-            if (fn_1_19A20()) {
-                continue;
-            }
-            result = -1;
+        if (result != -1) {
+            break;
         }
-        break;
+        if (!fn_1_19A20()) {
+            result = -1;
+            break;
+        }
     }
     return result;
 }
@@ -226,13 +232,13 @@ s16 fn_1_1B5EC() /* called with 0, which it never reads */
         }
         MdSingHelpWinClose();
         MdSingPanelFuncStart(MdSingComCharSelClose);
-        if (result == -1) {
-            if (fn_1_19A20()) {
-                continue;
-            }
-            result = -1;
+        if (result != -1) {
+            break;
         }
-        break;
+        if (!fn_1_19A20()) {
+            result = -1;
+            break;
+        }
     }
     return result;
 }
@@ -248,14 +254,14 @@ s16 fn_1_1C138(s16 backF)
     while (1) {
         HuPrcVSleep();
         result = fn_1_1AA1C(back);
-        if (result == 0) {
-            result = fn_1_1B5EC(0);
-            if (result == 1) {
-                back = 1;
-                continue;
-            }
+        if (result != 0) {
+            break;
         }
-        break;
+        result = fn_1_1B5EC(0);
+        if (result != 1) {
+            break;
+        }
+        back = 1;
     }
     if (result == 0) {
         MdSingPanelFuncStart(MdSingCharSelOutB);
@@ -285,11 +291,11 @@ s16 fn_1_1C3A8(s16 backF)
                 if (HuPadBtnDown[0] & PAD_BUTTON_A) {
                     if (lbl_1_data_912[lbl_1_bss_1340.boardNo] == 0) {
                         HuAudFXPlay(4);
-                    } else {
-                        HuAudFXPlay(2);
-                        result = 0;
-                        break;
+                        continue;
                     }
+                    HuAudFXPlay(2);
+                    result = 0;
+                    break;
                 } else if (HuPadBtnDown[0] & PAD_BUTTON_B) {
                     HuAudFXPlay(3);
                     result = 1;
@@ -303,13 +309,13 @@ s16 fn_1_1C3A8(s16 backF)
         }
         MdSingHelpWinClose();
         MdSingPanelFuncStart(MdSingBoardRotReset);
-        if (result == -1) {
-            if (fn_1_19A20()) {
-                continue;
-            }
-            result = -1;
+        if (result != -1) {
+            break;
         }
-        break;
+        if (!fn_1_19A20()) {
+            result = -1;
+            break;
+        }
     }
     if (result == 0) {
         MdSingPanelFuncStart(MdSingBoardDecide);
@@ -321,7 +327,7 @@ s16 fn_1_1C3A8(s16 backF)
 
 s16 fn_1_1D174()
 {
-    s16 result = 0;
+    s16 result;
     MdSingPanelFuncStart(fn_1_10B18);
     HuPrcVSleep();
     MdSingHostBReactSet();
@@ -418,13 +424,13 @@ s16 fn_1_1E104(s16 backF)
         }
         MdSingHelpWinClose();
         MdSingPanelFuncStart(MdSingRuleSelectEnd);
-        if (result == -1) {
-            if (fn_1_19A20()) {
-                continue;
-            }
-            result = -1;
+        if (result != -1) {
+            break;
         }
-        break;
+        if (!fn_1_19A20()) {
+            result = -1;
+            break;
+        }
     }
     if (result == 0) {
         MdSingPanelFuncStart(fn_1_164A8);
@@ -855,7 +861,7 @@ void fn_1_22DF4(HUSPR_GROUPID grpId, s32 memberNo, s16 value)
     if (digit == 0 && value / 100 == 0) {
         HuSprAttrSet(grpId, memberNo + 1, HUSPR_ATTR_DISPOFF);
     }
-    digit = value - (value / 10) * 10;
+    digit = value % 10;
     HuSprBankSet(grpId, memberNo + 2, digit);
 }
 
@@ -886,7 +892,7 @@ void fn_1_22F48(HUSPR_GROUPID grpId, s32 memberNo, s16 value)
     if (digit[3] == 0 && digit[2] == 0 && digit[0] == 0 && digit[1] == 0) {
         HuSprAttrSet(grpId, memberNo + 3, HUSPR_ATTR_DISPOFF);
     }
-    digit[4] = value - (value / 10) * 10;
+    digit[4] = value % 10;
     HuSprBankSet(grpId, memberNo + 4, digit[4]);
 }
 

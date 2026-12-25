@@ -1169,10 +1169,10 @@ void MdSingHostItemHoldUpdate(OMOBJ *obj)
 /* fn_1_5098 */
 void MdSingHostItemThrowSet(void)
 {
-    Hu3DMotionShiftSet(lbl_1_bss_C->mdlId[0], lbl_1_bss_C->mtnId[4], 0.0f, 5.0f, 0);
+    Hu3DMotionShiftSet(lbl_1_bss_C->mdlId[0], lbl_1_bss_C->mtnId[7], 0.0f, 5.0f, 0);
     lbl_1_bss_38 = omAddObjEx(lbl_1_bss_0, 0x1000, 16, 16, -1, MdSingHostItemHoldUpdate);
     lbl_1_bss_38->work[0] = 0;
-    HuAudFXPlay(0x4A0);
+    HuAudFXPlay(0x49F);
 }
 
 /* fn_1_514C */
