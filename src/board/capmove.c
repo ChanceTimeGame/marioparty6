@@ -1229,8 +1229,7 @@ void mbev_CapKillerMove(void)
     for(i=0; i<30.0f; i++) {
         t = i/30.0f;
         PSVECSubtract(&hermStart, &startPos, &tmp);
-        len = PSVECMag(&tmp);
-        if(len > 0.0f) {
+        if((len = PSVECMag(&tmp)) > 0.0f) {
             PSVECNormalize(&tmp, &tmp);
         }
         PSVECScale(&tmp, &tmp, t*len);
@@ -1367,8 +1366,7 @@ void mbev_CapKillerMove(void)
         ptCopy = pts[0];
         rotCopy = objRot;
         PSVECSubtract(&hermStart, &startPos, &dir);
-        len2 = PSVECMag(&dir);
-        if(len2 != 0.0f) {
+        if((len2 = PSVECMag(&dir)) != 0.0f) {
             PSVECNormalize(&dir, &dir);
         }
         rotStart = objRot;
