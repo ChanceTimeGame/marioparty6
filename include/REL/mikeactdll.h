@@ -149,13 +149,18 @@ typedef struct MikeShot_s {
     HU3D_MODELID mdlId; /* 0x00 */
     float dist; /* 0x04 */
     s16 state; /* 0x08 */
+    s16 time; /* 0x0A */
     MIKE_SMOKE smoke[32]; /* 0x0C */
 } MIKE_SHOT;
 
 /* One fire ball of a burner (size 0x2C) */
 typedef struct MikeFire_s {
     HU3D_MODELID mdlId; /* 0x00 */
-    u8 unk02[0x26]; /* 0x02 */
+    HuVecF pos; /* 0x04 */
+    HuVecF vel; /* 0x10 */
+    float scale; /* 0x1C */
+    float tpLvl; /* 0x20 */
+    u32 time; /* 0x24 */
     s16 state; /* 0x28 */
 } MIKE_FIRE;
 
@@ -165,11 +170,10 @@ typedef struct MikeBurner_s {
     s16 blockNo; /* 0x02 */
     s16 blockNo2; /* 0x04 */
     s16 type; /* 0x06 */
-    s16 unk08; /* 0x08 */
-    s16 unk0A; /* 0x0A */
-    s16 stopF; /* 0x0C */
+    s32 breakF; /* 0x08 */
+    s32 hitF; /* 0x0C */
     MIKE_FIRE fire[20]; /* 0x10 */
-    s16 unk380; /* 0x380 */
+    s16 fireNum; /* 0x380 */
     s16 time; /* 0x382 */
     s32 seNo; /* 0x384 */
 } MIKE_BURNER;
