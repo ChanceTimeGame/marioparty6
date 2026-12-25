@@ -3,7 +3,7 @@
 #define HuWinInsertMesSet HuWinInsertMesSet_proto
 #include "game/window.h"
 #undef HuWinInsertMesSet
-void HuWinInsertMesSet();
+int HuWinInsertMesSet();
 #include "game/audio.h"
 #include "game/charman.h"
 #include "game/data.h"
