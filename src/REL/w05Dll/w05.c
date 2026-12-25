@@ -4229,7 +4229,7 @@ void fn_1_12D20(int playerNo, int masuId)
                 mbWinTopInsertMesSet(mbCapUseMesGet(capsuleNo), 0);
                 mbWinTopWait();
             } else {
-                coinNum = 6 + GwPlayer[playerNo].comDif * 3 + mbRandMod(6);
+                coinNum = 6 + mbRandMod(6) + GwPlayer[playerNo].comDif * 3;
                 for (i = 0; i < mbPlayerCapsuleNumGet(playerNo); i++) {
                     if (mbPlayerCapsuleGet(playerNo, i) < 0 || mbPlayerCapsuleGet(playerNo, i) > 3) {
                         break;

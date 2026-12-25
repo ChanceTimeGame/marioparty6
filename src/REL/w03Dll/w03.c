@@ -2483,8 +2483,7 @@ void fn_1_8F60(int playerNo, s16 masuId)
         }
         foundF = FALSE;
     }
-    statId = mbBGRead(DATA_effect);
-    if (statId != -1) {
+    if ((statId = mbBGRead(DATA_effect)) != -1) {
         mbBGReadWait(statId);
     }
     mbPlayerRotateStart(playerNo, 180, 15);

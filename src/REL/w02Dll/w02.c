@@ -3729,8 +3729,7 @@ void fn_1_E074(int playerNo)
     while(!mbPlayerRotateCheck(playerNo)) {
         HuPrcVSleep();
     }
-    statId = mbBGRead(0x100000);
-    if(statId != -1) {
+    if ((statId = mbBGRead(0x100000)) != -1) {
         mbBGReadWait(statId);
     }
     HuPrcSleep(2);
@@ -4931,8 +4930,7 @@ void fn_1_13708(int playerNo, int masuId)
     masuC = mbMasuAttrFindLink(masuB, 0x2000);
     mbMasuPosGet(masuA, &posA);
     mbMasuPosGet(masuB, &posB);
-    statId = mbBGRead(DATANUM(DATA_capsulechar3, 0));
-    if (statId != -1) {
+    if ((statId = mbBGRead(DATANUM(DATA_capsulechar3, 0))) != -1) {
         mbBGReadWait(statId);
     }
     motTbl[0] = DATANUM(DATA_capsulechar3, 1);
