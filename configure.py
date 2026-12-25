@@ -2418,7 +2418,7 @@ config.libs = [
     Rel(
         "m677DLL",
         objects={
-            Object(NonMatching, "REL/m677DLL/tu_0000.cpp"),
+            Object(NonMatching, "REL/m677DLL/bombhey.cpp"),
             Object(Matching, "REL/m677DLL/bubble.cpp"),
             Object(Matching, "REL/m677DLL/camera_obj.cpp"),
             Object(Matching, "REL/m677DLL/com.cpp"),
@@ -2428,7 +2428,7 @@ config.libs = [
             Object(Matching, "REL/m677DLL/rope_select.cpp"),
             Object(Matching, "REL/m677DLL/ev_golden_koopa.cpp"),
             Object(NonMatching, "REL/m677DLL/ev_stage_rotation.cpp"),
-            Object(NonMatching, "REL/m677DLL/ev_taru.cpp"),
+            Object(Matching, "REL/m677DLL/ev_taru.cpp"),
             Object(Matching, "REL/m677DLL/ev_dossun.cpp"),
             Object(Matching, "REL/m677DLL/ev_jump_up.cpp"),
             Object(NonMatching, "REL/m677DLL/ev_tarai.cpp"),
