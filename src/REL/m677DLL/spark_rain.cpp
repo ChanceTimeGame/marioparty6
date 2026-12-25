@@ -7,6 +7,12 @@ extern "C" void GXSetVtxAttrFmtv(GXVtxFmt vtxfmt, GXVtxAttrFmtList *list);
 
 namespace m677 {
 
+static inline Vec &Scale(const Vec &v, float s, Vec &out)
+{
+    PSVECScale(&v, &out, s);
+    return out;
+}
+
 /* v moves by a */
 static inline Vec &AddTo(const Vec &a, Vec &v)
 {
@@ -24,8 +30,7 @@ CSparkRain::CSparkRain(const Vec *pos, float len, float sec, int num) : CHookObj
 
         SetVec(&dir, CRandom::frandom(-1.0f, 1.0f), CRandom::frandom(-0.01f, -1.0f), CRandom::frandom(-1.0f, 1.0f));
         PSVECNormalize(&dir, &dir);
-        PSVECScale(&dir, &start, 0.1 * len);
-        AddTo(*pos, start);
+        AddTo(*pos, Scale(dir, 0.1 * len, start));
         Scale(dir, len / SecToFrame(sec));
         m_part.push_back(CPart(start, dir, len));
     }
