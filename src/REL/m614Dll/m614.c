@@ -204,10 +204,31 @@ float fn_1_FE4(float a, float b, float max, float min)
 
 void fn_1_11AC(OMOBJ *obj)
 {
-    Mtx rotMtx;
     M614_WORK *works[4];
     HuVecF pos;
+    Mtx rotMtx;
+    float fwd;
     float trig;
+    float ax;
+    s32 btnA;
+    s32 dif;
+    float angle;
+    float diff;
+    float push;
+    float dx;
+    HU3D_MODEL *modelP;
+    float scale;
+    float spd;
+    float stkAng;
+    float stkY;
+    float hd2;
+    float stkX;
+    s32 i;
+    M614_WORK *work;
+    float dz;
+    s32 target;
+    s32 ok;
+    s32 j;
     s32 sp180;
     s32 sp17C;
     s32 sp178;
@@ -258,31 +279,8 @@ void fn_1_11AC(OMOBJ *obj)
     float hd;
     float hx2;
     float hz2;
-    float hd2;
     float espT;
     float espS;
-    M614_WORK *work;
-    s32 i;
-    s32 j;
-    s32 btnA;
-    s32 dif;
-    s32 ok;
-    s32 target;
-    HU3D_MODEL *modelP;
-    u16 btn;
-    float stkX;
-    float stkY;
-    float scale;
-    float stkAng;
-    float angle;
-    float spd;
-    float push;
-    float px;
-    float diff;
-    float dx;
-    float dz;
-    float fwd;
-    float ax;
 
     work = obj->data;
     sp180 = 0;
@@ -375,12 +373,7 @@ void fn_1_11AC(OMOBJ *obj)
             stkX = HuPadStkX[work->unk10] / 55.0f;
             stkY = -HuPadStkY[work->unk10] / 55.0f;
             trig = (HuPadTrigL[work->unk10] - HuPadTrigR[work->unk10]) / 150.0f;
-            if (work->unk19C == 1) {
-                btn = HuPadBtnDown[work->unk10];
-            } else {
-                btn = HuPadBtnDown[work->unk10];
-            }
-            btnA = btn & PAD_BUTTON_A;
+            btnA = ((work->unk19C == 1) ? HuPadBtnDown[work->unk10] : HuPadBtnDown[work->unk10]) & PAD_BUTTON_A;
         } else {
             s32 reactTime[4] = { 180, 120, 10, 0 };
             s32 chaseTime[4] = { 300, 210, 70, 30 };
@@ -399,8 +392,7 @@ void fn_1_11AC(OMOBJ *obj)
                         }
                         for (i = 0; i < 5; i++) {
                             if (lbl_1_bss_A1B8[i].time != 0) {
-                                ok = (work->unk1E8 - lbl_1_bss_A1B8[i].x) * (work->unk1E8 - lbl_1_bss_A1B8[i].x) + (work->unk1EC - lbl_1_bss_A1B8[i].z) * (work->unk1EC - lbl_1_bss_A1B8[i].z) <= (400.0f + lbl_1_bss_A1B8[i].radius) * (400.0f + lbl_1_bss_A1B8[i].radius);
-                                if (ok) {
+                                if ((ok = (work->unk1E8 - lbl_1_bss_A1B8[i].x) * (work->unk1E8 - lbl_1_bss_A1B8[i].x) + (work->unk1EC - lbl_1_bss_A1B8[i].z) * (work->unk1EC - lbl_1_bss_A1B8[i].z) <= (400.0f + lbl_1_bss_A1B8[i].radius) * (400.0f + lbl_1_bss_A1B8[i].radius))) {
                                     break;
                                 }
                             }
@@ -408,8 +400,7 @@ void fn_1_11AC(OMOBJ *obj)
                         if (ok) {
                             continue;
                         }
-                        ok = (work->unk1E8 - work->pos.x) * (work->unk1E8 - work->pos.x) + (work->unk1EC - work->pos.z) * (work->unk1EC - work->pos.z) <= 250000.0f;
-                        if (ok) {
+                        if ((ok = (work->unk1E8 - work->pos.x) * (work->unk1E8 - work->pos.x) + (work->unk1EC - work->pos.z) * (work->unk1EC - work->pos.z) <= 250000.0f)) {
                             break;
                         }
                         if (!ok) {
@@ -454,7 +445,7 @@ void fn_1_11AC(OMOBJ *obj)
                 if (work->unk1DC == 3) {
                     if (fabs(angle) < ((work->unk19C) ? 3 : 20)) {
                         if (dist < ((work->unk19C) ? 7500.0f : 2400.0f)) {
-                            btnA = chaseTime[dif] + rand8() % 12 < work->unk24;
+                            btnA = work->unk24 >= chaseTime[dif] + rand8() % 12;
                         }
                     }
                 }
@@ -466,8 +457,7 @@ void fn_1_11AC(OMOBJ *obj)
                 for (i = 0; i < 4; i++) {
                     sinY = sin(M_PI * work->rot.y / 180.0);
                     cosY = cos(M_PI * work->rot.y / 180.0);
-                    px = works[i]->pos.x;
-                    dx = px - work->pos.x;
+                    dx = works[i]->pos.x - work->pos.x;
                     dz = works[i]->pos.z - work->pos.z;
                     tLen = fn_1_0(dx, dz);
                     if (i == work->unk0 || works[i]->unk28 < 210 || sinY * dx + cosY * dz < 0.0f) {
