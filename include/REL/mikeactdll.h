@@ -66,7 +66,8 @@ struct MikePlayer_s {
     s16 modeStep; /* 0x44 */
     u16 btnDown; /* 0x46 */
     u16 btn; /* 0x48 */
-    s32 unk4C[4]; /* 0x4C */
+    s32 dustTime; /* 0x4C: when the last dust came up */
+    s32 unk50[3]; /* 0x50 */
 };
 
 /* The star (size 0x1C) */
@@ -105,7 +106,7 @@ typedef struct MikeMotion_s {
 /* An enemy that jumps out of the ground, map 1 (fn_1_131A4) (size 0x28) */
 typedef struct MikeEnemy_s {
     MGACTOR *actor; /* 0x00 */
-    s32 state; /* 0x04 */
+    s16 state; /* 0x04 */
     HuVecF pos; /* 0x08 */
     float ofsY; /* 0x14 */
     s16 blockNo; /* 0x18 */
@@ -181,7 +182,7 @@ typedef void (*MIKE_MODE_FUNC)(void);
 typedef void (*MIKE_MAP_FUNC)(void);
 
 /* mikeact.c: main sequence, microphone, pause (0x0) */
-extern s32 lbl_1_bss_30; /* frames since the start */
+extern u32 lbl_1_bss_30; /* frames since the start */
 extern u16 lbl_1_bss_34; /* map number */
 extern MGTIMER *lbl_1_bss_3C;
 extern u16 lbl_1_bss_6A; /* game mode: 0 opening, 1 play, 2 goal, 3 lost, 4 and 5 leaving */
@@ -380,7 +381,7 @@ void fn_1_11690(HuVecF *posTbl, s32 num);
 void fn_1_118CC(OMOBJ *obj);
 void fn_1_11B44(void);
 BOOL fn_1_120E0(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b);
-void fn_1_120E8(MGACTOR *actorP, int param);
+int fn_1_120E8(MGACTOR *actorP, int param); /* returns nothing, but retail declares it int */
 BOOL fn_1_12380(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b);
 BOOL fn_1_12388(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b);
 BOOL fn_1_12390(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b);
@@ -401,7 +402,7 @@ void fn_1_14C14(void);
 void fn_1_151D4(HUMC_RESPONSE *resp);
 HU3D_MODELID fn_1_15818(HuVecF *pos);
 BOOL fn_1_15B9C(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b);
-void fn_1_15BA4(MGACTOR *actorP, int param);
+int fn_1_15BA4(MGACTOR *actorP, int param); /* the same */
 BOOL fn_1_1632C(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b);
 BOOL fn_1_16334(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b);
 BOOL fn_1_16624(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b);

@@ -247,6 +247,8 @@ void fn_1_10FB4(s16 blockNo)
         case MIKE_BLOCK_MAP:
             MgActorColMapMaskSet(blockP->mapNo, 0);
             break;
+        case MIKE_BLOCK_MODEL:
+            break;
     }
 }
 
@@ -374,6 +376,8 @@ void fn_1_118CC(OMOBJ *obj)
                 omDelObjEx(HuPrcCurrentGet(), obj);
             }
             break;
+        case 2:
+            break;
     }
 }
 
@@ -382,8 +386,8 @@ void fn_1_11B44(void)
 {
     HSF_OBJECT *objP;
     int i;
-    int end;
     int start;
+    int end;
     HuVecF pos;
 
     for (i = 0; i < lbl_1_bss_1AC; i++) {

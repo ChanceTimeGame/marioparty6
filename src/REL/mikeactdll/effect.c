@@ -1,6 +1,8 @@
 /* The glow and sparks at the lanes (0xC2C0-0xD950) */
 /* Retail keeps include/math.h out of this file: its .rodata has no sqrtf statics. */
 #define _MATH_H
+/* game/frand.h stays out: retail calls frandmod and rand8 unprototyped here */
+#define _GAME_FRAND_H
 #define M_PI 3.141592653589793
 double sin(double x);
 double cos(double x);
@@ -8,8 +10,6 @@ double cos(double x);
 #include "string.h"
 
 #include "datadir_enum.h"
-
-int rand8(void);
 
 void fn_1_C5F4(HU3D_MODEL *modelP, HU3D_PARTICLE *particle, Mtx mtx);
 void fn_1_CE44(HU3D_MODEL *modelP, HU3D_PARTICLE *particle, Mtx mtx);
@@ -273,7 +273,6 @@ void fn_1_D444(void)
         Hu3DModelAttrSet(lbl_1_bss_D8[i], HU3D_ATTR_DISPOFF);
         Hu3DModelLayerSet(lbl_1_bss_D8[i], 7);
         Hu3DParticleHookSet(lbl_1_bss_D8[i], fn_1_CE44);
-        Hu3DParticleBlendModeSet(lbl_1_bss_D8[i], HU3D_PARTICLE_BLEND_ADDCOL);
     }
 }
 
@@ -288,7 +287,7 @@ void fn_1_D59C(void)
 void fn_1_D5F4(s16 no, HuVecF *pos, s16 mode)
 {
     GXColor colorTbl[2] = { { 255, 178, 110, 0 }, { 109, 207, 246, 0 } };
-    if (mode == 1 && pos != NULL) {
+    if (mode == 1 && pos) {
         fn_1_C468(no, pos, &colorTbl[0]);
         fn_1_CCB8(no, pos, &colorTbl[0]);
     } else if (mode == 0) {

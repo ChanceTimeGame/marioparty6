@@ -1,5 +1,22 @@
 /* The star (0xD950-0xE308) */
-#include "math.h"
+/* Retail keeps include/math.h out of this file: its .rodata has no sqrtf statics. */
+#define _MATH_H
+#pragma cplusplus on
+extern inline float sqrtf(float x)
+{
+    volatile float y;
+    if (x > 0.0f) {
+        double guess = __frsqrte((double)x);
+        guess = .5 * guess * (3.0 - guess * guess * x);
+        guess = .5 * guess * (3.0 - guess * guess * x);
+        guess = .5 * guess * (3.0 - guess * guess * x);
+        y = (float)(x * guess);
+        return y;
+    }
+    return x;
+}
+#pragma cplusplus reset
+
 #include "REL/mikeactdll.h"
 #include "string.h"
 
@@ -13,7 +30,7 @@ HU3D_PARMANID lbl_1_bss_EC;
 s32 lbl_1_bss_E8; /* 1 while the star spins in the air */
 
 /* .data 0x478 */
-MGACTOR_PARAM lbl_1_data_478 = { 2.0f, 50.0f, 10, 5, fn_1_D974, 0xA0, 0, NULL };
+MGACTOR_PARAM lbl_1_data_478 = { 2.0f, 50.0f, 10, 5, fn_1_D974, 0xA0, (int)fn_1_D990, NULL };
 
 HU3D_PARMAN_PARAM lbl_1_data_498 = {
     30, 0, 3.3f, 30.0f, 0.0f, { 0.0f, -0.05f, 0.0f }, 2.0f, 1.0f, 20.0f, 0.98f, 2,
@@ -116,14 +133,14 @@ void fn_1_DDFC(void)
     char *hookName;
     HuVecF pos;
 
-    if (lbl_1_bss_F0->player) {
+    if (lbl_1_bss_F0->player != NULL) {
         lbl_1_bss_F0->state = 2;
         mdlId = lbl_1_bss_F0->player->mgPlayer->actor->mdlId;
         hookName = CharModelItemHookGet(lbl_1_bss_F0->player->charNo, 4, 0);
         Hu3DModelObjPosGet(lbl_1_bss_F0->player->mgPlayer->actor->mdlId, hookName, &pos);
         MgPlayerColEnable(lbl_1_bss_F0->actor, &pos);
         Hu3DModelPosSetV(lbl_1_bss_F0->actor->mdlId, &pos);
-        MgActorVelYSet(lbl_1_bss_F0->actor, 130.0f + 130.0f * ((-1.0f + sqrtf(1.0f + 160000.0f / 130.0f)) * 0.5f));
+        MgActorVelYSet(lbl_1_bss_F0->actor, 130.0f + 130.0f * ((-1.0f + sqrtf(1.0f + 160000.0f / 130.0f)) / 2.0f));
         lbl_1_bss_E8 = 1;
         Hu3DModelHookReset(mdlId);
         lbl_1_bss_F0->pos = pos;

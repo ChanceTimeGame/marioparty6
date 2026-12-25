@@ -12,7 +12,7 @@ double cos(double x);
 
 /* What a player hit: turns blinking into nothing (size 0x60; first reading) */
 typedef struct MikeWork363C_s {
-    s32 state; /* 0x00 */
+    s16 state; /* 0x00 */
     s32 unk4; /* 0x04 */
     HuVecF pos; /* 0x08 */
     s32 unk14[19]; /* 0x14 */
@@ -47,17 +47,18 @@ BOOL fn_1_15B9C(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b)
 }
 
 /* The players' correction hook of map 2 */
-void fn_1_15BA4(MGACTOR *actorP, int param)
+int fn_1_15BA4(MGACTOR *actorP, int param)
 {
-    MIKE_PLAYER *playerP;
     HuVecF pos;
     HuVecF hitPos;
     HuVecF newPos;
     HuVecF hitPos2;
-    s16 blockNo;
+    OMOBJ *obj2;
     OMOBJ *obj;
+    s16 blockNo;
     int i;
     float x;
+    MIKE_PLAYER *playerP;
 
     if (actorP->param < 10 && lbl_1_bss_C4[actorP->param]->no == 0) {
         playerP = lbl_1_bss_C4[actorP->param];
@@ -116,22 +117,22 @@ void fn_1_15BA4(MGACTOR *actorP, int param)
                     hitPos2.x += (pos.x - hitPos2.x > 0.0f) ? 50 : -50;
                     fn_1_16910(&hitPos2);
                     HuAudFXPlay((lbl_1_bss_1B8[blockNo].hit == 1) ? 1361 : 1350);
-                    obj = omAddObjEx(lbl_1_bss_6C, 0x2300, 1, 1, OM_GRP_NONE, fn_1_16804);
-                    obj->work[0] = blockNo;
-                    obj->work[3] = lbl_1_bss_1B8[blockNo].hit - 1;
-                    obj->mdlId[0] = Hu3DModelLink(lbl_1_bss_35E4[obj->work[3]]);
-                    obj->trans.x = pos.x;
-                    obj->trans.y = pos.y;
-                    obj->trans.z = pos.z;
-                    obj->rot.y = lbl_1_bss_1B8[blockNo].param;
-                    if (obj->work[3] == 1 && lbl_1_data_1254[3].x == pos.x) {
+                    obj2 = omAddObjEx(lbl_1_bss_6C, 0x2300, 1, 1, OM_GRP_NONE, fn_1_16804);
+                    obj2->work[0] = blockNo;
+                    obj2->work[3] = lbl_1_bss_1B8[blockNo].hit - 1;
+                    obj2->mdlId[0] = Hu3DModelLink(lbl_1_bss_35E4[obj2->work[3]]);
+                    obj2->trans.x = pos.x;
+                    obj2->trans.y = pos.y;
+                    obj2->trans.z = pos.z;
+                    obj2->rot.y = lbl_1_bss_1B8[blockNo].param;
+                    if (obj2->work[3] == 1 && lbl_1_data_1254[3].x == pos.x) {
                         lbl_1_data_1838[0] = 0;
                     }
-                    if (obj->work[3] == 1 && lbl_1_data_1254[4].x == pos.x) {
+                    if (obj2->work[3] == 1 && lbl_1_data_1254[4].x == pos.x) {
                         lbl_1_data_1838[1] = 0;
                     }
-                    Hu3DModelAttrReset(obj->mdlId[0], HU3D_ATTR_DISPOFF);
-                    Hu3DModelAttrReset(obj->mdlId[0], HU3D_MOTATTR_PAUSE);
+                    Hu3DModelAttrReset(obj2->mdlId[0], HU3D_ATTR_DISPOFF);
+                    Hu3DModelAttrReset(obj2->mdlId[0], HU3D_MOTATTR_PAUSE);
                     fn_1_10E64(blockNo);
                 }
             }

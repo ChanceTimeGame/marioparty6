@@ -1,6 +1,8 @@
 /* Map 1 and its two events (0x120E0-0x15B9C) */
 /* Retail keeps include/math.h out of this file: its .rodata has no sqrtf statics. */
 #define _MATH_H
+/* game/frand.h stays out: retail calls frandmod and rand8 unprototyped here */
+#define _GAME_FRAND_H
 #define M_PI 3.141592653589793
 double sin(double x);
 double cos(double x);
@@ -26,7 +28,7 @@ HU3D_MODELID lbl_1_bss_33EE; /* hit effect */
 s16 lbl_1_bss_33EC;
 s16 lbl_1_bss_33EA; /* event of the map */
 s16 lbl_1_bss_33E8; /* step of the event */
-s32 lbl_1_bss_33E4;
+u32 lbl_1_bss_33E4;
 s16 lbl_1_bss_33E0; /* words heard */
 s16 lbl_1_bss_33DE; /* the word to say, 0 to 2 */
 s16 lbl_1_bss_33DC;
@@ -85,7 +87,7 @@ BOOL fn_1_120E0(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b)
 }
 
 /* The players' correction hook of map 1 */
-void fn_1_120E8(MGACTOR *actorP, int param)
+int fn_1_120E8(MGACTOR *actorP, int param)
 {
     MIKE_PLAYER *playerP;
     HuVecF pos;
@@ -101,8 +103,8 @@ void fn_1_120E8(MGACTOR *actorP, int param)
                 CharModelStepSet(playerP->charNo, 4);
                 fn_1_45B0(playerP, 0x800);
             }
-            if (lbl_1_bss_30 > playerP->unk4C[0] + 30 && playerP->speed > 5.5f) {
-                playerP->unk4C[0] = lbl_1_bss_30;
+            if (lbl_1_bss_30 > playerP->dustTime + 30 && playerP->speed > 5.5f) {
+                playerP->dustTime = lbl_1_bss_30;
                 MgActorPosGet(actorP, &pos);
                 mdlId = Hu3DModelLinkDieCreate(lbl_1_bss_33F0);
                 Hu3DModelAttrReset(mdlId, HU3D_ATTR_DISPOFF);
@@ -334,11 +336,11 @@ void fn_1_12804(void)
 
 void fn_1_12E48(void)
 {
+    int i;
     HU3D_MODELID mdlId;
     HU3D_MODELID baseMdlId;
     MGACTOR *actorP;
     COL_ATTRPARAM param;
-    int i;
 
     mdlId = MIKE_MODEL_READ(0);
     Hu3DModelScaleSet(mdlId, 0.1f, 0.1f, 0.1f);
@@ -381,7 +383,7 @@ void fn_1_12E48(void)
         Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
     }
     fn_1_4518(fn_1_120E0);
-    fn_1_45A0(fn_1_120E8);
+    fn_1_45A0((MGACTOR_CORRECT_HOOK)fn_1_120E8);
     lbl_1_bss_33DE = frandmod(3);
     lbl_1_bss_33F6 = fn_1_FC80(MESSNUM(MESS_MICGOSUPORT, 9) + lbl_1_bss_33DE);
     MgActorColAttrParamGet(&param, 1);
@@ -401,7 +403,6 @@ void fn_1_131A4(OMOBJ *obj)
     MIKE_ENEMY *enemyP = obj->data;
     HuVecF pos;
     HuVecF dir;
-    float scale;
     int i;
 
     switch (enemyP->state) {
@@ -469,12 +470,12 @@ void fn_1_131A4(OMOBJ *obj)
             enemyP->pos.y += 40.0f;
             MgActorPosSet(enemyP->actor, &enemyP->pos);
             if (enemyP->pos.y >= 1200.0f) {
-                scale = 1.0f - 0.04f * ((enemyP->pos.y - 1200.0f) / 40.0f);
-                if (scale <= 0.0f) {
-                    scale = 0.0f;
+                dir.y = 1.0f - 0.04f * ((enemyP->pos.y - 1200.0f) / 40.0f);
+                if (dir.y <= 0.0f) {
+                    dir.y = 0.0f;
                     enemyP->state = 6;
                 }
-                Hu3DModelScaleSet(lbl_1_bss_1B8[enemyP->actorBlockNo].mdlId, scale, scale, scale);
+                Hu3DModelScaleSet(lbl_1_bss_1B8[enemyP->actorBlockNo].mdlId, dir.y, dir.y, dir.y);
             }
             break;
         case 4:
@@ -517,8 +518,8 @@ void fn_1_1381C(void)
 {
     MIKE_ENEMY *enemyP;
     HU3D_MODELID mdlId;
-    OMOBJ *obj;
     int i;
+    OMOBJ *obj;
 
     lbl_1_bss_33F4 = MIKE_MODEL_READ(26);
     Hu3DModelAttrSet(lbl_1_bss_33F4, HU3D_ATTR_DISPOFF);
@@ -565,13 +566,13 @@ void fn_1_13A8C(void)
 /* Rolls the ball */
 void fn_1_13AD8(void)
 {
-    HuVecF pos;
     HuVecF rot;
+    HuVecF pos;
 
     if (lbl_1_bss_33EA == 0 && lbl_1_bss_33E8 >= 10) {
         fn_1_10F38(lbl_1_bss_33C8, &rot);
         MgActorPosGet(lbl_1_bss_33C4, &pos);
-        pos.y += 150.0f;
+        pos.y = 150.0f + pos.y;
         pos.z = 0.0f;
         fn_1_10F68(lbl_1_bss_33C8, &pos);
         Hu3DModelPosSetV(lbl_1_bss_1B8[lbl_1_bss_33C8].mdlId, &pos);
@@ -585,8 +586,8 @@ void fn_1_13AD8(void)
 /* Moves the players and the ball; TRUE at the end of the slope */
 s32 fn_1_13C2C(void)
 {
-    HuVecF pos;
     HuVecF ballPos;
+    HuVecF pos;
     s16 speed;
     int i;
 
@@ -634,193 +635,192 @@ void fn_1_13F40(void)
     HuVecF pos;
     int i;
 
-    if (!lbl_1_bss_B8) {
-        return;
-    }
-    switch (lbl_1_bss_33E8) {
-        case 0:
-            if (lbl_1_bss_F0->pos.x > lbl_1_data_FA8[0].x - 150.0f) {
-                fn_1_49D0(lbl_1_bss_B8);
-                if (lbl_1_bss_B8->mgPlayer->actor->colGroundAttr & 0x407F) {
-                    fn_1_45B0(lbl_1_bss_B8, MIKE_PLAYER_STOP);
-                    MgPlayerComStkOn(lbl_1_bss_B8->mgPlayer);
-                    fn_1_EA08(FALSE);
-                    fn_1_1BF4();
-                    lbl_1_bss_33E8 = 1;
+    if (lbl_1_bss_B8 != NULL) {
+        switch (lbl_1_bss_33E8) {
+            case 0:
+                if (lbl_1_bss_F0->pos.x > lbl_1_data_FA8[0].x - 150.0f) {
+                    fn_1_49D0(lbl_1_bss_B8);
+                    if (lbl_1_bss_B8->mgPlayer->actor->colGroundAttr & 0x407F) {
+                        fn_1_45B0(lbl_1_bss_B8, MIKE_PLAYER_STOP);
+                        MgPlayerComStkOn(lbl_1_bss_B8->mgPlayer);
+                        fn_1_EA08(FALSE);
+                        fn_1_1BF4();
+                        lbl_1_bss_33E8 = 1;
+                    }
                 }
-            }
-            break;
-        case 1:
-            fn_1_665C(lbl_1_bss_B8, 1);
-            if (MgPlayerVecChase(lbl_1_bss_B8->mgPlayer, &lbl_1_data_FA8[0], 5.0f, 5.0f)) {
-                MgPlayerModeSet((MGPLAYER *)lbl_1_bss_B8, 0);
-                lbl_1_bss_B8->angle = 90.0f;
-                MgActorRotYSet(lbl_1_bss_B8->mgPlayer->actor, lbl_1_bss_B8->angle);
-                fn_1_F5BC();
-                lbl_1_bss_33E8 = 2;
-            }
-            break;
-        case 2:
-            if (fn_1_1F70()) {
-                fn_1_4C84(&lbl_1_data_FA8[1]);
-                fn_1_1BF4();
-                lbl_1_bss_33E4 = 0;
-                lbl_1_bss_33E8 = 3;
-            }
-            break;
-        case 3:
-            if (++lbl_1_bss_33E4 == 240) {
-                lbl_1_bss_33E4 = 0;
-                lbl_1_bss_33E8 = 4;
-            }
-            break;
-        case 4:
-            for (i = 1; i < MIKE_PLAYER_MAX; i++) {
-                MgPlayerVecChase(lbl_1_bss_C4[i]->mgPlayer, &lbl_1_data_FD8[i], 5.0f, 5.0f);
-            }
-            if (++lbl_1_bss_33E4 == 15) {
-                WipeCreate(WIPE_MODE_OUT, 0, 30);
-                lbl_1_bss_33E8 = 5;
-            }
-            break;
-        case 5:
-            if (WipeCheck()) {
+                break;
+            case 1:
+                fn_1_665C(lbl_1_bss_B8, 1);
+                if (MgPlayerVecChase(lbl_1_bss_B8->mgPlayer, &lbl_1_data_FA8[0], 5.0f, 5.0f)) {
+                    MgPlayerModeSet((MGPLAYER *)lbl_1_bss_B8, 0);
+                    lbl_1_bss_B8->angle = 90.0f;
+                    MgActorRotYSet(lbl_1_bss_B8->mgPlayer->actor, lbl_1_bss_B8->angle);
+                    fn_1_F5BC();
+                    lbl_1_bss_33E8 = 2;
+                }
+                break;
+            case 2:
+                if (fn_1_1F70()) {
+                    fn_1_4C84(&lbl_1_data_FA8[1]);
+                    fn_1_1BF4();
+                    lbl_1_bss_33E4 = 0;
+                    lbl_1_bss_33E8 = 3;
+                }
+                break;
+            case 3:
+                if (lbl_1_bss_33E4++ == 240) {
+                    lbl_1_bss_33E4 = 0;
+                    lbl_1_bss_33E8 = 4;
+                }
+                break;
+            case 4:
                 for (i = 1; i < MIKE_PLAYER_MAX; i++) {
                     MgPlayerVecChase(lbl_1_bss_C4[i]->mgPlayer, &lbl_1_data_FD8[i], 5.0f, 5.0f);
                 }
-            } else {
-                for (i = 1; i < MIKE_PLAYER_MAX; i++) {
-                    MgPlayerPosSet(lbl_1_bss_C4[i]->mgPlayer, &lbl_1_data_FD8[i]);
-                    lbl_1_bss_C4[i]->angle = 90.0f;
-                    MgActorRotYSet(lbl_1_bss_C4[i]->mgPlayer->actor, 90.0f);
-                    MgPlayerModeSet(lbl_1_bss_C4[i]->mgPlayer, 10);
-                    fn_1_665C(lbl_1_bss_C4[i], 16);
-                    MgActorColAttrSet(lbl_1_bss_C4[i]->mgPlayer->actor, 0x200);
+                if (lbl_1_bss_33E4++ == 15) {
+                    WipeCreate(WIPE_MODE_OUT, 0, 30);
+                    lbl_1_bss_33E8 = 5;
                 }
-                MgActorColAttrSet(lbl_1_bss_B8->mgPlayer->actor, 0x200);
-                lbl_1_bss_1AA = 5;
-                fn_1_36E4(1);
-                omCameraViewSet(&lbl_1_data_F8C);
-                fn_1_EACC();
-                fn_1_F370(MESSNUM(MESS_MICGO, 15), 0);
-                fn_1_1B40(1, fn_1_14970);
-                fn_1_1E1C(MESSNUM(MESS_MICGOSUPORT, 8), 1);
-                lbl_1_bss_33E0 = 0;
-                WipeCreate(WIPE_MODE_IN, 0, 30);
-                lbl_1_bss_33E8 = 6;
-            }
-            break;
-        case 6:
-            if (!WipeCheck()) {
-                lbl_1_bss_33E8 = 10;
-            }
-            break;
-        case 10:
-            if (!fn_1_13C2C() && lbl_1_bss_33E0 == 10) {
-                fn_1_1E1C(MESSNUM(MESS_MICGOSUPORT, 9) + lbl_1_bss_33DE, 1);
-                fn_1_FE94(TRUE);
-                lbl_1_bss_33E4 = 0;
-                fn_1_F370(MESSNUM(MESS_MICGO, 12), 0);
-                lbl_1_bss_33E8++;
-            }
-            break;
-        case 11:
-            if (!fn_1_13C2C()) {
-                if (++lbl_1_bss_33E4 == 20) {
-                    fn_1_F148();
-                    lbl_1_bss_33E8 = 20;
-                }
-            }
-            break;
-        case 20:
-            if (!fn_1_13C2C()) {
-                lbl_1_bss_33E0 = fn_1_F138();
-                if (lbl_1_bss_33E0 == 0) {
-                    fn_1_F188();
-                    fn_1_F370(MESSNUM(MESS_MICGO, 14), 180);
-                    fn_1_FE94(FALSE);
-                    lbl_1_bss_33E4 = 0;
-                    lbl_1_bss_33E8 = 40;
-                    fn_1_30E4(1342);
-                    fn_1_1E1C(MESSNUM(MESS_MICGOSUPORT, 8), 1);
-                }
-            }
-            break;
-        case 30:
-            if (!fn_1_13C2C()) {
-                for (i = 0; i < MIKE_PLAYER_MAX; i++) {
-                    if (i != 0) {
-                        CharFXPlay(lbl_1_bss_C4[i]->charNo, 579);
+                break;
+            case 5:
+                if (WipeCheck()) {
+                    for (i = 1; i < MIKE_PLAYER_MAX; i++) {
+                        MgPlayerVecChase(lbl_1_bss_C4[i]->mgPlayer, &lbl_1_data_FD8[i], 5.0f, 5.0f);
                     }
-                    CharMotionSpeedSet(lbl_1_bss_C4[i]->charNo, 2.0f);
+                } else {
+                    for (i = 1; i < MIKE_PLAYER_MAX; i++) {
+                        MgPlayerPosSet(lbl_1_bss_C4[i]->mgPlayer, &lbl_1_data_FD8[i]);
+                        lbl_1_bss_C4[i]->angle = 90.0f;
+                        MgActorRotYSet(lbl_1_bss_C4[i]->mgPlayer->actor, 90.0f);
+                        MgPlayerModeSet(lbl_1_bss_C4[i]->mgPlayer, 10);
+                        fn_1_665C(lbl_1_bss_C4[i], 16);
+                        MgActorColAttrSet(lbl_1_bss_C4[i]->mgPlayer->actor, 0x200);
+                    }
+                    MgActorColAttrSet(lbl_1_bss_B8->mgPlayer->actor, 0x200);
+                    lbl_1_bss_1AA = 5;
+                    fn_1_36E4(1);
+                    omCameraViewSet(&lbl_1_data_F8C);
+                    fn_1_EACC();
+                    fn_1_F370(MESSNUM(MESS_MICGO, 15), 0);
+                    fn_1_1B40(1, fn_1_14970);
+                    fn_1_1E1C(MESSNUM(MESS_MICGOSUPORT, 8), 1);
+                    lbl_1_bss_33E0 = 0;
+                    WipeCreate(WIPE_MODE_IN, 0, 30);
+                    lbl_1_bss_33E8 = 6;
                 }
-                HuAudFXPitchSet(lbl_1_bss_33C0, 0x1FFF);
-                fn_1_30E4(1341);
+                break;
+            case 6:
+                if (!WipeCheck()) {
+                    lbl_1_bss_33E8 = 10;
+                }
+                break;
+            case 10:
+                if (!fn_1_13C2C() && lbl_1_bss_33E0 == 10) {
+                    fn_1_1E1C(MESSNUM(MESS_MICGOSUPORT, 9) + lbl_1_bss_33DE, 1);
+                    fn_1_FE94(TRUE);
+                    lbl_1_bss_33E4 = 0;
+                    fn_1_F370(MESSNUM(MESS_MICGO, 12), 0);
+                    lbl_1_bss_33E8++;
+                }
+                break;
+            case 11:
+                if (!fn_1_13C2C()) {
+                    if (lbl_1_bss_33E4++ == 20) {
+                        fn_1_F148();
+                        lbl_1_bss_33E8 = 20;
+                    }
+                }
+                break;
+            case 20:
+                if (!fn_1_13C2C()) {
+                    lbl_1_bss_33E0 = fn_1_F138();
+                    if (lbl_1_bss_33E0 == 0) {
+                        fn_1_F188();
+                        fn_1_F370(MESSNUM(MESS_MICGO, 14), 180);
+                        fn_1_FE94(FALSE);
+                        lbl_1_bss_33E4 = 0;
+                        lbl_1_bss_33E8 = 40;
+                        fn_1_30E4(1342);
+                        fn_1_1E1C(MESSNUM(MESS_MICGOSUPORT, 8), 1);
+                    }
+                }
+                break;
+            case 30:
+                if (!fn_1_13C2C()) {
+                    for (i = 0; i < MIKE_PLAYER_MAX; i++) {
+                        if (i != 0) {
+                            CharFXPlay(lbl_1_bss_C4[i]->charNo, 579);
+                        }
+                        CharMotionSpeedSet(lbl_1_bss_C4[i]->charNo, 2.0f);
+                    }
+                    HuAudFXPitchSet(lbl_1_bss_33C0, 0x1FFF);
+                    fn_1_30E4(1341);
+                    fn_1_1BF4();
+                    fn_1_F188();
+                    fn_1_FE94(FALSE);
+                    fn_1_F370(MESSNUM(MESS_MICGO, 13), 0);
+                    lbl_1_bss_33E8++;
+                }
+                break;
+            case 31:
+                fn_1_13C2C();
+                break;
+            case 40:
+                if (!fn_1_13C2C()) {
+                    if (lbl_1_bss_33E4++ == 180) {
+                        fn_1_F370(MESSNUM(MESS_MICGO, 15), 0);
+                    }
+                }
+                break;
+            case 50:
+                for (i = 1; i < MIKE_PLAYER_MAX; i++) {
+                    MgPlayerModeSet(lbl_1_bss_C4[i]->mgPlayer, 0);
+                    MgActorColAttrReset(lbl_1_bss_C4[i]->mgPlayer->actor, 0x200);
+                }
+                for (i = 0; i < MIKE_PLAYER_MAX; i++) {
+                    CharMotionSpeedSet(lbl_1_bss_C4[i]->charNo, 1.0f);
+                }
+                MgActorColAttrReset(lbl_1_bss_B8->mgPlayer->actor, 0x200);
                 fn_1_1BF4();
                 fn_1_F188();
                 fn_1_FE94(FALSE);
-                fn_1_F370(MESSNUM(MESS_MICGO, 13), 0);
+                lbl_1_bss_33E4 = 0;
                 lbl_1_bss_33E8++;
-            }
-            break;
-        case 31:
-            fn_1_13C2C();
-            break;
-        case 40:
-            if (!fn_1_13C2C()) {
-                if (++lbl_1_bss_33E4 == 180) {
-                    fn_1_F370(MESSNUM(MESS_MICGO, 15), 0);
+                break;
+            case 51:
+                MgActorPosGet(lbl_1_bss_33C4, &pos);
+                if (pos.y < 320.0f) {
+                    fn_1_30A0(&pos, 1348);
+                    fn_1_30E4(1343);
+                    pos.y = 0.0f;
+                    Hu3DModelPosSetV(lbl_1_bss_33CA, &pos);
+                    Hu3DModelAttrReset(lbl_1_bss_33CA, HU3D_ATTR_DISPOFF);
+                    Hu3DModelAttrReset(lbl_1_bss_33CA, HU3D_MOTATTR_PAUSE);
+                    fn_1_35A0(30);
+                    lbl_1_bss_33E8++;
                 }
-            }
-            break;
-        case 50:
-            for (i = 1; i < MIKE_PLAYER_MAX; i++) {
-                MgPlayerModeSet(lbl_1_bss_C4[i]->mgPlayer, 0);
-                MgActorColAttrReset(lbl_1_bss_C4[i]->mgPlayer->actor, 0x200);
-            }
-            for (i = 0; i < MIKE_PLAYER_MAX; i++) {
-                CharMotionSpeedSet(lbl_1_bss_C4[i]->charNo, 1.0f);
-            }
-            MgActorColAttrReset(lbl_1_bss_B8->mgPlayer->actor, 0x200);
-            fn_1_1BF4();
-            fn_1_F188();
-            fn_1_FE94(FALSE);
-            lbl_1_bss_33E4 = 0;
-            lbl_1_bss_33E8++;
-            break;
-        case 51:
-            MgActorPosGet(lbl_1_bss_33C4, &pos);
-            if (pos.y < 320.0f) {
-                fn_1_30A0(&pos, 1348);
-                fn_1_30E4(1343);
-                pos.y = 0.0f;
-                Hu3DModelPosSetV(lbl_1_bss_33CA, &pos);
-                Hu3DModelAttrReset(lbl_1_bss_33CA, HU3D_ATTR_DISPOFF);
-                Hu3DModelAttrReset(lbl_1_bss_33CA, HU3D_MOTATTR_PAUSE);
-                fn_1_35A0(30);
-                lbl_1_bss_33E8++;
-            }
-            break;
-        case 52:
-            if (++lbl_1_bss_33E4 == 90) {
-                WipeCreate(WIPE_MODE_OUT, 0, 30);
-                lbl_1_bss_33E8++;
-            }
-            break;
-        case 53:
-            if (!WipeCheck()) {
-                fn_1_14B68();
-                WipeCreate(WIPE_MODE_IN, 0, 30);
-                lbl_1_bss_33E8++;
-            }
-            break;
-        case 54:
-            if (!WipeCheck()) {
-                MgPlayerComStkOff(lbl_1_bss_B8->mgPlayer);
-                lbl_1_bss_33EA++;
-                lbl_1_bss_33E8 = 0;
-            }
-            break;
+                break;
+            case 52:
+                if (lbl_1_bss_33E4++ == 90) {
+                    WipeCreate(WIPE_MODE_OUT, 0, 30);
+                    lbl_1_bss_33E8++;
+                }
+                break;
+            case 53:
+                if (!WipeCheck()) {
+                    fn_1_14B68();
+                    WipeCreate(WIPE_MODE_IN, 0, 30);
+                    lbl_1_bss_33E8++;
+                }
+                break;
+            case 54:
+                if (!WipeCheck()) {
+                    MgPlayerComStkOff(lbl_1_bss_B8->mgPlayer);
+                    lbl_1_bss_33EA++;
+                    lbl_1_bss_33E8 = 0;
+                }
+                break;
+        }
     }
 }
 
@@ -882,78 +882,77 @@ void fn_1_14C14(void)
 {
     HuVecF pos;
 
-    if (!lbl_1_bss_B8) {
-        return;
-    }
-    switch (lbl_1_bss_33E8) {
-        case 0:
-            if (lbl_1_bss_F0->pos.x > 44500.0f) {
-                fn_1_49D0(lbl_1_bss_B8);
-                if (lbl_1_bss_B8->mgPlayer->actor->colGroundAttr & 0x407F) {
-                    fn_1_45B0(lbl_1_bss_B8, MIKE_PLAYER_STOP);
-                    MgPlayerComStkOn(lbl_1_bss_B8->mgPlayer);
-                    fn_1_10F98(lbl_1_bss_33DC, 0);
-                    fn_1_1BF4();
-                    fn_1_665C(lbl_1_bss_B8, 1);
-                    lbl_1_bss_33E8 = 1;
+    if (lbl_1_bss_B8 != NULL) {
+        switch (lbl_1_bss_33E8) {
+            case 0:
+                if (lbl_1_bss_F0->pos.x > 44500.0f) {
+                    fn_1_49D0(lbl_1_bss_B8);
+                    if (lbl_1_bss_B8->mgPlayer->actor->colGroundAttr & 0x407F) {
+                        fn_1_45B0(lbl_1_bss_B8, MIKE_PLAYER_STOP);
+                        MgPlayerComStkOn(lbl_1_bss_B8->mgPlayer);
+                        fn_1_10F98(lbl_1_bss_33DC, 0);
+                        fn_1_1BF4();
+                        fn_1_665C(lbl_1_bss_B8, 1);
+                        lbl_1_bss_33E8 = 1;
+                    }
                 }
-            }
-            break;
-        case 1:
-            pos = lbl_1_data_F80;
-            pos.y = 0.0f;
-            if (MgPlayerVecChase(lbl_1_bss_B8->mgPlayer, &pos, 5.0f, 200.0f)) {
-                MgPlayerModeSet(lbl_1_bss_B8->mgPlayer, 1);
-                lbl_1_bss_33E8 = 2;
-            }
-            break;
-        case 2:
-            pos = lbl_1_data_F80;
-            pos.y = 0.0f;
-            if (MgPlayerVecChase(lbl_1_bss_B8->mgPlayer, &pos, 5.0f, 5.0f)) {
-                lbl_1_bss_B8->angle = 90.0f;
-                MgActorRotYSet(lbl_1_bss_B8->mgPlayer->actor, lbl_1_bss_B8->angle);
-                fn_1_1B40(1, fn_1_151D4);
-                fn_1_1E1C(MESSNUM(MESS_MICGOSUPORT, 12), 1);
-                fn_1_F370(MESSNUM(MESS_MICGO, 18), 0);
-                fn_1_45B0(lbl_1_bss_B8, MIKE_PLAYER_STOP);
-                fn_1_665C(lbl_1_bss_B8, 0);
-                MgPlayerModeSet(lbl_1_bss_B8->mgPlayer, 10);
-                lbl_1_bss_33E8 = 3;
-            }
-            break;
-        case 3:
-            lbl_1_bss_33D0 -= 0.1 * lbl_1_bss_B8->level;
-            lbl_1_bss_33D8 += lbl_1_bss_B8->level;
-            if (lbl_1_bss_33D0 <= 180.0f) {
-                fn_1_F598();
-                lbl_1_bss_33D0 = 180.0f;
-                fn_1_1BF4();
-                fn_1_3128(lbl_1_bss_33C0);
-                lbl_1_bss_33E8 = 4;
-            }
-            Hu3DModelRotSet(lbl_1_bss_33D4, 0.0f, lbl_1_bss_33D0, 0.0f);
-            Hu3DModelRotSet(lbl_1_bss_1B8[lbl_1_bss_33DC].mdlId, 0.0f, 0.0f, lbl_1_bss_33D8);
-            break;
-        case 4:
-            pos = lbl_1_data_F80;
-            pos.y = 0.0f;
-            pos.z = 0.0f;
-            if (MgPlayerVecChase(lbl_1_bss_B8->mgPlayer, &pos, 5.0f, 5.0f)) {
-                fn_1_49D0(lbl_1_bss_B8);
-                fn_1_45C4(lbl_1_bss_B8, MIKE_PLAYER_STOP);
-                MgPlayerModeSet(lbl_1_bss_B8->mgPlayer, 0);
-                fn_1_10F98(lbl_1_bss_33DC, 7);
-                fn_1_1B40(0, NULL);
-                fn_1_1E1C(MESSNUM(MESS_MICGOSUPORT, 1), 6);
-                fn_1_30E4(1343);
-                lbl_1_bss_33E8 = 5;
-            }
-            break;
-        case 5:
-            MgPlayerComStkOff(lbl_1_bss_B8->mgPlayer);
-            lbl_1_bss_33EA++;
-            break;
+                break;
+            case 1:
+                pos = lbl_1_data_F80;
+                pos.y = 0.0f;
+                if (MgPlayerVecChase(lbl_1_bss_B8->mgPlayer, &pos, 5.0f, 200.0f)) {
+                    MgPlayerModeSet(lbl_1_bss_B8->mgPlayer, 1);
+                    lbl_1_bss_33E8 = 2;
+                }
+                break;
+            case 2:
+                pos = lbl_1_data_F80;
+                pos.y = 0.0f;
+                if (MgPlayerVecChase(lbl_1_bss_B8->mgPlayer, &pos, 5.0f, 5.0f)) {
+                    lbl_1_bss_B8->angle = 90.0f;
+                    MgActorRotYSet(lbl_1_bss_B8->mgPlayer->actor, lbl_1_bss_B8->angle);
+                    fn_1_1B40(1, fn_1_151D4);
+                    fn_1_1E1C(MESSNUM(MESS_MICGOSUPORT, 12), 1);
+                    fn_1_F370(MESSNUM(MESS_MICGO, 18), 0);
+                    fn_1_45B0(lbl_1_bss_B8, MIKE_PLAYER_STOP);
+                    fn_1_665C(lbl_1_bss_B8, 0);
+                    MgPlayerModeSet(lbl_1_bss_B8->mgPlayer, 10);
+                    lbl_1_bss_33E8 = 3;
+                }
+                break;
+            case 3:
+                lbl_1_bss_33D0 -= 0.1 * lbl_1_bss_B8->level;
+                lbl_1_bss_33D8 += lbl_1_bss_B8->level;
+                if (lbl_1_bss_33D0 <= 180.0f) {
+                    fn_1_F598();
+                    lbl_1_bss_33D0 = 180.0f;
+                    fn_1_1BF4();
+                    fn_1_3128(lbl_1_bss_33C0);
+                    lbl_1_bss_33E8 = 4;
+                }
+                Hu3DModelRotSet(lbl_1_bss_33D4, 0.0f, lbl_1_bss_33D0, 0.0f);
+                Hu3DModelRotSet(lbl_1_bss_1B8[lbl_1_bss_33DC].mdlId, 0.0f, 0.0f, lbl_1_bss_33D8);
+                break;
+            case 4:
+                pos = lbl_1_data_F80;
+                pos.y = 0.0f;
+                pos.z = 0.0f;
+                if (MgPlayerVecChase(lbl_1_bss_B8->mgPlayer, &pos, 5.0f, 5.0f)) {
+                    fn_1_49D0(lbl_1_bss_B8);
+                    fn_1_45C4(lbl_1_bss_B8, MIKE_PLAYER_STOP);
+                    MgPlayerModeSet(lbl_1_bss_B8->mgPlayer, 0);
+                    fn_1_10F98(lbl_1_bss_33DC, 7);
+                    fn_1_1B40(0, NULL);
+                    fn_1_1E1C(MESSNUM(MESS_MICGOSUPORT, 1), 6);
+                    fn_1_30E4(1343);
+                    lbl_1_bss_33E8 = 5;
+                }
+                break;
+            case 5:
+                MgPlayerComStkOff(lbl_1_bss_B8->mgPlayer);
+                lbl_1_bss_33EA++;
+                break;
+        }
     }
 }
 
@@ -1002,6 +1001,7 @@ void fn_1_15610(HU3D_MODEL *modelP, HU3D_PARTICLE *particle, Mtx mtx)
 {
     HU3D_PARTICLE_DATA *data = particle->data;
     int i;
+    float velOld;
     float velY;
     for (i = 0; i < particle->maxCnt; i++, data++) {
         if (data->time != 2) {
@@ -1012,15 +1012,15 @@ void fn_1_15610(HU3D_MODEL *modelP, HU3D_PARTICLE *particle, Mtx mtx)
                     data->time++;
                 }
             } else if (data->color.a > 32) {
-                data->color.a -= (s32)(0.5f * data->parManId);
+                data->color.a -= (u8)(0.5f * data->parManId);
             } else {
                 data->color.a = 0;
                 data->time++;
             }
             data->scale += 3.3333333333333335;
-            velY = data->vel.y;
+            velOld = data->vel.y;
             data->vel.y += -0.27240694444444447;
-            velY = 0.5f * (velY + data->vel.y);
+            velY = 0.5f * (velOld + data->vel.y);
             data->pos.x += 0.016666666666666666 * (100.0f * (2.0f * data->vel.x));
             data->pos.y += velY;
             data->pos.z += 0.016666666666666666 * (100.0f * (2.0f * data->vel.z));

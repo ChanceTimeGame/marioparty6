@@ -95,10 +95,10 @@ u8 lbl_1_data_848[272] = {
 
 void fn_1_E308(void)
 {
+    int i;
     HUSPR_GROUPID grpId;
     HUSPRID sprId;
     ANIMDATA *anim;
-    int i;
 
     grpId = HuSprGrpCreate(2);
     anim = HuSprAnimRead(HuDataReadNum(DATANUM(DATA_mikeact, 13), HU_MEMNUM_OVL));
@@ -327,7 +327,7 @@ void fn_1_F148(void)
 
 void fn_1_F188(void)
 {
-    if (lbl_1_bss_120) {
+    if (lbl_1_bss_120 != NULL) {
         HuSprGrpKill(lbl_1_bss_19C[2]);
         omDelObjEx(lbl_1_bss_6C, lbl_1_bss_120);
         lbl_1_bss_120 = NULL;
@@ -453,13 +453,14 @@ void fn_1_F630(OMOBJ *obj)
         case 3:
             break;
         case 4:
-            if (--lbl_1_bss_112 == 0) {
+            lbl_1_bss_112--;
+            if (lbl_1_bss_112 == 0) {
                 lbl_1_bss_10E = 0;
                 lbl_1_bss_114 = 0;
             }
             break;
         case 5:
-            if (++lbl_1_bss_110 >= 90) {
+            if (lbl_1_bss_110++ >= 90) {
                 lbl_1_bss_10E = lbl_1_bss_10C;
                 if (lbl_1_bss_108) {
                     HuWinMesSet(lbl_1_bss_116, lbl_1_bss_108);
@@ -473,7 +474,6 @@ void fn_1_F630(OMOBJ *obj)
 void fn_1_F968(OMOBJ *obj)
 {
     float t;
-    float scale;
 
     switch (obj->work[3]) {
         case 0:
@@ -492,8 +492,8 @@ void fn_1_F968(OMOBJ *obj)
         case 2:
             obj->work[2]++;
             t = obj->work[2] / 20.0f;
-            scale = 1.0 / sin(M_PI * 120.0 / 180.0);
-            t = sin(M_PI * (120.0f * t) / 180.0) * scale;
+            /* Grows past 1 and comes back to it */
+            t = sin(M_PI * (120.0f * t) / 180.0) * (1.0 / sin(M_PI * 120.0 / 180.0));
             HuWinScaleSet(obj->work[0], t, t);
             HuSprGrpScaleSet(obj->work[1], t, t);
             if (obj->work[2] >= 20) {
@@ -528,12 +528,12 @@ HUSPR_GROUPID fn_1_FC80(u32 mess)
     lbl_1_bss_F8 = omAddObjEx(lbl_1_bss_6C, 0x2F00, 0, 0, OM_GRP_NONE, fn_1_F968);
     lbl_1_bss_F8->work[1] = fn_1_FF58(mess);
     HuDataDirClose(DATA_instfont);
-    grpP = &HuSprGrpData[(s16)lbl_1_bss_F8->work[1]];
+    grpP = &HuSprGrpData[lbl_1_bss_F8->work[1]];
     size.x = (grpP->work[0] + 31) & 0xFFF0;
     size.y = 48.0f;
     HuSprGrpPosSet(lbl_1_bss_F8->work[1], 288.0f, 240.0f);
     lbl_1_bss_F8->work[0] = HuWinCreate(288.0f, 240.0f, size.x, size.y, 0);
-    HuWinCenterPosSet(lbl_1_bss_F8->work[0], size.x * 0.5f, size.y * 0.5f);
+    HuWinCenterPosSet(lbl_1_bss_F8->work[0], size.x / 2.0f, size.y / 2.0f);
     HuWinBGTPLvlSet(lbl_1_bss_F8->work[0], 0.5f);
     HuWinDispOff(lbl_1_bss_F8->work[0]);
     HuSprGrpAttrSet(lbl_1_bss_F8->work[1], HUSPR_ATTR_DISPOFF);
