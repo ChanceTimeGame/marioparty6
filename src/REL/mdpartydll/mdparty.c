@@ -1921,10 +1921,7 @@ void MdPartyIconInit(OMOBJ *obj)
 
 void MdPartyInfoWinKill2(void)
 {
-    s16 i;
-    for (i = 0; i < 2; i++) {
-        HuWinExKill(lbl_1_bss_104[i]);
-    }
+    MdPartyInfoWinKill();
 }
 
 void MdPartyMarkPosSet(s16 memberNo, HuVecF *pos, float ofsX, float ofsY)
@@ -1942,11 +1939,7 @@ s16 lbl_1_data_DE6[6] = { 0 };
 
 void MdPartyIconOpen(s16 no, HuVecF *pos, float ofsX, float ofsY)
 {
-    HuVecF pos2D = { 0.0f, 0.0f, 0.0f };
-    if (pos) {
-        Hu3D3Dto2D(pos, 1, &pos2D);
-    }
-    HuSprPosSet(lbl_1_bss_918[2], no, pos2D.x + ofsX, pos2D.y + ofsY);
+    MdPartyMarkPosSet(no, pos, ofsX, ofsY);
     HuSprScaleSet(lbl_1_bss_918[2], no, 2.0f, 2.0f);
     HuSprAttrReset(lbl_1_bss_918[2], no, HUSPR_ATTR_DISPOFF);
     lbl_1_bss_38[no] = 2.0f;
@@ -3718,8 +3711,7 @@ void MdPartyTeamWinOpen(OMOBJ *obj)
             MdPartyPanelAnimSet(player->charNo, 3, player->charNo, 1);
         }
         MdPartyInfoWinOpen(lbl_1_bss_9F4.mesNo[0], lbl_1_bss_9F4.mesNo[1]);
-        lbl_1_bss_80[0] = 0.5f;
-        MdPartySprGrpAttrReset(lbl_1_bss_918[16], HUSPR_ATTR_DISPOFF);
+        MdPartyIconDOn();
     }
     if (obj->work[0]++ > 10) {
         obj->objFunc = NULL;
@@ -4334,7 +4326,7 @@ void MdPartyAllKill(void)
     MdPartyHostAKill(lbl_1_bss_C);
     MdPartyHostKill(lbl_1_bss_10);
     MdPartyCharMdlKill(lbl_1_bss_14);
-    MdPartyInfoWinKill();
+    MdPartyInfoWinKill2();
     MdPartyMarkerObjKill(lbl_1_bss_1C[0]);
     fn_1_4581C();
     MdPartyPanelKill();
