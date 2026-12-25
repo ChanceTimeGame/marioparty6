@@ -1425,8 +1425,7 @@ void fn_1_3618(W04_DICENPC *work, s16 masuFrom, s16 masuTo)
         work->hitF = TRUE;
         capsuleNum = 0;
         for (i = 0; i < playerNum; i++) {
-            capsuleIdx = mbPlayerCapsuleFind(playerTbl[i], 30);
-            if (capsuleIdx >= 0) {
+            if ((capsuleIdx = mbPlayerCapsuleFind(playerTbl[i], 30)) >= 0) {
                 capsuleTbl[capsuleNum].playerNo = playerTbl[i];
                 capsuleTbl[capsuleNum].capsuleIdx = capsuleIdx;
                 capsuleNum++;
