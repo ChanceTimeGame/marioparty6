@@ -73,6 +73,14 @@ void mbStarObjDispSet(int no, BOOL dispF);
 void mbStarObjDispSetAll(BOOL effF);
 void mbStarGetExec();
 
+static inline float CapAbsF(register float x)
+{
+    asm {
+        fabs x, x
+    }
+    return x;
+}
+
 static inline BOOL GWTeamGet(void)
 {
     return GwSystem.tagF;
@@ -2782,7 +2790,7 @@ selectPrize:
                 }
                 goto selectPrize;
             }
-            absStk = __fabsf(stk);
+            absStk = CapAbsF(stk);
             if(absStk >= 8.0) {
                 if(stk >= 10.0f) {
                     dir = 1;
@@ -3872,10 +3880,8 @@ void mbev_CapKoopaKill(void)
 
 static int ev_CapKoopaStart(CAPWORK *work)
 {
-    float s;
     float t;
     float scale;
-    float tpLvl;
     int playerNo;
     int masuId;
     int objId;
@@ -3930,10 +3936,7 @@ static int ev_CapKoopaStart(CAPWORK *work)
         if(i == 90 || i == 270 || i == 450) {
             omVibrate(playerNo, 20, 7, 3);
         }
-        s = HuSin(mbAngleWrap(i));
-        s = __fabsf(s);
-        tpLvl = s;
-        espTPLvlSet(sprId, tpLvl);
+        espTPLvlSet(sprId, CapAbsF(HuSin(mbAngleWrap(i))));
         HuPrcVSleep();
     }
     espDispOff(sprId);
