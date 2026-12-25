@@ -136,26 +136,29 @@ typedef struct M699Sphere_s {
     float radius; /* 0x0C */
 } M699_SPHERE;
 
-/* A sphere in the hit list (fn_1_F118); a player's and an object's work start
-   with one (fn_1_10170) (size 0x44) */
+/* A cylinder in the hit list (fn_1_1B6E4); a player's work starts with one
+   (fn_1_1D6BC) (size 0x6C) */
 typedef struct M699Col_s M699_COL;
 typedef s32 (*M699_COLHOOK)(M699_COL *col, M699_COL *other);
 struct M699Col_s {
     u32 flag; /* 0x00: 1 active */
     u32 mask; /* 0x04 */
-    u32 type; /* 0x08: 0 player, 5 stuns a player (fn_1_66EC) */
+    u32 type; /* 0x08: 0 player */
     s32 no; /* 0x0C */
     s32 unk10; /* 0x10 */
     OMOBJ *obj; /* 0x14 */
     OMOBJ *skipObj; /* 0x18: hits nothing of this object */
     OMOBJ_FUNC func; /* 0x1C: moves the models after a hit */
-    M699_COLHOOK hook; /* 0x20 */
-    HuVecF *pos; /* 0x24 */
-    HuVecF *vel; /* 0x28 */
-    HuVecF oldPos; /* 0x2C */
-    float radius; /* 0x38 */
-    float unk3C; /* 0x3C */
-    s32 hitF; /* 0x40 */
+    s32 unk20; /* 0x20 */
+    M699_COLHOOK hook; /* 0x24 */
+    HuVecF *pos; /* 0x28 */
+    HuVecF *vel; /* 0x2C */
+    HuVecF oldPos; /* 0x30 */
+    float radius; /* 0x3C */
+    float ofsY; /* 0x40 */
+    float height; /* 0x44 */
+    float unk48; /* 0x48 */
+    u8 unk4C[0x20]; /* 0x4C */
 };
 
 /* A shadow drawn under a model (fn_1_E918) (size 0xC) */
@@ -164,6 +167,167 @@ typedef struct M699Shadow_s {
     float radius; /* 0x04 */
     HuVecF *pos; /* 0x08 */
 } M699_SHADOW;
+
+/* The player parameters (lbl_1_data_370) (size 0x9C) */
+typedef struct M699PlayerParam_s {
+    float radius; /* 0x00 */
+    float height; /* 0x04 */
+    float speed; /* 0x08 */
+    float jumpSpeed; /* 0x0C */
+    float gravity; /* 0x10 */
+    float unk14; /* 0x14 */
+    float unk18; /* 0x18 */
+    float unk1C; /* 0x1C */
+    float unk20; /* 0x20 */
+    float unk24; /* 0x24 */
+    float unk28; /* 0x28 */
+    HuVecF ballOfs; /* 0x2C */
+    float unk38; /* 0x38 */
+    float unk3C; /* 0x3C */
+    float unk40; /* 0x40 */
+    float unk44; /* 0x44 */
+    s32 motStand; /* 0x48 */
+    s32 motWalk; /* 0x4C */
+    float walkSpeed; /* 0x50 */
+    s32 motRun; /* 0x54 */
+    float runSpeed; /* 0x58 */
+    s32 motJump; /* 0x5C */
+    s32 motLand; /* 0x60 */
+    float unk64; /* 0x64 */
+    s32 unk68; /* 0x68 */
+    float unk6C; /* 0x6C */
+    s32 unk70; /* 0x70 */
+    s32 unk74; /* 0x74 */
+    s32 unk78; /* 0x78 */
+    s32 unk7C; /* 0x7C */
+    s32 unk80; /* 0x80 */
+    s32 unk84; /* 0x84 */
+    s32 unk88; /* 0x88 */
+    s32 unk8C; /* 0x8C */
+    s32 unk90; /* 0x90 */
+    s32 unk94; /* 0x94 */
+    s32 unk98; /* 0x98 */
+} M699_PLAYERPARAM;
+
+/* The common head of a player's and a goalkeeper's work (size 0x288) */
+typedef struct M699Obj_s M699_OBJ;
+typedef void (*M699_COMFUNC)(M699_OBJ *work);
+struct M699Obj_s {
+    M699_COL col; /* 0x00 */
+    u32 teamNo; /* 0x6C */
+    u32 memberNo; /* 0x70 */
+    s32 posNo; /* 0x74 */
+    s32 padF; /* 0x78 */
+    HuVecF pos; /* 0x7C */
+    HuVecF vel; /* 0x88 */
+    HuVecF rot; /* 0x94 */
+    u32 btnDown; /* 0xA0 */
+    u32 btn; /* 0xA4 */
+    float stkAngle; /* 0xA8 */
+    float stkMag; /* 0xAC */
+    s32 motNo; /* 0xB0 */
+    s32 motTime; /* 0xB4 */
+    s32 nextMotNo; /* 0xB8 */
+    float nextMotSpeed; /* 0xBC */
+    s32 mode; /* 0xC0 */
+    s32 time; /* 0xC4 */
+    s32 comF; /* 0xC8 */
+    s32 comDif; /* 0xCC */
+    s32 comMode; /* 0xD0 */
+    s32 unkD4; /* 0xD4 */
+    s32 comTurnF; /* 0xD8 */
+    HuVecF unkDC; /* 0xDC */
+    float unkE8; /* 0xE8 */
+    M699_COMFUNC comFunc; /* 0xEC */
+    s32 comState; /* 0xF0 */
+    s32 comTime; /* 0xF4 */
+    float comTimer; /* 0xF8 */
+    s32 comWork0; /* 0xFC */
+    s32 comWork1; /* 0x100 */
+    s32 comWork2; /* 0x104 */
+    float unk108; /* 0x108 */
+    float comAngle; /* 0x10C */
+    float unk110; /* 0x110 */
+    float unk114; /* 0x114 */
+    float comMag; /* 0x118 */
+    float unk11C; /* 0x11C */
+    s32 unk120; /* 0x120 */
+    s32 unk124; /* 0x124 */
+    s32 unk128; /* 0x128 */
+    s32 unk12C; /* 0x12C */
+    s32 unk130; /* 0x130 */
+    s32 unk134; /* 0x134 */
+    s32 unk138; /* 0x138 */
+    HuVecF unk13C; /* 0x13C */
+    s32 unk148; /* 0x148 */
+    s32 unk14C; /* 0x14C */
+    float unk150; /* 0x150 */
+    float unk154; /* 0x154 */
+    s32 unk158; /* 0x158 */
+    s32 unk15C; /* 0x15C */
+    s32 unk160; /* 0x160 */
+    float unk164; /* 0x164 */
+    float unk168; /* 0x168 */
+    s32 unk16C; /* 0x16C */
+    s32 unk170; /* 0x170 */
+    float unk174; /* 0x174 */
+    s32 unk178; /* 0x178 */
+    s32 unk17C; /* 0x17C */
+    s32 unk180; /* 0x180 */
+    s32 unk184; /* 0x184 */
+    s32 unk188; /* 0x188 */
+    M699_OBJ *partner[2]; /* 0x18C */
+    s32 shadowF; /* 0x194 */
+    s32 shadowMdlId; /* 0x198 */
+    float shadowScale; /* 0x19C */
+    s32 unk1A0; /* 0x1A0 */
+    s32 unk1A4; /* 0x1A4 */
+    s32 unk1A8; /* 0x1A8 */
+    s32 unk1AC; /* 0x1AC */
+    HuVecF unk1B0; /* 0x1B0 */
+    s32 unk1BC; /* 0x1BC */
+    s32 unk1C0; /* 0x1C0 */
+    s32 unk1C4; /* 0x1C4 */
+    s32 itemF; /* 0x1C8 */
+    s32 itemMdlId; /* 0x1CC */
+    HuVecF itemPos; /* 0x1D0 */
+    float unk1DC; /* 0x1DC */
+    float unk1E0; /* 0x1E0 */
+    float unk1E4; /* 0x1E4 */
+    s32 unk1E8; /* 0x1E8 */
+    M699_PLAYERPARAM param; /* 0x1EC */
+};
+
+/* A player's work (fn_1_62CC) (size 0x2A8) */
+typedef struct M699Player_s {
+    M699_OBJ obj; /* 0x000 */
+    s32 playerNo; /* 0x288 */
+    s32 charNo; /* 0x28C */
+    s32 mode; /* 0x290 */
+    s32 unk294; /* 0x294 */
+    s32 unk298; /* 0x298 */
+    s32 unk29C; /* 0x29C */
+    s32 unk2A0; /* 0x2A0 */
+    s32 unk2A4; /* 0x2A4 */
+} M699_PLAYER;
+
+/* A COM parameter set (lbl_1_data_5F4) (size 0x18) */
+typedef struct M699ComParam_s {
+    float unk0; /* 0x00 */
+    float unk4; /* 0x04 */
+    float unk8; /* 0x08 */
+    float unkC; /* 0x0C */
+    float unk10; /* 0x10 */
+    float unk14; /* 0x14 */
+} M699_COMPARAM;
+
+/* lbl_1_data_138 (size 0xC) */
+typedef struct M699PlayerMot_s {
+    u16 no; /* 0x00 */
+    s16 ovlNo; /* 0x02 */
+    float shift; /* 0x04 */
+    u32 attr; /* 0x08 */
+} M699_PLAYERMOT;
 
 /* m699.c */
 extern OMOBJMAN *lbl_1_bss_188;
@@ -201,6 +365,29 @@ extern OMOBJ *lbl_1_bss_41C;
 extern OMOBJ *lbl_1_bss_420;
 extern HuVecF lbl_1_data_E8;
 extern GXColor lbl_1_data_F4;
+
+/* player.c */
+extern s32 lbl_1_bss_428;
+extern M699_OBJ *lbl_1_bss_42C[6];
+extern s32 lbl_1_bss_444;
+extern OMOBJ *lbl_1_bss_4A8[4];
+extern OMOBJ *lbl_1_bss_4B8;
+extern s32 lbl_1_data_F8[16];
+extern M699_PLAYERMOT lbl_1_data_138[17];
+extern HuVecF lbl_1_data_204[6];
+extern float lbl_1_data_24C[6];
+extern HuVecF lbl_1_data_264[6];
+extern float lbl_1_data_2AC[6];
+extern HuVecF lbl_1_data_2C4[6];
+extern HuVecF lbl_1_data_30C;
+extern HuVecF lbl_1_data_318[2];
+extern float lbl_1_data_330[2];
+extern HuVecF lbl_1_data_338[4];
+extern float lbl_1_data_368[2];
+extern M699_PLAYERPARAM lbl_1_data_370;
+extern float lbl_1_data_40C[16][7];
+extern s32 lbl_1_data_5CC[2];
+extern M699_COMPARAM lbl_1_data_5F4[6];
 
 /* m699.c */
 void ObjectSetup(void);
@@ -301,11 +488,83 @@ s32 fn_1_53F4(HuVecF *start, HuVecF *end, float gravity, float height, HuVecF *v
 /* player.c */
 void fn_1_5760(OMOBJMAN *objman);
 void fn_1_5958(void);
+void fn_1_597C(OMOBJ *obj);
+void fn_1_59CC(OMOBJ *obj);
+void fn_1_5A90(OMOBJ *obj);
+void fn_1_5C24(M699_OBJ *work);
+void fn_1_5D78(M699_OBJ *work);
+void fn_1_5DD0(M699_OBJ *work);
+void fn_1_6020(void);
+void fn_1_6154(M699_OBJ *work);
+void fn_1_62CC(OMOBJ *obj);
+void fn_1_67A0(OMOBJ *obj);
+s32 fn_1_6990(M699_OBJ *work);
+s32 fn_1_6B10(M699_OBJ *work);
+s32 fn_1_6C74(M699_OBJ *work);
+s32 fn_1_717C(M699_OBJ *work);
+s32 fn_1_739C(M699_OBJ *work);
+void fn_1_74B4(OMOBJ *obj);
+void fn_1_753C(OMOBJ *obj, s32 seNo);
+void fn_1_75B0(OMOBJ *obj);
+void fn_1_760C(M699_OBJ *work);
+void fn_1_7628(M699_OBJ *work, s32 motNo, float speed);
+void fn_1_7634(M699_OBJ *work, s32 motNo, float speed);
+void fn_1_7680(OMOBJ *obj);
+void fn_1_76E8(OMOBJ *obj, s32 motNo);
+BOOL fn_1_7864(OMOBJ *obj);
+void fn_1_78F0(M699_OBJ *work);
+void fn_1_7D04(M699_OBJ *work);
+void fn_1_8170(M699_OBJ *work);
+void fn_1_83C0(M699_OBJ *work);
+void fn_1_8BB4(M699_OBJ *work);
+void fn_1_909C(M699_OBJ *work);
+void fn_1_96F4(M699_OBJ *work);
+s32 fn_1_9B60(M699_OBJ *work, HuVecF *pos, float rotY, float speed);
+void fn_1_A160(M699_OBJ *work);
+void fn_1_A4F4(M699_OBJ *work);
+s32 fn_1_AA54(M699_COL *col, M699_COL *other);
+void fn_1_AD3C(M699_OBJ *work);
+void fn_1_AEF4(M699_OBJ *work);
+void fn_1_B340(M699_OBJ *work);
+void fn_1_B518(M699_OBJ *work, M699_COMFUNC func);
+s32 fn_1_B558(M699_OBJ *work, HuVecF *pos, float rotY, float speed);
+M699_COMFUNC fn_1_B8E8(M699_OBJ *work);
+void fn_1_B944(M699_OBJ *work);
+void fn_1_BA5C(M699_OBJ *work);
+void fn_1_BB64(M699_OBJ *work);
+void fn_1_BC70(M699_OBJ *work);
+void fn_1_BDE0(M699_OBJ *work);
+void fn_1_BFC0(M699_OBJ *work);
+void fn_1_C038(M699_OBJ *work);
+void fn_1_C188(M699_OBJ *work);
+void fn_1_C588(M699_OBJ *work);
+void fn_1_CA68(M699_OBJ *work);
+void fn_1_D254(M699_OBJ *work);
+void fn_1_D720(M699_OBJ *work);
+void fn_1_DBA8(M699_OBJ *work);
+void fn_1_E300(M699_OBJ *work);
+void fn_1_EB74(M699_OBJ *work);
+void fn_1_EFDC(M699_OBJ *work);
+void fn_1_F2D0(M699_OBJ *work);
+s32 fn_1_F568(M699_OBJ *work);
+void fn_1_F660(M699_OBJ *work);
+void fn_1_F70C(M699_OBJ *work);
+void fn_1_F740(M699_OBJ *work, s32 modelId);
+void fn_1_F968(M699_OBJ *work);
+void fn_1_FCBC(M699_OBJ *work);
 
 /* object.c */
 void fn_1_FD3C(OMOBJMAN *objman);
 void fn_1_FE6C(void);
 HuVecF *fn_1_14778(u32 no);
+s32 fn_1_147A8(HuVecF *pos, float rotY, float angle, float dist);
+M699_OBJ *fn_1_14ACC(HuVecF *pos, HuVecF *vel);
+M699_OBJ *fn_1_14B68(HuVecF *pos, HuVecF *vel, M699_OBJ *owner, float t);
+void fn_1_14D50(M699_OBJ *owner, s32 a);
+void fn_1_14DA8(M699_OBJ *owner, s32 a);
+void fn_1_14E00(M699_OBJ *owner, s32 a);
+void fn_1_14E58(M699_OBJ *owner, s32 a);
+void fn_1_14EB0(s32 a);
 s32 fn_1_14F80(void);
 
 /* draw.c */
@@ -321,5 +580,6 @@ s32 fn_1_1B690(void);
 /* hit.c */
 void fn_1_1B6E4(OMOBJMAN *objman);
 void fn_1_1B76C(void);
+s32 fn_1_1D6BC(M699_COL *col);
 
 #endif
