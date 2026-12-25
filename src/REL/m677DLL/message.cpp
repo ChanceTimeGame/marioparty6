@@ -17,13 +17,13 @@ void CMessage::SetPlayer(int no)
     }
 }
 
-CMessage::CMessage(int mess)
+CMessage::CMessage(unsigned int mess)
     : m_mess(1U, mess), m_rot(0.0f, 0)
 {
     create();
 }
 
-CMessage::CMessage(const std::vector<int> &mess)
+CMessage::CMessage(const std::vector<unsigned int> &mess)
     : m_mess(mess), m_rot(0.0f, 0)
 {
     create();

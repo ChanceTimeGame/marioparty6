@@ -2444,7 +2444,7 @@ config.libs = [
             Object(NonMatching, "REL/m677DLL/ev_koopa.cpp"),
             Object(Matching, "REL/m677DLL/ev_koopa_bomb.cpp"),
             Object(Matching, "REL/m677DLL/event_table.cpp"),
-            Object(NonMatching, "REL/m677DLL/world.cpp"),
+            Object(Matching, "REL/m677DLL/world.cpp"),
             Object(Matching, "REL/m677DLL/game_event.cpp"),
             Object(NonMatching, "REL/m677DLL/gamemaster.cpp"),
             Object(NonMatching, "REL/m677DLL/icon.cpp"),

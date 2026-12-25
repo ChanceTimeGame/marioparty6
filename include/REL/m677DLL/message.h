@@ -18,8 +18,8 @@ public:
 
     static void SetPlayer(int no); /* the player whose pad closes the messages */
 
-    CMessage(int mess);
-    CMessage(const std::vector<int> &mess);
+    CMessage(unsigned int mess);
+    CMessage(const std::vector<unsigned int> &mess);
     ~CMessage();
     int getRest();
     bool update(); /* false when the window has gone */
@@ -40,7 +40,7 @@ private:
 
     ProcFunc m_proc;         /* 0x00 */
     HUWINID m_winNo;         /* 0x0C */
-    std::vector<int> m_mess; /* 0x10 the first one is showing */
+    std::vector<unsigned int> m_mess; /* 0x10 the first one is showing */
     bool m_closeF;           /* 0x1C */
     CLerp<float> m_rot;      /* 0x20 */
 };

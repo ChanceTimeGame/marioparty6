@@ -80,10 +80,10 @@ void CWorld::createRope()
         unsigned int dataNum;
     };
     static CRopeParam s_rope[] = {
-        { { -MeterToCm(4.0), 0.0f, MeterToCm(3.5) }, 0x880014 },
-        { { -MeterToCm(1.35), 0.0f, MeterToCm(3.5) }, 0x880015 },
-        { { MeterToCm(1.35), 0.0f, MeterToCm(3.5) }, 0x880016 },
-        { { MeterToCm(4.0), 0.0f, MeterToCm(3.5) }, 0x880017 },
+        { { -MeterToCm(4.0), 0.0f, MeterToCm(3.5) }, 0x88000F },
+        { { -MeterToCm(1.35), 0.0f, MeterToCm(3.5) }, 0x880010 },
+        { { MeterToCm(1.35), 0.0f, MeterToCm(3.5) }, 0x880011 },
+        { { MeterToCm(4.0), 0.0f, MeterToCm(3.5) }, 0x880012 },
     };
     CPlayer *player = CPlayer::getInstance();
     float y = 0.6 * player->getHeight();

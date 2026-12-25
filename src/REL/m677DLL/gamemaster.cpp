@@ -97,7 +97,7 @@ void CGameMaster::opening()
 {
     CHost *host = CHost::getInstance();
     host->startTalk(0x3CF);
-    std::vector<int> list(2U, 0);
+    std::vector<unsigned int> list(2U, 0);
     list.clear();
     list.push_back(0x460000);
     list.push_back(0x460001);
@@ -141,7 +141,7 @@ void CGameMaster::announce()
 {
     CHost *host = CHost::getInstance();
     host->startTalk(0x3D1);
-    std::vector<int> list(2U, 0);
+    std::vector<unsigned int> list(2U, 0);
     list.clear();
     list.push_back(0x460003);
     list.push_back(0x460004);

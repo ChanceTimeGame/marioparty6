@@ -10,7 +10,7 @@ namespace m677 {
 
 static const CCameraView s_view = { 271.93527f, 493.52408f, 177.50407f, -0.28636655f, 0.31021193f, 0.098580435f, 0.90113527f };
 
-CEvKoopa::CFall::CFall() : vel(0.0f), goal(MeterToCm(-10.0f))
+inline CEvKoopa::CFall::CFall() : vel(0.0f), goal(MeterToCm(-10.0f))
 {
     CHost &host = *CHost::getInstance();
 
