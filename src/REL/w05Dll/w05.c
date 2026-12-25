@@ -3115,7 +3115,7 @@ void fn_1_E4A0(int playerNo, int masuId)
 {
     W05_WORK *work = lbl_1_bss_8;
     int masuNo;
-    int linkId;
+    s16 linkId;
     s32 statId;
     int objId;
     int camObjId;
@@ -4098,8 +4098,8 @@ void fn_1_12D20(int playerNo, int masuId)
     int coinNum;
     OMOBJ *coinEff;
     int motId;
-    int statId;
     s16 linkMasuId;
+    int statId;
     float t;
     HuVecF npcPos[2];
     HuVecF npcRot[2];
@@ -4229,7 +4229,7 @@ void fn_1_12D20(int playerNo, int masuId)
                 mbWinTopInsertMesSet(mbCapUseMesGet(capsuleNo), 0);
                 mbWinTopWait();
             } else {
-                coinNum = mbRandMod(6) + GwPlayer[playerNo].comDif * 3 + 6;
+                coinNum = 6 + GwPlayer[playerNo].comDif * 3 + mbRandMod(6);
                 for (i = 0; i < mbPlayerCapsuleNumGet(playerNo); i++) {
                     if (mbPlayerCapsuleGet(playerNo, i) < 0 || mbPlayerCapsuleGet(playerNo, i) > 3) {
                         break;
