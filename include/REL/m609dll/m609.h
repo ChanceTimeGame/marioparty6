@@ -303,6 +303,21 @@ typedef struct M609Unk0_s {
     s16 unk02; /* 0x02 */
 } M609_UNK0; /* size 0x04 */
 
+/* What stands on a stage piece (lbl_1_data_140). */
+typedef struct M609Obstacle_s {
+    HuVecF pos; /* 0x00 */
+    s16 mdlNo; /* 0x0C */
+} M609_OBSTACLE; /* size 0x10 */
+
+/* Start a motion shift (M609_MOTION.shift*). */
+#define M609_MOTSET(no, mot, start, shift, attr, attrReset_) \
+    lbl_1_bss_70C[no].shiftMode = 1;                         \
+    lbl_1_bss_70C[no].shiftNo = mot;                         \
+    lbl_1_bss_70C[no].shiftStart = start;                    \
+    lbl_1_bss_70C[no].shiftEnd = shift;                      \
+    lbl_1_bss_70C[no].shiftAttr = attr;                      \
+    lbl_1_bss_70C[no].attrReset = attrReset_
+
 /* m609.c (0x0-) */
 void ObjectSetup(void);
 void fn_1_118(s16 mode, s16 frameNo);
@@ -353,8 +368,25 @@ void fn_1_4CF8(s16 no, s16 speed);
 void fn_1_4DC8(s16 no);
 void fn_1_4E90(void);
 
-/* game.c (0x4EB0-) */
+/* game.c (0x4EB0-): fn_1_4EB0 (s32) is called by m609.c without a prototype: not declared here */
+void fn_1_4F98(void);
+void fn_1_4FC0(void);
+void fn_1_52B4(MGPLAYER *player);
+void fn_1_52B8(void);
+void fn_1_6974(void);
+void fn_1_7150(M609_MODEL *model);
+void fn_1_7E10(void);
+void fn_1_8670(void);
+s16 fn_1_89E0(float z);
+void fn_1_8C54(void);
+void fn_1_8EE4(void);
+void fn_1_C9A8(void);
+void fn_1_CA6C(void);
+
 /* stage.c (0xD1CC-) */
+
+/* com.c (0x11E2C-) */
+s16 fn_1_126F0(M609_PLAYER *player, s16 flag);
 
 extern OMOBJMAN *lbl_1_bss_6D7C;
 extern M609_CAMERAWORK lbl_1_bss_6C34;
