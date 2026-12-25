@@ -175,39 +175,52 @@ typedef struct M699PlayerParam_s {
     float speed; /* 0x08 */
     float jumpSpeed; /* 0x0C */
     float gravity; /* 0x10 */
-    float unk14; /* 0x14 */
+    float passSpeed; /* 0x14 */
     float unk18; /* 0x18 */
     float unk1C; /* 0x1C */
     float unk20; /* 0x20 */
     float unk24; /* 0x24 */
     float unk28; /* 0x28 */
-    HuVecF ballOfs; /* 0x2C */
-    float unk38; /* 0x38 */
-    float unk3C; /* 0x3C */
+    float ballAngle; /* 0x2C */
+    float ballDist; /* 0x30 */
+    float ballOfsY; /* 0x34 */
+    float ballPush; /* 0x38 */
+    float ballHeight; /* 0x3C */
     float unk40; /* 0x40 */
-    float unk44; /* 0x44 */
+    float dunkDist; /* 0x44 */
     s32 motStand; /* 0x48 */
     s32 motWalk; /* 0x4C */
     float walkSpeed; /* 0x50 */
     s32 motRun; /* 0x54 */
     float runSpeed; /* 0x58 */
-    s32 motJump; /* 0x5C */
-    s32 motLand; /* 0x60 */
-    float unk64; /* 0x64 */
-    s32 unk68; /* 0x68 */
-    float unk6C; /* 0x6C */
-    s32 unk70; /* 0x70 */
-    s32 unk74; /* 0x74 */
-    s32 unk78; /* 0x78 */
-    s32 unk7C; /* 0x7C */
-    s32 unk80; /* 0x80 */
-    s32 unk84; /* 0x84 */
-    s32 unk88; /* 0x88 */
-    s32 unk8C; /* 0x8C */
-    s32 unk90; /* 0x90 */
-    s32 unk94; /* 0x94 */
-    s32 unk98; /* 0x98 */
+    s32 motBallStand; /* 0x5C */
+    s32 motBallWalk; /* 0x60 */
+    float ballWalkSpeed; /* 0x64 */
+    s32 motBallRun; /* 0x68 */
+    float ballRunSpeed; /* 0x6C */
+    s32 motJump; /* 0x70 */
+    s32 motLand; /* 0x74 */
+    s32 motSteal; /* 0x78 */
+    s32 motCatch; /* 0x7C */
+    s32 motPass; /* 0x80 */
+    s32 motBallJump; /* 0x84 */
+    s32 motShoot; /* 0x88 */
+    s32 motDunk; /* 0x8C */
+    s32 motDunkEnd; /* 0x90 */
+    s32 motWin; /* 0x94 */
+    s32 motLose; /* 0x98 */
 } M699_PLAYERPARAM;
+
+/* The character's own parameters (lbl_1_data_40C) (size 0x1C) */
+typedef struct M699CharParam_s {
+    float ballAngle; /* 0x00 */
+    float ballDist; /* 0x04 */
+    float ballOfsY; /* 0x08 */
+    float ballPush; /* 0x0C */
+    float ballHeight; /* 0x10 */
+    float unk14; /* 0x14 */
+    float dunkDist; /* 0x18 */
+} M699_CHARPARAM;
 
 /* The common head of a player's and a goalkeeper's work (size 0x288) */
 typedef struct M699Obj_s M699_OBJ;
@@ -252,49 +265,49 @@ struct M699Obj_s {
     float comMag; /* 0x118 */
     float unk11C; /* 0x11C */
     s32 unk120; /* 0x120 */
-    s32 unk124; /* 0x124 */
-    s32 unk128; /* 0x128 */
-    s32 unk12C; /* 0x12C */
-    s32 unk130; /* 0x130 */
-    s32 unk134; /* 0x134 */
-    s32 unk138; /* 0x138 */
-    HuVecF unk13C; /* 0x13C */
-    s32 unk148; /* 0x148 */
-    s32 unk14C; /* 0x14C */
-    float unk150; /* 0x150 */
-    float unk154; /* 0x154 */
-    s32 unk158; /* 0x158 */
-    s32 unk15C; /* 0x15C */
-    s32 unk160; /* 0x160 */
-    float unk164; /* 0x164 */
-    float unk168; /* 0x168 */
-    s32 unk16C; /* 0x16C */
-    s32 unk170; /* 0x170 */
-    float unk174; /* 0x174 */
-    s32 unk178; /* 0x178 */
-    s32 unk17C; /* 0x17C */
-    s32 unk180; /* 0x180 */
-    s32 unk184; /* 0x184 */
-    s32 unk188; /* 0x188 */
+    s32 motLockF; /* 0x124 */
+    s32 aimF; /* 0x128 */
+    s32 autoF; /* 0x12C */
+    s32 jumpF; /* 0x130 */
+    s32 bumpF; /* 0x134 */
+    s32 squashF; /* 0x138 */
+    HuVecF targetPos; /* 0x13C */
+    s32 hitWork; /* 0x148 */
+    s32 stunTime; /* 0x14C */
+    float squashScale; /* 0x150 */
+    float squashRate; /* 0x154 */
+    s32 squashMode; /* 0x158 */
+    s32 squashTime; /* 0x15C */
+    s32 squashWait; /* 0x160 */
+    float speedScale; /* 0x164 */
+    float scaleY; /* 0x168 */
+    s32 actMode; /* 0x16C */
+    s32 actTime; /* 0x170 */
+    float dunkAngle; /* 0x174 */
+    s32 holdTime; /* 0x178 */
+    s32 passNo; /* 0x17C */
+    s32 lobF; /* 0x180 */
+    s32 ballWait; /* 0x184 */
+    s32 stealTime; /* 0x188 */
     M699_OBJ *partner[2]; /* 0x18C */
     s32 shadowF; /* 0x194 */
     s32 shadowMdlId; /* 0x198 */
     float shadowScale; /* 0x19C */
-    s32 unk1A0; /* 0x1A0 */
-    s32 unk1A4; /* 0x1A4 */
-    s32 unk1A8; /* 0x1A8 */
-    s32 unk1AC; /* 0x1AC */
-    HuVecF unk1B0; /* 0x1B0 */
-    s32 unk1BC; /* 0x1BC */
-    s32 unk1C0; /* 0x1C0 */
-    s32 unk1C4; /* 0x1C4 */
+    s32 throwInF; /* 0x1A0 */
+    s32 throwInReadyF; /* 0x1A4 */
+    s32 throwInMode; /* 0x1A8 */
+    s32 throwInTime; /* 0x1AC */
+    HuVecF throwInPos; /* 0x1B0 */
+    s32 returnF; /* 0x1BC */
+    s32 returnMode; /* 0x1C0 */
+    s32 returnTime; /* 0x1C4 */
     s32 itemF; /* 0x1C8 */
     s32 itemMdlId; /* 0x1CC */
     HuVecF itemPos; /* 0x1D0 */
     float unk1DC; /* 0x1DC */
     float unk1E0; /* 0x1E0 */
-    float unk1E4; /* 0x1E4 */
-    s32 unk1E8; /* 0x1E8 */
+    float shootError; /* 0x1E4 */
+    s32 hitTime; /* 0x1E8 */
     M699_PLAYERPARAM param; /* 0x1EC */
 };
 
@@ -385,7 +398,7 @@ extern float lbl_1_data_330[2];
 extern HuVecF lbl_1_data_338[4];
 extern float lbl_1_data_368[2];
 extern M699_PLAYERPARAM lbl_1_data_370;
-extern float lbl_1_data_40C[16][7];
+extern M699_CHARPARAM lbl_1_data_40C[16];
 extern s32 lbl_1_data_5CC[2];
 extern M699_COMPARAM lbl_1_data_5F4[6];
 
@@ -516,9 +529,9 @@ void fn_1_78F0(M699_OBJ *work);
 void fn_1_7D04(M699_OBJ *work);
 void fn_1_8170(M699_OBJ *work);
 void fn_1_83C0(M699_OBJ *work);
-void fn_1_8BB4(M699_OBJ *work);
-void fn_1_909C(M699_OBJ *work);
-void fn_1_96F4(M699_OBJ *work);
+M699_OBJ *fn_1_8BB4(M699_OBJ *work, M699_OBJ *owner, HuVecF *pos, HuVecF *vel);
+M699_OBJ *fn_1_909C(M699_OBJ *work, M699_OBJ *owner, HuVecF *pos, HuVecF *vel);
+M699_OBJ *fn_1_96F4(M699_OBJ *work, M699_OBJ *owner, HuVecF *pos, HuVecF *vel);
 s32 fn_1_9B60(M699_OBJ *work, HuVecF *pos, float rotY, float speed);
 void fn_1_A160(M699_OBJ *work);
 void fn_1_A4F4(M699_OBJ *work);
