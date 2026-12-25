@@ -2442,7 +2442,7 @@ config.libs = [
             Object(NonMatching, "REL/m677DLL/world.cpp"),
             Object(NonMatching, "REL/m677DLL/game_event.cpp"),
             Object(NonMatching, "REL/m677DLL/gamemaster.cpp"),
-            Object(NonMatching, "REL/m677DLL/icon.cpp"),
+            Object(Matching, "REL/m677DLL/icon.cpp"),
             Object(NonMatching, "REL/m677DLL/host.cpp"),
             Object(Matching, "REL/m677DLL/objectsetup.cpp"),
             Object(NonMatching, "REL/m677DLL/map.cpp"),

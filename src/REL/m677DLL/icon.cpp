@@ -1,7 +1,7 @@
 /* icon.cpp */
-#include "REL/m677DLL/m677.h"
 #include "REL/m677DLL/icon.h"
 #include "REL/m677DLL/assert.h"
+#include "REL/m677DLL/m677.h"
 
 extern "C" {
 #include "game/hsfex.h"
@@ -57,7 +57,7 @@ void CIcon::on_update()
     PSMTXTranspose(camera, camera);
     updatePos(camera);
     updateRot(camera);
-    setScale(m_scale.update());
+    setScale(UpdateLerp(m_scale));
 }
 
 /* to the left of the rope, further away while it is large */

@@ -99,7 +99,7 @@ void CMessage::procTurnIn()
     HUWIN *win = &winData[m_winNo];
     const HUSPRID &frame = win->sprId[0];
     const HUSPRID &frame2 = win->sprId[1];
-    float rot = m_rot.update();
+    float rot = UpdateLerp(m_rot);
     HuSpr3DRotSet(frame, rot, 0.0f, 0.0f);
     if (win->animFrame[1]) {
         HuSpr3DRotSet(frame2, rot, 0.0f, 0.0f);
@@ -116,7 +116,7 @@ void CMessage::procSpeakerIn()
     HUWIN *win = &winData[m_winNo];
     const HUSPRID &speaker = win->sprId[3];
     if (speaker != -1) {
-        float rot = m_rot.update();
+        float rot = UpdateLerp(m_rot);
         HuSpr3DRotSet(speaker, -3.0f * rot, 0.0f, 0.0f);
         float scale = 0.5 + 0.5 * (1.0 - sin(M_PI * rot / 180.0));
         HuSprScaleSet(win->grpId, 3, scale, scale);
@@ -156,7 +156,7 @@ void CMessage::procClose()
 
 void CMessage::procSpeakerOut()
 {
-    float rot = m_rot.update();
+    float rot = UpdateLerp(m_rot);
     float scale = 1.0 - sin(M_PI * rot / 180.0);
     HUWIN *win = &winData[m_winNo];
     HuSprScaleSet(win->grpId, 3, scale, scale);
@@ -171,7 +171,7 @@ void CMessage::procTurnOut()
     HUWIN *win = &winData[m_winNo];
     const HUSPRID &frame = win->sprId[0];
     const HUSPRID &frame2 = win->sprId[1];
-    float rot = m_rot.update();
+    float rot = UpdateLerp(m_rot);
     HuSpr3DRotSet(frame, rot, 0.0f, 0.0f);
     if (win->animFrame[1]) {
         HuSpr3DRotSet(frame2, rot, 0.0f, 0.0f);

@@ -7,7 +7,6 @@ template <class T>
 class CLerp {
 public:
     CLerp(T to, int n) { set(to, n); }
-    T update(); /* moves the value on by a frame */
     void set(T to, int n); /* from the present value */
     void set(T from, T to, int n);
     T get() const { return m_value; }
@@ -42,16 +41,17 @@ void CLerp<T>::set(T from, T to, int n)
     }
 }
 
+/* moves the value on by a frame. A function template: it comes out after the instances of SecToFrame. */
 template <class T>
-T CLerp<T>::update()
+T UpdateLerp(CLerp<T> &lerp)
 {
-    T value = m_value;
+    T value = lerp.m_value;
 
-    if (m_count <= m_n) {
-        double count = ++m_count;
-        double t = count / (m_n + 1);
-        value = m_from * (1.0 - t) + m_to * t;
-        m_value = value;
+    if (lerp.m_count <= lerp.m_n) {
+        double count = ++lerp.m_count;
+        double t = count / (lerp.m_n + 1);
+        value = lerp.m_from * (1.0 - t) + lerp.m_to * t;
+        lerp.m_value = value;
     }
     return value;
 }
