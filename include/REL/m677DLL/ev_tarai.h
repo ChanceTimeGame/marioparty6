@@ -29,11 +29,15 @@ public:
         resetAttr(HU3D_ATTR_DISPOFF);
     }
     void setY(float y, int frame) { m_y.set(y, frame); }
+    Vec &getBottomPos(Vec &pos) const
+    {
+        getObjPos("nulltarai", &pos);
+        return pos;
+    }
     float getBottom() const
     {
         Vec pos;
-        getObjPos("nulltarai", &pos);
-        return pos.y;
+        return getBottomPos(pos).y;
     }
     void update()
     {
