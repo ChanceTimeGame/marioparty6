@@ -7,7 +7,7 @@ by hand.
 *bytes*: size of the original function. Functions at 0% either have no C yet or have C whose
 shape differs from the original (functions merged or split, wrong inlining).
 
-**Summary:** 14,421 functions short of 100%: 83 at 95% or better, 155 at 80-95%, 63 below 80%, 14,120 at 0%; in 429 units.
+**Summary:** 14,750 functions short of 100%: 83 at 95% or better, 156 at 80-95%, 64 below 80%, 14,447 at 0%; in 433 units.
 
 ## Started, not matching yet
 
@@ -146,6 +146,7 @@ order or one wrong type.
 | 94.55% | `fn_1_CAD4` | `mgmfreedll/REL/mgmfreedll/mgmfree` | 2,128 |
 | 94.52% | `procFinish__Q24m6117CPlayerFv` | `m611DLL/REL/m611DLL/player` | 584 |
 | 94.39% | `fn_1_3B54` | `m647dll/REL/m647dll/game` | 1,712 |
+| 94.36% | `fn_1_2DD8` | `m641Dll/REL/m641Dll/stage` | 4,040 |
 | 94.23% | `ev_Branch` | `main/board/branch` | 2,288 |
 | 94.19% | `MdPartyRuleConfirm` | `mdpartydll/REL/mdpartydll/mdparty` | 6,884 |
 | 94.19% | `holdRope__Q24m6557CPlayerFbf` | `m655DLL/REL/m655DLL/player` | 688 |
@@ -289,6 +290,7 @@ order or one wrong type.
 | 47.83% | `fn_1_5288` | `micquizmyokodll/REL/micquizmyokodll/myoko` | 7,936 |
 | 43.90% | `fn_1_1D4AC` | `micquizohdedll/REL/micquizohdedll/game` | 13,248 |
 | 41.22% | `fn_1_B404` | `resultDll/REL/resultDll/effect` | 468 |
+| 37.22% | `fn_1_4660` | `m641Dll/REL/m641Dll/stage` | 8,652 |
 | 36.27% | `fn_1_112C` | `m606Dll/REL/m606Dll/m606` | 8,216 |
 | 36.03% | `fn_1_6F14` | `m602Dll/REL/m602Dll/player` | 7,804 |
 | 31.36% | `fn_1_11AC` | `m614Dll/REL/m614Dll/m614` | 16,944 |
@@ -339,6 +341,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m614Dll/REL/m614Dll/m614` | (no source yet) | 1 | 33 | 16,944 |
 | `micquizohdedll/REL/micquizohdedll/game` | (no source yet) | 2 | 28 | 16,272 |
 | `main/board/single` | (no source yet) | 4 | 58 | 13,352 |
+| `m641Dll/REL/m641Dll/stage` | (no source yet) | 2 | 22 | 12,692 |
 | `main/gssdk_lib/asrpho/common/blocks/flfxblks/dist16` | (no source yet) | 21 | 21 | 11,660 |
 | `mgmfreedll/REL/mgmfreedll/mgmfree` | (no source yet) | 4 | 83 | 10,544 |
 | `main/gssdk_lib/asrpho/rec1600/crsptrch` | (no source yet) | 11 | 11 | 10,332 |
@@ -464,6 +467,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m622DLL/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m623DLL/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m624DLL/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m625Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m626Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m627dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m628DLL/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
@@ -479,6 +483,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m638Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m639DLL/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m640dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m641Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m642dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m643DLL/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m644dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
@@ -529,6 +534,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `mgmrenshodll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mgmtournamentdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `micquizdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `micquizishidll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `micquizmyokodll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `micquizohdedll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `micquizseldll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
