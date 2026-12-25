@@ -245,7 +245,7 @@ struct M699Obj_s {
     s32 mode; /* 0xC0 */
     s32 time; /* 0xC4 */
     s32 comF; /* 0xC8 */
-    s32 comDif; /* 0xCC */
+    u32 comDif; /* 0xCC */
     s32 comMode; /* 0xD0 */
     s32 unkD4; /* 0xD4 */
     s32 comTurnF; /* 0xD8 */
@@ -272,7 +272,7 @@ struct M699Obj_s {
     s32 bumpF; /* 0x134 */
     s32 squashF; /* 0x138 */
     HuVecF targetPos; /* 0x13C */
-    s32 hitWork; /* 0x148 */
+    M699_OBJ *hitWork; /* 0x148 */
     s32 stunTime; /* 0x14C */
     float squashScale; /* 0x150 */
     float squashRate; /* 0x154 */
@@ -382,7 +382,7 @@ extern GXColor lbl_1_data_F4;
 /* player.c */
 extern s32 lbl_1_bss_428;
 extern M699_OBJ *lbl_1_bss_42C[6];
-extern s32 lbl_1_bss_444;
+extern s32 lbl_1_bss_444[25];
 extern OMOBJ *lbl_1_bss_4A8[4];
 extern OMOBJ *lbl_1_bss_4B8;
 extern s32 lbl_1_data_F8[16];
@@ -558,13 +558,13 @@ void fn_1_DBA8(M699_OBJ *work);
 void fn_1_E300(M699_OBJ *work);
 void fn_1_EB74(M699_OBJ *work);
 void fn_1_EFDC(M699_OBJ *work);
-void fn_1_F2D0(M699_OBJ *work);
+void fn_1_F2D0(HuVecF *pos, float *angle, float *dist, s32 reflectF);
 s32 fn_1_F568(M699_OBJ *work);
-void fn_1_F660(M699_OBJ *work);
+s32 fn_1_F660(M699_OBJ *work, HuVecF *pos, float range);
 void fn_1_F70C(M699_OBJ *work);
 void fn_1_F740(M699_OBJ *work, s32 modelId);
-void fn_1_F968(M699_OBJ *work);
-void fn_1_FCBC(M699_OBJ *work);
+M699_OBJ *fn_1_F968(u32 teamNo, M699_OBJ *skipWork, HuVecF *pos, float angle, float range, float maxDist, s32 nearF);
+s32 fn_1_FCBC(u32 teamNo);
 
 /* object.c */
 void fn_1_FD3C(OMOBJMAN *objman);
@@ -572,11 +572,11 @@ void fn_1_FE6C(void);
 HuVecF *fn_1_14778(u32 no);
 s32 fn_1_147A8(HuVecF *pos, float rotY, float angle, float dist);
 M699_OBJ *fn_1_14ACC(HuVecF *pos, HuVecF *vel);
-M699_OBJ *fn_1_14B68(HuVecF *pos, HuVecF *vel, M699_OBJ *owner, float t);
+M699_OBJ *fn_1_14B68(HuVecF *pos, float t, HuVecF *vel, M699_OBJ *owner);
 void fn_1_14D50(M699_OBJ *owner, s32 a);
 void fn_1_14DA8(M699_OBJ *owner, s32 a);
 void fn_1_14E00(M699_OBJ *owner, s32 a);
-void fn_1_14E58(M699_OBJ *owner, s32 a);
+void fn_1_14E58(M699_OBJ *owner, M699_OBJ *target);
 void fn_1_14EB0(s32 a);
 s32 fn_1_14F80(void);
 
