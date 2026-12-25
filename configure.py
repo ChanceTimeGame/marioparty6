@@ -2523,7 +2523,13 @@ config.libs = [
             Object(NonMatching, "REL/mikeactdll/sound.c"),
             Object(NonMatching, "REL/mikeactdll/camera.c"),
             Object(NonMatching, "REL/mikeactdll/player.c"),
+            Object(NonMatching, "REL/mikeactdll/effect.c"),
+            Object(NonMatching, "REL/mikeactdll/star.c"),
+            Object(NonMatching, "REL/mikeactdll/status.c"),
             Object(NonMatching, "REL/mikeactdll/stage.c"),
+            Object(NonMatching, "REL/mikeactdll/map1.c"),
+            Object(NonMatching, "REL/mikeactdll/map2.c"),
+            Object(NonMatching, "REL/mikeactdll/map3.c"),
         },
     ),
     Rel(

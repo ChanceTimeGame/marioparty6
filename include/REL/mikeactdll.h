@@ -311,10 +311,10 @@ void fn_1_C2C0(void);
 void fn_1_C2E4(s16 no, HuVecF *pos);
 void fn_1_C318(s16 no);
 void fn_1_C348(s16 no);
-float fn_1_C378(float time, float start, float end, float maxTime); /* linear, clamped */
+float fn_1_C378(float start, float end, float time, float maxTime); /* linear, clamped */
 float fn_1_C3BC(float value, float target, float weight); /* moves toward the target */
 void fn_1_C3EC(s16 no, s16 dispF);
-void fn_1_C468(s16 no, HuVecF *pos, s32 arg2);
+void fn_1_C468(s16 no, HuVecF *pos, GXColor *color);
 void fn_1_CA6C(void);
 void fn_1_CBE4(void);
 void fn_1_CC3C(s16 no, s16 dispF);
@@ -348,14 +348,17 @@ void fn_1_F188(void);
 void fn_1_F1F8(void);
 void fn_1_F2D8(s32 dispF);
 void fn_1_F328(void);
-void fn_1_F370(u32 mess, s16 time);
-void fn_1_F420(u32 mess, s16 time);
+void fn_1_F370(u32 mess, u16 time);
+void fn_1_F420(u32 mess, u16 time);
 void fn_1_F4F4(u32 mess);
 void fn_1_F598(void);
 void fn_1_F5BC(void);
 void fn_1_F630(OMOBJ *obj);
 void fn_1_F968(OMOBJ *obj);
+HUSPR_GROUPID fn_1_FC80(u32 mess);
+void fn_1_FE94(s32 dispF);
 void fn_1_FECC(void);
+HUSPR_GROUPID fn_1_FF58(u32 nameMes);
 void fn_1_101C0(s16 mapNo);
 void fn_1_105FC(void);
 void fn_1_10770(s16 mode);
@@ -369,7 +372,7 @@ void fn_1_10F38(s16 blockNo, HuVecF *pos);
 void fn_1_10F68(s16 blockNo, HuVecF *pos);
 void fn_1_10F98(s16 blockNo, u32 mask);
 void fn_1_10FB4(s16 blockNo);
-s16 fn_1_1106C(s32 actorNo); /* the block of an actor */
+s16 fn_1_1106C(u32 actorNo); /* the block of an actor */
 s16 fn_1_1110C(s16 mapNo); /* the block of a collision map */
 void fn_1_111A8(HuVecF *posTbl, s32 num);
 void fn_1_114A8(s16 mapNo);
