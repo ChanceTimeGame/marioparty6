@@ -36,8 +36,8 @@ extern inline double sqrt(double x)
 M617_DETOURWALL lbl_1_bss_38F0[M617_WALL_MAX];
 
 /* The angle between two directions that lie on either side of 180 degrees. */
-#define ANGLE_REV(x) ((0.0f > (x)) ? (180.0f + (x)) : (180.0f - (x)))
-#define ANGLE_POS(x) ((0.0f > (x)) ? (360.0f + (x)) : (x))
+#define ANGLE_REV(x) (((x) < 0.0f) ? (180.0f + (x)) : (180.0f - (x)))
+#define ANGLE_POS(x) (((x) < 0.0f) ? (360.0f + (x)) : (x))
 #define ABS_F(x) (((x) > 0.0f) ? (x) : (-1.0f * (x)))
 
 void fn_1_E1F0(void)
@@ -1580,10 +1580,10 @@ s16 fn_1_16990(M617_PLAYER *player, s16 stopF)
 
 s16 fn_1_16AD0(M617_PLAYER *player)
 {
+    M617_UNK458 *item;
     s16 result = 0;
     s16 retry = 0;
     s16 noTbl[9];
-    M617_UNK458 *item;
     s16 no;
     s16 i;
     s16 num;
@@ -1592,7 +1592,8 @@ s16 fn_1_16AD0(M617_PLAYER *player)
     for (i = 0, num = 0; i < 9; i++) {
         item = &lbl_1_bss_458[i + 2];
         if (item->unk4C != 0) {
-            noTbl[num++] = i;
+            noTbl[num] = i;
+            num++;
         }
     }
     no = (num != 0) ? (frandmod(100) + 1) : 101;
@@ -1629,12 +1630,12 @@ s16 fn_1_16AD0(M617_PLAYER *player)
 
 s16 fn_1_16CC0(M617_PLAYER *player)
 {
+    M617_MODEL *model;
+    M617_UNK458 *item;
     float distMin = 10000.0f;
     s16 result = 0;
     s16 i;
     s16 no;
-    M617_MODEL *model;
-    M617_UNK458 *item;
     HuVecF dir;
     float dist;
 
@@ -1711,6 +1712,7 @@ s16 fn_1_17538(M617_PLAYER *player)
 {
     s16 result = 0;
     s16 done = 0;
+    s16 rnd;
     s16 turn;
     HuVecF dir;
     HuVecF ofs;
@@ -1722,7 +1724,6 @@ s16 fn_1_17538(M617_PLAYER *player)
     s16 i;
     s16 num;
     s16 no;
-    s16 rnd;
     float angle;
     float rot;
     float dist;

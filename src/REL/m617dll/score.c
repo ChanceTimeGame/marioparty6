@@ -62,9 +62,9 @@ void fn_1_187C8(void)
 
 void fn_1_18BD4(void)
 {
-    s16 i;
     M617_PLAYER *player;
     M617_SCORESPR *spr;
+    s16 i;
     s16 j;
 
     for (i = 0; i < 2; i++) {

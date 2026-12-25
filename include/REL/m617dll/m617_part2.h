@@ -3,6 +3,7 @@
 
 #include "game/data.h"
 #include "game/frand.h"
+#include "game/gamemes.h"
 #include "game/hu3d.h"
 #include "game/memory.h"
 #include "game/actman.h"
