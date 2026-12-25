@@ -2397,6 +2397,11 @@ config.libs = [
         "m609dll",
         objects={
             Object(NonMatching, "REL/m609dll/m609.c"),
+            Object(NonMatching, "REL/m609dll/game.c"),
+            Object(NonMatching, "REL/m609dll/stage.c"),
+            Object(NonMatching, "REL/m609dll/end.c"),
+            Object(NonMatching, "REL/m609dll/com.c"),
+            Object(NonMatching, "REL/m609dll/water.c"),
         },
     ),
     Rel(
