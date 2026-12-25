@@ -199,13 +199,13 @@ extern MDSING_CHARSLOT lbl_1_data_AF4[11];
 #define fn_1_4B44 MdSingHostItemThrowUpdate
 #define fn_1_4F94 MdSingHostItemHoldUpdate
 #define fn_1_5098 MdSingHostItemThrowSet
-#define fn_1_514C MdSingHostBReactUpdate
-#define fn_1_51F4 MdSingHostBReactSet
-#define fn_1_5268 MdSingHostBFlyUpdate
-#define fn_1_57E4 MdSingHostBFlySet
-#define fn_1_595C MdSingHostBWalkUpdate
-#define fn_1_5EF4 MdSingHostBWalkSet
-#define fn_1_5FA0 MdSingHostBCreate
+#define fn_1_514C MdSingHostAReactUpdate
+#define fn_1_51F4 MdSingHostAReactSet
+#define fn_1_5268 MdSingHostAFlyUpdate
+#define fn_1_57E4 MdSingHostAFlySet
+#define fn_1_595C MdSingHostAWalkUpdate
+#define fn_1_5EF4 MdSingHostAWalkSet
+#define fn_1_5FA0 MdSingHostACreate
 #define fn_1_62B4 MdSingHostKill
 #define fn_1_633C MdSingPlayerJumpUpdate
 #define fn_1_68C0 MdSingPlayerJumpStart
@@ -358,13 +358,13 @@ void MdSingSprKill(void);
 void MdSingHostItemThrowUpdate(OMOBJ *obj);
 void MdSingHostItemHoldUpdate(OMOBJ *obj);
 void MdSingHostItemThrowSet(void);
-void MdSingHostBReactUpdate(OMOBJ *obj);
-void MdSingHostBReactSet(void);
-void MdSingHostBFlyUpdate(OMOBJ *obj);
-void MdSingHostBFlySet(void);
-void MdSingHostBWalkUpdate(OMOBJ *obj);
-s32 MdSingHostBWalkSet(void);
-void MdSingHostBCreate(OMOBJ *obj);
+void MdSingHostAReactUpdate(OMOBJ *obj);
+void MdSingHostAReactSet(void);
+void MdSingHostAFlyUpdate(OMOBJ *obj);
+void MdSingHostAFlySet(void);
+void MdSingHostAWalkUpdate(OMOBJ *obj);
+s32 MdSingHostAWalkSet(void);
+void MdSingHostACreate(OMOBJ *obj);
 void MdSingHostKill(OMOBJ *obj);
 void MdSingPlayerJumpUpdate(OMOBJ *obj);
 void MdSingPlayerJumpStart(void);
@@ -471,6 +471,9 @@ void fn_1_323A8(s16 no, HuVecF *pos, s16 mode);
 void fn_1_33264(OMOBJMAN *objman);
 void fn_1_33FC0(HuVecF *pos);
 void fn_1_341B8(s16 no, HuVecF *pos, s16 dif);
+void fn_1_33D84(void);
+void fn_1_344B4(s16 playerNo, HuVecF *pos, s16 dif, s16 mode);
+void fn_1_34FA4(s16 playerNo, HuVecF *pos, s16 mode, s16 dif);
 /* @@END@@ */
 
 #endif

@@ -758,12 +758,12 @@ void MdSingCameraInit(MDSING_CAMERA_FUNC func)
     camera->rot.x = -7.25f;
     camera->rot.y = 0.0f;
     camera->rot.z = 0.0f;
-    if (lbl_1_bss_30 == 0) {
+    if (lbl_1_bss_28 == 0) {
         camera->zoom = 2650.0f;
     } else {
         camera->zoom = 2150.0f;
     }
-    camera->obj = omAddObjEx(lbl_1_bss_0, 0x7FDA, 16, 16, -1, MdSingCameraUpdate);
+    camera->obj = omAddObjEx(lbl_1_bss_0, 0x900, 16, 16, -1, MdSingCameraUpdate);
 }
 
 /* fn_1_3428 */
@@ -1035,14 +1035,14 @@ void MdSingSprInit(void)
 {
     MDSING_SPRDATA *sprData;
     s16 i;
-    for (i = 0; i < 26; i++) {
+    for (i = 0; i < 25; i++) {
         lbl_1_bss_12A4[i] = HuSprAnimRead(HuDataSelHeapReadNum(lbl_1_data_32C[i], HU_MEMNUM_OVL, HEAP_MODEL));
     }
     for (i = 0; i < 9; i++) {
         lbl_1_bss_1292[i] = HuSprGrpCreate(lbl_1_data_390[i]);
     }
-    for (i = 0, sprData = lbl_1_data_3A4; i < 27; i++, sprData++) {
-        lbl_1_bss_1258[i] = HuSprCreate(lbl_1_bss_12A4[sprData->animNo], sprData->prio + 6000, sprData->bank);
+    for (i = 0, sprData = lbl_1_data_3A4; i < 29; i++, sprData++) {
+        lbl_1_bss_1258[i] = HuSprCreate(lbl_1_bss_12A4[sprData->animNo], sprData->prio, sprData->bank);
         HuSprGrpMemberSet(lbl_1_bss_1292[sprData->grpNo], sprData->memberNo, lbl_1_bss_1258[i]);
         HuSprPosSet(lbl_1_bss_1292[sprData->grpNo], sprData->memberNo, sprData->posX, sprData->posY);
         HuSprScaleSet(lbl_1_bss_1292[sprData->grpNo], sprData->memberNo, sprData->scaleX, sprData->scaleY);
@@ -1063,8 +1063,8 @@ void MdSingHostItemThrowUpdate(OMOBJ *obj)
 {
     s16 doneNum = 0;
     float maxTime = 60.0f;
-    OMOBJ *obj1 = NULL;
-    OMOBJ *obj2 = lbl_1_bss_C;
+    OMOBJ *obj1 = lbl_1_bss_C;
+    OMOBJ *obj2 = NULL;
     MDSING_PATH *path1 = &lbl_1_bss_E14[0];
     MDSING_PATH *path2 = &lbl_1_bss_E14[1];
     HuVecF pos;
@@ -1098,8 +1098,8 @@ void MdSingHostItemThrowUpdate(OMOBJ *obj)
 /* fn_1_4F94 */
 void MdSingHostItemHoldUpdate(OMOBJ *obj)
 {
-    OMOBJ *obj1 = NULL;
-    OMOBJ *obj2 = lbl_1_bss_C;
+    OMOBJ *obj1 = lbl_1_bss_C;
+    OMOBJ *obj2 = NULL;
     MDSING_PATH *path1 = &lbl_1_bss_E14[0];
     MDSING_PATH *path2 = &lbl_1_bss_E14[1];
     if (obj1 != NULL) {
@@ -1121,14 +1121,14 @@ void MdSingHostItemHoldUpdate(OMOBJ *obj)
 /* fn_1_5098 */
 void MdSingHostItemThrowSet(void)
 {
-    Hu3DMotionShiftSet(lbl_1_bss_C->mdlId[0], lbl_1_bss_C->mtnId[4], 0.0f, 5.0f, 0);
+    Hu3DMotionShiftSet(lbl_1_bss_C->mdlId[0], lbl_1_bss_C->mtnId[7], 0.0f, 5.0f, 0);
     lbl_1_bss_38 = omAddObjEx(lbl_1_bss_0, 0x1000, 16, 16, -1, MdSingHostItemHoldUpdate);
     lbl_1_bss_38->work[0] = 0;
-    HuAudFXPlay(0x4A0);
+    HuAudFXPlay(0x49F);
 }
 
 /* fn_1_514C */
-void MdSingHostBReactUpdate(OMOBJ *obj)
+void MdSingHostAReactUpdate(OMOBJ *obj)
 {
     Hu3DMotionSpeedSet(obj->mdlId[0], 2.0f);
     if (obj->work[3]++ > 30) {
@@ -1139,16 +1139,16 @@ void MdSingHostBReactUpdate(OMOBJ *obj)
 }
 
 /* fn_1_51F4 */
-void MdSingHostBReactSet(void)
+void MdSingHostAReactSet(void)
 {
     OMOBJ *obj = lbl_1_bss_C;
     Hu3DMotionShiftSet(obj->mdlId[0], obj->mtnId[3], 0.0f, 10.0f, 0);
     obj->work[3] = 0;
-    obj->objFunc = MdSingHostBReactUpdate;
+    obj->objFunc = MdSingHostAReactUpdate;
 }
 
 /* fn_1_5268 */
-void MdSingHostBFlyUpdate(OMOBJ *obj)
+void MdSingHostAFlyUpdate(OMOBJ *obj)
 {
     MDSING_PATH *path = &lbl_1_bss_DB4[0];
     HuVecF pos;
@@ -1171,14 +1171,14 @@ void MdSingHostBFlyUpdate(OMOBJ *obj)
         }
     }
     Hu3DModelPosGet(obj->mdlId[0], &pos);
-    MdSingEffSet(4, &pos, 1, 5);
+    fn_1_34FA4(4, &pos, 1, 5);
     if (path->mode == 2) {
         obj->objFunc = NULL;
     }
 }
 
 /* fn_1_57E4 */
-void MdSingHostBFlySet(void)
+void MdSingHostAFlySet(void)
 {
     MDSING_PATH *path = &lbl_1_bss_DB4[0];
     OMOBJ *obj = lbl_1_bss_C;
@@ -1190,24 +1190,24 @@ void MdSingHostBFlySet(void)
     path->pos[0].y = 0.0f;
     path->pos[0].z = 100.0f;
     Hu3DModelPosGet(obj->mdlId[0], &path->pos[1]);
-    path->pos[1].x = 100.0f;
-    path->pos[1].y = 600.0f;
+    path->pos[1].x = 0.0f;
+    path->pos[1].y = 400.0f;
     path->pos[1].z = 200.0f;
     Hu3DModelPosGet(obj->mdlId[0], &path->pos[2]);
-    path->pos[2].x = 100.0f;
-    path->pos[2].y = 225.0f;
+    path->pos[2].x = 0.0f;
+    path->pos[2].y = 125.0f;
     path->pos[2].z = -1000.0f;
     Hu3DMotionShiftSet(obj->mdlId[0], obj->mtnId[2], 0.0f, 0.0f, 0);
     lbl_1_bss_13A4[0] = HuAudFXPlay(0x47E);
-    obj->objFunc = MdSingHostBFlyUpdate;
+    obj->objFunc = MdSingHostAFlyUpdate;
 }
 
 /* fn_1_595C */
-void MdSingHostBWalkUpdate(OMOBJ *obj)
+void MdSingHostAWalkUpdate(OMOBJ *obj)
 {
-    HuVecF pos[2] = { { 0.0f, 0.0f, 0.0f }, { 325.0f, 0.0f, 100.0f } };
+    HuVecF pos[2] = { { 0.0f, 0.0f, 0.0f }, { -325.0f, 0.0f, 100.0f } };
     float time = obj->work[0];
-    MdSingModelMoveTurn(obj->mdlId[0], &pos[0], &pos[1], time, 30.0f, -15.0f);
+    MdSingModelMoveTurn(obj->mdlId[0], &pos[0], &pos[1], time, 30.0f, 15.0f);
     Hu3DMotionSpeedSet(obj->mdlId[0], 1.5f);
     if (++obj->work[0] > 60) {
         Hu3DMotionSpeedSet(obj->mdlId[0], 1.0f);
@@ -1217,7 +1217,7 @@ void MdSingHostBWalkUpdate(OMOBJ *obj)
 }
 
 /* fn_1_5EF4 */
-s32 MdSingHostBWalkSet(void)
+s32 MdSingHostAWalkSet(void)
 {
     OMOBJ *obj = lbl_1_bss_C;
     HuVecF pos;
@@ -1226,29 +1226,30 @@ s32 MdSingHostBWalkSet(void)
         return 0;
     }
     obj->work[0] = 0;
-    obj->objFunc = MdSingHostBWalkUpdate;
+    obj->objFunc = MdSingHostAWalkUpdate;
     Hu3DMotionShiftSet(obj->mdlId[0], obj->mtnId[1], 0.0f, 0.0f, HU3D_MOTATTR_LOOP);
     return 1;
 }
 
 /* fn_1_5FA0 */
-void MdSingHostBCreate(OMOBJ *obj)
+void MdSingHostACreate(OMOBJ *obj)
 {
     omSetStatBit(obj, 0x100);
     obj->mdlId[0] = Hu3DModelCreate(HuDataSelHeapReadNum(DATANUM(DATA_mdsing, 0x2F), HU_MEMNUM_OVL, HEAP_MODEL));
-    obj->mdlId[1] = Hu3DModelCreate(HuDataSelHeapReadNum(DATANUM(DATA_mdsing, 0x30), HU_MEMNUM_OVL, HEAP_MODEL));
-    obj->mtnId[0] = Hu3DJointMotion(obj->mdlId[0], HuDataSelHeapReadNum(DATANUM(DATA_mdsing, 0x31), HU_MEMNUM_OVL, HEAP_MODEL));
-    obj->mtnId[1] = Hu3DJointMotion(obj->mdlId[0], HuDataSelHeapReadNum(DATANUM(DATA_mdsing, 0x32), HU_MEMNUM_OVL, HEAP_MODEL));
-    obj->mtnId[2] = Hu3DJointMotion(obj->mdlId[0], HuDataSelHeapReadNum(DATANUM(DATA_mdsing, 0x33), HU_MEMNUM_OVL, HEAP_MODEL));
-    obj->mtnId[3] = Hu3DJointMotion(obj->mdlId[0], HuDataSelHeapReadNum(DATANUM(DATA_mdsing, 0x34), HU_MEMNUM_OVL, HEAP_MODEL));
-    obj->mtnId[4] = Hu3DJointMotion(obj->mdlId[0], HuDataSelHeapReadNum(DATANUM(DATA_mdsing, 0x35), HU_MEMNUM_OVL, HEAP_MODEL));
-    Hu3DModelHookSet(obj->mdlId[0], "gN01m1-itemhook_R", obj->mdlId[1]);
+    obj->mtnId[0] = Hu3DJointMotion(obj->mdlId[0], HuDataSelHeapReadNum(DATANUM(DATA_mdsing, 0x30), HU_MEMNUM_OVL, HEAP_MODEL));
+    obj->mtnId[1] = Hu3DJointMotion(obj->mdlId[0], HuDataSelHeapReadNum(DATANUM(DATA_mdsing, 0x31), HU_MEMNUM_OVL, HEAP_MODEL));
+    obj->mtnId[2] = Hu3DJointMotion(obj->mdlId[0], HuDataSelHeapReadNum(DATANUM(DATA_mdsing, 0x32), HU_MEMNUM_OVL, HEAP_MODEL));
+    obj->mtnId[3] = Hu3DJointMotion(obj->mdlId[0], HuDataSelHeapReadNum(DATANUM(DATA_mdsing, 0x33), HU_MEMNUM_OVL, HEAP_MODEL));
+    obj->mtnId[4] = Hu3DJointMotion(obj->mdlId[0], HuDataSelHeapReadNum(DATANUM(DATA_mdsing, 0x34), HU_MEMNUM_OVL, HEAP_MODEL));
+    obj->mtnId[5] = Hu3DJointMotion(obj->mdlId[0], HuDataSelHeapReadNum(DATANUM(DATA_mdsing, 0x35), HU_MEMNUM_OVL, HEAP_MODEL));
+    obj->mtnId[6] = Hu3DJointMotion(obj->mdlId[0], HuDataSelHeapReadNum(DATANUM(DATA_mdsing, 0x36), HU_MEMNUM_OVL, HEAP_MODEL));
+    obj->mtnId[7] = Hu3DJointMotion(obj->mdlId[0], HuDataSelHeapReadNum(DATANUM(DATA_mdsing, 0x37), HU_MEMNUM_OVL, HEAP_MODEL));
     if (lbl_1_bss_28 == 0) {
         Hu3DModelPosSet(obj->mdlId[0], 0.0f, 0.0f, 0.0f);
         Hu3DModelRotSet(obj->mdlId[0], 0.0f, 0.0f, 0.0f);
     } else {
-        Hu3DModelPosSet(obj->mdlId[0], 325.0f, 0.0f, 100.0f);
-        Hu3DModelRotSet(obj->mdlId[0], 0.0f, -15.0f, 0.0f);
+        Hu3DModelPosSet(obj->mdlId[0], -325.0f, 0.0f, 100.0f);
+        Hu3DModelRotSet(obj->mdlId[0], 0.0f, 15.0f, 0.0f);
     }
     Hu3DModelScaleSet(obj->mdlId[0], 1.25f, 1.25f, 1.25f);
     Hu3DModelLayerSet(obj->mdlId[0], 1);
@@ -1265,9 +1266,7 @@ void MdSingHostKill(OMOBJ *obj)
         Hu3DMotionKill(obj->mtnId[1]);
         Hu3DMotionKill(obj->mtnId[2]);
         Hu3DMotionKill(obj->mtnId[3]);
-        Hu3DMotionKill(obj->mtnId[4]);
-        Hu3DMotionKill(obj->mtnId[5]);
-        Hu3DModelKill(obj->mdlId[0]);
+                Hu3DModelKill(obj->mdlId[0]);
         omDelObjEx(lbl_1_bss_0, obj);
     }
     obj->objFunc = NULL;
@@ -1285,7 +1284,7 @@ void MdSingPlayerJumpUpdate(OMOBJ *obj)
     HuVecF rot;
     HuVecF mdlPos;
     HuVecF pos;
-    for (i = 0, player = &lbl_1_bss_1308[i]; i < 4; i++, player++) {
+    for (i = 0, player = &lbl_1_bss_1308[i]; i < 2; i++, player++) {
         jump = &lbl_1_bss_CF4[i];
         if (jump->mode != 1) {
             continue;
@@ -1312,18 +1311,18 @@ void MdSingPlayerJumpUpdate(OMOBJ *obj)
         }
         Hu3DModelPosGet(obj->mdlId[player->charNo], &sePos);
         if (player->com == 0) {
-            MdSingEffSet(i, &sePos, 1, player->padNo);
+            fn_1_34FA4(i, &sePos, 1, player->padNo);
         } else {
-            MdSingEffSet(i, &sePos, 1, 4);
+            fn_1_34FA4(i, &sePos, 1, 4);
         }
     }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < 2; i++) {
         jump = &lbl_1_bss_CF4[i];
         if (jump->mode != 2) {
             break;
         }
     }
-    if (i == 4) {
+    if (i == 2) {
         obj->objFunc = NULL;
     }
 }
@@ -1335,7 +1334,7 @@ void MdSingPlayerJumpStart(void)
     MDSING_PLAYER *player;
     OMOBJ *obj = lbl_1_bss_10;
     s16 i;
-    for (i = 0, player = &lbl_1_bss_1308[i]; i < 4; i++, player++) {
+    for (i = 0, player = &lbl_1_bss_1308[i]; i < 2; i++, player++) {
         jump = &lbl_1_bss_CF4[i];
         jump->mode = 1;
         jump->time = 0.0f;
@@ -1360,7 +1359,7 @@ void MdSingPlayerScaleUpdate(OMOBJ *obj)
     s16 i;
     MDSING_PLAYER *player;
     float scale;
-    for (i = 0, player = &lbl_1_bss_1308[i]; i < 4; i++, player++) {
+    for (i = 0, player = &lbl_1_bss_1308[i]; i < 2; i++, player++) {
         scale = MdSingLerp(0.0f, 1.0f, obj->work[0], obj->work[1]);
         Hu3DModelScaleSet(obj->mdlId[player->charNo], scale, scale, scale);
     }
@@ -1376,15 +1375,15 @@ void MdSingPlayerAppear(void)
     s16 i;
     MDSING_PLAYER *player;
     HuVecF pos;
-    for (i = 0, player = &lbl_1_bss_1308[i]; i < 4; i++, player++) {
+    for (i = 0, player = &lbl_1_bss_1308[i]; i < 2; i++, player++) {
         Hu3DModelPosGet(lbl_1_bss_E74[player->charNo].mdlId, &pos);
         if (player->com) {
-            MdSingHitEffSet(i, &pos, 4, 0);
+            fn_1_344B4(i, &pos, 4, 0);
         } else {
-            MdSingHitEffSet(i, &pos, player->padNo, 0);
+            fn_1_344B4(i, &pos, player->padNo, 0);
         }
     }
-    for (i = 0, player = &lbl_1_bss_1308[i]; i < 4; i++, player++) {
+    for (i = 0, player = &lbl_1_bss_1308[i]; i < 2; i++, player++) {
         Hu3DModelPosGet(lbl_1_bss_E74[player->charNo].mdlId, &pos);
         pos.y -= 70.0f;
         Hu3DModelPosSetV(obj->mdlId[player->charNo], &pos);
@@ -1396,12 +1395,12 @@ void MdSingPlayerAppear(void)
     obj->objFunc = MdSingPlayerScaleUpdate;
     HuPrcSleep(15);
     HuAudFXPlay(0x4A1);
-    for (i = 0, player = &lbl_1_bss_1308[i]; i < 4; i++, player++) {
+    for (i = 0, player = &lbl_1_bss_1308[i]; i < 2; i++, player++) {
         Hu3DModelPosGet(lbl_1_bss_E74[player->charNo].mdlId, &pos);
         if (player->com) {
-            MdSingHitEffSet(i, &pos, 4, 1);
+            fn_1_344B4(i, &pos, 4, 1);
         } else {
-            MdSingHitEffSet(i, &pos, player->padNo, 1);
+            fn_1_344B4(i, &pos, player->padNo, 1);
         }
     }
 }
@@ -1451,10 +1450,10 @@ void MdSingCharMdlCreate(OMOBJ *obj)
     }
     if (lbl_1_bss_20 == 1) {
         i = lbl_1_bss_22;
-        obj->mtnId[23] = Hu3DJointMotion(obj->mdlId[i], HuDataSelHeapReadNum(DATA_mdsing + i + 0x59, HU_MEMNUM_OVL, HEAP_MODEL));
-        obj->mtnId[24] = Hu3DJointMotion(obj->mdlId[i], HuDataSelHeapReadNum(DATA_mdsing + i + 0x64, HU_MEMNUM_OVL, HEAP_MODEL));
-        obj->mtnId[25] = Hu3DJointMotion(obj->mdlId[i], HuDataSelHeapReadNum(DATA_mdsing + i + 0x6F, HU_MEMNUM_OVL, HEAP_MODEL));
-        obj->mtnId[26] = Hu3DJointMotion(obj->mdlId[i], HuDataSelHeapReadNum(DATA_mdsing + i + 0x7A, HU_MEMNUM_OVL, HEAP_MODEL));
+        obj->mtnId[35] = Hu3DJointMotion(obj->mdlId[i], HuDataSelHeapReadNum(DATA_mdsing + i + 0x59, HU_MEMNUM_OVL, HEAP_MODEL));
+        obj->mtnId[36] = Hu3DJointMotion(obj->mdlId[i], HuDataSelHeapReadNum(DATA_mdsing + i + 0x64, HU_MEMNUM_OVL, HEAP_MODEL));
+        obj->mtnId[37] = Hu3DJointMotion(obj->mdlId[i], HuDataSelHeapReadNum(DATA_mdsing + i + 0x6F, HU_MEMNUM_OVL, HEAP_MODEL));
+        obj->mtnId[38] = Hu3DJointMotion(obj->mdlId[i], HuDataSelHeapReadNum(DATA_mdsing + i + 0x7A, HU_MEMNUM_OVL, HEAP_MODEL));
     }
     obj->objFunc = NULL;
 }
@@ -1479,8 +1478,10 @@ void MdSingTitleFadeOut(OMOBJ *obj)
 {
     float tpLvl = MdSingLerp(1.0f, 0.0f, obj->work[0], 10.0f);
     HuSprGrpTPLvlSet(lbl_1_bss_1292[0], tpLvl);
+    HuSprGrpTPLvlSet(lbl_1_bss_1292[7], tpLvl);
     if (++obj->work[0] > 10) {
         MdSingSprGrpAttrSet(lbl_1_bss_1292[0], HUSPR_ATTR_DISPOFF);
+        MdSingSprGrpAttrSet(lbl_1_bss_1292[7], HUSPR_ATTR_DISPOFF);
         obj->objFunc = NULL;
     }
 }
@@ -1491,7 +1492,7 @@ void MdSingTitleShow(void)
     s16 no;
     if (lbl_1_bss_28 != 0) {
         HuSprGrpPosSet(lbl_1_bss_1292[7], 288.0f, 120.0f);
-        no = GwSystem.storyChar - 6;
+        no = GwSystem.boardNo - 6;
         HuSprAttrReset(lbl_1_bss_1292[7], no, HUSPR_ATTR_DISPOFF);
         HuSprGrpDrawNoSet(lbl_1_bss_1292[7], 64);
     } else {
@@ -1701,10 +1702,10 @@ void MdSingMarkCreate(OMOBJ *obj)
     MDSING_PLAYER *player;
     HuVecF pos;
     HuVecF pos2D;
-    for (i = 0, player = lbl_1_bss_1308; i < 4; i++, player++) {
+    for (i = 0, player = lbl_1_bss_1308; i < 2; i++, player++) {
         Hu3DModelPosGet(lbl_1_bss_E74[lbl_1_bss_1308[i].charNo].mdlId, &pos);
         Hu3D3Dto2D(&pos, 1, &pos2D);
-        HuSprGrpPosSet(lbl_1_bss_1292[i + 4], pos2D.x - 18.0f, (s16)(pos2D.y - 23.0f));
+        HuSprGrpPosSet(lbl_1_bss_1292[i + 4], pos2D.x - 18.0f, pos2D.y - 23.0f);
         HuSprAttrReset(lbl_1_bss_1292[i + 4], 0, 8);
         lbl_1_bss_CDC[i].y = MdSingSmooth(lbl_1_bss_CDC[i].y, lbl_1_bss_CDC[i].x, 3.0f);
         HuSprGrpScaleSet(lbl_1_bss_1292[i + 4], lbl_1_bss_CDC[i].y, lbl_1_bss_CDC[i].y);
@@ -1715,7 +1716,7 @@ void MdSingMarkCreate(OMOBJ *obj)
 void MdSingMarkUpdate(OMOBJ *obj)
 {
     s16 i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < 2; i++) {
         lbl_1_bss_CDC[i].x = 0.0f;
         lbl_1_bss_CDC[i].y = 0.0f;
         lbl_1_bss_CDC[i].z = 0.0f;
@@ -1847,7 +1848,7 @@ void MdSingMarkerObjInit(OMOBJ *obj)
     omSetStatBit(obj, OM_STAT_MODELPAUSE);
     for (i = 0; i < 4; i++) {
         if (i == 0) {
-            obj->mdlId[i] = Hu3DModelCreateData(DATANUM(DATA_mdsing, 0x14));
+            obj->mdlId[i] = Hu3DModelCreateData(DATANUM(DATA_mdsing, 14));
             obj->mtnId[i] = Hu3DMotionIDGet(obj->mdlId[0]);
         } else {
             obj->mdlId[i] = Hu3DModelLink(obj->mdlId[0]);
@@ -1909,6 +1910,7 @@ s16 MdSingCursorDirFind(s16 cur, s16 (*link)[9], s16 dir, s16 num)
 }
 
 /* fn_1_9E28 */
+#define MDSING_FABS(x) (((x) < 0.0f) ? -(x) : (x))
 s16 MdSingCursorMove(s16 padNo, s16 *cur, s16 (*link)[9], s16 num)
 {
     s16 next = 0;
@@ -1924,19 +1926,19 @@ s16 MdSingCursorMove(s16 padNo, s16 *cur, s16 (*link)[9], s16 num)
     } else if (HuPadDStkRep[padNo] & PAD_BUTTON_RIGHT) {
         stick.x = 1.0f;
     }
-    if (MDSING_ABS(stick.x) < 0.25f && MDSING_ABS(stick.y) < 0.25f) {
+    if (MDSING_FABS(stick.x) < 0.25f && MDSING_FABS(stick.y) < 0.25f) {
         return FALSE;
     }
     stick.z = sqrtf((stick.x * stick.x) + (stick.y * stick.y));
     stick.x /= stick.z;
     stick.y /= stick.z;
-    if (MDSING_ABS(stick.y) < 0.25f) {
+    if (MDSING_FABS(stick.y) < 0.25f) {
         if (stick.x > 0.0f) {
             dir = 0;
         } else {
             dir = 1;
         }
-    } else if (MDSING_ABS(stick.x) < 0.25f) {
+    } else if (MDSING_FABS(stick.x) < 0.25f) {
         if (stick.y > 0.0f) {
             dir = 2;
         } else {
@@ -1945,7 +1947,7 @@ s16 MdSingCursorMove(s16 padNo, s16 *cur, s16 (*link)[9], s16 num)
     } else {
         if (!padNo) {
         }
-        if (MDSING_ABS(stick.x) > MDSING_ABS(stick.y)) {
+        if (MDSING_FABS(stick.x) > MDSING_FABS(stick.y)) {
         if (stick.x > 0.0f) {
             if (stick.y > 0.0f) {
                 dir = 4;
@@ -2086,7 +2088,7 @@ void MdSingPanelFlip(s16 mdlNo, s16 animBase, s16 animNo, s16 time, s16 maxTime,
     }
     Hu3DModelRotGet(panel->mdlId, &rot);
     rot.y = MdSingLerp(0.0f, 180.0f * turnNum, time, maxTime);
-    if (MDSING_ABS(rot.y) >= 90.0f) {
+    if (MDSING_FABS(rot.y) >= 90.0f) {
         MdSingPanelAnimSetAll(mdlNo, animNo + animBase);
     }
     Hu3DModelRotSetV(panel->mdlId, &rot);
@@ -2147,16 +2149,15 @@ void MdSingPanelFuncStart(OMOBJ_FUNC func)
     }
 }
 
-/* fn_1_B998 */
-void MdSingPanelInit(void)
+/* fn_1_Bvoid MdSingPanelInit(void)
 {
     char *texName[4] = { "ys77120", "ys77121", "ys77060", "ys77061" };
     s16 i;
     s16 j;
-    for (i = 0; i < 21; i++) {
+    for (i = 0; i < 25; i++) {
         lbl_1_bss_11F4[i] = HuSprAnimDataRead(lbl_1_data_744[i]);
     }
-    for (i = 0; i < 21; i++) {
+    for (i = 0; i < 16; i++) {
         memset(&lbl_1_bss_E74[i], 0, sizeof(MDSING_MODEL));
         if (i == 0) {
             lbl_1_bss_E74[i].mdlId = Hu3DModelCreateData(DATANUM(DATA_mdsing, 0x19));
@@ -2171,6 +2172,8 @@ void MdSingPanelInit(void)
     }
     lbl_1_bss_24 = omAddObjEx(lbl_1_bss_0, 0x1000, 16, 16, -1, NULL);
 }
+LL);
+}
 
 /* fn_1_BBC8 */
 void MdSingPanelKill(void)
@@ -2179,7 +2182,7 @@ void MdSingPanelKill(void)
     s16 j;
     if (lbl_1_bss_24) {
         MdSingPanelStatSet(-1);
-        for (i = 20; i >= 0; i--) {
+        for (i = 15; i >= 0; i--) {
             for (j = 0; j < 4; j++) {
                 Hu3DAnimKill(lbl_1_bss_E74[i].animId[j]);
             }
@@ -2283,10 +2286,10 @@ void MdSingCharSelInit(OMOBJ *obj)
     s16 i;
     MDSING_PLAYER *player;
 
-    for (i = 0, player = lbl_1_bss_1308; i < 4; i++, player++) {
+    for (i = 0, player = lbl_1_bss_1308; i < 2; i++, player++) {
         if (player->com == 0 && player->state == 0) {
             lbl_1_data_AF4[player->charNo].owner = 1;
-            MdSingMarkerShow(i, &lbl_1_data_7A8[player->charNo + 14], player->padNo);
+            MdSingMarkerShow(i, &lbl_1_data_7A8[player->charNo + 10], player->padNo);
         }
     }
     obj->work[0] = 10;
@@ -2300,7 +2303,7 @@ void MdSingCharSelClose(OMOBJ *obj)
     s16 i;
     MDSING_PLAYER *player;
 
-    for (i = 0, player = lbl_1_bss_1308; i < 4; i++, player++) {
+    for (i = 0, player = lbl_1_bss_1308; i < 2; i++, player++) {
         if (player->com == 0 && player->state == 0) {
             MdSingMarkerHide(i);
         }
@@ -2357,7 +2360,7 @@ void MdSingComCharSelMain(OMOBJ *obj)
                 MdSingIconAOn(i, 4);
                 MdSingPanelAnimSet((s16)player->charNo, 0, (s16)player->charNo, 1);
                 MdSingPanelAnimSet((s16)player->charNo, 2, (s16)player->charNo, 1);
-                MdSingCursorEffSet(i, &lbl_1_data_7A8[player->charNo + 14], 4);
+                fn_1_341B8(i, &lbl_1_data_7A8[player->charNo + 14], 4);
                 for (j = 0; j < 4; j++) {
                     if (lbl_1_bss_1308[j].com == 1 && lbl_1_bss_1308[j].state == 0) {
                         break;
@@ -2409,7 +2412,7 @@ void MdSingComCharSelInit(OMOBJ *obj)
     s16 j;
     MDSING_PLAYER *player;
 
-    for (i = 0, player = lbl_1_bss_1308; i < 4; i++, player++) {
+    for (i = 0, player = lbl_1_bss_1308; i < 2; i++, player++) {
         if (player->com == 1 && player->state == 0) {
             for (j = 0; j < 11; j++) {
                 if (lbl_1_data_AF4[j].owner == -1) {
@@ -2418,8 +2421,7 @@ void MdSingComCharSelInit(OMOBJ *obj)
                     break;
                 }
             }
-            MdSingMarkerShow(i, &lbl_1_data_7A8[player->charNo + 14], 4);
-            break;
+            MdSingMarkerShow(i, &lbl_1_data_7A8[player->charNo + 10], 4);
         }
     }
     obj->work[0] = 10;
@@ -2433,7 +2435,7 @@ void MdSingComCharSelClose(OMOBJ *obj)
     s16 i;
     MDSING_PLAYER *player;
 
-    for (i = 0, player = lbl_1_bss_1308; i < 4; i++, player++) {
+    for (i = 0, player = lbl_1_bss_1308; i < 2; i++, player++) {
         if (player->com == 1 && player->state == 0) {
             lbl_1_data_AF4[player->charNo].owner = -1;
             MdSingMarkerHide(i);
@@ -2470,8 +2472,12 @@ void MdSingCharSelOpen(OMOBJ *obj)
         for (j = 0, player = lbl_1_bss_1308; j < 4; j++, player++) {
             player->state = 0;
             player->unk2 = 0;
+            player->com = 0;
+            if (j != 0) {
+                player->com = 1;
+            }
             player->comDif = 0;
-            player->charNo = j;
+            player->charNo = 0;
             player->padNo = j;
         }
     }
@@ -2483,7 +2489,7 @@ void MdSingCharSelOpen(OMOBJ *obj)
                 HuAudFXPlay(52);
                 lbl_1_bss_3C = 1;
             }
-            Hu3DModelPosSet(charP->mdlId, lbl_1_data_7A8[i + 14].x, lbl_1_data_7A8[i + 14].y, lbl_1_data_7A8[i + 14].z);
+            Hu3DModelPosSet(charP->mdlId, lbl_1_data_7A8[i + 10].x, lbl_1_data_7A8[i + 10].y, lbl_1_data_7A8[i + 10].z);
             Hu3DModelRotSet(charP->mdlId, 0.0f, 0.0f, 0.0f);
             Hu3DModelScaleSet(charP->mdlId, 0.0f, 0.0f, 0.0f);
             Hu3DModelAttrReset(charP->mdlId, 1);
@@ -2507,7 +2513,7 @@ void MdSingCharSelOutB(OMOBJ *obj)
     s16 i;
     s16 j;
     for (i = 0; i < 11; i++) {
-        for (j = 0; j < 4; j++) {
+        for (j = 0; j < 2; j++) {
             if (i == lbl_1_bss_1308[j].charNo) {
                 break;
             }
@@ -2517,8 +2523,8 @@ void MdSingCharSelOutB(OMOBJ *obj)
         }
     }
     if (obj->work[0] >= 10) {
-        for (i = 0; i < 4; i++) {
-            MdSingPanelMove((s16)lbl_1_bss_1308[i].charNo, obj->work[0] - 10, 10, &lbl_1_data_7A8[i + 25], 1.25f);
+        for (i = 0; i < 2; i++) {
+            MdSingPanelMove((s16)lbl_1_bss_1308[i].charNo, obj->work[0] - 10, 10, &lbl_1_data_7A8[i + 21], 1.25f);
         }
     }
     if (obj->work[0]++ > 20) {
@@ -2533,11 +2539,11 @@ void MdSingPlayerHide(OMOBJ *obj)
     s16 i;
     MDSING_PLAYER *player;
     if (obj->work[0] == 0) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < 2; i++) {
             lbl_1_bss_CDC[i].x = 0.0f;
         }
     }
-    for (i = 0, player = lbl_1_bss_1308; i < 4; i++, player++) {
+    for (i = 0, player = lbl_1_bss_1308; i < 2; i++, player++) {
         MdSingPanelSpinOut((s16)player->charNo, obj->work[0], 10);
     }
     if (obj->work[0]++ > 10) {
@@ -2551,7 +2557,7 @@ void MdSingComModelOut(OMOBJ *obj)
 {
     s16 i;
     if (obj->work[0] == 0) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < 2; i++) {
             lbl_1_bss_CDC[i].x = 0.0f;
         }
     }
@@ -2570,7 +2576,7 @@ void MdSingBoardFocus(s16 no)
     MDSING_MODEL *mdl = &lbl_1_bss_E74[no + 11];
     HuVecF vec;
     Hu3DModelPosGet(mdl->mdlId, &vec);
-    MdSingSmoothV(&vec, &lbl_1_data_7A8[no + 7], 5.0f);
+    MdSingSmoothV(&vec, &lbl_1_data_7A8[no + 6], 5.0f);
     Hu3DModelPosSetV(mdl->mdlId, &vec);
     if (mdl->time++ > 30) {
         mdl->time = 35;
@@ -2591,7 +2597,7 @@ void MdSingBoardFocus(s16 no)
 void MdSingBoardUnfocus(s16 no)
 {
     MDSING_MODEL *mdl = &lbl_1_bss_E74[no + 11];
-    Hu3DModelPosSetV(mdl->mdlId, &lbl_1_data_7A8[no + 1]);
+    Hu3DModelPosSetV(mdl->mdlId, &lbl_1_data_7A8[no + 3]);
     Hu3DModelRotSet(mdl->mdlId, 0.0f, 0.0f, 0.0f);
     Hu3DModelScaleSet(mdl->mdlId, 1.25f, 1.25f, 1.0f);
     mdl->time = 0;
@@ -2606,7 +2612,7 @@ void MdSingBoardSelUpdate(OMOBJ *obj)
         if (HuPadDStkRep[0] & PAD_BUTTON_LEFT) {
             lbl_1_bss_1340.boardNo--;
             if (lbl_1_bss_1340.boardNo < 0) {
-                lbl_1_bss_1340.boardNo += 6;
+                lbl_1_bss_1340.boardNo += 3;
             }
             obj->work[0] = 0;
             obj->work[1] = 0;
@@ -2618,7 +2624,7 @@ void MdSingBoardSelUpdate(OMOBJ *obj)
         }
         else if (HuPadDStkRep[0] & PAD_BUTTON_RIGHT) {
             lbl_1_bss_1340.boardNo++;
-            if (lbl_1_bss_1340.boardNo >= 6) {
+            if (lbl_1_bss_1340.boardNo >= 3) {
                 lbl_1_bss_1340.boardNo -= 6;
             }
             obj->work[0] = 0;
@@ -2630,7 +2636,7 @@ void MdSingBoardSelUpdate(OMOBJ *obj)
             }
         }
     }
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < 3; i++) {
         if (i == lbl_1_bss_1340.boardNo) {
             MdSingBoardFocus(i);
         }
@@ -2644,11 +2650,11 @@ void MdSingBoardSelUpdate(OMOBJ *obj)
 void MdSingBoardSelStart(OMOBJ *obj)
 {
     s16 i;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < 3; i++) {
         lbl_1_bss_E74[i + 11].time = 0;
     }
-    MdSingIconOpen(0, lbl_1_data_7A8, -240.0f, 0.0f);
-    MdSingIconOpen(1, lbl_1_data_7A8, 240.0f, 0.0f);
+    MdSingIconOpen(0, lbl_1_data_7A8, -200.0f, 0.0f);
+    MdSingIconOpen(1, lbl_1_data_7A8, 200.0f, 0.0f);
     obj->work[0] = 10;
     obj->objFunc = MdSingBoardSelUpdate;
     lbl_1_bss_24->mtnId[0] = 1;
@@ -2664,7 +2670,7 @@ void MdSingBoardRotReset(OMOBJ *obj)
         HuSprAttrSet(lbl_1_bss_1292[2], 1, 4);
         lbl_1_data_AC8[1] = 0;
     }
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < 3; i++) {
         lbl_1_bss_E74[i + 11].time = 0;
         MdSingPanelRotReset(i + 11, 0.0f, obj->work[0], 10);
     }
@@ -2680,16 +2686,16 @@ void MdSingBoardAppear(OMOBJ *obj)
     s16 i;
     lbl_1_bss_1340.boardNo = 0;
     if (obj->work[0] == 0) {
-        for (i = 0; i < 6; i++) {
+        for (i = 0; i < 3; i++) {
             MdSingPanelAnimSetAll(i + 11, i + 12);
             if (lbl_1_data_912[i] == 0) {
-                MdSingPanelAnimSet(i + 11, 2, 20, -1);
-                MdSingPanelAnimSet(i + 11, 3, 20, -1);
+                MdSingPanelAnimSet(i + 11, 2, 24, -1);
+                MdSingPanelAnimSet(i + 11, 3, 24, -1);
             }
         }
     }
-    for (i = 0; i < 6; i++) {
-        MdSingPanelSpinIn(i + 11, obj->work[0], 10, &lbl_1_data_7A8[i + 1], 1.25f);
+    for (i = 0; i < 3; i++) {
+        MdSingPanelSpinIn(i + 11, obj->work[0], 10, &lbl_1_data_7A8[i + 3], 1.25f);
     }
     if (obj->work[0]++ > 10) {
         Hu3DZClearLayerSet(2);
@@ -2716,20 +2722,20 @@ void MdSingBoardDecide(OMOBJ *obj)
 {
     s16 i;
     HuVecF rot;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < 3; i++) {
         if (i != lbl_1_bss_1340.boardNo) {
             MdSingPanelSpinOut(i + 11, obj->work[0], 10);
         }
     }
     if (obj->work[0] >= 10) {
-        MdSingPanelMove(lbl_1_bss_1340.boardNo + 11, obj->work[0] - 10, 10, &lbl_1_data_7A8[13], 1.5f);
+        MdSingPanelMove(lbl_1_bss_1340.boardNo + 11, obj->work[0] - 10, 10, &lbl_1_data_7A8[9], 1.5f);
         Hu3DModelRotGet(lbl_1_bss_E74[lbl_1_bss_1340.boardNo + 11].mdlId, &rot);
         rot.y += 54.0f;
         Hu3DModelRotSetV(lbl_1_bss_E74[lbl_1_bss_1340.boardNo + 11].mdlId, &rot);
     }
     if (obj->work[0] == 20) {
         Hu3DLayerHookReset(2);
-        fn_1_33FC0(&lbl_1_data_7A8[13]);
+        fn_1_33FC0(&lbl_1_data_7A8[9]);
         HuAudFXPlay(0x49E);
         MdSingPicSet(lbl_1_bss_1340.boardNo);
         Hu3DModelAttrSet(lbl_1_bss_E74[lbl_1_bss_1340.boardNo + 11].mdlId, HU3D_ATTR_DISPOFF);
@@ -2753,7 +2759,7 @@ void MdSingMdlSpinHide(OMOBJ *obj)
         mainObj->work[2] = 2;
         mainObj->work[3] = 0;
     }
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < 3; i++) {
         time = obj->work[0];
         model = &lbl_1_bss_E74[(s16)(i + 11)];
         if (time == 0) {
@@ -2963,12 +2969,12 @@ void MdSingRuleSelectStart(OMOBJ *obj)
 {
     HuVecF pos;
 
-    Hu3DModelPosGet(lbl_1_bss_E74[lbl_1_bss_1340.boardNo + 21].mdlId, &pos);
+    Hu3DModelPosGet(lbl_1_bss_E74[lbl_1_bss_1340.playerNum + 14].mdlId, &pos);
     MdSingIconOpen(2, &pos, 0.0f, -65.0f);
     MdSingIconOpen(3, &pos, 0.0f, 65.0f);
     pos.x = 0.0f;
-    MdSingIconOpen(4, &pos, -220.0f, 0.0f);
-    MdSingIconOpen(5, &pos, 220.0f, 0.0f);
+    MdSingIconOpen(4, &pos, -120.0f, 0.0f);
+    MdSingIconOpen(5, &pos, 120.0f, 0.0f);
     obj->work[0] = 10;
     obj->objFunc = fn_1_13D38;
     lbl_1_bss_24->mtnId[0] = 1;
@@ -3079,11 +3085,9 @@ void MdSingAllKill(void)
     MdSingStageKill(lbl_1_bss_4);
     MdSingPicKill(lbl_1_bss_8);
     MdSingHostKill(lbl_1_bss_C);
-    MdSingHostKill(lbl_1_bss_10);
     MdSingCharMdlKill(lbl_1_bss_10);
-    MdSingInfoWinKill();
     MdSingMarkerObjKill(lbl_1_bss_18[0]);
-    MdSingParticleKill();
+    fn_1_33D84();
     MdSingPanelKill();
     MdSingWinKill();
     MdSingLightKill();
@@ -3161,7 +3165,7 @@ void MdSingInit(void)
     fn_1_33264(lbl_1_bss_0);
     lbl_1_bss_4 = omAddObjEx(lbl_1_bss_0, 0x1000, 16, 16, -1, MdSingStageCreate);
     lbl_1_bss_8 = omAddObjEx(lbl_1_bss_0, 0x1000, 16, 16, -1, MdSingPicCreate);
-    lbl_1_bss_C = omAddObjEx(lbl_1_bss_0, 0x1000, 16, 16, -1, MdSingHostBCreate);
+    lbl_1_bss_C = omAddObjEx(lbl_1_bss_0, 0x1000, 16, 16, -1, MdSingHostACreate);
     lbl_1_bss_10 = omAddObjEx(lbl_1_bss_0, 0x1000, 16, 32, -1, MdSingCharMdlCreate);
     lbl_1_bss_14 = omAddObjEx(lbl_1_bss_0, 0x1000, 16, 16, -1, MdSingMarkUpdate);
     lbl_1_bss_18[0] = omAddObjEx(lbl_1_bss_0, 0x1000, 16, 16, -1, MdSingMarkerObjInit);
@@ -3201,21 +3205,22 @@ void MdSingDataClose(void)
 /* ObjectSetup */
 void ObjectSetup(void)
 {
-    s16 charNo;
     s16 stat;
+    s16 charNo;
     OSReport("\n-----===== MARIO PARTY 6 :: SINGLE MODE =====-----\n\n");
     lbl_1_bss_28 = omovlevtno;
     lbl_1_bss_2C = omovlstat;
-    stat = GwPlayer[0].mgCoinBonus;
-    OSReport("%d - stat %d\n", lbl_1_bss_28, stat);
+    charNo = GwPlayer[0].mgCoinBonus;
+    OSReport("%d - charNo %d\n", lbl_1_bss_28, charNo);
     if (lbl_1_bss_28 == 1) {
-        charNo = GwPlayer[0].mgCoinBonus;
-        if (charNo == 0) {
+        stat = GwPlayer[0].mgCoinBonus;
+        if (stat == 0) {
             MdSingRetryInit();
             return;
         }
     }
     HuDataDirCloseAll();
+    CharDataClose(-1);
     MdSingARamFree();
     MdSingUnlockInit();
     MdSingInit();
