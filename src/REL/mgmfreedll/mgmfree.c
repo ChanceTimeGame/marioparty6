@@ -1,4 +1,6 @@
 /* @@HEAD@@ */
+/* HuAudSStreamFadeOut is called without a prototype */
+#define HuAudSStreamFadeOut HuAudSStreamFadeOut_proto
 #include "REL/mgmfreedll.h"
 #include "game/armem.h"
 /* Retail calls these unprototyped (extsh on s16 arguments) */
@@ -35,6 +37,8 @@ int sprintf();
 #include "dolphin.h"
 
 #include "datadir_enum.h"
+#undef HuAudSStreamFadeOut
+int HuAudSStreamFadeOut();
 
 /* frandmod and rand8 are called unprototyped: game/frand.h stays out of this unit */
 

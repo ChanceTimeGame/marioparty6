@@ -1,7 +1,11 @@
 #define HuAudSStreamFadeOut HuAudSStreamFadeOut_proto
+/* HuPrcVSleep is called without a prototype */
+#define HuPrcVSleep HuPrcVSleep_proto
 #include "REL/mikeactdll.h"
 #include "math.h"
 #include "stdio.h"
+#undef HuPrcVSleep
+int HuPrcVSleep();
 #undef HuAudSStreamFadeOut
 int HuAudSStreamFadeOut();
 
