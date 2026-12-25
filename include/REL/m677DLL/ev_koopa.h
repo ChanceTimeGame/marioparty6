@@ -24,6 +24,7 @@ private:
     /* size 0x14 */
     struct CFall {
         CFall();
+        bool update();
 
         Vec pos;    /* 0x00 */
         float vel;  /* 0x0C */

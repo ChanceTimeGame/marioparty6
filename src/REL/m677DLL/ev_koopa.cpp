@@ -81,26 +81,28 @@ void CEvKoopa::procSurprise()
     }
 }
 
-void CEvKoopa::procFall()
+/* true at the end */
+inline bool CEvKoopa::CFall::update()
 {
-    CFall *fall = m_fall.get();
     CHost &host = *CHost::getInstance();
-    bool endF;
 
-    if (fall->pos.y > fall->goal) {
-        fall->pos.y += fall->vel;
-        fall->vel -= s_gravity;
-        host.setPos(&fall->pos);
-        if (fall->pos.y < -100.0f) {
+    if (pos.y > goal) {
+        pos.y += vel;
+        vel -= s_gravity;
+        host.setPos(&pos);
+        if (pos.y < -100.0f) {
             host.resetShadow();
         }
-        endF = false;
-    } else {
-        fall->pos.y = fall->goal;
-        fall->vel = 0.0f;
-        endF = host.isMotEnd();
+        return false;
     }
-    if (endF) {
+    pos.y = goal;
+    vel = 0.0f;
+    return host.isMotEnd();
+}
+
+void CEvKoopa::procFall()
+{
+    if (m_fall->update()) {
         setProc(0);
     }
 }
