@@ -2840,7 +2840,7 @@ void fn_1_C398(int playerNo)
     mbWipeDissolveFadeOutTime(1);
     mbObjMotionTimeSet(work->unk180, 0.0f);
     mbObjMotionSpeedSet(work->unk180, 0.0f);
-    mbObjMotionTimeSet(work->unk184, 0.5f * mbObjMotionMaxTimeGet(work->unk184));
+    mbObjMotionTimeSet(work->unk184, mbObjMotionMaxTimeGet(work->unk184) / 2.0f);
     mbObjMotionTimeSet(work->unk188, mbObjMotionMaxTimeGet(work->unk188) / 3.0f);
     mbObjMotionTimeSet(work->unk18C, 0.0f);
     mbObjMotionSpeedSet(work->unk18C, 0.0f);

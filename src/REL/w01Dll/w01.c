@@ -3524,7 +3524,7 @@ void fn_1_DEA4(void)
     }
 }
 
-static inline void W01PlayerMasuNextSet(int playerNo, s16 num)
+static inline void W01PlayerMasuNextSet(int playerNo, int num)
 {
     mbPlayerWorkGet(playerNo)->masuNext = num;
 }
@@ -4776,7 +4776,7 @@ void fn_1_1330C(void)
     lbl_1_bss_48C.z += 0.1f * (lbl_1_bss_480.z - lbl_1_bss_48C.z);
     if (frandf() < 0.01f) {
         dayF = GwSystem.curTime == 0;
-        lbl_1_bss_480.x = (100.0f * (8.0f * frandf())) + (dayF ? 100.0f : 800.0f);
+        lbl_1_bss_480.x = (dayF ? 100.0f : 800.0f) + (100.0f * (8.0f * frandf()));
         lbl_1_bss_480.y = 0.0f;
         lbl_1_bss_480.z = 0.0f;
     }
