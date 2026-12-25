@@ -1282,33 +1282,13 @@ void MdSingPlayerJumpUpdate(OMOBJ *obj)
     s16 i;
     MDSING_PLAYER *player;
     MDSING_PATH *jump;
-    HU3D_MODELID mdlId;
-    float t;
     HuVecF sePos;
-    HuVecF rot;
-    HuVecF mdlPos;
-    HuVecF pos;
     for (i = 0, player = &lbl_1_bss_1308[i]; i < 2; i++, player++) {
         jump = &lbl_1_bss_CF4[i];
         if (jump->mode != 1) {
             continue;
         }
-        mdlId = obj->mdlId[player->charNo];
-        t = MdSingLerp(0.0f, 1.0f, jump->time, jump->maxTime);
-        MdSingBezierV(&pos, t, &jump->pos[0], &jump->pos[1], &jump->pos[2]);
-        Hu3DModelPosGet(mdlId, &mdlPos);
-        Hu3DModelRotGet(mdlId, &rot);
-        mdlPos.x -= pos.x;
-        mdlPos.z -= pos.z;
-        mdlPos.y = -HuAtan(mdlPos.x, -mdlPos.z);
-        if (rot.y - mdlPos.y > 180.0f) {
-            rot.y -= 360.0f;
-        } else if (rot.y - mdlPos.y < -180.0f) {
-            rot.y += 360.0f;
-        }
-        rot.y = MdSingSmooth(rot.y, mdlPos.y, 10.0f);
-        Hu3DModelPosSet(mdlId, pos.x, pos.y, pos.z);
-        Hu3DModelRotSet(mdlId, 0.0f, rot.y, 0.0f);
+        MdSingModelBezierMove(obj->mdlId[player->charNo], &jump->pos[0], &jump->pos[1], &jump->pos[2], jump->time, jump->maxTime);
         if ((jump->time += 1.0f) > jump->maxTime) {
             jump->mode = 2;
             Hu3DModelAttrSet(obj->mdlId[player->charNo], HU3D_ATTR_DISPOFF);
