@@ -14,16 +14,27 @@ REL/m677DLL/tu_1CE0.cpp:
 	.text       start:0x00001CE0 end:0x000032E8
 	.ctors      start:0x00000004 end:0x00000008
 
-REL/m677DLL/tu_32E8.cpp:
+REL/m677DLL/camera_obj.cpp:
 	.text       start:0x000032E8 end:0x00003A10
 	.ctors      start:0x00000008 end:0x0000000C
+	.rodata     start:0x00000258 end:0x00000308
+	.data       start:0x00000118 end:0x00000140
+	.bss        start:0x00000030 end:0x0000003C
 
-REL/m677DLL/tu_3A10.cpp:
-	.text       start:0x00003A10 end:0x000041BC
+REL/m677DLL/com.cpp:
+	.text       start:0x00003A10 end:0x00003D4C
+	.rodata     start:0x00000308 end:0x00000318
+	.data       start:0x00000140 end:0x00000188
+
+REL/m677DLL/shaft.cpp:
+	.text       start:0x00003D4C end:0x000041CC
 	.ctors      start:0x0000000C end:0x00000010
+	.rodata     start:0x00000318 end:0x00000340
+	.data       start:0x00000188 end:0x000001C0
+	.bss        start:0x00000040 end:0x00000048
 
-REL/m677DLL/tu_41BC.cpp:
-	.text       start:0x000041BC end:0x00006A20
+REL/m677DLL/effect.cpp:
+	.text       start:0x000041CC end:0x00006A20
 	.ctors      start:0x00000010 end:0x00000014
 
 REL/m677DLL/tu_6A20.cpp:

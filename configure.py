@@ -2420,9 +2420,10 @@ config.libs = [
         objects={
             Object(NonMatching, "REL/m677DLL/tu_0000.cpp"),
             Object(NonMatching, "REL/m677DLL/tu_1CE0.cpp"),
-            Object(NonMatching, "REL/m677DLL/tu_32E8.cpp"),
-            Object(NonMatching, "REL/m677DLL/tu_3A10.cpp"),
-            Object(NonMatching, "REL/m677DLL/tu_41BC.cpp"),
+            Object(Matching, "REL/m677DLL/camera_obj.cpp"),
+            Object(Matching, "REL/m677DLL/com.cpp"),
+            Object(Matching, "REL/m677DLL/shaft.cpp"),
+            Object(NonMatching, "REL/m677DLL/effect.cpp"),
             Object(NonMatching, "REL/m677DLL/tu_6A20.cpp"),
             Object(NonMatching, "REL/m677DLL/tu_84E0.cpp"),
             Object(NonMatching, "REL/m677DLL/tu_9A14.cpp"),
