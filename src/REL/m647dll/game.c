@@ -652,15 +652,13 @@ void fn_1_3B54(M647_PLAYER *player, HuVecF *pos)
             }
             if (player->unk20 > 20) {
                 if (HuPadStkX[player->padNo] > 20) {
-                    lane = fn_1_3AB4(player->unk38, 1);
-                    if (lane != -1) {
+                    if ((lane = fn_1_3AB4(player->unk38, 1)) != -1) {
                         player->unk38 = lane;
                         fn_1_64A4();
                         player->unk20 = 0;
                     }
                 } else if (HuPadStkX[player->padNo] < -20) {
-                    lane = fn_1_3AB4(player->unk38, -1);
-                    if (lane != -1) {
+                    if ((lane = fn_1_3AB4(player->unk38, -1)) != -1) {
                         player->unk38 = lane;
                         fn_1_64A4();
                         player->unk20 = 0;
@@ -689,8 +687,7 @@ void fn_1_3B54(M647_PLAYER *player, HuVecF *pos)
                     rnd = 0;
                 }
                 if (rnd != 0) {
-                    lane = fn_1_3AB4(player->unk38, -1);
-                    if (lane != -1) {
+                    if ((lane = fn_1_3AB4(player->unk38, -1)) != -1) {
                         player->unk38 = lane;
                         player->unk40++;
                         fn_1_64A4();

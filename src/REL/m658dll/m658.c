@@ -276,9 +276,12 @@ M658_MDLDEF *fn_1_753C(s32 no);
 
 static inline void PlayerSetMotion(MGPLAYER *playerP, u16 motNo, float start, float end, u32 attr)
 {
+    u16 no;
+
     if (playerP->motNo != motNo) {
         CharMotionShiftSet(playerP->charNo, playerP->omObj->mtnId[motNo], start, end, attr);
-        playerP->motNo = motNo;
+        no = motNo;
+        playerP->motNo = no;
     }
 }
 

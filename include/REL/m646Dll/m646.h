@@ -299,7 +299,7 @@ void fn_1_436C(M646COLLOBJ *b, HSF_OBJECT *obj);
 void fn_1_43A0(M646COLLOBJ *b);
 s32 fn_1_4804(M646COLLOBJ *b, HuVecF *pos);
 s32 fn_1_48A4(M646COLLOBJ *b, HuVecF *pos);
-void fn_1_48DC(M646COLLCYL *b, HSF_OBJECT *objs, s16 mdlId, char *name);
+s32 fn_1_48DC(M646COLLCYL *b, HSF_OBJECT *objs, s16 mdlId, char *name);
 void fn_1_4DD0(M646COLLCYL *b);
 void fn_1_4E28(OMOBJMAN *objman);
 void fn_1_4ED0(void);

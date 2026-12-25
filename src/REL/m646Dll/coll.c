@@ -659,7 +659,7 @@ s32 fn_1_48A4(M646COLLOBJ *b, HuVecF *pos)
     return 1;
 }
 
-void fn_1_48DC(M646COLLCYL *b, HSF_OBJECT *objs, s16 mdlId, char *name)
+s32 fn_1_48DC(M646COLLCYL *b, HSF_OBJECT *objs, s16 mdlId, char *name)
 {
     HSF_OBJECT *object;
     HSF_FACE *face;
@@ -706,8 +706,7 @@ void fn_1_48DC(M646COLLCYL *b, HSF_OBJECT *objs, s16 mdlId, char *name)
     memset(b->segOld, 0, size);
     b->objNum = 1;
     size = b->objNum * sizeof(Mtx);
-    mtx = HuMemDirectMallocNum(HEAP_HEAP, size, HU_MEMNUM_OVL);
-    b->mtx = mtx;
+    b->mtx = mtx = HuMemDirectMallocNum(HEAP_HEAP, size, HU_MEMNUM_OVL);
     memset(mtx, 0, size);
     Hu3DModelObjPosGet(mdlId, name, &pos);
     b->xf.pos.x = pos.x;

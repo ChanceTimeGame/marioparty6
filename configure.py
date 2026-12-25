@@ -794,7 +794,7 @@ config.libs = [
         "m650dll",
         objects={
             Object(Matching, "REL/m650dll/m650.c"),
-            Object(NonMatching, "REL/m650dll/player.c"),
+            Object(Matching, "REL/m650dll/player.c"),
             Object(Matching, "REL/m650dll/obst.c"),
         },
     ),
@@ -886,14 +886,14 @@ config.libs = [
     Rel(
         "m629Dll",
         objects={
-            Object(NonMatching, "REL/m629Dll/m629.c"),
+            Object(Matching, "REL/m629Dll/m629.c"),
         },
     ),
     Rel(
         "m640dll",
         objects={
             Object(Matching, "REL/m640dll/m640.c"),
-            Object(NonMatching, "REL/m640dll/object.c"),
+            Object(Matching, "REL/m640dll/object.c"),
         },
     ),
     Rel(
@@ -1067,7 +1067,7 @@ config.libs = [
         objects={
             Object(Matching, "REL/m646Dll/m646.c"),
             Object(Matching, "REL/m646Dll/ball.c"),
-            Object(NonMatching, "REL/m646Dll/coll.c"),
+            Object(Matching, "REL/m646Dll/coll.c"),
             Object(Matching, "REL/m646Dll/stage.c"),
             Object(Matching, "REL/m646Dll/player.c"),
             Object(Matching, "REL/m646Dll/target.c"),
@@ -1082,7 +1082,7 @@ config.libs = [
             Object(Matching, "REL/m649Dll/m649.c"),
             Object(Matching, "REL/m649Dll/lib.c"),
             Object(NonMatching, "REL/m649Dll/player.c"),
-            Object(NonMatching, "REL/m649Dll/object.c"),
+            Object(Matching, "REL/m649Dll/object.c"),
             Object(Matching, "REL/m649Dll/draw.c"),
             Object(Matching, "REL/m649Dll/score.c"),
         },
@@ -1143,7 +1143,8 @@ config.libs = [
         "m662dll",
         objects={
             Object(Matching, "REL/m662dll/m662.c"),
-            Object(NonMatching, "REL/m662dll/game.c"),
+            Object(Matching, "REL/m662dll/game.c"),
+            Object(Matching, "REL/m662dll/mode.c"),
             Object(Matching, "REL/m662dll/stage.c"),
             Object(Matching, "REL/m662dll/end.c"),
         },
@@ -1166,7 +1167,7 @@ config.libs = [
         "m647dll",
         objects={
             Object(Matching, "REL/m647dll/m647.c"),
-            Object(NonMatching, "REL/m647dll/game.c"),
+            Object(Matching, "REL/m647dll/game.c"),
             Object(NonMatching, "REL/m647dll/stage.c"),
             Object(Matching, "REL/m647dll/confetti.c"),
         },
