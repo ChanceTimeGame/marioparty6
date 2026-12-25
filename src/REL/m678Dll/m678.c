@@ -255,9 +255,10 @@ void fn_1_106D0(s16 mode, s16 frameNo)
 void fn_1_10700(OMOBJ *obj)
 {
     M678_WORK *works[4];
-    s32 frameNo;
     s32 i;
+    s32 k;
     s32 j;
+    s32 frameNo;
     s32 num;
 
     frameNo = MgSeqFrameNoGet();
@@ -277,8 +278,10 @@ void fn_1_10700(OMOBJ *obj)
         }
         if (lbl_1_bss_174[i].num > 0) {
             if (seTbl[i] != -1) {
-                s32 seNo = lbl_1_bss_174[i].seNo = HuAudFXPlay(seTbl[i]);
+                s32 seNo;
 
+                seNo = HuAudFXPlay(seTbl[i]);
+                lbl_1_bss_174[i].seNo = seNo;
                 if (lbl_1_bss_8 > 1 && i != 16 && i != 17) {
                     HuAudFXPanning(seNo, (i % 2) ? 80 : 48);
                 }
@@ -289,6 +292,9 @@ void fn_1_10700(OMOBJ *obj)
     frameNo = MgSeqFrameNoGet();
     lbl_1_bss_154 = MgSeqModeGet();
     switch (lbl_1_bss_154) {
+        case 0:
+        case 1:
+            break;
         case 2:
             lbl_1_data_110[0] = 30;
             if (frameNo == 20) {
@@ -297,6 +303,9 @@ void fn_1_10700(OMOBJ *obj)
             if (!WipeCheck()) {
                 MgSeqModeNext();
             }
+            break;
+        case 3:
+        case 4:
             break;
         case 5:
             if (frameNo == 0) {
@@ -321,17 +330,19 @@ void fn_1_10700(OMOBJ *obj)
                 if (lbl_1_data_1EC == 4) {
                     MgSeqWinnerSet(-1, -1, -1, -1);
                 } else {
-                    s32 winner[4] = { -1, -1, -1, -1 };
-
                     num = 0;
-                    for (j = 0; j < lbl_1_bss_8; j++) {
-                        if (works[j]->unk58 == 1) {
-                            winner[num] = works[j]->charNo;
-                            num += (num < 4);
-                            GWMgCoinBonusSet(works[j]->playerNo, 10);
+                    {
+                        s32 winner[4] = { -1, -1, -1, -1 };
+
+                        for (j = 0; j < lbl_1_bss_8; j++) {
+                            if (works[j]->unk58 == 1) {
+                                winner[num] = works[j]->charNo;
+                                num += (num < 4);
+                                GWMgCoinBonusSet(works[j]->playerNo, 10);
+                            }
                         }
+                        MgSeqWinnerSet(winner[0], winner[1], winner[2], winner[3]);
                     }
-                    MgSeqWinnerSet(winner[0], winner[1], winner[2], winner[3]);
                 }
             }
             break;
@@ -340,11 +351,11 @@ void fn_1_10700(OMOBJ *obj)
             break;
         case 8:
             if (frameNo == 1) {
-                for (j = 0; j < lbl_1_bss_8; j++) {
-                    i = (lbl_1_bss_8 == 1) ? (lbl_1_bss_34 ? 2 : 3) : ((works[j]->unk58 == 1) ? 2 : 3);
-                    Hu3DMotionShiftSet(lbl_1_bss_15C[j]->mdlId[2], lbl_1_bss_15C[j]->mtnId[i], lbl_1_data_50[i], lbl_1_data_4C[i], lbl_1_data_48[i] ? 0 : HU3D_MOTATTR_LOOP);
+                for (k = 0; k < lbl_1_bss_8; k++) {
+                    i = (lbl_1_bss_8 == 1) ? (lbl_1_bss_34 ? 2 : 3) : ((works[k]->unk58 == 1) ? 2 : 3);
+                    Hu3DMotionShiftSet(lbl_1_bss_15C[k]->mdlId[2], lbl_1_bss_15C[k]->mtnId[i], lbl_1_data_50[i], lbl_1_data_4C[i], lbl_1_data_48[i] ? 0 : HU3D_MOTATTR_LOOP);
                     if ((lbl_1_bss_8 == 1 || lbl_1_data_1EC == 4) && i == 3) {
-                        CharFXPlay(works[j]->charNo, 585);
+                        CharFXPlay(works[k]->charNo, 585);
                     }
                 }
                 if (lbl_1_bss_8 == 1 && lbl_1_bss_34) {
@@ -354,6 +365,10 @@ void fn_1_10700(OMOBJ *obj)
                     HuAudJinglePlay(68);
                 }
             }
+            break;
+        case 9:
+        case 10:
+        case 11:
             break;
     }
 }
