@@ -2484,7 +2484,9 @@ config.libs = [
     Rel(
         "m699Dll",
         objects={
-            Object(NonMatching, "REL/m699Dll/m699.c"),
+            Object(Matching, "REL/m699Dll/m699.c"),
+            Object(Matching, "REL/m699Dll/lib.c"),
+            Object(Matching, "REL/m699Dll/player.c"),
             Object(Matching, "REL/m699Dll/object.c"),
             Object(NonMatching, "REL/m699Dll/draw.c"),
             Object(Matching, "REL/m699Dll/score.c"),

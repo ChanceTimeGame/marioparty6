@@ -46,6 +46,10 @@ OMOBJ *lbl_1_bss_7B8[128];
 M699_COL lbl_1_bss_4C4[7];
 OMOBJ *lbl_1_bss_4C0;
 
+M699_PLAYERPARAM lbl_1_data_688[2] = {
+    { 70.0f, 180.0f, 13.333333f, 26.666666f, -2.5f, 11.666667f, 1.2f, 1.5f, 0.45f, 1.3f, 0.9f, -48.0f, 72.0f, 55.0f, 0.0f, 80.0f, 80.0f, 100.0f, 0, 4, 2.0f, 5, 2.0f, 8, 9, 2.0f, 10, 1.5f, 6, 7, 17, 16, 15, 11, 12, 13, 14, 18, 7 },
+    { 100.0f, 250.0f, 9.166667f, 36.666668f, -4.1666665f, 26.666666f, 1.5f, 1.8f, 0.4f, 1.35f, 0.8f, -35.0f, 110.0f, 50.0f, 30.0f, 80.0f, 80.0f, 100.0f, 0, 4, 3.0f, 5, 1.5f, 8, 9, 3.0f, 10, 1.0f, 6, 7, 17, 16, 15, 11, 12, 13, 14, 18, 7 },
+};
 M699_MOTDEF lbl_1_data_7C0[20] = {
     { -1, 0.0f, 0 },
     { 18, 0.0f, 0 },
@@ -254,14 +258,14 @@ void fn_1_10218(OMOBJ *obj, s32 motNo)
 
     if (motNo == -1) {
         base->motNo = -1;
-        base->shiftF = 0;
+        base->motLockF = 0;
     } else if (base->motNo != motNo && motNo < 19) {
         motId = obj->mtnId[motNo];
         work->motCnt = 0;
         base->motTime = 0;
         if (motId == -1) {
             base->motNo = -1;
-            base->shiftF = 0;
+            base->motLockF = 0;
         } else {
             mot = &work->def->mot[motNo];
             attr = mot->attr;
@@ -305,8 +309,8 @@ void fn_1_10404(OMOBJ *obj)
     base->rot.x = base->rot.z = 0.0f;
     Hu3DModelPosSetV(modelId, &base->pos);
     Hu3DModelRotSetV(modelId, &base->rot);
-    if (base->shiftF && fn_1_10370(obj)) {
-        base->shiftF = 0;
+    if (base->motLockF && fn_1_10370(obj)) {
+        base->motLockF = 0;
     }
     work->motCnt++;
 }
@@ -641,7 +645,7 @@ void fn_1_11604(OMOBJ *obj)
     if (work->dribbleF) {
         if (owner != NULL) {
             param = &owner->param;
-            base->pos.y = 15.0 + fabs(param->dribbleY * sin(M_PI * owner->dribbleAngle / 180.0));
+            base->pos.y = 15.0 + fabs(param->ballOfsY * sin(M_PI * owner->dribbleAngle / 180.0));
             base->vel.x = base->vel.y = base->vel.z = 0.0f;
             base->col.moveF = 1.0f;
             angle = 150.0f;
@@ -860,7 +864,7 @@ void fn_1_126A8(OMOBJ *obj)
             work->mode++;
             work->time = 0;
             fn_1_10218(obj, 1);
-            base->shiftF = 1;
+            base->motLockF = 1;
         case 3:
             if (++work->time < 12.0) {
                 break;
@@ -871,14 +875,14 @@ void fn_1_126A8(OMOBJ *obj)
             owner = fn_1_14B68(NULL, 1.0f, &ballVel, NULL);
             fn_1_435C(2344, &ballPos);
         case 4:
-            if (base->shiftF) {
+            if (base->motLockF) {
                 break;
             }
             work->mode++;
             work->time = 0;
             fn_1_10218(obj, 4);
         case 5:
-            if (base->shiftF) {
+            if (base->motLockF) {
                 break;
             }
             value = -6.6666665f;
@@ -938,12 +942,12 @@ void fn_1_1317C(OMOBJ *obj)
     M699_COL *col;
 
     obj->work[0] = no + 4;
-    base->playerNo = no;
-    base->unk70 = 2;
-    base->posNo = base->playerNo + 4;
-    base->unkC8 = 1;
-    base->unkCC = no + 4;
-    base->unkD0 = 0;
+    base->teamNo = no;
+    base->memberNo = 2;
+    base->posNo = base->teamNo + 4;
+    base->comF = 1;
+    base->comDif = no + 4;
+    base->comMode = 0;
     base->itemF = 0;
     if (no == 0) {
         base->itemMdlId = fn_1_4CB0(fn_1_10B8(22));
@@ -954,7 +958,7 @@ void fn_1_1317C(OMOBJ *obj)
     Hu3DModelLayerSet(base->itemMdlId, 5);
     base->param = lbl_1_data_688[no];
     fn_1_6154(base);
-    base->dispF = 1;
+    base->shadowF = 1;
     col = &base->col;
     col->flag = 0;
     col->mask = 23;
