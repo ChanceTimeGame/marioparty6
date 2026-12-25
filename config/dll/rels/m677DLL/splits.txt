@@ -124,9 +124,12 @@ REL/m677DLL/ev_bombhey.cpp:
 	.data       start:0x00000888 end:0x000008F8
 	.bss        start:0x000000C0 end:0x000000D0
 
-REL/m677DLL/tu_EBC8.cpp:
+REL/m677DLL/ev_wanwan.cpp:
 	.text       start:0x0000EBC8 end:0x000108B0
 	.ctors      start:0x00000038 end:0x0000003C
+	.rodata     start:0x00000820 end:0x00000900
+	.data       start:0x000008F8 end:0x00000A30
+	.bss        start:0x000000D0 end:0x00000110
 
 REL/m677DLL/tu_108B0.cpp:
 	.text       start:0x000108B0 end:0x00012DF8
