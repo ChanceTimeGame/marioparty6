@@ -7,7 +7,7 @@ by hand.
 *bytes*: size of the original function. Functions at 0% either have no C yet or have C whose
 shape differs from the original (functions merged or split, wrong inlining).
 
-**Summary:** 14,750 functions short of 100%: 83 at 95% or better, 156 at 80-95%, 64 below 80%, 14,447 at 0%; in 433 units.
+**Summary:** 15,081 functions short of 100%: 84 at 95% or better, 157 at 80-95%, 66 below 80%, 14,774 at 0%; in 437 units.
 
 ## Started, not matching yet
 
@@ -44,6 +44,7 @@ order or one wrong type.
 | 98.61% | `_BodyMeshCylCol` | `main/game/colman` | 4,608 |
 | 98.59% | `MgRouletteExec` | `main/board/mgcall` | 3,412 |
 | 98.54% | `MdPartyHostWalkIn` | `mdpartydll/REL/mdpartydll/mdparty` | 824 |
+| 98.53% | `fn_1_78C` | `m678Dll/REL/m678Dll/m678` | 5,180 |
 | 98.49% | `fn_1_3618` | `w04Dll/REL/w04Dll/w04` | 3,444 |
 | 98.49% | `fn_1_5F58` | `mgmbingodll/REL/mgmbingodll/card` | 4,236 |
 | 98.48% | `fn_1_F4` | `w03Dll/REL/w03Dll/w03` | 5,788 |
@@ -191,6 +192,7 @@ order or one wrong type.
 | 88.89% | `fn_1_4A8` | `m667dll/REL/m667dll/m667` | 180 |
 | 88.83% | `FileBoxInit` | `fileseldll/REL/fileseldll/saveload` | 2,400 |
 | 88.62% | `fn_1_138E0` | `micquizohdedll/REL/micquizohdedll/game` | 3,024 |
+| 88.32% | `fn_1_4FB0` | `m678Dll/REL/m678Dll/m678` | 46,856 |
 | 88.11% | `fn_1_5A8` | `m632dll/REL/m632dll/m632` | 4,500 |
 | 87.84% | `SMCharSelMain` | `selmenuDll/REL/selmenuDll/selmenu` | 3,520 |
 | 87.23% | `fn_1_3CC8` | `w02Dll/REL/w02Dll/w02` | 752 |
@@ -275,9 +277,11 @@ order or one wrong type.
 | 71.14% | `ev_OpeningSingle` | `main/board/opening` | 4,244 |
 | 70.63% | `fn_1_13708` | `w02Dll/REL/w02Dll/w02` | 6,292 |
 | 70.33% | `fn_1_1C9B8` | `mdpresultdll/REL/mdpresultdll/mdpresult` | 2,400 |
+| 69.58% | `fn_1_1350C` | `m678Dll/REL/m678Dll/m678` | 10,544 |
 | 67.97% | `CapSelectMasuCom` | `main/board/capsule` | 1,536 |
 | 67.67% | `fn_1_E074` | `w02Dll/REL/w02Dll/w02` | 7,744 |
 | 65.81% | `fn_1_8F60` | `w03Dll/REL/w03Dll/w03` | 8,680 |
+| 65.36% | `fn_1_11148` | `m678Dll/REL/m678Dll/m678` | 6,248 |
 | 65.35% | `fn_1_1074` | `resultDll/REL/resultDll/result` | 3,608 |
 | 65.31% | `fn_1_5E48` | `m658dll/REL/m658dll/m658` | 180 |
 | 62.86% | `mbBezierCalcVList` | `main/board/math` | 140 |
@@ -326,6 +330,7 @@ Every unit with a function short of 100%, largest remaining code first.
 
 | unit | source | open | functions | open bytes |
 |---|---|--:|--:|--:|
+| `m678Dll/REL/m678Dll/m678` | (no source yet) | 4 | 30 | 68,828 |
 | `mdpartydll/REL/mdpartydll/mdparty` | (no source yet) | 16 | 315 | 56,780 |
 | `w02Dll/REL/w02Dll/w02` | (no source yet) | 7 | 118 | 37,772 |
 | `w03Dll/REL/w03Dll/w03` | (no source yet) | 4 | 45 | 37,568 |
@@ -453,6 +458,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m606Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m607DLL/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m608dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m609dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m610DLL/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m611DLL/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m612dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
@@ -460,6 +466,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m614Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m615DLL/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m616dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m617dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m618dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m619Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m620Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
@@ -518,6 +525,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m674Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m675Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m676Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m678Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m679dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m680Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m681DLL/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
