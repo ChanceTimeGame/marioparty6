@@ -397,7 +397,7 @@ static MGPLAYER *CreatePlayer(s16 playerNo, s16 model, u16 camBit, u32 actionFla
         playerP->squishOldHeight = 0;
         playerP->work[0] = 0;
         playerP->work[1] = 0;
-        playerP->work[2] = 0;
+        playerP->unk38 = 0;
         memcpy(&playerP->modeFunc[0], &playerModeFunc[0], sizeof(playerModeFunc));
         mdlId = CharModelMotListCreate(playerP->charNo, model, motDataNum, obj->mtnId);
         playerP->actor->mdlId = mdlId;

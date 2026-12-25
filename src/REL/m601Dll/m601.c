@@ -175,7 +175,7 @@ void fn_1_D14(MGPLAYER *player)
 
     lbl_1_bss_114[0](player);
     if (subMode == 2 && player->subMode == 3) {
-        player->work[2] = 1;
+        player->unk38 = 1;
     }
 }
 
@@ -407,7 +407,6 @@ void fn_1_2A3C(OMOBJ *obj)
     s32 i;
     s32 j;
     s32 level;
-    MGPLAYER *player;
     s32 r;
     s32 g;
     s32 b;
@@ -486,10 +485,10 @@ void fn_1_2A3C(OMOBJ *obj)
             if (lbl_1_bss_24 == 0) {
                 lbl_1_bss_24++;
                 lbl_1_bss_110 = rand8() % 4;
-                i = rand8() % 2 * 4 + rand8() % 2 + corner[lbl_1_bss_110];
+                i = corner[lbl_1_bss_110] + rand8() % 2 + rand8() % 2 * 4;
             } else if (lbl_1_bss_24 == 1) {
                 lbl_1_bss_24++;
-                i = rand8() % 2 * 4 + rand8() % 2 + corner[(lbl_1_bss_110 + 2) % 4];
+                i = corner[(lbl_1_bss_110 + 2) % 4] + rand8() % 2 + rand8() % 2 * 4;
             } else {
                 for (; try < 120; try++) {
                     i = rand8() % 16;
@@ -520,23 +519,24 @@ void fn_1_2A3C(OMOBJ *obj)
             }
             lbl_1_bss_20 = 0;
         } else {
-            lbl_1_bss_18 = rand8() % 8 + lbl_1_bss_18 + 10;
+            lbl_1_bss_18 += rand8() % 8 + 10;
         }
     }
     lbl_1_bss_18 -= lbl_1_bss_18 > 0;
     lbl_1_data_F4 -= lbl_1_data_F4 > 0;
     for (j = 0; j < 4; j++) {
-        player = lbl_1_bss_158[j];
-        if (player->work[2]) {
+        MGPLAYER *player = lbl_1_bss_158[j];
+
+        if (player->unk38) {
             HuVecF pos;
             MgActorPosGet(player->actor, &pos);
-            player->work[2] = 0;
+            player->unk38 = 0;
             for (i = 0; i < 16; i++) {
                 if (lbl_1_bss_244[i].state != 0 && lbl_1_bss_244[i].state != 3 && lbl_1_bss_154 == 5
-                    && lbl_1_bss_244[i].x - lbl_1_bss_244[i].unk18 * 0.5f - 16.666666f <= pos.x
-                    && pos.x <= lbl_1_bss_244[i].x + lbl_1_bss_244[i].unk18 * 0.5f + 16.666666f
-                    && lbl_1_bss_244[i].z - lbl_1_bss_244[i].unk18 * 0.5f - 16.666666f <= pos.z
-                    && pos.z <= lbl_1_bss_244[i].z + lbl_1_bss_244[i].unk18 * 0.5f + 16.666666f) {
+                    && lbl_1_bss_244[i].x - lbl_1_bss_244[i].unk18 / 2.0f - 16.666666f <= pos.x
+                    && pos.x <= lbl_1_bss_244[i].x + lbl_1_bss_244[i].unk18 / 2.0f + 16.666666f
+                    && lbl_1_bss_244[i].z - lbl_1_bss_244[i].unk18 / 2.0f - 16.666666f <= pos.z
+                    && pos.z <= lbl_1_bss_244[i].z + lbl_1_bss_244[i].unk18 / 2.0f + 16.666666f) {
                     lbl_1_bss_244[i].hit = 1;
                     works[j]->unk4C += works[j]->unk4C < 99;
                     if (lbl_1_data_20[j]) {
@@ -603,14 +603,14 @@ void fn_1_2A3C(OMOBJ *obj)
             b = 192.0 * (0.25 * t2);
         }
         for (j = 0; j < 4; j++) {
-            cx = (lbl_1_bss_16C[j]->trans.x < lbl_1_bss_244[i].x - lbl_1_bss_244[i].unk18 * 0.25f)
-                ? lbl_1_bss_244[i].x - lbl_1_bss_244[i].unk18 * 0.25f
-                : ((lbl_1_bss_16C[j]->trans.x > lbl_1_bss_244[i].x + lbl_1_bss_244[i].unk18 * 0.25f) ? lbl_1_bss_244[i].x + lbl_1_bss_244[i].unk18 * 0.25f
+            cx = (lbl_1_bss_16C[j]->trans.x < lbl_1_bss_244[i].x - lbl_1_bss_244[i].unk18 / 4.0f)
+                ? lbl_1_bss_244[i].x - lbl_1_bss_244[i].unk18 / 4.0f
+                : ((lbl_1_bss_16C[j]->trans.x > lbl_1_bss_244[i].x + lbl_1_bss_244[i].unk18 / 4.0f) ? lbl_1_bss_244[i].x + lbl_1_bss_244[i].unk18 / 4.0f
                                                                                                       : lbl_1_bss_16C[j]->trans.x);
             dist = (lbl_1_bss_16C[j]->trans.x - cx) * (lbl_1_bss_16C[j]->trans.x - cx);
-            cz = (lbl_1_bss_16C[j]->trans.z < lbl_1_bss_244[i].z - lbl_1_bss_244[i].unk18 * 0.25f)
-                ? lbl_1_bss_244[i].z - lbl_1_bss_244[i].unk18 * 0.25f
-                : ((lbl_1_bss_16C[j]->trans.z > lbl_1_bss_244[i].z + lbl_1_bss_244[i].unk18 * 0.25f) ? lbl_1_bss_244[i].z + lbl_1_bss_244[i].unk18 * 0.25f
+            cz = (lbl_1_bss_16C[j]->trans.z < lbl_1_bss_244[i].z - lbl_1_bss_244[i].unk18 / 4.0f)
+                ? lbl_1_bss_244[i].z - lbl_1_bss_244[i].unk18 / 4.0f
+                : ((lbl_1_bss_16C[j]->trans.z > lbl_1_bss_244[i].z + lbl_1_bss_244[i].unk18 / 4.0f) ? lbl_1_bss_244[i].z + lbl_1_bss_244[i].unk18 / 4.0f
                                                                                                       : lbl_1_bss_16C[j]->trans.z);
             dist += (lbl_1_bss_16C[j]->trans.z - cz) * (lbl_1_bss_16C[j]->trans.z - cz);
             dist = sqrtf(dist);

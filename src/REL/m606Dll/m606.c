@@ -569,7 +569,7 @@ void fn_1_33E8(MGPLAYER *player)
 
     lbl_1_bss_A060[0](player);
     if (subMode == 2 && player->subMode == 3) {
-        player->work[2] = 1;
+        player->unk38 = 1;
     }
 }
 
