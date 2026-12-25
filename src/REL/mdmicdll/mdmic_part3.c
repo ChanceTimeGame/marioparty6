@@ -153,7 +153,7 @@ s32 fn_1_272D4(void)
     return 1;
 }
 
-s16 fn_1_276E0() /* callers pass an argument it never reads */
+s16 fn_1_276E0(s16 backF) /* never reads it */
 {
     MDMIC_PLAYER *player;
     s16 i;
@@ -748,7 +748,7 @@ s16 fn_1_30510(void)
     return result;
 }
 
-s32 fn_1_3107C(void) /* returns nothing; the caller ignores the result */
+void fn_1_3107C(void)
 {
     MdMicGameWorkSet();
     MdMicReadInit();
@@ -949,7 +949,7 @@ s16 fn_1_33AD8(s16 backF)
     return result;
 }
 
-s16 fn_1_34C78(void)
+s16 fn_1_34C78() /* called with 0, which it never reads */
 {
     s16 mode = 0;
     s16 result = 0;
