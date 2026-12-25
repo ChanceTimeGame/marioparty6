@@ -4961,18 +4961,17 @@ float fn_1_142B0(W01_CURVEFUNC func, HuVecF *a, HuVecF *b, HuVecF *c, HuVecF *d,
 
 float fn_1_144C0(W01_CURVEFUNC func, HuVecF *a, HuVecF *b, HuVecF *c, HuVecF *d, float t, float len, int maxIter)
 {
-    float eps;
     int i;
     float diff;
     float speed;
     float prev;
+    float eps;
 
     eps = 0.1f;
     i = 0;
     do {
         diff = fn_1_142B0(func, a, b, c, d, t) - len;
-        speed = func(a, b, c, d, t);
-        if (fabsf2(speed) < eps) {
+        if (fabs(speed = func(a, b, c, d, t)) < eps) {
             speed = 1.0f;
         }
         prev = t;
@@ -4984,18 +4983,17 @@ float fn_1_144C0(W01_CURVEFUNC func, HuVecF *a, HuVecF *b, HuVecF *c, HuVecF *d,
 
 float fn_1_147DC(W01_CURVEFUNC func, HuVecF *a, HuVecF *b, HuVecF *c, HuVecF *d, float t, float len, int maxIter)
 {
-    float eps;
     int i;
     float diff;
     float speed;
     float prev;
+    float eps;
 
     eps = 0.1f;
     i = 0;
     do {
         diff = fn_1_14108(func, a, b, c, d, t) - len;
-        speed = func(a, b, c, d, t);
-        if (fabsf2(speed) < eps) {
+        if (fabs(speed = func(a, b, c, d, t)) < eps) {
             speed = 1.0f;
         }
         prev = t;

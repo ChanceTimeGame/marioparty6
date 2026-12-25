@@ -1007,7 +1007,7 @@ config.libs = [
     Rel(
         "s01Dll",
         objects={
-            Object(NonMatching, "REL/s01Dll/s01.c"),
+            Object(Matching, "REL/s01Dll/s01.c"),
         },
     ),
     Rel(
