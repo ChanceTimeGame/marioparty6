@@ -367,6 +367,63 @@ typedef struct M699HitWork_s {
     M699_FIELD *field[20]; /* 0x50 */
 } M699_HITWORK;
 
+/* A burst ring of the draw work (fn_1_18038) (size 0x24) */
+typedef struct M699Burst_s {
+    s32 mode; /* 0x00: 0 free */
+    s32 unk4; /* 0x04 */
+    float inRadius; /* 0x08 */
+    float outRadius; /* 0x0C */
+    float alpha; /* 0x10 */
+    HuVecF pos; /* 0x14 */
+    GXColor color; /* 0x20 */
+} M699_BURST;
+
+/* The marks along the ball's path (fn_1_1912C) (size 0x20) */
+typedef struct M699Path_s {
+    s32 mode; /* 0x00: 0 off */
+    s32 time; /* 0x04 */
+    HuVecF pos; /* 0x08 */
+    HuVecF vel; /* 0x14 */
+} M699_PATH;
+
+/* The draw object's work (fn_1_15010) (size 0xB0) */
+typedef struct M699DrawWork_s {
+    M699_BURST burst[4]; /* 0x00 */
+    M699_PATH path; /* 0x90 */
+} M699_DRAWWORK;
+
+/* The screen blur (fn_1_174AC) (size 0x1C) */
+typedef struct M699Blur_s {
+    s32 copyF; /* 0x00: the texture holds a frame */
+    s32 dispF; /* 0x04 */
+    float alpha; /* 0x08 */
+    float targetAlpha; /* 0x0C */
+    float scale; /* 0x10 */
+    float targetScale; /* 0x14 */
+    void *tex; /* 0x18 */
+} M699_BLUR;
+
+/* A knot of a goal's net (size 0x28) */
+typedef struct M699NetPoint_s {
+    s32 fixF; /* 0x00: hangs on the ring */
+    HuVecF pos; /* 0x04 */
+    HuVecF oldPos; /* 0x10 */
+    HuVecF vel; /* 0x1C */
+} M699_NETPOINT;
+
+/* A string between two knots (size 0xC) */
+typedef struct M699NetLink_s {
+    M699_NETPOINT *start; /* 0x00 */
+    M699_NETPOINT *end; /* 0x04 */
+    float len; /* 0x08 */
+} M699_NETLINK;
+
+/* A goal's net (fn_1_166F8) (size 0x1A70) */
+typedef struct M699Net_s {
+    M699_NETPOINT point[9][12]; /* 0x0000 */
+    M699_NETLINK link[(8 * 2 + 1) * 12]; /* 0x10E0: the last 12 are the lower edge, not drawn */
+} M699_NET;
+
 /* lib.c */
 extern s32 lbl_1_bss_190[80];
 extern s32 lbl_1_bss_2D0[80];
@@ -514,9 +571,47 @@ s32 fn_1_14F80(void);
 s32 fn_1_14FC8(void);
 
 /* draw.c */
+void fn_1_15010(OMOBJMAN *objman);
+void fn_1_150B4(void);
+void fn_1_150D4(OMOBJ *obj);
+void fn_1_15130(OMOBJ *obj);
+void fn_1_15170(OMOBJ *obj);
+void fn_1_1527C(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx);
+void fn_1_15470(OMOBJ *obj);
+void fn_1_1557C(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx);
+void fn_1_1568C(OMOBJ *obj);
+void fn_1_156E0(OMOBJ *obj);
+void fn_1_157C4(HU3D_MODEL *model, Mtx *mtx);
+void fn_1_15D08(M699_NETPOINT *point, HuVecF *pos, s32 fixF);
+void fn_1_15D70(M699_NETPOINT *point);
+void fn_1_15DD0(M699_NETPOINT *point, HuVecF *pos, float radius, HuVecF *push);
+void fn_1_15F94(M699_NETPOINT *point);
+void fn_1_16008(M699_NETLINK *link, M699_NETPOINT *start, M699_NETPOINT *end);
+void fn_1_1606C(M699_NETLINK *link);
+void fn_1_1617C(M699_NETLINK *link);
+void fn_1_16570(M699_NET *net, s32 no);
+void fn_1_166F8(M699_NET *net, s32 no);
+void fn_1_16CC4(void);
+void fn_1_16CC8(void);
+void fn_1_16CCC(OMOBJ *obj);
+void fn_1_16D78(OMOBJ *obj);
+void fn_1_17308(HU3D_MODEL *model, Mtx *mtx);
+void fn_1_174AC(OMOBJ *obj);
+void fn_1_175B0(OMOBJ *obj);
+void fn_1_17658(HU3D_MODEL *model, Mtx *mtx);
+void fn_1_17AE0(OMOBJ *obj);
+void fn_1_17B34(OMOBJ *obj);
+void fn_1_17B8C(HU3D_MODEL *model, Mtx *mtx);
 void fn_1_17EB0(HuVecF *pos, HuVecF *vel);
+void fn_1_17F74(HuVecF *pos, HuVecF *vel);
 void fn_1_18038(HuVecF *pos);
 void fn_1_18300(s32 no);
+BOOL fn_1_18378(HuVecF *pos, HuVecF *oldPos, HuVecF *center);
+BOOL fn_1_18640(HuVecF *pos, HuVecF *push, s32 no);
+void fn_1_18B0C(HuVecF *velocity);
+HuVecF *fn_1_19080(HuVecF *pos);
+void fn_1_190C8(float alpha, float scale);
+void fn_1_1912C(s32 time, HuVecF *pos, HuVecF *vel);
 
 /* score.c */
 void fn_1_1B5A0(s32 team, s32 point);
