@@ -61,7 +61,7 @@ M699_PLAYERMOT lbl_1_data_138[17] = {
     { 10, 0, 0.1f, 0 },
     { 11, 0, 0.1f, 0 },
     { 12, 0, 0.1f, 0 },
-    { 12, 0, 0.1f, 0x40000001 },
+    { 12, 0, 0.1f, 0x40000004 },
     { 13, 0, 0.15f, 0 },
     { 14, 0, 0.2f, 0 },
     { 15, 0, 0.2f, 0 },
@@ -127,15 +127,6 @@ M699_CHARPARAM lbl_1_data_40C[16] = {
     { -30.0f, 65.0f, 50.0f, 10.0f, 80.0f, 80.0f, 60.0f },
 };
 s32 lbl_1_data_5CC[2] = { 23, 24 };
-M699_COMPARAM lbl_1_data_5F4[6] = {
-    { 0.1f, 0.2f, 0.1f, 0.2f, 0.2f, 0.2f },
-    { 0.3f, 0.4f, 0.4f, 0.4f, 0.3f, 0.4f },
-    { 0.6f, 0.6f, 0.6f, 0.6f, 0.4f, 0.6f },
-    { 0.95f, 0.8f, 0.8f, 0.8f, 0.5f, 0.8f },
-    { 0.7f, 0.5f, 0.6f, 0.75f, 0.1f, 0.5f },
-    { 0.7f, 0.5f, 0.6f, 0.75f, 0.1f, 0.5f },
-};
-
 void fn_1_5760(OMOBJMAN *objman)
 {
     s32 teamNo[4];
@@ -877,7 +868,7 @@ void fn_1_76E8(OMOBJ *obj, s32 motNo)
         attr = lbl_1_data_138[motNo].attr;
         CharMotionShiftSet(player->charNo, motId, 0.0f, shift, attr);
         CharMotionSpeedSet(player->charNo, 1.0f);
-        if (attr & (HU3D_MOTATTR_REV)) {
+        if (attr & HU3D_MOTATTR_REV) {
             Hu3DMotionTimeSet(modelId, Hu3DMotionMotionMaxTimeGet(motId));
         }
     }
@@ -908,8 +899,8 @@ void fn_1_78F0(M699_OBJ *work)
     HuVecF pos;
     HuVecF vel;
 
-    radius = 20.0 + param->radius;
     owner = fn_1_14ACC(&pos, &vel);
+    radius = 20.0 + param->radius;
     if (work->ballWait) {
         work->ballWait--;
     }
@@ -952,8 +943,8 @@ void fn_1_7D04(M699_OBJ *work)
     HuVecF ballPos;
     M699_OBJ *owner = fn_1_14ACC(&ballPos, NULL);
     u32 btnDown = work->btnDown;
-    s32 no;
     s32 throwF;
+    s32 no;
 
     if (work->throwInMode) {
         work->btnDown = 0;
@@ -1102,12 +1093,12 @@ void fn_1_8170(M699_OBJ *work)
 void fn_1_83C0(M699_OBJ *work)
 {
     M699_PLAYERPARAM *param = &work->param;
+    float velX;
+    float velZ;
     float radius;
-    float dist;
-    float angle;
     float push;
+    float angle;
     float ballAngle;
-    float ofs;
     HuVecF pos;
     HuVecF vel;
     float speed;
@@ -1159,25 +1150,27 @@ void fn_1_83C0(M699_OBJ *work)
                 work->vel.z = (1.0 / 60.0) * (100.0 * (10.0 * cos(M_PI * work->rot.y / 180.0)));
             }
         }
-    } else if (owner == work) {
+    }
+    while (owner == work) {
         if (fn_1_5230(&work->pos, &pos) > 100.0 + radius) {
             owner = fn_1_14B68(NULL, 1.0f, NULL, NULL);
+            break;
         } else {
             holdF = TRUE;
             work->holdTime++;
             if (work->actMode != 3) {
+                velX = work->vel.x;
+                velZ = work->vel.z;
                 radius = param->ballDist;
-                push = 5.0 * sqrtf(work->vel.x * work->vel.x + work->vel.z * work->vel.z);
+                push = 5.0 * sqrtf(velX * velX + velZ * velZ);
                 if (push > 0.8333333333333334) {
                     push += param->ballPush;
                 }
                 angle = work->rot.y;
                 ballAngle = angle + param->ballAngle;
-                ofs = push * sin(M_PI * angle / 180.0);
-                pos.x = work->pos.x + radius * sin(M_PI * ballAngle / 180.0) + ofs;
+                pos.x = work->pos.x + radius * sin(M_PI * ballAngle / 180.0) + push * sin(M_PI * angle / 180.0);
                 pos.y = work->pos.y + param->ballHeight;
-                ofs = push * cos(M_PI * angle / 180.0);
-                pos.z = work->pos.z + radius * cos(M_PI * ballAngle / 180.0) + ofs;
+                pos.z = work->pos.z + radius * cos(M_PI * ballAngle / 180.0) + push * cos(M_PI * angle / 180.0);
                 vel.x = vel.y = vel.z = 0.0f;
             }
             owner = fn_1_8BB4(work, owner, &pos, &vel);
@@ -1188,6 +1181,7 @@ void fn_1_83C0(M699_OBJ *work)
             }
             fn_1_14B68(&pos, 0.3f, &vel, owner);
             fn_1_14D50(work, holdF);
+            break;
         }
     }
     if (owner != work || work->actMode != 3) {
@@ -1202,8 +1196,8 @@ M699_OBJ *fn_1_8BB4(M699_OBJ *work, M699_OBJ *owner, HuVecF *pos, HuVecF *vel)
     float height;
     float angle;
     float time;
-    float speed;
     float dist;
+    float speed;
     float passDist;
     HuVecF target;
     HuVecF goal;
@@ -1278,8 +1272,8 @@ M699_OBJ *fn_1_909C(M699_OBJ *work, M699_OBJ *owner, HuVecF *pos, HuVecF *vel)
 {
     M699_PLAYERPARAM *param = &work->param;
     float power;
-    float dist;
     float shotDist;
+    float dist;
     float height;
     float angle;
     float rate;
@@ -1465,30 +1459,30 @@ s32 fn_1_9B60(M699_OBJ *work, HuVecF *pos, float rotY, float speed)
     M699_PLAYERPARAM *param = &work->param;
     float dx;
     float dz;
-    float dist;
     float angle;
+    float walkSpeed;
+    float dist;
     float moveSpeed;
+    float runSpeed;
     float velX;
     float velZ;
-    float walkSpeed;
-    float runSpeed;
-    s32 motStand;
     s32 motWalk;
     s32 motRun;
+    s32 motStand;
 
     work->autoF = 1;
     if (fn_1_14ACC(NULL, NULL) != work) {
+        walkSpeed = param->walkSpeed;
+        runSpeed = param->runSpeed;
         motStand = param->motStand;
         motWalk = param->motWalk;
-        walkSpeed = param->walkSpeed;
         motRun = param->motRun;
-        runSpeed = param->runSpeed;
     } else {
+        walkSpeed = param->ballWalkSpeed;
+        runSpeed = param->ballRunSpeed;
         motStand = param->motBallStand;
         motWalk = param->motBallWalk;
-        walkSpeed = param->ballWalkSpeed;
         motRun = param->motBallRun;
-        runSpeed = param->ballRunSpeed;
         speed *= 0.8;
     }
     dx = pos->x - work->pos.x;
@@ -1540,9 +1534,7 @@ s32 fn_1_9B60(M699_OBJ *work, HuVecF *pos, float rotY, float speed)
     work->vel.x += 0.3 * (velX - work->vel.x);
     work->vel.z += 0.3 * (velZ - work->vel.z);
     if (!work->motLockF) {
-        float limit = (work->motNo == motRun) ? 0.3 : 0.6;
-
-        if (speed < limit) {
+        if (speed < ((work->motNo == motRun) ? 0.3 : 0.6)) {
             fn_1_7628(work, motWalk, speed * walkSpeed);
         } else {
             fn_1_7628(work, motRun, speed * runSpeed);
@@ -1559,13 +1551,22 @@ void fn_1_A160(M699_OBJ *work)
     float speed;
     float walkSpeed;
     float runSpeed;
-    s32 motStand;
-    s32 motWalk;
     s32 motRun;
+    s32 motWalk;
+    s32 motStand;
     s32 lockF;
 
     mag = work->stkMag * work->speedScale;
-    if (work->throwInF || work->returnF || work->autoF || work->stealTime) {
+    if (work->throwInF) {
+        return;
+    }
+    if (work->returnF) {
+        return;
+    }
+    if (work->autoF) {
+        return;
+    }
+    if (work->stealTime) {
         return;
     }
     if (work->jumpF) {
@@ -1575,17 +1576,17 @@ void fn_1_A160(M699_OBJ *work)
         return;
     }
     if (fn_1_14ACC(NULL, NULL) != work) {
+        walkSpeed = param->walkSpeed;
+        runSpeed = param->runSpeed;
         motStand = param->motStand;
         motWalk = param->motWalk;
-        walkSpeed = param->walkSpeed;
         motRun = param->motRun;
-        runSpeed = param->runSpeed;
     } else {
+        walkSpeed = param->ballWalkSpeed;
+        runSpeed = param->ballRunSpeed;
         motStand = param->motBallStand;
         motWalk = param->motBallWalk;
-        walkSpeed = param->ballWalkSpeed;
         motRun = param->motBallRun;
-        runSpeed = param->ballRunSpeed;
         mag *= 0.8;
     }
     if (motWalk == -1) {
@@ -1610,9 +1611,7 @@ void fn_1_A160(M699_OBJ *work)
             work->rot.y = fn_1_4EC8(work->rot.y, work->stkAngle, 0.5f);
         }
         if (!lockF) {
-            float limit = (work->motNo == motRun) ? 0.45 : 0.5;
-
-            if (mag < limit) {
+            if (mag < ((work->motNo == motRun) ? 0.45 : 0.5)) {
                 fn_1_7634(work, motWalk, mag * walkSpeed);
             } else {
                 fn_1_7634(work, motRun, mag * runSpeed);
@@ -1638,10 +1637,8 @@ void fn_1_A4F4(M699_OBJ *work)
     float mag;
 
     if (MgSeqModeGet() == 5) {
-        switch (work->actMode) {
-            case 1:
-            case 3:
-                return;
+        if (work->actMode == 3) {
+            return;
         }
     } else {
         stopF = TRUE;
@@ -1790,8 +1787,8 @@ void fn_1_AD3C(M699_OBJ *work)
     M699_PLAYERPARAM *param;
     M699_OBJ *hitWork;
     float speedY;
-    float speed;
     float angle;
+    float speed;
 
     if (work->bumpF) {
         if (0.0 != work->col.unk48) {
@@ -1844,6 +1841,8 @@ void fn_1_AEF4(M699_OBJ *work)
         work->squashF = 0;
     }
     switch (work->squashMode) {
+        case 0:
+            break;
         case 1:
             work->squashMode++;
             work->squashTime = 0;
@@ -1882,6 +1881,15 @@ void fn_1_AEF4(M699_OBJ *work)
     work->speedScale += 0.2 * (speedScale - work->speedScale);
     work->scaleY = scale;
 }
+
+M699_COMPARAM lbl_1_data_5F4[6] = {
+    { 0.1f, 0.2f, 0.1f, 0.2f, 0.2f, 0.2f },
+    { 0.3f, 0.4f, 0.4f, 0.4f, 0.3f, 0.4f },
+    { 0.6f, 0.6f, 0.6f, 0.6f, 0.4f, 0.6f },
+    { 0.95f, 0.8f, 0.8f, 0.8f, 0.5f, 0.8f },
+    { 0.7f, 0.5f, 0.6f, 0.75f, 0.1f, 0.5f },
+    { 0.7f, 0.5f, 0.6f, 0.75f, 0.1f, 0.5f },
+};
 
 /* The computer player: sets the pad fields from comAngle and comMag. */
 void fn_1_B340(M699_OBJ *work)
@@ -2239,12 +2247,12 @@ void fn_1_CA68(M699_OBJ *work)
     s32 state;
     s32 passF;
     s32 passBtn;
-    s32 lobBtn;
     float dist;
     float goalX;
     float partnerX;
     float shootDist;
     float partner2X;
+    s32 lobBtn;
     HuVecF pos;
     HuVecF goal;
     HuVecF vel;
@@ -2270,29 +2278,24 @@ void fn_1_CA68(M699_OBJ *work)
         }
         return;
     }
-    switch (work->comState) {
-        case 0:
-            while (++work->comTime < 30) {
-                if (work->comTime == 1) {
-                    if (work->teamNo == 0 && work->pos.x < 0.0f) {
-                        break;
-                    }
-                    if (work->teamNo == 1 && work->pos.x > 0.0f) {
-                        break;
-                    }
-                    enemy = fn_1_F968(work->teamNo ^ 1, NULL, &pos, work->rot.y, 50.0f, 200.0f, 1);
-                    if (enemy == NULL) {
-                        break;
-                    }
-                    work->unkDC = enemy->pos;
+    if (work->comState == 0) {
+        while (++work->comTime < 30) {
+            if (work->comTime == 1) {
+                if ((work->teamNo == 0 && work->pos.x < 0.0f) || (work->teamNo == 1 && work->pos.x > 0.0f)) {
+                    break;
                 }
-                work->comAngle = 180.0 + fn_1_5098(&work->pos, &work->unkDC);
-                work->comMag = 1.0f;
-                return;
+                enemy = fn_1_F968(work->teamNo ^ 1, NULL, &pos, work->rot.y, 50.0f, 200.0f, 1);
+                if (enemy == NULL) {
+                    break;
+                }
+                work->unkDC = enemy->pos;
             }
-            work->comState++;
-            work->comTime = 0;
-            break;
+            work->comAngle = 180.0 + fn_1_5098(&work->pos, &work->unkDC);
+            work->comMag = 1.0f;
+            return;
+        }
+        work->comState++;
+        work->comTime = 0;
     }
     goal = *fn_1_14778(work->teamNo ^ 1);
     goalX = fabs(goal.x - work->pos.x);
@@ -2356,6 +2359,7 @@ void fn_1_CA68(M699_OBJ *work)
     work->comMag = 1.0f;
     if (passF && (1.0 / 65536.0) * (float)(s32)(u16)frand() < comParam->unk10 && fn_1_F660(work, (HuVecF *)partner, 40.0f)) {
         work->btnDown |= passBtn;
+        return;
     }
 }
 
@@ -2483,8 +2487,8 @@ void fn_1_E300(M699_OBJ *work)
     M699_COMPARAM *comParam = &lbl_1_data_5F4[work->comDif];
     M699_COMFUNC func;
     s32 state;
-    float dist;
     float rotY;
+    float dist;
     HuVecF pos;
     HuVecF goal;
     HuVecF vel;
@@ -2528,9 +2532,9 @@ void fn_1_E300(M699_OBJ *work)
 void fn_1_EB74(M699_OBJ *work)
 {
     M699_COMPARAM *comParam = &lbl_1_data_5F4[work->comDif];
+    s32 posNo;
     M699_COMFUNC func;
     s32 state;
-    s32 posNo;
 
     state = fn_1_F568(work);
     func = fn_1_B8E8(work);
@@ -2554,12 +2558,13 @@ void fn_1_EFDC(M699_OBJ *work)
 {
     M699_COMPARAM *comParam = &lbl_1_data_5F4[work->comDif];
     M699_OBJ *partner = work->partner[0];
-    s32 changeF = FALSE;
     M699_OBJ *enemy;
+    s32 changeF = FALSE;
     M699_OBJ *enemy2;
     float turn;
-    float angle1;
     float angle2;
+    float ofs;
+    float angle1;
     float angle;
     float dist;
 
@@ -2575,7 +2580,12 @@ void fn_1_EFDC(M699_OBJ *work)
         changeF = TRUE;
         angle1 = fn_1_5134(&partner->pos, &enemy->pos);
         turn = fn_1_4FE4(angle1, angle);
-        angle += (turn > 0.0) ? 30.0f : -30.0f;
+        if (turn > 0.0) {
+            ofs = 30.0f;
+        } else {
+            ofs = -30.0f;
+        }
+        angle += ofs;
         enemy2 = fn_1_F968(work->teamNo ^ 1, enemy, &partner->pos, angle, 60.0f, 200.0 + dist, 1);
         if (enemy2 != NULL) {
             angle2 = fn_1_5134(&partner->pos, &enemy2->pos);
@@ -2595,7 +2605,7 @@ void fn_1_EFDC(M699_OBJ *work)
 }
 
 /* Keeps the point at angle and dist from pos inside the field. */
-void fn_1_F2D0(HuVecF *pos, float *angle, float *dist, s32 reflectF)
+s32 fn_1_F2D0(HuVecF *pos, float *angle, float *dist, s32 reflectF)
 {
     s32 changeF = FALSE;
     float dx;
@@ -2637,6 +2647,7 @@ void fn_1_F2D0(HuVecF *pos, float *angle, float *dist, s32 reflectF)
         *angle = fn_1_5134(pos, &target);
         *dist = fn_1_5230(pos, &target);
     }
+    return changeF;
 }
 
 /* Who has the ball: -1 the game stops, 0 nobody, 1 the player itself, 2 a partner,
@@ -2677,9 +2688,7 @@ s32 fn_1_F568(M699_OBJ *work)
    the partner's work, whose first words are not a position. */
 s32 fn_1_F660(M699_OBJ *work, HuVecF *pos, float range)
 {
-    float dist = 300.0 + fn_1_5230(&work->pos, pos);
-
-    if (fn_1_F968(work->teamNo ^ 1, NULL, &work->pos, fn_1_5098(&work->pos, pos), range, dist, 1) != NULL) {
+    if (fn_1_F968(work->teamNo ^ 1, NULL, &work->pos, fn_1_5098(&work->pos, pos), range, 300.0 + fn_1_5230(&work->pos, pos), 1) != NULL) {
         return FALSE;
     }
     return TRUE;
@@ -2772,16 +2781,19 @@ M699_OBJ *fn_1_F968(u32 teamNo, M699_OBJ *skipWork, HuVecF *pos, float angle, fl
             far = work;
         }
     }
-    return nearF ? near : far;
+    if (nearF) {
+        return near;
+    }
+    return far;
 }
 
 /* TRUE when a team has a player that is not a computer. */
 s32 fn_1_FCBC(u32 teamNo)
 {
+    M699_OBJ *work;
     s32 i;
     OMOBJ *obj;
     M699_PLAYER *player;
-    M699_OBJ *work;
 
     for (i = 0; i < 4; i++) {
         obj = lbl_1_bss_4A8[i];

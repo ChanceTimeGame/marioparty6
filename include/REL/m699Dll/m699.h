@@ -558,7 +558,7 @@ void fn_1_DBA8(M699_OBJ *work);
 void fn_1_E300(M699_OBJ *work);
 void fn_1_EB74(M699_OBJ *work);
 void fn_1_EFDC(M699_OBJ *work);
-void fn_1_F2D0(HuVecF *pos, float *angle, float *dist, s32 reflectF);
+s32 fn_1_F2D0(HuVecF *pos, float *angle, float *dist, s32 reflectF);
 s32 fn_1_F568(M699_OBJ *work);
 s32 fn_1_F660(M699_OBJ *work, HuVecF *pos, float range);
 void fn_1_F70C(M699_OBJ *work);
