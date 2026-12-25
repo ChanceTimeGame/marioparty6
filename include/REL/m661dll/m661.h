@@ -173,7 +173,7 @@ typedef struct M661Game_s {
     s16 unk20; /* 0x20 */
     M661_PAD pad[4]; /* 0x24 */
     MGTIMER *timer; /* 0x74 */
-    s32 timerNo; /* 0x78 */
+    s32 playFrame; /* 0x78 frames played */
     s16 unk7C; /* 0x7C */
     s16 time; /* 0x7E */
     s16 objNo; /* 0x80 */

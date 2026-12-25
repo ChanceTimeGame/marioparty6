@@ -52,7 +52,7 @@ s32 fn_1_57A4(void)
         lbl_1_bss_31C8 = 1;
     }
     if (lbl_1_bss_31C8 != 0) {
-        lbl_1_bss_196C.timerNo++;
+        lbl_1_bss_196C.playFrame++;
     }
     fn_1_58DC();
     fn_1_2B58();
