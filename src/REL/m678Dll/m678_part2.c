@@ -912,7 +912,7 @@ void fn_1_4FB0(OMOBJ *obj)
                             if (vanishItem->type == 4 || vanishItem->type == 5) {
                                 for (k = 0; k < 204; k++) {
                                     if (lbl_1_bss_48CC[no][k].time == 0) {
-                                        M678_FLASH*newFlash = &lbl_1_bss_48CC[no][k];
+                                        M678_FLASH *newFlash = &lbl_1_bss_48CC[no][k];
 
                                         newFlash->x = vanishItem->x;
                                         newFlash->y = vanishItem->y + lbl_1_data_68[no];
