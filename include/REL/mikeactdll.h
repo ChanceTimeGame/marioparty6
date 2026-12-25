@@ -5,7 +5,6 @@
 #include "game/audio.h"
 #include "game/charman.h"
 #include "game/data.h"
-#include "game/frand.h"
 #include "game/gamemes.h"
 #include "game/gamework.h"
 #include "game/hsfex.h"
@@ -20,6 +19,10 @@
 #include "game/window.h"
 #include "game/wipe.h"
 #include "dolphin.h"
+
+/* frandmod was called without a prototype: game/frand.h stays out of these files */
+int frandmod();
+u32 frand(void);
 
 #define MIKE_PLAYER_MAX 4
 #define MIKE_LANE_MAX 3
