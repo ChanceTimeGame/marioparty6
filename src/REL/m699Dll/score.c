@@ -51,17 +51,17 @@ OMOBJ *lbl_1_bss_A60;
 HuVecF lbl_1_data_EC8[2] = { { 60.0f, 60.0f, 0.0f }, { 516.0f, 60.0f, 0.0f } };
 HuVecF lbl_1_data_EE0 = { 288.0f, 56.0f, 0.0f };
 s32 lbl_1_data_EEC[11][4] = {
-    { DATANUM(DATA_mgconst, 0x12), 0, 0, 0 },
-    { DATANUM(DATA_mgconst, 0x13), 0, 0, 0 },
-    { DATANUM(DATA_mgconst, 0x14), 0, 0, 0 },
-    { DATANUM(DATA_mgconst, 0x15), 0, 0, 0 },
-    { DATANUM(DATA_mgconst, 0x16), 0, 0, 0 },
-    { DATANUM(DATA_mgconst, 0x17), 0, 0, 0 },
-    { DATANUM(DATA_mgconst, 0x18), 0, 0, 0 },
-    { DATANUM(DATA_mgconst, 0x19), 0, 0, 0 },
-    { DATANUM(DATA_mgconst, 0x1A), 0, 0, 0 },
-    { DATANUM(DATA_mgconst, 0x1B), 0, 0, 0 },
-    { DATANUM(DATA_mgconst, 0x50), 0, 0, 0 },
+    { DATANUM(DATA_gamemes, 0x12), 0, 0, 0 },
+    { DATANUM(DATA_gamemes, 0x13), 0, 0, 0 },
+    { DATANUM(DATA_gamemes, 0x14), 0, 0, 0 },
+    { DATANUM(DATA_gamemes, 0x15), 0, 0, 0 },
+    { DATANUM(DATA_gamemes, 0x16), 0, 0, 0 },
+    { DATANUM(DATA_gamemes, 0x17), 0, 0, 0 },
+    { DATANUM(DATA_gamemes, 0x18), 0, 0, 0 },
+    { DATANUM(DATA_gamemes, 0x19), 0, 0, 0 },
+    { DATANUM(DATA_gamemes, 0x1A), 0, 0, 0 },
+    { DATANUM(DATA_gamemes, 0x1B), 0, 0, 0 },
+    { DATANUM(DATA_gamemes, 0x50), 0, 0, 0 },
 };
 
 void fn_1_191B0(OMOBJMAN *objman)
@@ -97,15 +97,13 @@ void fn_1_19288(OMOBJ *obj)
 
 void fn_1_192C8(OMOBJ *obj)
 {
-    s32 i;
     MGSCORE *score;
+    s32 i;
+    M699_SCOREWORK *work = obj->data;
     s16 gid;
-    M699_SCOREWORK *work;
 
-    work = obj->data;
     for (i = 0; i < 2; i++) {
-        gid = MgScoreBoxCreate(88, 40);
-        work->team[i].boxId = gid;
+        work->team[i].boxId = gid = MgScoreBoxCreate(88, 40);
         MgScoreBoxPosSet(gid, lbl_1_data_EC8[i].x, lbl_1_data_EC8[i].y);
         MgScoreBoxDispSet(gid, FALSE);
         if (i == 0) {
@@ -113,7 +111,7 @@ void fn_1_192C8(OMOBJ *obj)
         } else {
             MgScoreBoxColorSet(gid, 64, 64, 160);
         }
-        score = MgScoreCreate(0x9B0031, -1, TRUE);
+        score = MgScoreCreate(DATANUM(DATA_mgconst, 0x31), -1, TRUE);
         work->team[i].disp = score;
         MgScoreMaxDigitSet(score, 3);
         MgScoreDispOff(score);
@@ -125,13 +123,12 @@ void fn_1_192C8(OMOBJ *obj)
 
 void fn_1_19434(OMOBJ *obj)
 {
-    M699_SCOREWORK *work;
+    M699_SCOREWORK *work = obj->data;
     s32 i;
     MGSCORE *score;
     s32 value;
     s16 gid;
 
-    work = obj->data;
     switch (work->mode) {
         case 0:
             if (MgSeqModeGet() != 5) {
@@ -171,13 +168,12 @@ void fn_1_19434(OMOBJ *obj)
 
 void fn_1_195BC(OMOBJ *obj)
 {
-    M699_SCOREWORK *work;
-    M699_SCORECHANGE *change;
-    s32 i;
     s32 j;
+    M699_SCOREWORK *work = obj->data;
+    M699_SCORECHANGE *change;
     s32 k;
+    s32 i;
 
-    work = obj->data;
     change = &work->change;
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 30; j++) {
@@ -215,9 +211,11 @@ void fn_1_195BC(OMOBJ *obj)
 
 void fn_1_19870(M699_SCORENUM *num)
 {
-    int i;
-    for (i = 0; i < 2; i++) {
-        float ofsX, ofsY;
+    s32 i;
+    float ofsX;
+    float ofsY;
+
+    for (i = 0; i < 3; i++) {
         if (num->sprId[i] < 0) {
             continue;
         }
@@ -233,10 +231,13 @@ void fn_1_19870(M699_SCORENUM *num)
 
 void fn_1_199C8(M699_SCORESPR *digit, M699_SCORENUM *num, u32 value)
 {
-    u32 digit3 = value / 100;
-    u32 digit2 = (value % 100) / 10;
-    u32 digit1 = value % 10;
+    u32 digit1;
+    u32 digit2;
+    u32 digit3;
 
+    digit3 = value / 100;
+    digit2 = (value % 100) / 10;
+    digit1 = value % 10;
     if (value < 10) {
         num->sprId[0] = digit[digit1].sprId[0];
         num->sprId[1] = -1;
@@ -267,14 +268,15 @@ void fn_1_19B94(OMOBJ *obj)
 {
     float t;
     float ofsX;
-    float radius;
     float velX;
-    M699_SCORENUM *num;
-    M699_SCORESPR *spr;
-    M699_SCORECHANGE *change;
-    M699_SCOREWORK *work;
     s32 i;
     s32 j;
+    s32 k;
+    M699_SCORECHANGE *change;
+    M699_SCORESPR *spr;
+    M699_SCOREWORK *work;
+    M699_SCORENUM *num;
+    float radius;
 
     work = obj->data;
     change = &work->change;
@@ -390,13 +392,13 @@ void fn_1_19B94(OMOBJ *obj)
 
         default:
             for (i = 0; i < 2; i++) {
-                for (j = 0; j < 3; j++) {
-                    change->num[i].sprId[j] = -1;
+                for (k = 0; k < 3; k++) {
+                    change->num[i].sprId[k] = -1;
                 }
             }
-            for (j = 0; j < 3; j++) {
-                change->num[2].sprId[j] = -1;
-                change->num[3].sprId[j] = -1;
+            for (k = 0; k < 3; k++) {
+                change->num[2].sprId[k] = -1;
+                change->num[3].sprId[k] = -1;
             }
             change->mode = 0;
             break;
@@ -445,15 +447,14 @@ void fn_1_1AEDC(u32 score0, u32 score1, u32 team)
 
 void fn_1_1AF38(OMOBJ *obj)
 {
-    MGSCORE *score;
-    M699_SCOREWORK *work;
-    s16 grpId;
+    M699_SCOREWORK *work = obj->data;
     s32 i;
+    s16 grpId;
+    MGSCORE *score;
     s32 time;
-    s16 gid;
     ANIMDATA *anim;
+    s16 gid;
 
-    work = obj->data;
     switch (MgGameNo) {
         case 1:
             time = 3600;
@@ -469,25 +470,24 @@ void fn_1_1AF38(OMOBJ *obj)
             break;
     }
     work->timer = time;
-    gid = MgScoreBoxCreate(136, 32);
-    work->timerBoxId = gid;
+    work->timerBoxId = gid = MgScoreBoxCreate(136, 32);
     MgScoreBoxPosSet(gid, lbl_1_data_EE0.x, lbl_1_data_EE0.y);
     MgScoreBoxDispSet(gid, FALSE);
-    score = MgScoreCreate(0x9B0030, -1, TRUE);
+    score = MgScoreCreate(DATANUM(DATA_mgconst, 0x30), -1, TRUE);
     work->minScore = score;
     MgScoreMaxDigitSet(score, 1);
     MgScoreDispOff(score);
     MgScorePosSet(score, lbl_1_data_EE0.x - 48.0f, lbl_1_data_EE0.y);
     MgScoreColorSet(score, 255, 255, 255);
     MgScorePriSet(score, 10);
-    score = MgScoreCreate(0x9B0030, -1, TRUE);
+    score = MgScoreCreate(DATANUM(DATA_mgconst, 0x30), -1, TRUE);
     work->secScore = score;
     MgScoreMaxDigitSet(score, 2);
     MgScoreDispOff(score);
     MgScorePosSet(score, lbl_1_data_EE0.x - 16.0f, lbl_1_data_EE0.y);
     MgScoreColorSet(score, 255, 255, 255);
     MgScorePriSet(score, 10);
-    score = MgScoreCreate(0x9B0030, -1, TRUE);
+    score = MgScoreCreate(DATANUM(DATA_mgconst, 0x30), -1, TRUE);
     work->subSecScore = score;
     MgScoreMaxDigitSet(score, 2);
     MgScoreDispOff(score);
@@ -512,13 +512,12 @@ void fn_1_1AF38(OMOBJ *obj)
 
 void fn_1_1B2A0(OMOBJ *obj)
 {
-    M699_SCOREWORK *work;
+    M699_SCOREWORK *work = obj->data;
     s32 i;
     s32 value;
     s32 time;
     s16 grpId;
 
-    work = obj->data;
     switch (work->timerMode) {
         case 0:
             if (MgSeqModeGet() != 3) {
