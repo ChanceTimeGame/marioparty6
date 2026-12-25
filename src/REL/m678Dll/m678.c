@@ -147,6 +147,13 @@ GXColor lbl_1_data_250 = { 128, 128, 255, 255 };
 float lbl_1_data_254 = 1.5f;
 float lbl_1_data_258 = 0.75f;
 
+const s32 lbl_1_rodata_10[29] = {
+    0,
+    10, 20, 30, 40, 50, 60, 70, 80, 90,
+    100, 200, 300, 400, 500, 600, 700, 800, 900,
+    1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000,
+};
+
 float fn_1_0(float x, float y)
 {
     return sqrtf(x * x + y * y);
@@ -1258,7 +1265,7 @@ void fn_1_11148(OMOBJ *obj)
                 strcat(name, color[j]);
                 strcat(name, suffix[suffixNo[(lbl_1_bss_8 == 1) ? 0 : 1][i]]);
             } else {
-                char other[5][30] = { "pazz_block_jama", "FX_flame1-flame1", "limit-FX_flame2", "pazz_block_STAR", "pazz_block_Watch" };
+                char other[5][30] = { "pazz_block_jama", "FX_flame1-FX_flame1", "FX_limit-FX_flame2", "pazz_block_STAR", "pazz_block_Watch" };
 
                 strcpy(name, other[i - 3]);
             }
