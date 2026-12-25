@@ -810,7 +810,7 @@ static const s32 lbl_1_rodata_2D8[4] = { 0x7E6, 0x7E7, 0x7E8, 0x7E9 };
 
 void fn_1_88FC(s32 playerNo, s32 side)
 {
-    s32 index = playerNo * 4 + side + 2;
+    s32 index = playerNo * 4 + 2 + side;
     s32 hitF = FALSE;
     s32 hit = FALSE;
     OMOBJ *laneObj;

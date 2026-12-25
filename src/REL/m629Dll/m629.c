@@ -1,6 +1,10 @@
 /* @@HEAD@@ */
+/* called without a prototype in this file */
+#define HuAudSStreamFadeOut HuAudSStreamFadeOut_proto
 #include "REL/m629Dll/m629.h"
 #include "math.h"
+#undef HuAudSStreamFadeOut
+int HuAudSStreamFadeOut();
 
 typedef void (*VoidFunc)(void);
 extern const VoidFunc _ctors[];
@@ -604,7 +608,7 @@ void fn_1_336C(OMOBJ *obj)
                 HuAudSStreamFadeOut(lbl_1_data_B4, 100);
                 lbl_1_data_B4 = -1;
             }
-            if (frameNo >= 20 && lbl_1_bss_4 != NULL) {
+            if (frameNo >= 20 && lbl_1_bss_4) {
                 MgTimerDispOff(lbl_1_bss_4);
                 lbl_1_bss_4 = NULL;
             }
