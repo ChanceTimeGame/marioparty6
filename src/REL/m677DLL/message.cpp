@@ -18,7 +18,7 @@ void CMessage::SetPlayer(int no)
 }
 
 CMessage::CMessage(unsigned int mess)
-    : m_mess(1U, mess), m_rot(0.0f, 0)
+    : m_mess(1, mess), m_rot(0.0f, 0)
 {
     create();
 }
