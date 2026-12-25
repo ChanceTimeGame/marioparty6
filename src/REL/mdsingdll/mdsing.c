@@ -65,12 +65,12 @@ HuVecF lbl_1_bss_CAC[4];
 float lbl_1_bss_C94[6];
 /* lbl_1_bss_3E to lbl_1_bss_C80 belong to parts 2 and 3: the definitions below only hold the layout */
 s32 lbl_1_bss_C80[5];
-u8 lbl_1_bss_880[0x400];
-u8 lbl_1_bss_480[0x400];
+s32 lbl_1_bss_880[0x100];
+s32 lbl_1_bss_480[0x100];
 s16 lbl_1_bss_47C;
 s32 lbl_1_bss_478;
 s16 lbl_1_bss_474;
-u8 lbl_1_bss_3E4[0x90];
+s32 lbl_1_bss_3E4[0x24];
 s32 lbl_1_bss_3E0;
 s32 lbl_1_bss_3DC;
 s16 lbl_1_bss_3D8;
@@ -308,7 +308,7 @@ void MdSingReadProc(void)
 void MdSingReadInit(void)
 {
     lbl_1_bss_34 = 0;
-    OSReport("\n>>>>>>>>>> mdminidll :: READ INIT!! <<<<<<<<<<\n");
+    OSReport("\n>>>>>>>>>> mdpartydll :: READ INIT!! <<<<<<<<<<\n");
     OSReport("0x%x :: _effect\n", _effect);
     OSReport("0x%x :: _gamemes\n", _gamemes);
     OSReport("0x%x :: _mgconst\n", _mgconst);
@@ -2133,7 +2133,8 @@ void MdSingPanelFuncStart(OMOBJ_FUNC func)
     }
 }
 
-/* fn_1_Bvoid MdSingPanelInit(void)
+/* fn_1_B998 */
+void MdSingPanelInit(void)
 {
     char *texName[4] = { "ys77120", "ys77121", "ys77060", "ys77061" };
     s16 i;
@@ -2144,7 +2145,7 @@ void MdSingPanelFuncStart(OMOBJ_FUNC func)
     for (i = 0; i < 16; i++) {
         memset(&lbl_1_bss_E74[i], 0, sizeof(MDSING_MODEL));
         if (i == 0) {
-            lbl_1_bss_E74[i].mdlId = Hu3DModelCreateData(DATANUM(DATA_mdsing, 0x19));
+            lbl_1_bss_E74[i].mdlId = Hu3DModelCreateData(DATANUM(DATA_mdsing, 21));
         } else {
             lbl_1_bss_E74[i].mdlId = Hu3DModelLink(lbl_1_bss_E74[0].mdlId);
         }
@@ -2155,8 +2156,6 @@ void MdSingPanelFuncStart(OMOBJ_FUNC func)
         Hu3DModelAttrSet(lbl_1_bss_E74[i].mdlId, HU3D_ATTR_DISPOFF);
     }
     lbl_1_bss_24 = omAddObjEx(lbl_1_bss_0, 0x1000, 16, 16, -1, NULL);
-}
-LL);
 }
 
 /* fn_1_BBC8 */
