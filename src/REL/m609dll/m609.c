@@ -168,8 +168,8 @@ void fn_1_670(void)
 {
     s32 i;
 
-    for (i = 0; i < 2; i++) {
-        if (lbl_1_bss_24C[i].comF != 0 || lbl_1_bss_24C[i].unk1B != 0) {
+    for (i = 0; i < 4; i++) {
+        if (lbl_1_bss_24C[i].comF != 0 || lbl_1_bss_24C[i].unk1A != 0) {
             memset(&lbl_1_bss_24C[i], 0, sizeof(M609_PAD));
         } else {
             lbl_1_bss_24C[i].pad.btn = HuPadBtn[lbl_1_bss_24C[i].padNo];
@@ -236,7 +236,7 @@ void fn_1_C30(void)
 void fn_1_10FC(void)
 {
     u32 motFile[11] = { DATANUM(DATA_mariomot, 0x00), DATANUM(DATA_mariomot, 0x02), DATANUM(DATA_mariomot, 0x06), DATANUM(DATA_mariomot, 0x14),
-        DATANUM(DATA_mariomot, 0x16), DATANUM(0x8E, 0x1C), DATANUM(DATA_mariomot, 0x18), DATANUM(0x8E, 0x21), DATANUM(DATA_mariomot, 0x22),
+        DATANUM(DATA_mariomot, 0x16), DATANUM(DATA_mario, 0x1C), DATANUM(DATA_mariomot, 0x18), DATANUM(DATA_mario, 0x21), DATANUM(DATA_mariomot, 0x22),
         DATANUM(DATA_mariomot, 0x32), DATANUM(DATA_mariomot, 0x4F) };
     s16 i;
     s16 j;
@@ -252,7 +252,7 @@ void fn_1_120C(void)
 {
     s16 i;
 
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < 4; i++) {
         if (lbl_1_bss_70C[i].no != lbl_1_bss_70C[i].curNo) {
             Hu3DMotionSet(lbl_1_bss_8BC[i].mdlId, lbl_1_bss_70C[i].motId[lbl_1_bss_70C[i].no]);
             lbl_1_bss_70C[i].curNo = lbl_1_bss_70C[i].no;
@@ -335,7 +335,7 @@ void fn_1_19D0(s16 no)
     Hu3DCameraCreate(camBit[no]);
     Hu3DCameraViewportSet(camBit[no], lbl_1_bss_6C34.cam[no].vpX, lbl_1_bss_6C34.cam[no].vpY, lbl_1_bss_6C34.cam[no].vpW, lbl_1_bss_6C34.cam[no].vpH, 0.0f,
         1.0f);
-    Hu3DCameraPerspectiveSet(camBit[no], lbl_1_bss_6C34.cam[no].fov, 20.0f, 40000.0f, lbl_1_bss_6C34.cam[no].aspect);
+    Hu3DCameraPerspectiveSet(camBit[no], lbl_1_bss_6C34.cam[no].fov, 20.0f, 20000.0f, lbl_1_bss_6C34.cam[no].aspect);
     Center.x = camInit[no].center.x;
     Center.y = camInit[no].center.y;
     Center.z = camInit[no].center.z;
@@ -397,16 +397,16 @@ void fn_1_20E0(void)
 
 void fn_1_234C(void)
 {
-    Hu3DShadowCreate(5.0f, 16000.0f, 21000.0f);
+    Hu3DShadowCreate(5.0f, 19500.0f, 22500.0f);
     Hu3DShadowSizeSet(480);
     lbl_1_bss_6B6C.rot.x = -90.0f;
     lbl_1_bss_6B6C.rot.y = 0.0f;
     lbl_1_bss_6B6C.rot.z = 0.0f;
     lbl_1_bss_6B6C.target.x = 0.0f;
     lbl_1_bss_6B6C.target.y = -100.0f;
-    lbl_1_bss_6B6C.target.z = 0.0f;
-    lbl_1_bss_6B6C.tpLvl = 0.2f;
-    lbl_1_bss_6B6C.dist = 21000.0f;
+    lbl_1_bss_6B6C.target.z = -1940.0f;
+    lbl_1_bss_6B6C.tpLvl = 0.5f;
+    lbl_1_bss_6B6C.dist = 21500.0f;
     fn_1_245C();
 }
 
@@ -721,42 +721,42 @@ void fn_1_3FF0(M609_PLAYER *player, s16 type)
     s16 vol;
 
     if (type == 0 || type == 1 || type == 6) {
-        if (lbl_1_bss_30.sound[0].posMax >= player->pos.x && lbl_1_bss_30.sound[0].posMin <= player->pos.x) {
-            panRate = (lbl_1_bss_30.sound[0].max - lbl_1_bss_30.sound[0].min) / (lbl_1_bss_30.sound[0].posMax - lbl_1_bss_30.sound[0].posMin);
-            ofs = player->pos.x - lbl_1_bss_30.sound[0].posMin;
+        if (lbl_1_bss_30.panPosMax >= player->pos.x && lbl_1_bss_30.panPosMin <= player->pos.x) {
+            panRate = (lbl_1_bss_30.panMax - lbl_1_bss_30.panMin) / (lbl_1_bss_30.panPosMax - lbl_1_bss_30.panPosMin);
+            ofs = player->pos.x - lbl_1_bss_30.panPosMin;
             ofs *= panRate;
             pan = ofs;
-            pan += lbl_1_bss_30.sound[0].min;
-        } else if (lbl_1_bss_30.sound[0].posMax < player->pos.x) {
-            pan = lbl_1_bss_30.sound[0].max;
-        } else if (lbl_1_bss_30.sound[0].posMin > player->pos.x) {
-            pan = lbl_1_bss_30.sound[0].min;
+            pan += lbl_1_bss_30.panMin;
+        } else if (lbl_1_bss_30.panPosMax < player->pos.x) {
+            pan = lbl_1_bss_30.panMax;
+        } else if (lbl_1_bss_30.panPosMin > player->pos.x) {
+            pan = lbl_1_bss_30.panMin;
         }
     }
     if (type == 0 || type == 2) {
-        if (lbl_1_bss_30.sound[1].posMax >= player->pos.z && lbl_1_bss_30.sound[1].posMin <= player->pos.z) {
-            volRate = (lbl_1_bss_30.sound[1].max - lbl_1_bss_30.sound[1].min) / (lbl_1_bss_30.sound[1].posMax - lbl_1_bss_30.sound[1].posMin);
-            ofs = player->pos.z - lbl_1_bss_30.sound[1].posMin;
+        if (lbl_1_bss_30.volPosMax >= player->pos.z && lbl_1_bss_30.volPosMin <= player->pos.z) {
+            volRate = (lbl_1_bss_30.volMax - lbl_1_bss_30.volMin) / (lbl_1_bss_30.volPosMax - lbl_1_bss_30.volPosMin);
+            ofs = player->pos.z - lbl_1_bss_30.volPosMin;
             ofs *= volRate;
             vol = ofs;
-            vol += lbl_1_bss_30.sound[1].min;
-        } else if (lbl_1_bss_30.sound[1].posMax < player->pos.z) {
-            vol = lbl_1_bss_30.sound[1].max;
-        } else if (lbl_1_bss_30.sound[1].posMin > player->pos.z) {
-            vol = lbl_1_bss_30.sound[1].min;
+            vol += lbl_1_bss_30.volMin;
+        } else if (lbl_1_bss_30.volPosMax < player->pos.z) {
+            vol = lbl_1_bss_30.volMax;
+        } else if (lbl_1_bss_30.volPosMin > player->pos.z) {
+            vol = lbl_1_bss_30.volMin;
         }
     }
     if (type == 2 || type == 3 || type == 4 || type == 5) {
-        pan = lbl_1_bss_30.sound[0].min + (lbl_1_bss_30.sound[0].max - lbl_1_bss_30.sound[0].min) / 2;
+        pan = lbl_1_bss_30.panMin + (lbl_1_bss_30.panMax - lbl_1_bss_30.panMin) / 2;
     }
     if (type == 1 || type == 3) {
-        vol = lbl_1_bss_30.sound[1].min + (lbl_1_bss_30.sound[1].max - lbl_1_bss_30.sound[1].min) / 2;
+        vol = lbl_1_bss_30.volMin + (lbl_1_bss_30.volMax - lbl_1_bss_30.volMin) / 2;
     }
     if (type == 4) {
-        vol = lbl_1_bss_30.sound[1].min;
+        vol = lbl_1_bss_30.volMin;
     }
     if (type == 5 || type == 6) {
-        vol = lbl_1_bss_30.sound[1].max;
+        vol = lbl_1_bss_30.volMax;
     }
     CharModelVoicePanSet(player->charNo, pan);
     CharModelVoiceVolSet(player->charNo, vol);
@@ -770,14 +770,14 @@ void fn_1_43F4(void)
     lbl_1_bss_30.jingleNo = -1;
     lbl_1_bss_30.bgmId = 72;
     lbl_1_bss_30.jingleId = -1;
-    lbl_1_bss_30.sound[0].min = 32;
-    lbl_1_bss_30.sound[0].max = 96;
-    lbl_1_bss_30.sound[0].posMin = -500.0f;
-    lbl_1_bss_30.sound[0].posMax = 500.0f;
-    lbl_1_bss_30.sound[1].min = 32;
-    lbl_1_bss_30.sound[1].max = 96;
-    lbl_1_bss_30.sound[1].posMin = -800.0f;
-    lbl_1_bss_30.sound[1].posMax = 300.0f;
+    lbl_1_bss_30.panMin = 32;
+    lbl_1_bss_30.panMax = 96;
+    lbl_1_bss_30.panPosMin = -600.0f;
+    lbl_1_bss_30.panPosMax = 600.0f;
+    lbl_1_bss_30.volMin = 96;
+    lbl_1_bss_30.volMax = 110;
+    lbl_1_bss_30.volPosMin = -800.0f;
+    lbl_1_bss_30.volPosMax = 100.0f;
     for (i = 0; i < 9; i++) {
         lbl_1_bss_30.seF[i] = -1;
         lbl_1_bss_30.seNo[i] = -1;
@@ -836,42 +836,42 @@ void fn_1_46F8(s16 no, s16 type, HuVecF *pos)
 
     if (type <= 5 && (no != 7 || lbl_1_bss_30.seF[no] == -1)) {
         if (type == 0 || type == 1) {
-            if (lbl_1_bss_30.sound[0].posMax >= pos->x && lbl_1_bss_30.sound[0].posMin <= pos->x) {
-                panRate = (lbl_1_bss_30.sound[0].max - lbl_1_bss_30.sound[0].min) / (lbl_1_bss_30.sound[0].posMax - lbl_1_bss_30.sound[0].posMin);
-                ofs = pos->x - lbl_1_bss_30.sound[0].posMin;
+            if (lbl_1_bss_30.panPosMax >= pos->x && lbl_1_bss_30.panPosMin <= pos->x) {
+                panRate = (lbl_1_bss_30.panMax - lbl_1_bss_30.panMin) / (lbl_1_bss_30.panPosMax - lbl_1_bss_30.panPosMin);
+                ofs = pos->x - lbl_1_bss_30.panPosMin;
                 ofs *= panRate;
                 pan = ofs;
-                pan += lbl_1_bss_30.sound[0].min;
-            } else if (lbl_1_bss_30.sound[0].posMax < pos->x) {
-                pan = lbl_1_bss_30.sound[0].max;
-            } else if (lbl_1_bss_30.sound[0].posMin > pos->x) {
-                pan = lbl_1_bss_30.sound[0].min;
+                pan += lbl_1_bss_30.panMin;
+            } else if (lbl_1_bss_30.panPosMax < pos->x) {
+                pan = lbl_1_bss_30.panMax;
+            } else if (lbl_1_bss_30.panPosMin > pos->x) {
+                pan = lbl_1_bss_30.panMin;
             }
         }
         if (type == 0 || type == 2) {
-            if (lbl_1_bss_30.sound[1].posMax >= pos->z && lbl_1_bss_30.sound[1].posMin <= pos->z) {
-                volRate = (lbl_1_bss_30.sound[1].max - lbl_1_bss_30.sound[1].min) / (lbl_1_bss_30.sound[1].posMax - lbl_1_bss_30.sound[1].posMin);
-                ofs = pos->z - lbl_1_bss_30.sound[1].posMin;
+            if (lbl_1_bss_30.volPosMax >= pos->z && lbl_1_bss_30.volPosMin <= pos->z) {
+                volRate = (lbl_1_bss_30.volMax - lbl_1_bss_30.volMin) / (lbl_1_bss_30.volPosMax - lbl_1_bss_30.volPosMin);
+                ofs = pos->z - lbl_1_bss_30.volPosMin;
                 ofs *= volRate;
                 vol = ofs;
-                vol += lbl_1_bss_30.sound[1].min;
-            } else if (lbl_1_bss_30.sound[1].posMax < pos->z) {
-                vol = lbl_1_bss_30.sound[1].max;
-            } else if (lbl_1_bss_30.sound[1].posMin > pos->z) {
-                vol = lbl_1_bss_30.sound[1].min;
+                vol += lbl_1_bss_30.volMin;
+            } else if (lbl_1_bss_30.volPosMax < pos->z) {
+                vol = lbl_1_bss_30.volMax;
+            } else if (lbl_1_bss_30.volPosMin > pos->z) {
+                vol = lbl_1_bss_30.volMin;
             }
         }
         if (type == 2 || type == 3 || type == 4 || type == 5) {
-            pan = lbl_1_bss_30.sound[0].min + (lbl_1_bss_30.sound[0].max - lbl_1_bss_30.sound[0].min) / 2;
+            pan = lbl_1_bss_30.panMin + (lbl_1_bss_30.panMax - lbl_1_bss_30.panMin) / 2;
         }
         if (type == 1 || type == 3) {
-            vol = lbl_1_bss_30.sound[1].min + (lbl_1_bss_30.sound[1].max - lbl_1_bss_30.sound[1].min) / 2;
+            vol = lbl_1_bss_30.volMin + (lbl_1_bss_30.volMax - lbl_1_bss_30.volMin) / 2;
         }
         if (type == 4) {
-            vol = lbl_1_bss_30.sound[1].min;
+            vol = lbl_1_bss_30.volMin;
         }
         if (type == 5) {
-            vol = lbl_1_bss_30.sound[1].max;
+            vol = lbl_1_bss_30.volMax;
         }
         lbl_1_bss_30.seF[no] = 1;
         lbl_1_bss_30.seNo[no] = HuAudFXPlayVolPan(lbl_1_data_42[no], vol, pan);

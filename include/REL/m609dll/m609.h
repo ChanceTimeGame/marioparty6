@@ -89,6 +89,7 @@ typedef struct M609Player_s {
     s16 unkF0; /* 0xF0 */
     u8 unkF2[0x2A]; /* 0xF2 */
     s16 unk11C; /* 0x11C */
+    s16 unk11E; /* 0x11E */
     s16 unk120; /* 0x120 */
     s16 unk122; /* 0x122 */
     s16 unk124; /* 0x124 */
@@ -157,14 +158,6 @@ typedef struct M609Model_s {
 
 #define M609_MODEL_MAX 154
 
-/* Pan (by x) and volume (by z) of a sound from where it is. */
-typedef struct M609Sound_s {
-    s16 min; /* 0x00 */
-    s16 max; /* 0x02 */
-    float posMin; /* 0x04 */
-    float posMax; /* 0x08 */
-} M609_SOUND; /* size 0x0C */
-
 /* The particle effect's work, one per particle. */
 typedef struct M609PartWork_s {
     s32 unk00; /* 0x00 */
@@ -231,7 +224,14 @@ typedef struct M609Game_s {
     u8 unk1C8[4]; /* 0x1C8 */
     s32 seNo[9]; /* 0x1CC */
     s16 seF[9]; /* 0x1F0 */
-    M609_SOUND sound[2]; /* 0x202 */
+    s16 panMin; /* 0x202 */
+    s16 panMax; /* 0x204 */
+    float panPosMin; /* 0x208 */
+    float panPosMax; /* 0x20C */
+    s16 volMin; /* 0x210 */
+    s16 volMax; /* 0x212 */
+    float volPosMin; /* 0x214 */
+    float volPosMax; /* 0x218 */
 } M609_GAME; /* size 0x21C */
 
 /* The cameras (lbl_1_bss_6C34). */
