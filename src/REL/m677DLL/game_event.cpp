@@ -1,5 +1,6 @@
 /* game_event.cpp */
 #include "REL/m677DLL/game_event.h"
+#include "REL/m677DLL/rope_select.h"
 #include "REL/m677DLL/part1.h"
 
 namespace m677 {
@@ -15,9 +16,9 @@ CGameEvent::~CGameEvent()
 
 bool CGameEvent::CheckEnd()
 {
-    CGoldTitle *title = CGoldTitle::self;
-    if (title) {
-        return CGoldTitle::Update();
+    CRopeSelect *select = CRopeSelect::self;
+    if (select) {
+        return CRopeSelect::Update();
     }
     CGameEvent *event = CGameEvent::self;
     if (!event) {

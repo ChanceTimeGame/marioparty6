@@ -9,6 +9,7 @@
 #include "REL/m677DLL/random.h"
 #include "REL/m677DLL/rope.h"
 #include "REL/m677DLL/util.h"
+#include "REL/m677DLL/rope_select.h"
 #include "REL/m677DLL/part1.h"
 #include "REL/m677DLL/part1ev.h"
 #include "REL/m677DLL/ev_coins_get.h"
@@ -91,7 +92,7 @@ void CWorld::createRope()
 
 int CWorld::createEvent(int no, int mess)
 {
-    new CGoldTitle;
+    new CRopeSelect;
     int event = no;
     if (event < 0 || event >= NUMBEROF_EVENT) {
         std::vector<int> list(NUMBEROF_EVENT * 2U, 0);

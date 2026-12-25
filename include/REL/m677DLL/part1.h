@@ -8,12 +8,6 @@
 #include "REL/m677DLL/effect_man.h"
 #include "REL/m677DLL/thief.h"
 namespace m677 {
-class CGoldTitle : public CSingleton<CGoldTitle> {
-public:
-    CGoldTitle();
-    static bool Update();
-    char pad[0x10];
-};
 #define EV(n,s) class n : public CGameEvent { public: n(); virtual ~n(); virtual bool isEnd(); char pad[s-4]; };
 }
 #endif
