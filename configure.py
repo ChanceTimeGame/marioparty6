@@ -726,6 +726,16 @@ config.libs = [
                 "REL/runtime.c",
                 source="Runtime.PPCEABI.H/runtime.c",
             ),
+            Object(
+                Matching,
+                "REL/global_destructor_chain.c",
+                source="Runtime.PPCEABI.H/global_destructor_chain.c",
+            ),
+            Object(
+                Matching,
+                "REL/ptmf.c",
+                source="Runtime.PPCEABI.H/ptmf.c",
+            ),
         ],
     },
     Rel(
