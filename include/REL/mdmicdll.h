@@ -44,9 +44,9 @@ typedef struct MdMicPlayer_s {
 /* lbl_1_bss_9DC: only 0x0-0x8 are used */
 typedef struct MdMicRule_s {
     s16 playerNum; //0x00 human players
-    s16 modeNo; //0x02
-    s16 unk4; //0x04
-    s16 unk6; //0x06
+    s16 modeNo; //0x02 0 quiz, 1 mikeact, 2 minigame
+    s16 itemNo; //0x04 modeNo 1: act, 2: row of the minigame table
+    s16 handicapCursor; //0x06
     s16 teamNo; //0x08 row of lbl_1_data_4
     s16 unkA[7]; //0x0A
 } MDMIC_RULE; //size 0x18
@@ -90,7 +90,7 @@ typedef struct MdMicModel_s {
 
 /* .bss (definition order is the reverse of memory order) */
 extern s32 lbl_1_bss_A50[4];
-extern HU3D_LIGHTID lbl_1_bss_A4C[1];
+extern HU3D_LIGHTID lbl_1_bss_A4C[2];
 extern HUWINID lbl_1_bss_A44[4];
 extern MDMIC_CAMERA lbl_1_bss_9F4;
 extern MDMIC_RULE lbl_1_bss_9DC;
@@ -104,7 +104,7 @@ extern s16 lbl_1_bss_298;
 extern MDMIC_PATH lbl_1_bss_238[2];
 extern MDMIC_PATH lbl_1_bss_1D8[2];
 extern MDMIC_PATH lbl_1_bss_118[4];
-extern HUWINID lbl_1_bss_114[1];
+extern HUWINID lbl_1_bss_114[2];
 extern HuVecF lbl_1_bss_E4[4];
 extern HuVecF lbl_1_bss_B4[4];
 extern HuVecF lbl_1_bss_9C[2];
@@ -126,7 +126,8 @@ extern OMOBJ *lbl_1_bss_24;
 extern OMOBJ *lbl_1_bss_1C[2];
 extern OMOBJ *lbl_1_bss_18;
 extern OMOBJ *lbl_1_bss_14;
-extern OMOBJ *lbl_1_bss_C[2];
+extern OMOBJ *lbl_1_bss_10;
+extern OMOBJ *lbl_1_bss_C;
 extern OMOBJ *lbl_1_bss_8;
 extern OMOBJ *lbl_1_bss_4;
 extern OMOBJMAN *lbl_1_bss_0;
@@ -143,6 +144,7 @@ extern s32 lbl_1_data_C7C;
 extern s16 lbl_1_data_CA2[3];
 extern s16 lbl_1_data_CA8[6];
 extern s32 lbl_1_data_CB4[3];
+extern s16 lbl_1_data_D36[5];
 extern s16 lbl_1_data_E32[3];
 extern s32 lbl_1_data_E38[3];
 extern s16 lbl_1_data_E64[6];
@@ -287,7 +289,7 @@ void MdMicPanelSpinIn(s16 mdlNo, s16 time, s16 maxTime, HuVecF *pos, float scale
 void MdMicPanelSpinOut(s16 mdlNo, s16 time, s16 maxTime);
 void MdMicPanelMove(s16 mdlNo, s16 time, s16 maxTime, HuVecF *end, float scaleEnd);
 void MdMicPanelFlip(s16 mdlNo, s16 animBase, s16 animNo, s16 time, s16 maxTime, s16 turnNum);
-void MdMicPanelFlipB(s16 mdlNo, s16 animBase, s16 animNo, s16 time, s16 maxTime, s16 turnNum);
+void MdMicPanelFlipB(s16 mdlNo, s16 animBase, s16 animNo, s16 time, s16 maxTime, s16 turnNum, s16 hideF);
 void MdMicPanelRotReset(s16 mdlNo, float rotY, s16 time, s16 maxTime);
 void MdMicPanelStatSet(s16 stat);
 s16 MdMicPanelStatGet(void);
@@ -298,7 +300,7 @@ void MdMicPanelKill(void);
 void MdMicPlayerNumSelMain(OMOBJ *obj);
 void MdMicPlayerNumSelStart(OMOBJ *obj);
 void MdMicPlayerNumSelEnd(OMOBJ *obj);
-void fn_1_EF08(OMOBJ *obj);
+void MdMicPlayerNumSelOpen(OMOBJ *obj);
 void MdMicComModelOut(OMOBJ *obj);
 void MdMicCharModelSpin(s16 charNo);
 void MdMicCharModelRotReset(s16 charNo);
@@ -313,20 +315,27 @@ void MdMicComCharSelMain(OMOBJ *obj);
 void MdMicComCharSelInit(OMOBJ *obj);
 void MdMicComCharSelClose(OMOBJ *obj);
 void MdMicCharSelOpen(OMOBJ *obj);
-void fn_1_12D38(OMOBJ *obj);
-void fn_1_13870(OMOBJ *obj);
-void fn_1_14E70(OMOBJ *obj);
+void MdMicPlayerMoveIn(OMOBJ *obj);
+void MdMicHumanMoveIn(OMOBJ *obj);
+void MdMicPlayerMoveInDesc(OMOBJ *obj);
 void MdMicPlayerHide(OMOBJ *obj);
-void fn_1_15D8C(OMOBJ *obj);
+void MdMicCharAllHide(OMOBJ *obj);
 void MdMicBoardFocus(s16 no);
 void MdMicBoardUnfocus(s16 no);
-void fn_1_16784(OMOBJ *obj);
+void MdMicBoardSelUpdate(OMOBJ *obj);
 void MdMicBoardSelStart(OMOBJ *obj);
 void MdMicBoardRotReset(OMOBJ *obj);
 void MdMicBoardAppear(OMOBJ *obj);
-void fn_1_17D90(OMOBJ *obj);
+void MdMicPicClose(OMOBJ *obj);
 void MdMicBoardDecide(OMOBJ *obj);
 void MdMicMdlSpinHide(OMOBJ *obj);
-void fn_1_18C58(OMOBJ *obj);
+void MdMicHandicapSelect(OMOBJ *obj);
+
+/* effect.c functions used by mdmic.c */
+void fn_1_3A528(s16 no, HuVecF *pos, s16 mode);
+void fn_1_3C060(HuVecF *pos);
+void fn_1_3C258(s16 no, HuVecF *pos, s16 dif);
+void fn_1_3C554(s16 playerNo, HuVecF *pos, s16 dif, s16 mode);
+void fn_1_3CAB8(s16 playerNo, HuVecF *pos, s16 mode, s16 dif);
 
 #endif
