@@ -338,7 +338,6 @@ void fn_1_3C258(s16 no, HuVecF *pos, s16 dif);
 void fn_1_3C554(s16 playerNo, HuVecF *pos, s16 dif, s16 mode);
 void fn_1_3CAB8(s16 playerNo, HuVecF *pos, s16 mode, s16 dif);
 
-/* part 2 */
 extern s16 lbl_1_data_F56[5];
 void MdMicHandicapSelectStart(OMOBJ *obj);
 void MdMicHandicapSelectEnd(OMOBJ *obj);
@@ -379,9 +378,38 @@ void MdMicExitWait(OMOBJ *obj);
 void MdMicExitCheck(OMOBJ *obj);
 void MdMicMainProc(void);
 void MdMicInit(void);
-void fn_1_25550(OMOBJ *obj, MDMIC_CAMERA *camera);
-s16 fn_1_34C78(s16 flag);
 void fn_1_3B3E4(OMOBJMAN *objman);
 void fn_1_3BE34(void);
+void fn_1_3C9F8(void);
+
+void fn_1_25550(OMOBJ *obj, MDMIC_CAMERA *camera);
+void fn_1_258B4(OMOBJ *obj, MDMIC_CAMERA *camera);
+void fn_1_25ADC(OMOBJ *obj, MDMIC_CAMERA *camera);
+void fn_1_25B50(void);
+s32 fn_1_262E8(void);
+s16 fn_1_26364(void);
+s16 fn_1_2666C(void);
+s32 fn_1_27158(void);
+s32 fn_1_272D4(void);
+s16 fn_1_276E0(s16 backF);
+s16 fn_1_29184(void);
+s16 fn_1_29224(s16 resetF);
+s16 fn_1_29E70(s16 *comNo, s16 *firstComNo, s16 *lastNo);
+s16 fn_1_29FA4();
+s16 fn_1_2B590(s16 hideF);
+s16 fn_1_2B844(s16 hideF);
+s16 fn_1_2BA88(s16 *comNo, s16 *firstComNo, s16 *lastNo);
+s16 fn_1_2BBBC();
+s16 fn_1_2CD28(s16 hideF);
+s16 fn_1_2D06C(s16 backF);
+s16 fn_1_2DD78(s16 backF);
+s16 fn_1_2EE38(void);
+s16 fn_1_2F9A4(void);
+s16 fn_1_30510(void);
+void fn_1_3107C(void);
+s16 fn_1_31770(s16 backF);
+s16 fn_1_32934(s16 backF);
+s16 fn_1_33AD8(s16 backF);
+s16 fn_1_34C78(); /* called with 0, which it never reads */
 
 #endif
