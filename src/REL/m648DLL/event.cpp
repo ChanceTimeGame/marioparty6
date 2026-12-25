@@ -50,13 +50,15 @@ inline void CEventBroadcaster::update()
     float time = FrameToSec(++m_frame);
 
     m_time = time;
-    while (!m_queue.empty()) {
-        const CTimedEvent &event = m_queue.top();
+
+    EventQueue *const queue = &m_queue;
+    while (!queue->empty()) {
+        const CTimedEvent &event = queue->top();
         if (event.time > time) {
             break;
         }
         dispatch(event);
-        m_queue.pop();
+        queue->pop();
     }
 }
 
