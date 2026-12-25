@@ -1366,7 +1366,7 @@ void mbev_CapKillerMove(void)
         ptCopy = pts[0];
         rotCopy = objRot;
         PSVECSubtract(&hermStart, &startPos, &dir);
-        if((len2 = PSVECMag(&dir)) != 0.0f) {
+        if((len2 = PSVECMag(&dir))) {
             PSVECNormalize(&dir, &dir);
         }
         rotStart = objRot;

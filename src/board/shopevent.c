@@ -490,7 +490,7 @@ static void ev_Shop(SHOPEVWORK *evWork)
     int listNum;
     s32 bgStatId;
     int unkObjId;
-    int masuId;
+    s16 masuId;
     BOOL comRightF;
     SHOPITEM itemTbl[3];
     int motTbl[16];
