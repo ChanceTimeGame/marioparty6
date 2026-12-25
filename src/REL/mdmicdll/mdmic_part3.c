@@ -52,7 +52,7 @@ void fn_1_25B50(void)
     lbl_1_bss_9DC.playerNum = 0;
     lbl_1_bss_9DC.modeNo = lbl_1_bss_2A;
     if (lbl_1_bss_9DC.modeNo == 0) {
-        lbl_1_bss_9DC.unk4 = 0;
+        lbl_1_bss_9DC.itemNo = 0;
     } else {
         MdMicPicSetNow(lbl_1_bss_9DC.modeNo);
         for (i = 0; i < 4; i++) {
@@ -136,7 +136,7 @@ s16 fn_1_2666C(void)
 s32 fn_1_27158(void) /* returns nothing; the callers ignore the result */
 {
     HuVecF pos;
-    Hu3DModelPosGet(lbl_1_bss_C[0]->mdlId[0], &pos);
+    Hu3DModelPosGet(lbl_1_bss_C->mdlId[0], &pos);
     if (pos.x > -200.0f) {
         MdMicHostWalkSet();
         MdMicMainWinClose();
@@ -159,7 +159,7 @@ s16 fn_1_276E0() /* callers pass an argument it never reads */
     s16 i;
     s16 num;
     s16 result = 0;
-    MdMicPanelFuncStart(fn_1_EF08);
+    MdMicPanelFuncStart(MdMicPlayerNumSelOpen);
     while (1) {
         HuPrcVSleep();
         MdMicPanelFuncStart(MdMicPlayerNumSelStart);
@@ -406,9 +406,9 @@ s16 fn_1_2B590(s16 hideF)
             break;
     }
     if (result == 0) {
-        MdMicPanelFuncStart(fn_1_12D38);
+        MdMicPanelFuncStart(MdMicPlayerMoveIn);
     } else if (result == 1) {
-        MdMicPanelFuncStart(fn_1_15D8C);
+        MdMicPanelFuncStart(MdMicCharAllHide);
     }
     return result;
 }
@@ -423,9 +423,9 @@ s16 fn_1_2B844(s16 hideF)
     MdMicPanelFuncStart(MdMicCharSelOpen);
     result = fn_1_29224(0);
     if (result == 0) {
-        MdMicPanelFuncStart(fn_1_13870);
+        MdMicPanelFuncStart(MdMicHumanMoveIn);
     } else if (result == 1) {
-        MdMicPanelFuncStart(fn_1_15D8C);
+        MdMicPanelFuncStart(MdMicCharAllHide);
     }
     return result;
 }
@@ -553,9 +553,9 @@ s16 fn_1_2CD28(s16 hideF)
             break;
     }
     if (result == 0) {
-        MdMicPanelFuncStart(fn_1_14E70);
+        MdMicPanelFuncStart(MdMicPlayerMoveInDesc);
     } else if (result == 1) {
-        MdMicPanelFuncStart(fn_1_15D8C);
+        MdMicPanelFuncStart(MdMicCharAllHide);
     }
     return result;
 }
@@ -564,7 +564,7 @@ s16 fn_1_2D06C(s16 backF)
 {
     s16 result = 0;
     if (backF) {
-        MdMicPanelFuncStart(fn_1_17D90);
+        MdMicPanelFuncStart(MdMicPicClose);
     }
     MdMicPanelFuncStart(MdMicBoardAppear);
     while (1) {
@@ -621,11 +621,11 @@ s16 fn_1_2DD78(s16 backF)
         HuPrcVSleep();
         MdMicPanelFuncStart(fn_1_19134);
         MdMicHelpWinMesSet(0x1000A);
-        MdMicMainWinInsertMesSet(3, lbl_1_bss_9A4[lbl_1_bss_9DC.unk6].charNo, 0);
+        MdMicMainWinInsertMesSet(3, lbl_1_bss_9A4[lbl_1_bss_9DC.handicapCursor].charNo, 0);
         MdMicMainWinMesSet(3, 0xD0022, 0);
         while (1) {
             HuPrcVSleep();
-            MdMicMainWinInsertMesSet(3, lbl_1_bss_9A4[lbl_1_bss_9DC.unk6].charNo, 0);
+            MdMicMainWinInsertMesSet(3, lbl_1_bss_9A4[lbl_1_bss_9DC.handicapCursor].charNo, 0);
             MdMicMainWinMesSet(3, 0xD0022, 0);
             if (MdMicPanelTimeCheck()) {
                 if (HuPadBtnDown[0] & PAD_BUTTON_A) {
@@ -778,21 +778,21 @@ s16 fn_1_31770(s16 backF)
         HuPrcVSleep();
         MdMicPanelFuncStart(fn_1_2124C);
         MdMicHelpWinMesSet(0x1000A);
-        if (lbl_1_data_CA2[lbl_1_bss_9DC.unk4] == 1) {
-            MdMicMainWinMesSet(3, lbl_1_bss_9DC.unk4 + 0x1B0011, 0);
+        if (lbl_1_data_CA2[lbl_1_bss_9DC.itemNo] == 1) {
+            MdMicMainWinMesSet(3, lbl_1_bss_9DC.itemNo + 0x1B0011, 0);
         } else {
             MdMicMainWinMesSet(3, 0x1B0026, 0);
         }
         while (1) {
             HuPrcVSleep();
-            if (lbl_1_data_CA2[lbl_1_bss_9DC.unk4] == 1) {
-                MdMicMainWinMesSet(3, lbl_1_bss_9DC.unk4 + 0x1B0011, 0);
+            if (lbl_1_data_CA2[lbl_1_bss_9DC.itemNo] == 1) {
+                MdMicMainWinMesSet(3, lbl_1_bss_9DC.itemNo + 0x1B0011, 0);
             } else {
                 MdMicMainWinMesSet(3, 0x1B0026, 0);
             }
             if (MdMicPanelTimeCheck()) {
                 if (HuPadBtnDown[0] & PAD_BUTTON_A) {
-                    if (lbl_1_data_CA2[lbl_1_bss_9DC.unk4] == 0) {
+                    if (lbl_1_data_CA2[lbl_1_bss_9DC.itemNo] == 0) {
                         HuAudFXPlay(4);
                         continue;
                     }
@@ -839,21 +839,21 @@ s16 fn_1_32934(s16 backF)
         HuPrcVSleep();
         MdMicPanelFuncStart(fn_1_2124C);
         MdMicHelpWinMesSet(0x1000A);
-        if (lbl_1_data_CA8[lbl_1_bss_9DC.unk4] == 0) {
+        if (lbl_1_data_CA8[lbl_1_bss_9DC.itemNo] == 0) {
             MdMicMainWinMesSet(3, 0x1B0019, 0);
         } else {
             MdMicMainWinMesSet(3, 0x1B0022, 0);
         }
         while (1) {
             HuPrcVSleep();
-            if (lbl_1_data_CA8[lbl_1_bss_9DC.unk4] == 0) {
+            if (lbl_1_data_CA8[lbl_1_bss_9DC.itemNo] == 0) {
                 MdMicMainWinMesSet(3, 0x1B0019, 0);
             } else {
                 MdMicMainWinMesSet(3, 0x1B0022, 0);
             }
             if (MdMicPanelTimeCheck()) {
                 if (HuPadBtnDown[0] & PAD_BUTTON_A) {
-                    if (lbl_1_data_CA8[lbl_1_bss_9DC.unk4] == 0) {
+                    if (lbl_1_data_CA8[lbl_1_bss_9DC.itemNo] == 0) {
                         HuAudFXPlay(4);
                         continue;
                     }
