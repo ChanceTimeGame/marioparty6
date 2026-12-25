@@ -117,6 +117,7 @@ void fn_1_5FC0(void)
     M617_TORCH *torch;
     s16 hitNo;
     s16 hitF;
+    s16 playerNo;
     HuVecF dir;
     float dist;
     float angle;
@@ -159,7 +160,7 @@ void fn_1_5FC0(void)
                 }
                 break;
             case 1:
-                if (++player->unk28 >= 5) {
+                if (player->unk28++ >= 5) {
                     lbl_1_bss_DC0[i].curNo = -1;
                     lbl_1_bss_DC0[i].curAttr = -1;
                     lbl_1_bss_DC0[player->no].no = 6;
@@ -211,7 +212,8 @@ void fn_1_5FC0(void)
                                 }
                                 if (hitF != 0 && hitNo != -1 && no == hitNo) {
                                     lbl_1_bss_AB0[0].score--;
-                                    lbl_1_bss_AB0[(s16)frandmod(2)].score++;
+                                    playerNo = frandmod(2);
+                                    lbl_1_bss_AB0[playerNo].score++;
                                 }
                             }
                         }

@@ -2391,7 +2391,7 @@ config.libs = [
         "m617dll",
         objects={
             Object(Matching, "REL/m617dll/m617.c"),
-            Object(NonMatching, "REL/m617dll/game.c"),
+            Object(Matching, "REL/m617dll/game.c"),
             Object(NonMatching, "REL/m617dll/stage.c"),
             Object(NonMatching, "REL/m617dll/end.c"),
             Object(NonMatching, "REL/m617dll/com.c"),
