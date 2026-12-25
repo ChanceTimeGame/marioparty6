@@ -212,15 +212,15 @@ void fn_1_40A0(s16 playerNo)
     param.param = playerNo;
     switch (lbl_1_bss_34) {
         case 0:
-            playerP->mgPlayer = MgPlayerCreate(playerNo, &param, CHAR_MODEL1, HU3D_CAM0, ~0x1C, lbl_1_data_220);
+            playerP->mgPlayer = MgPlayerCreate(playerNo, &param, CHAR_MODEL2, HU3D_CAM0, ~0x1C, lbl_1_data_220);
             MgPlayerModeFuncSet(playerP->mgPlayer, lbl_1_data_148);
             break;
         case 1:
-            playerP->mgPlayer = MgPlayerCreate(playerNo, &param, CHAR_MODEL1, HU3D_CAM0, ~0x1C, lbl_1_data_25C);
+            playerP->mgPlayer = MgPlayerCreate(playerNo, &param, CHAR_MODEL2, HU3D_CAM0, ~0x1C, lbl_1_data_25C);
             MgPlayerModeFuncSet(playerP->mgPlayer, lbl_1_data_190);
             break;
         case 2:
-            playerP->mgPlayer = MgPlayerCreate(playerNo, &param, CHAR_MODEL1, HU3D_CAM0, ~0x1C, lbl_1_data_2A0);
+            playerP->mgPlayer = MgPlayerCreate(playerNo, &param, CHAR_MODEL2, HU3D_CAM0, ~0x1C, lbl_1_data_2A0);
             MgPlayerModeFuncSet(playerP->mgPlayer, lbl_1_data_1D8);
             break;
     }
@@ -309,7 +309,16 @@ s32 fn_1_45D8(MIKE_PLAYER *playerP, s32 flag)
 
 void fn_1_45E4(MIKE_PLAYER *playerP)
 {
-    fn_1_46B4(playerP);
+    HuVecF pos;
+
+    MgActorPosGet(playerP->mgPlayer->actor, &pos);
+    if (pos.z < (lbl_1_data_42C[0] + lbl_1_data_42C[1]) / 2) {
+        playerP->lane = 0;
+    } else if (pos.z < (lbl_1_data_42C[1] + lbl_1_data_42C[2]) / 2) {
+        playerP->lane = 1;
+    } else {
+        playerP->lane = 2;
+    }
     playerP->laneNext = -1;
 }
 
@@ -385,9 +394,8 @@ BOOL fn_1_4A20(void)
         if (playerP->flag & (MIKE_PLAYER_DASH | MIKE_PLAYER_INV)) {
             return TRUE;
         }
-    } else {
-        return FALSE;
     }
+    return FALSE;
 }
 
 void fn_1_4A70(MIKE_PLAYER *playerP)
@@ -460,17 +468,17 @@ void fn_1_4E78(OMOBJ *obj)
 void fn_1_4F3C(MIKE_PLAYER *playerP)
 {
     if (playerP) {
-        fn_1_4FAC();
+        fn_1_4FAC(TRUE);
         if (HuMCMicGet() == 2) {
             omVibrate(playerP->no, 20, 4, 4);
         }
     } else {
-        fn_1_4FAC();
+        fn_1_4FAC(FALSE);
     }
     lbl_1_bss_B8 = playerP;
 }
 
-void fn_1_4FAC(void)
+void fn_1_4FAC(s32 onF)
 {
 }
 
@@ -479,8 +487,7 @@ void fn_1_4FB0(OMOBJ *obj)
     MIKE_PLAYER *playerP = obj->data;
     HuVecF pos;
 
-    playerP->btn = 0;
-    playerP->btnDown = 0;
+    playerP->btnDown = playerP->btn = 0;
     if (!(playerP->flag & MIKE_PLAYER_STOP)) {
         if (playerP->func) {
             playerP->func(playerP);
@@ -535,7 +542,8 @@ void fn_1_50C8(MIKE_PLAYER *playerP)
                 MgActorRotYSet(playerP->mgPlayer->actor, playerP->angle);
             }
         }
-    } else if (playerP->mode != 3) {
+    } else if (playerP->mode == 3) {
+        return;
     }
 }
 
@@ -606,7 +614,7 @@ void fn_1_55E8(MIKE_PLAYER *playerP, s16 command)
         fn_1_5C0C(playerP, 3);
         return;
     }
-    if (playerP && !(playerP->flag & MIKE_PLAYER_STOP)) {
+    if (playerP != NULL && !(playerP->flag & MIKE_PLAYER_STOP)) {
         switch (command) {
             case 0:
                 playerP->stopTime = 0;
@@ -629,7 +637,7 @@ void fn_1_55E8(MIKE_PLAYER *playerP, s16 command)
                         playerP->level++;
                         playerP->levelCnt = 0;
                         if (playerP->dashTime == 0) {
-                            fn_1_5B4C(playerP, playerP->walk);
+                            fn_1_5B4C(playerP, 1);
                         }
                     }
                 }
@@ -670,6 +678,8 @@ void fn_1_55E8(MIKE_PLAYER *playerP, s16 command)
                     fn_1_5AD8(playerP, 0);
                     fn_1_5C0C(playerP, 0);
                 }
+                break;
+            case 6:
                 break;
         }
     }
@@ -791,8 +801,7 @@ void fn_1_5F48(MIKE_PLAYER *playerP)
             break;
         case 1:
             playerP->btn = PAD_BUTTON_A;
-            playerP->modeTime++;
-            if (playerP->modeTime == 5) {
+            if (playerP->modeTime++ == 5) {
                 playerP->modeStep = 2;
             }
             break;
@@ -826,11 +835,11 @@ void fn_1_60E4(MIKE_PLAYER *playerP)
 
 void fn_1_6124(MGPLAYER *playerP, s16 motNo)
 {
-    MIKE_PLAYER *mikeP;
-    HU3D_MODELID mdlId;
     u32 attr;
     float shiftTime;
     s16 overlayNo;
+    HU3D_MODELID mdlId;
+    MIKE_PLAYER *mikeP;
 
     if (playerP->motNo != motNo) {
         mikeP = lbl_1_bss_C4[playerP->actor->param];
@@ -855,7 +864,7 @@ void fn_1_62D4(MGPLAYER *playerP, s16 motNo)
 {
     MIKE_PLAYER *mikeP = lbl_1_bss_C4[playerP->actor->param];
 
-    if (motNo <= 4 && (mikeP->flag & MIKE_PLAYER_STAR)) {
+    if (motNo <= 4 && fn_1_45D8(mikeP, MIKE_PLAYER_STAR)) {
         fn_1_6124(playerP, motNo + 5);
     } else {
         fn_1_6124(playerP, motNo);
@@ -903,9 +912,9 @@ void fn_1_6AAC(MGPLAYER *playerP)
             } else {
                 fn_1_62D4(playerP, 0);
             }
+        } else if (fabsf(playerP->actor->velY) > 2000.0f) {
+            MgPlayerModeSet(playerP, MGPLAYER_MODE_FALL);
         }
-    } else if (fabsf(playerP->actor->velY) > 2000.0f) {
-        MgPlayerModeSet(playerP, MGPLAYER_MODE_FALL);
     }
 }
 
@@ -1140,7 +1149,7 @@ void fn_1_A8F4(MGPLAYER *playerP)
             playerP->timer++;
             if (fn_1_6A50(lbl_1_bss_C4[playerP->playerNo])) {
                 MgPlayerModeSet(playerP, MGPLAYER_MODE_WALK);
-                fn_1_C318(playerP->playerNo - 1);
+                fn_1_C318(playerP->playerNo - 1, NULL, FALSE);
                 CharMotionVoiceOnSet(playerP->charNo, 38, TRUE);
                 return;
             }
@@ -1148,7 +1157,7 @@ void fn_1_A8F4(MGPLAYER *playerP)
     }
     t = playerP->timer / 60.0f;
     pos.y += 400.0f * (t * t);
-    fn_1_C2E4(playerP->playerNo - 1, &pos);
+    fn_1_C2E4(playerP->playerNo - 1, &pos, TRUE);
     t = (t < 0.25f) ? 0.0f : ((t > 0.875f) ? 1.0f : (t - 0.25f) / 0.625f);
     Hu3DModelScaleSet(playerP->actor->mdlId, t * t, 1.0f, t * t);
 }
@@ -1183,8 +1192,7 @@ void fn_1_B244(MGPLAYER *playerP)
             }
             break;
         case 2:
-            playerP->work[0]++;
-            if (playerP->work[0] >= 0) {
+            if (playerP->work[0]++ >= 0) {
                 fn_1_62D4(playerP, 0);
                 MgPlayerModeSet(playerP, MGPLAYER_MODE_WALK);
             }
@@ -1208,8 +1216,7 @@ void fn_1_B754(MGPLAYER *playerP)
             playerP->subMode = 1;
             break;
         case 1:
-            playerP->work[0]++;
-            if (playerP->work[0] >= 40) {
+            if (playerP->work[0]++ >= 40) {
                 playerP->subMode = 2;
             } else {
                 MgActorPosGet(lbl_1_bss_F0->actor, &pos);
@@ -1218,8 +1225,7 @@ void fn_1_B754(MGPLAYER *playerP)
             }
             break;
         case 2:
-            playerP->work[0]++;
-            if (playerP->work[0] >= 180) {
+            if (playerP->work[0]++ >= 180) {
                 fn_1_62D4(playerP, 0);
                 MgPlayerModeSet(playerP, MGPLAYER_MODE_WALK);
             }
@@ -1241,8 +1247,7 @@ void fn_1_BCF4(MGPLAYER *playerP)
             playerP->subMode = 1;
             break;
         case 1:
-            playerP->work[0]++;
-            if (playerP->work[0] == 15) {
+            if (playerP->work[0]++ == 15) {
                 fn_1_30A0(&lbl_1_bss_F0->pos, 1335);
                 fn_1_DCEC(mikeP);
                 playerP->subMode = 2;
