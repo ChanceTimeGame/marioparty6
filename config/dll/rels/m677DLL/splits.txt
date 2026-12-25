@@ -91,9 +91,12 @@ REL/m677DLL/ev_tarai.cpp:
 	.data       start:0x00000610 end:0x000006A8
 	.bss        start:0x00000090 end:0x000000A0
 
-REL/m677DLL/tu_B83C.cpp:
+REL/m677DLL/ev_pitfall.cpp:
 	.text       start:0x0000B83C end:0x0000BEF4
 	.ctors      start:0x00000028 end:0x0000002C
+	.rodata     start:0x00000610 end:0x00000640
+	.data       start:0x000006A8 end:0x00000750
+	.bss        start:0x000000A0 end:0x000000A8
 
 REL/m677DLL/tu_BEF4.cpp:
 	.text       start:0x0000BEF4 end:0x0000CCA8

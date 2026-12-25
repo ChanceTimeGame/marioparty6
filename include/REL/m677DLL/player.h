@@ -43,6 +43,7 @@ public:
     bool isProc(ProcFunc proc) { return m_proc == proc; }
     bool isIdle() { return isProc(&CPlayer::procNone); }
     const Vec &getPos() const { return m_path.getPos(); }
+    static float s_floor; /* the height that the player lands on; the pitfall event lowers it */
     void setVel(const Vec &vel) { m_vel = vel; }
     int getRope() { return m_rope.get(); }
 
