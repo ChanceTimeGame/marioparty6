@@ -778,7 +778,7 @@ void MdMiniCameraInit(MDMINI_CAMERA_FUNC func)
     camera->rot.x = -7.25f;
     camera->rot.y = 0.0f;
     camera->rot.z = 0.0f;
-    if (lbl_1_bss_28 == 0) {
+    if (lbl_1_bss_0 == 0) {
         camera->zoom = 2650.0f;
     } else {
         camera->zoom = 2150.0f;
@@ -1449,7 +1449,7 @@ void MdMiniTitleFadeOut(OMOBJ *obj)
 /* fn_1_6F58 MdMiniTitleShow (47) from mdpartydll:MdMiniTitleShow */
 void MdMiniTitleShow(void)
 {
-    if (lbl_1_bss_28 == 0) {
+    if (lbl_1_bss_0 == 0) {
         HuSprGrpPosSet(lbl_1_bss_752[0], 288.0f, 120.0f);
         MdMiniSprGrpAttrReset(lbl_1_bss_752[0], HUSPR_ATTR_DISPOFF);
     }

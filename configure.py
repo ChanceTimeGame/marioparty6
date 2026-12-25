@@ -844,7 +844,7 @@ config.libs = [
     Rel(
         "mdminidll",
         objects={
-            Object(NonMatching, "REL/mdminidll/mdmini.c"),
+            Object(Matching, "REL/mdminidll/mdmini.c"),
             Object(Matching, "REL/mdminidll/effect.c"),
         },
     ),
