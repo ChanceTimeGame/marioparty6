@@ -1,5 +1,5 @@
 #define _MATH_H
-#include "REL/m617dll/m617_part2.h"
+#include "REL/m617dll/m617.h"
 
 #define M_PI 3.141592653589793
 
@@ -13,6 +13,8 @@ extern int __float_huge[];
 #define INFINITY (*(float *)__float_huge)
 #define NAN (*(float *)__float_nan)
 
+/* fn_1_E1F0 calls an out-of-line copy of this. Retail has the copy after fn_1_1817C, at the end of the file;
+   the compiler puts it right after fn_1_E1F0, so the file does not match although every function does. */
 #pragma cplusplus on
 extern inline double sqrt(double x)
 {

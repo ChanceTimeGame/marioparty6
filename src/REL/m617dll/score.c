@@ -1,5 +1,5 @@
 #define _MATH_H
-#include "REL/m617dll/m617_part2.h"
+#include "REL/m617dll/m617.h"
 
 void fn_1_187C8(void)
 {
