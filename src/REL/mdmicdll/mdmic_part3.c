@@ -153,7 +153,7 @@ s32 fn_1_272D4(void)
     return 1;
 }
 
-s16 fn_1_276E0(void)
+s16 fn_1_276E0() /* callers pass an argument it never reads */
 {
     MDMIC_PLAYER *player;
     s16 i;
@@ -457,7 +457,7 @@ s16 fn_1_2BA88(s16 *comNo, s16 *firstComNo, s16 *lastNo)
     return num;
 }
 
-s16 fn_1_2BBBC(void)
+s16 fn_1_2BBBC() /* called with 0, which it never reads */
 {
     s16 result = 0;
     s16 comNo = 0;
@@ -532,7 +532,7 @@ s16 fn_1_2CD28(s16 hideF)
     MdMicPanelFuncStart(MdMicCharSelOpen);
     switch (lbl_1_bss_9DC.playerNum) {
         case 0:
-            result = fn_1_2BBBC();
+            result = fn_1_2BBBC(0);
             break;
         case 4:
             result = fn_1_29224(0);
@@ -544,7 +544,7 @@ s16 fn_1_2CD28(s16 hideF)
                 if (result != 0) {
                     break;
                 }
-                result = fn_1_2BBBC();
+                result = fn_1_2BBBC(0);
                 if (result != 1) {
                     break;
                 }
@@ -748,7 +748,7 @@ s16 fn_1_30510(void)
     return result;
 }
 
-void fn_1_3107C(void)
+s32 fn_1_3107C(void) /* returns nothing; the caller ignores the result */
 {
     MdMicGameWorkSet();
     MdMicReadInit();
@@ -996,7 +996,7 @@ s16 fn_1_34C78(void)
                 fn_1_3107C();
                 return 2;
             case 700:
-                result = fn_1_276E0();
+                result = fn_1_276E0(back);
                 if (result == 0) {
                     mode = 701;
                     back = 0;
@@ -1062,7 +1062,7 @@ s16 fn_1_34C78(void)
                 }
                 break;
             case 900:
-                result = fn_1_276E0();
+                result = fn_1_276E0(back);
                 if (result == 0) {
                     mode = 901;
                     back = 0;
