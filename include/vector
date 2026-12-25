@@ -158,6 +158,8 @@ public:
 
 	__vector_scalar() : cap_(0), size_(0), data_(0) {}
 	explicit __vector_scalar(const allocator_type& a) : cap_(0, a), size_(0), data_(0) {}
+	// m677 message
+	__vector_scalar(const __vector_scalar& x);
 	~__vector_scalar()
 	{
 		if (data_.first())
@@ -208,6 +210,11 @@ public:
 	void resize(size_type n, const value_type& x);
 	iterator erase(iterator first, iterator last);
 	void __init(size_type n, const F& x);
+	// m677 ev_taru: vector<int>'s constructor from two pointers
+	template <class ForwardIterator>
+	void __init(ForwardIterator first, ForwardIterator last, forward_iterator_tag);
+	// m677 spot: vector<signed char>::assign(n, x)
+	void assign(size_type n, const value_type& x);
 	// m648 scene_shadow: vector<int>'s assignment, and vector<CCtrlPoint*>'s insert of a range
 	template <class ForwardIterator>
 	void __assign(ForwardIterator first, ForwardIterator last, forward_iterator_tag);
@@ -247,6 +254,21 @@ __vector_scalar<T, Allocator>::__init(size_type n, const F& x)
 		data_.first() = alloc().allocate(n);
 		cap_.first() = size_ = n;
 		__fill_n((F*)data_.first(), n, x);
+	}
+}
+
+template <class T, class Allocator>
+template <class ForwardIterator>
+void
+__vector_scalar<T, Allocator>::__init(ForwardIterator first, ForwardIterator last, forward_iterator_tag)
+{
+	size_ = cap_.first() = static_cast<size_type>(distance(first, last));
+	if (size_ > max_size())
+		__msl_error("vector length error\n");
+	if (size_ > 0)
+	{
+		data_.first() = alloc().allocate(size_);
+		__copy_forward(first, last, data_.first());
 	}
 }
 
@@ -386,6 +408,37 @@ __vector_scalar<T, Allocator>::erase(iterator first, iterator last)
 		copy((S*)last, (S*)e, (S*)first);
 	size_ -= last - first;
 	return first;
+}
+
+// m677 message
+template <class T, class Allocator>
+__vector_scalar<T, Allocator>::__vector_scalar(const __vector_scalar& x) : cap_(0, x.alloc()), size_(0), data_(0)
+{
+	__init(x.begin(), x.end(), typename iterator_traits<const_iterator>::iterator_category());
+}
+
+template <class T, class Allocator>
+void
+__vector_scalar<T, Allocator>::assign(size_type n, const value_type& x)
+{
+	if (n > cap())
+	{
+		if (n > max_size())
+			__msl_error("vector::assign length error\n");
+		size_ = 0;
+		if (data_.first() != 0)
+		{
+			alloc().deallocate(data_.first(), cap());
+			data_.first() = 0;
+			cap() = 0;
+		}
+		data_.first() = alloc().allocate(n);
+		cap() = n;
+	}
+	size_type i = n;
+	for (iterator p = data_.first(); i != 0; ++p, --i)
+		*p = x;
+	size_ = n;
 }
 
 template <class T, class Allocator>
@@ -958,6 +1011,7 @@ public:                                                                         
     const_reference operator[](size_type n) const { return (const_reference)base::__ref(n); }         \
     iterator erase(iterator position) { return (iterator)base::erase((base::iterator)position); }     \
     void push_back(const value_type& x) { base::insert(base::end(), 1, (const unsigned long&)x); }    \
+    reference front() { return (reference)*base::data_.first(); }                                     \
     reference back() { return (reference)base::__back(); }                                            \
     void pop_back() { --base::size_; }                                                                \
     void insert(iterator position, size_type n, const value_type& x)                                  \
@@ -1002,6 +1056,16 @@ private:                                                                        
     {                                                                                                 \
         typename Allocator::value_type v = x;                                                         \
         this->__init_fill(n, v);                                                                      \
+    }                                                                                                 \
+    template <class T1>                                                                               \
+    void __init_dispatch(T1* first, T1* last, __range_tag)                                            \
+    {                                                                                                 \
+        __init_cast(first, last, __ul_cast(), __ul_cast());                                           \
+    }                                                                                                 \
+    template <class T1>                                                                               \
+    void __init_cast(T1* first, T1* last, __ul_cast, __ul_cast)                                       \
+    {                                                                                                 \
+        this->__init(__ul_iterator<T1*>(first), __ul_iterator<T1*>(last), forward_iterator_tag());    \
     }                                                                                                 \
 };
 
