@@ -776,7 +776,7 @@ config.libs = [
     Rel(
         "resultDll",
         objects={
-            Object(NonMatching, "REL/resultDll/result.c"),
+            Object(Matching, "REL/resultDll/result.c"),
             Object(NonMatching, "REL/resultDll/team.c"),
             Object(Matching, "REL/resultDll/battle.c"),
             Object(NonMatching, "REL/resultDll/effect.c"),
@@ -854,7 +854,7 @@ config.libs = [
     Rel(
         "mdminidll",
         objects={
-            Object(NonMatching, "REL/mdminidll/mdmini.c"),
+            Object(Matching, "REL/mdminidll/mdmini.c"),
             Object(Matching, "REL/mdminidll/effect.c"),
         },
     ),
@@ -1011,7 +1011,7 @@ config.libs = [
     Rel(
         "selmenuDll",
         objects={
-            Object(NonMatching, "REL/selmenuDll/selmenu.c"),
+            Object(Matching, "REL/selmenuDll/selmenu.c"),
         },
     ),
     Rel(
@@ -2557,7 +2557,7 @@ config.libs = [
     Rel(
         "mdbankdll",
         objects={
-            Object(NonMatching, "REL/mdbankdll/mdbank.c"),
+            Object(Matching, "REL/mdbankdll/mdbank.c"),
             Object(Matching, "REL/mdbankdll/effect.c"),
         },
     ),
@@ -2565,7 +2565,7 @@ config.libs = [
         "mdpresultdll",
         objects={
             Object(NonMatching, "REL/mdpresultdll/mdpresult.c"),
-            Object(NonMatching, "REL/mdpresultdll/effect.c"),
+            Object(Matching, "REL/mdpresultdll/effect.c"),
         },
     ),
     Rel(

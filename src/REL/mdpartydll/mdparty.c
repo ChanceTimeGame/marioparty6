@@ -1921,10 +1921,7 @@ void MdPartyIconInit(OMOBJ *obj)
 
 void MdPartyInfoWinKill2(void)
 {
-    s16 i;
-    for (i = 0; i < 2; i++) {
-        HuWinExKill(lbl_1_bss_104[i]);
-    }
+    MdPartyInfoWinKill();
 }
 
 void MdPartyMarkPosSet(s16 memberNo, HuVecF *pos, float ofsX, float ofsY)
@@ -1942,11 +1939,7 @@ s16 lbl_1_data_DE6[6] = { 0 };
 
 void MdPartyIconOpen(s16 no, HuVecF *pos, float ofsX, float ofsY)
 {
-    HuVecF pos2D = { 0.0f, 0.0f, 0.0f };
-    if (pos) {
-        Hu3D3Dto2D(pos, 1, &pos2D);
-    }
-    HuSprPosSet(lbl_1_bss_918[2], no, pos2D.x + ofsX, pos2D.y + ofsY);
+    MdPartyMarkPosSet(no, pos, ofsX, ofsY);
     HuSprScaleSet(lbl_1_bss_918[2], no, 2.0f, 2.0f);
     HuSprAttrReset(lbl_1_bss_918[2], no, HUSPR_ATTR_DISPOFF);
     lbl_1_bss_38[no] = 2.0f;
@@ -3718,8 +3711,7 @@ void MdPartyTeamWinOpen(OMOBJ *obj)
             MdPartyPanelAnimSet(player->charNo, 3, player->charNo, 1);
         }
         MdPartyInfoWinOpen(lbl_1_bss_9F4.mesNo[0], lbl_1_bss_9F4.mesNo[1]);
-        lbl_1_bss_80[0] = 0.5f;
-        MdPartySprGrpAttrReset(lbl_1_bss_918[16], HUSPR_ATTR_DISPOFF);
+        MdPartyIconDOn();
     }
     if (obj->work[0]++ > 10) {
         obj->objFunc = NULL;
@@ -4334,7 +4326,7 @@ void MdPartyAllKill(void)
     MdPartyHostAKill(lbl_1_bss_C);
     MdPartyHostKill(lbl_1_bss_10);
     MdPartyCharMdlKill(lbl_1_bss_14);
-    MdPartyInfoWinKill();
+    MdPartyInfoWinKill2();
     MdPartyMarkerObjKill(lbl_1_bss_1C[0]);
     fn_1_4581C();
     MdPartyPanelKill();
@@ -4514,7 +4506,8 @@ s32 MdPartyStartMes(void)
     return 1;
 }
 
-void MdPartyHostWalkIn(void)
+/* declared s32 but returns nothing */
+s32 MdPartyHostWalkIn(void)
 {
     HuVecF pos;
     Hu3DModelPosGet(lbl_1_bss_C->mdlId[0], &pos);
@@ -4537,7 +4530,7 @@ s16 MdPartyQuitAsk(void)
     return MdPartyMainWinChoiceGet(2);
 }
 
-s32 MdPartyResume(void)
+s16 MdPartyResume(void)
 {
     s16 choice = 0;
     s16 turn = 0;
@@ -4639,7 +4632,7 @@ s32 MdPartyHostOut(void)
     return 1;
 }
 /* @@PART15@@ */
-s16 MdPartyPlayerNumSelect() /* callers pass an argument it never reads */
+s16 MdPartyPlayerNumSelect(s16 flag) /* flag is never read */
 {
     MDPARTY_PLAYER *player;
     s16 i;
@@ -4686,9 +4679,7 @@ s16 MdPartyPlayerNumSelect() /* callers pass an argument it never reads */
         MdPartyHelpWinClose();
         MdPartyPanelFuncStart(MdPartyPlayerNumSelEnd);
         if (result == -1) {
-            MdPartyHostBReactSet();
-            MdPartyMainWinMesSet(2, 0xD0008, 1);
-            if (MdPartyMainWinChoiceGet(2) != 0) {
+            if (MdPartyQuitAsk()) {
                 continue;
             }
             result = -1;
@@ -4753,9 +4744,7 @@ s16 MdPartyCharSelect(s16 resetF)
         MdPartyHelpWinClose();
         MdPartyPanelFuncStart(MdPartyCharSelClose);
         if (result == -1) {
-            MdPartyHostBReactSet();
-            MdPartyMainWinMesSet(2, 0xD0008, 1);
-            if (MdPartyMainWinChoiceGet(2) != 0) {
+            if (MdPartyQuitAsk()) {
                 continue;
             }
             result = -1;
@@ -4838,9 +4827,7 @@ s16 MdPartyComSelect()
         MdPartyHelpWinClose();
         MdPartyPanelFuncStart(MdPartyComSelClose);
         if (result == -1) {
-            MdPartyHostBReactSet();
-            MdPartyMainWinMesSet(2, 0xD0008, 1);
-            if (MdPartyMainWinChoiceGet(2) != 0) {
+            if (MdPartyQuitAsk()) {
                 continue;
             }
             result = -1;
@@ -5206,9 +5193,7 @@ s16 MdPartyBoardConfirm(s16 flag)
         MdPartyHelpWinClose();
         MdPartyPanelFuncStart(MdPartyBoardRotReset);
         if (result == -1) {
-            MdPartyHostBReactSet();
-            MdPartyMainWinMesSet(2, 0xD0008, 1);
-            if (MdPartyMainWinChoiceGet(2) != 0) {
+            if (MdPartyQuitAsk()) {
                 continue;
             }
             result = -1;
@@ -5262,9 +5247,7 @@ s16 MdPartyHandicapConfirm(s16 flag)
         MdPartyHelpWinClose();
         MdPartyPanelFuncStart(MdPartyHandicapSelectEnd);
         if (result == -1) {
-            MdPartyHostBReactSet();
-            MdPartyMainWinMesSet(2, 0xD0008, 1);
-            if (MdPartyMainWinChoiceGet(2) != 0) {
+            if (MdPartyQuitAsk()) {
                 continue;
             }
             result = -1;
@@ -5318,9 +5301,7 @@ s16 MdPartyTeamHandicapConfirm(s16 flag)
         MdPartyHelpWinClose();
         MdPartyPanelFuncStart(MdPartyTeamHandicapSelectEnd);
         if (result == -1) {
-            MdPartyHostBReactSet();
-            MdPartyMainWinMesSet(2, 0xD0008, 1);
-            if (MdPartyMainWinChoiceGet(2) != 0) {
+            if (MdPartyQuitAsk()) {
                 continue;
             }
             result = -1;
@@ -5343,8 +5324,7 @@ s16 MdPartyTeamConfirm(void)
     HuPrcVSleep();
     MdPartyHostAReactSet();
     MdPartyMainWinMesSet(3, 0xD0023, 1);
-    result = MdPartyMainWinChoiceGet(2);
-    if (result == 0) {
+    if ((result = MdPartyMainWinChoiceGet(2)) == 0) {
         MdPartyMainWinMesSet(1, 0xD0025, 1);
         HuPrcSleep(60);
         MdPartyHostItemThrowSet();
@@ -5457,9 +5437,7 @@ s16 MdPartyRuleConfirm(s16 flag)
         if (result != -1) {
             goto end;
         }
-        MdPartyHostBReactSet();
-        MdPartyMainWinMesSet(2, 0xD0008, 1);
-    } while (MdPartyMainWinChoiceGet(2) != 0);
+    } while (MdPartyQuitAsk());
     result = -1;
 end:
     if (result == 0) {
@@ -5470,7 +5448,7 @@ end:
     return result;
 }
 
-static s16 MdPartyCharSelectSeq(s16 back)
+static inline s16 MdPartyCharSelectSeq(s16 back)
 {
     s16 result = 0;
     s16 flag = 0;
@@ -5508,7 +5486,7 @@ static s16 MdPartyCharSelectSeq(s16 back)
     return result;
 }
 
-static s16 MdPartyTeamCharSelectSeq(s16 back)
+static inline s16 MdPartyTeamCharSelectSeq(s16 back)
 {
     s16 result = 0;
     s16 flag = 0;

@@ -1153,7 +1153,8 @@ void fn_1_4730(void)
     }
 }
 
-void fn_1_47AC(s16 no)
+/* declared s32 but returns nothing */
+s32 fn_1_47AC(s16 no)
 {
     HuVecF rot;
     s16 i;
@@ -1532,7 +1533,7 @@ void fn_1_61A8(OMOBJ *obj)
     obj = NULL;
 }
 
-void fn_1_6290(HUSPR_GROUPID grpId, s32 memberNo, s16 value)
+void fn_1_6290(HUSPR_GROUPID grpId, s16 memberNo, s16 value)
 {
     s16 i;
     s16 digit1000;
@@ -1546,24 +1547,24 @@ void fn_1_6290(HUSPR_GROUPID grpId, s32 memberNo, s16 value)
     }
     else if (value >= 100) {
         for (i = 0; i < 3; i++) {
-            HuSprPosSet(grpId, memberNo + (i + 1), (i * 22) - 22, 0.0f);
+            HuSprPosSet(grpId, memberNo + i + 1, (i * 22) - 22, 0.0f);
         }
     }
     else if (value >= 10) {
         for (i = 0; i < 2; i++) {
-            HuSprPosSet(grpId, memberNo + (i + 2), (i * 22) - 11, 0.0f);
+            HuSprPosSet(grpId, memberNo + i + 2, (i * 22) - 11, 0.0f);
         }
     }
     else {
         for (i = 0; i < 1; i++) {
-            HuSprPosSet(grpId, memberNo + (i + 3), i * 32, 0.0f);
+            HuSprPosSet(grpId, memberNo + i + 3, i * 32, 0.0f);
         }
     }
     fn_1_11900(grpId, HUSPR_ATTR_DISPOFF);
     digit1000 = value / 1000;
-    HuSprBankSet(grpId, memberNo, digit1000);
+    HuSprBankSet(grpId, memberNo + 0, digit1000);
     if (digit1000 == 0) {
-        HuSprAttrSet(grpId, memberNo, HUSPR_ATTR_DISPOFF);
+        HuSprAttrSet(grpId, memberNo + 0, HUSPR_ATTR_DISPOFF);
     }
     value = value - digit1000 * 1000;
     digit100 = value / 100;

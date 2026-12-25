@@ -1,6 +1,13 @@
+#define HuAudSStreamFadeOut HuAudSStreamFadeOut_proto
+/* HuPrcVSleep is called without a prototype */
+#define HuPrcVSleep HuPrcVSleep_proto
 #include "REL/mikeactdll.h"
 #include "math.h"
 #include "stdio.h"
+#undef HuPrcVSleep
+int HuPrcVSleep();
+#undef HuAudSStreamFadeOut
+int HuAudSStreamFadeOut();
 
 typedef void (*VoidFunc)(void);
 extern const VoidFunc _ctors[];
@@ -392,8 +399,7 @@ void fn_1_B4C(void)
         case 3:
             if (!WipeCheck()) {
                 MgTimerRecordSet(lbl_1_bss_3C, -1);
-                value = MgTimerValueGet(lbl_1_bss_3C);
-                if (GWMikeActRecordGet(lbl_1_bss_34) > value) {
+                if (GWMikeActRecordGet(lbl_1_bss_34) > MgTimerValueGet(lbl_1_bss_3C)) {
                     GWMikeActRecordSet(lbl_1_bss_34, MgTimerValueGet(lbl_1_bss_3C));
                     lbl_1_bss_64 = GameMesCreate(14, MgTimerValueGet(lbl_1_bss_3C));
                     HuAudJinglePlay(66);

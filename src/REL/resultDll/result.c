@@ -1,3 +1,5 @@
+/* Hu3D2Dto3D is called without a prototype */
+#define Hu3D2Dto3D Hu3D2Dto3D_proto
 #include "game/audio.h"
 #include "game/charman.h"
 #include "game/data.h"
@@ -25,6 +27,8 @@ s32 GWPlayerStarGet(GW_PLAYER_ID playerNo);
 #include "datadir_enum.h"
 #include "REL/resultDll.h"
 #include "game/saveload.h"
+#undef Hu3D2Dto3D
+int Hu3D2Dto3D();
 
 /* The esp* sprite calls (game/esprite.h) and CharFXPlay/CharFXStop are called
  * unprototyped: their headers stay out of this unit. */
@@ -381,7 +385,6 @@ void fn_1_1074(void)
     s32 unused;
     s32 i;
     s32 id;
-    s32 mdlId;
     s32 j;
     s32 k;
     s32 rank;
@@ -389,32 +392,27 @@ void fn_1_1074(void)
 
     language = GWLanguageGet();
     if (language == 1) {
-        id = espEntry(fn_1_C45C(DATANUM(DATA_result, 5)), 180, 0);
-        lbl_1_bss_5E8 = id;
+        lbl_1_bss_5E8 = id = espEntry(fn_1_C45C(DATANUM(DATA_result, 5)), 180, 0);
         espPosSet(id, 288.0f, 64.0f);
         espDrawNoSet(id, 64);
     } else {
-        id = espEntry(fn_1_C45C(DATANUM(DATA_result, 7)), 180, 0);
-        lbl_1_bss_5E8 = id;
+        lbl_1_bss_5E8 = id = espEntry(fn_1_C45C(DATANUM(DATA_result, 7)), 180, 0);
         espPosSet(id, 288.0f, 64.0f);
         espDrawNoSet(id, 64);
     }
     for (i = 0; i < 4; i++) {
         k = i * 2;
         rank = fn_1_45D0(i);
-        id = espEntry(fn_1_C45C(DATANUM(DATA_result, 9) + rank), 200, 0);
-        lbl_1_bss_488[i].rankEspId = id;
+        lbl_1_bss_488[i].rankEspId = id = espEntry(fn_1_C45C(DATANUM(DATA_result, 9) + rank), 200, 0);
         espPosSet(id, lbl_1_data_54[k], lbl_1_data_54[k + 1]);
         espDrawNoSet(id, 64);
         espScaleSet(id, 0.95f, 0.95f);
-        id = espEntry(fn_1_C45C(DATANUM(DATA_result, 2)), 150, rank);
-        lbl_1_bss_488[i].charEspId = id;
+        lbl_1_bss_488[i].charEspId = id = espEntry(fn_1_C45C(DATANUM(DATA_result, 2)), 150, rank);
         espPosSet(id, lbl_1_data_74[k], lbl_1_data_74[k + 1]);
         espBankSet(id, rank);
         espDrawNoSet(id, 64);
         espScaleSet(id, lbl_1_data_204[rank], lbl_1_data_204[rank]);
-        id = espEntry(fn_1_C45C(DATANUM(DATA_result, 4)), 130, 0);
-        lbl_1_bss_488[i].coinAddEspId = id;
+        lbl_1_bss_488[i].coinAddEspId = id = espEntry(fn_1_C45C(DATANUM(DATA_result, 4)), 130, 0);
         espPosSet(id, lbl_1_data_D4[k], lbl_1_data_D4[k + 1]);
         espBankSet(id, 0);
         espDrawNoSet(id, 64);
@@ -422,11 +420,9 @@ void fn_1_1074(void)
         espAttrSet(id, 4);
         for (j = 0; j < 3; j++) {
             if (j == 0) {
-                id = espEntry(fn_1_C45C(DATANUM(DATA_result, 0)), 120, 10);
-                lbl_1_bss_488[i].coinAddNumEspId[j] = id;
+                lbl_1_bss_488[i].coinAddNumEspId[j] = id = espEntry(fn_1_C45C(DATANUM(DATA_result, 0)), 120, 10);
             } else {
-                id = espEntry(fn_1_C45C(DATANUM(DATA_result, 0)), 120, 0);
-                lbl_1_bss_488[i].coinAddNumEspId[j] = id;
+                lbl_1_bss_488[i].coinAddNumEspId[j] = id = espEntry(fn_1_C45C(DATANUM(DATA_result, 0)), 120, 0);
             }
             espPosSet(id, lbl_1_data_F4[k] + j * 17, lbl_1_data_F4[k + 1]);
             espDrawNoSet(id, 64);
@@ -435,22 +431,18 @@ void fn_1_1074(void)
         }
         for (j = 0; j < 4; j++) {
             if (j == 0) {
-                id = espEntry(fn_1_C45C(DATANUM(DATA_result, 1)), 120, 10);
-                lbl_1_bss_488[i].starNumEspId[j] = id;
+                lbl_1_bss_488[i].starNumEspId[j] = id = espEntry(fn_1_C45C(DATANUM(DATA_result, 1)), 120, 10);
             } else {
-                id = espEntry(fn_1_C45C(DATANUM(DATA_result, 1)), 120, 0);
-                lbl_1_bss_488[i].starNumEspId[j] = id;
+                lbl_1_bss_488[i].starNumEspId[j] = id = espEntry(fn_1_C45C(DATANUM(DATA_result, 1)), 120, 0);
             }
             espPosSet(id, lbl_1_data_94[k] + j * 17, lbl_1_data_94[k + 1]);
             espDrawNoSet(id, 64);
         }
         for (j = 0; j < 4; j++) {
             if (j == 0) {
-                id = espEntry(fn_1_C45C(DATANUM(DATA_result, 1)), 120, 10);
-                lbl_1_bss_488[i].coinNumEspId[j] = id;
+                lbl_1_bss_488[i].coinNumEspId[j] = id = espEntry(fn_1_C45C(DATANUM(DATA_result, 1)), 120, 10);
             } else {
-                id = espEntry(fn_1_C45C(DATANUM(DATA_result, 1)), 120, 0);
-                lbl_1_bss_488[i].coinNumEspId[j] = id;
+                lbl_1_bss_488[i].coinNumEspId[j] = id = espEntry(fn_1_C45C(DATANUM(DATA_result, 1)), 120, 0);
             }
             espPosSet(id, lbl_1_data_B4[k] + j * 17, lbl_1_data_B4[k + 1]);
             espDrawNoSet(id, 64);
@@ -462,51 +454,49 @@ void fn_1_1074(void)
         fn_1_3488(i, 0);
         charNo[i] = GwPlayerConf[i].charNo;
         unused = charNo[i] * 4;
-        mdlId = CharModelCreate(charNo[i], 2);
-        lbl_1_bss_488[i].charMdlId = mdlId;
+        id = CharModelCreate(charNo[i], 2);
+        lbl_1_bss_488[i].charMdlId = id;
         lbl_1_bss_488[i].charMotId[0] = CharMotionCreate(charNo[i], DATANUM(DATA_mariomot, 0x00));
         lbl_1_bss_488[i].charMotId[1] = CharMotionCreate(charNo[i], DATANUM(DATA_mariomot, 0x24));
         lbl_1_bss_488[i].charMotId[2] = CharMotionCreate(charNo[i], DATANUM(DATA_mariomot, 0x25));
         CharMotionDataClose(charNo[i]);
-        Hu3DMotionSet(mdlId, lbl_1_bss_488[i].charMotId[0]);
-        Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
-        Hu3DModelCameraSet(mdlId, HU3D_CAM0);
+        Hu3DMotionSet(id, lbl_1_bss_488[i].charMotId[0]);
+        Hu3DModelAttrSet(id, HU3D_MOTATTR_LOOP);
+        Hu3DModelCameraSet(id, HU3D_CAM0);
         Hu3D2Dto3D(&lbl_1_data_114[i], HU3D_CAM0, &pos);
-        Hu3DModelPosSetV(mdlId, &pos);
-        Hu3DModelScaleSetV(mdlId, &lbl_1_data_1D4[rank]);
-        Hu3DModelLayerSet(mdlId, 1);
-        mdlId = Hu3DModelCreateData(fn_1_C45C(DATANUM(DATA_result, 22)));
-        lbl_1_bss_488[i].crownMdlId = mdlId;
-        Hu3DModelCameraSet(mdlId, HU3D_CAM0);
+        Hu3DModelPosSetV(id, &pos);
+        Hu3DModelScaleSetV(id, &lbl_1_data_1D4[rank]);
+        Hu3DModelLayerSet(id, 1);
+        id = Hu3DModelCreateData(fn_1_C45C(DATANUM(DATA_result, 22)));
+        lbl_1_bss_488[i].crownMdlId = id;
+        Hu3DModelCameraSet(id, HU3D_CAM0);
         Hu3D2Dto3D(&lbl_1_data_144[i], HU3D_CAM0, &pos);
-        Hu3DModelPosSetV(mdlId, &pos);
-        Hu3DModelLayerSet(mdlId, 1);
-        Hu3DModelScaleSet(mdlId, 0.0f, 0.0f, 0.0f);
-        Hu3DModelAttrSet(mdlId, HU3D_ATTR_DISPOFF);
-        Hu3DModelAttrSet(mdlId, HU3D_MOTATTR_LOOP);
-        mdlId = Hu3DModelCreateData(fn_1_C45C(DATANUM(DATA_result, 25)));
-        lbl_1_bss_488[i].starMdlId = mdlId;
-        Hu3DModelCameraSet(mdlId, HU3D_CAM0);
+        Hu3DModelPosSetV(id, &pos);
+        Hu3DModelLayerSet(id, 1);
+        Hu3DModelScaleSet(id, 0.0f, 0.0f, 0.0f);
+        Hu3DModelAttrSet(id, HU3D_ATTR_DISPOFF);
+        Hu3DModelAttrSet(id, HU3D_MOTATTR_LOOP);
+        id = Hu3DModelCreateData(fn_1_C45C(DATANUM(DATA_result, 25)));
+        lbl_1_bss_488[i].starMdlId = id;
+        Hu3DModelCameraSet(id, HU3D_CAM0);
         Hu3D2Dto3D(&lbl_1_data_174[i], HU3D_CAM0, &pos);
-        Hu3DModelScaleSet(mdlId, 0.6f, 0.6f, 0.6f);
-        Hu3DModelPosSetV(mdlId, &pos);
-        Hu3DModelLayerSet(mdlId, 1);
-        mdlId = Hu3DModelCreateData(fn_1_C45C(DATANUM(DATA_result, 26)));
-        lbl_1_bss_488[i].coinMdlId = mdlId;
-        Hu3DModelCameraSet(mdlId, HU3D_CAM0);
+        Hu3DModelScaleSet(id, 0.6f, 0.6f, 0.6f);
+        Hu3DModelPosSetV(id, &pos);
+        Hu3DModelLayerSet(id, 1);
+        id = Hu3DModelCreateData(fn_1_C45C(DATANUM(DATA_result, 26)));
+        lbl_1_bss_488[i].coinMdlId = id;
+        Hu3DModelCameraSet(id, HU3D_CAM0);
         Hu3D2Dto3D(&lbl_1_data_1A4[i], HU3D_CAM0, &pos);
-        Hu3DModelScaleSet(mdlId, 0.5f, 0.5f, 0.5f);
-        Hu3DModelPosSetV(mdlId, &pos);
-        Hu3DModelLayerSet(mdlId, 1);
+        Hu3DModelScaleSet(id, 0.5f, 0.5f, 0.5f);
+        Hu3DModelPosSetV(id, &pos);
+        Hu3DModelLayerSet(id, 1);
     }
     for (i = 0; i < 9; i++) {
         for (j = 0; j < 10; j++) {
             if (GWMgTimeGet() == MG_TIME_DAY) {
-                id = espEntry(fn_1_C45C(DATANUM(DATA_result, 19)), 256, 0);
-                lbl_1_bss_320[i][j] = id;
+                lbl_1_bss_320[i][j] = id = espEntry(fn_1_C45C(DATANUM(DATA_result, 19)), 256, 0);
             } else {
-                id = espEntry(fn_1_C45C(DATANUM(DATA_result, 20)), 256, 0);
-                lbl_1_bss_320[i][j] = id;
+                lbl_1_bss_320[i][j] = id = espEntry(fn_1_C45C(DATANUM(DATA_result, 20)), 256, 0);
             }
             lbl_1_bss_1B8[i][j] = lbl_1_data_240[0] + (9 - j) * 80;
             lbl_1_bss_50[i][j] = lbl_1_data_240[1] + i * 80;
@@ -530,8 +520,7 @@ void fn_1_1074(void)
     }
     for (i = 0; i < 4; i++) {
         k = i * 2;
-        id = espEntry(fn_1_C45C(DATANUM(DATA_result, 9) + rankNew[i]), 200, 0);
-        lbl_1_bss_488[i].rankNewEspId = id;
+        lbl_1_bss_488[i].rankNewEspId = id = espEntry(fn_1_C45C(DATANUM(DATA_result, 9) + rankNew[i]), 200, 0);
         espPosSet(id, lbl_1_data_54[k], lbl_1_data_54[k + 1]);
         espDrawNoSet(id, 64);
         espAttrSet(id, 4);

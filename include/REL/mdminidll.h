@@ -420,7 +420,7 @@ void fn_1_17294(OMOBJ *obj, MDMINI_CAMERA *camera);
 void fn_1_175F8(OMOBJ *obj, MDMINI_CAMERA *camera);
 void fn_1_17820(OMOBJ *obj, MDMINI_CAMERA *camera);
 s16 fn_1_181CC(void);
-s16 fn_1_18A5C();
+s16 fn_1_18A5C(s16 flag);
 /* part 5 */
 s16 fn_1_198A0(void);
 s16 fn_1_19940(s16 resetF);
