@@ -5323,8 +5323,7 @@ s16 MdPartyTeamConfirm(void)
     HuPrcVSleep();
     MdPartyHostAReactSet();
     MdPartyMainWinMesSet(3, 0xD0023, 1);
-    result = MdPartyMainWinChoiceGet(2);
-    if (result == 0) {
+    if ((result = MdPartyMainWinChoiceGet(2)) == 0) {
         MdPartyMainWinMesSet(1, 0xD0025, 1);
         HuPrcSleep(60);
         MdPartyHostItemThrowSet();
