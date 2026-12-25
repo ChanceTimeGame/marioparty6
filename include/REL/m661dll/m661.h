@@ -64,8 +64,8 @@ typedef struct M661Player_s {
     s16 unk5E; /* 0x5E */
     s16 unk60; /* 0x60 */
     s16 unk62; /* 0x62 */
-    s16 unk64; /* 0x64 */
-    s16 unk66; /* 0x66 */
+    s16 score; /* 0x64 */
+    s16 wallTimer; /* 0x66 */
     int comBtn; /* 0x68 */
     int comBtnDown; /* 0x6C */
     int comStkX; /* 0x70 */
@@ -272,37 +272,46 @@ typedef struct M661Actor_s {
     MGPLAYER *player[2]; /* 0x04 */
 } M661_ACTOR; /* size 0x0C */
 
-/* The two point lights (lbl_1_bss_1870). */
+/* The three point lights (lbl_1_bss_1870). */
 typedef struct M661PointLight_s {
     s16 unk00; /* 0x00 */
     s16 unk02; /* 0x02 */
     HU3D_LLIGHTID lightId; /* 0x04 */
-    s16 unk06; /* 0x06 */
-    u8 unk08[0x48]; /* 0x08 */
-} M661_POINTLIGHT; /* size 0x50 */
-
-/* The stage's objects (lbl_1_bss_10). */
-typedef struct M661Obj_s {
-    s16 unk00; /* 0x00 */
-    s16 unk02; /* 0x02 */
-    s16 unk04; /* 0x04 */
-    s16 unk06; /* 0x06 */
+    HU3D_MODELID mdlId; /* 0x06 */
     s16 unk08; /* 0x08 */
     s16 unk0A; /* 0x0A */
-    s16 unk0C; /* 0x0C */
-    s16 unk0E; /* 0x0E */
-    GXColor unk10; /* 0x10 */
-    HuVecF unk14; /* 0x14 */
-    HuVecF unk20; /* 0x20 */
-    HuVecF unk2C; /* 0x2C */
-    s16 unk38; /* 0x38 */
-    float unk3C; /* 0x3C */
-    float unk40; /* 0x40 */
-    float unk44; /* 0x44 */
-    s16 unk48; /* 0x48 */
-    s16 unk4A; /* 0x4A */
-    s16 unk4C; /* 0x4C */
-    s16 unk4E; /* 0x4E */
+    s16 type; /* 0x0C */
+    HuVecF pos; /* 0x10 */
+    HuVecF unk1C; /* 0x1C */
+    HuVecF rot; /* 0x28 */
+    HuVecF dir; /* 0x34 */
+    GXColor color; /* 0x40 */
+    float dist; /* 0x44 */
+    float unk48; /* 0x48 */
+    float unk4C; /* 0x4C */
+} M661_POINTLIGHT; /* size 0x50 */
+
+/* The creatures the players push to their goals (lbl_1_bss_10): models 35-112. */
+typedef struct M661Obj_s {
+    s16 dispF; /* 0x00 */
+    s16 mode; /* 0x02 */
+    s16 unk04; /* 0x04 */
+    s16 side; /* 0x06 */
+    s16 motId[2]; /* 0x08 */
+    s16 motNo; /* 0x0C */
+    s16 motNoPrev; /* 0x0E */
+    s8 nearF[2]; /* 0x10 */
+    s8 nearFPrev[2]; /* 0x12 */
+    HuVecF dir[2]; /* 0x14 */
+    float dist[2]; /* 0x2C */
+    float speed; /* 0x34 */
+    s16 timer; /* 0x38 */
+    float walkSpeed; /* 0x3C */
+    float angle; /* 0x40 */
+    float angleStart; /* 0x44 */
+    s16 wallF; /* 0x48 */
+    s16 pushF[2]; /* 0x4A */
+    s16 stopF; /* 0x4E */
 } M661_OBJ; /* size 0x50 */
 
 #define M661_OBJ_MAX 78
@@ -365,6 +374,32 @@ void fn_1_5564(s16 no, s16 vol);
 void fn_1_55F4(s16 no);
 void fn_1_56BC(s16 no);
 void fn_1_5784(void);
+
+/* game.c (0x57A4-): fn_1_57A4 (s32) is called unprototyped by m661.c: not declared here */
+void fn_1_58DC(void);
+s16 fn_1_5954(void);
+void fn_1_59F0(void);
+void fn_1_5A7C(void);
+void fn_1_67DC(void);
+int fn_1_68A8(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b);
+void fn_1_6928(MGACTOR *actor, int param);
+void fn_1_695C(void);
+
+/* stage.c (0x88B8-): fn_1_8DD4 and fn_1_8E14 are called unprototyped by m661.c: not declared here */
+s32 fn_1_88B8(void);
+void fn_1_8E50(void);
+void fn_1_949C(void);
+void fn_1_A6C0(void);
+s16 fn_1_AAB4(void);
+
+/* end.c (0xBA38-): the hooks (s32) are called unprototyped by m661.c: not declared here */
+
+/* com.c (0xC8D4-) */
+void fn_1_C8D4(void);
+void fn_1_20D74(void);
+
+/* score.c (0x249A8-) */
+void fn_1_249A8(void);
 
 extern s32 lbl_1_data_100[35];
 
