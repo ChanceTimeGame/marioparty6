@@ -119,6 +119,7 @@ void fn_1_11E2C(void)
     s16 i;
     s16 j;
     s16 num;
+    s16 wait;
 
     lbl_1_bss_6E28[0] = lbl_1_data_43C;
     lbl_1_bss_6E50[0] = 8;
@@ -150,7 +151,8 @@ void fn_1_11E2C(void)
         lbl_1_bss_24C[i].comWait = 0;
         lbl_1_bss_24C[i].comWaitMax = 0;
         lbl_1_bss_24C[i].comOrder = 0;
-        lbl_1_bss_24C[i].comWaitAdd = waitTbl[lbl_1_bss_24C[i].comDif][0] + frandmod(waitTbl[lbl_1_bss_24C[i].comDif][1]);
+        wait = waitTbl[lbl_1_bss_24C[i].comDif][0] + frandmod(waitTbl[lbl_1_bss_24C[i].comDif][1]);
+        lbl_1_bss_24C[i].comWaitAdd = wait;
         lbl_1_bss_24C[i].comRate = rateTbl[lbl_1_bss_24C[i].comDif];
         if (lbl_1_bss_24C[i].comF != 0) {
             order[num] = num;
@@ -332,7 +334,7 @@ s16 fn_1_12B28(M609_PLAYER *player)
     }
     if (count <= 0) {
         result = 1;
-    } else if (frandmod(100) == 0) {
+    } else if ((int)frandmod(100) == 0) {
         result = 1;
     }
     return result;
@@ -474,7 +476,7 @@ void fn_1_12FFC(M609_PLAYER *player)
         if (pos.z >= 100.0f) {
             mode = 2;
         }
-        if (0.0f != range.x) {
+        if (range.x) {
             if (mode >= 2 && vel.x < 0.5f && vel.x > -0.5f) {
                 vel.y = 0.0f;
                 vel.x = 0.0f;
@@ -495,7 +497,7 @@ void fn_1_12FFC(M609_PLAYER *player)
                     }
                     break;
             }
-        } else if (0.0f != range.z) {
+        } else if (range.z) {
             if (mode >= 2) {
                 vel.y = 0.0f;
                 vel.z = 0.0f;
@@ -586,7 +588,7 @@ s16 fn_1_13AA8(M609_PLAYER *player, s16 no)
     return result;
 }
 
-s16 fn_1_13B88(M609_PLAYER *player, s16 no)
+s16 fn_1_13B88(M609_PLAYER *player, s16 no, s16 type)
 {
     s16 result = 0;
     HuVecF dir;
@@ -631,20 +633,19 @@ s16 fn_1_13B88(M609_PLAYER *player, s16 no)
 
 s16 fn_1_13D58(M609_PLAYER *player, s16 moveF)
 {
+    HuVecF dir;
+    float ofs = 0.0f;
+    s32 smartF;
     s16 result = 0;
     s16 okF = 1;
-    float ofs = 0.0f;
-    HuVecF dir;
     float dist;
-    s16 no;
+    s32 no;
     s16 i;
     s16 j;
     s16 type;
-    s32 smartF;
 
-    if (fn_1_12B28(player) != 0) {
-        player->comWait--;
-        if (player->comWait <= 0) {
+    if (fn_1_12B28(player)) {
+        if (player->comWait-- <= 0) {
             fn_1_12CDC(player);
             for (i = 0; i < 4; i++) {
                 if (player->comNext[i] != -1) {
@@ -695,8 +696,8 @@ s16 fn_1_13D58(M609_PLAYER *player, s16 moveF)
                                 break;
                         }
                         if (player->comGoal.z > -800.0f && dist < player->comReach + ofs && okF != 0) {
-                            if (fn_1_137B0(player) == 0) {
-                                if (fn_1_13AA8(player, no) == 0 && fn_1_13B88(player, no) == 0) {
+                            if (!fn_1_137B0(player)) {
+                                if (!fn_1_13AA8(player, no) && !fn_1_13B88(player, no, type)) {
                                     player->comJumpPos = player->comGoal;
                                     player->comPointNo = no;
                                     player->comPointType = type;
@@ -712,8 +713,7 @@ s16 fn_1_13D58(M609_PLAYER *player, s16 moveF)
             }
         }
     }
-    player->comMoveTimer--;
-    if (player->comMoveTimer <= 0 && result == 0 && moveF != 0) {
+    if (player->comMoveTimer-- <= 0 && result == 0 && moveF != 0) {
         type = lbl_1_bss_8BC[player->blockNo].unk0C;
         player->comMoveNo = 0;
         smartF = frandmod(100);
@@ -840,13 +840,13 @@ s16 fn_1_13D58(M609_PLAYER *player, s16 moveF)
 
 void fn_1_14B64(M609_PLAYER *player)
 {
+    s16 count = 0;
     s16 done = 0;
 
     if (lbl_1_bss_30.unk18E != 0) {
         player->comWaitAdd = 0;
-        if (frandmod(3) == 0) {
-            player->comWaitMax--;
-            if ((s16)(player->comWaitMax - 1) < 0) {
+        if ((int)frandmod(3) == 0) {
+            if (--player->comWaitMax < 0) {
                 player->comWaitMax = 0;
             }
         }
@@ -860,8 +860,7 @@ void fn_1_14B64(M609_PLAYER *player)
             }
             break;
         case 1:
-            player->comTimer++;
-            if (player->comTimer >= 5) {
+            if (player->comTimer++ >= 5) {
                 player->comMode = 0;
             }
             break;
@@ -895,8 +894,7 @@ void fn_1_14B64(M609_PLAYER *player)
                     }
                     break;
                 case 1:
-                    player->comTimer++;
-                    if (player->comTimer >= 10) {
+                    if (player->comTimer++ >= 10) {
                         player->comJumpStat++;
                     }
                     break;
@@ -1056,6 +1054,23 @@ s16 fn_1_1507C(M609_PLAYER *player)
             player->comPos.x = player->comWaitOfs.x + lbl_1_bss_8BC[player->comMoveNo].pos.x;
             player->comPos.z = player->comWaitOfs.z + lbl_1_bss_8BC[player->comMoveNo].pos.z;
             switch (player->blockNo) {
+                case 60:
+                case 61:
+                case 62:
+                case 63:
+                case 64:
+                case 65:
+                case 66:
+                case 67:
+                case 68:
+                case 69:
+                case 70:
+                case 71:
+                case 72:
+                case 73:
+                case 74:
+                case 75:
+                    break;
                 default:
                     if (player->comPos.z > player->pos.z) {
                         player->comPos.z = player->pos.z;
@@ -1088,6 +1103,23 @@ s16 fn_1_1507C(M609_PLAYER *player)
             player->comPos.x = player->comWaitOfs.x + lbl_1_bss_8BC[player->blockNo].pos.x;
             player->comPos.z = player->comWaitOfs.z + lbl_1_bss_8BC[player->blockNo].pos.z;
             switch (player->blockNo) {
+                case 60:
+                case 61:
+                case 62:
+                case 63:
+                case 64:
+                case 65:
+                case 66:
+                case 67:
+                case 68:
+                case 69:
+                case 70:
+                case 71:
+                case 72:
+                case 73:
+                case 74:
+                case 75:
+                    break;
                 default:
                     if (player->comPos.z > player->pos.z) {
                         player->comPos.z = player->pos.z;
@@ -1241,8 +1273,8 @@ void fn_1_15C24(M609_PLAYER *player)
                         fn_1_1507C(player);
                         break;
                 }
-                break;
             }
+            break;
         case 2:
             switch (player->comJumpStat) {
                 case 0:

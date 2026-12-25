@@ -434,7 +434,7 @@ void fn_1_12FFC(M609_PLAYER *player);
 s16 fn_1_1351C(M609_PLAYER *player);
 s16 fn_1_137B0(M609_PLAYER *player);
 s16 fn_1_13AA8(M609_PLAYER *player, s16 no);
-s16 fn_1_13B88(M609_PLAYER *player, s16 no);
+s16 fn_1_13B88(M609_PLAYER *player, s16 no, s16 type);
 s16 fn_1_13D58(M609_PLAYER *player, s16 moveF);
 void fn_1_14B64(M609_PLAYER *player);
 s16 fn_1_1507C(M609_PLAYER *player);
