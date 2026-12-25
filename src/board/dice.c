@@ -1176,6 +1176,14 @@ static void DiceNumObjOMExec(OMOBJ *obj)
     }
 }
 
+static inline float DiceAbsF(register float x)
+{
+    asm {
+        fabs x, x
+    }
+    return x;
+}
+
 static void DiceNumObjBendOMExec(OMOBJ *obj)
 {
     DICENUMWORK *objWork = omObjGetWork(obj, DICENUMWORK);
@@ -1250,7 +1258,7 @@ static void DiceNumObjBendOMExec(OMOBJ *obj)
             mbObjPosGet(obj->mdlId[i], &pos);
             pos.y = posY;
             mbObjPosSetV(obj->mdlId[i], &pos);
-            mbObjBiriQColorSet(obj->mdlId[i], 1, fabsf2(0.4f*mbSinDeg(360*t)), color);
+            mbObjBiriQColorSet(obj->mdlId[i], 1, DiceAbsF(0.4f*mbSinDeg(360*t)), color);
         }
     }
     if(obj->mdlId[2] >= 0) {
