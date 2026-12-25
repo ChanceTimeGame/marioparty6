@@ -2343,13 +2343,13 @@ void fn_1_4FB0(OMOBJ *obj)
                     lbl_1_data_D0[0] = lbl_1_data_D8[0] = lbl_1_data_E8[0] = lbl_1_data_E0[0] = starMaxTbl[(lbl_1_data_C8[0] >= 100) ? 99 : lbl_1_data_C8[0]];
                     lbl_1_data_130[0] = vanishTimeTbl[((lbl_1_data_C8[0] >= 100) ? 99 : lbl_1_data_C8[0])];
                     lbl_1_data_130[0] = lbl_1_data_130[0] * 90 / 90;
-                    memset(lbl_1_bss_70A8[0], 0, 14688);
-                    memset(lbl_1_bss_2F88[0], 0, 2856);
-                    memset(lbl_1_bss_5BF0[0], 0, 320);
+                    memset(lbl_1_bss_70A8[0], 0, sizeof(lbl_1_bss_70A8[0]));
+                    memset(lbl_1_bss_2F88[0], 0, sizeof(lbl_1_bss_2F88[0]));
+                    memset(lbl_1_bss_5BF0[0], 0, sizeof(lbl_1_bss_5BF0[0]));
                     memset(lbl_1_bss_66A8[0], 0, 12);
                     memset(lbl_1_bss_6690[0], 0, 12);
                     memset(lbl_1_data_1AC[0], 0, 6);
-                    memset(lbl_1_bss_48CC[0], 0, 2448);
+                    memset(lbl_1_bss_48CC[0], 0, sizeof(lbl_1_bss_48CC[0]));
                     for (i = 0; i < 102; i++) {
                         lbl_1_bss_70A8[0][i].no = i;
                     }
@@ -2524,13 +2524,13 @@ void fn_1_4FB0(OMOBJ *obj)
                     lbl_1_bss_4 = 1;
                     for (no = 0; no < lbl_1_bss_8; no++) {
                         lbl_1_data_D0[no] = lbl_1_data_D8[no] = lbl_1_data_E8[no] = lbl_1_data_E0[no] = 0;
-                        memset(lbl_1_bss_70A8[no], 0, 14688);
-                        memset(lbl_1_bss_2F88[no], 0, 2856);
-                        memset(lbl_1_bss_5BF0[no], 0, 320);
+                        memset(lbl_1_bss_70A8[no], 0, sizeof(lbl_1_bss_70A8[no]));
+                        memset(lbl_1_bss_2F88[no], 0, sizeof(lbl_1_bss_2F88[no]));
+                        memset(lbl_1_bss_5BF0[no], 0, sizeof(lbl_1_bss_5BF0[no]));
                         memset(lbl_1_bss_66A8[no], 0, 12);
                         memset(lbl_1_bss_6690[no], 0, 12);
                         memset(lbl_1_data_1AC[no], 0, 6);
-                        memset(lbl_1_bss_48CC[no], 0, 2448);
+                        memset(lbl_1_bss_48CC[no], 0, sizeof(lbl_1_bss_48CC[no]));
                         for (i = 0; i < 102; i++) {
                             lbl_1_bss_70A8[no][i].no = i;
                         }
