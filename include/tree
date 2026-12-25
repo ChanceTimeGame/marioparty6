@@ -69,13 +69,65 @@ public:
 	};
 
 	static void increment(node_base*& n);
-	static void balance_insert(node_base* x, node_base* root);
-	// The members are emitted in the order of these declarations.
+	// The declaration order of the three is the reverse of the order they are emitted in; balance_insert comes first
+	// because its body is here, so only balance_erase finds the rotations compiled and inlines them.
+	static void balance_erase(node_base* z, node_base* root);
 	static void rotate_left(node_base* x, node_base*& root);
 	static void rotate_right(node_base* x, node_base*& root);
-	// m648's copy has the rotations inlined (888 instructions; 886 of the same shape with `inline` on them, which
-	// then breaks balance_insert).
-	static void balance_erase(node_base* z, node_base* root);
+
+	static void
+	balance_insert(node_base* x, node_base* root)
+	{
+		x->set_red();
+		while (x != root && x->parent_.parent()->color() == 1)
+		{
+			if (x->parent_.parent() == x->parent_.parent()->parent_.parent()->left_)
+			{
+				node_base* y = x->parent_.parent()->parent_.parent()->right_;
+				if (y != 0 && y->color() == 1)
+				{
+					x->parent_.parent()->set_black();
+					y->set_black();
+					x = x->parent_.parent()->parent_.parent();
+					x->set_red();
+				}
+				else
+				{
+					if (x == x->parent_.parent()->right_)
+					{
+						x = x->parent_.parent();
+						rotate_left(x, root);
+					}
+					x->parent_.parent()->set_black();
+					x->parent_.parent()->parent_.parent()->set_red();
+					rotate_right(x->parent_.parent()->parent_.parent(), root);
+				}
+			}
+			else
+			{
+				node_base* y = x->parent_.parent()->parent_.parent()->left_;
+				if (y != 0 && y->color() == 1)
+				{
+					x->parent_.parent()->set_black();
+					y->set_black();
+					x = x->parent_.parent()->parent_.parent();
+					x->set_red();
+				}
+				else
+				{
+					if (x == x->parent_.parent()->left_)
+					{
+						x = x->parent_.parent();
+						rotate_right(x, root);
+					}
+					x->parent_.parent()->set_black();
+					x->parent_.parent()->parent_.parent()->set_red();
+					rotate_left(x->parent_.parent()->parent_.parent(), root);
+				}
+			}
+		}
+		root->set_black();
+	}
 };
 
 // n = the next node in order
@@ -91,61 +143,6 @@ __red_black_tree<N>::increment(node_base*& n)
 			n = n->parent_.parent();
 		n = n->parent_.parent();
 	}
-}
-
-template <int N>
-void
-__red_black_tree<N>::balance_insert(node_base* x, node_base* root)
-{
-	x->set_red();
-	while (x != root && x->parent_.parent()->color() == 1)
-	{
-		if (x->parent_.parent() == x->parent_.parent()->parent_.parent()->left_)
-		{
-			node_base* y = x->parent_.parent()->parent_.parent()->right_;
-			if (y != 0 && y->color() == 1)
-			{
-				x->parent_.parent()->set_black();
-				y->set_black();
-				x = x->parent_.parent()->parent_.parent();
-				x->set_red();
-			}
-			else
-			{
-				if (x == x->parent_.parent()->right_)
-				{
-					x = x->parent_.parent();
-					rotate_left(x, root);
-				}
-				x->parent_.parent()->set_black();
-				x->parent_.parent()->parent_.parent()->set_red();
-				rotate_right(x->parent_.parent()->parent_.parent(), root);
-			}
-		}
-		else
-		{
-			node_base* y = x->parent_.parent()->parent_.parent()->left_;
-			if (y != 0 && y->color() == 1)
-			{
-				x->parent_.parent()->set_black();
-				y->set_black();
-				x = x->parent_.parent()->parent_.parent();
-				x->set_red();
-			}
-			else
-			{
-				if (x == x->parent_.parent()->left_)
-				{
-					x = x->parent_.parent();
-					rotate_right(x, root);
-				}
-				x->parent_.parent()->set_black();
-				x->parent_.parent()->parent_.parent()->set_red();
-				rotate_left(x->parent_.parent()->parent_.parent(), root);
-			}
-		}
-	}
-	root->set_black();
 }
 
 template <int N>
@@ -241,14 +238,14 @@ __red_black_tree<N>::balance_erase(node_base* z, node_base* root)
 				node_base* s = w->right_;
 				if (s->color() == 1)
 				{
-					s->set_black();
-					w->set_red();
+					s->set_color(0);
+					w->set_color(1);
 					rotate_left(w, root);
 					s = w->right_;
 				}
 				if ((s->left_ == 0 || s->left_->color() == 0) && (s->right_ == 0 || s->right_->color() == 0))
 				{
-					s->set_red();
+					s->set_color(1);
 					x = w;
 					w = x->parent_.parent();
 					left = x == w->left_;
@@ -257,14 +254,14 @@ __red_black_tree<N>::balance_erase(node_base* z, node_base* root)
 				{
 					if (s->right_ == 0 || s->right_->color() == 0)
 					{
-						s->left_->set_black();
-						s->set_red();
+						s->left_->set_color(0);
+						s->set_color(1);
 						rotate_right(s, root);
 						s = w->right_;
 					}
 					s->set_color(w->color());
-					w->set_black();
-					s->right_->set_black();
+					w->set_color(0);
+					s->right_->set_color(0);
 					rotate_left(w, root);
 					x = root;
 				}
@@ -274,14 +271,14 @@ __red_black_tree<N>::balance_erase(node_base* z, node_base* root)
 				node_base* s = w->left_;
 				if (s->color() == 1)
 				{
-					s->set_black();
-					w->set_red();
+					s->set_color(0);
+					w->set_color(1);
 					rotate_right(w, root);
 					s = w->left_;
 				}
 				if ((s->left_ == 0 || s->left_->color() == 0) && (s->right_ == 0 || s->right_->color() == 0))
 				{
-					s->set_red();
+					s->set_color(1);
 					x = w;
 					w = x->parent_.parent();
 					left = x == w->left_;
@@ -290,21 +287,21 @@ __red_black_tree<N>::balance_erase(node_base* z, node_base* root)
 				{
 					if (s->left_ == 0 || s->left_->color() == 0)
 					{
-						s->right_->set_black();
-						s->set_red();
+						s->right_->set_color(0);
+						s->set_color(1);
 						rotate_left(s, root);
 						s = w->left_;
 					}
 					s->set_color(w->color());
-					w->set_black();
-					s->left_->set_black();
+					w->set_color(0);
+					s->left_->set_color(0);
 					rotate_right(w, root);
 					x = root;
 				}
 			}
 		}
 		if (x != 0)
-			x->set_black();
+			x->set_color(0);
 	}
 }
 
