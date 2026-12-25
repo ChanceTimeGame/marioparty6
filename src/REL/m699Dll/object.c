@@ -36,11 +36,6 @@ static inline float fmodf(float x, float m)
     return (float)fmod((double)x, (double)m);
 }
 
-static inline float fabsf(float x)
-{
-    return (float)fabs((double)x);
-}
-
 #include "datadir_enum.h"
 
 /* CodeWarrior emits .bss in reverse definition order. */
@@ -165,14 +160,14 @@ void fn_1_FEA4(OMOBJ *obj)
 
 void fn_1_FED4(OMOBJMAN *objman, M699_OBJDEF *def)
 {
-    s32 i;
-    OMOBJ *obj;
-    M699_WORK *work;
     M699_OBJ *base;
-    s32 j;
-    s32 modelId;
     M699_MOTDEF *mot;
     s32 dataNum;
+    s32 modelId;
+    M699_WORK *work;
+    OMOBJ *obj;
+    s32 j;
+    s32 i;
 
     for (i = 0; i < def->num; i++) {
         obj = omAddObjEx(objman, 12, 1, 19, 0, def->func);
@@ -269,10 +264,10 @@ void fn_1_10218(OMOBJ *obj, s32 motNo)
 {
     M699_WORK *work = obj->data;
     M699_OBJ *base = &work->obj;
+    u32 attr;
     s32 modelId;
     s32 motId;
     M699_MOTDEF *mot;
-    u32 attr;
 
     if (motNo == -1) {
         base->motNo = -1;
@@ -356,7 +351,7 @@ void fn_1_105CC(OMOBJ *obj)
     M699_WORK *work = obj->data;
     s32 modelId = obj->mdlId[0];
 
-    Hu3DModelAttrSet(modelId, HU3D_ATTR_HOOKFUNC);
+    Hu3DModelAttrSet(modelId, HU3D_ATTR_NOCULL);
     work->count = 0;
     work->seNo = -1;
     work->vol = 0.0f;
@@ -368,8 +363,8 @@ void fn_1_10648(OMOBJ *obj)
     M699_WORK *work = obj->data;
     M699_OBJ *base = &work->obj;
     s32 num = 4;
-    s32 modelId = obj->mdlId[0];
     s32 no;
+    s32 modelId = obj->mdlId[0];
     s32 dispF;
     s32 pan;
     s32 volMax;
@@ -470,9 +465,7 @@ void fn_1_10B88(OMOBJ *obj)
                     fn_1_10E0(4);
                 }
             } else {
-                pos.x = fn_1_14778(work->index)->x;
-                pos.y = fn_1_14778(work->index)->y;
-                pos.z = fn_1_14778(work->index)->z;
+                pos = *fn_1_14778(work->index);
                 fn_1_18038(&pos);
                 fn_1_10E0(5);
                 HuAudFXPlay(2341);
@@ -516,7 +509,7 @@ void fn_1_10E10(OMOBJ *obj)
 {
     M699_WORK *work = obj->data;
     s32 no = work->index;
-    s16 modelId = obj->mdlId[0];
+    s32 modelId = obj->mdlId[0];
     Mtx *mtx = &lbl_1_bss_9BC[no];
     HuVecF *pos;
 
@@ -623,19 +616,20 @@ void fn_1_11604(OMOBJ *obj)
 
     switch (work->mode) {
         case 0:
-            if (++work->time >= 18.0) {
-                otherObj = fn_1_10190(4, 0);
-                if (otherObj != NULL) {
-                    otherWork = otherObj->data;
-                    other = &otherWork->obj;
-                    angle = fn_1_5098(&base->pos, &other->pos);
-                    speed = 20.0f;
-                    base->vel.x = speed * sin(M_PI * angle / 180.0);
-                    base->vel.y = 25.0f;
-                    base->vel.z = speed * cos(M_PI * angle / 180.0);
-                    work->mode++;
-                    work->time = 0;
-                }
+            if (++work->time < 18.0) {
+                break;
+            }
+            otherObj = fn_1_10190(4, 0);
+            if (otherObj != NULL) {
+                otherWork = otherObj->data;
+                other = &otherWork->obj;
+                angle = fn_1_5098(&base->pos, &other->pos);
+                speed = 20.0f;
+                base->vel.x = speed * sin(M_PI * angle / 180.0);
+                base->vel.y = 25.0f;
+                base->vel.z = speed * cos(M_PI * angle / 180.0);
+                work->mode++;
+                work->time = 0;
             }
             break;
         case 1:
@@ -664,7 +658,7 @@ void fn_1_11604(OMOBJ *obj)
     if (work->dribbleF) {
         if (owner != NULL) {
             param = &owner->param;
-            base->pos.y = 15.0 + fabsf(param->dribbleY * sin(M_PI * owner->dribbleAngle / 180.0));
+            base->pos.y = 15.0 + fabs(param->dribbleY * sin(M_PI * owner->dribbleAngle / 180.0));
             base->vel.x = base->vel.y = base->vel.z = 0.0f;
             base->col.moveF = 1.0f;
             angle = 150.0f;
@@ -689,7 +683,7 @@ void fn_1_11604(OMOBJ *obj)
             angle = fn_1_5098(&base->pos, &homePos);
             dx = base->vel.x;
             dz = base->vel.z;
-            if (fabsf(fn_1_4FE4(angle, 180.0 * (atan2(dx, dz) / M_PI))) < 90.0) {
+            if (fabs(fn_1_4FE4(angle, 180.0 * (atan2(dx, dz) / M_PI))) < 90.0) {
                 speed = sqrtf(dx * dx + dz * dz);
                 dx = speed * sin(M_PI * angle / 180.0);
                 dz = speed * cos(M_PI * angle / 180.0);
@@ -742,9 +736,7 @@ void fn_1_11604(OMOBJ *obj)
                 work->stopTime = 0;
             case 1:
                 no = (base->pos.x < 0.0) ? 0 : 1;
-                goalPos.x = fn_1_14778(no)->x;
-                goalPos.y = fn_1_14778(no)->y;
-                goalPos.z = fn_1_14778(no)->z;
+                goalPos = *fn_1_14778(no);
                 dist = fn_1_5230(&base->pos, &goalPos);
                 if (dist < 100.0) {
                     base->pos.x = goalPos.x;
@@ -806,12 +798,12 @@ void fn_1_12194(OMOBJ *obj)
     float dy = base->pos.y - base->col.oldPos.y;
     float dz = base->pos.z - base->col.oldPos.z;
     float dist;
+    Quaternion quat;
+    HuVecF axis;
     HuVecF up;
     HuVecF dir;
-    HuVecF axis;
-    Quaternion quat;
 
-    dy = 0.5 * fabsf(dy);
+    dy = 0.5 * fabs(dy);
     dx += dy * ((1.0 / 32768.0) * (float)((u16)frand() - 0x8000));
     dz += dy * ((1.0 / 32768.0) * (float)((u16)frand() - 0x8000));
     dist = sqrtf(dx * dx + dz * dz);
@@ -863,14 +855,15 @@ void fn_1_126A8(OMOBJ *obj)
             }
             work->mode++;
             work->time = 0;
-            owner = fn_1_14B68(NULL, NULL, base, 1.0f);
+            owner = fn_1_14B68(NULL, 1.0f, NULL, base);
             fn_1_14D50(base, 0);
         case 1:
-            if (++work->time >= 48.0) {
-                work->mode++;
-                work->time = 0;
-                fn_1_10E0(1);
+            if (++work->time < 48.0) {
+                break;
             }
+            work->mode++;
+            work->time = 0;
+            fn_1_10E0(1);
             break;
         case 2:
             if (MgSeqModeGet() != 5) {
@@ -887,7 +880,7 @@ void fn_1_126A8(OMOBJ *obj)
             work->mode++;
             work->time = 0;
             ballVel = lbl_1_data_DA4;
-            owner = fn_1_14B68(NULL, &ballVel, NULL, 1.0f);
+            owner = fn_1_14B68(NULL, 1.0f, &ballVel, NULL);
             fn_1_435C(2344, &ballPos);
         case 4:
             if (base->shiftF) {
@@ -917,7 +910,7 @@ void fn_1_126A8(OMOBJ *obj)
             base->vel.z = 0.0f;
         case 7:
             value = base->pos.x - ballPos.x;
-            if (fabsf(value) < 50.0) {
+            if (fabs(value) < 50.0) {
                 value = 0.0f;
                 fn_1_10218(obj, 4);
             } else {
@@ -941,7 +934,7 @@ void fn_1_126A8(OMOBJ *obj)
         ballPos.x = base->pos.x;
         ballPos.y = 60.0 + base->pos.y;
         ballPos.z = 100.0 + base->pos.z;
-        owner = fn_1_14B68(&ballPos, &lbl_1_data_D98, base, 0.1f);
+        owner = fn_1_14B68(&ballPos, 0.1f, &lbl_1_data_D98, base);
         fn_1_14D50(base, 0);
     }
     fn_1_10404(obj);
@@ -1002,7 +995,7 @@ void fn_1_13460(OMOBJ *obj)
     s32 no = work->index & 1;
     s32 modelId = obj->mdlId[0];
 
-    base->nextMotSpeed = 1.0f;
+    base->col.moveF = 1.0f;
     fn_1_F70C(base);
     fn_1_760C(base);
     switch (work->mode) {
@@ -1075,7 +1068,7 @@ void fn_1_138FC(OMOBJ *obj)
     M699_WORK *work = obj->data;
     M699_OBJ *base = &work->obj;
     s32 modelId = obj->mdlId[0];
-    float maxTime;
+    double maxTime;
 
     switch (work->def->type) {
         case 5:
@@ -1087,7 +1080,7 @@ void fn_1_138FC(OMOBJ *obj)
     }
     fn_1_10218(obj, 1);
     maxTime = Hu3DMotionMaxTimeGet(modelId) - 1.0;
-    Hu3DMotionTimeSet(modelId, maxTime * ((1.0 / 65536.0) * (float)(s32)(u16)frand()));
+    Hu3DMotionTimeSet(modelId, ((1.0 / 65536.0) * (float)(s32)(u16)frand()) * maxTime);
     obj->objFunc = fn_1_13BB4;
 }
 
@@ -1180,9 +1173,9 @@ HuVecF *fn_1_14778(s32 no)
     return &lbl_1_bss_A1C[no & 1];
 }
 
-HuVecF *fn_1_14790(s32 no)
+Mtx *fn_1_14790(s32 no)
 {
-    return &lbl_1_bss_A1C[no & 1];
+    return &lbl_1_bss_9BC[no & 1];
 }
 
 BOOL fn_1_147A8(HuVecF *pos, float angle, float range, float dist)
@@ -1238,7 +1231,7 @@ M699_OBJ *fn_1_14ACC(HuVecF *pos, HuVecF *vel)
     return NULL;
 }
 
-M699_OBJ *fn_1_14B68(HuVecF *pos, HuVecF *vel, M699_OBJ *owner, float rate)
+M699_OBJ *fn_1_14B68(HuVecF *pos, float rate, HuVecF *vel, M699_OBJ *owner)
 {
     M699_WORK *work;
     M699_OBJ *base;
