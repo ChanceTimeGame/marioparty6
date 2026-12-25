@@ -890,8 +890,7 @@ void fn_1_3CC8(void)
     int objId;
     W02_HOOKMASU *hookMasu;
 
-    objId = mbObjCreate(W02DataNumGet(DATANUM(DATA_w02, 20)), NULL, FALSE);
-    work->mapObjId = objId;
+    work->mapObjId = objId = mbObjCreate(W02DataNumGet(DATANUM(DATA_w02, 20)), NULL, FALSE);
     mbObjMotionSpeedSet(objId, 0.0f);
     Hu3DMotionCalc(mbObjModelIDGet(objId));
     work->rotateF = FALSE;
@@ -1103,27 +1102,21 @@ void fn_1_471C(void)
     int objId;
     OMOBJ *obj;
 
-    objId = mbObjCreate(W02DataNumGet(DATANUM(DATA_w02, 42)), NULL, FALSE);
-    work->row[0].objId = objId;
+    work->row[0].objId = objId = mbObjCreate(W02DataNumGet(DATANUM(DATA_w02, 42)), NULL, FALSE);
     mbObjAttrSet(objId, 0x40000001);
     mbObjMotionSpeedSet(objId, 0.0f);
-    objId = mbObjCreate(W02DataNumGet(DATANUM(DATA_w02, 43)), NULL, FALSE);
-    work->row[1].objId = objId;
+    work->row[1].objId = objId = mbObjCreate(W02DataNumGet(DATANUM(DATA_w02, 43)), NULL, FALSE);
     mbObjAttrSet(objId, 0x40000001);
     mbObjMotionSpeedSet(objId, 0.0f);
-    objId = mbObjCreate(W02DataNumGet(DATANUM(DATA_w02, 44)), NULL, FALSE);
-    work->row[2].objId = objId;
+    work->row[2].objId = objId = mbObjCreate(W02DataNumGet(DATANUM(DATA_w02, 44)), NULL, FALSE);
     mbObjAttrSet(objId, 0x40000001);
     mbObjMotionSpeedSet(objId, 0.0f);
-    objId = mbObjCreate(W02DataNumGet(DATANUM(DATA_w02, 45)), NULL, FALSE);
-    work->row[3].objId = objId;
+    work->row[3].objId = objId = mbObjCreate(W02DataNumGet(DATANUM(DATA_w02, 45)), NULL, FALSE);
     mbObjAttrSet(objId, 0x40000001);
     mbObjMotionSpeedSet(objId, 0.0f);
-    objId = mbObjCreate(W02DataNumGet(DATANUM(DATA_w02, 47)), NULL, FALSE);
-    work->row[4].objId = objId;
+    work->row[4].objId = objId = mbObjCreate(W02DataNumGet(DATANUM(DATA_w02, 47)), NULL, FALSE);
     mbObjMotionSpeedSet(objId, 0.0f);
-    objId = mbObjCreate(W02DataNumGet(DATANUM(DATA_w02, 46)), NULL, FALSE);
-    work->unk1188 = objId;
+    work->unk1188 = objId = mbObjCreate(W02DataNumGet(DATANUM(DATA_w02, 46)), NULL, FALSE);
     mbObjAttrSet(objId, 0x40000001);
     mbObjMotionSpeedSet(objId, 3.0f);
 
