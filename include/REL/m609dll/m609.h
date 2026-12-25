@@ -318,12 +318,12 @@ typedef struct M609Water_s {
     s16 unk00; /* 0x00 */
     s16 unk02; /* 0x02 */
     s32 unk04; /* 0x04 */
-    s32 unk08; /* 0x08 */
-    s32 unk0C; /* 0x0C */
-    s32 unk10; /* 0x10 */
+    void *unk08; /* 0x08 */
+    void *unk0C; /* 0x0C */
+    void *unk10; /* 0x10 */
     ANIMDATA *unk14; /* 0x14 */
-    void *unk18; /* 0x18 */
-    void *unk1C; /* 0x1C */
+    ANIMDATA *unk18; /* 0x18 */
+    ANIMDATA *unk1C; /* 0x1C */
     s32 unk20; /* 0x20 */
 } M609_WATER; /* size 0x24 */
 

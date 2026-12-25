@@ -19,45 +19,45 @@ s32 lbl_1_bss_6D88[39];
 s32 fn_1_D1CC(void)
 {
     s32 fileTbl[39][2] = {
-        { 0x440000, 0x440001 },
-        { 0x440002, 0x440002 },
-        { 0x440003, 0x440003 },
-        { 0x440004, 0x440005 },
-        { 0x440006, 0x440007 },
-        { 0x440008, 0x440008 },
-        { 0x440009, 0x440009 },
-        { 0x44000A, 0x44000A },
-        { 0x44000B, 0x44000B },
-        { 0x44000C, 0x44000C },
-        { 0x44000D, 0x44000D },
-        { 0x44000E, 0x44000E },
-        { 0x44000F, 0x44000F },
-        { 0x440010, 0x440010 },
-        { 0x440011, 0x440011 },
-        { 0x440012, 0x440012 },
-        { 0x440013, 0x440013 },
-        { 0x440014, 0x440014 },
-        { 0x440015, 0x440015 },
-        { 0x440016, 0x440016 },
-        { 0x440017, 0x440017 },
-        { 0x440018, 0x440018 },
-        { 0x440019, 0x440019 },
-        { 0x44001A, 0x44001A },
-        { 0x44001B, 0x44001B },
-        { 0x44001C, 0x44001C },
-        { 0x44001D, 0x44001D },
-        { 0x44001E, 0x44001E },
-        { 0x44001F, 0x44001F },
-        { 0x440020, 0x440020 },
-        { 0x440021, 0x440021 },
-        { 0x440022, 0x440022 },
-        { 0x440023, 0x440023 },
-        { 0x440024, 0x440024 },
-        { 0x440025, 0x440025 },
-        { 0x440026, 0x440026 },
-        { 0x440027, 0x440027 },
-        { 0x440029, 0x440028 },
-        { 0x44002A, 0x44002A }
+        { DATANUM(DATA_m609, 0x00), DATANUM(DATA_m609, 0x01) },
+        { DATANUM(DATA_m609, 0x02), DATANUM(DATA_m609, 0x02) },
+        { DATANUM(DATA_m609, 0x03), DATANUM(DATA_m609, 0x03) },
+        { DATANUM(DATA_m609, 0x04), DATANUM(DATA_m609, 0x05) },
+        { DATANUM(DATA_m609, 0x06), DATANUM(DATA_m609, 0x07) },
+        { DATANUM(DATA_m609, 0x08), DATANUM(DATA_m609, 0x08) },
+        { DATANUM(DATA_m609, 0x09), DATANUM(DATA_m609, 0x09) },
+        { DATANUM(DATA_m609, 0x0A), DATANUM(DATA_m609, 0x0A) },
+        { DATANUM(DATA_m609, 0x0B), DATANUM(DATA_m609, 0x0B) },
+        { DATANUM(DATA_m609, 0x0C), DATANUM(DATA_m609, 0x0C) },
+        { DATANUM(DATA_m609, 0x0D), DATANUM(DATA_m609, 0x0D) },
+        { DATANUM(DATA_m609, 0x0E), DATANUM(DATA_m609, 0x0E) },
+        { DATANUM(DATA_m609, 0x0F), DATANUM(DATA_m609, 0x0F) },
+        { DATANUM(DATA_m609, 0x10), DATANUM(DATA_m609, 0x10) },
+        { DATANUM(DATA_m609, 0x11), DATANUM(DATA_m609, 0x11) },
+        { DATANUM(DATA_m609, 0x12), DATANUM(DATA_m609, 0x12) },
+        { DATANUM(DATA_m609, 0x13), DATANUM(DATA_m609, 0x13) },
+        { DATANUM(DATA_m609, 0x14), DATANUM(DATA_m609, 0x14) },
+        { DATANUM(DATA_m609, 0x15), DATANUM(DATA_m609, 0x15) },
+        { DATANUM(DATA_m609, 0x16), DATANUM(DATA_m609, 0x16) },
+        { DATANUM(DATA_m609, 0x17), DATANUM(DATA_m609, 0x17) },
+        { DATANUM(DATA_m609, 0x18), DATANUM(DATA_m609, 0x18) },
+        { DATANUM(DATA_m609, 0x19), DATANUM(DATA_m609, 0x19) },
+        { DATANUM(DATA_m609, 0x1A), DATANUM(DATA_m609, 0x1A) },
+        { DATANUM(DATA_m609, 0x1B), DATANUM(DATA_m609, 0x1B) },
+        { DATANUM(DATA_m609, 0x1C), DATANUM(DATA_m609, 0x1C) },
+        { DATANUM(DATA_m609, 0x1D), DATANUM(DATA_m609, 0x1D) },
+        { DATANUM(DATA_m609, 0x1E), DATANUM(DATA_m609, 0x1E) },
+        { DATANUM(DATA_m609, 0x1F), DATANUM(DATA_m609, 0x1F) },
+        { DATANUM(DATA_m609, 0x20), DATANUM(DATA_m609, 0x20) },
+        { DATANUM(DATA_m609, 0x21), DATANUM(DATA_m609, 0x21) },
+        { DATANUM(DATA_m609, 0x22), DATANUM(DATA_m609, 0x22) },
+        { DATANUM(DATA_m609, 0x23), DATANUM(DATA_m609, 0x23) },
+        { DATANUM(DATA_m609, 0x24), DATANUM(DATA_m609, 0x24) },
+        { DATANUM(DATA_m609, 0x25), DATANUM(DATA_m609, 0x25) },
+        { DATANUM(DATA_m609, 0x26), DATANUM(DATA_m609, 0x26) },
+        { DATANUM(DATA_m609, 0x27), DATANUM(DATA_m609, 0x27) },
+        { DATANUM(DATA_m609, 0x29), DATANUM(DATA_m609, 0x28) },
+        { DATANUM(DATA_m609, 0x2A), DATANUM(DATA_m609, 0x2A) }
     };
     s32 i;
     s32 j;
@@ -538,7 +538,7 @@ void fn_1_F8A8(void)
         if (lbl_1_bss_30.time == 1) {
             Hu3DModelScaleSet(lbl_1_bss_8BC[i].mdlId, 1.5f, 1.5f, 1.5f);
             if (i == 144) {
-                lbl_1_bss_0.unk00 = Hu3DJointMotion(lbl_1_bss_8BC[i].mdlId, HuDataSelHeapReadNum(0x44002b, HU_MEMNUM_OVL, HEAP_MODEL));
+                lbl_1_bss_0.unk00 = Hu3DJointMotion(lbl_1_bss_8BC[i].mdlId, HuDataSelHeapReadNum(DATANUM(DATA_m609, 0x2B), HU_MEMNUM_OVL, HEAP_MODEL));
             }
             Hu3DMotionSet(lbl_1_bss_8BC[i].mdlId, lbl_1_bss_0.unk00);
             Hu3DModelAttrSet(lbl_1_bss_8BC[i].mdlId, HU3D_MOTATTR_LOOP);
@@ -560,7 +560,7 @@ void fn_1_F8A8(void)
     lbl_1_bss_8BC[153].rot.y = 0.0f;
     lbl_1_bss_8BC[153].rot.z = 0.0f;
     lbl_1_bss_8BC[153].unk0E = -1;
-    lbl_1_bss_0.unk02 = Hu3DJointMotion(lbl_1_bss_8BC[153].mdlId, HuDataSelHeapReadNum(0x44002c, HU_MEMNUM_OVL, HEAP_MODEL));
+    lbl_1_bss_0.unk02 = Hu3DJointMotion(lbl_1_bss_8BC[153].mdlId, HuDataSelHeapReadNum(DATANUM(DATA_m609, 0x2C), HU_MEMNUM_OVL, HEAP_MODEL));
     Hu3DMotionSet(lbl_1_bss_8BC[153].mdlId, lbl_1_bss_0.unk02);
     Hu3DModelAttrSet(lbl_1_bss_8BC[153].mdlId, HU3D_MOTATTR_LOOP);
     Hu3DMotionSpeedSet(lbl_1_bss_8BC[153].mdlId, 1.0f);
