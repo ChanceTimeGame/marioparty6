@@ -2398,7 +2398,6 @@ void MdSingComCharSelClose(OMOBJ *obj)
         if (player->com == 1 && player->state == 0) {
             lbl_1_data_AF4[player->charNo].owner = -1;
             MdSingMarkerHide(i);
-            break;
         }
     }
     for (i = 0; i < 11; i++) {
@@ -2477,7 +2476,7 @@ void MdSingCharSelOutB(OMOBJ *obj)
                 break;
             }
         }
-        if (j == 4) {
+        if (j == 2) {
             MdSingPanelSpinOut(i, obj->work[0], 10);
         }
     }
@@ -2584,7 +2583,7 @@ void MdSingBoardSelUpdate(OMOBJ *obj)
         else if (HuPadDStkRep[0] & PAD_BUTTON_RIGHT) {
             lbl_1_bss_1340.boardNo++;
             if (lbl_1_bss_1340.boardNo >= 3) {
-                lbl_1_bss_1340.boardNo -= 6;
+                lbl_1_bss_1340.boardNo -= 3;
             }
             obj->work[0] = 0;
             obj->work[1] = 1;
@@ -2748,25 +2747,15 @@ void MdSingMdlSpinHide(OMOBJ *obj)
 }
 
 /* fn_1_10B18 */
-void fn_1_10B18(OMOBJ *obj)
+void MdSingRulePlayerMoveIn(OMOBJ *obj)
 {
     s16 i;
     MDSING_PLAYER *player;
 
-    HuSprGrpPosSet(lbl_1_bss_1292[1], 288.0f, 60.0f + obj->work[0] * 5);
-    if (lbl_1_bss_1340.boardNo == 5) {
-        for (i = 0, player = lbl_1_bss_1308; i < 4; i++, player++) {
-            if (i == 0) {
-                MdSingPanelMove((s16)player->charNo, obj->work[0], 10, &lbl_1_data_7A8[37], 1.25f);
-            } else {
-                lbl_1_bss_CDC[i].x = 0.0f;
-                MdSingPanelSpinOut((s16)player->charNo, obj->work[0], 10);
-            }
-        }
-    } else {
-        for (i = 0, player = lbl_1_bss_1308; i < 4; i++, player++) {
-            MdSingPanelMove((s16)player->charNo, obj->work[0], 10, &lbl_1_data_7A8[i + 29], 1.25f);
-        }
+    MdSingPanelMove(14, obj->work[0], 10, &lbl_1_data_7A8[23], 1.5f);
+    MdSingPanelMove(15, obj->work[0], 10, &lbl_1_data_7A8[24], 1.5f);
+    for (i = 0, player = lbl_1_bss_1308; i < 2; i++, player++) {
+        MdSingPanelMove((s16)player->charNo, obj->work[0], 10, &lbl_1_data_7A8[i + 25], 1.25f);
     }
     if (obj->work[0]++ > 10) {
         obj->objFunc = NULL;
@@ -2775,77 +2764,62 @@ void fn_1_10B18(OMOBJ *obj)
 }
 
 /* fn_1_119E8 */
-void fn_1_119E8(OMOBJ *obj)
+void MdSingRuleDecide(OMOBJ *obj)
 {
     s16 i;
-    s16 j;
-    for (i = 0; i < 11; i++) {
-        for (j = 0; j < 4; j++) {
-            if (i == lbl_1_bss_1308[j].charNo) {
-                break;
-            }
-        }
-        if (j == 4) {
-            MdSingPanelSpinOut(i, obj->work[0], 10);
+    MDSING_PLAYER *player;
+
+    if (obj->work[0] == 0) {
+        MdSingDescFadeOutStart();
+        for (i = 0; i < 2; i++) {
+            MdSingIconAOff(i);
         }
     }
-    if (obj->work[0] >= 10) {
-        for (i = 0; i < 4; i++) {
-            MdSingPanelMove((s16)lbl_1_bss_1308[i].charNo, obj->work[0] - 10, 10, &lbl_1_data_7A8[i + 25], 1.25f);
-        }
+    MdSingPanelSpinOut(14, obj->work[0], 10);
+    MdSingPanelSpinOut(15, obj->work[0], 10);
+    for (i = 0, player = lbl_1_bss_1308; i < 2; i++, player++) {
+        MdSingPanelSpinOut((s16)player->charNo, obj->work[0], 10);
     }
-    if (obj->work[0]++ > 20) {
+    if (obj->work[0]++ > 10) {
+        MdSingPlayerAppear();
         obj->objFunc = NULL;
         lbl_1_bss_24->mtnId[0] = 1;
     }
 }
 
 /* fn_1_1241C */
-void fn_1_1241C(OMOBJ *obj)
+void MdSingRulePlayerClose(OMOBJ *obj)
 {
     s16 i;
-    s16 j;
-    for (i = 0; i < 11; i++) {
-        for (j = 0; j < 4; j++) {
-            if (i == lbl_1_bss_1308[j].charNo) {
-                break;
-            }
-        }
-        if (j == 4) {
-            MdSingPanelSpinOut(i, obj->work[0], 10);
+    MDSING_PLAYER *player;
+
+    if (obj->work[0] == 0) {
+        MdSingPicFadeOut();
+        for (i = 0; i < 2; i++) {
+            MdSingIconAOff(i);
         }
     }
-    if (obj->work[0] >= 10) {
-        for (i = 0; i < 4; i++) {
-            MdSingPanelMove((s16)lbl_1_bss_1308[i].charNo, obj->work[0] - 10, 10, &lbl_1_data_7A8[i + 25], 1.25f);
-        }
+    MdSingPanelSpinOut(14, obj->work[0], 10);
+    MdSingPanelSpinOut(15, obj->work[0], 10);
+    for (i = 0, player = lbl_1_bss_1308; i < 2; i++, player++) {
+        MdSingPanelSpinOut((s16)player->charNo, obj->work[0], 10);
     }
-    if (obj->work[0]++ > 20) {
+    if (obj->work[0]++ > 10) {
         obj->objFunc = NULL;
         lbl_1_bss_24->mtnId[0] = 1;
     }
 }
 
 /* fn_1_12E68 */
-void fn_1_12E68(OMOBJ *obj)
+void MdSingRulePlayerMoveOut(OMOBJ *obj)
 {
     s16 i;
     MDSING_PLAYER *player;
 
-    HuSprGrpPosSet(lbl_1_bss_1292[1], 288.0f, 60.0f + obj->work[0] * 5);
-    if (lbl_1_bss_1340.boardNo == 5) {
-        for (i = 0, player = lbl_1_bss_1308; i < 4; i++, player++) {
-            if (i == 0) {
-                MdSingPanelMove((s16)player->charNo, obj->work[0], 10, &lbl_1_data_7A8[37], 1.25f);
-            } else {
-                lbl_1_bss_CDC[i].x = 0.0f;
-                MdSingPanelSpinOut((s16)player->charNo, obj->work[0], 10);
-            }
-        }
-    } else {
-        for (i = 0, player = lbl_1_bss_1308; i < 4; i++, player++) {
-            MdSingPanelMove((s16)player->charNo, obj->work[0], 10, &lbl_1_data_7A8[i + 29], 1.25f);
-        }
+    MdSingPanelMove(14, obj->work[0], 10, &lbl_1_data_7A8[1], 1.0f);
+    MdSingPanelMove(15, obj->work[0], 10, &lbl_1_data_7A8[2], 1.0f);
+    for (i = 0, player = lbl_1_bss_1308; i < 2; i++, player++) {
+        MdSingPanelMove((s16)player->charNo, obj->work[0], 10, &lbl_1_data_7A8[i + 21], 1.25f);
     }
     if (obj->work[0]++ > 10) {
         obj->objFunc = NULL;
@@ -2854,73 +2828,97 @@ void fn_1_12E68(OMOBJ *obj)
 }
 
 /* fn_1_13D38 */
-void fn_1_13D38(OMOBJ *obj)
+void MdSingRuleSelectMain(OMOBJ *obj)
 {
-    s16 numMin = 1;
-    s16 num = 0;
-    s16 i;
-    for (i = 0; i < 4; i++) {
-        if (HuPadStatGet(i) == 0) {
-            num++;
-        }
-    }
-    if (num < numMin) {
-        num = numMin;
-    }
-    if (num >= lbl_1_bss_1340.playerNum) {
-        if (obj->work[0]++ > 10) {
-            if (HuPadDStkRep[0] & PAD_BUTTON_LEFT) {
-                lbl_1_bss_1340.playerNum--;
-                if (lbl_1_bss_1340.playerNum < numMin) {
-                    lbl_1_bss_1340.playerNum = num;
-                }
-                obj->work[0] = 0;
-                obj->work[1] = 0;
-                MdSingIconPush(4);
-            } else if (HuPadDStkRep[0] & PAD_BUTTON_RIGHT) {
-                lbl_1_bss_1340.playerNum++;
-                if (lbl_1_bss_1340.playerNum >= num + 1) {
-                    lbl_1_bss_1340.playerNum = numMin;
-                }
-                obj->work[0] = 0;
-                obj->work[1] = 1;
-                MdSingIconPush(5);
+    HuVecF pos;
+
+    if (obj->work[0]++ >= 10) {
+        if (HuPadDStkRep[0] & PAD_BUTTON_LEFT) {
+            lbl_1_bss_1340.ruleNo--;
+            if (lbl_1_bss_1340.ruleNo < 0) {
+                lbl_1_bss_1340.ruleNo += 2;
             }
-            if (num == numMin) {
-                obj->work[0] = 12;
-                if (obj->work[3] == 1) {
-                    obj->work[3] = 0;
-                    MdSingIconClose(4);
-                    MdSingIconClose(5);
-                }
-            } else if (obj->work[3] == 0) {
-                obj->work[3] = 1;
-                MdSingIconOpen(4, lbl_1_data_7A8, -180.0f, 0.0f);
-                MdSingIconOpen(5, lbl_1_data_7A8, 180.0f, 0.0f);
+            obj->work[0] = 0;
+            obj->work[1] = 2;
+            MdSingIconPush(4);
+        } else if (HuPadDStkRep[0] & PAD_BUTTON_RIGHT) {
+            lbl_1_bss_1340.ruleNo++;
+            if (lbl_1_bss_1340.ruleNo > 1) {
+                lbl_1_bss_1340.ruleNo -= 2;
             }
+            obj->work[0] = 0;
+            obj->work[1] = 2;
+            MdSingIconPush(5);
+        } else if (HuPadDStkRep[0] & PAD_BUTTON_DOWN) {
+            switch (lbl_1_bss_1340.ruleNo) {
+                case 0:
+                    lbl_1_bss_1340.comDif--;
+                    if (lbl_1_bss_32 == 0) {
+                        if (lbl_1_bss_1340.comDif < 0) {
+                            lbl_1_bss_1340.comDif += 3;
+                        }
+                    } else {
+                        if (lbl_1_bss_1340.comDif < 0) {
+                            lbl_1_bss_1340.comDif += 4;
+                        }
+                    }
+                    break;
+                case 1:
+                    lbl_1_bss_1340.mgPack--;
+                    if (lbl_1_bss_1340.mgPack < 0) {
+                        lbl_1_bss_1340.mgPack += 5;
+                    }
+                    break;
+            }
+            obj->work[0] = 0;
+            obj->work[1] = 0;
+            MdSingIconPush(3);
+        } else if (HuPadDStkRep[0] & PAD_BUTTON_UP) {
+            switch (lbl_1_bss_1340.ruleNo) {
+                case 0:
+                    lbl_1_bss_1340.comDif++;
+                    if (lbl_1_bss_32 == 0) {
+                        if (lbl_1_bss_1340.comDif > 2) {
+                            lbl_1_bss_1340.comDif -= 3;
+                        }
+                    } else {
+                        if (lbl_1_bss_1340.comDif > 3) {
+                            lbl_1_bss_1340.comDif -= 4;
+                        }
+                    }
+                    break;
+                case 1:
+                    lbl_1_bss_1340.mgPack++;
+                    if (lbl_1_bss_1340.mgPack >= 5) {
+                        lbl_1_bss_1340.mgPack -= 5;
+                    }
+                    break;
+            }
+            obj->work[0] = 0;
+            obj->work[1] = 1;
+            MdSingIconPush(2);
         }
-    } else {
-        lbl_1_bss_1340.playerNum = num;
-        obj->work[0] = 0;
-        obj->work[1] = 0;
-    }
-    if (obj->work[0] <= 10) {
-        for (i = 0; i < 4; i++) {
-            if (obj->work[1] != 0) {
-                if (i < lbl_1_bss_1340.playerNum) {
-                    MdSingPanelFlip(i + 17, 0, 19, obj->work[0], 10, 1);
+    } else if (obj->work[1] != 2) {
+        switch (lbl_1_bss_1340.ruleNo) {
+            case 0:
+                if (obj->work[1] != 0) {
+                    MdSingPanelFlip(14, 15, lbl_1_bss_1340.comDif, obj->work[0], 10, 1);
                 } else {
-                    MdSingPanelFlip(i + 17, 0, 18, obj->work[0], 10, 1);
+                    MdSingPanelFlip(14, 15, lbl_1_bss_1340.comDif, obj->work[0], 10, -1);
                 }
-            } else {
-                if (i < lbl_1_bss_1340.playerNum) {
-                    MdSingPanelFlip(i + 17, 0, 19, obj->work[0], 10, -1);
+                break;
+            case 1:
+                if (obj->work[1] != 0) {
+                    MdSingPanelFlip(15, 19, lbl_1_bss_1340.mgPack, obj->work[0], 10, 1);
                 } else {
-                    MdSingPanelFlip(i + 17, 0, 18, obj->work[0], 10, -1);
+                    MdSingPanelFlip(15, 19, lbl_1_bss_1340.mgPack, obj->work[0], 10, -1);
                 }
-            }
+                break;
         }
     }
+    Hu3DModelPosGet(lbl_1_bss_E74[lbl_1_bss_1340.ruleNo + 14].mdlId, &pos);
+    MdSingMarkPosSet(2, &pos, 0.0f, -65.0f);
+    MdSingMarkPosSet(3, &pos, 0.0f, 65.0f);
 }
 
 /* fn_1_14DA8 */
@@ -2928,14 +2926,14 @@ void MdSingRuleSelectStart(OMOBJ *obj)
 {
     HuVecF pos;
 
-    Hu3DModelPosGet(lbl_1_bss_E74[lbl_1_bss_1340.playerNum + 14].mdlId, &pos);
+    Hu3DModelPosGet(lbl_1_bss_E74[lbl_1_bss_1340.ruleNo + 14].mdlId, &pos);
     MdSingIconOpen(2, &pos, 0.0f, -65.0f);
     MdSingIconOpen(3, &pos, 0.0f, 65.0f);
     pos.x = 0.0f;
     MdSingIconOpen(4, &pos, -120.0f, 0.0f);
     MdSingIconOpen(5, &pos, 120.0f, 0.0f);
     obj->work[0] = 10;
-    obj->objFunc = fn_1_13D38;
+    obj->objFunc = MdSingRuleSelectMain;
     lbl_1_bss_24->mtnId[0] = 1;
 }
 
@@ -2951,33 +2949,17 @@ void MdSingRuleSelectEnd(OMOBJ *obj)
 }
 
 /* fn_1_15280 */
-void MdSingPlayerNumOpenExec(OMOBJ *obj)
+void MdSingRuleOpen(OMOBJ *obj)
 {
-    s16 numMin = 1;
-    s16 i;
-    for (i = 0; i < 4; i++) {
-        MdSingPanelSpinIn(i + 17, obj->work[0], 10, &lbl_1_data_7A8[i + 33], 1.25f);
-    }
     if (obj->work[0] == 0) {
-        for (i = 0, lbl_1_bss_1340.playerNum = 0; i < 4; i++) {
-            if (HuPadStatGet(i) == 0) {
-                lbl_1_bss_1340.playerNum++;
-            }
-        }
-        if (lbl_1_bss_1340.playerNum < numMin) {
-            lbl_1_bss_1340.playerNum = numMin;
-        }
-        for (i = 0; i < 4; i++) {
-            if (i < lbl_1_bss_1340.playerNum) {
-                MdSingPanelAnimSetAll(i + 17, 19);
-            } else {
-                MdSingPanelAnimSetAll(i + 17, 18);
-            }
-        }
+        lbl_1_bss_1340.ruleNo = 0;
+        lbl_1_bss_1340.comDif = GwCommon.confSingleDiff;
+        lbl_1_bss_1340.mgPack = GwCommon.storyMgPack;
+        MdSingPanelAnimSetAll(14, lbl_1_bss_1340.comDif + 15);
+        MdSingPanelAnimSetAll(15, lbl_1_bss_1340.mgPack + 19);
     }
-    for (i = 0; i < 4; i++) {
-        MdSingPanelSpinIn(i + 17, obj->work[0], 10, &lbl_1_data_7A8[i + 33], 1.25f);
-    }
+    MdSingPanelSpinIn(14, obj->work[0], 10, &lbl_1_data_7A8[23], 1.5f);
+    MdSingPanelSpinIn(15, obj->work[0], 10, &lbl_1_data_7A8[24], 1.5f);
     if (obj->work[0]++ > 10) {
         obj->objFunc = NULL;
         lbl_1_bss_24->mtnId[0] = 1;
@@ -2985,58 +2967,40 @@ void MdSingPlayerNumOpenExec(OMOBJ *obj)
 }
 
 /* fn_1_15AC4 */
-void fn_1_15AC4(OMOBJ *obj)
+void MdSingRuleMoveIn(OMOBJ *obj)
 {
-    s16 i;
-    s16 j;
-    for (i = 0; i < 11; i++) {
-        for (j = 0; j < 4; j++) {
-            if (i == lbl_1_bss_1308[j].charNo) {
-                break;
-            }
-        }
-        if (j == 4) {
-            MdSingPanelSpinOut(i, obj->work[0], 10);
-        }
+    if (obj->work[0] == 0) {
+        lbl_1_bss_1340.ruleNo = 0;
     }
-    if (obj->work[0] >= 10) {
-        for (i = 0; i < 4; i++) {
-            MdSingPanelMove((s16)lbl_1_bss_1308[i].charNo, obj->work[0] - 10, 10, &lbl_1_data_7A8[i + 25], 1.25f);
-        }
-    }
-    if (obj->work[0]++ > 20) {
+    MdSingPanelMove(14, obj->work[0], 10, &lbl_1_data_7A8[23], 1.5f);
+    MdSingPanelMove(15, obj->work[0], 10, &lbl_1_data_7A8[24], 1.5f);
+    if (obj->work[0]++ > 10) {
         obj->objFunc = NULL;
         lbl_1_bss_24->mtnId[0] = 1;
     }
 }
 
 /* fn_1_164A8 */
-void fn_1_164A8(OMOBJ *obj)
+void MdSingRuleMoveOut(OMOBJ *obj)
 {
-    s16 i;
-    s16 j;
-    for (i = 0; i < 11; i++) {
-        for (j = 0; j < 4; j++) {
-            if (i == lbl_1_bss_1308[j].charNo) {
-                break;
-            }
-        }
-        if (j == 4) {
-            MdSingPanelSpinOut(i, obj->work[0], 10);
-        }
-    }
-    if (obj->work[0] >= 10) {
-        for (i = 0; i < 4; i++) {
-            MdSingPanelMove((s16)lbl_1_bss_1308[i].charNo, obj->work[0] - 10, 10, &lbl_1_data_7A8[i + 25], 1.25f);
-        }
-    }
-    if (obj->work[0]++ > 20) {
+    MdSingPanelMove(14, obj->work[0], 10, &lbl_1_data_7A8[1], 1.0f);
+    MdSingPanelMove(15, obj->work[0], 10, &lbl_1_data_7A8[2], 1.0f);
+    if (obj->work[0]++ > 10) {
         obj->objFunc = NULL;
         lbl_1_bss_24->mtnId[0] = 1;
     }
 }
 
 /* fn_1_16E70 */
+void MdSingRuleClose(OMOBJ *obj)
+{
+    MdSingPanelSpinOut(14, obj->work[0], 10);
+    MdSingPanelSpinOut(15, obj->work[0], 10);
+    if (obj->work[0]++ > 10) {
+        obj->objFunc = NULL;
+        lbl_1_bss_24->mtnId[0] = 1;
+    }
+}
 
 /* fn_1_1750C */
 void MdSingAllKill(void)
