@@ -490,7 +490,7 @@ static void ev_Shop(SHOPEVWORK *evWork)
     int listNum;
     s32 bgStatId;
     int unkObjId;
-    int masuId;
+    s16 masuId;
     BOOL comRightF;
     SHOPITEM itemTbl[3];
     int motTbl[16];
@@ -661,7 +661,8 @@ static void ev_Shop(SHOPEVWORK *evWork)
     mbPlayerColSnapPlayerSet(evWork->playerNo, FALSE);
     if(ev_ShopWorkGet(shopNo)->pathF) {
         pathNum = 1;
-        path[0] = masuId = GwPlayer[evWork->playerNo].masuId;
+        masuId = GwPlayer[evWork->playerNo].masuId;
+        path[0] = masuId;
         while(masuId != ev_ShopPathMasuGet(shopNo)) {
             nextMasuId = mbMasuAttrFindLink(masuId, 0x20);
             mbMasuPosGet(nextMasuId, &capPos);

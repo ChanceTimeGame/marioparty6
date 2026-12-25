@@ -73,6 +73,14 @@ void mbStarObjDispSet(int no, BOOL dispF);
 void mbStarObjDispSetAll(BOOL effF);
 void mbStarGetExec();
 
+static inline float CapAbsF(register float x)
+{
+    asm {
+        fabs x, x
+    }
+    return x;
+}
+
 static inline BOOL GWTeamGet(void)
 {
     return GwSystem.tagF;
@@ -106,7 +114,7 @@ static GXColor teresaLightColor = { 255, 190, 255, 255 };
 /* .sbss: emitted in reverse definition order */
 static CAPTERESAFADEWORK *teresaFadeWork;
 static s32 teresaStealCoinNum;
-static void (*teresaStealBeginHook)(int playerNo, int objId);
+static BOOL (*teresaStealBeginHook)(int playerNo, int objId);
 static int (*teresaStealHook)(int startF);
 static OMOBJ *miracleSprObj;
 static s32 diceHitTimer;
@@ -2704,7 +2712,7 @@ selectPrize:
     if(prize == 0) {
         prevNum = coinNum = 1;
         sprintf(buf, "%d", coinNum);
-        prevDir = holdTime = dir = 0;
+        prevDir = dir = holdTime = 0;
         mbWinCreate(2, ev_CapKettouMesGet(0x3D0005), mbGuideSpeakerNoGet());
         mbWinTopWait();
         if(!helpF) {
@@ -2813,7 +2821,7 @@ selectPrize:
                     coinNum = mbPlayerCoinGet(otherNo);
                 }
             } else {
-                prevDir = holdTime = dir = 0;
+                prevDir = dir = holdTime = 0;
             }
             if(prevNum != coinNum) {
                 mbAudFXPlay(0);
@@ -3872,10 +3880,8 @@ void mbev_CapKoopaKill(void)
 
 static int ev_CapKoopaStart(CAPWORK *work)
 {
-    float s;
     float t;
     float scale;
-    float tpLvl;
     int playerNo;
     int masuId;
     int objId;
@@ -3930,10 +3936,7 @@ static int ev_CapKoopaStart(CAPWORK *work)
         if(i == 90 || i == 270 || i == 450) {
             omVibrate(playerNo, 20, 7, 3);
         }
-        s = HuSin(mbAngleWrap(i));
-        s = __fabsf(s);
-        tpLvl = s;
-        espTPLvlSet(sprId, tpLvl);
+        espTPLvlSet(sprId, CapAbsF(HuSin(mbAngleWrap(i))));
         HuPrcVSleep();
     }
     espDispOff(sprId);

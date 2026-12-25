@@ -419,8 +419,8 @@ static OMOBJ *Last5RouletteCreate(int masuId)
     work = (LAST5ROULETTEWORK *)obj->work;
     memset(work, 0, sizeof(LAST5ROULETTEWORK));
     for(i = 0; i < 3; i++) {
-        int mdlId = mbObjCreate(rouletteFileTbl[i], NULL, FALSE);
-        obj->mdlId[i] = mdlId;
+        int mdlId;
+        obj->mdlId[i] = mdlId = mbObjCreate(rouletteFileTbl[i], NULL, FALSE);
         mbObjLayerSet(mdlId, 3);
         mbObjAttrSet(mdlId, 0x40000001);
     }

@@ -48,7 +48,6 @@ static void MDFaceCnt(HSF_OBJECT *objPtr, HSF_FACE *face);
 void GXResetWriteGatherPipe(void);
 
 
-static HU3D_DRAW_OBJ *DrawObjData;
 static HSF_ATTRIBUTE *BmpPtrBak[8];
 static Mtx MTXBuf[MTXBUF_MAX];
 static HuVecF scaleBuf[MTXBUF_MAX];
@@ -69,6 +68,7 @@ static void *DLBufStartP;
 static HSF_DRAWDATA *DrawData;
 static s32 drawCnt;
 static s16 lightBit;
+static HU3D_DRAW_OBJ *DrawObjData;
 static s16 DrawObjIdx;
 static HSF_CONSTDATA *Hu3DObjInfoP;
 static s16 reflectionMapNo;
@@ -1245,7 +1245,7 @@ void Hu3DTevStageTexSet(HU3D_DRAW_OBJ *drawObj, HSF_MATERIAL *matP)
                     if(animWorkP->attr & HU3D_ATTRANIM_ATTR_TEXMTX) {
                         GXLoadTexMtxImm(Hu3DTexScrData[animWorkP->texScrId].texMtx, texMtxTbl[texCoordId], GX_MTX2x4);
                         GXSetTexCoordGen(texCoordId, GX_TG_MTX2x4, GX_TG_TEX0, texMtxTbl[texCoordId]);
-                        tevTexCoordId = (u16) texCoordId;
+                        tevTexCoordId = (GXTexCoordID)texCoordId;
                         texCoordId++;
                     } else if(animWorkP->attr & HU3D_ATTRANIM_ATTR_ANIM3D) {
                         PSMTXTrans(mtx, animWorkP->trans3D.x, animWorkP->trans3D.y, animWorkP->trans3D.z);
@@ -1254,18 +1254,18 @@ void Hu3DTevStageTexSet(HU3D_DRAW_OBJ *drawObj, HSF_MATERIAL *matP)
                         MTXInverse(mtx, mtx);
                         GXLoadTexMtxImm(mtx, texMtxTbl[texCoordId], GX_MTX2x4);
                         GXSetTexCoordGen(texCoordId, GX_TG_MTX2x4, GX_TG_TEX0, texMtxTbl[texCoordId]);
-                        tevTexCoordId = (u16) texCoordId;
+                        tevTexCoordId = (GXTexCoordID)texCoordId;
                         texCoordId++;
                     } else if(animWorkP->attr & HU3D_ATTRANIM_ATTR_ANIM2D) {
                         PSMTXScale(mtx, animWorkP->scale.x, animWorkP->scale.y, 1.0f);
                         mtxTransCat(mtx, animWorkP->trans.x, animWorkP->trans.y, 0.0f);
                         GXLoadTexMtxImm(mtx, texMtxTbl[texCoordId], GX_MTX2x4);
                         GXSetTexCoordGen(texCoordId, GX_TG_MTX2x4, GX_TG_TEX0, texMtxTbl[texCoordId]);
-                        tevTexCoordId = (u16) texCoordId;
+                        tevTexCoordId = (GXTexCoordID)texCoordId;
                         texCoordId++;
                     } else {
                         GXSetTexCoordGen(texCoordId, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY);
-                        tevTexCoordId = (u16) texCoordId;
+                        tevTexCoordId = (GXTexCoordID)texCoordId;
                         texCoordId++;
                     }
                 } else {
@@ -1281,7 +1281,7 @@ void Hu3DTevStageTexSet(HU3D_DRAW_OBJ *drawObj, HSF_MATERIAL *matP)
                     } else {
                         GXSetTexCoordGen(texCoordId, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY);
                     }
-                    tevTexCoordId = (u16) texCoordId;
+                    tevTexCoordId = (GXTexCoordID)texCoordId;
                     texCoordId++;
                 }
                 GXSetTevOrder(tevStage, tevTexCoordId, i, GX_COLOR0A0);
@@ -1681,39 +1681,6 @@ static void FlushKColor(void)
     }
 }
 
-static void SetReflect(HU3D_DRAW_OBJ *drawObj, s16 tevStage, s16 texCoord, u8 color)
-{
-    GXTevKColorSel kColorSel;
-
-    switch (kColorIdx % 3) {
-        case 0:
-            kColor.r = color;
-            break;
-        case 1:
-            kColor.g = color;
-            break;
-        case 2:
-            kColor.b = color;
-            kColor.a = 255;
-            GXSetTevKColor(kColorTbl[kColorIdx / 3], kColor);
-            break;
-    }
-    kColorSel = kColorSelTbl[kColorIdx];
-    GXSetTevKColorSel(tevStage, kColorSel);
-    GXSetTevKAlphaSel(tevStage, kColorSelATbl[kColorIdx / 3]);
-    kColorIdx++;
-    if(kColorIdx > 12) {
-        kColorIdx = 11;
-    }
-    GXSetTexCoordGen(texCoord, GX_TG_MTX2x4, GX_TG_NRM, GX_TEXMTX8);
-    GXSetTevOrder(tevStage, texCoord, reflectionMapNo, GX_COLOR0A0);
-    GXSetTevColorIn(tevStage, GX_CC_CPREV, GX_CC_TEXC, GX_CC_KONST, GX_CC_ZERO);
-    GXSetTevColorOp(tevStage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
-    GXSetTevAlphaIn(tevStage, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_APREV);
-    GXSetTevAlphaOp(tevStage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_FALSE, GX_TEVPREV);
-    SetReflectTexMtx(drawObj);
-}
-
 static void SetHiliteTexMtx(HU3D_DRAW_OBJ *drawObj)
 {
     HuVecF dir;
@@ -1762,6 +1729,39 @@ static void SetHiliteTexMtx(HU3D_DRAW_OBJ *drawObj)
         PSMTXTrans(mtx, 0.5f, 0.5f, 0.0f);
         PSMTXConcat(mtx, scale, hiliteMtx);
     }
+}
+
+static void SetReflect(HU3D_DRAW_OBJ *drawObj, s16 tevStage, s16 texCoord, u8 color)
+{
+    GXTevKColorSel kColorSel;
+
+    switch (kColorIdx % 3) {
+        case 0:
+            kColor.r = color;
+            break;
+        case 1:
+            kColor.g = color;
+            break;
+        case 2:
+            kColor.b = color;
+            kColor.a = 255;
+            GXSetTevKColor(kColorTbl[kColorIdx / 3], kColor);
+            break;
+    }
+    kColorSel = kColorSelTbl[kColorIdx];
+    GXSetTevKColorSel(tevStage, kColorSel);
+    GXSetTevKAlphaSel(tevStage, kColorSelATbl[kColorIdx / 3]);
+    kColorIdx++;
+    if(kColorIdx > 12) {
+        kColorIdx = 11;
+    }
+    GXSetTexCoordGen(texCoord, GX_TG_MTX2x4, GX_TG_NRM, GX_TEXMTX8);
+    GXSetTevOrder(tevStage, texCoord, reflectionMapNo, GX_COLOR0A0);
+    GXSetTevColorIn(tevStage, GX_CC_CPREV, GX_CC_TEXC, GX_CC_KONST, GX_CC_ZERO);
+    GXSetTevColorOp(tevStage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevAlphaIn(tevStage, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_APREV);
+    GXSetTevAlphaOp(tevStage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_FALSE, GX_TEVPREV);
+    SetReflectTexMtx(drawObj);
 }
 
 static void SetReflectTexMtx(HU3D_DRAW_OBJ *drawObj)

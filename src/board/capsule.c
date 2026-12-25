@@ -1513,8 +1513,7 @@ void mbCapEffThrowCreate(HuVecF *start, HuVecF *end)
 int mbCapEffThrowCheck(HuVecF *pos, int *maxTime)
 {
     int result;
-    result = CapEffThrowCheck(pos, maxTime);
-    if(result != FALSE) {
+    if((result = CapEffThrowCheck(pos, maxTime)) != FALSE) {
         CapEffThrowKill();
     }
     return result;
@@ -5714,12 +5713,10 @@ static void CapEffTrailOMExec(OMOBJ *obj)
     segP = seg;
     total = 0.0f;
     for(i=0; i<CAPEFF_TRAIL_MAX-1; i++, segP++) {
-        no = i+obj->work[1];
-        if(no >= CAPEFF_TRAIL_MAX) {
+        if((no = i+obj->work[1]) >= CAPEFF_TRAIL_MAX) {
             no -= CAPEFF_TRAIL_MAX;
         }
-        next = no+1;
-        if(next >= CAPEFF_TRAIL_MAX) {
+        if((next = no+1) >= CAPEFF_TRAIL_MAX) {
             next -= CAPEFF_TRAIL_MAX;
         }
         VECSubtract(&posBuf[no], &posBuf[next], &dir);
