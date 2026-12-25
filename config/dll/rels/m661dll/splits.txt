@@ -7,10 +7,20 @@ Sections:
 	.bss        type:bss align:8
 
 REL/m661dll/m661.c:
-	.text       start:0x00000000 end:0x00024BF0
-	.rodata     start:0x00000000 end:0x000007D0
-	.data       start:0x00000000 end:0x000001F0
-	.bss        start:0x00000000 end:0x00005ED0
+	.text       start:0x00000000 end:0x0000C8D4
+	.rodata     start:0x00000000 end:0x00000580
+	.data       start:0x00000000 end:0x000001B0
+	.bss        start:0x00000000 end:0x000031D0
+
+REL/m661dll/com.c:
+	.text       start:0x0000C8D4 end:0x000249A8
+	.rodata     start:0x00000580 end:0x00000798
+	.data       start:0x000001B0 end:0x000001F0
+	.bss        start:0x000031D0 end:0x00005ED0
+
+REL/m661dll/score.c:
+	.text       start:0x000249A8 end:0x00024BF0
+	.rodata     start:0x00000798 end:0x000007D0
 
 REL/runtime.c:
 	.text       start:0x00024BF0 end:0x00025634
