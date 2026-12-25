@@ -43,6 +43,8 @@ void fn_1_4FB0(OMOBJ *obj)
             M678_ITEM *sp54C[6] = { 0 };
             M678_ITEM *sp1234[102][4] = { 0 };
             s32 sp36C = 0;
+            float sp368;
+            float sp364;
             s32 sp360;
             float f18;
 
@@ -522,11 +524,13 @@ void fn_1_4FB0(OMOBJ *obj)
             lbl_1_data_C0[no] = 0;
             lbl_1_data_B8[no] = 0;
             for (i = 0; i < 102; i++) {
+                s32 sp2F0;
+                s32 sp2EC;
                 M678_ITEM *sp2E8 = &lbl_1_bss_70A8[no][i];
 
                 if (sp2E8->type != 0 && (sp2E8->state == 0 || sp2E8->state == 1) && (sp2E8->state != 5 && sp2E8->state != 6 && sp2E8->y == (float)(s32)sp2E8->y)) {
-                    s32 sp2F0 = (s32)sp2E8->x;
-                    s32 sp2EC = (s32)(15.0f + sp2E8->y) - 15;
+                    sp2F0 = (s32)sp2E8->x;
+                    sp2EC = (s32)(15.0f + sp2E8->y) - 15;
 
                     if (sp2F0 >= 0 && sp2F0 < 6 && sp2EC >= -15 && sp2EC < 15) {
                         sp1B64[sp2F0][sp2EC + 15] = sp2E8;
@@ -690,8 +694,8 @@ void fn_1_4FB0(OMOBJ *obj)
                                 r25->unk84 = 0;
                             }
                             if (r25->unk34 == 0) {
-                                float sp368 = r25->x;
-                                float sp364 = r25->y;
+                                sp368 = r25->x;
+                                sp364 = r25->y;
 
                                 sp2D0++;
                             }
@@ -1053,15 +1057,9 @@ void fn_1_4FB0(OMOBJ *obj)
                                 } else {
                                     if (r29->type != 0 && (r29->state == 0 || r29->state == 3 || r29->state == 6 && r29->velY >= 0.0f)) {
                                         M678_ITEM *r18 = sp57C[(s32)r29->x];
-                                        M678_ITEM *sp134;
                                         float f19;
 
-                                        for (r18 = (((r18 && r18 == r29)) ? r18->unk44 : r18); r18 && r18->y >= r29->y && r18->unk44 && ((r18->unk44 != r29 && r18->unk44->y >= r29->y) || r18->unk44 == r29 && r18->unk44->unk44 && r18->unk44->unk44->y >= r29->y); r18 = sp134) {
-                                            if (r18->unk44 != r29) {
-                                                sp134 = r18->unk44;
-                                            } else {
-                                                sp134 = r18->unk44->unk44;
-                                            }
+                                        for (r18 = (((r18 && r18 == r29)) ? r18->unk44 : r18); r18 && r18->y >= r29->y && r18->unk44 && ((r18->unk44 != r29 && r18->unk44->y >= r29->y) || r18->unk44 == r29 && r18->unk44->unk44 && r18->unk44->unk44->y >= r29->y); r18 = (r18->unk44 != r29) ? r18->unk44 : r18->unk44->unk44) {
                                         }
                                         if (r18 && r18->y < r29->y) {
                                             r18 = 0;
@@ -1248,7 +1246,8 @@ void fn_1_4FB0(OMOBJ *obj)
                 M678_FLASH*sp21C = &lbl_1_bss_48CC[no][i];
 
                 if (sp21C->time != 0) {
-                    sp21C->time = sp21C->time + 1;
+                    sp21C->time++;
+sp21C->x;
                     if (sp21C->time >= 40) {
                         sp21C->time = 0;
                     }
@@ -1256,35 +1255,14 @@ void fn_1_4FB0(OMOBJ *obj)
             }
             lbl_1_data_1A4[no] += lbl_1_data_1A4[no] < 0x10000000;
             for (i = 0, j = 0, k = 0; i < 6; i++) {
-                s32 spFC;
-                s32 spF8;
-
                 if (lbl_1_data_168[no][i] > 11) {
                     lbl_1_bss_66C0[no][i]++;
                     j++;
                 } else {
                     lbl_1_bss_66C0[no][i] = 0;
                 }
-                spFC = 1;
-                spF8 = 0;
-                if (lbl_1_data_19C[no] == 0) {
-                    if (lbl_1_data_168[no][i] > 11 - ((lbl_1_bss_8 == 1) ? 0 : 1)) {
-                        spF8 = 1;
-                    }
-                }
-                if (spF8 == 0) {
-                    s32 spF0 = 0;
-
-                    if (lbl_1_data_19C[no] == 1) {
-                        if (lbl_1_data_138[no][i] > 11 - ((lbl_1_bss_8 == 1) ? 0 : 3)) {
-                            spF0 = 1;
-                        }
-                    }
-                    if (spF0 == 0) {
-                        spFC = 0;
-                    }
-                }
-                k += spFC;
+                k += (lbl_1_data_19C[no] == 0 && lbl_1_data_168[no][i] > 11 - ((lbl_1_bss_8 == 1) ? 0 : 1))
+                    || (lbl_1_data_19C[no] == 1 && lbl_1_data_138[no][i] > 11 - ((lbl_1_bss_8 == 1) ? 0 : 3));
             }
             if ((lbl_1_data_19C[no] == 0 && k != 0) || lbl_1_data_19C[no] == 1 && k == 0) {
                 lbl_1_data_19C[no] = !lbl_1_data_19C[no];
