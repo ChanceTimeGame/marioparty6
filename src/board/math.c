@@ -34,7 +34,8 @@ void mbMathClose(void)
 
 float mbCosDeg(float deg)
 {
-    float ret; int idx = deg*COSTAB_DEG; ret = COSTAB_COS(idx); return ret;
+    float ret = COSTAB_COS((int)(deg*COSTAB_DEG));
+    return ret;
 }
 
 float mbCosRad(float rad)
@@ -44,7 +45,8 @@ float mbCosRad(float rad)
 
 float mbSinDeg(float deg)
 {
-    float ret; int idx = deg*COSTAB_DEG; ret = COSTAB_SIN(idx); return ret;
+    float ret = COSTAB_SIN((int)(deg*COSTAB_DEG));
+    return ret;
 }
 
 float mbSinRad(float rad)
@@ -811,6 +813,14 @@ float mbMathDistScale(HuVecF *src, float scale, HuVecF *dst)
     return 0.0f;
 }
 
+static inline float MathAbsF(register float x)
+{
+    asm {
+        fabs x, x
+    }
+    return x;
+}
+
 static void ObjectCullUpdate(HSF_OBJECT *obj, Mtx mtx)
 {
     static HuVecF box[8];
@@ -848,8 +858,8 @@ static void ObjectCullUpdate(HSF_OBJECT *obj, Mtx mtx)
     VECAdd(&obj->mesh.mesh.min, &obj->mesh.mesh.max, &center);
     VECScale(&center, &center, 0.5f);
     MTXMultVec(mtx, &center, &pos);
-    height = fabsf2(pos.z*tanFov);
-    if(fabsf2(pos.x) <= height*aspect && fabsf2(pos.y) <= height && pos.y < -near) {
+    height = MathAbsF(pos.z*tanFov);
+    if(MathAbsF(pos.x) <= height*aspect && MathAbsF(pos.y) <= height && pos.y < -near) {
         return;
     }
     MTXReorder(mtx, roMtx);
