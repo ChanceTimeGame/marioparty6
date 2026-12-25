@@ -24,6 +24,11 @@ static inline void Translate(Mtx m, float x, float y, float z)
     PSMTXTransApply(m, m, x, y, z);
 }
 
+static inline void *GetData(std::vector<s8> &v)
+{
+    return v.begin();
+}
+
 inline void CSpot::CTexModel::create(u16 w, u16 h, GXTexFmt fmt, s8 x)
 {
     m_buf.assign(GXGetTexBufferSize(w, h, fmt, GX_FALSE, 0), x);
@@ -109,7 +114,7 @@ void CSpot::copyFrame()
 {
     GXSetTexCopySrc(0, 0, 640, 480);
     GXSetTexCopyDst(640, 480, GX_TF_RGB565, GX_FALSE);
-    GXCopyTex(m_edge->getBuf(), GX_FALSE);
+    GXCopyTex(GetData(m_edge->m_buf), GX_FALSE);
     GXPixModeSync();
 }
 
@@ -134,7 +139,7 @@ void CSpot::drawHole()
     static const int vtxFmt[] = { GX_VA_POS, GX_POS_XYZ, GX_F32, 0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0, GX_VA_NULL, 0, 0, 0 };
 
     GXSetNumChans(0);
-    m_hole->load(GX_TEXMAP0);
+    GXLoadTexObj(&m_hole->m_tex, GX_TEXMAP0);
     GXSetNumTexGens(1);
     GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
     GXSetZTexture(GX_ZT_REPLACE, GX_TF_Z24X8, 0);
@@ -175,7 +180,7 @@ void CSpot::drawEdge(Mtx mtx)
 
     GXSetNumChans(1);
     GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_VTX, GX_SRC_VTX, 0, GX_DF_NONE, GX_AF_NONE);
-    m_edge->load(GX_TEXMAP0);
+    GXLoadTexObj(&m_edge->m_tex, GX_TEXMAP0);
     C_MTXLightPerspective(proj, m_fov, 1.2f, 0.5f, -0.5f, 0.5f, 0.5f);
     PSMTXConcat(proj, mtx, proj);
     GXLoadTexMtxImm(proj, GX_TEXMTX0, GX_MTX3x4);

@@ -25,9 +25,7 @@ private:
         CTexModel(HU3D_MODEL_HOOK hook) : CModel(hook) {}
         void create(u16 w, u16 h, GXTexFmt fmt, s8 x);
         void *getBuf() { return &*m_buf.begin(); }
-        void load(GXTexMapID id) { GXLoadTexObj(&m_tex, id); }
 
-    private:
         std::vector<s8> m_buf; /* 0x04 */
         GXTexObj m_tex;        /* 0x10 */
     };
