@@ -1,4 +1,3 @@
-/* @@HEAD@@ */
 #include "REL/mdsingdll.h"
 #include "game/armem.h"
 /* Retail calls these unprototyped (extsh on s16 arguments) */
@@ -34,7 +33,10 @@ void *CharMotionAMemPGet(s16 charNo);
 #include "game/wipe.h"
 #include "humath.h"
 #include "string.h"
+#define sprintf sprintf_proto
 #include "stdio.h"
+#undef sprintf
+int sprintf();
 #include "dolphin.h"
 
 #include "datadir_enum.h"
@@ -237,8 +239,7 @@ HuVecF lbl_1_data_7A8[27] = {
 };
 s32 lbl_1_data_8EC = -1;
 
-/* @@PART1@@ */
-/* fn_1_0 */
+/* MdSingWinCallback */
 void MdSingWinCallback(HUWINID winId, u32 mess, s16 no)
 {
     s32 messTbl[1] = { -1 };
@@ -270,7 +271,7 @@ void MdSingWinCallback(HUWINID winId, u32 mess, s16 no)
 
 s16 lbl_1_data_912[3] = { 0 };
 
-/* fn_1_1A4 */
+/* MdSingUnlockInit */
 void MdSingUnlockInit(void)
 {
     lbl_1_bss_30 = 0;
@@ -286,7 +287,7 @@ void MdSingUnlockInit(void)
     lbl_1_data_912[2] = 1;
 }
 
-/* fn_1_250 */
+/* MdSingCharDataLoad */
 void MdSingCharDataLoad(void)
 {
     s16 charNo[5];
@@ -317,7 +318,7 @@ void MdSingCharDataLoad(void)
     }
 }
 
-/* fn_1_3A0 */
+/* MdSingReadProc */
 s32 lbl_1_data_918[4] = { DATA_s01, DATA_s02, DATA_s03, DATA_w11 };
 
 void MdSingReadProc(void)
@@ -352,7 +353,7 @@ void MdSingReadProc(void)
     }
 }
 
-/* fn_1_5E8 */
+/* MdSingReadInit */
 void MdSingReadInit(void)
 {
     lbl_1_bss_34 = 0;
@@ -367,7 +368,7 @@ void MdSingReadInit(void)
     HuPrcChildCreate(MdSingReadProc, 0x100, 0x4000, 0, lbl_1_bss_0);
 }
 
-/* fn_1_6B4 */
+/* MdSingGameWorkSet */
 void MdSingGameWorkSet(void)
 {
     s16 i;
@@ -417,7 +418,7 @@ void MdSingGameWorkSet(void)
     mbSaveStoryInit(lbl_1_bss_1308[1].charNo, lbl_1_bss_1340.mgPack, lbl_1_bss_1340.comDif);
 }
 
-/* fn_1_B34 */
+/* MdSingGameWorkSet2 */
 void MdSingGameWorkSet2(void)
 {
     s16 i;
@@ -451,7 +452,7 @@ void MdSingGameWorkSet2(void)
     mbSaveInit(10);
 }
 
-/* fn_1_EA0 */
+/* MdSingOvlGoto */
 void MdSingOvlGoto(void)
 {
     OMOVLHIS *his;
@@ -480,7 +481,7 @@ void MdSingOvlGoto(void)
     }
 }
 
-/* fn_1_FEC */
+/* MdSingARamDump */
 void MdSingARamDump(void)
 {
     OMOVLHIS *his;
@@ -499,7 +500,7 @@ void MdSingARamDump(void)
     omOvlCallEx(DLL_w11dll, 1, 0, 0);
 }
 
-/* fn_1_10D0 */
+/* MdSingARamFree */
 void MdSingARamFree(void)
 {
     CharDataClose(-1);
@@ -515,7 +516,7 @@ void MdSingARamFree(void)
     OSReport("\n");
 }
 
-/* fn_1_1180 */
+/* MdSingARamFreeReturn */
 void MdSingARamFreeReturn(void)
 {
     CharDataClose(-1);
@@ -531,14 +532,14 @@ void MdSingARamFreeReturn(void)
     OSReport("\n");
 }
 
-/* fn_1_1230 */
+/* MdSingBezier */
 float MdSingBezier(float a, float b, float c, float t)
 {
     float u = 1.0f - t;
     return c * (t * t) + (a * (u * u) + 2.0f * (b * (u * t)));
 }
 
-/* fn_1_128C */
+/* MdSingBezierV */
 void MdSingBezierV(HuVecF *out, float t, HuVecF *a, HuVecF *b, HuVecF *c)
 {
     out->x = MdSingBezier(a->x, b->x, c->x, t);
@@ -546,7 +547,7 @@ void MdSingBezierV(HuVecF *out, float t, HuVecF *a, HuVecF *b, HuVecF *c)
     out->z = MdSingBezier(a->z, b->z, c->z, t);
 }
 
-/* fn_1_1494 */
+/* MdSingSmooth */
 float MdSingSmooth(float cur, float target, float speed)
 {
     if (cur == target) {
@@ -555,7 +556,7 @@ float MdSingSmooth(float cur, float target, float speed)
     return (target + cur * (speed - 1.0f)) / speed;
 }
 
-/* fn_1_14C4 */
+/* MdSingSmoothV */
 void MdSingSmoothV(HuVecF *cur, HuVecF *target, float speed)
 {
     cur->x = MdSingSmooth(cur->x, target->x, speed);
@@ -563,7 +564,7 @@ void MdSingSmoothV(HuVecF *cur, HuVecF *target, float speed)
     cur->z = MdSingSmooth(cur->z, target->z, speed);
 }
 
-/* fn_1_1608 */
+/* MdSingSinLerp90 */
 float MdSingSinLerp90(float start, float end, float time, float maxTime)
 {
     if (time <= 0.0f) {
@@ -575,7 +576,7 @@ float MdSingSinLerp90(float start, float end, float time, float maxTime)
     return start + (end - start) * HuSin((90.0f / maxTime) * time);
 }
 
-/* fn_1_16F0 */
+/* MdSingLerp */
 float MdSingLerp(float start, float end, float time, float maxTime)
 {
     if (time <= 0.0f) {
@@ -587,7 +588,7 @@ float MdSingLerp(float start, float end, float time, float maxTime)
     return start + (time / maxTime) * (end - start);
 }
 
-/* fn_1_1734 */
+/* MdSingModelMoveLook */
 void MdSingModelMoveLook(HU3D_MODELID mdlId, HuVecF *start, HuVecF *end, float time, float maxTime)
 {
     HuVecF pos;
@@ -614,7 +615,7 @@ void MdSingModelMoveLook(HU3D_MODELID mdlId, HuVecF *start, HuVecF *end, float t
     Hu3DModelRotSetV(mdlId, &newRot);
 }
 
-/* fn_1_1A9C */
+/* MdSingModelRotTurn */
 void MdSingModelRotTurn(HU3D_MODELID mdlId, float rotY)
 {
     HuVecF rot;
@@ -632,7 +633,7 @@ void MdSingModelRotTurn(HU3D_MODELID mdlId, float rotY)
     Hu3DModelRotSetV(mdlId, &newRot);
 }
 
-/* fn_1_1BDC */
+/* MdSingModelMoveTurn */
 void MdSingModelMoveTurn(HU3D_MODELID mdlId, HuVecF *start, HuVecF *end, float time, float maxTime, float rotY)
 {
     if (time <= maxTime) {
@@ -642,7 +643,7 @@ void MdSingModelMoveTurn(HU3D_MODELID mdlId, HuVecF *start, HuVecF *end, float t
     }
 }
 
-/* fn_1_205C */
+/* MdSingCosLerp90 */
 float MdSingCosLerp90(float start, float end, float time, float maxTime)
 {
     if (time <= 0.0f) {
@@ -654,7 +655,7 @@ float MdSingCosLerp90(float start, float end, float time, float maxTime)
     return start + (end - start) * (1.0 - HuCos((90.0f / maxTime) * time));
 }
 
-/* fn_1_2154 */
+/* MdSingSinLerp180 */
 float MdSingSinLerp180(float start, float end, float time, float maxTime)
 {
     if (time <= 0.0f || time >= maxTime) {
@@ -663,7 +664,7 @@ float MdSingSinLerp180(float start, float end, float time, float maxTime)
     return start + (end - start) * HuSin((180.0f / maxTime) * time);
 }
 
-/* fn_1_2228 */
+/* MdSingModelBezierMove */
 void MdSingModelBezierMove(HU3D_MODELID mdlId, HuVecF *a, HuVecF *b, HuVecF *c, float time, float maxTime)
 {
     float t;
@@ -687,7 +688,7 @@ void MdSingModelBezierMove(HU3D_MODELID mdlId, HuVecF *a, HuVecF *b, HuVecF *c, 
     Hu3DModelRotSet(mdlId, 0.0f, rot.y, 0.0f);
 }
 
-/* fn_1_267C */
+/* MdSingPlayerInit */
 void MdSingPlayerInit(void)
 {
     s16 i;
@@ -705,7 +706,7 @@ void MdSingPlayerInit(void)
     }
 }
 
-/* fn_1_26FC */
+/* MdSingCameraJump */
 void MdSingCameraJump(MDSING_CAMERA *camera)
 {
     memcpy(&camera->center, &camera->centerEnd, sizeof(HuVecF));
@@ -713,7 +714,7 @@ void MdSingCameraJump(MDSING_CAMERA *camera)
     camera->zoom = camera->zoomEnd;
 }
 
-/* fn_1_274C */
+/* MdSingCameraStop */
 void MdSingCameraStop(MDSING_CAMERA *camera)
 {
     memcpy(&camera->centerEnd, &camera->center, sizeof(HuVecF));
@@ -721,7 +722,7 @@ void MdSingCameraStop(MDSING_CAMERA *camera)
     camera->zoomEnd = camera->zoom;
 }
 
-/* fn_1_279C */
+/* MdSingCameraSmooth */
 void MdSingCameraSmooth(MDSING_CAMERA *camera, float speed)
 {
     MdSingSmoothV(&camera->center, &camera->centerEnd, speed);
@@ -729,13 +730,13 @@ void MdSingCameraSmooth(MDSING_CAMERA *camera, float speed)
     camera->zoom = MdSingSmooth(camera->zoom, camera->zoomEnd, speed);
 }
 
-/* fn_1_2A50 */
+/* MdSingCameraFuncSet */
 void MdSingCameraFuncSet(MDSING_CAMERA_FUNC func)
 {
     lbl_1_bss_1348.func = func;
 }
 
-/* fn_1_2A60 */
+/* MdSingCameraDebug */
 void MdSingCameraDebug(OMOBJ *obj, MDSING_CAMERA *camera)
 {
     float stkX = HuPadStkX[0];
@@ -772,7 +773,7 @@ void MdSingCameraDebug(OMOBJ *obj, MDSING_CAMERA *camera)
     print8(16, 140, 1.0f, "ZOOM   : %.2f", camera->zoom);
 }
 
-/* fn_1_3170 */
+/* MdSingCameraFuncCall */
 void MdSingCameraFuncCall(OMOBJ *obj, MDSING_CAMERA *camera)
 {
     if (camera->func) {
@@ -780,7 +781,7 @@ void MdSingCameraFuncCall(OMOBJ *obj, MDSING_CAMERA *camera)
     }
 }
 
-/* fn_1_31BC */
+/* MdSingCameraUpdate */
 void MdSingCameraUpdate(OMOBJ *obj)
 {
     MDSING_CAMERA *camera = &lbl_1_bss_1348;
@@ -795,7 +796,7 @@ void MdSingCameraUpdate(OMOBJ *obj)
     omOutView(obj);
 }
 
-/* fn_1_328C */
+/* MdSingCameraInit */
 void MdSingCameraInit(MDSING_CAMERA_FUNC func)
 {
     MDSING_CAMERA *camera = &lbl_1_bss_1348;
@@ -818,7 +819,7 @@ void MdSingCameraInit(MDSING_CAMERA_FUNC func)
     camera->obj = omAddObjEx(lbl_1_bss_0, 0x900, 16, 16, -1, MdSingCameraUpdate);
 }
 
-/* fn_1_3428 */
+/* MdSingCameraKill */
 void MdSingCameraKill(void)
 {
     MDSING_CAMERA *camera = &lbl_1_bss_1348;
@@ -829,7 +830,7 @@ void MdSingCameraKill(void)
     camera->obj = NULL;
 }
 
-/* fn_1_3484 */
+/* MdSingLightInit */
 void MdSingLightInit(void)
 {
     lbl_1_bss_13A0[0] = Hu3DGLightCreate(0.0f, 1.0f, 1.0f, 0.0f, -1.0f, -1.0f, 255, 255, 255);
@@ -840,14 +841,14 @@ void MdSingLightInit(void)
     Hu3DGLightStaticSet(lbl_1_bss_13A0[1], TRUE);
 }
 
-/* fn_1_35B0 */
+/* MdSingLightKill */
 void MdSingLightKill(void)
 {
     Hu3DGLightKill(lbl_1_bss_13A0[0]);
     Hu3DGLightKill(lbl_1_bss_13A0[1]);
 }
 
-/* fn_1_35EC */
+/* MdSingWinOpen */
 void MdSingWinOpen(s16 winNo)
 {
     if (winNo == 0) {
@@ -857,7 +858,7 @@ void MdSingWinOpen(s16 winNo)
     }
 }
 
-/* fn_1_365C */
+/* MdSingWinClose */
 void MdSingWinClose(s16 winNo)
 {
     if (winNo == 0) {
@@ -867,13 +868,13 @@ void MdSingWinClose(s16 winNo)
     }
 }
 
-/* fn_1_36CC */
+/* MdSingWinWait */
 void MdSingWinWait(s16 winNo)
 {
     HuWinMesWait(lbl_1_bss_1398[winNo]);
 }
 
-/* fn_1_3708 */
+/* MdSingWinChoiceGet */
 s16 MdSingWinChoiceGet(s16 winNo, s16 mode)
 {
     s16 choice = 0;
@@ -889,7 +890,7 @@ s16 MdSingWinChoiceGet(s16 winNo, s16 mode)
     return choice;
 }
 
-/* fn_1_37DC */
+/* MdSingWinMesSet */
 void MdSingWinMesSet(s16 winNo, s32 mess, s16 speed)
 {
     HuWinAttrSet(lbl_1_bss_1398[winNo], HUWIN_ATTR_ALIGN_CENTER);
@@ -900,14 +901,14 @@ void MdSingWinMesSet(s16 winNo, s32 mess, s16 speed)
     }
 }
 
-/* fn_1_3898 */
+/* MdSingWinInsertMesSet */
 void MdSingWinInsertMesSet(s16 winNo, s32 mess, s16 insertNo)
 {
     HuWinHomeClear(lbl_1_bss_1398[winNo]);
     HuWinInsertMesSet(lbl_1_bss_1398[winNo], mess, insertNo);
 }
 
-/* fn_1_3908 */
+/* MdSingWinInit */
 void MdSingWinInit(void)
 {
     s16 i;
@@ -930,7 +931,7 @@ void MdSingWinInit(void)
     }
 }
 
-/* fn_1_3B30 */
+/* MdSingWinKill */
 void MdSingWinKill(void)
 {
     s16 i;
@@ -943,7 +944,7 @@ void MdSingWinKill(void)
 s16 lbl_1_data_A98[2] = { -1, -1 };
 s32 lbl_1_data_A9C[3] = { -1, -1, -1 };
 
-/* fn_1_3B8C */
+/* MdSingMainWinOpen */
 void MdSingMainWinOpen(s16 winNo)
 {
     if (lbl_1_data_A98[0] != -1 && lbl_1_data_A98[0] != winNo) {
@@ -957,7 +958,7 @@ void MdSingMainWinOpen(s16 winNo)
     }
 }
 
-/* fn_1_3CF8 */
+/* MdSingMainWinClose */
 void MdSingMainWinClose(void)
 {
     if (lbl_1_data_A98[0] != -1) {
@@ -968,7 +969,7 @@ void MdSingMainWinClose(void)
     lbl_1_data_A9C[1] = -1;
 }
 
-/* fn_1_3DB4 */
+/* MdSingMainWinWait */
 void MdSingMainWinWait(void)
 {
     if (lbl_1_data_A98[0] != -1) {
@@ -976,7 +977,7 @@ void MdSingMainWinWait(void)
     }
 }
 
-/* fn_1_3E14 */
+/* MdSingMainWinChoiceGet */
 s16 MdSingMainWinChoiceGet(s16 mode)
 {
     if (lbl_1_data_A98[0] != -1) {
@@ -985,7 +986,7 @@ s16 MdSingMainWinChoiceGet(s16 mode)
     return 0;
 }
 
-/* fn_1_3F0C */
+/* MdSingMainWinMesSet */
 void MdSingMainWinMesSet(s16 winNo, s32 mess, s16 speed)
 {
     MdSingMainWinOpen(winNo);
@@ -996,7 +997,7 @@ void MdSingMainWinMesSet(s16 winNo, s32 mess, s16 speed)
     }
 }
 
-/* fn_1_4144 */
+/* MdSingMainWinInsertMesSet */
 void MdSingMainWinInsertMesSet(s16 winNo, s32 mess, s16 insertNo)
 {
     MdSingMainWinOpen(winNo);
@@ -1007,7 +1008,7 @@ void MdSingMainWinInsertMesSet(s16 winNo, s32 mess, s16 insertNo)
     }
 }
 
-/* fn_1_4338 */
+/* MdSingHelpWinMesSet */
 void MdSingHelpWinMesSet(s32 mess)
 {
     if (lbl_1_data_A98[1] == -1) {
@@ -1022,7 +1023,7 @@ void MdSingHelpWinMesSet(s32 mess)
     }
 }
 
-/* fn_1_44E4 */
+/* MdSingSubWinMesSet */
 void MdSingSubWinMesSet(s32 mess)
 {
     if (lbl_1_data_A98[1] == -1) {
@@ -1037,7 +1038,7 @@ void MdSingSubWinMesSet(s32 mess)
     }
 }
 
-/* fn_1_4690 */
+/* MdSingHelpWinClose */
 void MdSingHelpWinClose(void)
 {
     if (lbl_1_data_A98[1] != -1) {
@@ -1047,7 +1048,7 @@ void MdSingHelpWinClose(void)
     lbl_1_data_A9C[2] = -1;
 }
 
-/* fn_1_473C */
+/* MdSingShadowInit */
 void MdSingShadowInit(void)
 {
     HuVecF pos = { 0.0f, 3000.0f, 600.0f };
@@ -1057,12 +1058,12 @@ void MdSingShadowInit(void)
     Hu3DShadowPosSet(&pos, &up, &target);
 }
 
-/* fn_1_47F0 */
+/* MdSingShadowKill */
 void MdSingShadowKill(void)
 {
 }
 
-/* fn_1_47F4 */
+/* MdSingSprGrpAttrSet */
 void MdSingSprGrpAttrSet(HUSPR_GROUPID grpId, u32 attr)
 {
     HUSPR_GROUP *grpP = &HuSprGrpData[grpId];
@@ -1072,7 +1073,7 @@ void MdSingSprGrpAttrSet(HUSPR_GROUPID grpId, u32 attr)
     }
 }
 
-/* fn_1_4874 */
+/* MdSingSprGrpAttrReset */
 void MdSingSprGrpAttrReset(HUSPR_GROUPID grpId, u32 attr)
 {
     HUSPR_GROUP *grpP = &HuSprGrpData[grpId];
@@ -1082,7 +1083,7 @@ void MdSingSprGrpAttrReset(HUSPR_GROUPID grpId, u32 attr)
     }
 }
 
-/* fn_1_48F4 */
+/* MdSingSprInit */
 void MdSingSprInit(void)
 {
     MDSING_SPRDATA *sprData;
@@ -1105,12 +1106,12 @@ void MdSingSprInit(void)
     }
 }
 
-/* fn_1_4B40 */
+/* MdSingSprKill */
 void MdSingSprKill(void)
 {
 }
 
-/* fn_1_4B44 */
+/* MdSingHostItemThrowUpdate */
 void MdSingHostItemThrowUpdate(OMOBJ *obj)
 {
     s16 doneNum = 0;
@@ -1147,7 +1148,7 @@ void MdSingHostItemThrowUpdate(OMOBJ *obj)
     }
 }
 
-/* fn_1_4F94 */
+/* MdSingHostItemHoldUpdate */
 void MdSingHostItemHoldUpdate(OMOBJ *obj)
 {
     OMOBJ *obj1 = lbl_1_bss_C;
@@ -1170,7 +1171,7 @@ void MdSingHostItemHoldUpdate(OMOBJ *obj)
     }
 }
 
-/* fn_1_5098 */
+/* MdSingHostItemThrowSet */
 void MdSingHostItemThrowSet(void)
 {
     Hu3DMotionShiftSet(lbl_1_bss_C->mdlId[0], lbl_1_bss_C->mtnId[7], 0.0f, 5.0f, 0);
@@ -1179,7 +1180,7 @@ void MdSingHostItemThrowSet(void)
     HuAudFXPlay(0x49F);
 }
 
-/* fn_1_514C */
+/* MdSingHostAReactUpdate */
 void MdSingHostAReactUpdate(OMOBJ *obj)
 {
     Hu3DMotionSpeedSet(obj->mdlId[0], 2.0f);
@@ -1190,7 +1191,7 @@ void MdSingHostAReactUpdate(OMOBJ *obj)
     }
 }
 
-/* fn_1_51F4 */
+/* MdSingHostAReactSet */
 void MdSingHostAReactSet(void)
 {
     OMOBJ *obj = lbl_1_bss_C;
@@ -1199,7 +1200,7 @@ void MdSingHostAReactSet(void)
     obj->objFunc = MdSingHostAReactUpdate;
 }
 
-/* fn_1_5268 */
+/* MdSingHostAFlyUpdate */
 void MdSingHostAFlyUpdate(OMOBJ *obj)
 {
     MDSING_PATH *path = &lbl_1_bss_DB4[0];
@@ -1229,7 +1230,7 @@ void MdSingHostAFlyUpdate(OMOBJ *obj)
     }
 }
 
-/* fn_1_57E4 */
+/* MdSingHostAFlySet */
 void MdSingHostAFlySet(void)
 {
     MDSING_PATH *path = &lbl_1_bss_DB4[0];
@@ -1254,7 +1255,7 @@ void MdSingHostAFlySet(void)
     obj->objFunc = MdSingHostAFlyUpdate;
 }
 
-/* fn_1_595C */
+/* MdSingHostAWalkUpdate */
 void MdSingHostAWalkUpdate(OMOBJ *obj)
 {
     HuVecF pos[2] = { { 0.0f, 0.0f, 0.0f }, { -325.0f, 0.0f, 100.0f } };
@@ -1268,7 +1269,7 @@ void MdSingHostAWalkUpdate(OMOBJ *obj)
     }
 }
 
-/* fn_1_5EF4 */
+/* MdSingHostAWalkSet */
 s32 MdSingHostAWalkSet(void)
 {
     OMOBJ *obj = lbl_1_bss_C;
@@ -1283,7 +1284,7 @@ s32 MdSingHostAWalkSet(void)
     return 1;
 }
 
-/* fn_1_5FA0 */
+/* MdSingHostACreate */
 void MdSingHostACreate(OMOBJ *obj)
 {
     omSetStatBit(obj, 0x100);
@@ -1310,7 +1311,7 @@ void MdSingHostACreate(OMOBJ *obj)
     obj->objFunc = NULL;
 }
 
-/* fn_1_62B4 */
+/* MdSingHostKill */
 void MdSingHostKill(OMOBJ *obj)
 {
     if (obj) {
@@ -1324,7 +1325,7 @@ void MdSingHostKill(OMOBJ *obj)
     obj->objFunc = NULL;
 }
 
-/* fn_1_633C */
+/* MdSingPlayerJumpUpdate */
 void MdSingPlayerJumpUpdate(OMOBJ *obj)
 {
     s16 i;
@@ -1359,7 +1360,7 @@ void MdSingPlayerJumpUpdate(OMOBJ *obj)
     }
 }
 
-/* fn_1_68C0 */
+/* MdSingPlayerJumpStart */
 void MdSingPlayerJumpStart(void)
 {
     MDSING_PATH *jump;
@@ -1385,7 +1386,7 @@ void MdSingPlayerJumpStart(void)
     obj->objFunc = MdSingPlayerJumpUpdate;
 }
 
-/* fn_1_6A7C */
+/* MdSingPlayerScaleUpdate */
 void MdSingPlayerScaleUpdate(OMOBJ *obj)
 {
     s16 i;
@@ -1400,7 +1401,7 @@ void MdSingPlayerScaleUpdate(OMOBJ *obj)
     }
 }
 
-/* fn_1_6C48 */
+/* MdSingPlayerAppear */
 void MdSingPlayerAppear(void)
 {
     OMOBJ *obj = lbl_1_bss_10;
@@ -1437,7 +1438,7 @@ void MdSingPlayerAppear(void)
     }
 }
 
-/* fn_1_6E94 */
+/* MdSingCharFootStep */
 void MdSingCharFootStep(OMOBJ *obj)
 {
     s8 timeTbl[56] = {
@@ -1466,7 +1467,7 @@ void MdSingCharFootStep(OMOBJ *obj)
     }
 }
 
-/* fn_1_7134 */
+/* MdSingCharMdlCreate */
 void MdSingCharMdlCreate(OMOBJ *obj)
 {
     s16 i;
@@ -1490,7 +1491,7 @@ void MdSingCharMdlCreate(OMOBJ *obj)
     obj->objFunc = NULL;
 }
 
-/* fn_1_73D4 */
+/* MdSingCharMdlKill */
 void MdSingCharMdlKill(OMOBJ *obj)
 {
     s16 i;
@@ -1505,7 +1506,7 @@ void MdSingCharMdlKill(OMOBJ *obj)
     obj = NULL;
 }
 
-/* fn_1_7484 */
+/* MdSingTitleFadeOut */
 void MdSingTitleFadeOut(OMOBJ *obj)
 {
     float tpLvl = MdSingLerp(1.0f, 0.0f, obj->work[0], 10.0f);
@@ -1518,7 +1519,7 @@ void MdSingTitleFadeOut(OMOBJ *obj)
     }
 }
 
-/* fn_1_7668 */
+/* MdSingTitleShow */
 void MdSingTitleShow(void)
 {
     s16 no;
@@ -1533,7 +1534,7 @@ void MdSingTitleShow(void)
     }
 }
 
-/* fn_1_778C */
+/* MdSingTitleFadeOutStart */
 void MdSingTitleFadeOutStart(void)
 {
     OMOBJ *obj = lbl_1_bss_4;
@@ -1541,7 +1542,7 @@ void MdSingTitleFadeOutStart(void)
     obj->objFunc = MdSingTitleFadeOut;
 }
 
-/* fn_1_77C0 */
+/* MdSingStageCreate */
 void MdSingStageCreate(OMOBJ *obj)
 {
     s16 i;
@@ -1557,7 +1558,7 @@ void MdSingStageCreate(OMOBJ *obj)
     obj->objFunc = NULL;
 }
 
-/* fn_1_79D0 */
+/* MdSingStageKill */
 void MdSingStageKill(OMOBJ *obj)
 {
     s16 i;
@@ -1571,7 +1572,7 @@ void MdSingStageKill(OMOBJ *obj)
     obj = NULL;
 }
 
-/* fn_1_7A60 */
+/* MdSingDescFadeIn */
 void MdSingDescFadeIn(s16 memberNo)
 {
     OMOBJ *obj = lbl_1_bss_8;
@@ -1583,7 +1584,7 @@ void MdSingDescFadeIn(s16 memberNo)
     obj->work[3] = 0;
 }
 
-/* fn_1_7B64 */
+/* MdSingDescFadeOutStart */
 void MdSingDescFadeOutStart(void)
 {
     OMOBJ *obj = lbl_1_bss_8;
@@ -1591,14 +1592,14 @@ void MdSingDescFadeOutStart(void)
     obj->work[3] = 0;
 }
 
-/* fn_1_7B94 */
+/* MdSingDescInit */
 void MdSingDescInit(void)
 {
     HuSprGrpPosSet(lbl_1_bss_1292[1], 288.0f, 60.0f);
     HuSprGrpTPLvlSet(lbl_1_bss_1292[1], 0.0f);
 }
 
-/* fn_1_7BF4 */
+/* MdSingDescUpdate */
 void MdSingDescUpdate(OMOBJ *obj)
 {
     float tpLvl;
@@ -1620,7 +1621,7 @@ void MdSingDescUpdate(OMOBJ *obj)
     }
 }
 
-/* fn_1_7E3C */
+/* MdSingPicSet */
 void MdSingPicSet(s16 picNo)
 {
     OMOBJ *obj = lbl_1_bss_8;
@@ -1630,7 +1631,7 @@ void MdSingPicSet(s16 picNo)
     obj->work[1] = 0;
 }
 
-/* fn_1_7EE0 */
+/* MdSingPicFadeOut */
 void MdSingPicFadeOut(void)
 {
     OMOBJ *obj = lbl_1_bss_8;
@@ -1639,7 +1640,7 @@ void MdSingPicFadeOut(void)
     MdSingDescFadeOutStart();
 }
 
-/* fn_1_7F34 */
+/* MdSingPicUpdate */
 void MdSingPicUpdate(OMOBJ *obj)
 {
     s16 i;
@@ -1672,7 +1673,7 @@ void MdSingPicUpdate(OMOBJ *obj)
     MdSingDescUpdate(obj);
 }
 
-/* fn_1_842C */
+/* MdSingPicCreate */
 void MdSingPicCreate(OMOBJ *obj)
 {
     s16 i;
@@ -1694,7 +1695,7 @@ void MdSingPicCreate(OMOBJ *obj)
     obj->objFunc = MdSingPicUpdate;
 }
 
-/* fn_1_8670 */
+/* MdSingPicKill */
 void MdSingPicKill(OMOBJ *obj)
 {
     s16 i;
@@ -1713,7 +1714,7 @@ void MdSingPicKill(OMOBJ *obj)
     obj = NULL;
 }
 
-/* fn_1_876C */
+/* MdSingIconAOn */
 void MdSingIconAOn(s16 playerNo, s16 bank)
 {
     lbl_1_bss_CDC[playerNo].x = 0.85f;
@@ -1721,13 +1722,13 @@ void MdSingIconAOn(s16 playerNo, s16 bank)
     HuSprBankSet(lbl_1_bss_1292[playerNo + 4], 0, bank);
 }
 
-/* fn_1_8858 */
+/* MdSingIconAOff */
 void MdSingIconAOff(s16 playerNo)
 {
     lbl_1_bss_CDC[playerNo].x = 0.0f;
 }
 
-/* fn_1_8880 */
+/* MdSingMarkCreate */
 void MdSingMarkCreate(OMOBJ *obj)
 {
     s16 i;
@@ -1744,7 +1745,7 @@ void MdSingMarkCreate(OMOBJ *obj)
     }
 }
 
-/* fn_1_8A80 */
+/* MdSingMarkUpdate */
 void MdSingMarkUpdate(OMOBJ *obj)
 {
     s16 i;
@@ -1756,12 +1757,12 @@ void MdSingMarkUpdate(OMOBJ *obj)
     obj->objFunc = MdSingMarkCreate;
 }
 
-/* fn_1_8B24 */
+/* MdSingMarkKill */
 void MdSingMarkKill(void)
 {
 }
 
-/* fn_1_8B28 */
+/* MdSingMarkPosSet */
 void MdSingMarkPosSet(s16 memberNo, HuVecF *pos, float ofsX, float ofsY)
 {
     HuVecF pos2D = { 0.0f, 0.0f, 0.0f };
@@ -1773,7 +1774,7 @@ void MdSingMarkPosSet(s16 memberNo, HuVecF *pos, float ofsX, float ofsY)
 
 s16 lbl_1_data_AC8[6] = { 0 };
 
-/* fn_1_8BC0 */
+/* MdSingIconOpen */
 void MdSingIconOpen(s16 no, HuVecF *pos, float ofsX, float ofsY)
 {
     MdSingMarkPosSet(no, pos, ofsX, ofsY);
@@ -1783,14 +1784,14 @@ void MdSingIconOpen(s16 no, HuVecF *pos, float ofsX, float ofsY)
     lbl_1_data_AC8[no] = 1;
 }
 
-/* fn_1_8CE4 */
+/* MdSingIconClose */
 void MdSingIconClose(s16 no)
 {
     HuSprAttrSet(lbl_1_bss_1292[2], no, HUSPR_ATTR_DISPOFF);
     lbl_1_data_AC8[no] = 0;
 }
 
-/* fn_1_8D40 */
+/* MdSingIconPush */
 void MdSingIconPush(s16 no)
 {
     lbl_1_bss_C94[no] = 2.0f;
@@ -1799,7 +1800,7 @@ void MdSingIconPush(s16 no)
     }
 }
 
-/* fn_1_8DB4 */
+/* MdSingIconUpdate */
 void MdSingIconUpdate(void)
 {
     s16 i;
@@ -1809,7 +1810,7 @@ void MdSingIconUpdate(void)
     }
 }
 
-/* fn_1_8ED8 */
+/* MdSingIconCloseAll */
 void MdSingIconCloseAll(void)
 {
     s16 i;
@@ -1819,7 +1820,7 @@ void MdSingIconCloseAll(void)
     }
 }
 
-/* fn_1_8F64 */
+/* MdSingMarkerPosSet */
 void MdSingMarkerPosSet(s16 no, HuVecF *pos)
 {
     lbl_1_bss_CAC[no].x = pos->x - 50.0f;
@@ -1827,7 +1828,7 @@ void MdSingMarkerPosSet(s16 no, HuVecF *pos)
     lbl_1_bss_CAC[no].z = 50.0f + pos->z;
 }
 
-/* fn_1_8FEC */
+/* MdSingMarkerShow */
 void MdSingMarkerShow(int no, HuVecF *pos, s16 bank)
 {
     OMOBJ *obj = lbl_1_bss_18[0];
@@ -1841,7 +1842,7 @@ void MdSingMarkerShow(int no, HuVecF *pos, s16 bank)
     HuSprBankSet(lbl_1_bss_1292[3], no, bank);
 }
 
-/* fn_1_91C0 */
+/* MdSingMarkerHide */
 void MdSingMarkerHide(int no)
 {
     OMOBJ *obj = lbl_1_bss_18[0];
@@ -1850,7 +1851,7 @@ void MdSingMarkerHide(int no)
     HuSprAttrSet(lbl_1_bss_1292[3], no, HUSPR_ATTR_DISPOFF);
 }
 
-/* fn_1_9258 */
+/* MdSingMarkerUpdate */
 void MdSingMarkerUpdate(OMOBJ *obj)
 {
     HuVecF pos;
@@ -1873,7 +1874,7 @@ void MdSingMarkerUpdate(OMOBJ *obj)
     MdSingIconUpdate();
 }
 
-/* fn_1_9718 */
+/* MdSingMarkerObjInit */
 void MdSingMarkerObjInit(OMOBJ *obj)
 {
     s16 i;
@@ -1893,7 +1894,7 @@ void MdSingMarkerObjInit(OMOBJ *obj)
     obj->objFunc = MdSingMarkerUpdate;
 }
 
-/* fn_1_9910 */
+/* MdSingMarkerObjKill */
 void MdSingMarkerObjKill(OMOBJ *obj)
 {
     s16 i;
@@ -1907,7 +1908,7 @@ void MdSingMarkerObjKill(OMOBJ *obj)
     obj = NULL;
 }
 
-/* fn_1_9998 */
+/* MdSingCursorFind */
 s16 MdSingCursorFind(s16 cur, s16 dir1, s16 dir2, s16 dir3, s16 (*link)[9], s16 num)
 {
     s16 next;
@@ -1930,7 +1931,7 @@ s16 MdSingCursorFind(s16 cur, s16 dir1, s16 dir2, s16 dir3, s16 (*link)[9], s16 
     return next;
 }
 
-/* fn_1_9D80 */
+/* MdSingCursorDirFind */
 s16 MdSingCursorDirFind(s16 cur, s16 (*link)[9], s16 dir, s16 num)
 {
     s16 dirTbl[12][3] = {
@@ -1941,7 +1942,7 @@ s16 MdSingCursorDirFind(s16 cur, s16 (*link)[9], s16 dir, s16 num)
     return MdSingCursorFind(cur, dirTbl[dir][0], dirTbl[dir][1], dirTbl[dir][2], link, num);
 }
 
-/* fn_1_9E28 */
+/* MdSingCursorMove */
 #define MDSING_FABS(x) (((x) < 0.0f) ? -(x) : (x))
 s16 MdSingCursorMove(s16 padNo, s16 *cur, s16 (*link)[9], s16 num)
 {
@@ -2020,7 +2021,7 @@ s16 MdSingCursorMove(s16 padNo, s16 *cur, s16 (*link)[9], s16 num)
     return FALSE;
 }
 
-/* fn_1_A3A8 */
+/* MdSingPanelAnimSet */
 void MdSingPanelAnimSet(s16 mdlNo, s16 animSlot, s16 animDataNo, s16 bank)
 {
     MDSING_MODEL *panel = &lbl_1_bss_E74[mdlNo];
@@ -2030,7 +2031,7 @@ void MdSingPanelAnimSet(s16 mdlNo, s16 animSlot, s16 animDataNo, s16 bank)
     }
 }
 
-/* fn_1_A450 */
+/* MdSingPanelAnimSetAll */
 void MdSingPanelAnimSetAll(s16 mdlNo, s16 animDataNo)
 {
     s16 i;
@@ -2039,7 +2040,7 @@ void MdSingPanelAnimSetAll(s16 mdlNo, s16 animDataNo)
     }
 }
 
-/* fn_1_A4DC */
+/* MdSingPanelSpinIn */
 void MdSingPanelSpinIn(s16 mdlNo, s16 time, s16 maxTime, HuVecF *pos, float scale)
 {
     MDSING_MODEL *panel = &lbl_1_bss_E74[mdlNo];
@@ -2062,7 +2063,7 @@ void MdSingPanelSpinIn(s16 mdlNo, s16 time, s16 maxTime, HuVecF *pos, float scal
     Hu3DModelScaleSet(panel->mdlId, value, value, 1.0f);
 }
 
-/* fn_1_A8E8 */
+/* MdSingPanelSpinOut */
 void MdSingPanelSpinOut(s16 mdlNo, s16 time, s16 maxTime)
 {
     MDSING_MODEL *panel = &lbl_1_bss_E74[mdlNo];
@@ -2087,7 +2088,7 @@ void MdSingPanelSpinOut(s16 mdlNo, s16 time, s16 maxTime)
     }
 }
 
-/* fn_1_ACB8 */
+/* MdSingPanelMove */
 void MdSingPanelMove(s16 mdlNo, s16 time, s16 maxTime, HuVecF *end, float scaleEnd)
 {
     MDSING_MODEL *panel = &lbl_1_bss_E74[mdlNo];
@@ -2106,7 +2107,7 @@ void MdSingPanelMove(s16 mdlNo, s16 time, s16 maxTime, HuVecF *end, float scaleE
     Hu3DModelScaleSet(panel->mdlId, value, value, 1.0f);
 }
 
-/* fn_1_B2A8 */
+/* MdSingPanelFlip */
 void MdSingPanelFlip(s16 mdlNo, s16 animBase, s16 animNo, s16 time, s16 maxTime, s16 turnNum)
 {
     MDSING_MODEL *panel = &lbl_1_bss_E74[mdlNo];
@@ -2126,7 +2127,7 @@ void MdSingPanelFlip(s16 mdlNo, s16 animBase, s16 animNo, s16 time, s16 maxTime,
     Hu3DModelRotSetV(panel->mdlId, &rot);
 }
 
-/* fn_1_B630 */
+/* MdSingPanelRotReset */
 void MdSingPanelRotReset(s16 mdlNo, float rotY, s16 time, s16 maxTime)
 {
     MDSING_MODEL *panel = &lbl_1_bss_E74[mdlNo];
@@ -2143,19 +2144,19 @@ void MdSingPanelRotReset(s16 mdlNo, float rotY, s16 time, s16 maxTime)
     Hu3DModelRotSet(panel->mdlId, 0.0f, value, 0.0f);
 }
 
-/* fn_1_B898 */
+/* MdSingPanelStatSet */
 void MdSingPanelStatSet(s16 stat)
 {
     lbl_1_bss_24->mtnId[0] = stat;
 }
 
-/* fn_1_B8B0 */
+/* MdSingPanelStatGet */
 s16 MdSingPanelStatGet(void)
 {
     return lbl_1_bss_24->mtnId[0];
 }
 
-/* fn_1_B8C8 */
+/* MdSingPanelTimeCheck */
 s16 MdSingPanelTimeCheck(void)
 {
     OMOBJ *obj = lbl_1_bss_24;
@@ -2166,7 +2167,7 @@ s16 MdSingPanelTimeCheck(void)
     }
 }
 
-/* fn_1_B900 */
+/* MdSingPanelFuncStart */
 void MdSingPanelFuncStart(OMOBJ_FUNC func)
 {
     OMOBJ *obj = lbl_1_bss_24;
@@ -2181,7 +2182,7 @@ void MdSingPanelFuncStart(OMOBJ_FUNC func)
     }
 }
 
-/* fn_1_B998 */
+/* MdSingPanelInit */
 void MdSingPanelInit(void)
 {
     char *texName[4] = { "ys77120", "ys77121", "ys77060", "ys77061" };
@@ -2206,7 +2207,7 @@ void MdSingPanelInit(void)
     lbl_1_bss_24 = omAddObjEx(lbl_1_bss_0, 0x1000, 16, 16, -1, NULL);
 }
 
-/* fn_1_BBC8 */
+/* MdSingPanelKill */
 void MdSingPanelKill(void)
 {
     s16 i;
@@ -2223,7 +2224,7 @@ void MdSingPanelKill(void)
     lbl_1_bss_24 = NULL;
 }
 
-/* fn_1_BCA4 */
+/* MdSingCharModelSpin */
 void MdSingCharModelSpin(s16 charNo)
 {
     MDSING_MODEL *charP = &lbl_1_bss_E74[charNo];
@@ -2237,7 +2238,7 @@ void MdSingCharModelSpin(s16 charNo)
     Hu3DModelRotSetV(charP->mdlId, &rot);
 }
 
-/* fn_1_BD40 */
+/* MdSingCharModelRotReset */
 void MdSingCharModelRotReset(s16 charNo)
 {
     MDSING_MODEL *charP = &lbl_1_bss_E74[charNo];
@@ -2259,7 +2260,7 @@ MDSING_CHARSLOT lbl_1_data_AF4[11] = {
     { { 6, -1, -1, -1, -1, -1, 9, 5 }, -1 },
 };
 
-/* fn_1_BDA8 */
+/* MdSingCharSelMain */
 void MdSingCharSelMain(OMOBJ *obj)
 {
     s16 i;
@@ -2302,7 +2303,7 @@ void MdSingCharSelMain(OMOBJ *obj)
     }
 }
 
-/* fn_1_C264 */
+/* MdSingCharSelInit */
 void MdSingCharSelInit(OMOBJ *obj)
 {
     s16 i;
@@ -2319,7 +2320,7 @@ void MdSingCharSelInit(OMOBJ *obj)
     lbl_1_bss_24->mtnId[0] = 1;
 }
 
-/* fn_1_C4C8 */
+/* MdSingCharSelClose */
 void MdSingCharSelClose(OMOBJ *obj)
 {
     s16 i;
@@ -2337,7 +2338,7 @@ void MdSingCharSelClose(OMOBJ *obj)
     lbl_1_bss_24->mtnId[0] = 1;
 }
 
-/* fn_1_C614 */
+/* MdSingCharSelReset */
 void MdSingCharSelReset(OMOBJ *obj)
 {
     MDSING_PLAYER *player = lbl_1_bss_1308;
@@ -2350,7 +2351,7 @@ void MdSingCharSelReset(OMOBJ *obj)
     lbl_1_bss_24->mtnId[0] = 1;
 }
 
-/* fn_1_C724 */
+/* MdSingComCharSelMain */
 void MdSingComCharSelMain(OMOBJ *obj)
 {
     s16 i;
@@ -2391,7 +2392,7 @@ void MdSingComCharSelMain(OMOBJ *obj)
     }
 }
 
-/* fn_1_CB8C */
+/* MdSingComCharSelInit */
 void MdSingComCharSelInit(OMOBJ *obj)
 {
     s16 i;
@@ -2415,7 +2416,7 @@ void MdSingComCharSelInit(OMOBJ *obj)
     lbl_1_bss_24->mtnId[0] = 1;
 }
 
-/* fn_1_CE2C */
+/* MdSingComCharSelClose */
 void MdSingComCharSelClose(OMOBJ *obj)
 {
     s16 i;
@@ -2434,7 +2435,7 @@ void MdSingComCharSelClose(OMOBJ *obj)
     lbl_1_bss_24->mtnId[0] = 1;
 }
 
-/* fn_1_CF94 */
+/* MdSingCharSelOpen */
 void MdSingCharSelOpen(OMOBJ *obj)
 {
     s16 i;
@@ -2492,7 +2493,7 @@ void MdSingCharSelOpen(OMOBJ *obj)
     }
 }
 
-/* fn_1_D57C */
+/* MdSingCharSelOutB */
 void MdSingCharSelOutB(OMOBJ *obj)
 {
     s16 i;
@@ -2518,7 +2519,7 @@ void MdSingCharSelOutB(OMOBJ *obj)
     }
 }
 
-/* fn_1_DE98 */
+/* MdSingPlayerHide */
 void MdSingPlayerHide(OMOBJ *obj)
 {
     s16 i;
@@ -2537,7 +2538,7 @@ void MdSingPlayerHide(OMOBJ *obj)
     }
 }
 
-/* fn_1_E290 */
+/* MdSingComModelOut */
 void MdSingComModelOut(OMOBJ *obj)
 {
     s16 i;
@@ -2555,7 +2556,7 @@ void MdSingComModelOut(OMOBJ *obj)
     }
 }
 
-/* fn_1_E688 */
+/* MdSingBoardFocus */
 void MdSingBoardFocus(s16 no)
 {
     MDSING_MODEL *mdl = &lbl_1_bss_E74[no + 11];
@@ -2578,7 +2579,7 @@ void MdSingBoardFocus(s16 no)
     Hu3DModelLayerSet(mdl->mdlId, 2);
 }
 
-/* fn_1_E9A8 */
+/* MdSingBoardUnfocus */
 void MdSingBoardUnfocus(s16 no)
 {
     MDSING_MODEL *mdl = &lbl_1_bss_E74[no + 11];
@@ -2589,7 +2590,7 @@ void MdSingBoardUnfocus(s16 no)
     Hu3DModelLayerSet(mdl->mdlId, 1);
 }
 
-/* fn_1_EA7C */
+/* MdSingBoardSelUpdate */
 void MdSingBoardSelUpdate(OMOBJ *obj)
 {
     s16 i;
@@ -2631,7 +2632,7 @@ void MdSingBoardSelUpdate(OMOBJ *obj)
     }
 }
 
-/* fn_1_F15C */
+/* MdSingBoardSelStart */
 void MdSingBoardSelStart(OMOBJ *obj)
 {
     s16 i;
@@ -2645,7 +2646,7 @@ void MdSingBoardSelStart(OMOBJ *obj)
     lbl_1_bss_24->mtnId[0] = 1;
 }
 
-/* fn_1_F3C8 */
+/* MdSingBoardRotReset */
 void MdSingBoardRotReset(OMOBJ *obj)
 {
     s16 i;
@@ -2665,7 +2666,7 @@ void MdSingBoardRotReset(OMOBJ *obj)
     }
 }
 
-/* fn_1_F6D0 */
+/* MdSingBoardAppear */
 void MdSingBoardAppear(OMOBJ *obj)
 {
     s16 i;
@@ -2690,7 +2691,7 @@ void MdSingBoardAppear(OMOBJ *obj)
     }
 }
 
-/* fn_1_FCC8 */
+/* MdSingBoardSelWait */
 void MdSingBoardSelWait(OMOBJ *obj)
 {
     if (obj->work[0] == 0) {
@@ -2702,7 +2703,7 @@ void MdSingBoardSelWait(OMOBJ *obj)
     }
 }
 
-/* fn_1_FD5C */
+/* MdSingBoardDecide */
 void MdSingBoardDecide(OMOBJ *obj)
 {
     s16 i;
@@ -2731,7 +2732,7 @@ void MdSingBoardDecide(OMOBJ *obj)
     }
 }
 
-/* fn_1_10744 */
+/* MdSingMdlSpinHide */
 void MdSingMdlSpinHide(OMOBJ *obj)
 {
     s16 i;
@@ -2773,7 +2774,7 @@ void MdSingMdlSpinHide(OMOBJ *obj)
     }
 }
 
-/* fn_1_10B18 */
+/* MdSingRulePlayerMoveIn */
 void MdSingRulePlayerMoveIn(OMOBJ *obj)
 {
     s16 i;
@@ -2790,7 +2791,7 @@ void MdSingRulePlayerMoveIn(OMOBJ *obj)
     }
 }
 
-/* fn_1_119E8 */
+/* MdSingRuleDecide */
 void MdSingRuleDecide(OMOBJ *obj)
 {
     s16 i;
@@ -2814,7 +2815,7 @@ void MdSingRuleDecide(OMOBJ *obj)
     }
 }
 
-/* fn_1_1241C */
+/* MdSingRulePlayerClose */
 void MdSingRulePlayerClose(OMOBJ *obj)
 {
     s16 i;
@@ -2837,7 +2838,7 @@ void MdSingRulePlayerClose(OMOBJ *obj)
     }
 }
 
-/* fn_1_12E68 */
+/* MdSingRulePlayerMoveOut */
 void MdSingRulePlayerMoveOut(OMOBJ *obj)
 {
     s16 i;
@@ -2854,7 +2855,7 @@ void MdSingRulePlayerMoveOut(OMOBJ *obj)
     }
 }
 
-/* fn_1_13D38 */
+/* MdSingRuleSelectMain */
 void MdSingRuleSelectMain(OMOBJ *obj)
 {
     HuVecF pos;
@@ -2948,7 +2949,7 @@ void MdSingRuleSelectMain(OMOBJ *obj)
     MdSingMarkPosSet(3, &pos, 0.0f, 65.0f);
 }
 
-/* fn_1_14DA8 */
+/* MdSingRuleSelectStart */
 void MdSingRuleSelectStart(OMOBJ *obj)
 {
     HuVecF pos;
@@ -2964,7 +2965,7 @@ void MdSingRuleSelectStart(OMOBJ *obj)
     lbl_1_bss_24->mtnId[0] = 1;
 }
 
-/* fn_1_15198 */
+/* MdSingRuleSelectEnd */
 void MdSingRuleSelectEnd(OMOBJ *obj)
 {
     MdSingIconClose(2);
@@ -2975,7 +2976,7 @@ void MdSingRuleSelectEnd(OMOBJ *obj)
     MdSingPanelStatSet(1);
 }
 
-/* fn_1_15280 */
+/* MdSingRuleOpen */
 void MdSingRuleOpen(OMOBJ *obj)
 {
     if (obj->work[0] == 0) {
@@ -2993,7 +2994,7 @@ void MdSingRuleOpen(OMOBJ *obj)
     }
 }
 
-/* fn_1_15AC4 */
+/* MdSingRuleMoveIn */
 void MdSingRuleMoveIn(OMOBJ *obj)
 {
     if (obj->work[0] == 0) {
@@ -3007,7 +3008,7 @@ void MdSingRuleMoveIn(OMOBJ *obj)
     }
 }
 
-/* fn_1_164A8 */
+/* MdSingRuleMoveOut */
 void MdSingRuleMoveOut(OMOBJ *obj)
 {
     MdSingPanelMove(14, obj->work[0], 10, &lbl_1_data_7A8[1], 1.0f);
@@ -3018,7 +3019,7 @@ void MdSingRuleMoveOut(OMOBJ *obj)
     }
 }
 
-/* fn_1_16E70 */
+/* MdSingRuleClose */
 void MdSingRuleClose(OMOBJ *obj)
 {
     MdSingPanelSpinOut(14, obj->work[0], 10);
@@ -3029,7 +3030,7 @@ void MdSingRuleClose(OMOBJ *obj)
     }
 }
 
-/* fn_1_1750C */
+/* MdSingAllKill */
 void MdSingAllKill(void)
 {
     MdSingStageKill(lbl_1_bss_4);
@@ -3044,7 +3045,7 @@ void MdSingAllKill(void)
     MdSingCameraKill();
 }
 
-/* fn_1_1791C */
+/* MdSingExitWait */
 void MdSingExitWait(OMOBJ *obj)
 {
     if (!WipeCheck()) {
@@ -3053,7 +3054,7 @@ void MdSingExitWait(OMOBJ *obj)
     }
 }
 
-/* fn_1_17958 */
+/* MdSingExitCheck */
 void MdSingExitCheck(OMOBJ *obj)
 {
     if (omSysExitReq) {
@@ -3062,7 +3063,7 @@ void MdSingExitCheck(OMOBJ *obj)
     }
 }
 
-/* fn_1_179B0 */
+/* MdSingExitExec */
 void MdSingExitExec(void)
 {
     s16 result = 0;
@@ -3101,7 +3102,7 @@ void MdSingExitExec(void)
     }
 }
 
-/* fn_1_17D38 */
+/* MdSingInit */
 void MdSingInit(void)
 {
     lbl_1_bss_0 = omInitObjMan(27, 0x2000);
@@ -3131,7 +3132,7 @@ void MdSingInit(void)
     HuPrcChildCreate(MdSingExitExec, 0x3000, 0x3000, 0, lbl_1_bss_0);
 }
 
-/* fn_1_188C0 */
+/* MdSingRetryProc */
 void MdSingRetryProc(void)
 {
     OMOVLHIS *his;
@@ -3144,7 +3145,7 @@ void MdSingRetryProc(void)
     }
 }
 
-/* fn_1_18A18 */
+/* MdSingRetryInit */
 void MdSingRetryInit(void)
 {
     lbl_1_bss_0 = omInitObjMan(27, 0x2000);
@@ -3155,7 +3156,7 @@ void MdSingRetryInit(void)
     HuPrcChildCreate(MdSingRetryProc, 0x3000, 0x3000, 0, lbl_1_bss_0);
 }
 
-/* fn_1_18A98 */
+/* MdSingDataClose */
 void MdSingDataClose(void)
 {
     HuDataDirCloseAll();
@@ -3184,5 +3185,1682 @@ void ObjectSetup(void)
     MdSingInit();
 }
 
-#include "../src/REL/mdsingdll/mdsing_part2.c"
-/* @@END@@ */
+/* ObjectSetup stays a call in retail; the cumulative auto-inline budget here would inline it */
+#pragma dont_inline on
+int _prolog(void) {
+    const VoidFunc* ctors = _ctors;
+    while (*ctors != 0) {
+        (**ctors)();
+        ctors++;
+    }
+    ObjectSetup();
+    return 0;
+}
+#pragma dont_inline reset
+
+void _epilog(void) {
+    const VoidFunc* dtors = _dtors;
+    while (*dtors != 0) {
+        (**dtors)();
+        dtors++;
+    }
+}
+
+void fn_1_18DB0(OMOBJ *obj, MDSING_CAMERA *camera)
+{
+    camera->centerEnd.x = 0.0f;
+    camera->centerEnd.y = 65.0f;
+    camera->centerEnd.z = -800.0f;
+    camera->rotEnd.x = -7.25f;
+    camera->rotEnd.y = 0.0f;
+    camera->rotEnd.z = 0.0f;
+    camera->zoomEnd = 2150.0f;
+    MdSingCameraSmooth(camera, 15.0f);
+}
+
+void fn_1_19114(OMOBJ *obj, MDSING_CAMERA *camera)
+{
+    camera->center.y = MdSingLerp(camera->centerEnd.y, 275.0f, camera->time, 60.0f);
+    camera->center.z = MdSingLerp(camera->centerEnd.z, -2900.0f, camera->time, 60.0f);
+    camera->rot.x = MdSingLerp(camera->rotEnd.x, 0.0f, camera->time, 60.0f);
+    camera->time += 1.0f;
+}
+
+void fn_1_1933C(OMOBJ *obj, MDSING_CAMERA *camera)
+{
+    camera->time = 0.0f;
+    MdSingCameraJump(camera);
+    MdSingCameraFuncSet(fn_1_19114);
+}
+
+static inline int GWMgPackGet(void)
+{
+    if ((u8)GwSystem.mgPack >= 5) {
+        GwSystem.mgPack = 0;
+    }
+    return GwSystem.mgPack;
+}
+
+void fn_1_193B0(void)
+{
+    lbl_1_bss_1340.boardNo = mbBoardNoGet() - 6;
+    lbl_1_bss_1340.comDif = GWStoryComDifGet();
+    lbl_1_bss_1340.mgPack = GWMgPackGet();
+    lbl_1_bss_1308[0].state = 0;
+    lbl_1_bss_1308[0].unk2 = 0;
+    lbl_1_bss_1308[0].com = GwPlayer[0].comF;
+    lbl_1_bss_1308[0].comDif = GwPlayer[0].comDif;
+    lbl_1_bss_1308[0].charNo = GwPlayer[0].charNo;
+    lbl_1_bss_1308[0].padNo = GwPlayer[0].padNo;
+    lbl_1_bss_1308[1].state = 0;
+    lbl_1_bss_1308[1].unk2 = 0;
+    lbl_1_bss_1308[1].com = 1;
+    lbl_1_bss_1308[1].comDif = 0;
+    lbl_1_bss_1308[1].charNo = lbl_1_bss_2C;
+    lbl_1_bss_1308[1].padNo = 0;
+}
+
+static inline s16 GWMgCoinBonusGet(s32 playerNo)
+{
+    return GwPlayer[playerNo].mgCoinBonus;
+}
+
+s32 fn_1_19570(void)
+{
+    HuPrcSleep(5);
+    if (lbl_1_bss_28 == 0 || lbl_1_bss_28 == 2) {
+        lbl_1_data_320[0] = HuAudSStreamPlay(5);
+    } else if (lbl_1_bss_28 == 1 && GWMgCoinBonusGet(0) == 1) {
+        lbl_1_data_320[1] = HuAudSStreamPlay(48);
+    } else {
+        lbl_1_data_320[2] = HuAudSStreamPlay(49);
+    }
+    if (lbl_1_bss_28 == 1) {
+        Hu3DModelAttrReset(lbl_1_bss_10->mdlId[lbl_1_bss_22], HU3D_ATTR_DISPOFF);
+        Hu3DMotionShiftSet(lbl_1_bss_10->mdlId[lbl_1_bss_22], lbl_1_bss_10->mtnId[35], 0.0f, 0.0f, HU3D_MOTATTR_LOOP);
+        Hu3DModelPosSet(lbl_1_bss_10->mdlId[lbl_1_bss_22], 0.0f, 0.0f, 0.0f);
+    }
+    WipeCreate(WIPE_MODE_IN, WIPE_TYPE_NORMAL, 60);
+    while (WipeCheck()) {
+        HuPrcVSleep();
+    }
+    return 1;
+}
+
+s32 fn_1_19748(void)
+{
+    MdSingHostAReactSet();
+    MdSingMainWinMesSet(3, 0xF0000, 1);
+    MdSingMainWinWait();
+    MdSingTitleFadeOutStart();
+    return 1;
+}
+
+s16 fn_1_19A20(void)
+{
+    MdSingHostAReactSet();
+    MdSingMainWinMesSet(3, 0xF0002, 1);
+    return MdSingMainWinChoiceGet(2);
+}
+
+s16 fn_1_19D28(void)
+{
+    s16 result = 0;
+    while (1) {
+        HuPrcVSleep();
+        MdSingHostAReactSet();
+        MdSingMainWinMesSet(3, 0xF0001, 1);
+        result = MdSingMainWinChoiceGet(0);
+        if (result != -1) {
+            if (result == 0) {
+                MdSingMainWinClose();
+                MdSingGameWorkSet2();
+                MdSingReadInit();
+            }
+            break;
+        }
+        if (!fn_1_19A20()) {
+            result = -1;
+            break;
+        }
+    }
+    return result;
+}
+
+s32 fn_1_1A494(void) /* returns nothing; the callers ignore the result */
+{
+    HuVecF pos;
+    Hu3DModelPosGet(lbl_1_bss_C->mdlId[0], &pos);
+    if (pos.x > -200.0f) {
+        MdSingHostAWalkSet();
+        MdSingMainWinClose();
+        HuPrcSleep(90);
+    }
+}
+
+s32 fn_1_1A610(void)
+{
+    fn_1_1A494();
+    MdSingHostAReactSet();
+    MdSingMainWinMesSet(3, 0xF0003, 1);
+    MdSingMainWinWait();
+    return 1;
+}
+
+s16 fn_1_1AA1C(s16 backF)
+{
+    s16 result = 0;
+    if (backF) {
+        MdSingPanelFuncStart(MdSingCharSelReset);
+    }
+    while (1) {
+        HuPrcVSleep();
+        MdSingPanelFuncStart(MdSingCharSelInit);
+        MdSingHelpWinMesSet(0x1000A);
+        MdSingHostAReactSet();
+        MdSingMainWinMesSet(3, 0xF0004, 0);
+        while (1) {
+            HuPrcVSleep();
+            MdSingMainWinMesSet(3, 0xF0004, 0);
+            if (MdSingPanelTimeCheck()) {
+                if (lbl_1_bss_1308[0].state == 1) {
+                    result = 0;
+                    break;
+                } else if (HuPadBtnDown[0] & PAD_BUTTON_B) {
+                    HuAudFXPlay(3);
+                    result = 1;
+                    break;
+                } else if (HuPadBtnDown[0] & PAD_BUTTON_X) {
+                    HuAudFXPlay(3);
+                    result = -1;
+                    break;
+                }
+            }
+        }
+        MdSingHelpWinClose();
+        MdSingPanelFuncStart(MdSingCharSelClose);
+        if (result != -1) {
+            break;
+        }
+        if (!fn_1_19A20()) {
+            result = -1;
+            break;
+        }
+    }
+    return result;
+}
+
+s16 fn_1_1B5EC(s16 flag) /* called with 0, which it never reads */
+{
+    s16 result = 0;
+    while (1) {
+        HuPrcVSleep();
+        MdSingPanelFuncStart(MdSingComCharSelInit);
+        MdSingHelpWinMesSet(0x1000A);
+        MdSingHostAReactSet();
+        MdSingMainWinMesSet(3, 0xF0005, 0);
+        while (1) {
+            HuPrcVSleep();
+            MdSingMainWinMesSet(3, 0xF0005, 0);
+            if (MdSingPanelTimeCheck()) {
+                if (lbl_1_bss_1308[1].state == 1) {
+                    result = 0;
+                    break;
+                } else if (HuPadBtnDown[0] & PAD_BUTTON_B) {
+                    HuAudFXPlay(3);
+                    result = 1;
+                    break;
+                } else if (HuPadBtnDown[0] & PAD_BUTTON_X) {
+                    HuAudFXPlay(3);
+                    result = -1;
+                    break;
+                }
+            }
+        }
+        MdSingHelpWinClose();
+        MdSingPanelFuncStart(MdSingComCharSelClose);
+        if (result != -1) {
+            break;
+        }
+        if (!fn_1_19A20()) {
+            result = -1;
+            break;
+        }
+    }
+    return result;
+}
+
+s16 fn_1_1C138(s16 backF)
+{
+    s16 result = 0;
+    s16 back = 0;
+    if (backF) {
+        MdSingPanelFuncStart(MdSingPlayerHide);
+    }
+    MdSingPanelFuncStart(MdSingCharSelOpen);
+    while (1) {
+        HuPrcVSleep();
+        result = fn_1_1AA1C(back);
+        if (result != 0) {
+            break;
+        }
+        result = fn_1_1B5EC(0);
+        if (result != 1) {
+            break;
+        }
+        back = 1;
+    }
+    if (result == 0) {
+        MdSingPanelFuncStart(MdSingCharSelOutB);
+    } else if (result == 1) {
+        MdSingPanelFuncStart(MdSingComModelOut);
+    }
+    return result;
+}
+
+s16 fn_1_1C3A8(s16 backF)
+{
+    s16 result = 0;
+    if (backF) {
+        MdSingPanelFuncStart(MdSingBoardSelWait);
+    }
+    MdSingPanelFuncStart(MdSingBoardAppear);
+    while (1) {
+        HuPrcVSleep();
+        MdSingPanelFuncStart(MdSingBoardSelStart);
+        MdSingHelpWinMesSet(0x1000A);
+        MdSingHostAReactSet();
+        MdSingMainWinMesSet(3, lbl_1_bss_1340.boardNo + 0xF0006, 0);
+        while (1) {
+            HuPrcVSleep();
+            MdSingMainWinMesSet(3, lbl_1_bss_1340.boardNo + 0xF0006, 0);
+            if (MdSingPanelTimeCheck()) {
+                if (HuPadBtnDown[0] & PAD_BUTTON_A) {
+                    if (lbl_1_data_912[lbl_1_bss_1340.boardNo] == 0) {
+                        HuAudFXPlay(4);
+                        continue;
+                    }
+                    HuAudFXPlay(2);
+                    result = 0;
+                    break;
+                } else if (HuPadBtnDown[0] & PAD_BUTTON_B) {
+                    HuAudFXPlay(3);
+                    result = 1;
+                    break;
+                } else if (HuPadBtnDown[0] & PAD_BUTTON_X) {
+                    HuAudFXPlay(3);
+                    result = -1;
+                    break;
+                }
+            }
+        }
+        MdSingHelpWinClose();
+        MdSingPanelFuncStart(MdSingBoardRotReset);
+        if (result != -1) {
+            break;
+        }
+        if (!fn_1_19A20()) {
+            result = -1;
+            break;
+        }
+    }
+    if (result == 0) {
+        MdSingPanelFuncStart(MdSingBoardDecide);
+    } else if (result == 1) {
+        MdSingPanelFuncStart(MdSingMdlSpinHide);
+    }
+    return result;
+}
+
+s16 fn_1_1D174(void)
+{
+    s16 result = 0;
+    MdSingPanelFuncStart(MdSingRulePlayerMoveIn);
+    HuPrcVSleep();
+    MdSingHostAReactSet();
+    MdSingMainWinMesSet(3, 0xF000A, 1);
+    if ((result = MdSingMainWinChoiceGet(2)) == 0) {
+        MdSingMainWinMesSet(3, 0xF000C, 1);
+        HuPrcSleep(60);
+        MdSingHostItemThrowSet();
+        HuPrcSleep(60);
+        MdSingMainWinClose();
+        MdSingPanelFuncStart(MdSingRuleDecide);
+        result = 0;
+    } else {
+        MdSingHostAReactSet();
+        MdSingMainWinMesSet(3, 0xF000B, 1);
+        if ((result = MdSingMainWinChoiceGet(2)) == 0) {
+            MdSingPanelFuncStart(MdSingRulePlayerClose);
+            result = 1;
+        } else {
+            MdSingPanelFuncStart(MdSingRulePlayerMoveOut);
+            result = 2;
+        }
+    }
+    return result;
+}
+
+void fn_1_1DCE0(void)
+{
+    MdSingGameWorkSet();
+    MdSingReadInit();
+    HuPrcSleep(10);
+    MdSingPlayerJumpStart();
+    MdSingHostAFlySet();
+    HuPrcSleep(10);
+    fn_1_34958();
+    if (lbl_1_data_320[0] != -1) {
+        HuAudSStreamFadeOut(lbl_1_data_320[0], 3000);
+        lbl_1_data_320[0] = -1;
+    }
+    HuAudFXPlay(0x4A3);
+    HuPrcSleep(90);
+    MdSingCameraFuncSet(fn_1_19114);
+    HuPrcSleep(60);
+}
+
+s16 fn_1_1E104(s16 backF)
+{
+    s16 result = 0;
+    if (backF == 0) {
+        MdSingPanelFuncStart(MdSingRuleOpen);
+    } else {
+        MdSingPanelFuncStart(MdSingRuleMoveIn);
+    }
+    while (1) {
+        HuPrcVSleep();
+        MdSingPanelFuncStart(MdSingRuleSelectStart);
+        MdSingHelpWinMesSet(0x1000A);
+        MdSingHostAReactSet();
+        switch (lbl_1_bss_1340.ruleNo) {
+            case 0:
+                MdSingMainWinMesSet(3, 0xF0009, 0);
+                break;
+            case 1:
+                MdSingMainWinMesSet(3, lbl_1_bss_1340.mgPack + 0x40000, 0);
+                break;
+        }
+        while (1) {
+            HuPrcVSleep();
+            switch (lbl_1_bss_1340.ruleNo) {
+                case 0:
+                    MdSingMainWinMesSet(3, 0xF0009, 0);
+                    break;
+                case 1:
+                    MdSingMainWinMesSet(3, lbl_1_bss_1340.mgPack + 0x40000, 0);
+                    break;
+            }
+            if (MdSingPanelTimeCheck()) {
+                if (HuPadBtnDown[0] & PAD_BUTTON_A) {
+                    HuAudFXPlay(2);
+                    result = 0;
+                    break;
+                } else if (HuPadBtnDown[0] & PAD_BUTTON_B) {
+                    HuAudFXPlay(3);
+                    result = -1;
+                    break;
+                } else if (HuPadBtnDown[0] & PAD_BUTTON_X) {
+                    HuAudFXPlay(3);
+                    result = -1;
+                    break;
+                }
+            }
+        }
+        MdSingHelpWinClose();
+        MdSingPanelFuncStart(MdSingRuleSelectEnd);
+        if (result != -1) {
+            break;
+        }
+        if (!fn_1_19A20()) {
+            result = -1;
+            break;
+        }
+    }
+    if (result == 0) {
+        MdSingPanelFuncStart(MdSingRuleMoveOut);
+    } else if (result == 1) {
+        MdSingPanelFuncStart(MdSingRuleClose);
+    }
+    return result;
+}
+
+void fn_1_1F30C(void)
+{
+    s16 no;
+    s16 i;
+    no = lbl_1_bss_1308[0].charNo;
+    MdSingPanelAnimSetAll(no, no);
+    MdSingPanelAnimSet(no, 1, no, 2);
+    MdSingPanelAnimSet(no, 3, no, 2);
+    MdSingPanelAnimSet(no, 0, no, 1);
+    MdSingPanelAnimSet(no, 2, no, 1);
+    no = lbl_1_bss_1308[1].charNo;
+    MdSingPanelAnimSetAll(no, no);
+    MdSingPanelAnimSet(no, 1, no, 2);
+    MdSingPanelAnimSet(no, 3, no, 2);
+    MdSingPanelAnimSet(no, 0, no, 1);
+    MdSingPanelAnimSet(no, 2, no, 1);
+    MdSingPanelAnimSetAll(14, lbl_1_bss_1340.comDif + 15);
+    MdSingPanelAnimSetAll(15, lbl_1_bss_1340.mgPack + 19);
+    for (i = 0; i < 11; i++) {
+        HuPrcVSleep();
+        MdSingPanelSpinIn(14, i, 10, &lbl_1_data_7A8[1], 1.0f);
+        MdSingPanelSpinIn(15, i, 10, &lbl_1_data_7A8[2], 1.0f);
+        MdSingPanelSpinIn((s16)lbl_1_bss_1308[0].charNo, i, 10, &lbl_1_data_7A8[21], 1.25f);
+        MdSingPanelSpinIn((s16)lbl_1_bss_1308[1].charNo, i, 10, &lbl_1_data_7A8[22], 1.25f);
+        if (i == 0) {
+            MdSingIconAOn(0, lbl_1_bss_1308[0].padNo);
+            MdSingIconAOn(1, 4);
+        }
+    }
+}
+
+s16 fn_1_20624(s16 flag) /* called with 0, which it never reads */
+{
+    s16 mode = 0;
+    s16 result = 0;
+    s16 back = 0;
+    fn_1_19570();
+    if (lbl_1_bss_28 == 0) {
+        fn_1_19748();
+    } else if (lbl_1_bss_28 == 2) {
+        mode = 1;
+    } else {
+        if (fn_1_256A8() == -1) {
+            return 0;
+        }
+        MdSingMainWinClose();
+        HuPrcSleep(30);
+        fn_1_1A494();
+        fn_1_1F30C();
+        mode = 4;
+        back = 0;
+    }
+    omGameSysInit(lbl_1_bss_0);
+    do {
+        HuPrcVSleep();
+        switch (mode) {
+            case 0:
+                result = fn_1_19D28();
+                if (result == 0) {
+                    return 1;
+                } else if (result == 1) {
+                    mode = 1;
+                    back = 0;
+                }
+                break;
+            case 1:
+                fn_1_1A610();
+                mode = 2;
+                back = 0;
+                break;
+            case 2:
+                result = fn_1_1E104(back);
+                if (result == 0) {
+                    mode = 3;
+                    back = 0;
+                } else if (result == 1) {
+                    mode = 0;
+                    back = 1;
+                }
+                break;
+            case 3:
+                result = fn_1_1C138(back);
+                if (result == 0) {
+                    mode = 4;
+                    back = 0;
+                } else if (result == 1) {
+                    mode = 2;
+                    back = 1;
+                }
+                break;
+            case 4:
+                result = fn_1_1C3A8(back);
+                if (result == 0) {
+                    mode = 6;
+                    back = 0;
+                } else if (result == 1) {
+                    mode = 3;
+                    back = 1;
+                }
+                break;
+            case 6:
+                result = fn_1_1D174();
+                if (result == 0) {
+                    mode = 7;
+                    back = 0;
+                } else if (result == 1) {
+                    mode = 1;
+                    back = 0;
+                } else if (result == 2) {
+                    mode = 4;
+                    back = 1;
+                }
+                break;
+            case 7:
+                fn_1_1DCE0();
+                return 2;
+        }
+    } while (result != -1);
+    return 0;
+}
+
+/* solo result list: the prizes and minigames won on the last board */
+void fn_1_21940(void)
+{
+    s16 typeTbl[6] = { MG_TYPE_4P, MG_TYPE_1VS3, MG_TYPE_2VS2, MG_TYPE_BATTLE, MG_TYPE_KETTOU, -1 };
+    s16 i;
+    s16 num;
+    s16 j;
+    s16 findF;
+    s16 endF;
+    lbl_1_bss_48 = 0;
+    lbl_1_bss_4A = 0;
+    lbl_1_bss_4C = 0;
+    for (i = 0; i < 128; i++) {
+        lbl_1_bss_880[i].mess = -1;
+        lbl_1_bss_880[i].num = -1;
+        lbl_1_bss_880[i].colF = -1;
+        lbl_1_bss_480[i].mess = -1;
+        lbl_1_bss_480[i].num = -1;
+        lbl_1_bss_480[i].colF = -1;
+    }
+    lbl_1_bss_47C[0] = 0;
+    lbl_1_bss_47C[1] = 0;
+    i = num = endF = 0;
+    do {
+        switch (lbl_1_data_0[i].type) {
+            case 10:
+                lbl_1_bss_880[num].mess = lbl_1_data_0[i].mess;
+                lbl_1_bss_880[num].num = (GwSystem.turnNo - 1) * lbl_1_data_0[i].num;
+                if (lbl_1_bss_880[num].num <= 0) {
+                    lbl_1_bss_880[num].num = 0;
+                }
+                num++;
+                break;
+            case 11:
+                lbl_1_bss_880[num].mess = lbl_1_data_0[i].mess;
+                lbl_1_bss_880[num].num = GwPlayer[0].coin;
+                num++;
+                break;
+            case 12:
+                if (GwCommon.singleMgWinNum[lbl_1_bss_1340.comDif] && lbl_1_bss_1340.comDif == 0) {
+                    GWSinglePrizeFlagSet(1);
+                    lbl_1_bss_880[num].mess = lbl_1_data_0[i].mess;
+                    lbl_1_bss_880[num].num = GwCommon.singleMgWinNum[lbl_1_bss_1340.comDif] * lbl_1_data_0[i].num;
+                    num++;
+                }
+                break;
+            case 13:
+                if (GwCommon.singleMgWinNum[lbl_1_bss_1340.comDif] && lbl_1_bss_1340.comDif == 1) {
+                    GWSinglePrizeFlagSet(2);
+                    lbl_1_bss_880[num].mess = lbl_1_data_0[i].mess;
+                    lbl_1_bss_880[num].num = GwCommon.singleMgWinNum[lbl_1_bss_1340.comDif] * lbl_1_data_0[i].num;
+                    num++;
+                }
+                break;
+            case 14:
+                if (GwCommon.singleMgWinNum[lbl_1_bss_1340.comDif] && lbl_1_bss_1340.comDif == 2) {
+                    GWSinglePrizeFlagSet(3);
+                    lbl_1_bss_880[num].mess = lbl_1_data_0[i].mess;
+                    lbl_1_bss_880[num].num = GwCommon.singleMgWinNum[lbl_1_bss_1340.comDif] * lbl_1_data_0[i].num;
+                    num++;
+                }
+                break;
+            case 15:
+                if (GwCommon.singleMgWinNum[lbl_1_bss_1340.comDif] && lbl_1_bss_1340.comDif == 3) {
+                    GWSinglePrizeFlagSet(4);
+                    lbl_1_bss_880[num].mess = lbl_1_data_0[i].mess;
+                    lbl_1_bss_880[num].num = GwCommon.singleMgWinNum[lbl_1_bss_1340.comDif] * lbl_1_data_0[i].num;
+                    num++;
+                }
+                break;
+            case 16:
+                if (GwPlayer[0].hatenaMasuNum > 0) {
+                    GWSinglePrizeFlagSet(31);
+                    lbl_1_bss_880[num].mess = lbl_1_data_0[i].mess;
+                    lbl_1_bss_880[num].num = GwPlayer[0].hatenaMasuNum * lbl_1_data_0[i].num;
+                    num++;
+                }
+                break;
+            case 17:
+                if (GwPlayer[0].koopaMasuNum > 0) {
+                    GWSinglePrizeFlagSet(32);
+                    lbl_1_bss_880[num].mess = lbl_1_data_0[i].mess;
+                    lbl_1_bss_880[num].num = GwPlayer[0].koopaMasuNum * lbl_1_data_0[i].num;
+                    num++;
+                }
+                break;
+            case 18:
+                if (GWSingleMgRecordNumGet()) {
+                    GWSinglePrizeFlagSet(5);
+                    lbl_1_bss_880[num].mess = lbl_1_data_0[i].mess;
+                    lbl_1_bss_880[num].num = GWSingleMgRecordNumGet() * lbl_1_data_0[i].num;
+                    num++;
+                }
+                break;
+            case 19:
+                if (GWSingleMgWinNumGet()) {
+                    GWSinglePrizeFlagSet(6);
+                    lbl_1_bss_880[num].mess = lbl_1_data_0[i].mess;
+                    lbl_1_bss_880[num].num = GWSingleMgWinNumGet() * lbl_1_data_0[i].num;
+                    num++;
+                }
+                break;
+            case 1:
+                j = i + 1;
+                findF = 0;
+                while (1) {
+                    if (GWSinglePrizeFlagGet(lbl_1_data_0[j].flagNo)) {
+                        findF = 1;
+                        break;
+                    }
+                    if (lbl_1_data_0[j].type == 1) {
+                        findF = 0;
+                        break;
+                    }
+                    if (lbl_1_data_0[j].type == -1) {
+                        findF = 0;
+                        break;
+                    }
+                    if (lbl_1_data_0[j].type == 12 && GwCommon.singleMgWinNum[lbl_1_bss_1340.comDif] && lbl_1_bss_1340.comDif == 0) {
+                        findF = 1;
+                        break;
+                    }
+                    if (lbl_1_data_0[j].type == 13 && GwCommon.singleMgWinNum[lbl_1_bss_1340.comDif] && lbl_1_bss_1340.comDif == 1) {
+                        findF = 1;
+                        break;
+                    }
+                    if (lbl_1_data_0[j].type == 14 && GwCommon.singleMgWinNum[lbl_1_bss_1340.comDif] && lbl_1_bss_1340.comDif == 2) {
+                        findF = 1;
+                        break;
+                    }
+                    if (lbl_1_data_0[j].type == 15 && GwCommon.singleMgWinNum[lbl_1_bss_1340.comDif] && lbl_1_bss_1340.comDif == 3) {
+                        findF = 1;
+                        break;
+                    }
+                    if (lbl_1_data_0[j].type == 16 && GwPlayer[0].hatenaMasuNum > 0) {
+                        findF = 1;
+                        break;
+                    }
+                    if (lbl_1_data_0[j].type == 17 && GwPlayer[0].koopaMasuNum > 0) {
+                        findF = 1;
+                        break;
+                    }
+                    if (lbl_1_data_0[j].type == 18 && GWSingleMgRecordNumGet()) {
+                        findF = 1;
+                        break;
+                    }
+                    if (lbl_1_data_0[j].type == 19 && GWSingleMgWinNumGet()) {
+                        findF = 1;
+                        break;
+                    }
+                    j++;
+                }
+                if (findF == 1) {
+                    lbl_1_bss_880[num].mess = -1;
+                    lbl_1_bss_880[num].num = -1;
+                    num++;
+                    lbl_1_bss_880[num].mess = lbl_1_data_0[i].mess;
+                    lbl_1_bss_880[num].num = -1;
+                    lbl_1_bss_880[num].colF = 1;
+                    num++;
+                }
+                break;
+            case 0:
+                if (GWSinglePrizeFlagGet(lbl_1_data_0[i].flagNo)) {
+                    lbl_1_bss_880[num].mess = lbl_1_data_0[i].mess;
+                    lbl_1_bss_880[num].num = lbl_1_data_0[i].num;
+                    num++;
+                }
+                break;
+            case -1:
+                endF = 1;
+                break;
+        }
+        i++;
+    } while (endF != 1);
+    lbl_1_bss_47C[0] = num;
+    num = endF = 0;
+    for (j = 0; j < 6; j++) {
+        findF = 0;
+        for (i = 0; i < 100; i++) {
+            if (MgDataTbl[i].ovl == 0xFFFF) {
+                break;
+            }
+            if (GWSingleMgFlagGet(i + 601)) {
+                if (j == 5 && (MgDataTbl[i].flag & MG_FLAG_RARE)) {
+                    if (findF == 0) {
+                        findF = 1;
+                        if (endF == 1) {
+                            lbl_1_bss_480[num].mess = -1;
+                            lbl_1_bss_480[num].num = -1;
+                            num++;
+                        }
+                        lbl_1_bss_480[num].mess = j + 0x19006D;
+                        lbl_1_bss_480[num].num = -1;
+                        lbl_1_bss_480[num].colF = 1;
+                        num++;
+                        endF = 1;
+                    }
+                    lbl_1_bss_480[num].mess = MgDataTbl[i].nameMes;
+                    lbl_1_bss_480[num].num = -1;
+                    num++;
+                } else if (typeTbl[j] == MgDataTbl[i].type) {
+                    if (findF == 0) {
+                        findF = 1;
+                        if (endF == 1) {
+                            lbl_1_bss_480[num].mess = -1;
+                            lbl_1_bss_480[num].num = -1;
+                            num++;
+                        }
+                        lbl_1_bss_480[num].mess = j + 0x19006D;
+                        lbl_1_bss_480[num].num = -1;
+                        lbl_1_bss_480[num].colF = 1;
+                        num++;
+                        endF = 1;
+                    }
+                    lbl_1_bss_480[num].mess = MgDataTbl[i].nameMes;
+                    lbl_1_bss_480[num].num = -1;
+                    num++;
+                }
+            }
+        }
+    }
+    lbl_1_bss_47C[1] = num;
+    lbl_1_bss_3E = 0;
+    for (i = 0; i < lbl_1_bss_47C[0]; i++) {
+        if (lbl_1_bss_880[i].num > 0) {
+            lbl_1_bss_3E += lbl_1_bss_880[i].num;
+        }
+    }
+    lbl_1_bss_40 = lbl_1_bss_3E / 20;
+    if (lbl_1_bss_40 > 99) {
+        lbl_1_bss_40 = 99;
+    }
+}
+
+void fn_1_229D8(void)
+{
+    s16 i;
+    for (i = 0; i < 8; i++) {
+        lbl_1_bss_C80[i] = HuWinExCreateFrame(38.0f, i * 26 + 136, 500, 42, -1, 0);
+    }
+    lbl_1_bss_C80[8] = HuWinExCreateFrame(138.0f, 79.0f, 300, 42, -1, 0);
+    lbl_1_bss_C80[9] = HuWinExCreateFrame(138.0f, 375.0f, 300, 42, -1, 0);
+    for (i = 0; i < 10; i++) {
+        HuWinDispOff(lbl_1_bss_C80[i]);
+        HuWinPriSet(lbl_1_bss_C80[i], 0);
+        HuWinBGTPLvlSet(lbl_1_bss_C80[i], 0.0f);
+    }
+    lbl_1_bss_478 = HuSprAnimRead(HuDataSelHeapReadNum(DATANUM(DATA_mdsing, 150), HU_MEMNUM_OVL, HEAP_MODEL));
+    lbl_1_bss_474 = HuSprGrpCreate(1);
+    HuSprGrpMemberSet(lbl_1_bss_474, 0, HuSprCreate(lbl_1_bss_478, 100, 0));
+    HuSprGrpPosSet(lbl_1_bss_474, 288.0f, 240.0f);
+    HuSprGrpScaleSet(lbl_1_bss_474, 40.0f, 40.0f);
+    HuSprDrawNoSet(lbl_1_bss_474, 0, 64);
+    MdSingSprGrpAttrSet(lbl_1_bss_474, HUSPR_ATTR_DISPOFF);
+}
+
+void fn_1_22C9C(void)
+{
+    s16 i;
+    for (i = 0; i < 10; i++) {
+        HuWinExKill(lbl_1_bss_C80[i]);
+    }
+}
+
+/* puts a model at the screen position (x, y) relative to base */
+void fn_1_22CF4(HU3D_MODELID mdlId, HuVecF *base, float x, float y)
+{
+    HuVecF pos2D = { 0.0f, 0.0f, 0.0f };
+    HuVecF pos;
+    HuVecF ofs;
+    ofs.x = x;
+    ofs.y = y;
+    ofs.z = 1500.0f;
+    if (base) {
+        pos2D.x += base->x;
+        pos2D.y += base->y;
+        pos2D.z += base->z;
+    }
+    pos2D.x += ofs.x;
+    pos2D.y += ofs.y;
+    pos2D.z += ofs.z;
+    Hu3D2Dto3D(&pos2D, 1, &pos);
+    Hu3DModelPosSet(mdlId, pos.x, pos.y, pos.z);
+}
+
+/* three digit counter */
+void fn_1_22DF4(HUSPR_GROUPID grpId, s32 memberNo, s16 value)
+{
+    s16 digit = value / 100;
+    HuSprBankSet(grpId, memberNo, digit);
+    if (digit == 0) {
+        HuSprAttrSet(grpId, memberNo, HUSPR_ATTR_DISPOFF);
+    }
+    digit = (value - digit * 100) / 10;
+    HuSprBankSet(grpId, memberNo + 1, digit);
+    if (digit == 0 && value / 100 == 0) {
+        HuSprAttrSet(grpId, memberNo + 1, HUSPR_ATTR_DISPOFF);
+    }
+    digit = value % 10;
+    HuSprBankSet(grpId, memberNo + 2, digit);
+}
+
+/* five digit counter */
+void fn_1_22F48(HUSPR_GROUPID grpId, s32 memberNo, s16 value)
+{
+    s16 digit5;
+    s16 digit4;
+    s16 digit3;
+    s16 digit2;
+    s16 digit1;
+    digit5 = value / 10000;
+    HuSprBankSet(grpId, memberNo, digit5);
+    if (digit5 == 0) {
+        HuSprAttrSet(grpId, memberNo, HUSPR_ATTR_DISPOFF);
+    }
+    value -= digit5 * 10000;
+    digit4 = value / 1000;
+    HuSprBankSet(grpId, memberNo + 1, digit4);
+    if (digit4 == 0 && digit5 == 0) {
+        HuSprAttrSet(grpId, memberNo + 1, HUSPR_ATTR_DISPOFF);
+    }
+    value -= digit4 * 1000;
+    digit3 = value / 100;
+    HuSprBankSet(grpId, memberNo + 2, digit3);
+    if (digit3 == 0 && digit4 == 0 && digit5 == 0) {
+        HuSprAttrSet(grpId, memberNo + 2, HUSPR_ATTR_DISPOFF);
+    }
+    value -= digit3 * 100;
+    digit2 = value / 10;
+    HuSprBankSet(grpId, memberNo + 3, digit2);
+    if (digit2 == 0 && digit3 == 0 && digit5 == 0 && digit4 == 0) {
+        HuSprAttrSet(grpId, memberNo + 3, HUSPR_ATTR_DISPOFF);
+    }
+    digit1 = value % 10;
+    HuSprBankSet(grpId, memberNo + 4, digit1);
+}
+
+/* number on line no of the list, -1 hides it */
+void fn_1_23164(s16 no, s16 value)
+{
+    MDSING_NUM *num = &lbl_1_bss_3E4[no];
+    if (value == -1) {
+        MdSingSprGrpAttrSet(num->grpId, HUSPR_ATTR_DISPOFF);
+        Hu3DModelAttrSet(num->mdlId, HU3D_ATTR_DISPOFF);
+    } else {
+        MdSingSprGrpAttrReset(num->grpId, HUSPR_ATTR_DISPOFF);
+        Hu3DModelAttrReset(num->mdlId, HU3D_ATTR_DISPOFF);
+        if (value <= 0) {
+            value = 0;
+        }
+        if (value >= 999) {
+            value = 999;
+        }
+        HuSprBankSet(num->grpId, 0, 10);
+        fn_1_22DF4(num->grpId, 1, value);
+        fn_1_22CF4(num->mdlId, NULL, 427.0f, no * 26 + 160);
+    }
+}
+
+/* total, -1 hides it */
+void fn_1_23498(s16 value)
+{
+    MDSING_NUM *num = &lbl_1_bss_3E4[8];
+    if (value == -1) {
+        MdSingSprGrpAttrSet(num->grpId, HUSPR_ATTR_DISPOFF);
+        Hu3DModelAttrSet(num->mdlId, HU3D_ATTR_DISPOFF);
+    } else {
+        MdSingSprGrpAttrReset(num->grpId, HUSPR_ATTR_DISPOFF);
+        Hu3DModelAttrReset(num->mdlId, HU3D_ATTR_DISPOFF);
+        if (value <= 0) {
+            value = 0;
+        }
+        if (value >= 99999) {
+            value = 99999;
+        }
+        HuSprBankSet(num->grpId, 0, 10);
+        fn_1_22F48(num->grpId, 1, value);
+        fn_1_22CF4(num->mdlId, NULL, 312.0f, 397.0f);
+    }
+}
+
+void fn_1_23874(OMOBJ *obj)
+{
+    MDSING_NUM *num;
+    s16 i;
+    HuVecF rot;
+    for (i = 0, num = lbl_1_bss_3E4; i < 9; i++, num++) {
+        Hu3DModelRotGet(num->mdlId, &rot);
+        rot.y += 1.0f;
+        if (rot.y > 360.0f) {
+            rot.y -= 360.0f;
+        }
+        Hu3DModelRotSetV(num->mdlId, &rot);
+    }
+}
+
+void fn_1_23924(float ofsY)
+{
+    MDSING_NUM *num;
+    s16 i;
+    for (i = 0, num = lbl_1_bss_3E4; i < 8; i++, num++) {
+        HuSprGrpPosSet(num->grpId, 451.0f, 8.0f + (ofsY + (i * 26 + 151)));
+        fn_1_22CF4(num->mdlId, NULL, 427.0f, 8.0f + (ofsY + (i * 26 + 152)));
+    }
+    num = &lbl_1_bss_3E4[8];
+    HuSprGrpPosSet(num->grpId, 336.0f, 396.0f + ofsY);
+    fn_1_22CF4(num->mdlId, NULL, 312.0f, 397.0f + ofsY);
+}
+
+void fn_1_23C24(OMOBJ *obj)
+{
+    MDSING_NUM *num;
+    s16 i;
+    s16 j;
+    lbl_1_bss_3E0 = HuSprAnimRead(HuDataSelHeapReadNum(DATANUM(DATA_mdsing, 144), HU_MEMNUM_OVL, HEAP_MODEL));
+    for (i = 0, num = lbl_1_bss_3E4; i < 8; i++, num++) {
+        num->mdlId = Hu3DModelCreate(HuDataSelHeapReadNum(DATANUM(DATA_mdsing, 142), HU_MEMNUM_OVL, HEAP_MODEL));
+        Hu3DModelScaleSet(num->mdlId, 0.4f, 0.4f, 0.4f);
+        Hu3DModelLayerSet(num->mdlId, 3);
+        num->grpId = HuSprGrpCreate(6);
+        for (j = 0; j < 4; j++) {
+            num->sprId[j] = HuSprCreate(lbl_1_bss_3E0, 0, 0);
+            HuSprGrpMemberSet(num->grpId, j, num->sprId[j]);
+            HuSprPosSet(num->grpId, j, j * 22, 0.0f);
+        }
+        HuSprGrpPosSet(num->grpId, 451.0f, i * 26 + 159);
+        HuSprGrpScaleSet(num->grpId, 0.8f, 0.8f);
+        fn_1_23164(i, -1);
+    }
+    num = &lbl_1_bss_3E4[8];
+    num->mdlId = Hu3DModelCreate(HuDataSelHeapReadNum(DATANUM(DATA_mdsing, 142), HU_MEMNUM_OVL, HEAP_MODEL));
+    Hu3DModelScaleSet(num->mdlId, 0.4f, 0.4f, 0.4f);
+    Hu3DModelLayerSet(num->mdlId, 3);
+    num->grpId = HuSprGrpCreate(6);
+    for (j = 0; j < 6; j++) {
+        num->sprId[j] = HuSprCreate(lbl_1_bss_3E0, 0, 0);
+        HuSprGrpMemberSet(num->grpId, j, num->sprId[j]);
+        HuSprPosSet(num->grpId, j, j * 22, 0.0f);
+    }
+    HuSprGrpPosSet(num->grpId, 336.0f, 396.0f);
+    HuSprGrpScaleSet(num->grpId, 0.8f, 0.8f);
+    fn_1_23498(-1);
+    obj->objFunc = fn_1_23874;
+}
+
+void fn_1_24674(OMOBJ *obj)
+{
+    MDSING_NUM *num;
+    s16 i;
+    if (obj) {
+        for (i = 0, num = lbl_1_bss_3E4; i < 9; i++, num++) {
+            Hu3DModelKill(num->mdlId);
+        }
+        omDelObjEx(lbl_1_bss_0, obj);
+    }
+    obj = NULL;
+}
+
+/* drops the stars that are still to come, one a frame */
+void fn_1_246F8(OMOBJ *obj)
+{
+    HuVecF vec;
+    s16 i;
+    s16 dropF = 0;
+    float posZ;
+    for (i = 0; i < 64; i++) {
+        if (lbl_1_bss_358[i] == 0 && lbl_1_bss_3D8 > 0 && dropF == 0) {
+            dropF = 1;
+            lbl_1_bss_358[i] = 1;
+            lbl_1_bss_3D8--;
+            posZ = frandmod(100) - 150;
+            Hu3DModelPosSet(obj->mdlId[i], frandmod(150) - 75, 500.0f, posZ);
+            Hu3DModelRotSet(obj->mdlId[i], 0.0f, frandmod(360), 0.0f);
+            Hu3DModelAttrReset(obj->mdlId[i], HU3D_ATTR_DISPOFF);
+            lbl_1_bss_58[i].y = frandmod(5);
+            lbl_1_bss_58[i].z = frandmod(30) - 15;
+        } else if (lbl_1_bss_358[i] == 1) {
+            Hu3DModelPosGet(obj->mdlId[i], &vec);
+            vec.y -= 15.0f + lbl_1_bss_58[i].y;
+            Hu3DModelPosSetV(obj->mdlId[i], &vec);
+            if (vec.y <= 150.0f) {
+                HuAudFXPlay(7);
+                vec.y = 150.0f;
+                Hu3DModelPosSetV(obj->mdlId[i], &vec);
+                fn_1_34A18(&vec);
+                lbl_1_bss_358[i] = 0;
+                Hu3DModelAttrSet(obj->mdlId[i], HU3D_ATTR_DISPOFF);
+            }
+            Hu3DModelRotGet(obj->mdlId[i], &vec);
+            vec.y += lbl_1_bss_58[i].z;
+            Hu3DModelRotSetV(obj->mdlId[i], &vec);
+        }
+    }
+    if (lbl_1_bss_3D8 == 0) {
+        for (i = 0; i < 64; i++) {
+            if (lbl_1_bss_358[i] != 0) {
+                break;
+            }
+        }
+        if (i == 64) {
+            obj->objFunc = NULL;
+        }
+    }
+}
+
+/* fn_1_24B1C: let the stars fall into the bank */
+void fn_1_24B1C(s16 num)
+{
+    s16 i;
+    OMOBJ *obj = lbl_1_bss_3DC;
+    lbl_1_bss_3D8 = num;
+    if (lbl_1_bss_3D8 > 0) {
+        if (lbl_1_bss_3D8 >= 500) {
+            lbl_1_bss_3D8 = 500;
+        }
+        for (i = 0; i < 64; i++) {
+            lbl_1_bss_358[i] = 0;
+        }
+        obj->objFunc = fn_1_246F8;
+    }
+}
+
+void fn_1_24BC8(OMOBJ *obj)
+{
+    s16 i;
+    omSetStatBit(obj, OM_STAT_MODELPAUSE);
+    for (i = 0; i < 64; i++) {
+        if (i == 0) {
+            obj->mdlId[i] = Hu3DModelCreate(HuDataSelHeapReadNum(DATANUM(DATA_mdsing, 142), HU_MEMNUM_OVL, HEAP_MODEL));
+        } else {
+            obj->mdlId[i] = Hu3DModelLink(obj->mdlId[0]);
+        }
+        Hu3DModelScaleSet(obj->mdlId[i], 0.5f, 0.5f, 0.5f);
+        Hu3DModelAttrSet(obj->mdlId[i], HU3D_ATTR_DISPOFF);
+    }
+    obj->objFunc = NULL;
+}
+
+void fn_1_24CC8(OMOBJ *obj)
+{
+    s16 i;
+    if (obj) {
+        for (i = 63; i >= 0; i--) {
+            Hu3DModelKill(obj->mdlId[i]);
+        }
+        omDelObjEx(lbl_1_bss_0, obj);
+    }
+    obj = NULL;
+}
+
+void fn_1_24D44(OMOBJ *obj)
+{
+    HuVecF pos;
+    HuVecF pos2D;
+    float tpLvl;
+    tpLvl = MdSingCosLerp90(1.0f, 0.0f, obj->work[1], 10.0f);
+    pos.x = -100.0f;
+    pos.y = 300.0f;
+    pos.z = 0.0f;
+    HuSprGrpTPLvlSet(obj->work[0], tpLvl);
+    Hu3DModelTPLvlSet(obj->mdlId[0], tpLvl);
+    if (++obj->work[1] > 10) {
+        Hu3DModelAttrSet(obj->mdlId[0], HU3D_ATTR_DISPOFF);
+        MdSingSprGrpAttrSet(obj->work[0], HUSPR_ATTR_DISPOFF);
+        obj->objFunc = NULL;
+    }
+    Hu3DModelPosSetV(obj->mdlId[0], &pos);
+    Hu3D3Dto2D(&pos, 1, &pos2D);
+    HuSprGrpPosSet(obj->work[0], 80.0f + pos2D.x, 20.0f + pos2D.y);
+}
+
+void fn_1_24FA8(void)
+{
+    OMOBJ *obj = lbl_1_bss_50;
+    obj->work[1] = 0;
+    obj->objFunc = fn_1_24D44;
+}
+
+void fn_1_24FDC(OMOBJ *obj)
+{
+    HuVecF pos;
+    HuVecF pos2D;
+    float tpLvl;
+    tpLvl = MdSingSinLerp90(0.0f, 1.0f, obj->work[1], 10.0f);
+    pos.x = -100.0f;
+    pos.y = 250.0f + 50.0f * tpLvl;
+    pos.z = 0.0f;
+    HuSprGrpTPLvlSet(obj->work[0], tpLvl);
+    Hu3DModelTPLvlSet(obj->mdlId[0], tpLvl);
+    if (++obj->work[1] > 10) {
+        obj->objFunc = NULL;
+    }
+    Hu3DModelPosSetV(obj->mdlId[0], &pos);
+    Hu3D3Dto2D(&pos, 1, &pos2D);
+    HuSprGrpPosSet(obj->work[0], 80.0f + pos2D.x, 20.0f + pos2D.y);
+}
+
+void fn_1_251D8(void)
+{
+    OMOBJ *obj = lbl_1_bss_50;
+    MdSingSprGrpAttrReset(obj->work[0], HUSPR_ATTR_DISPOFF);
+    if (lbl_1_bss_40 >= 99) {
+        lbl_1_bss_40 = 99;
+    }
+    if (lbl_1_bss_40 <= 0) {
+        lbl_1_bss_40 = 0;
+    }
+    fn_1_22DF4(obj->work[0], 0, lbl_1_bss_40);
+    HuSprBankSet(obj->work[0], 0, 10);
+    HuSprAttrReset(obj->work[0], 0, HUSPR_ATTR_DISPOFF);
+    Hu3DModelPosSet(obj->mdlId[0], -100.0f, 200.0f, 0.0f);
+    Hu3DModelAttrReset(obj->mdlId[0], HU3D_ATTR_DISPOFF);
+    obj->work[1] = 0;
+    obj->objFunc = fn_1_24FDC;
+}
+
+void fn_1_2542C(OMOBJ *obj)
+{
+    s16 i;
+    HUSPRID sprId;
+    omSetStatBit(obj, OM_STAT_MODELPAUSE);
+    obj->mdlId[0] = Hu3DModelCreate(HuDataSelHeapReadNum(DATANUM(DATA_mdsing, 143), HU_MEMNUM_OVL, HEAP_MODEL));
+    obj->mtnId[0] = Hu3DMotionIDGet(obj->mdlId[0]);
+    Hu3DModelLayerSet(obj->mdlId[0], 3);
+    Hu3DModelAttrSet(obj->mdlId[0], HU3D_ATTR_DISPOFF);
+    Hu3DMotionShiftSet(obj->mdlId[0], obj->mtnId[0], 0.0f, 0.0f, HU3D_MOTATTR_LOOP);
+    lbl_1_bss_54 = HuSprAnimDataRead(DATANUM(DATA_mdsing, 144));
+    obj->work[0] = HuSprGrpCreate(3);
+    for (i = 0; i < 3; i++) {
+        sprId = HuSprCreate(lbl_1_bss_54, 0, 0);
+        HuSprGrpMemberSet(obj->work[0], i, sprId);
+        HuSprPosSet(obj->work[0], i, i * 22, 0.0f);
+    }
+    HuSprGrpPosSet(obj->work[0], 320.0f, 240.0f);
+    HuSprGrpScaleSet(obj->work[0], 2.0f, 2.0f);
+    MdSingSprGrpAttrSet(obj->work[0], HUSPR_ATTR_DISPOFF);
+    obj->objFunc = NULL;
+}
+
+void fn_1_25648(OMOBJ *obj)
+{
+    if (obj) {
+        Hu3DMotionKill(obj->mdlId[0]);
+        Hu3DModelKill(obj->mdlId[0]);
+        omDelObjEx(lbl_1_bss_0, obj);
+    }
+    obj = NULL;
+}
+
+s16 fn_1_256A8(void)
+{
+    return fn_1_2C158();
+}
+
+void fn_1_256C8(void)
+{
+    s16 i;
+    fn_1_193B0();
+    fn_1_21940();
+    HuSprExecLayerSet(64, 2);
+    HuSprDrawNoSet(lbl_1_bss_1292[6], 0, 64);
+    HuSprDrawNoSet(lbl_1_bss_1292[6], 2, 64);
+    for (i = 0; i < 8; i++) {
+        lbl_1_bss_C80[i] = HuWinExCreateFrame(38.0f, i * 26 + 136, 500, 42, -1, 0);
+    }
+    lbl_1_bss_C80[8] = HuWinExCreateFrame(138.0f, 79.0f, 300, 42, -1, 0);
+    lbl_1_bss_C80[9] = HuWinExCreateFrame(138.0f, 375.0f, 300, 42, -1, 0);
+    for (i = 0; i < 10; i++) {
+        HuWinDispOff(lbl_1_bss_C80[i]);
+        HuWinPriSet(lbl_1_bss_C80[i], 0);
+        HuWinBGTPLvlSet(lbl_1_bss_C80[i], 0.0f);
+    }
+    lbl_1_bss_478 = HuSprAnimDataRead(DATANUM(DATA_mdsing, 150));
+    lbl_1_bss_474 = HuSprGrpCreate(1);
+    HuSprGrpMemberSet(lbl_1_bss_474, 0, HuSprCreate(lbl_1_bss_478, 100, 0));
+    HuSprGrpPosSet(lbl_1_bss_474, 288.0f, 240.0f);
+    HuSprGrpScaleSet(lbl_1_bss_474, 40.0f, 40.0f);
+    HuSprDrawNoSet(lbl_1_bss_474, 0, 64);
+    MdSingSprGrpAttrSet(lbl_1_bss_474, HUSPR_ATTR_DISPOFF);
+    lbl_1_bss_44 = omAddObjEx(lbl_1_bss_0, 0x1000, 16, 16, -1, fn_1_23C24);
+    lbl_1_bss_3DC = omAddObjEx(lbl_1_bss_0, 0x1000, 64, 64, -1, fn_1_24BC8);
+    lbl_1_bss_50 = omAddObjEx(lbl_1_bss_0, 0x1000, 16, 16, -1, fn_1_2542C);
+}
+
+void fn_1_25BF4(void)
+{
+    fn_1_22C9C();
+    fn_1_24674(lbl_1_bss_44);
+    fn_1_24CC8(lbl_1_bss_3DC);
+    fn_1_25648(lbl_1_bss_50);
+}
+
+void fn_1_25D48(void)
+{
+    s16 i;
+    float posY;
+    MdSingSprGrpAttrReset(lbl_1_bss_1292[6], HUSPR_ATTR_DISPOFF);
+    HuSprGrpPosSet(lbl_1_bss_1292[6], 288.0f, 1000.0f);
+    for (i = 0; i < 30; i++) {
+        HuPrcVSleep();
+        posY = MdSingSinLerp90(1000.0f, 240.0f, i, 30.0f);
+        HuSprGrpPosSet(lbl_1_bss_1292[6], 288.0f, posY);
+    }
+    for (i = 0; i < 10; i++) {
+        HuWinDispOn(lbl_1_bss_C80[i]);
+    }
+    HuSprGrpPosSet(lbl_1_bss_1292[6], 288.0f, 240.0f);
+}
+
+void fn_1_25FD4(void)
+{
+    s16 i;
+    s16 j;
+    float posY;
+    for (i = 0; i < 30; i++) {
+        HuPrcVSleep();
+        posY = MdSingCosLerp90(240.0f, -760.0f, i, 30.0f);
+        HuSprGrpPosSet(lbl_1_bss_1292[6], 288.0f, posY);
+        for (j = 0; j < 8; j++) {
+            HuWinPosSet(lbl_1_bss_C80[j], 38.0f, 8.0f + (136.0f + (-240.0f + posY) + (j * 26) - 2.0f - 6.0f));
+        }
+        HuWinPosSet(lbl_1_bss_C80[8], 138.0f, 12.0f + (128.0f + (-240.0f + posY) - 56.0f - 5.0f));
+        HuWinPosSet(lbl_1_bss_C80[9], 138.0f, 252.0f + (128.0f + (-240.0f + posY)) - 5.0f);
+        fn_1_23924(-240.0f + posY);
+    }
+    for (i = 0; i < 10; i++) {
+        HuWinDispOff(lbl_1_bss_C80[i]);
+    }
+    for (i = 0; i < 8; i++) {
+        fn_1_23164(i, -1);
+    }
+    fn_1_23498(-1);
+    MdSingSprGrpAttrSet(lbl_1_bss_1292[6], HUSPR_ATTR_DISPOFF);
+}
+
+s16 lbl_1_data_CC8[2] = { -1, -1 };
+s16 lbl_1_data_CCC = -1;
+
+/* show the page of the prize list */
+void fn_1_26DFC(void)
+{
+    s16 i;
+    if (lbl_1_data_CCC != lbl_1_bss_48) {
+        lbl_1_data_CC8[0] = -1;
+        lbl_1_data_CC8[1] = -1;
+        lbl_1_data_CCC = lbl_1_bss_48;
+    }
+    if (lbl_1_bss_48 == 0) {
+        if (lbl_1_data_CC8[0] != 1) {
+            MdSingIconOpen(2, NULL, 288.0f, 130.0f);
+            lbl_1_data_CC8[0] = 1;
+        }
+        if (lbl_1_data_CC8[1] != 1) {
+            MdSingIconOpen(3, NULL, 288.0f, 364.0f);
+            lbl_1_data_CC8[1] = 1;
+        }
+        if (lbl_1_bss_4A <= 0) {
+            MdSingIconClose(2);
+            lbl_1_data_CC8[0] = 0;
+        }
+        if (lbl_1_bss_4A >= lbl_1_bss_47C[lbl_1_bss_48] - 8) {
+            MdSingIconClose(3);
+            lbl_1_data_CC8[1] = 0;
+        }
+    } else {
+        if (lbl_1_data_CC8[0] != 1) {
+            MdSingIconOpen(2, NULL, 288.0f, 130.0f);
+            lbl_1_data_CC8[0] = 1;
+        }
+        if (lbl_1_data_CC8[1] != 1) {
+            MdSingIconOpen(3, NULL, 288.0f, 364.0f);
+            lbl_1_data_CC8[1] = 1;
+        }
+        if (lbl_1_bss_4C == 0) {
+            MdSingIconClose(2);
+            lbl_1_data_CC8[0] = 0;
+        }
+        if (lbl_1_bss_4C >= lbl_1_bss_47C[lbl_1_bss_48] - 8) {
+            MdSingIconClose(3);
+            lbl_1_data_CC8[1] = 0;
+        }
+    }
+    HuWinAttrSet(lbl_1_bss_C80[8], HUWIN_ATTR_ALIGN_CENTER);
+    HuWinMesSet(lbl_1_bss_C80[8], lbl_1_bss_48 + 0x190066);
+    HuWinMesSpeedSet(lbl_1_bss_C80[8], 0);
+    HuWinMesSet(lbl_1_bss_C80[9], 0x100006);
+    HuWinMesSpeedSet(lbl_1_bss_C80[9], 0);
+    fn_1_23498(lbl_1_bss_3E);
+    for (i = 0; i < 8; i++) {
+        if (lbl_1_bss_48 == 0) {
+            HuWinAttrReset(lbl_1_bss_C80[i], HUWIN_ATTR_ALIGN_CENTER);
+            if (lbl_1_bss_880[i + lbl_1_bss_4A].mess == -1) {
+                HuWinHomeClear(lbl_1_bss_C80[i]);
+            } else {
+                if (lbl_1_bss_880[i + lbl_1_bss_4A].colF == 1) {
+                    HuWinAttrSet(lbl_1_bss_C80[i], HUWIN_ATTR_OUTLINE);
+                    HuWinMesColSet(lbl_1_bss_C80[i], 4);
+                } else {
+                    HuWinAttrReset(lbl_1_bss_C80[i], HUWIN_ATTR_OUTLINE);
+                    HuWinMesColSet(lbl_1_bss_C80[i], 7);
+                }
+                HuWinMesSet(lbl_1_bss_C80[i], lbl_1_bss_880[i + lbl_1_bss_4A].mess);
+            }
+            HuWinMesSpeedSet(lbl_1_bss_C80[i], 0);
+            fn_1_23164(i, lbl_1_bss_880[i + lbl_1_bss_4A].num);
+        } else {
+            HuWinAttrSet(lbl_1_bss_C80[i], HUWIN_ATTR_ALIGN_CENTER);
+            if (lbl_1_bss_480[i + lbl_1_bss_4C].mess == -1) {
+                HuWinHomeClear(lbl_1_bss_C80[i]);
+            } else {
+                if (lbl_1_bss_480[i + lbl_1_bss_4C].colF == 1) {
+                    HuWinAttrSet(lbl_1_bss_C80[i], HUWIN_ATTR_OUTLINE);
+                    HuWinMesColSet(lbl_1_bss_C80[i], 4);
+                } else {
+                    HuWinAttrReset(lbl_1_bss_C80[i], HUWIN_ATTR_OUTLINE);
+                    HuWinMesColSet(lbl_1_bss_C80[i], 7);
+                }
+                HuWinMesSet(lbl_1_bss_C80[i], lbl_1_bss_480[i + lbl_1_bss_4C].mess);
+            }
+            HuWinMesSpeedSet(lbl_1_bss_C80[i], 0);
+            fn_1_23164(i, lbl_1_bss_480[i + lbl_1_bss_4C].num);
+        }
+    }
+}
+
+void fn_1_282C0(void)
+{
+    s16 i;
+    float tpLvl;
+    for (i = 0; i < 30; i++) {
+        HuPrcVSleep();
+        tpLvl = MdSingLerp(1.0f, 0.0f, i, 30.0f);
+        HuSprGrpTPLvlSet(lbl_1_bss_474, tpLvl);
+    }
+    HuSprGrpTPLvlSet(lbl_1_bss_474, 0.0f);
+    MdSingSprGrpAttrSet(lbl_1_bss_474, HUSPR_ATTR_DISPOFF);
+    HuPrcSleep(30);
+    Hu3DModelAttrReset(lbl_1_bss_10->mdlId[lbl_1_bss_22], HU3D_MOTATTR_PAUSE);
+    for (i = 0; i < 3; i++) {
+        Hu3DModelAttrReset(lbl_1_bss_4->mdlId[i], HU3D_MOTATTR_PAUSE);
+    }
+    Hu3DModelAttrReset(lbl_1_bss_C->mdlId[0], HU3D_MOTATTR_PAUSE);
+    lbl_1_bss_8->objFunc = MdSingPicUpdate;
+    HuPrcSleep(30);
+}
+
+void fn_1_28568(void)
+{
+    s16 i;
+    float tpLvl;
+    HuPrcSleep(30);
+    for (i = 0; i < 3; i++) {
+        Hu3DModelAttrSet(lbl_1_bss_4->mdlId[i], HU3D_MOTATTR_PAUSE);
+    }
+    Hu3DModelAttrSet(lbl_1_bss_C->mdlId[0], HU3D_MOTATTR_PAUSE);
+    lbl_1_bss_8->objFunc = NULL;
+    Hu3DModelAttrSet(lbl_1_bss_10->mdlId[lbl_1_bss_22], HU3D_MOTATTR_PAUSE);
+    HuSprGrpTPLvlSet(lbl_1_bss_474, 0.0f);
+    MdSingSprGrpAttrReset(lbl_1_bss_474, HUSPR_ATTR_DISPOFF);
+    for (i = 0; i < 30; i++) {
+        HuPrcVSleep();
+        tpLvl = MdSingLerp(0.0f, 1.0f, i, 30.0f);
+        HuSprGrpTPLvlSet(lbl_1_bss_474, tpLvl);
+    }
+    HuSprGrpTPLvlSet(lbl_1_bss_474, 1.0f);
+    HuPrcSleep(30);
+}
+
+s16 fn_1_28828(void)
+{
+    MdSingHostAReactSet();
+    MdSingMainWinMesSet(3, 0x100000, 1);
+    MdSingMainWinWait();
+    MdSingMainWinClose();
+    return 1;
+}
+
+s16 fn_1_28B78(void)
+{
+    s16 delay = 0;
+    fn_1_28568();
+    Hu3DZClearLayerSet(10);
+    fn_1_25D48();
+    fn_1_26DFC();
+    MdSingSubWinMesSet(0x10020);
+    while (1) {
+        HuPrcVSleep();
+        if (delay > 5) {
+            HuSprBankSet(lbl_1_bss_1292[6], 4, 0);
+            HuSprBankSet(lbl_1_bss_1292[6], 5, 0);
+        }
+        if (++delay < 10) {
+            continue;
+        }
+        delay = 20;
+        if (HuPadBtnDown[0] & PAD_TRIGGER_L) {
+            HuAudFXPlay(1207);
+            lbl_1_bss_48--;
+            if (lbl_1_bss_48 < 0) {
+                lbl_1_bss_48 = 1;
+            }
+            fn_1_26DFC();
+            HuSprBankSet(lbl_1_bss_1292[6], 4, 1);
+            delay = 0;
+            continue;
+        }
+        if (HuPadBtnDown[0] & PAD_TRIGGER_R) {
+            HuAudFXPlay(1207);
+            lbl_1_bss_48++;
+            if (lbl_1_bss_48 > 1) {
+                lbl_1_bss_48 = 0;
+            }
+            fn_1_26DFC();
+            HuSprBankSet(lbl_1_bss_1292[6], 5, 1);
+            delay = 0;
+            continue;
+        }
+        if (HuPadDStkRep[0] & PAD_BUTTON_DOWN) {
+            if (lbl_1_bss_48 == 0) {
+                if (lbl_1_bss_4A >= lbl_1_bss_47C[0] - 8) {
+                    continue;
+                }
+                lbl_1_bss_4A++;
+                MdSingIconPush(3);
+                fn_1_26DFC();
+                delay = 5;
+                continue;
+            }
+            if (lbl_1_bss_4C >= lbl_1_bss_47C[1] - 8) {
+                continue;
+            }
+            lbl_1_bss_4C++;
+            MdSingIconPush(3);
+            fn_1_26DFC();
+            delay = 5;
+            continue;
+        }
+        if (HuPadDStkRep[0] & PAD_BUTTON_UP) {
+            if (lbl_1_bss_48 == 0) {
+                if (lbl_1_bss_4A <= 0) {
+                    continue;
+                }
+                lbl_1_bss_4A--;
+                MdSingIconPush(2);
+                fn_1_26DFC();
+                delay = 5;
+                continue;
+            }
+            if (lbl_1_bss_4C <= 0) {
+                continue;
+            }
+            lbl_1_bss_4C--;
+            MdSingIconPush(2);
+            fn_1_26DFC();
+            delay = 5;
+            continue;
+        }
+        if (HuPadBtnDown[0] & PAD_BUTTON_A) {
+            break;
+        }
+    }
+    HuAudFXPlay(2);
+    MdSingIconClose(2);
+    MdSingIconClose(3);
+    MdSingHelpWinClose();
+    fn_1_25FD4();
+    Hu3DLayerHookReset(10);
+    MdSingTitleFadeOutStart();
+    fn_1_282C0();
+    return 1;
+}
+
+s16 fn_1_2987C(void)
+{
+    char buf[16];
+    fn_1_24B1C(lbl_1_bss_3E);
+    HuPrcSleep(30);
+    do {
+        HuPrcVSleep();
+    } while (lbl_1_bss_3DC->objFunc != NULL);
+    HuPrcSleep(30);
+    if (lbl_1_bss_40 == 0) {
+        Hu3DMotionShiftSet(lbl_1_bss_10->mdlId[lbl_1_bss_22], lbl_1_bss_10->mtnId[38], 0.0f, 10.0f, 0);
+        Hu3DMotionShiftSet(lbl_1_bss_C->mdlId[0], lbl_1_bss_C->mtnId[6], 0.0f, 10.0f, HU3D_MOTATTR_LOOP);
+        Hu3DMotionShiftStartEndSet(lbl_1_bss_C->mdlId[0], 20.0f, 100.0f);
+        MdSingMainWinMesSet(3, 0x100002, 1);
+        HuPrcSleep(30);
+        CharFXPlay(lbl_1_bss_22, 585);
+        HuPrcSleep(150);
+        MdSingMainWinWait();
+        Hu3DMotionShiftSet(lbl_1_bss_C->mdlId[0], lbl_1_bss_C->mtnId[0], 0.0f, 10.0f, HU3D_MOTATTR_LOOP);
+        HuAudSStreamFadeOut(lbl_1_data_320[1], 1000);
+    } else {
+        HuAudSStreamFadeOut(lbl_1_data_320[1], 1000);
+        Hu3DMotionShiftSet(lbl_1_bss_10->mdlId[lbl_1_bss_22], lbl_1_bss_10->mtnId[37], 0.0f, 10.0f, 0);
+        Hu3DMotionShiftSet(lbl_1_bss_C->mdlId[0], lbl_1_bss_C->mtnId[4], 0.0f, 10.0f, 0);
+        HuPrcSleep(30);
+        HuAudJinglePlay(39);
+        CharFXPlay(lbl_1_bss_22, 573);
+        fn_1_251D8();
+        sprintf(buf, "%d", lbl_1_bss_40);
+        MdSingMainWinInsertMesSet(3, (s32)buf, 0);
+        MdSingMainWinMesSet(3, 0x100001, 1);
+        HuPrcSleep(240);
+        MdSingMainWinWait();
+        fn_1_24FA8();
+        Hu3DMotionShiftSet(lbl_1_bss_C->mdlId[0], lbl_1_bss_C->mtnId[0], 0.0f, 10.0f, HU3D_MOTATTR_LOOP);
+        HuPrcSleep(20);
+    }
+    return 1;
+}
+
+void fn_1_2A4F4(void)
+{
+    fn_1_25BF4();
+    GWBankStarAdd(lbl_1_bss_40);
+    if (SLSaveFlagGet() && SLSaveCheck()) {
+        MdSingMainWinClose();
+        WipeCreate(WIPE_MODE_OUT, WIPE_TYPE_NORMAL, 60);
+        while (WipeCheck()) {
+            HuPrcVSleep();
+        }
+        HuSprPriSet(lbl_1_bss_1292[8], 0, 5500);
+        MdSingSprGrpAttrReset(lbl_1_bss_1292[8], HUSPR_ATTR_DISPOFF);
+        HuPrcSleep(5);
+        SLSaveModeExec(0);
+        MdSingSprGrpAttrSet(lbl_1_bss_1292[8], HUSPR_ATTR_DISPOFF);
+        WipeCreate(WIPE_MODE_IN, WIPE_TYPE_NORMAL, 60);
+        while (WipeCheck()) {
+            HuPrcVSleep();
+        }
+    }
+}
+
+s16 fn_1_2A81C(void)
+{
+    MdSingMainWinMesSet(3, 0x100003, 1);
+    if (MdSingMainWinChoiceGet(1) == 0) {
+        Hu3DMotionShiftSet(lbl_1_bss_C->mdlId[0], lbl_1_bss_C->mtnId[5], 0.0f, 20.0f, HU3D_MOTATTR_LOOP);
+        MdSingMainWinMesSet(3, 0x100004, 1);
+        MdSingMainWinWait();
+        return -1;
+    }
+    return 0;
+}
+
+s16 fn_1_2AD60(void)
+{
+    s16 i;
+    HU3D_MODELID mdlId;
+    HuVecF pos[2] = {
+        { 0.0f, 0.0f, 0.0f },
+        { 350.0f, 0.0f, 1000.0f },
+    };
+    Hu3DMotionShiftSet(lbl_1_bss_C->mdlId[0], lbl_1_bss_C->mtnId[6], 0.0f, 10.0f, HU3D_MOTATTR_LOOP);
+    Hu3DMotionShiftStartEndSet(lbl_1_bss_C->mdlId[0], 20.0f, 100.0f);
+    MdSingMainWinMesSet(3, 0x100005, 1);
+    MdSingMainWinWait();
+    Hu3DMotionShiftSet(lbl_1_bss_10->mdlId[lbl_1_bss_22], lbl_1_bss_10->mtnId[38], 0.0f, 10.0f, 0);
+    HuPrcSleep(30);
+    CharFXPlay(lbl_1_bss_22, 585);
+    HuPrcSleep(150);
+    MdSingTitleFadeOutStart();
+    HuAudSStreamFadeOut(lbl_1_data_320[2], 1000);
+    lbl_1_bss_40 = 0;
+    fn_1_2A4F4();
+    Hu3DMotionShiftSet(lbl_1_bss_C->mdlId[0], lbl_1_bss_C->mtnId[0], 0.0f, 30.0f, HU3D_MOTATTR_LOOP);
+    lbl_1_bss_10->objFunc = MdSingCharFootStep;
+    Hu3DMotionShiftSet(lbl_1_bss_10->mdlId[lbl_1_bss_22], lbl_1_bss_10->mtnId[36], 0.0f, 10.0f, HU3D_MOTATTR_LOOP);
+    for (i = 0; i < 120; i++) {
+        HuPrcVSleep();
+        mdlId = lbl_1_bss_10->mdlId[lbl_1_bss_22];
+        MdSingModelMoveTurn(mdlId, &pos[0], &pos[1], i, 90.0f, 0.0f);
+    }
+    lbl_1_bss_10->objFunc = NULL;
+    lbl_1_data_320[0] = HuAudSStreamPlay(5);
+    MdSingHostAReactSet();
+    MdSingMainWinMesSet(3, 0x100003, 1);
+    if (MdSingMainWinChoiceGet(1) == 0) {
+        Hu3DMotionShiftSet(lbl_1_bss_C->mdlId[0], lbl_1_bss_C->mtnId[5], 0.0f, 20.0f, HU3D_MOTATTR_LOOP);
+        MdSingMainWinMesSet(3, 0x100004, 1);
+        MdSingMainWinWait();
+        return -1;
+    }
+    return 0;
+}
+
+s16 fn_1_2C158(void)
+{
+    s16 i;
+    HU3D_MODELID mdlId;
+    s16 result = 0;
+    HuVecF pos[2] = {
+        { 0.0f, 0.0f, 0.0f },
+        { 350.0f, 0.0f, 1000.0f },
+    };
+    if (GWMgCoinBonusGet(0) == -1) {
+        result = fn_1_2AD60();
+    } else {
+        GWSinglePrizeSaveFlagSet();
+        fn_1_28828();
+        fn_1_28B78();
+        fn_1_2987C();
+        fn_1_2A4F4();
+        lbl_1_bss_10->objFunc = MdSingCharFootStep;
+        Hu3DMotionShiftSet(lbl_1_bss_10->mdlId[lbl_1_bss_22], lbl_1_bss_10->mtnId[36], 0.0f, 10.0f, HU3D_MOTATTR_LOOP);
+        for (i = 0; i < 120; i++) {
+            HuPrcVSleep();
+            mdlId = lbl_1_bss_10->mdlId[lbl_1_bss_22];
+            MdSingModelMoveTurn(mdlId, &pos[0], &pos[1], i, 90.0f, 0.0f);
+        }
+        lbl_1_bss_10->objFunc = NULL;
+        lbl_1_data_320[0] = HuAudSStreamPlay(5);
+        result = fn_1_2A81C();
+    }
+    return result;
+}
