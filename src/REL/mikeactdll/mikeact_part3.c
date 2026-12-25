@@ -193,6 +193,7 @@ void fn_1_111A8(HuVecF *posTbl, int num);
 void fn_1_11690(HuVecF *posTbl, int num);
 int fn_1_15B9C(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b);
 void fn_1_15BA4(MGACTOR *actorP, int param);
+int fn_1_1632C(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b);
 int fn_1_16334(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b);
 int fn_1_16624(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b);
 int fn_1_1662C(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b);
@@ -426,6 +427,8 @@ MIKEACT_BLOCKPOS lbl_1_data_1348[3][25] = {
         { 0, 0, 0, 0 },
     },
 };
+
+MGACTOR_PARAM lbl_1_data_17F8 = { 100.0f, 149.9f, 14, 5, fn_1_1632C, 0x20, 0, NULL };
 
 MGACTOR_PARAM lbl_1_data_1818 = { 25.0f, 25.0f, 4, 5, fn_1_1662C, 0x22, 0, NULL };
 
