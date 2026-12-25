@@ -7,7 +7,7 @@ by hand.
 *bytes*: size of the original function. Functions at 0% either have no C yet or have C whose
 shape differs from the original (functions merged or split, wrong inlining).
 
-**Summary:** 15,333 functions short of 100%: 90 at 95% or better, 170 at 80-95%, 72 below 80%, 15,001 at 0%; in 456 units.
+**Summary:** 15,550 functions short of 100%: 89 at 95% or better, 168 at 80-95%, 74 below 80%, 15,219 at 0%; in 459 units.
 
 ## Started, not matching yet
 
@@ -16,7 +16,6 @@ order or one wrong type.
 
 | match | function | unit | bytes |
 |--:|---|---|--:|
-| 99.86% | `fn_1_1D640` | `mdminidll/REL/mdminidll/mdmini` | 2,924 |
 | 99.86% | `fn_1_1E86C` | `mdminidll/REL/mdminidll/mdmini` | 2,880 |
 | 99.85% | `fn_1_C398` | `w05Dll/REL/w05Dll/w05` | 2,672 |
 | 99.78% | `mbev_CapDebugWarp` | `main/board/capevent` | 1,844 |
@@ -75,9 +74,9 @@ order or one wrong type.
 | 97.20% | `follow__Q24m6104CComFf` | `m610DLL/REL/m610DLL/com` | 572 |
 | 97.06% | `ev_CapKoopaStart` | `main/board/capspecial` | 3,532 |
 | 96.99% | `fn_1_1E1AC` | `mdminidll/REL/mdminidll/mdmini` | 1,728 |
-| 96.84% | `fn_1_184D4` | `mdminidll/REL/mdminidll/mdmini` | 380 |
 | 96.82% | `MdPartyCharSelect` | `mdpartydll/REL/mdpartydll/mdparty` | 3,148 |
 | 96.78% | `fn_1_11208` | `mdpresultdll/REL/mdpresultdll/mdpresult` | 5,972 |
+| 96.73% | `fn_1_20624` | `mdsingdll/REL/mdsingdll/mdsing` | 4,892 |
 | 96.72% | `mbPos2Dto3D` | `main/board/math` | 244 |
 | 96.59% | `assign__Q23std41__vector_scalar<Sc,Q23std13allocator<Sc>>FUlRCSc` | `m677DLL/REL/m677DLL/spot` | 352 |
 | 96.57% | `ev_CapKettouStart` | `main/board/capspecial` | 6,532 |
@@ -245,10 +244,8 @@ order or one wrong type.
 | 84.92% | `fn_1_144C0` | `w01Dll/REL/w01Dll/w01` | 796 |
 | 84.92% | `fn_1_1684` | `s01Dll/REL/s01Dll/s01` | 796 |
 | 84.92% | `fn_1_E330` | `w04Dll/REL/w04Dll/w04` | 796 |
-| 84.66% | `MdMiniPlayerJumpUpdate` | `mdminidll/REL/mdminidll/mdmini` | 1,460 |
 | 84.29% | `__ct__Q24m6778CEvKoopaFv` | `m677DLL/REL/m677DLL/ev_koopa` | 280 |
 | 84.21% | `fn_1_8B8C` | `m662dll/REL/m662dll/game` | 64 |
-| 84.14% | `MdPartyPlayerJumpUpdate` | `mdpartydll/REL/mdpartydll/mdparty` | 1,412 |
 | 84.07% | `insert__Q23std76__list_imp<Q24m65513CHazeParticle,Q23std33allocator<Q24m65513CHazeParticle>>FQ33std76__list_imp<Q24m65513CHazeParticle,Q23std33allocator<Q24m65513CHazeParticle>>8iteratorRCQ24m65513CHazeParticle` | `m655DLL/REL/m655DLL/haze` | 452 |
 | 83.33% | `fn_1_8BCC` | `m662dll/REL/m662dll/game` | 60 |
 | 82.95% | `fn_1_5900` | `w03Dll/REL/w03Dll/w03` | 10,324 |
@@ -307,10 +304,12 @@ order or one wrong type.
 | 65.31% | `fn_1_5E48` | `m658dll/REL/m658dll/m658` | 180 |
 | 62.86% | `mbBezierCalcVList` | `main/board/math` | 140 |
 | 62.75% | `mbNormPosto3D` | `main/board/math` | 404 |
+| 61.66% | `fn_1_2AD60` | `mdsingdll/REL/mdsingdll/mdsing` | 5,112 |
 | 58.97% | `fn_1_5F0` | `m636dll/REL/m636dll/m636` | 3,312 |
 | 58.78% | `fn_1_7100` | `w06Dll/REL/w06Dll/w06` | 8,648 |
 | 55.10% | `MdPartyResume` | `mdpartydll/REL/mdpartydll/mdparty` | 6,432 |
 | 54.72% | `mbHermiteCalcV` | `main/board/math` | 212 |
+| 51.69% | `fn_1_2987C` | `mdsingdll/REL/mdsingdll/mdsing` | 3,192 |
 | 51.35% | `pullRope__Q24m6777CPlayerFv` | `m677DLL/REL/m677DLL/player` | 136 |
 | 50.59% | `update__Q24m6775CPathFv` | `m677DLL/REL/m677DLL/path` | 680 |
 | 48.81% | `fn_1_EE4` | `m601Dll/REL/m601Dll/m601` | 6,548 |
@@ -356,7 +355,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | unit | source | open | functions | open bytes |
 |---|---|--:|--:|--:|
 | `m678Dll/REL/m678Dll/m678` | (no source yet) | 4 | 30 | 68,828 |
-| `mdpartydll/REL/mdpartydll/mdparty` | (no source yet) | 16 | 315 | 56,780 |
+| `mdpartydll/REL/mdpartydll/mdparty` | (no source yet) | 15 | 315 | 55,368 |
 | `w02Dll/REL/w02Dll/w02` | (no source yet) | 7 | 118 | 37,772 |
 | `w03Dll/REL/w03Dll/w03` | (no source yet) | 4 | 45 | 37,568 |
 | `main/dolphin/thp/THPDec` | (no source yet) | 19 | 19 | 30,016 |
@@ -371,6 +370,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m614Dll/REL/m614Dll/m614` | (no source yet) | 1 | 33 | 16,944 |
 | `micquizohdedll/REL/micquizohdedll/game` | (no source yet) | 2 | 28 | 16,272 |
 | `main/board/single` | (no source yet) | 4 | 58 | 13,352 |
+| `mdsingdll/REL/mdsingdll/mdsing` | (no source yet) | 3 | 223 | 13,196 |
 | `m641Dll/REL/m641Dll/stage` | (no source yet) | 2 | 22 | 12,692 |
 | `main/gssdk_lib/asrpho/common/blocks/flfxblks/dist16` | (no source yet) | 21 | 21 | 11,660 |
 | `mgmfreedll/REL/mgmfreedll/mgmfree` | (no source yet) | 4 | 83 | 10,544 |
@@ -384,7 +384,6 @@ Every unit with a function short of 100%, largest remaining code first.
 | `main/game/hsfdraw` | (no source yet) | 1 | 54 | 9,764 |
 | `miraclebookdll/REL/miraclebookdll/miraclebook` | (no source yet) | 1 | 39 | 9,628 |
 | `main/gssdk_lib/gsapi/gsapi` | (no source yet) | 30 | 30 | 9,516 |
-| `mdminidll/REL/mdminidll/mdmini` | (no source yet) | 5 | 183 | 9,372 |
 | `main/gssdk_lib/asrpho/asrspi` | (no source yet) | 22 | 22 | 9,196 |
 | `main/gssdk_lib/asrpho/common/blocks/isoword` | (no source yet) | 15 | 15 | 9,068 |
 | `main/dolphin/vi/vi` | (no source yet) | 23 | 23 | 8,660 |
@@ -441,6 +440,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `main/gssdk_lib/asrpho/common/blocks/dpgenuw` | (no source yet) | 12 | 12 | 4,912 |
 | `main/board/capselect` | (no source yet) | 1 | 32 | 4,720 |
 | `main/dolphin/card/CARDUnlock` | (no source yet) | 6 | 6 | 4,704 |
+| `mdminidll/REL/mdminidll/mdmini` | (no source yet) | 2 | 183 | 4,608 |
 | `main/gssdk_lib/asrpho/common/blocks/dpscruw` | (no source yet) | 14 | 14 | 4,532 |
 | `m680Dll/REL/m680Dll/m680` | (no source yet) | 1 | 75 | 4,500 |
 | `main/board/masu` | (no source yet) | 2 | 119 | 4,480 |
@@ -536,6 +536,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `m658dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m659Dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m660dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `m661dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m662dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m663dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `m664dll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
@@ -562,6 +563,7 @@ Every unit with a function short of 100%, largest remaining code first.
 | `mdpartydll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mdpresultdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mdseldll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
+| `mdsingdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `meschkdll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mgmbattledll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
 | `mgmbingodll/REL/runtime` | (no source yet) | 109 | 109 | 3,100 |
