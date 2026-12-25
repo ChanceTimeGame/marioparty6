@@ -36,6 +36,9 @@ REL/m677DLL/shaft.cpp:
 REL/m677DLL/effect.cpp:
 	.text       start:0x000041CC end:0x00006A20
 	.ctors      start:0x00000010 end:0x00000014
+	.rodata     start:0x00000340 end:0x00000400
+	.data       start:0x000001C0 end:0x00000278
+	.bss        start:0x00000048 end:0x00000050
 
 REL/m677DLL/tu_6A20.cpp:
 	.text       start:0x00006A20 end:0x000084E0
