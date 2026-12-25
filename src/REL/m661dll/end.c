@@ -1,5 +1,6 @@
+#define _MATH_H
 #include "REL/m661dll/m661.h"
-#include "math.h"
+#include "game/wipe.h"
 
 s16 fn_1_BD6C(void);
 void fn_1_C5C4(void);
@@ -47,6 +48,8 @@ s32 fn_1_BAE0(void)
             }
             lbl_1_bss_196C.unk16++;
             break;
+        case 1:
+            break;
     }
     fn_1_71C();
     fn_1_24E8();
@@ -70,7 +73,7 @@ s32 fn_1_BD48(void)
 s16 fn_1_BD6C(void)
 {
     s16 i;
-    s32 result;
+    s16 result;
 
     result = 0;
     switch (lbl_1_bss_196C.unk14) {
