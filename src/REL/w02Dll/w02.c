@@ -280,8 +280,7 @@ void fn_1_F4(void)
     for (i = 0; i < 16; i++) {
         mbObjHookSet(lbl_1_bss_5C, lbl_1_data_1C0[i], objId);
     }
-    objId = mbObjCreate(W02_DATANUM(6), NULL, FALSE);
-    work->unk12C8 = objId;
+    work->unk12C8 = objId = mbObjCreate(W02_DATANUM(6), NULL, FALSE);
     mbObjMotionSpeedSet(objId, 0.0f);
     objId = mbObjCreate(W02_DATANUM(9), NULL, FALSE);
     for (i = 0; i < 5; i++) {
@@ -309,8 +308,7 @@ void fn_1_F4(void)
         mbObjHookSet(lbl_1_bss_5C, lbl_1_data_418[i], objId);
     }
     for (i = 0; i < 3; i++) {
-        objId = mbObjCreate(W02_DATANUM(8), NULL, TRUE);
-        work->unk12BC[i] = objId;
+        work->unk12BC[i] = objId = mbObjCreate(W02_DATANUM(8), NULL, TRUE);
         mbObjMotionSpeedSet(objId, 0.0f);
         mbObjPosSetV(objId, &lbl_1_data_0[i]);
         mbObjRotSetV(objId, &lbl_1_data_24[i]);
@@ -332,8 +330,7 @@ void fn_1_F4(void)
     }
     objId = mbObjCreate(W02_DATANUM(16), NULL, FALSE);
     mbObjLayerSet(objId, 1);
-    objId = mbObjCreate(W02_DATANUM(48), NULL, FALSE);
-    work->unk12CC = objId;
+    work->unk12CC = objId = mbObjCreate(W02_DATANUM(48), NULL, FALSE);
     mbObjAttrSet(objId, 0x40000001);
     mbObjDispSet(objId, FALSE);
     objId = mbObjCreate(W02_DATANUM(49), NULL, FALSE);
@@ -342,13 +339,11 @@ void fn_1_F4(void)
     mbObjHookSet(objId, "dronehook1", work->unk12CC);
     mbObjHookSet(objId, "dronehook2", work->unk12CC);
     mbObjHookSet(objId, "dronehook3", work->unk12CC);
-    objId = mbObjCreate(W02_DATANUM(19), NULL, FALSE);
-    work->unk12D0 = objId;
+    work->unk12D0 = objId = mbObjCreate(W02_DATANUM(19), NULL, FALSE);
     mbObjAttrSet(objId, 0x40000001);
     mbObjDispSet(objId, FALSE);
     for (i = 0; i < 5; i++) {
-        objId = mbObjCreate(W02_DATANUM(22), NULL, TRUE);
-        work->unk12D4[i] = objId;
+        work->unk12D4[i] = objId = mbObjCreate(W02_DATANUM(22), NULL, TRUE);
         mbObjAttrSet(objId, 0x40000001);
         t = W02_RANDF();
         mbObjMotionTimeSet(objId, mbObjMotionMaxTimeGet(objId) * t);
@@ -388,36 +383,30 @@ void fn_1_F4(void)
     }
     work->unk1378 = 1;
     fn_1_A914();
-    objId = mbObjCreate(W02_DATANUM(40), NULL, FALSE);
-    work->unk1210 = objId;
+    work->unk1210 = objId = mbObjCreate(W02_DATANUM(40), NULL, FALSE);
     if (GwSystem.curTime == 0) {
         mbObjMotionTimeSet(objId, 0.0f);
     } else {
         mbObjMotionTimeSet(objId, mbObjMotionMaxTimeGet(objId) / 2);
     }
     mbObjMotionSpeedSet(objId, 0.0f);
-    objId = mbObjCreate(W02_DATANUM(50), NULL, FALSE);
-    work->unk121C = objId;
+    work->unk121C = objId = mbObjCreate(W02_DATANUM(50), NULL, FALSE);
     mbObjAttrSet(objId, 0x40000001);
     mbObjLayerSet(objId, 3);
     mbObjDispSet(objId, FALSE);
-    objId = mbObjCreate(W02_DATANUM(51), NULL, FALSE);
-    work->unk1220 = objId;
+    work->unk1220 = objId = mbObjCreate(W02_DATANUM(51), NULL, FALSE);
     mbObjHookSet(work->unk121C, "leverhook", objId);
     mbObjAttrSet(objId, 0x40000001);
     mbObjLayerSet(objId, 3);
-    objId = mbObjCreate(W02_DATANUM(52), NULL, FALSE);
-    work->unk1284 = objId;
+    work->unk1284 = objId = mbObjCreate(W02_DATANUM(52), NULL, FALSE);
     mbObjAttrSet(objId, 0x40000001);
     mbObjLayerSet(objId, 3);
     mbObjDispSet(objId, FALSE);
-    objId = mbObjCreate(W02_DATANUM(53), NULL, FALSE);
-    work->unk1288 = objId;
+    work->unk1288 = objId = mbObjCreate(W02_DATANUM(53), NULL, FALSE);
     mbObjHookSet(work->unk1284, "lever2hook", objId);
     mbObjLayerSet(objId, 3);
     mbObjAttrSet(objId, 0x40000001);
-    objId = mbObjCreate(W02_DATANUM(54), NULL, FALSE);
-    work->unk128C = objId;
+    work->unk128C = objId = mbObjCreate(W02_DATANUM(54), NULL, FALSE);
     mbObjHookSet(work->unk1288, "lifthook", objId);
     mbObjLayerSet(objId, 3);
     mbObjMotionSpeedSet(objId, 0.0f);
