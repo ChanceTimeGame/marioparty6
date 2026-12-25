@@ -2436,7 +2436,7 @@ config.libs = [
             Object(Matching, "REL/m677DLL/ev_togezoh.cpp"),
             Object(Matching, "REL/m677DLL/ev_meteor.cpp"),
             Object(Matching, "REL/m677DLL/ev_bubble.cpp"),
-            Object(NonMatching, "REL/m677DLL/ev_bombhey.cpp"),
+            Object(Matching, "REL/m677DLL/ev_bombhey.cpp"),
             Object(NonMatching, "REL/m677DLL/tu_EBC8.cpp"),
             Object(NonMatching, "REL/m677DLL/tu_108B0.cpp"),
             Object(NonMatching, "REL/m677DLL/tu_12DF8.cpp"),
