@@ -184,7 +184,7 @@ REL/m677DLL/rope.cpp:
 	.data       start:0x000014A8 end:0x00001530
 	.bss        start:0x000001B8 end:0x000001C0
 
-REL/m677DLL/tu_2061C.cpp:
+REL/m677DLL/spark_rain.cpp:
 	.text       start:0x0002061C end:0x00022024
 	.ctors      start:0x00000074 end:0x00000078
 	.rodata     start:0x00001340 end:0x000013D8

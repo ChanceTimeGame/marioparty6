@@ -2451,7 +2451,7 @@ config.libs = [
             Object(NonMatching, "REL/m677DLL/spot.cpp"),
             Object(NonMatching, "REL/m677DLL/player.cpp"),
             Object(NonMatching, "REL/m677DLL/rope.cpp"),
-            Object(NonMatching, "REL/m677DLL/tu_2061C.cpp"),
+            Object(NonMatching, "REL/m677DLL/spark_rain.cpp"),
             Object(NonMatching, "REL/m677DLL/path.cpp"),
             Object(Matching, "REL/m677DLL/sound3d.cpp"),
             Object(Matching, "REL/m677DLL/heap.cpp"),

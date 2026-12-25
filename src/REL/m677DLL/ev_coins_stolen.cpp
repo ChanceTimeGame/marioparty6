@@ -187,7 +187,7 @@ void CEvCoinsStolen::procLand()
 
         player.setVoice(false);
         player.shift(0x930006, 16.0f, 0.0f, 0);
-        CharFXPlay((s16)player.getCharNo(), 0x243);
+        CharFXPlay(player.getCharNo(), 0x243);
         setProc(&CEvCoinsStolen::procShock);
     }
 }

@@ -30,7 +30,7 @@ static const unsigned int s_motion[] = { 0x930000, 0x930001, 0x930002, 0x930023,
 static Vec s_ropePos[] = { { -MeterToCm(4.0), 0.0f, MeterToCm(4.0) }, { -MeterToCm(1.35), 0.0f, MeterToCm(4.0) },
     { MeterToCm(1.35), 0.0f, MeterToCm(4.0) }, { MeterToCm(4.0), 0.0f, MeterToCm(4.0) } };
 
-static float s_groundY;
+float CPlayer::s_floor;
 
 CPlayer::CPlayer(int no, const Vec *pos)
     : CPlayerChara(no, 2), CGameObj(0), m_event(0), m_proc(&CPlayer::procNone), m_path(pos, 0.0f),
@@ -55,7 +55,7 @@ CPlayer::CPlayer(int no, const Vec *pos)
     char **eye = CharModelEyeBmpGet(getCharNo(), 4);
     m_color->addExclude(eye[0]);
     m_color->addExclude(eye[1]);
-    s_groundY = 0.0f;
+    s_floor = 0.0f;
 }
 
 CPlayer::~CPlayer()
@@ -76,8 +76,8 @@ void CPlayer::move()
     float y = m_path.m_pos.y;
     PSVECAdd(&m_vel, &m_path.m_pos, &m_path.m_pos);
     m_vel.y -= s_gravity;
-    if (m_path.m_pos.y <= s_groundY) {
-        m_path.m_pos.y = s_groundY;
+    if (m_path.m_pos.y <= s_floor) {
+        m_path.m_pos.y = s_floor;
         m_vel.y = Max(0.0f, m_vel.y);
     }
     m_angle.approach(m_goalAngle, 0.2);

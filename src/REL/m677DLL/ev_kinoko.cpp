@@ -75,7 +75,7 @@ void CEvKinoko::procFall()
         player.setVoice(false);
         player.shift(0x930006, 16.0f, 0.0f, 0);
         player.rumble(CPlayerInfo::RUMBLE_MIDDLE, 24);
-        CharFXPlay((s16)player.getCharNo(), 0x243);
+        CharFXPlay(player.getCharNo(), 0x243);
         setProc(&CEvKinoko::procEnd);
     }
     m_rot.y += SpeedToFrame(180.0);

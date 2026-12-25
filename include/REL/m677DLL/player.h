@@ -36,15 +36,16 @@ public:
     void walk(const std::vector<Vec> &goal, float speed);
     Vec *getHandPos(Vec *pos);
 
-    const Vec &getPos() const { return m_path.getPos(); }
-    int getRope() { return m_rope.get(); }
-    bool isProc(ProcFunc proc) { return m_proc == proc; }
-    bool isIdle() { return isProc(&CPlayer::procNone); }
-
     void procNone();
     void procSelect();
     void procWalk();
     void setProc(ProcFunc proc) { m_proc = proc; }
+    bool isProc(ProcFunc proc) { return m_proc == proc; }
+    bool isIdle() { return isProc(&CPlayer::procNone); }
+    const Vec &getPos() const { return m_path.getPos(); }
+    static float s_floor; /* the height that the player lands on; the pitfall event lowers it */
+    void setVel(const Vec &vel) { m_vel = vel; }
+    int getRope() { return m_rope.get(); }
 
     void onReady(const CEvent *event);
     void onEnd(const CEvent *event);
