@@ -465,6 +465,7 @@ void fn_1_16E70(OMOBJ *obj);
 void fn_1_18DB0(OMOBJ *obj, MDSING_CAMERA *camera);
 void fn_1_193B0(void);
 s16 fn_1_20624(s16 flag);
+void fn_1_256C8(void);
 
 /* @@EFFECT@@ effect.c functions used by mdsing.c */
 void fn_1_323A8(s16 no, HuVecF *pos, s16 mode);

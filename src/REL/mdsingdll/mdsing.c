@@ -6,15 +6,18 @@
 #define HuAudFXVolSet HuAudFXVolSet_proto
 #define HuAudFXPlayPan HuAudFXPlayPan_proto
 #define HuAudFXPlayVolPan HuAudFXPlayVolPan_proto
+#define CharFXPlay CharFXPlay_proto
 #include "game/audio.h"
 #undef HuAudFXPanning
 #undef HuAudFXVolSet
 #undef HuAudFXPlayPan
 #undef HuAudFXPlayVolPan
+#undef CharFXPlay
 void HuAudFXPanning();
 s32 HuAudFXVolSet();
 int HuAudFXPlayPan();
 int HuAudFXPlayVolPan();
+int CharFXPlay();
 #define CharMotionAMemPGet CharMotionAMemPGet_proto
 #include "game/charman.h"
 #undef CharMotionAMemPGet
@@ -451,6 +454,7 @@ void MdSingARamDump(void)
 /* fn_1_10D0 */
 void MdSingARamFree(void)
 {
+    CharDataClose(-1);
     HuARDirFree(DATA_board);
     HuARDirFree(DATA_board_us);
     HuARDirFree(DATA_capsule);
@@ -1241,8 +1245,8 @@ void MdSingHostACreate(OMOBJ *obj)
     obj->mtnId[2] = Hu3DJointMotion(obj->mdlId[0], HuDataSelHeapReadNum(DATANUM(DATA_mdsing, 0x32), HU_MEMNUM_OVL, HEAP_MODEL));
     obj->mtnId[3] = Hu3DJointMotion(obj->mdlId[0], HuDataSelHeapReadNum(DATANUM(DATA_mdsing, 0x33), HU_MEMNUM_OVL, HEAP_MODEL));
     obj->mtnId[4] = Hu3DJointMotion(obj->mdlId[0], HuDataSelHeapReadNum(DATANUM(DATA_mdsing, 0x34), HU_MEMNUM_OVL, HEAP_MODEL));
-    obj->mtnId[5] = Hu3DJointMotion(obj->mdlId[0], HuDataSelHeapReadNum(DATANUM(DATA_mdsing, 0x35), HU_MEMNUM_OVL, HEAP_MODEL));
-    obj->mtnId[6] = Hu3DJointMotion(obj->mdlId[0], HuDataSelHeapReadNum(DATANUM(DATA_mdsing, 0x36), HU_MEMNUM_OVL, HEAP_MODEL));
+    obj->mtnId[5] = Hu3DJointMotion(obj->mdlId[0], HuDataSelHeapReadNum(DATANUM(DATA_mdsing, 0x36), HU_MEMNUM_OVL, HEAP_MODEL));
+    obj->mtnId[6] = Hu3DJointMotion(obj->mdlId[0], HuDataSelHeapReadNum(DATANUM(DATA_mdsing, 0x35), HU_MEMNUM_OVL, HEAP_MODEL));
     obj->mtnId[7] = Hu3DJointMotion(obj->mdlId[0], HuDataSelHeapReadNum(DATANUM(DATA_mdsing, 0x37), HU_MEMNUM_OVL, HEAP_MODEL));
     if (lbl_1_bss_28 == 0) {
         Hu3DModelPosSet(obj->mdlId[0], 0.0f, 0.0f, 0.0f);
@@ -1408,27 +1412,27 @@ void MdSingPlayerAppear(void)
 /* fn_1_6E94 */
 void MdSingCharFootStep(OMOBJ *obj)
 {
-    s8 timeTbl[14][4] = {
-        { 15, 29, -1, -1 },
-        { 5, 19, -1, -1 },
-        { 5, 22, -1, -1 },
-        { 12, 28, -1, -1 },
-        { 18, 35, -1, -1 },
-        { 0, 16, -1, -1 },
-        { 12, 28, -1, -1 },
-        { 14, 30, -1, -1 },
-        { 10, 32, -1, -1 },
-        { 16, 32, -1, -1 },
-        { 14, 30, -1, -1 },
-        { 16, 32, -1, -1 },
-        { 16, 32, -1, -1 },
-        { 16, 32, -1, -1 },
+    s8 timeTbl[56] = {
+        15, 29, -1, -1,
+        5, 19, -1, -1,
+        5, 22, -1, -1,
+        12, 28, -1, -1,
+        18, 35, -1, -1,
+        0, 16, -1, -1,
+        12, 28, -1, -1,
+        14, 30, -1, -1,
+        10, 32, -1, -1,
+        16, 32, -1, -1,
+        14, 30, -1, -1,
+        16, 32, -1, -1,
+        16, 32, -1, -1,
+        16, 32, -1, -1,
     };
     s16 charNo = lbl_1_bss_22;
     float time = Hu3DMotionTimeGet(obj->mdlId[charNo]);
     s16 i;
     for (i = 0; i < 3; i++) {
-        if (time == timeTbl[charNo][i]) {
+        if (time == timeTbl[i + (charNo * 4)]) {
             CharFXPlay(charNo, 181);
         }
     }
@@ -1492,7 +1496,7 @@ void MdSingTitleShow(void)
     s16 no;
     if (lbl_1_bss_28 != 0) {
         HuSprGrpPosSet(lbl_1_bss_1292[7], 288.0f, 120.0f);
-        no = GwSystem.boardNo - 6;
+        no = mbBoardNoGet() - 6;
         HuSprAttrReset(lbl_1_bss_1292[7], no, HUSPR_ATTR_DISPOFF);
         HuSprGrpDrawNoSet(lbl_1_bss_1292[7], 64);
     } else {
@@ -2235,15 +2239,12 @@ void MdSingCharSelMain(OMOBJ *obj)
     s16 j;
     MDSING_PLAYER *player;
 
-    for (i = 0, player = lbl_1_bss_1308; i < 4; i++, player++) {
-        if (player->com != 0) {
-            continue;
-        }
-        if (player->state == 0) {
-            if (obj->work[i]++ > 10) {
+    for (i = 0, player = lbl_1_bss_1308; i < 2; i++, player++) {
+        if (player->com == 0 && player->state == 0) {
+            if (obj->work[0]++ > 10) {
                 if (MdSingCursorMove(player->padNo, &player->charNo, (s16 (*)[9])lbl_1_data_AF4, 11) != 0) {
-                    MdSingMarkerPosSet(i, &lbl_1_data_7A8[player->charNo + 14]);
-                    obj->work[i] = 0;
+                    MdSingMarkerPosSet(i, &lbl_1_data_7A8[player->charNo + 10]);
+                    obj->work[0] = 0;
                 } else if (HuPadBtnDown[player->padNo] & PAD_BUTTON_A) {
                     if (lbl_1_bss_30 == 0 && player->charNo == 10) {
                         HuAudFXPlay(4);
@@ -2254,25 +2255,19 @@ void MdSingCharSelMain(OMOBJ *obj)
                         MdSingIconAOn(i, player->padNo);
                         MdSingPanelAnimSet((s16)player->charNo, 0, (s16)player->charNo, 1);
                         MdSingPanelAnimSet((s16)player->charNo, 2, (s16)player->charNo, 1);
-                        fn_1_341B8(i, &lbl_1_data_7A8[player->charNo + 14], player->padNo);
+                        fn_1_341B8(i, &lbl_1_data_7A8[player->charNo + 10], 0);
                     }
                 }
             }
-        } else if (HuPadBtnDown[player->padNo] & PAD_BUTTON_B) {
-            player->state = 0;
-            MdSingMarkerShow(i, &lbl_1_data_7A8[player->charNo + 14], player->padNo);
-            MdSingIconAOff(i);
-            MdSingPanelAnimSet((s16)player->charNo, 0, (s16)player->charNo, 0);
-            MdSingPanelAnimSet((s16)player->charNo, 2, (s16)player->charNo, 0);
         }
     }
     for (i = 0; i < 11; i++) {
-        for (j = 0, player = lbl_1_bss_1308; j < 4; j++, player++) {
+        for (j = 0, player = lbl_1_bss_1308; j < 2; j++, player++) {
             if (player->com == 0 && player->charNo == i && player->state == 0) {
                 break;
             }
         }
-        if (j == 4) {
+        if (j == 2) {
             MdSingCharModelRotReset(i);
         } else {
             MdSingCharModelSpin(i);
@@ -2332,65 +2327,29 @@ void MdSingCharSelReset(OMOBJ *obj)
 void MdSingComCharSelMain(OMOBJ *obj)
 {
     s16 i;
-    s16 j;
     MDSING_PLAYER *player;
 
-    for (i = 0, player = lbl_1_bss_1308; i < 4; i++, player++) {
-        if (player->com != 1 || player->state == 1) {
+    for (i = 0, player = lbl_1_bss_1308; i < 2; i++, player++) {
+        if (player->com != 1) {
             continue;
         }
         if (player->state == 0) {
-            if (obj->work[0]++ <= 10) {
-                break;
-            }
-            if (MdSingCursorMove(0, &player->charNo, (s16 (*)[9])lbl_1_data_AF4, 11) != 0) {
-                MdSingMarkerPosSet(i, &lbl_1_data_7A8[player->charNo + 14]);
-                obj->work[0] = 0;
-                break;
-            }
-            if (HuPadBtnDown[0] & PAD_BUTTON_A) {
-                if (lbl_1_bss_30 == 0 && player->charNo == 10) {
-                    HuAudFXPlay(4);
-                    break;
-                }
-                CharFXPlay(player->charNo, 0x24B);
-                player->state = 1;
-                player->comDif = 1;
-                MdSingMarkerHide(i);
-                MdSingIconAOn(i, 4);
-                MdSingPanelAnimSet((s16)player->charNo, 0, (s16)player->charNo, 1);
-                MdSingPanelAnimSet((s16)player->charNo, 2, (s16)player->charNo, 1);
-                fn_1_341B8(i, &lbl_1_data_7A8[player->charNo + 14], 4);
-                for (j = 0; j < 4; j++) {
-                    if (lbl_1_bss_1308[j].com == 1 && lbl_1_bss_1308[j].state == 0) {
-                        break;
+            if (obj->work[0]++ > 10) {
+                if (MdSingCursorMove(0, &player->charNo, (s16 (*)[9])lbl_1_data_AF4, 11) != 0) {
+                    MdSingMarkerPosSet(i, &lbl_1_data_7A8[player->charNo + 10]);
+                    obj->work[0] = 0;
+                } else if (HuPadBtnDown[0] & PAD_BUTTON_A) {
+                    if (lbl_1_bss_30 == 0 && player->charNo == 10) {
+                        HuAudFXPlay(4);
+                    } else {
+                        CharFXPlay(player->charNo, 0x24B);
+                        player->state = 1;
+                        MdSingMarkerHide(i);
+                        MdSingIconAOn(i, 4);
+                        MdSingPanelAnimSet((s16)player->charNo, 0, (s16)player->charNo, 1);
+                        MdSingPanelAnimSet((s16)player->charNo, 2, (s16)player->charNo, 1);
+                        fn_1_341B8(i, &lbl_1_data_7A8[player->charNo + 10], 4);
                     }
-                }
-                if (j != 4) {
-                    obj->objFunc = MdSingCharSelInit;
-                } else {
-                    obj->objFunc = NULL;
-                }
-                break;
-            }
-            if (HuPadBtnDown[0] & PAD_BUTTON_B) {
-                HuAudFXPlay(3);
-                lbl_1_data_AF4[player->charNo].owner = -1;
-                MdSingMarkerHide(i);
-                for (j = 3; j >= 0; j--) {
-                    if (lbl_1_bss_1308[j].com == 1 && lbl_1_bss_1308[j].state == 1) {
-                        lbl_1_bss_1308[j].state = 0;
-                        lbl_1_data_AF4[lbl_1_bss_1308[j].charNo].owner = -1;
-                        MdSingIconAOff(j);
-                        MdSingPanelAnimSet((s16)lbl_1_bss_1308[j].charNo, 0, (s16)lbl_1_bss_1308[j].charNo, 0);
-                        MdSingPanelAnimSet((s16)lbl_1_bss_1308[j].charNo, 2, (s16)lbl_1_bss_1308[j].charNo, 0);
-                        break;
-                    }
-                }
-                if (j != -1) {
-                    obj->objFunc = MdSingCharSelInit;
-                } else {
-                    obj->objFunc = NULL;
                 }
             }
         }
@@ -3155,7 +3114,6 @@ void MdSingExitExec(void)
 void MdSingInit(void)
 {
     lbl_1_bss_0 = omInitObjMan(27, 0x2000);
-    omGameSysInit(lbl_1_bss_0);
     MdSingCameraInit(fn_1_18DB0);
     MdSingLightInit();
     MdSingWinInit();
@@ -3166,9 +3124,19 @@ void MdSingInit(void)
     lbl_1_bss_4 = omAddObjEx(lbl_1_bss_0, 0x1000, 16, 16, -1, MdSingStageCreate);
     lbl_1_bss_8 = omAddObjEx(lbl_1_bss_0, 0x1000, 16, 16, -1, MdSingPicCreate);
     lbl_1_bss_C = omAddObjEx(lbl_1_bss_0, 0x1000, 16, 16, -1, MdSingHostACreate);
-    lbl_1_bss_10 = omAddObjEx(lbl_1_bss_0, 0x1000, 16, 32, -1, MdSingCharMdlCreate);
+    lbl_1_bss_10 = omAddObjEx(lbl_1_bss_0, 0x1000, 16, 40, -1, MdSingCharMdlCreate);
+    if (lbl_1_bss_28 == 1) {
+        lbl_1_bss_20 = 1;
+        lbl_1_bss_22 = GwPlayer[0].charNo;
+    } else {
+        lbl_1_bss_20 = 0;
+        lbl_1_bss_22 = 0;
+    }
     lbl_1_bss_14 = omAddObjEx(lbl_1_bss_0, 0x1000, 16, 16, -1, MdSingMarkUpdate);
     lbl_1_bss_18[0] = omAddObjEx(lbl_1_bss_0, 0x1000, 16, 16, -1, MdSingMarkerObjInit);
+    if (lbl_1_bss_28 == 1) {
+        fn_1_256C8();
+    }
     HuPrcChildCreate(MdSingExitExec, 0x3000, 0x3000, 0, lbl_1_bss_0);
 }
 
@@ -3206,21 +3174,20 @@ void MdSingDataClose(void)
 void ObjectSetup(void)
 {
     s16 stat;
-    s16 charNo;
+    s16 coin;
     OSReport("\n-----===== MARIO PARTY 6 :: SINGLE MODE =====-----\n\n");
     lbl_1_bss_28 = omovlevtno;
     lbl_1_bss_2C = omovlstat;
-    charNo = GwPlayer[0].mgCoinBonus;
-    OSReport("%d - charNo %d\n", lbl_1_bss_28, charNo);
+    stat = GwPlayer[0].mgCoinBonus;
+    OSReport("%d - stat %d\n", lbl_1_bss_28, stat);
     if (lbl_1_bss_28 == 1) {
-        stat = GwPlayer[0].mgCoinBonus;
-        if (stat == 0) {
+        coin = GwPlayer[0].mgCoinBonus;
+        if (coin == 0) {
             MdSingRetryInit();
             return;
         }
     }
     HuDataDirCloseAll();
-    CharDataClose(-1);
     MdSingARamFree();
     MdSingUnlockInit();
     MdSingInit();
