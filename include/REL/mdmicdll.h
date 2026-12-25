@@ -90,7 +90,7 @@ typedef struct MdMicModel_s {
 
 /* .bss (definition order is the reverse of memory order) */
 extern s32 lbl_1_bss_A50[4];
-extern HU3D_LIGHTID lbl_1_bss_A4C[1];
+extern HU3D_LIGHTID lbl_1_bss_A4C[2];
 extern HUWINID lbl_1_bss_A44[4];
 extern MDMIC_CAMERA lbl_1_bss_9F4;
 extern MDMIC_RULE lbl_1_bss_9DC;
@@ -104,7 +104,7 @@ extern s16 lbl_1_bss_298;
 extern MDMIC_PATH lbl_1_bss_238[2];
 extern MDMIC_PATH lbl_1_bss_1D8[2];
 extern MDMIC_PATH lbl_1_bss_118[4];
-extern HUWINID lbl_1_bss_114[1];
+extern HUWINID lbl_1_bss_114[2];
 extern HuVecF lbl_1_bss_E4[4];
 extern HuVecF lbl_1_bss_B4[4];
 extern HuVecF lbl_1_bss_9C[2];
@@ -144,6 +144,7 @@ extern s32 lbl_1_data_C7C;
 extern s16 lbl_1_data_CA2[3];
 extern s16 lbl_1_data_CA8[6];
 extern s32 lbl_1_data_CB4[3];
+extern s16 lbl_1_data_D36[5];
 extern s16 lbl_1_data_E32[3];
 extern s32 lbl_1_data_E38[3];
 extern s16 lbl_1_data_E64[6];

@@ -49,7 +49,7 @@ extern const VoidFunc _dtors[];
 
 /* .bss is laid out in reverse definition order */
 s32 lbl_1_bss_A50[4];
-HU3D_LIGHTID lbl_1_bss_A4C[1];
+HU3D_LIGHTID lbl_1_bss_A4C[2];
 HUWINID lbl_1_bss_A44[4];
 MDMIC_CAMERA lbl_1_bss_9F4;
 MDMIC_RULE lbl_1_bss_9DC;
@@ -63,7 +63,7 @@ s16 lbl_1_bss_298;
 MDMIC_PATH lbl_1_bss_238[2];
 MDMIC_PATH lbl_1_bss_1D8[2];
 MDMIC_PATH lbl_1_bss_118[4];
-HUWINID lbl_1_bss_114[1];
+HUWINID lbl_1_bss_114[2];
 HuVecF lbl_1_bss_E4[4];
 HuVecF lbl_1_bss_B4[4];
 HuVecF lbl_1_bss_9C[2];
@@ -355,8 +355,8 @@ void MdMicCharDataLoad(void)
 void MdMicReadProc(void)
 {
     s32 dirTbl[3] = { DATA_micquiz, DATA_mikeact, DATA_inst };
-    s16 i;
     s32 statId;
+    s32 i;
     MdMicCharDataLoad();
     statId = HuDataDirReadAsync(dirTbl[lbl_1_bss_9DC.modeNo]);
     if (statId != -1) {
@@ -396,7 +396,7 @@ void MdMicReadProc(void)
 void MdMicReadInit(void)
 {
     lbl_1_bss_30 = 0;
-    OSReport("\n>>>>>>>>>> mdminidll :: READ INIT!! <<<<<<<<<<\n");
+    OSReport("\n>>>>>>>>>> mdmicdll :: READ INIT!! <<<<<<<<<<\n");
     OSReport("0x%x :: _effect\n", _effect);
     OSReport("0x%x :: _gamemes\n", _gamemes);
     OSReport("0x%x :: _mgconst\n", _mgconst);
@@ -443,7 +443,7 @@ s16 lbl_1_data_D36[5] = { 665, 666, 667, 669, 670 };
 void MdMicOvlGoto(void)
 {
     OMOVLHIS *his;
-    s16 mgNo;
+    s32 mgNo;
     do {
         HuPrcVSleep();
     } while (lbl_1_bss_30 == 0);
@@ -1044,7 +1044,7 @@ void MdMicSprKill(void)
 
 void MdMicDescWinCreate(void)
 {
-    lbl_1_bss_298 = HuWinExCreateFrame(138.0f, 32.0f, 300, 42, -1, 0);
+    lbl_1_bss_298 = HuWinExCreateFrame(134.0f, 40.0f, 300, 42, -1, 0);
     HuWinDispOff(lbl_1_bss_298);
     HuWinBGTPLvlSet(lbl_1_bss_298, 0.0f);
     HuWinPriSet(lbl_1_bss_298, 0);
@@ -1234,12 +1234,12 @@ void MdMicHostFlySet(void)
     path->pos[0].y = 0.0f;
     path->pos[0].z = 100.0f;
     Hu3DModelPosGet(obj->mdlId[0], &path->pos[1]);
-    path->pos[1].x = 0.0f;
-    path->pos[1].y = 400.0f;
+    path->pos[1].x = 100.0f;
+    path->pos[1].y = 600.0f;
     path->pos[1].z = 200.0f;
     Hu3DModelPosGet(obj->mdlId[0], &path->pos[2]);
-    path->pos[2].x = 0.0f;
-    path->pos[2].y = 125.0f;
+    path->pos[2].x = 100.0f;
+    path->pos[2].y = 225.0f;
     path->pos[2].z = -1000.0f;
     Hu3DMotionShiftSet(obj->mdlId[0], obj->mtnId[2], 0.0f, 0.0f, 0);
     lbl_1_bss_A50[0] = HuAudFXPlay(0x47E);
@@ -1248,9 +1248,9 @@ void MdMicHostFlySet(void)
 
 void MdMicHostWalkUpdate(OMOBJ *obj)
 {
-    HuVecF pos[2] = { { 0.0f, 0.0f, 0.0f }, { 325.0f, 0.0f, 100.0f } };
+    HuVecF pos[2] = { { 0.0f, 0.0f, 0.0f }, { -325.0f, 0.0f, 100.0f } };
     float time = obj->work[0];
-    MdMicModelMoveTurn(obj->mdlId[0], &pos[0], &pos[1], time, 30.0f, -15.0f);
+    MdMicModelMoveTurn(obj->mdlId[0], &pos[0], &pos[1], time, 30.0f, 15.0f);
     Hu3DMotionSpeedSet(obj->mdlId[0], 1.5f);
     if (++obj->work[0] > 60) {
         Hu3DMotionSpeedSet(obj->mdlId[0], 1.0f);
@@ -1286,8 +1286,8 @@ void MdMicHostCreate(OMOBJ *obj)
         Hu3DModelPosSet(obj->mdlId[0], 0.0f, 0.0f, 0.0f);
         Hu3DModelRotSet(obj->mdlId[0], 0.0f, 0.0f, 0.0f);
     } else {
-        Hu3DModelPosSet(obj->mdlId[0], 325.0f, 0.0f, 100.0f);
-        Hu3DModelRotSet(obj->mdlId[0], 0.0f, -15.0f, 0.0f);
+        Hu3DModelPosSet(obj->mdlId[0], -325.0f, 0.0f, 100.0f);
+        Hu3DModelRotSet(obj->mdlId[0], 0.0f, 15.0f, 0.0f);
     }
     Hu3DModelScaleSet(obj->mdlId[0], 1.25f, 1.25f, 1.25f);
     Hu3DModelLayerSet(obj->mdlId[0], 1);
@@ -1369,10 +1369,10 @@ void MdMicPlayerJumpStart(void)
         num = 4;
     }
     for (i = 0, player = &lbl_1_bss_9A4[i]; i < num; i++, player++) {
+        jump = &lbl_1_bss_118[i];
         if (comSkipF == 1 && player->com == 1) {
             continue;
         }
-        jump = &lbl_1_bss_118[i];
         jump->mode = 1;
         jump->time = 0.0f;
         jump->maxTime = 90.0f;
@@ -1407,8 +1407,8 @@ void MdMicPlayerScaleUpdate(OMOBJ *obj)
 void MdMicPlayerAppear(void)
 {
     s16 num;
-    s16 comSkipF = 0;
     OMOBJ *obj = lbl_1_bss_14;
+    s16 comSkipF = 0;
     s16 i;
     MDMIC_PLAYER *player;
     HuVecF pos;
@@ -1895,7 +1895,7 @@ void MdMicIconAllUpdate(OMOBJ *obj)
         HuSprGrpScaleSet(lbl_1_bss_900[i + 14], lbl_1_bss_9C[i].y, lbl_1_bss_9C[i].y);
     }
     Hu3DModelPosGet(lbl_1_bss_29C[lbl_1_bss_9A4[i].charNo].mdlId, &pos);
-    pos.x = 0.0f;
+    pos.x = -120.0f;
     Hu3D3Dto2D(&pos, 1, &pos2D);
     HuSprGrpPosSet(lbl_1_bss_900[16], pos2D.x, pos2D.y);
     lbl_1_bss_90[1] = MdMicSmooth(lbl_1_bss_90[1], lbl_1_bss_90[0], 3.0f);
@@ -2409,7 +2409,7 @@ void MdMicPlayerNumSelMain(OMOBJ *obj)
         maxNum = minNum;
     }
     if (maxNum >= lbl_1_bss_9DC.playerNum) {
-        if (++obj->work[0] > 10) {
+        if (obj->work[0]++ > 10) {
             if (HuPadDStkRep[0] & PAD_BUTTON_LEFT) {
                 lbl_1_bss_9DC.playerNum--;
                 if (lbl_1_bss_9DC.playerNum < minNum) {
@@ -2531,7 +2531,7 @@ void MdMicPlayerNumSelOpen(OMOBJ *obj)
             }
         }
     }
-    if (++obj->work[0] > 10) {
+    if (obj->work[0]++ > 10) {
         obj->objFunc = NULL;
         MdMicPanelStatSet(1);
     }
@@ -3078,10 +3078,10 @@ void MdMicPlayerMoveIn(OMOBJ *obj)
     }
     if (obj->work[0] >= 10) {
         for (i = 0; i < 4; i++) {
-            MdMicPanelMove(lbl_1_bss_9A4[i].charNo, obj->work[0] - 10, 10, &lbl_1_data_8BC[i + 25], 1.25f);
+            MdMicPanelMove((s16)lbl_1_bss_9A4[i].charNo, obj->work[0] - 10, 10, &lbl_1_data_8BC[i + 25], 1.25f);
         }
     }
-    if (++obj->work[0] > 20) {
+    if (obj->work[0]++ > 20) {
         if (lbl_1_bss_9DC.modeNo != 2) {
             MdMicDescFadeIn(lbl_1_bss_9DC.modeNo);
         }
@@ -3113,7 +3113,7 @@ void MdMicHumanMoveIn(OMOBJ *obj)
         }
     }
     if (obj->work[0] >= 10) {
-        for (i = 0, j = 0; i < 4; i++) {
+        for (j = 0, i = 0; i < 4; i++) {
             if (lbl_1_bss_9A4[i].com == 1) {
                 continue;
             }
@@ -3122,27 +3122,27 @@ void MdMicHumanMoveIn(OMOBJ *obj)
                     pos.x = lbl_1_data_8BC[j + 46].x;
                     pos.y = 125.0f;
                     pos.z = lbl_1_data_8BC[j + 46].z;
-                    MdMicPanelMove(lbl_1_bss_9A4[i].charNo, obj->work[0] - 10, 10, &pos, 1.25f);
+                    MdMicPanelMove((s16)lbl_1_bss_9A4[i].charNo, obj->work[0] - 10, 10, &pos, 1.25f);
                     j++;
                     break;
                 case 3:
                     pos.x = lbl_1_data_8BC[j + 77].x;
                     pos.y = 125.0f;
                     pos.z = lbl_1_data_8BC[j + 77].z;
-                    MdMicPanelMove(lbl_1_bss_9A4[i].charNo, obj->work[0] - 10, 10, &pos, 1.25f);
+                    MdMicPanelMove((s16)lbl_1_bss_9A4[i].charNo, obj->work[0] - 10, 10, &pos, 1.25f);
                     j++;
                     break;
                 case 4:
                     pos.x = lbl_1_data_8BC[j + 45].x;
                     pos.y = 125.0f;
                     pos.z = lbl_1_data_8BC[j + 45].z;
-                    MdMicPanelMove(lbl_1_bss_9A4[i].charNo, obj->work[0] - 10, 10, &pos, 1.25f);
+                    MdMicPanelMove((s16)lbl_1_bss_9A4[i].charNo, obj->work[0] - 10, 10, &pos, 1.25f);
                     j++;
                     break;
             }
         }
     }
-    if (++obj->work[0] > 20) {
+    if (obj->work[0]++ > 20) {
         MdMicDescFadeIn(lbl_1_bss_9DC.modeNo);
         obj->objFunc = NULL;
         MdMicPanelStatSet(1);
@@ -3166,10 +3166,10 @@ void MdMicPlayerMoveInDesc(OMOBJ *obj)
     if (obj->work[0] >= 10) {
         MdMicDescFadeIn(lbl_1_bss_9DC.modeNo);
         for (i = 0; i < 4; i++) {
-            MdMicPanelMove(lbl_1_bss_9A4[i].charNo, obj->work[0] - 10, 10, &lbl_1_data_8BC[i + 25], 1.25f);
+            MdMicPanelMove((s16)lbl_1_bss_9A4[i].charNo, obj->work[0] - 10, 10, &lbl_1_data_8BC[i + 25], 1.25f);
         }
     }
-    if (++obj->work[0] > 20) {
+    if (obj->work[0]++ > 20) {
         obj->objFunc = NULL;
         MdMicPanelStatSet(1);
     }
@@ -3207,7 +3207,7 @@ void MdMicCharAllHide(OMOBJ *obj)
     for (i = 0; i < 11; i++) {
         MdMicPanelSpinOut(i, obj->work[0], 10);
     }
-    if (++obj->work[0] > 10) {
+    if (obj->work[0]++ > 10) {
         obj->objFunc = NULL;
         MdMicPanelStatSet(1);
     }
@@ -3248,7 +3248,7 @@ void MdMicBoardUnfocus(s16 no)
 void MdMicBoardSelUpdate(OMOBJ *obj)
 {
     s16 i;
-    if (++obj->work[0] >= 10) {
+    if (obj->work[0]++ >= 10) {
         if (HuPadDStkRep[0] & PAD_BUTTON_LEFT) {
             lbl_1_bss_9DC.modeNo--;
             if (lbl_1_bss_9DC.modeNo < 0) {
@@ -3324,7 +3324,7 @@ void MdMicBoardAppear(OMOBJ *obj)
     for (i = 0; i < 3; i++) {
         MdMicPanelSpinIn(i + 11, obj->work[0], 10, &lbl_1_data_8BC[i + 1], 1.25f);
     }
-    if (++obj->work[0] > 10) {
+    if (obj->work[0]++ > 10) {
         Hu3DZClearLayerSet(2);
         MdMicDescFadeIn(lbl_1_bss_9DC.modeNo);
         obj->objFunc = NULL;
@@ -3341,7 +3341,7 @@ void MdMicPicClose(OMOBJ *obj)
             MdMicPicFadeOutStart();
         }
     }
-    if (++obj->work[0] > 30) {
+    if (obj->work[0]++ > 30) {
         obj->objFunc = NULL;
         MdMicPanelStatSet(1);
     }
@@ -3421,7 +3421,7 @@ void MdMicHandicapSelect(OMOBJ *obj)
 {
     HuVecF pos;
 
-    if (++obj->work[0] >= 10) {
+    if (obj->work[0]++ >= 10) {
         if (HuPadDStkRep[0] & PAD_BUTTON_LEFT) {
             lbl_1_bss_9DC.handicapCursor--;
             if (lbl_1_bss_9DC.handicapCursor < 0) {
