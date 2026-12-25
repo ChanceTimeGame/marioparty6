@@ -487,6 +487,453 @@ s32 fn_1_78C(s32 no, M678_ITEM *(*outField)[30], s32 mode, s32 groupNo, s32 *out
     return best;
 }
 
+/* Players: stick and buttons (or the computer), the cursor, and the blocks it holds */
+void fn_1_1BC8(OMOBJ *obj)
+{
+    M678_ITEM *joinItem[102];
+    s32 joinDir[102];
+    M678_WORK *works[2];
+    M678_WORK *work;
+    float stkX;
+    float stkY;
+    s32 hold;
+    s32 raise;
+    s32 holdDown;
+    s32 raiseDown;
+    s32 btnX;
+    s32 btnY;
+    s32 unk138;
+    s32 playerNo;
+    M678_WORK *workP;
+    s32 no;
+    s32 i;
+    s32 j;
+    s32 num;
+
+    work = obj->data;
+    stkX = 0.0f;
+    stkY = 0.0f;
+    hold = 0;
+    raise = 0;
+    holdDown = 0;
+    raiseDown = 0;
+    btnX = 0;
+    btnY = 0;
+    unk138 = 0;
+    playerNo = work->no;
+    if (work->no == 0) {
+        lbl_1_bss_154 = MgSeqModeGet();
+        lbl_1_bss_C[0] = MgSeqFrameNoGet();
+        for (i = 0; i < lbl_1_bss_8; i++) {
+            works[i] = lbl_1_bss_15C[i]->data;
+        }
+        for (no = 0; no < lbl_1_bss_8; no++) {
+            s32 columnNum;
+            s32 rowNum;
+            float moveX;
+            float moveY;
+
+            workP = works[no];
+            columnNum = 6;
+            rowNum = 15;
+            stkX = 0.0f;
+            stkY = 0.0f;
+            hold = 0;
+            raise = 0;
+            holdDown = 0;
+            raiseDown = 0;
+            btnX = 0;
+            btnY = 0;
+            unk138 = 0;
+            if ((lbl_1_bss_0 == 2 || lbl_1_bss_0 == 5) && lbl_1_data_F0[no] > 0) {
+                if (workP->padNo != -1) {
+                    float len;
+
+                    stkX = HuPadStkXf[workP->padNo];
+                    stkY = -HuPadStkYf[workP->padNo];
+                    len = sqrtf(stkX * stkX + stkY * stkY);
+                    if (len < 0.75f) {
+                        if (fabs(stkX) < fabs(stkY)) {
+                            stkX = 0.0f;
+                        } else {
+                            stkY = 0.0f;
+                        }
+                    }
+                    stkX = (stkX < -0.2f) ? -1 : ((stkX > 0.2f) ? 1 : 0);
+                    stkY = (stkY < -0.2f) ? -1 : ((stkY > 0.2f) ? 1 : 0);
+                    if (stkX == 0.0f && stkY == 0.0f) {
+                        stkX = ((HuPadBtn[workP->padNo] & PAD_BUTTON_RIGHT) ? 1 : 0) - ((HuPadBtn[workP->padNo] & PAD_BUTTON_LEFT) ? 1 : 0);
+                        stkY = ((HuPadBtn[workP->padNo] & PAD_BUTTON_DOWN) ? 1 : 0) - ((HuPadBtn[workP->padNo] & PAD_BUTTON_UP) ? 1 : 0);
+                    }
+                    hold = HuPadBtn[workP->padNo] & PAD_BUTTON_A;
+                    raise = HuPadBtn[workP->padNo] & PAD_BUTTON_B;
+                    holdDown = HuPadBtnDown[workP->padNo] & PAD_BUTTON_A;
+                    raiseDown = HuPadBtnDown[workP->padNo] & PAD_BUTTON_B;
+                    btnX = (HuPadBtnDown[workP->padNo] & (PAD_BUTTON_A | PAD_BUTTON_X)) | (HuPadSubStkXf[workP->padNo] < -0.5f || HuPadSubStkXf[workP->padNo] > 0.5f);
+                    btnY = (HuPadBtnDown[workP->padNo] & (PAD_BUTTON_B | PAD_BUTTON_Y)) | (HuPadSubStkYf[workP->padNo] < -0.5f || HuPadSubStkYf[workP->padNo] > 0.5f);
+                } else if (workP->padNo == -1) {
+                    s32 unkFF8[4] = { 20, 20, 10, 0 };
+                    s32 waitFew[4] = { 90, 60, 40, 10 };
+                    s32 wait[4] = { 90, 60, 50, 20 };
+                    s32 holdWait[4] = { 30, 20, 16, 13 };
+                    s32 dropWait[4] = { 30, 15, 10, 10 };
+                    s32 bestNo;
+                    s32 score;
+                    s32 bestScore;
+                    s32 bestMove;
+                    s32 comMove;
+
+                    switch (workP->comMode) {
+                        case 0:
+                            workP->comTime++;
+                            for (i = 0, j = 0; i < 102; i++) {
+                                j += (lbl_1_bss_70A8[no][i].type && lbl_1_bss_70A8[no][i].unk34 == 0);
+                            }
+                            if (j < 24) {
+                                raise = 1;
+                            } else if ((lbl_1_data_C0[no] == 0 && workP->comTime >= waitFew[workP->dif]) || workP->comTime >= wait[workP->dif]) {
+                                fn_1_78C(no, NULL, 0, -1, NULL);
+                                workP->comMode = 1;
+                                workP->comTime = 0;
+                            }
+                            break;
+                        case 1:
+                            bestNo = -1;
+                            bestScore = -100000;
+                            comMove = -1;
+                            for (i = 0; i < lbl_1_bss_2D0[no][0]; i++) {
+                                if (!lbl_1_bss_2E0[no][0][i].parent && lbl_1_bss_2E0[no][0][i].first->unk34 <= 0
+                                    && (lbl_1_bss_2E0[no][0][i].first->type == 1 || lbl_1_bss_2E0[no][0][i].first->type == 4)) {
+                                    score = fn_1_78C(no, NULL, 1, i, &comMove);
+                                    if (score + rand8() % 2 > bestScore) {
+                                        bestNo = i;
+                                        bestScore = score;
+                                        bestMove = comMove;
+                                    }
+                                }
+                            }
+                            if (bestNo != -1) {
+                                s32 minDist = 1000;
+                                M678_ITEM *comItem;
+
+                                workP->comMode = 2;
+                                workP->comTime = 0;
+                                workP->comMove = bestMove;
+                                for (comItem = lbl_1_bss_2E0[no][0][bestNo].first; comItem; comItem = comItem->comNext[0]) {
+                                    s32 distX = fabs(comItem->x - workP->x);
+                                    s32 distY = fabs(comItem->y - workP->y);
+                                    s32 dist = ((distX == 0) ? 0 : distX + 1) + ((distY == 0) ? 0 : distY + 1);
+
+                                    if (dist < minDist && comItem->y < 14.0f) {
+                                        workP->comItem = comItem;
+                                        minDist = dist;
+                                    }
+                                }
+                            } else {
+                                workP->comMode = 0;
+                                workP->comTime = 0;
+                            }
+                            break;
+                        case 2:
+                            if (workP->comItem->type == 0 || workP->comItem->unk34 > 0 || (workP->comItem->type != 1 && workP->comItem->type != 4)
+                                || workP->comItem->y >= 14.0f || workP->comItem->x < 0.0f || workP->comItem->x >= 6.0f) {
+                                workP->comMode = 0;
+                                workP->comTime = 0;
+                            } else if (workP->comItem->state == 0) {
+                                workP->comTime++;
+                                stkX = (s32)(workP->comItem->x - workP->x);
+                                stkY = (s32)(workP->comItem->y - workP->y);
+                                stkX = (stkX < 0.0f) ? -1.0f : ((stkX > 0.0f) ? 1.0f : stkX);
+                                stkY = (stkY < 0.0f) ? -1.0f : ((stkY > 0.0f) ? 1.0f : stkY);
+                                if (stkX == 0.0f && stkY == 0.0f && workP->comItem->state == 0) {
+                                    holdDown = hold = 1;
+                                    workP->comMode = 3;
+                                    workP->comTime = 0;
+                                    workP->comX = -1;
+                                }
+                            }
+                            break;
+                        case 3:
+                            workP->comTime++;
+                            if (lbl_1_data_A8[no] == 0) {
+                                workP->comMode = 2;
+                                workP->comTime = 100;
+                            } else {
+                                hold = 1;
+                                if (workP->comTime >= holdWait[workP->dif]) {
+                                    if (workP->comX == -1) {
+                                        workP->comX = workP->x + workP->comMove;
+                                    }
+                                    stkX = (s32)(workP->comX - workP->x);
+                                    stkX = (stkX < 0.0f) ? -1.0f : ((stkX > 0.0f) ? 1.0f : stkX);
+                                    if ((workP->x + lbl_1_bss_6D70[no] <= 0.0f && stkX < 0.0f) || (workP->x + lbl_1_bss_6D68[no] >= 6.0f && stkX > 0.0f) || stkX == 0.0f) {
+                                        workP->comMode = 4;
+                                        workP->comTime = 0;
+                                    }
+                                }
+                            }
+                            break;
+                        case 4:
+                            workP->comTime++;
+                            if (lbl_1_data_A8[no] == 0) {
+                                workP->comMode = 2;
+                                workP->comTime = 100;
+                            } else if (workP->comTime < dropWait[workP->dif]) {
+                                hold = 1;
+                            } else {
+                                workP->comMode = 0;
+                                workP->comTime = 0;
+                            }
+                            break;
+                    }
+                }
+            }
+            if (raise && lbl_1_data_80[no] == 0 && !lbl_1_bss_66F0[no]) {
+                lbl_1_data_80[no] = 2;
+                lbl_1_data_88[no] = 0;
+                if (lbl_1_data_88[no] == 0 && lbl_1_data_90[no] > 1 && lbl_1_bss_174[no + 30].num < 3) {
+                    lbl_1_bss_174[no + 30].num++;
+                }
+            }
+            if ((workP->state == 3 || workP->state == 4) && workP->time <= 15) {
+                stkX = stkY = hold = holdDown = 0;
+            }
+            moveX = (stkX <= -0.5f && workP->x > 0.0f) ? -1 : ((stkX >= 0.5f && workP->x < columnNum - 1) ? 1 : 0);
+            moveY = (stkY <= -0.5f && workP->y > 0.0f) ? -1 : ((stkY >= 0.5f && workP->y < rowNum - 1) ? 1 : 0);
+            workP->moveTime = (workP->moveX == moveX && workP->moveY == moveY) ? workP->moveTime + 1 : ((moveX != 0.0f || moveY != 0.0f) ? 1 : 0);
+            workP->moveX = moveX;
+            workP->moveY = moveY;
+            if (workP->moveTime == 1 || (workP->moveTime >= 10 && workP->moveTime % 3 == 0)) {
+                workP->x += moveX;
+                workP->y += moveY;
+            }
+            workP->x = (s32)(0.5f + workP->x);
+            workP->x = (workP->x < 0.0f) ? 0.0f : ((workP->x > 5.0f) ? 5.0f : workP->x);
+            workP->y = (s32)(0.5f + workP->y);
+            workP->y = (workP->y < 0.0f) ? 0.0f : ((workP->y > 13.0f) ? 13.0f : workP->y);
+            if ((workP->x != workP->oldX || workP->y != workP->oldY) && lbl_1_bss_154 > 2 && lbl_1_bss_174[no].num < 3) {
+                lbl_1_bss_174[no].num++;
+            }
+            {
+                s32 timeMax[5] = { 255, 30, 30, 15, 15 };
+
+                workP->time += (workP->time < timeMax[workP->state]);
+                if (workP->time >= timeMax[workP->state] && workP->state != 0 && workP->state != 1) {
+                    workP->state = 0;
+                    workP->time = 0;
+                }
+            }
+            if (lbl_1_data_A8[no] > 0) {
+                workP->x = (workP->x + lbl_1_bss_6D70[no] < 0.0f) ? -lbl_1_bss_6D70[no] : workP->x;
+                workP->y = (workP->y + lbl_1_bss_6D60[no] < 0.0f) ? -lbl_1_bss_6D60[no] : workP->y;
+                workP->x = (workP->x + lbl_1_bss_6D68[no] > 6.0f) ? 6.0f - lbl_1_bss_6D68[no] : workP->x;
+                workP->y = (workP->y + lbl_1_bss_6D58[no] > 15.0f) ? 15.0f - lbl_1_bss_6D58[no] : workP->y;
+                for (i = 0; i < lbl_1_data_A8[no]; i++) {
+                    M678_ITEM *heldP = lbl_1_bss_6D78[no][i];
+
+                    heldP->x += workP->x - workP->oldX;
+                    heldP->y += workP->y - workP->oldY;
+                }
+            }
+            if (hold && lbl_1_data_A8[no] == 0 && workP->state != 3 && workP->state != 4) {
+                M678_ITEM *holdP = NULL;
+
+                num = 0;
+                for (i = 0; i < 102; i++) {
+                    M678_ITEM *itemP = &lbl_1_bss_70A8[no][i];
+
+                    if (itemP->type && itemP->type == 1 && itemP->color && itemP->state == 0 && itemP->unk14 > 0 && itemP->unk34 == 0 && itemP->unk18 == 0
+                        && itemP->x == workP->x && itemP->y == workP->y && itemP->velY == 0.0f) {
+                        itemP->unk80 = 1;
+                        joinItem[0] = holdP = itemP;
+                        joinDir[0] = 0;
+                        num = 1;
+                        itemP->state = 5;
+                        itemP->unk18 = 0;
+                        lbl_1_bss_6D78[no][lbl_1_data_A8[no]] = itemP;
+                        lbl_1_data_A8[no]++;
+                        break;
+                    }
+                    if (holdDown && itemP->type && itemP->type == 4 && itemP->x == workP->x && itemP->y - 0.4f <= workP->y && workP->y <= 0.4f + itemP->y) {
+                        workP->state = 3;
+                        workP->time = 0;
+                        workP->power = 1.0f;
+                        holdP = NULL;
+                        if (lbl_1_bss_174[no + 2].num < 3) {
+                            lbl_1_bss_174[no + 2].num++;
+                        }
+                        break;
+                    }
+                }
+                if (holdP) {
+                    M678_GROUP *groupP;
+                    M678_ITEM *nextP;
+                    M678_ITEM *joinP;
+                    s32 found;
+                    s32 k;
+                    s32 dir;
+                    s32 l;
+
+                    for (groupP = holdP->group; groupP && groupP->parent; groupP = groupP->parent) {
+                    }
+                    if (groupP) {
+                        for (nextP = groupP->first; nextP; nextP = nextP->next) {
+                            if (nextP != holdP && nextP->type && nextP->type == 1 && nextP->color == holdP->color && nextP->state == 0 && nextP->unk14 > 0
+                                && nextP->unk34 == 0 && nextP->unk18 == 0 && nextP->y - (s32)(1000.0f + nextP->y) == holdP->y - (s32)(1000.0f + holdP->y)
+                                && nextP->velY == holdP->velY) {
+                                joinItem[num] = nextP;
+                                joinDir[num] = 0;
+                                nextP->unk80 = 0;
+                                num++;
+                            }
+                        }
+                        do {
+                            found = 0;
+                            for (k = 0; k < num; k++) {
+                                nextP = joinItem[k];
+                                if (nextP->unk80 && (joinDir[k] & 15) == 0) {
+                                    for (dir = 0; dir < 4; dir++) {
+                                        s32 ofsX[4] = { -1, 0, 1, 0 };
+                                        s32 ofsY[4] = { 0, -1, 0, 1 };
+
+                                        if (((1 << dir) & joinDir[k]) == 0) {
+                                            joinDir[k] |= 1 << dir;
+                                            for (l = 0; l < num; l++) {
+                                                joinP = joinItem[l];
+                                                if (joinP->unk80 == 0 && joinP->x == nextP->x + ofsX[dir] && joinP->y == nextP->y + ofsY[dir]) {
+                                                    joinP->unk80 = 1;
+                                                    joinP->state = 5;
+                                                    joinP->unk18 = 0;
+                                                    lbl_1_bss_6D78[no][lbl_1_data_A8[no]] = joinP;
+                                                    lbl_1_data_A8[no]++;
+                                                    found = 1;
+                                                    break;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        } while (found);
+                    }
+                    lbl_1_bss_6D70[no] = lbl_1_bss_6D60[no] = 65536.0f;
+                    lbl_1_bss_6D68[no] = lbl_1_bss_6D58[no] = -65536.0f;
+                    for (j = 0; j < lbl_1_data_A8[no]; j++) {
+                        M678_ITEM *heldP = lbl_1_bss_6D78[no][j];
+
+                        lbl_1_bss_6D70[no] = (heldP->x - workP->x < lbl_1_bss_6D70[no]) ? heldP->x - workP->x : lbl_1_bss_6D70[no];
+                        lbl_1_bss_6D60[no] = (heldP->y - workP->y < lbl_1_bss_6D60[no]) ? heldP->y - workP->y : lbl_1_bss_6D60[no];
+                        lbl_1_bss_6D68[no] = (1.0f + heldP->x - workP->x > lbl_1_bss_6D68[no]) ? 1.0f + heldP->x - workP->x : lbl_1_bss_6D68[no];
+                        lbl_1_bss_6D58[no] = (1.0f + heldP->y - workP->y > lbl_1_bss_6D58[no]) ? 1.0f + heldP->y - workP->y : lbl_1_bss_6D58[no];
+                        lbl_1_bss_6A28[no][j] = heldP->x - workP->x;
+                        lbl_1_bss_66F8[no][j] = heldP->y - workP->y;
+                    }
+                    workP->state = 1;
+                    workP->time = 0;
+                    if (lbl_1_bss_174[no + 2].num < 3) {
+                        lbl_1_bss_174[no + 2].num++;
+                    }
+                }
+            } else if (workP->state == 3 || workP->state == 4) {
+                if (workP->time == 7) {
+                    M678_ITEM *starP = NULL;
+
+                    for (i = 0; i < 102; i++) {
+                        M678_ITEM *itemP = &lbl_1_bss_70A8[no][i];
+
+                        if (itemP->type && itemP->type == 4 && itemP->x == workP->x && 0.4f + itemP->y >= workP->y && workP->y >= itemP->y - 0.4f) {
+                            if (starP && fabs(itemP->y - workP->y) >= fabs(starP->y - workP->y)) {
+                                continue;
+                            }
+                            starP = itemP;
+                        }
+                    }
+                    if (starP) {
+                        starP->unk34 = lbl_1_data_130[no];
+                        if (lbl_1_bss_174[no + 28].num < 3) {
+                            lbl_1_bss_174[no + 28].num++;
+                        }
+                    }
+                }
+            } else if (lbl_1_data_A8[no] > 0 && hold == 0) {
+                float speed[6];
+                float floorY[6] = { 0.0f };
+                s32 fallNum[6] = { 0 };
+
+                for (i = 0; i < 6; i++) {
+                    speed[i] = -65536.0f;
+                    floorY[i] = 15.0f;
+                }
+                for (j = 0; j < 3; j++) {
+                    for (i = 0; i < 102; i++) {
+                        if (lbl_1_bss_70A8[no][i].type) {
+                            if (j == 0 && lbl_1_bss_70A8[no][i].state == 6) {
+                                fallNum[(s32)lbl_1_bss_70A8[no][i].x]++;
+                            }
+                            if ((s32)lbl_1_bss_70A8[no][i].x >= 0 && (s32)lbl_1_bss_70A8[no][i].x < 6) {
+                                if (j == 0 && (lbl_1_bss_70A8[no][i].state == 0 || lbl_1_bss_70A8[no][i].state == 4)) {
+                                    floorY[(s32)lbl_1_bss_70A8[no][i].x] = (floorY[(s32)lbl_1_bss_70A8[no][i].x] < lbl_1_bss_70A8[no][i].y) ? floorY[(s32)lbl_1_bss_70A8[no][i].x] : lbl_1_bss_70A8[no][i].y;
+                                } else if (j == 1 && lbl_1_bss_70A8[no][i].state == 3) {
+                                    s32 column = lbl_1_bss_70A8[no][i].x;
+                                    float t = -speed[column] / ((lbl_1_bss_70A8[no][i].state == 6) ? 0.03125f : 0.015625f);
+                                    float y = lbl_1_bss_70A8[no][i].y + t * ((lbl_1_bss_70A8[no][i].velY + lbl_1_bss_70A8[no][i].velY + (t - 1.0f) * ((lbl_1_bss_70A8[no][i].state == 6) ? 0.03125f : 0.015625f)) / 2.0f);
+
+                                    if (j == 1) {
+                                        floorY[column] = (y < floorY[column] - 1.0f) ? y : floorY[column] - 1.0f;
+                                    } else {
+                                        floorY[column] -= 1.0f;
+                                    }
+                                } else if (j == 2 && (lbl_1_bss_70A8[no][i].state == 6 || (fallNum[(s32)lbl_1_bss_70A8[no][i].x] > 0 && lbl_1_bss_70A8[no][i].state == 5))) {
+                                    floorY[(s32)lbl_1_bss_70A8[no][i].x] -= 1.0f;
+                                }
+                            }
+                        }
+                    }
+                    if (j != 1) {
+                        for (i = 0; i < lbl_1_data_A8[no]; i++) {
+                            s32 unkE8 = 0;
+                            s32 column = lbl_1_bss_6D78[no][i]->x;
+                            float dist = lbl_1_bss_6D78[no][i]->y - (floorY[column] - 1.0f - ((j == 0) ? 0.125f : 0.125f));
+
+                            dist = (dist < 0.0f) ? 0.0f : dist;
+                            speed[column] = (dist > speed[column]) ? dist : speed[column];
+                        }
+                    }
+                    if (j != 1) {
+                        for (i = 0; i < 6; i++) {
+                            speed[i] = -1.0f * ((sqrtf(0.0009765625f + 4.0f * (2.0f * (0.03125f * speed[i]))) - 0.03125f) / 2.0f) - 0.03125f;
+                        }
+                    }
+                }
+                workP->power = 0.0f;
+                if (lbl_1_bss_174[no + 4].num < 3) {
+                    lbl_1_bss_174[no + 4].num++;
+                }
+                for (i = 0; i < lbl_1_data_A8[no]; i++) {
+                    float power = 0.0f;
+                    M678_ITEM *heldP = lbl_1_bss_6D78[no][i];
+
+                    heldP->state = 6;
+                    heldP->x = (s32)(0.5f + heldP->x);
+                    heldP->y = heldP->y;
+                    heldP->velY = speed[(s32)heldP->x];
+                    heldP->unk2C = floorY[(s32)heldP->x];
+                    heldP->unk40 = lbl_1_data_B0[no];
+                    power = (speed[(s32)heldP->x] > -0.075f) ? 0.0f : speed[(s32)heldP->x] / -1.0f;
+                    workP->power = (workP->power < power) ? power : workP->power;
+                }
+                workP->state = (workP->power == 0.0f) ? 0 : 2;
+                workP->time = 0;
+                lbl_1_data_B0[no]++;
+                lbl_1_data_B0[no] %= 0x10000;
+                lbl_1_data_A8[no] = 0;
+            }
+            workP->oldX = workP->x;
+            workP->oldY = workP->y;
+        }
+    }
+}
+
 float fn_1_4DEC(float t, float accel, float flat, float decel)
 {
     float total = decel / 2.0f + (accel / 2.0f + flat);
