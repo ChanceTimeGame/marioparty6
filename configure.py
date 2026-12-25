@@ -694,7 +694,7 @@ config.libs = [
             Object(Matching, "board/tutorial.c"),
             Object(Matching, "board/roulette.c"),
             Object(NonMatching, "board/capselect.c"),
-            Object(NonMatching, "board/capmove.c"),
+            Object(Matching, "board/capmove.c"),
             Object(Matching, "board/capthrow.c"),
             Object(Matching, "board/captrap.c"),
             Object(NonMatching, "board/capspecial.c"),
