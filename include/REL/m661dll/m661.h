@@ -71,25 +71,26 @@ typedef struct M661Player_s {
     int comStkX; /* 0x70 */
     int comStkY; /* 0x74 */
     s16 comStat; /* 0x78 */
-    s16 unk7A; /* 0x7A */
+    s16 comMode; /* 0x7A */
     s16 unk7C; /* 0x7C */
     s16 comMoveMode; /* 0x7E */
     HuVecF comPos; /* 0x80 */
     HuVecF unk8C; /* 0x8C */
     float comSpeed; /* 0x98 */
     float comRadius; /* 0x9C */
-    float unkA0; /* 0xA0 */
-    s16 unkA4; /* 0xA4 */
-    s16 unkA6; /* 0xA6 */
+    s16 unkA0; /* 0xA0 */
+    s16 comRouteNo; /* 0xA2 */
+    s16 comRouteSide; /* 0xA4 */
+    s16 comActMode; /* 0xA6 */
     s16 unkA8; /* 0xA8 */
-    s16 unkAA; /* 0xAA */
-    s16 unkAC; /* 0xAC */
-    s16 unkAE; /* 0xAE */
-    s16 unkB0; /* 0xB0 */
-    s16 unkB2; /* 0xB2 */
-    s16 unkB4; /* 0xB4 */
-    s16 unkB6; /* 0xB6 */
-    s16 unkB8; /* 0xB8 */
+    s16 comPointNo; /* 0xAA */
+    s16 comWaitTimer; /* 0xAC */
+    s16 comStopTimer; /* 0xAE */
+    s16 comStuckF; /* 0xB0 */
+    s16 comBallNo; /* 0xB2 */
+    s16 comRouteCnt; /* 0xB4 */
+    s16 comScoreMax; /* 0xB6 */
+    s16 comAwayRate; /* 0xB8 */
 } M661_PLAYER; /* size 0xBC */
 
 typedef struct M661Motion_s {
@@ -180,15 +181,18 @@ typedef struct M661Game_s {
     HuVecF unk90; /* 0x90 */
     float unk9C; /* 0x9C */
     float unkA0; /* 0xA0 */
-    HuVecF unkA4[17]; /* 0xA4 */
-    s16 unk170[16]; /* 0x170 */
-    float unk190[16]; /* 0x190 */
-    HuVecF unk1D0[5]; /* 0x1D0 */
-    s16 unk20C[4]; /* 0x20C */
-    float unk214[4]; /* 0x214 */
-    HuVecF unk224[3]; /* 0x224 */
-    s16 unk248[2]; /* 0x248 */
-    float unk24C[2]; /* 0x24C */
+    HuVecF areaPos[16]; /* 0xA4: the balls in each sixteenth of the field */
+    HuVecF areaSize; /* 0x164 */
+    s16 areaNum[16]; /* 0x170 */
+    float areaRate[16]; /* 0x190 */
+    HuVecF sidePos[4]; /* 0x1D0: in each quarter */
+    HuVecF sideSize; /* 0x200 */
+    s16 sideNum[4]; /* 0x20C */
+    float sideRate[4]; /* 0x214 */
+    HuVecF goalPos[2]; /* 0x224: in front of each goal */
+    HuVecF goalSize; /* 0x23C */
+    s16 goalNum[2]; /* 0x248 */
+    float goalRate[2]; /* 0x24C */
     u8 unk254[4]; /* 0x254 */
     s32 bgmNo; /* 0x258 */
     s32 bgmId; /* 0x25C */
@@ -322,6 +326,15 @@ typedef struct M661Score_s {
     MGSCORE *score; /* 0x04 */
 } M661_SCORE; /* size 0x08 */
 
+/* A computer player's way through the balls (lbl_1_bss_31D0); the point after the last has wait -1. */
+typedef struct M661Route_s {
+    HuVecF pos[20]; /* 0x000 */
+    float speed[20]; /* 0x0F0 */
+    s16 wait[20]; /* 0x140 */
+} M661_ROUTE; /* size 0x168 */
+
+#define M661_ROUTE_MAX 16
+
 /* m661.c (0x0-) */
 void ObjectSetup(void);
 void fn_1_118(s16 mode, s16 frameNo);
@@ -394,16 +407,24 @@ s16 fn_1_AAB4(void);
 
 /* end.c (0xBA38-): the hooks (s32) are called unprototyped by m661.c: not declared here */
 
-/* com.c (0xC8D4-)*/
+/* com.c (0xC8D4-) */
 void fn_1_C8D4(void);
 void fn_1_20D74(void);
 s16 fn_1_20E50(M661_PLAYER *player, s16 stopF);
+s16 fn_1_20F90(M661_PLAYER *player);
+s16 fn_1_21F24(M661_PLAYER *player, s16 nearF);
+s16 fn_1_22C70(M661_PLAYER *player);
+void fn_1_23248(void);
+void fn_1_238E0(M661_PLAYER *player);
+void fn_1_243E8(M661_PLAYER *player);
+s16 fn_1_24470(HuVecF pos);
 
 /* score.c (0x249A8-) */
 void fn_1_249A8(void);
 
 extern s32 lbl_1_data_100[35];
 
+extern M661_ROUTE lbl_1_bss_31D0[M661_ROUTE_MAX][2];
 extern s16 lbl_1_bss_31C8;
 extern OMOBJMAN *lbl_1_bss_31C0;
 extern M661_CAMERAWORK lbl_1_bss_3078;

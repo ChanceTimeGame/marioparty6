@@ -102,8 +102,8 @@ s32 fn_1_88B8(void)
     fn_1_A6C0();
     fn_1_249A8();
     lbl_1_bss_196C.timer = fn_1_2FC4(0, 20, 0, 288.0f, 64.0f);
-    lbl_1_bss_1C04[0].unkA4 = 2;
-    lbl_1_bss_1C04[1].unkA4 = 2;
+    lbl_1_bss_1C04[0].comRouteSide = 2;
+    lbl_1_bss_1C04[1].comRouteSide = 2;
     return 0;
 }
 
@@ -294,12 +294,12 @@ void fn_1_949C(void)
         Hu3DModelTPLvlSet(lbl_1_bss_1E3C[no].mdlId, 0.0f);
         lbl_1_bss_1E3C[no].pos.x = -1000.0f;
         count = 0;
-        base.x = lbl_1_bss_196C.unkA4[j / 4].x;
-        base.z = lbl_1_bss_196C.unkA4[j / 4].z;
+        base.x = lbl_1_bss_196C.areaPos[j / 4].x;
+        base.z = lbl_1_bss_196C.areaPos[j / 4].z;
         do {
-            pos.x = base.x + fn_1_3D04(lbl_1_bss_196C.unkA4[16].x);
+            pos.x = base.x + fn_1_3D04(lbl_1_bss_196C.areaSize.x);
             pos.y = -50.0f;
-            pos.z = base.z + fn_1_3D04(lbl_1_bss_196C.unkA4[16].z);
+            pos.z = base.z + fn_1_3D04(lbl_1_bss_196C.areaSize.z);
             for (k = 35, hitF = 0; k < 113; k++) {
                 dir.x = pos.x - lbl_1_bss_1E3C[k].pos.x;
                 dir.z = pos.z - lbl_1_bss_1E3C[k].pos.z;
