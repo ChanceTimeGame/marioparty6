@@ -42,6 +42,7 @@ public:
     void setProc(ProcFunc proc) { m_proc = proc; }
     bool isProc(ProcFunc proc) { return m_proc == proc; }
     bool isIdle() { return isProc(&CPlayer::procNone); }
+    const Vec &getPos() const { return m_path.getPos(); }
     int getRope() { return m_rope.get(); }
 
     void onReady(const CEvent *event);

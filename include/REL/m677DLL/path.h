@@ -12,6 +12,7 @@ class CPath {
 public:
     CPath();
     CPath(const Vec *pos, float speed);
+    const Vec &getPos() const { return m_pos; }
     void setSpeed(float speed); /* metres per second */
     float getAngle();
     bool isEnd();

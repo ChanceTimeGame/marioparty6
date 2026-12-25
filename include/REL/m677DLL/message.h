@@ -36,7 +36,7 @@ private:
     void procSpeakerOut();
     void procTurnOut();
 
-    bool isMessEnd() { return HuWinStatGet(m_winNo) == 0; }
+    bool isMessBusy() { return HuWinStatGet(m_winNo) != 0; }
     void setProc(ProcFunc proc) { m_proc = proc; }
 
     ProcFunc m_proc;         /* 0x00 */
