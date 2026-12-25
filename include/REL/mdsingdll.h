@@ -86,6 +86,29 @@ typedef struct MdSingModel_s {
     s16 unk32[3]; //0x32
 } MDSING_MODEL; //size 0x38
 
+/* lbl_1_data_0: the prizes listed on the results of a solo game, in list order */
+typedef struct MdSingPrize_s {
+    s16 flagNo; //0x00 GW_SINGLE_PRIZE_FLAG, -1 for lines without one
+    s16 type; //0x02 -1 end, 0 prize, 1 heading, 10-19 lines computed from the game
+    s32 mess; //0x04
+    s32 helpMess; //0x08
+    s16 num; //0x0C stars
+} MDSING_PRIZE; //size 0x10
+
+/* lbl_1_bss_880 (prizes), lbl_1_bss_480 (minigames): lines of the result lists */
+typedef struct MdSingListLine_s {
+    s32 mess; //0x00 -1 for an empty line
+    s16 num; //0x04
+    s16 titleF; //0x06
+} MDSING_LISTLINE; //size 0x8
+
+/* lbl_1_bss_3E4: star model and number of a list line, [8] is the total */
+typedef struct MdSingNum_s {
+    HU3D_MODELID mdlId; //0x00
+    HUSPR_GROUPID grpId; //0x02
+    HUSPRID sprId[6]; //0x04
+} MDSING_NUM; //size 0x10
+
 /* .bss (definition order is the reverse of memory order) */
 extern s32 lbl_1_bss_13A4[5];
 extern HU3D_LIGHTID lbl_1_bss_13A0[1];
@@ -104,6 +127,22 @@ extern MDSING_PATH lbl_1_bss_CF4[4];
 extern HuVecF lbl_1_bss_CDC[2];
 extern HuVecF lbl_1_bss_CAC[4];
 extern float lbl_1_bss_C94[6];
+extern HUWINID lbl_1_bss_C80[10];
+extern MDSING_LISTLINE lbl_1_bss_880[128];
+extern MDSING_LISTLINE lbl_1_bss_480[128];
+extern s16 lbl_1_bss_47C[2];
+extern ANIMDATA *lbl_1_bss_478;
+extern HUSPR_GROUPID lbl_1_bss_474;
+extern MDSING_NUM lbl_1_bss_3E4[9];
+extern ANIMDATA *lbl_1_bss_3E0;
+extern s16 lbl_1_bss_3D8;
+extern s16 lbl_1_bss_358[64];
+extern HuVecF lbl_1_bss_58[64];
+extern s16 lbl_1_bss_4C;
+extern s16 lbl_1_bss_4A;
+extern s16 lbl_1_bss_48;
+extern s16 lbl_1_bss_40;
+extern s16 lbl_1_bss_3E;
 extern s16 lbl_1_bss_3C;
 extern OMOBJ *lbl_1_bss_38;
 extern s16 lbl_1_bss_34;
@@ -123,6 +162,7 @@ extern OMOBJ *lbl_1_bss_4;
 extern OMOBJMAN *lbl_1_bss_0;
 
 /* .data */
+extern MDSING_PRIZE lbl_1_data_0[50];
 extern s32 lbl_1_data_320[3];
 extern s32 lbl_1_data_32C[25];
 extern s16 lbl_1_data_390[10];
@@ -461,12 +501,45 @@ void MdSingRetryProc(void);
 void MdSingRetryInit(void);
 void MdSingDataClose(void);
 void fn_1_16E70(OMOBJ *obj);
-/* parts 2 and 3: declared by their owners */
+/* part 2 */
 void fn_1_18DB0(OMOBJ *obj, MDSING_CAMERA *camera);
+void fn_1_19114(OMOBJ *obj, MDSING_CAMERA *camera);
+void fn_1_1933C(OMOBJ *obj, MDSING_CAMERA *camera);
 void fn_1_193B0(void);
+s32 fn_1_19570(void);
+s32 fn_1_19748(void);
+s16 fn_1_19A20(void);
+s16 fn_1_19D28(void);
+void fn_1_1A494(void);
+s32 fn_1_1A610(void);
+s16 fn_1_1AA1C(s16 backF);
+s16 fn_1_1B5EC(); /* called with 0, which it never reads */
+s16 fn_1_1C138(s16 backF);
+s16 fn_1_1C3A8(s16 backF);
+s16 fn_1_1D174();
+void fn_1_1DCE0(void);
+s16 fn_1_1E104(s16 backF);
+void fn_1_1F30C(void);
 s16 fn_1_20624(s16 flag);
+void fn_1_21940(void);
+void fn_1_229D8(void);
+void fn_1_22C9C(void);
+void fn_1_22CF4(HU3D_MODELID mdlId, HuVecF *base, float x, float y);
+void fn_1_22DF4(HUSPR_GROUPID grpId, s32 memberNo, s16 value);
+void fn_1_22F48(HUSPR_GROUPID grpId, s32 memberNo, s16 value);
+void fn_1_23164(s16 no, s16 value);
+void fn_1_23498(s16 value);
+void fn_1_23874(OMOBJ *obj);
+void fn_1_23924(float ofsY);
+void fn_1_23C24(OMOBJ *obj);
+void fn_1_24674(OMOBJ *obj);
+void fn_1_246F8(OMOBJ *obj);
+/* part 3: declared by its owner */
+s16 fn_1_256A8(void);
 
 /* @@EFFECT@@ effect.c functions used by mdsing.c */
+void fn_1_34958(void);
+void fn_1_34A18(HuVecF *pos);
 void fn_1_323A8(s16 no, HuVecF *pos, s16 mode);
 void fn_1_33264(OMOBJMAN *objman);
 void fn_1_33FC0(HuVecF *pos);
