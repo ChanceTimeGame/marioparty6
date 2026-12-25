@@ -7,15 +7,7 @@ double sin(double x);
 double cos(double x);
 float sqrtf(float x);
 double atan2(double y, double x);
-/* callers in mdpresult.c pass an s16 memberNo (the header's view); the definitions here
-   take an int, as their code shows */
-#define fn_1_20208 fn_1_20208_proto
-#define fn_1_2035C fn_1_2035C_proto
 #include "REL/mdpresultdll.h"
-#undef fn_1_20208
-#undef fn_1_2035C
-void fn_1_20208(HUSPR_GROUPID grpId, s32 memberNo, s16 value);
-void fn_1_2035C(HUSPR_GROUPID grpId, s32 memberNo, s16 value);
 #include "game/data.h"
 #include "game/hsfex.h"
 #include "game/hu3d.h"
@@ -173,35 +165,35 @@ void fn_1_20188(HUSPR_GROUPID grpId, u32 attr)
     }
 }
 
-void fn_1_20208(HUSPR_GROUPID grpId, s32 memberNo, s16 value)
+void fn_1_20208(HUSPR_GROUPID grpId, s16 memberNo, s16 value)
 {
     s16 digit = value / 100;
-    HuSprBankSet(grpId, memberNo, digit);
+    HuSprBankSet(grpId, memberNo + 0, digit);
     if (digit == 0) {
-        HuSprBankSet(grpId, memberNo, 10);
+        HuSprBankSet(grpId, memberNo + 0, 10);
     }
     digit = (value - digit * 100) / 10;
     HuSprBankSet(grpId, memberNo + 1, digit);
     if (digit == 0 && value / 100 == 0) {
         HuSprAttrSet(grpId, memberNo + 1, HUSPR_ATTR_DISPOFF);
     }
-    digit = value - (value / 10) * 10;
+    digit = value % 10;
     HuSprBankSet(grpId, memberNo + 2, digit);
 }
 
-void fn_1_2035C(HUSPR_GROUPID grpId, s32 memberNo, s16 value)
+void fn_1_2035C(HUSPR_GROUPID grpId, s16 memberNo, s16 value)
 {
     s16 digit = value / 100;
-    HuSprBankSet(grpId, memberNo, digit);
+    HuSprBankSet(grpId, memberNo + 0, digit);
     if (digit == 0) {
-        HuSprAttrSet(grpId, memberNo, HUSPR_ATTR_DISPOFF);
+        HuSprAttrSet(grpId, memberNo + 0, HUSPR_ATTR_DISPOFF);
     }
     digit = (value - digit * 100) / 10;
     HuSprBankSet(grpId, memberNo + 1, digit);
     if (digit == 0 && value / 100 == 0) {
         HuSprAttrSet(grpId, memberNo + 1, HUSPR_ATTR_DISPOFF);
     }
-    digit = value - (value / 10) * 10;
+    digit = value % 10;
     HuSprBankSet(grpId, memberNo + 2, digit);
 }
 

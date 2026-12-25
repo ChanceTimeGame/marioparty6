@@ -2554,7 +2554,7 @@ config.libs = [
         "mdpresultdll",
         objects={
             Object(NonMatching, "REL/mdpresultdll/mdpresult.c"),
-            Object(NonMatching, "REL/mdpresultdll/effect.c"),
+            Object(Matching, "REL/mdpresultdll/effect.c"),
         },
     ),
     Rel(
