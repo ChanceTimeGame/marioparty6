@@ -66,7 +66,7 @@ CSpot::~CSpot()
 
 void CSpot::on_update()
 {
-    UpdateLerp(m_radius);
+    m_radius.update();
 
     float scale = m_radius.get() / 100.0;
 

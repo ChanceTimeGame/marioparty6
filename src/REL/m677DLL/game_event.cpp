@@ -1,7 +1,7 @@
 /* game_event.cpp */
 #include "REL/m677DLL/game_event.h"
+#include "REL/m677DLL/camera_obj.h"
 #include "REL/m677DLL/rope_select.h"
-#include "REL/m677DLL/part1.h"
 
 namespace m677 {
 

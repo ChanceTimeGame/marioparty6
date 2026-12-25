@@ -21,17 +21,10 @@ static Vec s_place[] = {
 };
 static float s_length[] = { MeterToCm(15.0f), MeterToCm(12.0f), MeterToCm(12.0f), MeterToCm(15.0f) };
 
-static inline Vec AddCircle(Vec &pos, const float &angle, double r)
+static inline void AddCircle(Vec &pos, const float &angle, double r)
 {
     pos.x += r * cos(DEG_TO_RAD(angle));
     pos.z += r * sin(DEG_TO_RAD(angle));
-    return pos;
-}
-
-static inline Vec PlaceOf(Vec &out, const Vec &pos)
-{
-    CopyVec(out, pos);
-    return out;
 }
 
 CEvCoinsStolen::CEvCoinsStolen()
@@ -82,7 +75,7 @@ void CEvCoinsStolen::init()
         coin.model->setScale(&scale);
         coin.moveF = true;
     }
-    moveThief(THIEF_INIT);
+    moveBombhey(BOMBHEY_INIT);
 }
 
 void CEvCoinsStolen::updateCoin()
@@ -116,7 +109,7 @@ void CEvCoinsStolen::updateCoin()
             break;
         case COIN_CARRY:
             if (coin.moveF) {
-                m_thief[i].m_model->getObjPos("body", &hand);
+                m_bombhey[i].m_model->getObjPos("body", &hand);
                 hand.y += 120.0;
                 CopyVec(coin.pos, hand);
             }
@@ -140,8 +133,8 @@ void CEvCoinsStolen::updateDust()
 {
     if (m_dustF && m_dust.update()) {
         CPlayer &player = *CPlayer::getInstance();
-        const Vec *playerPos = &player.getPos();
-        Vec pos = *playerPos;
+        const Vec &playerPos = player.getPos();
+        Vec pos = playerPos;
         CEffectMan &effect = *CEffectMan::getInstance();
 
         effect.createDust(&pos, 16, 0.5f, 2.0f, 1);
@@ -197,7 +190,7 @@ void CEvCoinsStolen::procShock()
     CPlayer &player = *CPlayer::getInstance();
 
     if (player.isMotEnd()) {
-        moveThief(THIEF_COME);
+        moveBombhey(BOMBHEY_COME);
         m_timer.set(SecToFrame(2.0));
         setProc(&CEvCoinsStolen::procCome);
     }
@@ -211,7 +204,7 @@ void CEvCoinsStolen::procCome()
         player.shift(0x930000, 16.0f, 0.0f, HU3D_MOTATTR_LOOP | 1);
         m_timer.set(SecToFrame(100.0));
     }
-    if (m_thief[0].isArrived()) {
+    if (m_bombhey[0].isArrived()) {
         player.setVoice(true);
         player.shift(0x930017, 16.0f, 0.0f, 0);
         m_timer.set(SecToFrame(2.0));
@@ -224,7 +217,7 @@ void CEvCoinsStolen::procGather()
     CPlayer &player = *CPlayer::getInstance();
 
     if (m_timer.update()) {
-        moveThief(THIEF_WAIT);
+        moveBombhey(BOMBHEY_WAIT);
         m_dustF = true;
         setProc(&CEvCoinsStolen::procFight);
     }
@@ -236,20 +229,20 @@ void CEvCoinsStolen::procFight()
     Vec pos = player.getPos();
     static CCountDown timer(0);
 
-    if (m_thief[0].isArrived()) {
+    if (m_bombhey[0].isArrived()) {
         player.shift(0x93000F, 60.0f, 0.0f, HU3D_MOTATTR_LOOP | 1);
         m_timer.set(SecToFrame(1.0));
         setProc(&CEvCoinsStolen::procTake);
     }
 }
 
-/* one coin for every thief */
+/* one coin for every bombhey */
 void CEvCoinsStolen::procTake()
 {
     if (m_timer.update()) {
         CPlayer::getInstance()->rumble(CPlayerInfo::RUMBLE_MIDDLE, SecToFrame(0.1));
 
-        float angle = DEG_TO_RAD(m_thief[m_coinNo].m_place);
+        float angle = DEG_TO_RAD(m_bombhey[m_coinNo].m_side);
         CCoin &coin = m_coin[m_coinNo];
 
         SetVec(&coin.vel, cos(angle), 1.0, sin(angle));
@@ -271,7 +264,7 @@ void CEvCoinsStolen::procLeave()
     CPlayer &player = *CPlayer::getInstance();
 
     if (m_timer.update()) {
-        moveThief(THIEF_LEAVE);
+        moveBombhey(BOMBHEY_LEAVE);
         player.shift(0x930016, 16.0f, 0.0f, HU3D_MOTATTR_LOOP | 1);
         setProc(&CEvCoinsStolen::procEnd);
     }
@@ -279,49 +272,49 @@ void CEvCoinsStolen::procLeave()
 
 void CEvCoinsStolen::procEnd()
 {
-    if (m_thief[0].isArrived()) {
+    if (m_bombhey[0].isArrived()) {
         setProc(0);
     }
 }
 
-void CEvCoinsStolen::moveThief(int mode)
+void CEvCoinsStolen::moveBombhey(int mode)
 {
     CPlayer &player = *CPlayer::getInstance();
 
     for (int i = 0; i < 6; i++) {
-        CThief &thief = m_thief[i];
+        CBombhey &bombhey = m_bombhey[i];
 
         switch (mode) {
-        case THIEF_INIT: {
+        case BOMBHEY_INIT: {
             Vec pos;
-            Vec center = thief.m_pos;
 
-            CopyVec(pos, center);
-            thief.m_place = 60 * i;
-            CopyVec(thief.m_pos, AddCircle(pos, thief.m_place, 150.0));
+            CopyVec(pos, bombhey.getPos());
+            bombhey.m_side = 60 * i;
+            AddCircle(pos, bombhey.m_side, 150.0);
+            bombhey.setPos(pos);
             break;
         }
-        case THIEF_COME:
-            comeThief(thief, i);
+        case BOMBHEY_COME:
+            comeBombhey(bombhey, i);
             break;
-        case THIEF_WAIT:
-            thief.setProc(&CThief::procCarry);
+        case BOMBHEY_WAIT:
+            bombhey.setProc(&CBombhey::procCharge);
             break;
-        case THIEF_TAKE:
-            m_coin[i].vel.x = 2.0 * cos(DEG_TO_RAD(thief.m_place));
+        case BOMBHEY_TAKE:
+            m_coin[i].vel.x = 2.0 * cos(DEG_TO_RAD(bombhey.m_side));
             m_coin[i].vel.y = 1.0f;
-            m_coin[i].vel.z = 2.0 * sin(DEG_TO_RAD(thief.m_place));
+            m_coin[i].vel.z = 2.0 * sin(DEG_TO_RAD(bombhey.m_side));
             m_coin[i].moveF = true;
             m_coin[i].mode = COIN_JUMP;
             break;
-        case THIEF_LEAVE:
-            leaveThief(thief, i);
+        case BOMBHEY_LEAVE:
+            leaveBombhey(bombhey, i);
             break;
         }
     }
 }
 
-/* the coin jumps from the player to the thief of its number */
+/* the coin jumps from the player to the bombhey of its number */
 void CEvCoinsStolen::jumpCoin(int no)
 {
     CCoin &coin = m_coin[no];
@@ -330,7 +323,7 @@ void CEvCoinsStolen::jumpCoin(int no)
     Vec b;
     float way;
 
-    m_thief[no].m_model->getObjPos("body", &hand);
+    m_bombhey[no].m_model->getObjPos("body", &hand);
     coin.vel.x *= 0.95;
     coin.vel.y -= 0.1;
     coin.vel.z *= 0.95;
@@ -357,7 +350,7 @@ void CEvCoinsStolen::jumpCoin(int no)
 }
 
 /* to the player's rope; 4 and 5 first go around the others */
-void CEvCoinsStolen::comeThief(CThief &thief, int no)
+void CEvCoinsStolen::comeBombhey(CBombhey &bombhey, int no)
 {
     CPlayer &player = *CPlayer::getInstance();
     Vec pos;
@@ -366,8 +359,8 @@ void CEvCoinsStolen::comeThief(CThief &thief, int no)
 
     CopyVec(pos, s_place[player.getRope()]);
     if (player.getRope() == 3) {
-        thief.m_pos.x -= 150.0;
-        thief.m_pos.z -= 150.0;
+        bombhey.m_pos.x -= 150.0;
+        bombhey.m_pos.z -= 150.0;
     }
     if (no == 5) {
         if (player.getRope() <= 1) {
@@ -376,7 +369,8 @@ void CEvCoinsStolen::comeThief(CThief &thief, int no)
             r = 100.0f;
         }
         CopyVec(way, pos);
-        thief.add(AddCircle(way, m_thief[0].m_place, r), thief.m_walkSpeed);
+        AddCircle(way, m_bombhey[0].m_side, r);
+        bombhey.addPath(way, bombhey.m_chargeSpeed);
     }
     if (no == 4) {
         if (player.getRope() >= 2) {
@@ -385,32 +379,38 @@ void CEvCoinsStolen::comeThief(CThief &thief, int no)
             r = 100.0f;
         }
         CopyVec(way, pos);
-        thief.add(AddCircle(way, m_thief[no - 1].m_place, r), thief.m_walkSpeed);
+        AddCircle(way, m_bombhey[no - 1].m_side, r);
+        bombhey.addPath(way, bombhey.m_chargeSpeed);
     }
-    thief.add(AddCircle(pos, thief.m_place, 150.0), thief.m_walkSpeed);
-    thief.setProc(&CThief::procWalk);
+    AddCircle(pos, bombhey.m_side, 150.0);
+    bombhey.addPath(pos, bombhey.m_chargeSpeed);
+    bombhey.setProc(&CBombhey::procTurn);
 }
 
-void CEvCoinsStolen::leaveThief(CThief &thief, int no)
+void CEvCoinsStolen::leaveBombhey(CBombhey &bombhey, int no)
 {
     CPlayer &player = *CPlayer::getInstance();
     Vec pos = s_place[4];
     Vec way;
 
     if (no == 5) {
-        thief.add(PlaceOf(way, m_thief[0].getPos()), thief.m_walkSpeed);
+        CopyVec(way, m_bombhey[0].getPos());
+        bombhey.addPath(way, bombhey.m_chargeSpeed);
     }
     if (no == 4) {
-        thief.add(PlaceOf(way, m_thief[no - 1].getPos()), thief.m_walkSpeed);
+        CopyVec(way, m_bombhey[no - 1].getPos());
+        bombhey.addPath(way, bombhey.m_chargeSpeed);
     }
     if (player.getRope() == 3) {
         Vec side = { 0.0f, 0.0f, 0.0f };
 
         side.x = -150.0f;
         side.z = 1050.0f;
-        thief.add(AddCircle(side, thief.m_place, 150.0), thief.m_walkSpeed);
+        AddCircle(side, bombhey.m_side, 150.0);
+        bombhey.addPath(side, bombhey.m_chargeSpeed);
     }
-    thief.add(AddCircle(pos, thief.m_place, 150.0), thief.m_walkSpeed);
+    AddCircle(pos, bombhey.m_side, 150.0);
+    bombhey.addPath(pos, bombhey.m_chargeSpeed);
 }
 
 } // namespace m677

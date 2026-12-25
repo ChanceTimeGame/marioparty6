@@ -32,6 +32,7 @@ public:
     void add(T v);
     T diff(T v);         /* the shortest signed difference v - m_value */
     T approach(T v, double rate); /* moves m_value toward v by rate times the difference */
+    bool isEqual(T v);
     T wrap(T v);
     T get();
 
@@ -78,6 +79,12 @@ template <class T>
 T CAngle<T>::approach(T v, double rate)
 {
     return m_value = wrap((T)(m_value + rate * diff(v)));
+}
+
+template <class T>
+bool CAngle<T>::isEqual(T v)
+{
+    return m_value == wrap(v);
 }
 
 template <class T>

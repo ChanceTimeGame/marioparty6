@@ -5,7 +5,7 @@
 #include "REL/m677DLL/count_down.h"
 #include "REL/m677DLL/game_event.h"
 #include "REL/m677DLL/model.h"
-#include "REL/m677DLL/thief.h"
+#include "REL/m677DLL/bombhey.h"
 #include <memory>
 
 namespace m677 {
@@ -21,7 +21,7 @@ public:
 
 private:
     enum { COIN_FALL = 1, COIN_JUMP, COIN_CARRY };
-    enum { THIEF_INIT, THIEF_COME, THIEF_WAIT, THIEF_TAKE, THIEF_LEAVE };
+    enum { BOMBHEY_INIT, BOMBHEY_COME, BOMBHEY_WAIT, BOMBHEY_TAKE, BOMBHEY_LEAVE };
 
     /* size 0x38 */
     struct CCoin {
@@ -47,15 +47,15 @@ private:
     void procTake();
     void procLeave();
     void procEnd();
-    void moveThief(int mode);
+    void moveBombhey(int mode);
     void jumpCoin(int no);
-    void comeThief(CThief &thief, int no);
-    void leaveThief(CThief &thief, int no);
+    void comeBombhey(CBombhey &bombhey, int no);
+    void leaveBombhey(CBombhey &bombhey, int no);
     void setProc(ProcFunc proc) { m_proc = proc; }
 
     ProcFunc m_proc;     /* 0x004 */
     CCoin m_coin[20];    /* 0x010 */
-    CThief m_thief[6];   /* 0x470 */
+    CBombhey m_bombhey[6];   /* 0x470 */
     int m_frame;         /* 0x758 */
     bool m_dustF;        /* 0x75C */
     int m_coinNo;        /* 0x760 */

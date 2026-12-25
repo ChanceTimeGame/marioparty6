@@ -57,7 +57,7 @@ void CIcon::on_update()
     PSMTXTranspose(camera, camera);
     updatePos(camera);
     updateRot(camera);
-    setScale(UpdateLerp(m_scale));
+    setScale(m_scale.update());
 }
 
 /* to the left of the rope, further away while it is large */

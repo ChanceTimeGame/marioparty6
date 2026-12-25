@@ -7,7 +7,8 @@
 #include "REL/m677DLL/message.h"
 #include "REL/m677DLL/random.h"
 #include "REL/m677DLL/sound3d.h"
-#include "REL/m677DLL/part1.h"
+#include "REL/m677DLL/camera_obj.h"
+#include "REL/m677DLL/effect_man.h"
 #include <vector>
 
 namespace m677 {

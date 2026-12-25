@@ -10,12 +10,7 @@ public:
     void set(int frame) { m_frame = frame; }
     bool update() /* true on the frame that it reaches 0 */
     {
-        bool end = false;
-
-        if (m_frame > 0 && --m_frame == 0) {
-            end = true;
-        }
-        return end;
+        return m_frame > 0 && --m_frame == 0;
     }
 
 private:

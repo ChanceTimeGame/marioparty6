@@ -1,5 +1,7 @@
 /* world.cpp -- creates the game's objects */
 #include "REL/m677DLL/world.h"
+#include "REL/m677DLL/camera_obj.h"
+#include "REL/m677DLL/effect_man.h"
 #include "REL/m677DLL/event_table.h"
 #include "REL/m677DLL/game_event.h"
 #include "REL/m677DLL/host.h"
@@ -10,13 +12,23 @@
 #include "REL/m677DLL/rope.h"
 #include "REL/m677DLL/util.h"
 #include "REL/m677DLL/rope_select.h"
-#include "REL/m677DLL/part1.h"
-#include "REL/m677DLL/part1ev.h"
+#include "REL/m677DLL/ev_bombhey.h"
+#include "REL/m677DLL/ev_bubble.h"
 #include "REL/m677DLL/ev_coins_get.h"
 #include "REL/m677DLL/ev_coins_stolen.h"
+#include "REL/m677DLL/ev_dossun.h"
+#include "REL/m677DLL/ev_golden_koopa.h"
+#include "REL/m677DLL/ev_jump_up.h"
 #include "REL/m677DLL/ev_kinoko.h"
 #include "REL/m677DLL/ev_koopa.h"
 #include "REL/m677DLL/ev_koopa_bomb.h"
+#include "REL/m677DLL/ev_meteor.h"
+#include "REL/m677DLL/ev_pitfall.h"
+#include "REL/m677DLL/ev_stage_rotation.h"
+#include "REL/m677DLL/ev_tarai.h"
+#include "REL/m677DLL/ev_taru.h"
+#include "REL/m677DLL/ev_togezoh.h"
+#include "REL/m677DLL/ev_wanwan.h"
 #include <vector>
 
 namespace m677 {

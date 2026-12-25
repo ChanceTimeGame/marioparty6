@@ -3,7 +3,8 @@
 #include "REL/m677DLL/event_table.h"
 #include "REL/m677DLL/m677.h"
 #include "REL/m677DLL/sound3d.h"
-#include "REL/m677DLL/part1.h"
+#include "REL/m677DLL/camera_obj.h"
+#include "REL/m677DLL/effect_man.h"
 
 namespace m677 {
 

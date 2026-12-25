@@ -211,7 +211,7 @@ void CPlayer::pullRope()
 {
     CRope *rope = CRope::Get(m_rope.get());
     Vec pos;
-    rope->pull(getHandPos(&pos), UpdateLerp(m_pull));
+    rope->pull(getHandPos(&pos), m_pull.update());
 }
 
 void CPlayer::onReady(const CEvent *event)
