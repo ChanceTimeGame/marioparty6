@@ -1860,7 +1860,7 @@ void fn_1_8B44(void)
 void fn_1_8DB0(void)
 {
     s16 i;
-    for(i=lbl_1_bss_24=lbl_1_bss_26=0; i<4; i++) {
+    for(i=lbl_1_bss_26=lbl_1_bss_24=0; i<4; i++) {
         if(lbl_1_bss_20->type != MG_TYPE_KETTOU) {
             if(GwPlayerConf[i].type == GW_PLAYER_TYPE_MAN) {
                 lbl_1_bss_26 |= HuPadBtn[GwPlayerConf[i].padNo];
