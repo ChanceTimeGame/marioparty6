@@ -65,7 +65,7 @@ typedef struct M617Player_s {
     s16 unk60; /* 0x60 */
     s16 unk62; /* 0x62 */
     u8 unk64[4]; /* 0x64 */
-    s32 unk68; /* 0x68 */
+    char *itemHook; /* 0x68 */
     HuVecF torchPos; /* 0x6C */
     HuVecF torchPosPrev; /* 0x78 */
     HuVecF torchVel; /* 0x84 */
@@ -84,35 +84,45 @@ typedef struct M617Player_s {
     int comStkX; /* 0xE0 */
     int comStkY; /* 0xE4 */
     s16 comStat; /* 0xE8 */
-    u8 unkEA[0x12]; /* 0xEA */
-    HuVecF unkFC; /* 0xFC */
-    u8 unk108[0xC]; /* 0x108 */
-    float unk114; /* 0x114 */
-    float unk118; /* 0x118 */
-    s16 unk11C; /* 0x11C */
-    s16 unk11E; /* 0x11E */
+    s16 comMode; /* 0xEA */
+    s16 comPickMode; /* 0xEC */
+    s16 comDetourMode; /* 0xEE */
+    s16 comTurnF; /* 0xF0 */
+    s16 comDetourWait; /* 0xF2 */
+    s16 comTurnStop; /* 0xF4 */
+    s16 comModeTimer; /* 0xF6 */
+    s16 comTurnTimer; /* 0xF8 */
+    s16 comMoveMode; /* 0xFA */
+    HuVecF comPos; /* 0xFC */
+    HuVecF comOfs; /* 0x108 */
+    float comSpeed; /* 0x114 */
+    float comRadius; /* 0x118 */
+    s16 comOfsF; /* 0x11C */
+    s16 comGoalNo; /* 0x11E */
     s16 hitNo[2]; /* 0x120 */
     s16 hitNoPrev[2]; /* 0x124 */
     s16 hitSide[2]; /* 0x128 */
     s16 hitSidePrev[2]; /* 0x12C */
     HuVecF hitNormal[2]; /* 0x130 */
-    u8 unk148[0x18]; /* 0x148 */
+    s16 comDetourWall; /* 0x148 */
+    s16 comDetourSide; /* 0x14A */
+    s16 comDetourNo; /* 0x14C */
+    float comTurnAngle; /* 0x150 */
+    HuVecF comTurnPos; /* 0x154 */
     s16 cornerTimer; /* 0x160 */
-    s16 unk162; /* 0x162 */
+    s16 comDetourStop; /* 0x162 */
     s16 standNo; /* 0x164 */
     s16 standNoPrev; /* 0x166 */
     s16 standTimer; /* 0x168 */
-    s16 unk16A; /* 0x16A */
-    s16 unk16C; /* 0x16C */
-    s16 unk16E; /* 0x16E */
-    u8 unk170[2]; /* 0x170 */
-    s16 unk172; /* 0x172 */
-    s16 unk174; /* 0x174 */
-    float unk178; /* 0x178 */
-    float unk17C; /* 0x17C */
-    float unk180; /* 0x180 */
-    s16 unk184; /* 0x184 */
-    s16 unk186; /* 0x186 */
+    s16 comWaitRate; /* 0x16A */
+    s16 comWaitTime; /* 0x16C */
+    s16 comRetryMax; /* 0x16E */
+    s16 comForceF; /* 0x170 */
+    s16 comStealRate; /* 0x172 */
+    s16 comFastRate; /* 0x174 */
+    float comRange[3]; /* 0x178 */
+    s16 comTimeMax; /* 0x184 */
+    s16 comTime; /* 0x186 */
 } M617_PLAYER; /* size 0x188 */
 
 /* Each player's motions (lbl_1_bss_DC0). */
@@ -184,6 +194,12 @@ typedef struct M617Particle_s {
     M617_PARTWORK *work[M617_PARTICLE_MAX]; /* 0x10 */
 } M617_PARTICLE; /* size 0x20 */
 
+/* One of the nine stands (models 46-54): which of the thirteen spots it is on. */
+typedef struct M617Stand_s {
+    s16 spotNo; /* 0x00 */
+    s16 mdlNo; /* 0x02 */
+} M617_STAND; /* size 0x04 */
+
 /* The game's shared state (lbl_1_bss_9C8). */
 typedef struct M617Game_s {
     u8 unk00[8]; /* 0x00 */
@@ -201,9 +217,8 @@ typedef struct M617Game_s {
     float unk74; /* 0x74 */
     s16 unk78; /* 0x78 */
     float unk7C; /* 0x7C */
-    s16 unk80; /* 0x80 */
-    s16 unk82; /* 0x82 */
-    u8 unk84[0x24]; /* 0x84 */
+    M617_STAND stand[9]; /* 0x80 */
+    u8 unkA4[4]; /* 0xA4 */
     s32 bgmNo; /* 0xA8 */
     s32 bgmId; /* 0xAC */
     s32 jingleNo; /* 0xB0 */
@@ -405,18 +420,18 @@ void fn_1_788C(MGACTOR *actor, int param);
 void fn_1_78C0(void);
 
 /* stage.c (0x93D0-): fn_1_A3BC and fn_1_A3FC (s16) are called unprototyped by m617.c: not declared here */
-void fn_1_93D0(void);
+s32 fn_1_93D0(void);
 void fn_1_A438(void);
 void fn_1_AA84(void);
 void fn_1_BA64(void);
+s32 fn_1_CCB4(void);
 
-/* end.c (0xD3CC-) */
-s32 fn_1_D6B0(void);
-s32 fn_1_D6D4(void);
-void fn_1_D6F8(void);
+/* end.c (0xD3CC-): the hooks (s32, fn_1_D424 s16) are called unprototyped by m617.c: not declared here */
 
 /* com.c (0xE1F0-) */
+void fn_1_E1F0(void);
 void fn_1_16898(void);
+s16 fn_1_16990(M617_PLAYER *player, s16 stopF);
 
 /* score.c (0x187C8-) */
 void fn_1_187C8(void);

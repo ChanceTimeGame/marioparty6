@@ -455,7 +455,7 @@ void fn_1_78C0(void)
         player->standNoPrev = player->standNo;
         player->standNo = -1;
         dist = 50.0f + lbl_1_bss_9C8.unk74;
-        for (k = 46, player->unk11C = 0; k <= 54; k++) {
+        for (k = 46, player->comOfsF = 0; k <= 54; k++) {
             model = &lbl_1_bss_E88[k];
             dir.x = player->pos.x - model->pos.x;
             dir.z = player->pos.z - model->pos.z;
@@ -471,10 +471,10 @@ void fn_1_78C0(void)
                 player->pos.z = model->pos.z + dir.z;
                 player->standNo = k;
                 player->standTimer = (player->standNoPrev == player->standNo) ? player->standTimer + 1 : 0;
-                if (player->comF != 0 && player->unk11E != k) {
+                if (player->comF != 0 && player->comGoalNo != k) {
                     angle = 180.0 * (atan2(dir.x, dir.z) / M_PI);
-                    dir.x = player->pos.x - player->unkFC.x;
-                    dir.z = player->pos.z - player->unkFC.z;
+                    dir.x = player->pos.x - player->comPos.x;
+                    dir.z = player->pos.z - player->comPos.z;
                     angleWall = 180.0 * (atan2(dir.x, dir.z) / M_PI);
                     if ((angle > 90.0f && angleWall < -90.0f) || (angle < -90.0f && angleWall > 90.0f)) {
                         angle = (angle < 0.0f) ? 180.0f + angle : 180.0f - angle;
@@ -484,7 +484,7 @@ void fn_1_78C0(void)
                         angle = (angle - angleWall > 0.0f) ? angle - angleWall : -1.0f * (angle - angleWall);
                     }
                     if (angle < 5.0f) {
-                        player->unk11C = 1;
+                        player->comOfsF = 1;
                     }
                 }
             }
