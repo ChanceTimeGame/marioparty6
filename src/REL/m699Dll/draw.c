@@ -260,14 +260,17 @@ void fn_1_156E0(OMOBJ *obj)
 
     for (burst = work->burst, i = 0; i < 4; i++, burst++) {
         switch (burst->mode) {
+            case 0:
+                break;
             case 1:
                 burst->mode++;
             case 2:
                 burst->inRadius += 20.0;
                 burst->outRadius += 30.0;
-                if ((burst->alpha -= 0.05) <= 0.0f) {
-                    burst->mode = 0;
+                if ((burst->alpha -= 0.05) > 0.0f) {
+                    break;
                 }
+                burst->mode = 0;
                 break;
         }
     }
@@ -276,7 +279,7 @@ void fn_1_156E0(OMOBJ *obj)
 void fn_1_157C4(HU3D_MODEL *model, Mtx *mtx)
 {
     M699_DRAWWORK *work = lbl_1_bss_A58->data;
-    M699_BURST *burst;
+    M699_BURST *burst = work->burst;
     s32 i;
     float step = 15.0f;
     float inRadius;
@@ -284,8 +287,8 @@ void fn_1_157C4(HU3D_MODEL *model, Mtx *mtx)
     float angle;
     float nextAngle;
     Mtx drawMtx;
-    GXColor inColor;
-    GXColor outColor;
+    u32 inColor;
+    u32 outColor;
 
     GXSetCullMode(GX_CULL_NONE);
     GXSetZMode(GX_TRUE, GX_LESS, GX_FALSE);
@@ -302,14 +305,14 @@ void fn_1_157C4(HU3D_MODEL *model, Mtx *mtx)
     GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
-    for (burst = work->burst, i = 0; i < 4; i++, burst++) {
+    for (i = 0; i < 4; i++, burst++) {
         if (burst->mode != 0) {
             inRadius = burst->inRadius;
             outRadius = burst->outRadius;
             inColor = burst->color;
-            inColor.a = 63.0 * burst->alpha;
+            ((GXColor *)&inColor)->a = 63.0 * burst->alpha;
             outColor = burst->color;
-            outColor.a = 255.0 * burst->alpha;
+            ((GXColor *)&outColor)->a = 255.0 * burst->alpha;
             PSMTXIdentity(drawMtx);
             PSMTXTrans(drawMtx, burst->pos.x, burst->pos.y, burst->pos.z);
             PSMTXConcat(*mtx, drawMtx, drawMtx);
@@ -321,13 +324,13 @@ void fn_1_157C4(HU3D_MODEL *model, Mtx *mtx)
                 }
                 GXBegin(GX_QUADS, GX_VTXFMT0, 4);
                 GXPosition3f32(inRadius * sin(M_PI * angle / 180.0), 0.0f, inRadius * cos(M_PI * angle / 180.0));
-                GXColor1u32(*(u32 *)&inColor);
+                GXColor1u32(inColor);
                 GXPosition3f32(inRadius * sin(M_PI * nextAngle / 180.0), 0.0f, inRadius * cos(M_PI * nextAngle / 180.0));
-                GXColor1u32(*(u32 *)&inColor);
+                GXColor1u32(inColor);
                 GXPosition3f32(outRadius * sin(M_PI * nextAngle / 180.0), 0.0f, outRadius * cos(M_PI * nextAngle / 180.0));
-                GXColor1u32(*(u32 *)&outColor);
+                GXColor1u32(outColor);
                 GXPosition3f32(outRadius * sin(M_PI * angle / 180.0), 0.0f, outRadius * cos(M_PI * angle / 180.0));
-                GXColor1u32(*(u32 *)&outColor);
+                GXColor1u32(outColor);
             }
         }
     }
@@ -400,18 +403,19 @@ void fn_1_1606C(M699_NETLINK *link)
 
     PSVECSubtract(&end->pos, &start->pos, &dir);
     len = PSVECMag(&dir);
-    if (len > link->len) {
-        len = (len - link->len) / len;
-        PSVECScale(&dir, &dir, len);
-        if (start->fixF) {
-            PSVECSubtract(&end->pos, &dir, &end->pos);
-        } else if (end->fixF) {
-            PSVECAdd(&start->pos, &dir, &start->pos);
-        } else {
-            PSVECScale(&dir, &dir, 0.5f);
-            PSVECAdd(&start->pos, &dir, &start->pos);
-            PSVECSubtract(&end->pos, &dir, &end->pos);
-        }
+    if (len <= link->len) {
+        return;
+    }
+    len = (len - link->len) / len;
+    PSVECScale(&dir, &dir, len);
+    if (start->fixF) {
+        PSVECSubtract(&end->pos, &dir, &end->pos);
+    } else if (end->fixF) {
+        PSVECAdd(&start->pos, &dir, &start->pos);
+    } else {
+        PSVECScale(&dir, &dir, 0.5f);
+        PSVECAdd(&start->pos, &dir, &start->pos);
+        PSVECSubtract(&end->pos, &dir, &end->pos);
     }
 }
 
@@ -487,10 +491,14 @@ void fn_1_166F8(M699_NET *net, s32 no)
     M699_NETPOINT *start;
     M699_NETPOINT *end;
     M699_NETPOINT *endNext;
-    M699_NETLINK *link;
     M699_NETLINK *link_end;
+    M699_NETPOINT *edge;
+    M699_NETPOINT *edgeNext;
+    M699_NETLINK *link;
     s32 i;
     s32 j;
+    s32 row;
+    s32 col;
     float y;
     float angle;
     HuVecF pos;
@@ -511,17 +519,19 @@ void fn_1_166F8(M699_NET *net, s32 no)
     }
     link = net->link;
     link_end = link + (8 * 2 + 1) * 12;
-    for (i = 0; i < 8; i++) {
-        for (j = 0; j < 12; j++) {
-            start = &net->point[i][j];
-            end = &net->point[i + 1][j];
-            endNext = &net->point[i + 1][(j + 1) % 12];
+    for (row = 0; row < 8; row++) {
+        for (col = 0; col < 12; col++) {
+            start = &net->point[row][col];
+            end = &net->point[row + 1][col];
+            endNext = &net->point[row + 1][(col + 1) % 12];
             fn_1_16008(link++, start, end);
             fn_1_16008(link++, start, endNext);
         }
     }
-    for (j = 0; j < 12; j++) {
-        fn_1_16008(link++, &net->point[8][j], &net->point[8][(j + 1) % 12]);
+    for (col = 0; col < 12; col++) {
+        edge = &net->point[8][col];
+        edgeNext = &net->point[8][(col + 1) % 12];
+        fn_1_16008(link++, edge, edgeNext);
     }
     EFFECT_ASSERT(link == link_end, 662);
     lbl_1_bss_A40[0].x = 0.0f;
@@ -555,8 +565,8 @@ void fn_1_16CCC(OMOBJ *obj)
 
 void fn_1_16D78(OMOBJ *obj)
 {
-    s32 modelId = obj->work[1];
-    s32 no = modelId & 1;
+    s16 modelId = obj->work[1];
+    s16 no = modelId & 1;
     HU3D_MODEL *model = &Hu3DData[modelId];
     M699_NET *net = model->hookData;
     HuVecF *push = &lbl_1_bss_A40[no];
@@ -649,8 +659,7 @@ void fn_1_174AC(OMOBJ *obj)
     blur = HuMemDirectMallocNum(HEAP_HEAP, sizeof(M699_BLUR), HU_MEMNUM_OVL);
     model->hookData = blur;
     memset(blur, 0, sizeof(M699_BLUR));
-    blur->dispF = FALSE;
-    blur->copyF = FALSE;
+    blur->copyF = blur->dispF = FALSE;
     blur->alpha = blur->targetAlpha = 0.0f;
     blur->scale = blur->targetScale = 1.0f;
     blur->tex = HuMemDirectMallocNum(HEAP_HEAP, GXGetTexBufferSize(640, 480, GX_TF_RGB565, GX_FALSE, 0), HU_MEMNUM_OVL);
@@ -671,7 +680,7 @@ void fn_1_17658(HU3D_MODEL *model, Mtx *mtx)
 {
     M699_BLUR *blur = model->hookData;
     u32 color;
-    Mtx44 proj;
+    Mtx proj;
     Mtx texMtx;
     Mtx ofsMtx;
     GXTexObj texObj;
@@ -747,6 +756,8 @@ void fn_1_17B34(OMOBJ *obj)
     M699_PATH *path = &work->path;
 
     switch (path->mode) {
+        case 0:
+            break;
         case 1:
             if (--path->time <= 0) {
                 path->mode = 0;
@@ -857,7 +868,7 @@ void fn_1_18038(HuVecF *pos)
         if (burst->mode == 0) {
             burst->mode++;
             burst->pos = *pos;
-            *(u32 *)&burst->color = 0xFFFFFFFF;
+            burst->color = 0xFFFFFFFF;
             burst->inRadius = 10.0f;
             burst->outRadius = 50.0f;
             burst->alpha = 1.0f;

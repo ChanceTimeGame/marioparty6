@@ -375,7 +375,7 @@ typedef struct M699Burst_s {
     float outRadius; /* 0x0C */
     float alpha; /* 0x10 */
     HuVecF pos; /* 0x14 */
-    GXColor color; /* 0x20 */
+    u32 color; /* 0x20: a GXColor */
 } M699_BURST;
 
 /* The marks along the ball's path (fn_1_1912C) (size 0x20) */
