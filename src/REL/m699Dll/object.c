@@ -75,8 +75,8 @@ M699_MOTDEF lbl_1_data_A90[20] = {
 };
 HuVecF lbl_1_data_B80[3] = {
     { 0.0f, 0.0f, 0.0f },
-    { 0.0f, 0.0f, 0.0f },
-    { 0.0f, 0.0f, 0.0f },
+    { -500.0f, 0.0f, 0.0f },
+    { 500.0f, 0.0f, 0.0f },
 };
 HuVecF lbl_1_data_BA4 = { 0.0f, 0.0f, -300.0f };
 HuVecF lbl_1_data_BB0 = { 500.0f, 100.0f, 1000.0f };
@@ -93,23 +93,6 @@ M699_OBJDEF lbl_1_data_BBC[10] = {
     { -1 },
 };
 s32 lbl_1_data_D74[4] = { 1, 2, 3, 4 };
-char lbl_1_data_D88[2][8] = { "null_GL", "null_GR" };
-HuVecF lbl_1_data_D98 = { 0.0f, 0.0f, 0.0f };
-HuVecF lbl_1_data_DA4 = { 0.0f, 36.666668f, 3.3333333f };
-HuVecF lbl_1_data_DB0 = { 0.0f, 0.0f, -750.0f };
-char lbl_1_data_E00[10][8] = {
-    "kuri01",
-    "kuri02",
-    "kuri03",
-    "kuri04",
-    "kuri05",
-    "kuri06",
-    "kuri07",
-    "kuri08",
-    "kuri09",
-    "kuri10",
-};
-char lbl_1_data_E50[5][8] = { "kame01", "kame02", "kame03", "kame04", "kame05" };
 
 void fn_1_FD3C(OMOBJMAN *objman)
 {
@@ -504,6 +487,8 @@ void fn_1_10B88(OMOBJ *obj)
     fn_1_10E10(obj);
 }
 
+char lbl_1_data_D88[2][8] = { "null_GL", "null_GR" };
+
 void fn_1_10E10(OMOBJ *obj)
 {
     M699_WORK *work = obj->data;
@@ -838,6 +823,10 @@ void fn_1_12574(OMOBJ *obj)
     obj->objFunc = fn_1_126A8;
 }
 
+HuVecF lbl_1_data_D98 = { 0.0f, 0.0f, 0.0f };
+HuVecF lbl_1_data_DA4 = { 0.0f, 36.666668f, 3.3333333f };
+HuVecF lbl_1_data_DB0 = { 0.0f, 0.0f, -750.0f };
+
 void fn_1_126A8(OMOBJ *obj)
 {
     M699_WORK *work = obj->data;
@@ -1061,6 +1050,20 @@ void fn_1_137A4(OMOBJ *obj)
     fn_1_F740(base, modelId);
     fn_1_10404(obj);
 }
+
+char lbl_1_data_E00[10][8] = {
+    "kuri01",
+    "kuri02",
+    "kuri03",
+    "kuri04",
+    "kuri05",
+    "kuri06",
+    "kuri07",
+    "kuri08",
+    "kuri09",
+    "kuri10",
+};
+char lbl_1_data_E50[5][8] = { "kame01", "kame02", "kame03", "kame04", "kame05" };
 
 void fn_1_138FC(OMOBJ *obj)
 {
