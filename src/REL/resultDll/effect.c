@@ -343,7 +343,7 @@ static inline void ParticleVtxClear(register float *zero, register HuVecF *dst)
     }
 }
 
-static inline void ParticleSTCopy(register HuVec2f *src, register HuVec2f *dst)
+static inline void ParticleSTCopy(register HuVec2f *dst, register HuVec2f *src)
 {
     register float st0, st1, st2, st3;
     asm {
@@ -358,8 +358,11 @@ static inline void ParticleSTCopy(register HuVec2f *src, register HuVec2f *dst)
     }
 }
 
-static inline float ParticleDepthGet(float dirX, float dirY, float dirZ, float vz, float vy, float vx)
+static inline float ParticleDepthGet(float dirX, float dirY, float dirZ, HuVecF *pos)
 {
+    float vx = pos->x;
+    float vy = pos->y;
+    float vz = pos->z;
     vx *= dirX;
     vy *= dirY;
     vz *= dirZ;
@@ -420,7 +423,7 @@ static void fn_1_B5D8(HU3D_MODEL *modelP, Mtx *mtx)
         dataP = particleP->data;
         sortP = lbl_1_bss_14A8;
         for(i=0; i<num; i++, dataP++, sortP++) {
-            depth = ParticleDepthGet(x, y, z, dataP->pos.z, dataP->pos.y, dataP->pos.x);
+            depth = ParticleDepthGet(x, y, z, &dataP->pos);
             key = *(s32 *)&depth;
             if(key < 0) {
                 key = -(key & 0x7FFFFFFF);
@@ -518,7 +521,7 @@ static void fn_1_B5D8(HU3D_MODEL *modelP, Mtx *mtx)
                 }
             }
         }
-        ParticleSTCopy(&particleP->stTbl[anim->bank[dataP->animBank].frame[dataP->animNo].pat*4], stBuf);
+        ParticleSTCopy(stBuf, &particleP->stTbl[anim->bank[dataP->animBank].frame[dataP->animNo].pat*4]);
         stBuf += 4;
     }
     DCFlushRangeNoSync(particleP->vtxBuf, particleP->num*sizeof(HuVecF)*4);
