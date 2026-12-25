@@ -1,3 +1,4 @@
+#define _MATH_H
 #include "REL/m661dll/m661.h"
 
 void fn_1_249A8(void)

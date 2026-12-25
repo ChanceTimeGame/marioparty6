@@ -2513,8 +2513,8 @@ config.libs = [
         "m661dll",
         objects={
             Object(NonMatching, "REL/m661dll/m661.c"),
-            Object(NonMatching, "REL/m661dll/com.c"),
-            Object(NonMatching, "REL/m661dll/score.c"),
+            Object(Matching, "REL/m661dll/com.c"),
+            Object(Matching, "REL/m661dll/score.c"),
         },
     ),
     Rel(
