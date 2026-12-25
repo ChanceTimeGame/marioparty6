@@ -276,9 +276,12 @@ M658_MDLDEF *fn_1_753C(s32 no);
 
 static inline void PlayerSetMotion(MGPLAYER *playerP, u16 motNo, float start, float end, u32 attr)
 {
+    u16 no;
+
     if (playerP->motNo != motNo) {
         CharMotionShiftSet(playerP->charNo, playerP->omObj->mtnId[motNo], start, end, attr);
-        playerP->motNo = motNo;
+        no = motNo;
+        playerP->motNo = no;
     }
 }
 
@@ -2487,12 +2490,13 @@ void fn_1_5E48(M658_MDLDEF *tbl, s32 *mdlNum, s32 *motNum)
                 if (def->parent >= 0) {
                     motCnt++;
                 }
-                break;
+                /* fall through: retail's jump table shows a statement here that compiled to nothing */
             case 4:
             case 5:
             case 6:
+                ASSERT(def->type != 9);
             case 7:
-                continue;
+                break;
         }
     }
     *mdlNum = mdlCnt;
@@ -2574,12 +2578,13 @@ void fn_1_5EFC(OMOBJ *obj, M658_MDLDEF *tbl)
                     Hu3DModelAttrSet(linkId, def->attr);
                 }
                 obj->mtnId[motCnt++] = motId;
-                break;
+                /* fall through: retail's jump table shows a statement here that compiled to nothing */
             case 4:
             case 5:
             case 6:
+                ASSERT(def->type != 9);
             case 7:
-                continue;
+                break;
         }
     }
 }

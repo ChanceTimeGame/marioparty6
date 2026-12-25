@@ -6,13 +6,15 @@ typedef void (*VoidFunc)(void);
 extern const VoidFunc _ctors[];
 extern const VoidFunc _dtors[];
 
-static inline void PlayerSetMotion(MGPLAYER *playerP, u16 motNo, float start, float end, u32 attr)
-{
-    if (playerP->motNo != motNo) {
-        CharMotionShiftSet(playerP->charNo, playerP->omObj->mtnId[motNo], start, end, attr);
-        playerP->motNo = motNo;
+#define PlayerSetMotion(playerP, no, start, end, attr) \
+    { \
+        u16 motNo; \
+        if ((playerP)->motNo != (no)) { \
+            CharMotionShiftSet((playerP)->charNo, (playerP)->omObj->mtnId[no], start, end, attr); \
+            motNo = (no); \
+            (playerP)->motNo = motNo; \
+        } \
     }
-}
 
 MGSEQ_PARAM lbl_1_data_0 = {
     60, MGSEQ_TIMER_RIGHT,
@@ -245,7 +247,6 @@ s32 fn_1_344(u32 max, s32 num, s32 *tbl)
     }
 }
 
-#pragma dont_inline reset
 void fn_1_3E0(MGPLAYER *player)
 {
     switch (player->subMode) {
@@ -274,8 +275,6 @@ void fn_1_4A8(MGPLAYER *player)
             break;
     }
 }
-
-#pragma dont_inline on
 
 void fn_1_55C(MGPLAYER *player)
 {
@@ -2105,7 +2104,7 @@ void fn_1_5898(OMOBJ *obj)
             dx = lbl_1_bss_18->solo->unk7C - cloud->x;
             dz = lbl_1_bss_18->solo->unk7E - cloud->z;
         } else {
-            dx = lbl_1_bss_18->solo->unk7C + frandmod(3) - 1 - cloud->x;
+            dx = lbl_1_bss_18->solo->unk7C - 1 + frandmod(3) - cloud->x;
             dz = (lbl_1_bss_18->solo->unk7E - 1 - frandmod(2)) - cloud->z;
         }
         if (dz < 0) {
