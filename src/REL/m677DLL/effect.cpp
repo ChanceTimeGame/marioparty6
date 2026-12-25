@@ -78,9 +78,9 @@ void CSmoke::init(HU3D_PARTICLE_DATA *data)
     data->pos.x = CRandom::frandom(-5.0f, 5.0f);
     data->pos.y = 0.0f;
     data->pos.z = CRandom::frandom(-5.0f, 5.0f);
-    s_vel.x = FRAME_TIME * CRandom::frandom(-Meter(m_speed), Meter(m_speed));
+    s_vel.x = FRAME_TIME * CRandom::frandom(-MeterToCm(m_speed), MeterToCm(m_speed));
     s_vel.y = FRAME_TIME * CRandom::frandom(0.0f, 100.0f);
-    s_vel.z = FRAME_TIME * CRandom::frandom(-Meter(m_speed), Meter(m_speed));
+    s_vel.z = FRAME_TIME * CRandom::frandom(-MeterToCm(m_speed), MeterToCm(m_speed));
     if (s_vel.x >= 0.0f && s_vel.x <= 1.0) {
         s_vel.x += 2.0;
     }
@@ -100,7 +100,7 @@ void CSmoke::init(HU3D_PARTICLE_DATA *data)
     data->vel.y = s_vel.y;
     data->vel.z = s_vel.z;
     data->color = s_color;
-    data->scale = Meter(m_size);
+    data->scale = MeterToCm(m_size);
     data->zRot = MTXDegToRad(CRandom::frandom(360.0f));
 }
 
@@ -186,8 +186,8 @@ void CSpark::init(HU3D_PARTICLE_DATA *data)
     data->parManId = (CRandom::irandom() & 15) + 5;
     SetVec(&data->pos, CRandom::frandom(-5.0f, 5.0f), CRandom::frandom(-5.0f, 5.0f), CRandom::frandom(-5.0f, 5.0f));
     Vec vel;
-    SetVec(&vel, FRAME_TIME * CRandom::frandom(-Meter(m_speed), Meter(m_speed)), FRAME_TIME * CRandom::frandom(-Meter(m_speed), Meter(m_speed)),
-        FRAME_TIME * CRandom::frandom(-Meter(m_speed), Meter(m_speed)));
+    SetVec(&vel, FRAME_TIME * CRandom::frandom(-MeterToCm(m_speed), MeterToCm(m_speed)), FRAME_TIME * CRandom::frandom(-MeterToCm(m_speed), MeterToCm(m_speed)),
+        FRAME_TIME * CRandom::frandom(-MeterToCm(m_speed), MeterToCm(m_speed)));
     if (vel.x >= 0.0f && vel.x <= 1.5f) {
         vel.x += 1.0 / 30.0;
     }
@@ -210,7 +210,7 @@ void CSpark::init(HU3D_PARTICLE_DATA *data)
     data->vel.y = vel.y;
     data->vel.z = vel.z;
     data->color = s_color[CRandom::irandom() % 4];
-    data->scale = Meter(m_size);
+    data->scale = MeterToCm(m_size);
     data->zRot = MTXDegToRad(CRandom::frandom(360.0f));
 }
 
@@ -244,7 +244,7 @@ void CSpark::hook(HU3D_MODEL *modelP, HU3D_PARTICLE *particle, Mtx mtx)
             data->color.b++;
         }
         if (data->color.a < 162) {
-            VecScale(&data->vel, 0.95f);
+            Scale(data->vel, 0.95f);
         }
         if (data->color.a < 2) {
             m_endF = true;
@@ -297,8 +297,8 @@ void CDust::init(HU3D_PARTICLE_DATA *data)
     data->parManId = 0;
     SetVec(&data->pos, CRandom::frandom(-5.0f, 5.0f), CRandom::frandom(-5.0f, 5.0f), CRandom::frandom(-5.0f, 5.0f));
     Vec vel;
-    SetVec(&vel, FRAME_TIME * CRandom::frandom(-Meter(m_speed / 2), Meter(m_speed / 2)), FRAME_TIME * CRandom::frandom(-Meter(m_speed), Meter(2.0f * m_speed)),
-        FRAME_TIME * CRandom::frandom(-Meter(m_speed / 2), Meter(m_speed / 2)));
+    SetVec(&vel, FRAME_TIME * CRandom::frandom(-MeterToCm(m_speed / 2), MeterToCm(m_speed / 2)), FRAME_TIME * CRandom::frandom(-MeterToCm(m_speed), MeterToCm(2.0f * m_speed)),
+        FRAME_TIME * CRandom::frandom(-MeterToCm(m_speed / 2), MeterToCm(m_speed / 2)));
     if (vel.x >= 0.0f && vel.x <= 1.0) {
         vel.x += 2.0;
     }
@@ -321,7 +321,7 @@ void CDust::init(HU3D_PARTICLE_DATA *data)
     data->vel.y = vel.y;
     data->vel.z = vel.z;
     data->color = s_color[CRandom::irandom() % 3];
-    data->scale = Meter(m_size);
+    data->scale = MeterToCm(m_size);
     data->zRot = MTXDegToRad(CRandom::frandom(360.0f));
 }
 
@@ -351,7 +351,7 @@ void CDust::hook(HU3D_MODEL *modelP, HU3D_PARTICLE *particle, Mtx mtx)
             PSVECAdd(&data->pos, &data->vel, &data->pos);
             data->color.a -= m_fade;
             if (data->color.a < 162) {
-                VecScale(&data->vel, 0.96f);
+                Scale(data->vel, 0.96f);
             }
             if (data->color.a <= m_fade) {
                 data->time = 1;
@@ -376,7 +376,7 @@ CTwinkle::CTwinkle(ANIMDATA *anim, const Vec *pos, int num, float size) : CParti
     m_time = 0.0f;
     m_30 = 0;
     m_count = 0;
-    m_size = Meter(size);
+    m_size = MeterToCm(size);
     HU3D_PARTICLE_DATA *data = m_particle->data;
     HU3D_PARTICLE_DATA *end = m_particle->data + m_particle->maxCnt;
     for (int i = 0; data != end; data++, i++) {
@@ -401,7 +401,7 @@ void CTwinkle::init(HU3D_PARTICLE_DATA *data)
     data->time = 0;
     data->parManId = 0;
     SetVec(&data->pos, CRandom::frandom(-50.0f, 50.0f), CRandom::frandom(-50.0f, 50.0f), CRandom::frandom(-50.0f, 50.0f));
-    SetVec(&data->vel, 0.0, FRAME_TIME * Meter(0.5), 0.0);
+    SetVec(&data->vel, 0.0, FRAME_TIME * MeterToCm(0.5), 0.0);
     data->color = s_color[CRandom::irandom() % 4];
     data->scale = 5.0f;
     data->zRot = MTXDegToRad(CRandom::frandom(360.0f));

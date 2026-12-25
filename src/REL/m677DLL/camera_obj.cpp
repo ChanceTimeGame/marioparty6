@@ -60,7 +60,7 @@ void CCameraObj::updateMove()
 
 void CCameraObj::quake(float size, float sec)
 {
-    m_quake.set(Meter(size), 0.0f, SecToFrame(sec));
+    m_quake.set(MeterToCm(size), 0.0f, SecToFrame(sec));
 }
 
 void CCameraObj::updateQuake()
@@ -70,7 +70,7 @@ void CCameraObj::updateQuake()
         Vec offset = { 0.0f, 0.0f, 0.0f };
         offset.x = sin(angle);
         offset.y = cos(angle);
-        VecScale(&offset, m_quake.update());
+        Scale(offset, m_quake.update());
         CCamera camera(*this);
         camera.applyOffsetLocal(&offset);
         camera.setPos(1);

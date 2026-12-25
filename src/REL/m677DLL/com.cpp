@@ -15,10 +15,10 @@ void CComHuman::on_update()
     u32 btn = m_player->getBtnRep() | m_player->getDStkRep();
     int dir = ((btn & PAD_BUTTON_LEFT) ? -1 : 0) + ((btn & PAD_BUTTON_RIGHT) ? 1 : 0);
     if (dir != 0) {
-        m_player->movePlace(dir);
+        m_player->moveSelect(dir);
     }
     if (btn & PAD_BUTTON_A) {
-        m_player->decide();
+        m_player->select();
     }
 }
 
@@ -39,9 +39,9 @@ void CComPlayer::on_start()
 void CComPlayer::on_update()
 {
     if (CRandom::randomMantissa() < 1.0 / SecToFrame(1)) {
-        m_player->movePlace((CRandom::irandom() & 1) ? -1 : 1);
+        m_player->moveSelect((CRandom::irandom() & 1) ? -1 : 1);
     } else if (CRandom::randomMantissa() < 1.0 / SecToFrame(6 - m_level)) {
-        m_player->decide();
+        m_player->select();
     }
 }
 

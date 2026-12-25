@@ -1,15 +1,16 @@
-/* util.h -- small helpers of the game's files: units, vectors, matrices. */
+/* util.h -- small helpers of the game's files: units, clamping, interpolation. */
 #ifndef M677DLL_UTIL_H
 #define M677DLL_UTIL_H
 
 #include "REL/m677DLL/game.h"
-#include "REL/m677DLL/model.h"
+#include "REL/m677DLL/cangle.h"
 
 template <class T>
 T SecToFrame(T sec);
 
-/* minigame.h defines the same template: a file that needs both includes minigame.h first */
-#if !defined(M677DLL_MINIGAME_H)
+/* minigame.h defines the same template: a file that needs both includes minigame.h first, or defines
+ * M677DLL_MINIGAME_AFTER when its constants come after m677.h's */
+#if !defined(M677DLL_MINIGAME_H) && !defined(M677DLL_MINIGAME_AFTER)
 template <class T>
 T SecToFrame(T sec)
 {
@@ -17,74 +18,53 @@ T SecToFrame(T sec)
 }
 #endif
 
-/* metres to centimetres, the unit of the game's space */
 template <class T>
-inline T Meter(T m)
+T MinToFrame(T min)
+{
+    return SecToFrame(60 * min);
+}
+
+/* a speed per second to a speed per frame */
+template <class T>
+T SpeedToFrame(T speed)
+{
+    return 1.0 / 60.0 * speed;
+}
+
+/* cm per second squared to cm per frame squared */
+inline double AccelToFrame(double accel)
+{
+    return accel / 60.0 / 60.0;
+}
+
+template <class T>
+inline T MeterToCm(T m)
 {
     return 100 * m;
 }
 
-inline float Abs(float x)
+template <class T>
+inline T Square(const T &x)
 {
-    if (x < 0.0f) {
-        return -x;
+    return x * x;
+}
+
+template <class T>
+inline T Clamp(T x, T min, T max)
+{
+    if (x < min) {
+        return min;
+    }
+    if (x > max) {
+        return max;
     }
     return x;
 }
 
 template <class T>
-inline Vec &VecSet(Vec *v, T x, T y, T z)
+inline T Lerp(T a, T b, double t)
 {
-    v->x = x;
-    v->y = y;
-    v->z = z;
-    return *v;
-}
-
-inline float VecMag(const Vec *v)
-{
-    return PSVECMag(v);
-}
-
-inline void VecScale(Vec *v, float scale)
-{
-    PSVECScale(v, v, scale);
-}
-
-inline void VecNormalize(Vec *v)
-{
-    float len = VecMag(v);
-    PSVECScale(v, v, 1.0f / len);
-}
-
-inline float VecDot(const Vec *a, const Vec *b)
-{
-    return PSVECDotProduct(a, b);
-}
-
-inline void MtxTransApply(Mtx m, float x, float y, float z)
-{
-    PSMTXTransApply(m, m, x, y, z);
-}
-
-inline void MtxTransApply(Mtx m, const Vec &v)
-{
-    MtxTransApply(m, v.x, v.y, v.z);
-}
-
-inline void MtxRotDeg(Mtx m, char axis, float deg)
-{
-    PSMTXRotRad(m, axis, MTXDegToRad(deg));
-}
-
-/* counts a timer down; true on the frame that it reaches 0 */
-inline bool CountDown(int &timer)
-{
-    bool end = false;
-    if (timer > 0 && --timer == 0) {
-        end = true;
-    }
-    return end;
+    return (1.0 - t) * a + t * b;
 }
 
 inline Vec &SetVec(Vec *v, double x, double y, double z)
@@ -95,19 +75,33 @@ inline Vec &SetVec(Vec *v, double x, double y, double z)
     return *v;
 }
 
-inline HU3D_MODELID GetModelId(const CModelHandle *model)
+inline float Length(const Vec &v)
 {
-    return model->id();
+    return PSVECMag(&v);
 }
 
-/* a vector made in place */
-struct CVec3 : public Vec {
-    CVec3(float px, float py, float pz)
-    {
-        x = px;
-        y = py;
-        z = pz;
-    }
-};
+/* out is the way from b to a; returns its length */
+inline float Distance(const Vec &a, const Vec &b, Vec &out)
+{
+    PSVECSubtract(&a, &b, &out);
+    return Length(out);
+}
+
+inline float Dot(const Vec &a, const Vec &b)
+{
+    return PSVECDotProduct(&a, &b);
+}
+
+inline Vec &Normalize(Vec &v)
+{
+    PSVECNormalize(&v, &v);
+    return v;
+}
+
+inline Vec &Scale(Vec &v, float s)
+{
+    PSVECScale(&v, &v, s);
+    return v;
+}
 
 #endif

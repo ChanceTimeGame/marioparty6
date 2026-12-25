@@ -11,6 +11,7 @@ public:
     void set(T to, int n); /* from the present value */
     void set(T from, T to, int n);
     T get() const { return m_value; }
+    bool isEnd() const { return m_count > m_n; }
 
     int m_n;     /* 0x00 frames */
     int m_count; /* 0x04 */

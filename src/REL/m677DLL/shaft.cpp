@@ -33,7 +33,7 @@ static void SetRot(HSF_TRANSFORM *transform, Mtx m, float deg)
     Mtx rotMtx;
     Vec rot;
 
-    MtxRotDeg(rotMtx, 'z', deg);
+    PSMTXRotRad(rotMtx, 'z', MTXDegToRad(deg));
     PSMTXConcat(m, rotMtx, rotMtx);
     Hu3DMtxRotGet(rotMtx, &rot);
     transform->rot.x = rot.x;
