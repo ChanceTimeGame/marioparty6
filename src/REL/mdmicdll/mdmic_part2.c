@@ -4,7 +4,7 @@ void MdMicHandicapSelectStart(OMOBJ *obj)
 {
     HuVecF pos;
 
-    Hu3DModelPosGet(lbl_1_bss_29C[lbl_1_bss_9A4[lbl_1_bss_9DC.unk6].charNo].mdlId, &pos);
+    Hu3DModelPosGet(lbl_1_bss_29C[lbl_1_bss_9A4[lbl_1_bss_9DC.handicapCursor].charNo].mdlId, &pos);
     MdMicIconOpen(2, &pos, 0.0f, -80.0f);
     MdMicIconOpen(3, &pos, 0.0f, 80.0f);
     pos.x = 0.0f;
@@ -23,7 +23,7 @@ void MdMicHandicapSelectStart(OMOBJ *obj)
             break;
     }
     obj->work[0] = 10;
-    obj->objFunc = fn_1_18C58;
+    obj->objFunc = MdMicHandicapSelect;
     MdMicPanelStatSet(1);
 }
 
@@ -41,7 +41,7 @@ void MdMicHandicapOpen(OMOBJ *obj)
 {
     s16 i;
 
-    lbl_1_bss_9DC.unk6 = 0;
+    lbl_1_bss_9DC.handicapCursor = 0;
     if (obj->work[0]++ > 10) {
         for (i = 0; i < lbl_1_bss_9DC.playerNum; i++) {
             lbl_1_bss_9A4[i].handicap = 0;
@@ -58,7 +58,7 @@ void MdMicHandicapMoveIn(OMOBJ *obj)
     MDMIC_PLAYER *player;
     HuVecF pos;
 
-    lbl_1_bss_9DC.unk6 = 0;
+    lbl_1_bss_9DC.handicapCursor = 0;
     for (i = 0, player = lbl_1_bss_9A4; i < lbl_1_bss_9DC.playerNum; i++, player++) {
         switch (lbl_1_bss_9DC.playerNum) {
             case 2:
@@ -134,7 +134,7 @@ void MdMicHandicapClose(OMOBJ *obj)
 
 void MdMicItemMoveIn(OMOBJ *obj)
 {
-    MdMicPanelMove(lbl_1_bss_9DC.unk4 + 11, obj->work[0], 10, &lbl_1_data_8BC[0], 2.25f);
+    MdMicPanelMove(lbl_1_bss_9DC.itemNo + 11, obj->work[0], 10, &lbl_1_data_8BC[0], 2.25f);
     if (obj->work[0]++ > 10) {
         obj->objFunc = NULL;
         MdMicPanelStatSet(1);
@@ -153,7 +153,7 @@ void MdMicPanelOut(OMOBJ *obj)
         }
         MdMicIconDOff();
     }
-    MdMicPanelSpinOut(lbl_1_bss_9DC.unk4 + 11, obj->work[0], 10);
+    MdMicPanelSpinOut(lbl_1_bss_9DC.itemNo + 11, obj->work[0], 10);
     for (i = 0, player = lbl_1_bss_9A4; i < 4; i++, player++) {
         MdMicPanelSpinOut((s16)player->charNo, obj->work[0], 10);
     }
@@ -176,7 +176,7 @@ void MdMicPanelOutAll(OMOBJ *obj)
         }
         MdMicIconDOff();
     }
-    MdMicPanelSpinOut(lbl_1_bss_9DC.unk4 + 11, obj->work[0], 10);
+    MdMicPanelSpinOut(lbl_1_bss_9DC.itemNo + 11, obj->work[0], 10);
     for (i = 0, player = lbl_1_bss_9A4; i < 4; i++, player++) {
         MdMicPanelSpinOut((s16)player->charNo, obj->work[0], 10);
     }
@@ -188,7 +188,7 @@ void MdMicPanelOutAll(OMOBJ *obj)
 
 void MdMicItemMoveOut(OMOBJ *obj)
 {
-    MdMicPanelMove(lbl_1_bss_9DC.unk4 + 11, obj->work[0], 10, &lbl_1_data_8BC[37], 1.5f);
+    MdMicPanelMove(lbl_1_bss_9DC.itemNo + 11, obj->work[0], 10, &lbl_1_data_8BC[37], 1.5f);
     if (obj->work[0]++ > 10) {
         obj->objFunc = NULL;
         MdMicPanelStatSet(1);
@@ -276,7 +276,7 @@ void MdMicTimePanelOut(OMOBJ *obj)
             MdMicIconAOff(i);
         }
     }
-    MdMicPanelSpinOut(lbl_1_bss_9DC.unk4 + 11, obj->work[0], 10);
+    MdMicPanelSpinOut(lbl_1_bss_9DC.itemNo + 11, obj->work[0], 10);
     for (i = 0, player = lbl_1_bss_9A4; i < 4; i++, player++) {
         MdMicPanelSpinOut((s16)player->charNo, obj->work[0], 10);
     }
@@ -299,7 +299,7 @@ void MdMicTimePanelOutAll(OMOBJ *obj)
             MdMicIconAOff(i);
         }
     }
-    MdMicPanelSpinOut(lbl_1_bss_9DC.unk4 + 11, obj->work[0], 10);
+    MdMicPanelSpinOut(lbl_1_bss_9DC.itemNo + 11, obj->work[0], 10);
     for (i = 0, player = lbl_1_bss_9A4; i < 4; i++, player++) {
         MdMicPanelSpinOut((s16)player->charNo, obj->work[0], 10);
     }
@@ -538,31 +538,31 @@ void MdMicItemSelect(OMOBJ *obj)
     }
     if (obj->work[0]++ >= 10) {
         if (HuPadDStkRep[0] & PAD_BUTTON_LEFT) {
-            lbl_1_bss_9DC.unk4--;
-            if (lbl_1_bss_9DC.unk4 < 0) {
-                lbl_1_bss_9DC.unk4 += num;
+            lbl_1_bss_9DC.itemNo--;
+            if (lbl_1_bss_9DC.itemNo < 0) {
+                lbl_1_bss_9DC.itemNo += num;
             }
             obj->work[0] = 0;
             obj->work[1] = 0;
             MdMicIconPush(0);
             if (lbl_1_bss_9DC.modeNo == 2) {
-                MdMicDescFadeIn(lbl_1_bss_9DC.unk4 + 3);
+                MdMicDescFadeIn(lbl_1_bss_9DC.itemNo + 3);
             }
         } else if (HuPadDStkRep[0] & PAD_BUTTON_RIGHT) {
-            lbl_1_bss_9DC.unk4++;
-            if (lbl_1_bss_9DC.unk4 >= num) {
-                lbl_1_bss_9DC.unk4 -= num;
+            lbl_1_bss_9DC.itemNo++;
+            if (lbl_1_bss_9DC.itemNo >= num) {
+                lbl_1_bss_9DC.itemNo -= num;
             }
             obj->work[0] = 0;
             obj->work[1] = 1;
             MdMicIconPush(1);
             if (lbl_1_bss_9DC.modeNo == 2) {
-                MdMicDescFadeIn(lbl_1_bss_9DC.unk4 + 3);
+                MdMicDescFadeIn(lbl_1_bss_9DC.itemNo + 3);
             }
         }
     }
     for (i = 0; i < num; i++) {
-        if (i == lbl_1_bss_9DC.unk4) {
+        if (i == lbl_1_bss_9DC.itemNo) {
             if (lbl_1_data_CA2[i] == 0) {
                 MdMicTimeOff();
             } else {
@@ -642,7 +642,7 @@ void MdMicItemOpen(OMOBJ *obj)
         num = 5;
     }
     if (obj->work[0] == 0) {
-        lbl_1_bss_9DC.unk4 = 0;
+        lbl_1_bss_9DC.itemNo = 0;
         if (lbl_1_bss_9DC.modeNo == 2 && lbl_1_bss_28 == 1) {
             for (i = 0; i < 5; i++) {
                 if (lbl_1_data_F56[i] == MdMicMgNoGet()) {
@@ -650,10 +650,10 @@ void MdMicItemOpen(OMOBJ *obj)
                 }
             }
             if (i < 5) {
-                lbl_1_bss_9DC.unk4 = i;
+                lbl_1_bss_9DC.itemNo = i;
             }
         } else if (lbl_1_bss_9DC.modeNo == 1 && lbl_1_bss_28 == 1) {
-            lbl_1_bss_9DC.unk4 = GWSubGameNoGet();
+            lbl_1_bss_9DC.itemNo = GWSubGameNoGet();
         }
     }
     if (obj->work[0] == 0) {
@@ -683,7 +683,7 @@ void MdMicItemOpen(OMOBJ *obj)
     if (obj->work[0]++ > 10) {
         Hu3DZClearLayerSet(2);
         if (lbl_1_bss_9DC.modeNo == 2) {
-            MdMicDescFadeIn(lbl_1_bss_9DC.unk4 + 3);
+            MdMicDescFadeIn(lbl_1_bss_9DC.itemNo + 3);
         } else if (lbl_1_bss_28 == 1 && lbl_1_bss_44 == 0) {
             lbl_1_bss_44 = 1;
             MdMicDescFadeIn(lbl_1_bss_9DC.modeNo);
@@ -699,7 +699,7 @@ void MdMicItemSpinOut(OMOBJ *obj)
     if (obj->work[0] == 0) {
         MdMicTimeOff();
     }
-    MdMicPanelSpinOut(lbl_1_bss_9DC.unk4 + 11, obj->work[0], 10);
+    MdMicPanelSpinOut(lbl_1_bss_9DC.itemNo + 11, obj->work[0], 10);
     if (obj->work[0]++ > 10) {
         obj->objFunc = NULL;
         MdMicPanelStatSet(1);
@@ -717,15 +717,15 @@ void MdMicItemDecide(OMOBJ *obj)
         num = 5;
     }
     for (i = 0; i < num; i++) {
-        if (i != lbl_1_bss_9DC.unk4) {
+        if (i != lbl_1_bss_9DC.itemNo) {
             MdMicPanelSpinOut(i + 11, obj->work[0], 10);
         }
     }
     if (obj->work[0] >= 10) {
         if (lbl_1_bss_9DC.modeNo == 1) {
-            MdMicPanelMove(lbl_1_bss_9DC.unk4 + 11, obj->work[0] - 10, 10, &lbl_1_data_8BC[0], 2.25f);
+            MdMicPanelMove(lbl_1_bss_9DC.itemNo + 11, obj->work[0] - 10, 10, &lbl_1_data_8BC[0], 2.25f);
         } else {
-            MdMicPanelMove(lbl_1_bss_9DC.unk4 + 11, obj->work[0] - 10, 10, &lbl_1_data_8BC[37], 1.25f);
+            MdMicPanelMove(lbl_1_bss_9DC.itemNo + 11, obj->work[0] - 10, 10, &lbl_1_data_8BC[37], 1.25f);
         }
     }
     if (obj->work[0] == 20) {
@@ -766,7 +766,7 @@ void MdMicAllKill(void)
 {
     MdMicStageKill(lbl_1_bss_4);
     MdMicPicKill(lbl_1_bss_8);
-    MdMicHostKill(lbl_1_bss_C[0]);
+    MdMicHostKill(lbl_1_bss_C);
     MdMicCharMdlKill(lbl_1_bss_14);
     MdMicInfoWinKill();
     MdMicMarkerObjKill(lbl_1_bss_1C[0]);
@@ -850,7 +850,7 @@ void MdMicInit(void)
     MdMicDescWinCreate();
     lbl_1_bss_4 = omAddObjEx(lbl_1_bss_0, 0x1000, 4, 4, -1, MdMicStageCreate);
     lbl_1_bss_8 = omAddObjEx(lbl_1_bss_0, 0x1000, 2, 4, -1, MdMicPicCreate);
-    lbl_1_bss_C[0] = omAddObjEx(lbl_1_bss_0, 0x1000, 1, 4, -1, MdMicHostCreate);
+    lbl_1_bss_C = omAddObjEx(lbl_1_bss_0, 0x1000, 1, 4, -1, MdMicHostCreate);
     lbl_1_bss_14 = omAddObjEx(lbl_1_bss_0, 0x1000, 16, 32, -1, MdMicCharMdlCreate);
     lbl_1_bss_18 = omAddObjEx(lbl_1_bss_0, 0x1000, 0, 0, -1, MdMicIconInit);
     lbl_1_bss_1C[0] = omAddObjEx(lbl_1_bss_0, 0x1000, 4, 1, -1, MdMicMarkerObjInit);
