@@ -120,7 +120,7 @@ void fn_1_1B780(OMOBJ *obj)
     M699_COL *body;
     M699_COL *other;
     s32 i;
-    M699_COL *colB;
+    M699_FIELD *head;
     M699_COL *col;
     M699_HITWORK *work = obj->data;
     s32 j;
@@ -134,8 +134,8 @@ void fn_1_1B780(OMOBJ *obj)
     for (j = 0; j < 20; j++) {
         other = (M699_COL *)work->field[j];
         if (other != NULL) {
-            colB = other;
-            ((M699_FIELD *)colB)->hitF = FALSE;
+            head = (M699_FIELD *)other;
+            head->hitF = FALSE;
         }
     }
     for (i = 0; i < 20; i++) {
@@ -146,9 +146,9 @@ void fn_1_1B780(OMOBJ *obj)
                 for (j = i + 1; j < 20; j++) {
                     other = work->col[j];
                     if (other != NULL) {
-                        colB = other;
-                        if ((colB->flag & 1) && (colA->mask & colB->mask) && (colA->skipObj == NULL || colA->skipObj != colB->obj)
-                            && (colB->skipObj == NULL || colB->skipObj != colA->obj) && colB->shape == 0) {
+                        head = (M699_FIELD *)other;
+                        if ((head->flag & 1) && (colA->mask & head->mask) && (colA->skipObj == NULL || colA->skipObj != head->obj)
+                            && (head->skipObj == NULL || head->skipObj != colA->obj) && head->shape == 0) {
                             fn_1_1BED0(col, other);
                         }
                     }
@@ -157,33 +157,33 @@ void fn_1_1B780(OMOBJ *obj)
                     for (j = 0; j < 20; j++) {
                         other = (M699_COL *)work->field[j];
                         if (other != NULL) {
-                            colB = other;
-                            if ((colB->flag & 1) && (colA->mask & colB->mask) && (colA->skipObj == NULL || colA->skipObj != colB->obj)
-                                && (colB->skipObj == NULL || colB->skipObj != colA->obj)) {
-                                switch (colB->shape) {
+                            head = (M699_FIELD *)other;
+                            if ((head->flag & 1) && (colA->mask & head->mask) && (colA->skipObj == NULL || colA->skipObj != head->obj)
+                                && (head->skipObj == NULL || head->skipObj != colA->obj)) {
+                                switch (head->shape) {
                                     case 10:
                                         if (fn_1_1C280(col, (M699_FIELDCYL *)other)) {
-                                            ((M699_FIELD *)colB)->hitF = TRUE;
+                                            head->hitF = TRUE;
                                         }
                                         break;
                                     case 11:
                                         if (fn_1_1C4D4(col, (M699_FIELDWALL *)other)) {
-                                            ((M699_FIELD *)colB)->hitF = TRUE;
+                                            head->hitF = TRUE;
                                         }
                                         break;
                                     case 12:
                                         if (fn_1_1CA4C(col, (M699_FIELDBOX *)other)) {
-                                            ((M699_FIELD *)colB)->hitF = TRUE;
+                                            head->hitF = TRUE;
                                         }
                                         break;
                                     case 13:
                                         if (fn_1_1CD80(col, (M699_FIELDBOX *)other)) {
-                                            ((M699_FIELD *)colB)->hitF = TRUE;
+                                            head->hitF = TRUE;
                                         }
                                         break;
                                     case 14:
                                         if (fn_1_1CE08(col, (M699_FIELDRING *)other)) {
-                                            ((M699_FIELD *)colB)->hitF = TRUE;
+                                            head->hitF = TRUE;
                                         }
                                         break;
                                 }
