@@ -3475,7 +3475,7 @@ s32 fn_1_18650(void)
     return 1;
 }
 
-s16 fn_1_18A5C() /* callers pass an argument it never reads */
+s16 fn_1_18A5C(s16 flag) /* flag is never read */
 {
     MDMINI_PLAYER *player;
     s16 i;
